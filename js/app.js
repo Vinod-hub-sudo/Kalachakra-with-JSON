@@ -2376,6 +2376,86 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     };
 
     
+    function computeDynamicPeriodPhalalu(rp, rashiIdx, period, dateObj, langKey) {
+      const city = cities[selectedCityIndex] || cities[0];
+      const p = getPanchangam(new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0)), city.tz);
+      const jd = getJulianDay(new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0)));
+      const ayan = getLahiriAyanamsha(jd);
+      const T = (jd - 2451545.0) / 36525.0;
+      const jupIdx = Math.floor((((34.35 + 3034.906 * T - ayan) % 360) + 360) % 360 / 30);
+      const satIdx = Math.floor((((50.07 + 1222.114 * T - ayan) % 360) + 360) % 360 / 30);
+
+      const hMoon = ((p.rashiIdx - rashiIdx + 12) % 12) + 1;
+      const hJup = ((jupIdx - rashiIdx + 12) % 12) + 1;
+      const hSat = ((satIdx - rashiIdx + 12) % 12) + 1;
+
+      const yearNum = dateObj.getFullYear();
+      const monthIdx = dateObj.getMonth();
+      const monthNamesEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const monthNamesTe = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+      const qNum = Math.floor(monthIdx / 3) + 1;
+
+      const moonGood = [1, 3, 6, 7, 10, 11].includes(hMoon);
+      const jupGood = [2, 5, 7, 9, 11].includes(hJup);
+      const satGood = [3, 6, 11].includes(hSat);
+
+      const baseLine = rp[period]?.[langKey] || rp[period]?.en || '';
+
+      if (period === 'daily') {
+        const dStr = `${yearNum}-${String(monthIdx + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+        if (langKey === 'te') {
+          const moonMsg = moonGood
+            ? `నేడు (${dStr}) చంద్రుడు ${p.rashi} (మీ నుండి ${hMoon}వ స్థానం)లో ఉండి ${p.tithi}, ${p.nakshatra}తో శుభబలాన్ని ఇస్తున్నాడు.`
+            : `నేడు (${dStr}) చంద్రుడు ${p.rashi} (మీ నుండి ${hMoon}వ స్థానం)లో ఉన్నాడు (${p.tithi}, ${p.nakshatra}); ముఖ్య నిర్ణయాలలో జాగ్రత్త అవసరం.`;
+          return `${moonMsg} ${baseLine}`;
+        }
+        if (langKey === 'hi') {
+          const moonMsg = moonGood
+            ? `आज (${dStr}) चंद्रमा ${p.rashi} (आपसे ${hMoon}वें भाव) में है और ${p.tithi}, ${p.nakshatra} के साथ अनुकूल फल दे रहा है।`
+            : `आज (${dStr}) चंद्रमा ${p.rashi} (आपसे ${hMoon}वें भाव) में है (${p.tithi}, ${p.nakshatra}); महत्वपूर्ण कार्यों में धैर्य रखें।`;
+          return `${moonMsg} ${baseLine}`;
+        }
+        const moonMsg = moonGood
+          ? `On ${dStr}, Moon transits ${p.rashi} (House ${hMoon} from your Rashi) with ${p.tithi} & ${p.nakshatra}, supporting clear execution.`
+          : `On ${dStr}, Moon transits ${p.rashi} (House ${hMoon} from your Rashi) with ${p.tithi} & ${p.nakshatra}; pace major commitments carefully.`;
+        return `${moonMsg} ${baseLine}`;
+      }
+
+      if (period === 'monthly') {
+        const mName = langKey === 'te' ? `${monthNamesTe[monthIdx]} ${yearNum}` : `${monthNamesEn[monthIdx]} ${yearNum}`;
+        if (langKey === 'te') {
+          return `${mName} (${p.teluguMonth}, ${p.ayana}): గురువు ${hJup}వ స్థానంలో (${jupGood ? 'అనుకూల గోచారం' : 'నిలకడైన కృషి'}) మరియు శని ${hSat}వ స్థానంలో ఉన్నారు. ${baseLine}`;
+        }
+        if (langKey === 'hi') {
+          return `${mName} (${p.teluguMonth}): बृहस्पति ${hJup}वें भाव (${jupGood ? 'अनुकूल गोचर' : 'संतुलित प्रयास'}) और शनि ${hSat}वें भाव में स्थित हैं। ${baseLine}`;
+        }
+        return `${mName} (${p.teluguMonth} • ${p.ayana}): Jupiter in House ${hJup} (${jupGood ? 'supportive transit' : 'steady effort'}) and Saturn in House ${hSat} shape this month. ${baseLine}`;
+      }
+
+      if (period === 'quarterly') {
+        if (langKey === 'te') {
+          return `${yearNum} Q${qNum} త్రైమాసికం (${p.ayana}): గురు-శని సంచారాల (H${hJup} / H${hSat}) ఆధారంగా క్రమబద్ధమైన ప్రణాళికలు, నైపుణ్య వృద్ధి మరియు కుటుంబ సంక్షేమంపై దృష్టి పెట్టండి. ${baseLine}`;
+        }
+        if (langKey === 'hi') {
+          return `${yearNum} Q${qNum} तिमाही (${p.ayana}): गुरु-शनि गोचर (H${hJup} / H${hSat}) के अनुसार सुनियोजित योजना, कौशल विकास व पारिवारिक संतुलन बनाए रखें। ${baseLine}`;
+        }
+        return `${yearNum} Q${qNum} Quarter (${p.ayana}): With Jupiter in H${hJup} and Saturn in H${hSat}, focus on structured milestones, skill growth, and household balance. ${baseLine}`;
+      }
+
+      // yearly
+      const samvatsaraIdx = (((yearNum - 1987) % 60) + 60) % 60;
+      const samvatsarasEn = ['Prabhava','Vibhava','Shukla','Pramoduta','Prajothpatti','Angirasa','Shrimukha','Bhava','Yuva','Dhata','Ishvara','Bahudhanya','Pramathi','Vikrama','Vrisha','Chitrabhanu','Subhanu','Tarana','Parthiva','Vyaya','Sarvajit','Sarvadhari','Virodhi','Vikriti','Khara','Nandana','Vijaya','Jaya','Manmatha','Durmukhi','Hemalambi','Vilambi','Vikari','Sharvari','Plava','Shubhakrit','Shobhakrit','Krodhi','Vishvavasu','Parabhava','Plavanga','Kilaka','Saumya','Sadharana','Virodhikrit','Paridhavi','Pramadi','Ananda','Rakshasa','Nala','Pingala','Kalayukti','Siddharthi','Raudra','Durmati','Dundubhi','Rudhirodgari','Raktakshi','Krodhana','Akshaya'];
+      const samvatsarasTe = ['ప్రభవ','విభవ','శుక్ల','ప్రమోదూత','ప్రజోత్పత్తి','అంగీరస','శ్రీముఖ','భావ','యువ','ధాత','ఈశ్వర','బహుధాన్య','ప్రమాది','విక్రమ','వృష','చిత్రభాను','సుభాను','తారణ','పార్థివ','వ్యయ','సర్వజిత్తు','సర్వధారి','విరోధి','వికృతి','ఖర','నందన','విజయ','జయ','మన్మథ','దుర్ముఖి','హేవిళంబి','విళంబి','వికారి','శార్వరి','ప్లవ','శుభకృతు','శోభకృతు','క్రోధి','విశ్వావసు','పరాభవ','ప్లవంగ','కీలక','సౌమ్య','సాధారణ','విరోధికృతు','పరీధావి','ప్రమాది','ఆనంద','రాక్షస','నళ','పింగళ','కాళయుక్తి','సిద్ధార్థి','రౌద్ర','దుర్మతి','దుందుభి','రుధిరోద్గారి','రక్తాక్షి','క్రోధన','అక్షయ'];
+      const samName = langKey === 'te' ? `శ్రీ ${samvatsarasTe[samvatsaraIdx]} నామ సంవత్సరం` : `Sri ${samvatsarasEn[samvatsaraIdx]} Samvatsaram`;
+      if (langKey === 'te') {
+        return `${yearNum} (${samName}): బృహస్పతి ${hJup}వ స్థానంలో మరియు శని ${hSat}వ స్థానంలో సంచరిస్తూ ఈ సంవత్సర ఫలితాలను ప్రభావితం చేస్తారు. ${baseLine}`;
+      }
+      if (langKey === 'hi') {
+        return `${yearNum} (${samName}): गुरु ${hJup}वें भाव और शनि ${hSat}वें भाव में रहकर इस वर्ष के प्रमुख परिणाम निर्धारित करेंगे। ${baseLine}`;
+      }
+      return `${yearNum} (${samName}): Jupiter in H${hJup} and Saturn in H${hSat} govern this year's arc. ${baseLine}`;
+    }
+
     window.renderRashiPhalalu = () => {
       const box = document.getElementById('rashiPhalaluContent');
       const sel = document.getElementById('rashiPhalaluSelect');
@@ -2389,15 +2469,15 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       const rp = RASHI_PHALALU[prevIdx] || RASHI_PHALALU[0];
       const langKey = ['en', 'te', 'hi'].includes(currentLang) ? currentLang : 'en';
-      const baseText = rp[activeRashiPeriod][langKey] || rp[activeRashiPeriod].en;
+      const baseText = computeDynamicPeriodPhalalu(rp, prevIdx, activeRashiPeriod, selectedDate, langKey);
       const rashiTitle = langKey === 'te' ? rp.rashiTe : (langKey === 'hi' ? rp.rashiHi : rp.rashiEn);
       const pers = RASHI_PERSONALITY[prevIdx] || RASHI_PERSONALITY[0];
 
       const careerNote = langKey === 'te'
-        ? `వృత్తి & ఉద్యోగం: ${rp.lord} ఆధిపత్యం వల్ల బాధ్యతాయుత నిర్ణయాలు, క్రమశిక్షణతో పనిచేస్తే వృత్తిలో స్థిరత్వం లభిస్తుంది.`
+        ? `వృత్తి & ఉద్యోగం (${activeRashiPeriod.toUpperCase()}): ${rp.lord} ఆధిపత్యం వల్ల బాధ్యతాయుత నిర్ణయాలు, క్రమశిక్షణతో పనిచేస్తే వృత్తిలో స్థిరత్వం లభిస్తుంది.`
         : langKey === 'hi'
-        ? `करियर व कार्यक्षेत्र: ${rp.lord} के प्रभाव से योजनाबद्ध प्रयासों और अनुशासन से कार्य में स्थिरता व प्रगति मिलेगी।`
-        : `Career & Work: Guided by ${rp.lord}, structured execution and timely follow-ups support steady professional progress.`;
+        ? `करियर व कार्यक्षेत्र (${activeRashiPeriod.toUpperCase()}): ${rp.lord} के प्रभाव से योजनाबद्ध प्रयासों और अनुशासन से कार्य में स्थिरता व प्रगति मिलेगी।`
+        : `Career & Work (${activeRashiPeriod.toUpperCase()}): Guided by ${rp.lord}, structured execution and timely follow-ups support steady professional progress.`;
 
       const financeNote = langKey === 'te'
         ? `ఆర్థికం & కుటుంబం: ఆదాయ వ్యయాలను సమతుల్యం చేసుకుంటూ పెద్దల సలహాతో ముందుకు సాగడం మంచిది.`
@@ -2416,7 +2496,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           <div class="flex items-center justify-between">
             <div>
               <div class="text-sm font-bold text-amber-300">${rashiTitle}</div>
-              <div class="text-[10px] text-slate-400">${langKey === 'te' ? 'రాశ్యాధిపతి' : 'Rashi Lord'}: <strong class="text-slate-200">${rp.lord}</strong></div>
+              <div class="text-[10px] text-slate-400">${langKey === 'te' ? 'రాశ్యాధిపతి' : 'Rashi Lord'}: <strong class="text-slate-200">${rp.lord}</strong> • <span class="font-mono text-amber-200">${datePicker.value}</span></div>
             </div>
             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 uppercase font-bold">${activeRashiPeriod}</span>
           </div>
@@ -3523,21 +3603,35 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         </div>
       `;
 
+      const hubInfo = getActiveOriginStationHub();
+      const stationNamesStr = hubInfo.stations.map(s => s.name).join(', ');
+      const reachStationsGuide = `From ${userOrigin.name}, reach ${stationNamesStr} via local city buses, metro/MMTS (where available), auto-rickshaw, or cab/app-ride (${distKm > 45 ? 'allow 30–60 mins buffer before train departure' : 'local city transfer'}).`;
+      const onwardToTempleGuide = `From ${t.travelGuide.alightStation}, reach ${loc.displayName} via ${t.travelGuide.localTransportOptions && t.travelGuide.localTransportOptions.length ? t.travelGuide.localTransportOptions.join(' • ') : t.lastMile} (${t.travelGuide.onwardDistance}; ${t.lastMile}).`;
+
       const trainsHtml = `
         <div class="space-y-2.5 text-xs">
-          <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30">
-            <div><strong>🚉 Boarding (${userOrigin.name}):</strong> ${getActiveOriginStationHub().stations.map(s => s.name).join(' • ')}</div>
-            <div class="mt-1"><strong>🏁 Alight Station:</strong> ${t.travelGuide.alightStation} (${t.travelGuide.onwardDistance})</div>
-            <div class="text-[11px] text-slate-300 mt-1">${t.lastMile}</div>
+          <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30 space-y-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">1. Reaching Major Stations / Junctions in ${userOrigin.name}</div>
+              <div class="text-slate-200 mt-0.5 leading-relaxed">${reachStationsGuide}</div>
+            </div>
+            <div class="pt-1.5 border-t border-white/10">
+              <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">2. Boarding & Departure Stations</div>
+              <div class="text-slate-200 mt-0.5 leading-relaxed">Board at <strong>${stationNamesStr}</strong> (${t.travelGuide.directStatus}).</div>
+            </div>
+            <div class="pt-1.5 border-t border-white/10">
+              <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">3. Reaching ${loc.displayName} After Train Arrival</div>
+              <div class="text-slate-200 mt-0.5 leading-relaxed">${onwardToTempleGuide}</div>
+            </div>
           </div>
           ${trains.map(tr => `
             <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div class="flex justify-between font-bold">
+              <div class="flex justify-between font-bold gap-2">
                 <span class="text-sky-300">${tr.no} ${tr.name}</span>
-                <span class="text-emerald-300">${tr.days}</span>
+                <span class="text-emerald-300 shrink-0">${tr.days}</span>
               </div>
-              <div class="font-mono text-[11px] text-amber-200">${tr.origin} ${tr.dep} ➔ ${t.corridor} ${tr.arr} (${tr.dur})</div>
-              <div class="text-[10px] text-slate-400">Classes: ${tr.classes}</div>
+              <div class="font-mono text-[11px] text-amber-200">Board: ${tr.origin} • Dep: ${tr.dep} ➔ ${t.travelGuide.alightStation} (${tr.arr}, ${tr.dur})</div>
+              <div class="text-[10px] text-slate-300">Classes: ${tr.classes} • Onward: ${t.lastMile}</div>
             </div>
           `).join('')}
         </div>
@@ -4094,6 +4188,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       calViewYear = selectedDate.getFullYear();
       calViewMonth = selectedDate.getMonth();
       renderAll();
+
+      if (typeof renderRashiPhalalu === "function") renderRashiPhalalu();
     });
 
     setAppLanguage(currentLang);
