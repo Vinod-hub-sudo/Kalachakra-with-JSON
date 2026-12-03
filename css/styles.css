@@ -128,3 +128,19 @@ body.te-font-lg .font-telugu {
 }
 
 
+
+
+/* Mobile viewport ratio & readability adjustments */
+@media (max-width: 480px) {
+  #clockGlanceStrip {
+    padding: 10px 12px;
+  }
+  #glanceRahuVal, #glanceAmruthaVal {
+    font-size: 11px;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .glass {
+    border-radius: 16px;
+  }
+}
