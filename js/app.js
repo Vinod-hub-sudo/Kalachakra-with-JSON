@@ -267,7 +267,31 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       ['Visakhapatnam', 'విశాఖపట్నం'],
       ['Hyderabad', 'హైదరాబాద్'],
       ['Secunderabad', 'సికింద్రాబాద్'],
-      ['Macha Bolarum', 'మచ్చ బొల్లారం']
+      ['Macha Bolarum', 'మచ్చ బొల్లారం'],
+      ['New York', 'న్యూయార్క్'],
+      ['London', 'లండన్'],
+      ['Dubai', 'దుబాయ్'],
+      ['Tokyo', 'టోక్యో'],
+      ['Sydney', 'సిడ్నీ'],
+      ['Day/Call Window', 'పగలు / రాత్రి సమయం'],
+      ['KARTHIKA MASAM', 'కార్తీక మాసం'],
+      ['MARGASIRA MASAM', 'మార్గశిర మాసం'],
+      ['Margasira Masam', 'మార్గశిర మాసం'],
+      ['Kartika Masam', 'కార్తీక మాసం'],
+      ['Shukla Paksha', 'శుక్ల పక్షం'],
+      ['Krishna Paksha', 'బహుళ పక్షం'],
+      ['Vidiya', 'విదియ'],
+      ['Dashami', 'దశమి'],
+      ['Ekadashi', 'ఏకాదశి'],
+      ['Purvashadha', 'పూర్వాషాఢ'],
+      ['Uttarashadha', 'ఉత్తరాషాఢ'],
+      ['Dhanus (Sagittarius)', 'ధనుస్సు రాశి'],
+      ['Rashi Lord:', 'రాశ్యాధిపతి:'],
+      ['Guru (Jupiter)', 'గురువు'],
+      ['Up to ', 'వరకు: '],
+      ['(till morning)', '(ఉదయం వరకు)'],
+      ['(till tomorrow morning)', '(రేపు ఉదయం వరకు)'],
+      ['then ', ' • తదుపరి: ']
     ];
 
     function translateTextToTelugu(str) {
@@ -329,8 +353,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const parent = node.parentElement;
         if (!parent) continue;
         const tag = parent.tagName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
-        if (parent.closest('#langSwitcher')) continue;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE' || tag === 'SELECT' || tag === 'OPTION') continue;
+        if (parent.closest('#langSwitcher') || parent.closest('select')) continue;
         const orig = node.nodeValue || '';
         if (/[A-Za-z]/.test(orig)) {
           const translated = translateTextToTelugu(orig);
@@ -339,32 +363,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           }
         }
       }
-      // Translate <select> option labels & placeholders in Telugu mode
-      document.querySelectorAll('select').forEach(sel => {
-        if (sel.id === 'langSwitcher') return;
-        Array.from(sel.options).forEach(opt => {
-          if (/[A-Za-z]/.test(opt.text)) {
-            opt.text = translateTextToTelugu(opt.text);
-          }
-        });
-      });
       document.querySelectorAll('input[placeholder]').forEach(inp => {
         const ph = inp.getAttribute('placeholder') || '';
         if (/[A-Za-z]/.test(ph)) {
           inp.setAttribute('placeholder', translateTextToTelugu(ph));
         }
       });
-      if (!teObserverStarted && typeof MutationObserver !== 'undefined') {
-        teObserverStarted = true;
-        const obs = new MutationObserver(() => {
-          if (currentLang === 'te') {
-            obs.disconnect();
-            enforcePureTeluguDom();
-            obs.observe(document.body, { childList: true, subtree: true });
-          }
-        });
-        obs.observe(document.body, { childList: true, subtree: true });
-      }
     }
 
     function translateUiChromeForLanguage() {
@@ -2074,7 +2078,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const remKaranaDeg = (karanaHalfIdx + 1) * 6.0 - elongation;
       const karanaEndStr = formatTransitionTime(targetUTC, remKaranaDeg / relRate, tz);
 
-      const amantaMonthIdx = (sunRashiIdx + (tithiIdx < 15 ? (sunRashiIdx === 7 ? 0 : 1) : 0)) % 12;
+      const amantaMonthIdx = ((tithiIdx < 15 ? (sunRashiIdx + 1) : sunRashiIdx) % 12 + 12) % 12;
       const isTe = currentLang === 'te';
       const isHi = false;
 
@@ -4475,51 +4479,105 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     };
 
     
-    // --- DIRECT IRCTC REDIRECT FOR ANY ORIGIN LOCATION -> TEMPLE DESTINATION ---
-    function buildIrctcSearchContext(t) {
+    // --- DIRECT CONFIRMTKT REDIRECT WITH BOARDING POINTS FOR SELECTED LOCATION ---
+    const LOCATION_BOARDING_POINTS = {
+      'HYD': [
+        { code: 'SC', name: 'Secunderabad Jn (SC) — Platform 1–10' },
+        { code: 'HYB', name: 'Hyderabad Deccan / Nampally (HYB)' },
+        { code: 'KCG', name: 'Kacheguda (KCG)' },
+        { code: 'CHZ', name: 'Charlapalli Terminal (CHZ)' },
+        { code: 'BMO', name: 'Bolarum (BMO — Local/MMTS)' },
+        { code: 'MDK', name: 'Medchal / Malkajgiri / Alwal' }
+      ],
+      'BZA': [
+        { code: 'BZA', name: 'Vijayawada Jn (BZA)' },
+        { code: 'GNT', name: 'Guntur Jn (GNT)' },
+        { code: 'EE', name: 'Eluru (EE)' },
+        { code: 'BVRM', name: 'Bhimavaram Town (BVRM)' }
+      ],
+      'VSKP': [
+        { code: 'VSKP', name: 'Visakhapatnam Jn (VSKP)' },
+        { code: 'VZM', name: 'Vizianagaram Jn (VZM)' },
+        { code: 'RJY', name: 'Rajahmundry (RJY)' },
+        { code: 'SLO', name: 'Samalkot / Kakinada (SLO / COA)' }
+      ],
+      'TPTY': [
+        { code: 'TPTY', name: 'Tirupati Main (TPTY)' },
+        { code: 'RU', name: 'Renigunta Jn (RU)' },
+        { code: 'KHT', name: 'Srikalahasti (KHT)' },
+        { code: 'NLR', name: 'Nellore (NLR)' }
+      ],
+      'SBC': [
+        { code: 'SBC', name: 'KSR Bengaluru City (SBC)' },
+        { code: 'YPR', name: 'Yesvantpur Jn (YPR)' },
+        { code: 'SMVB', name: 'SMVT Bengaluru (SMVB)' },
+        { code: 'MYS', name: 'Mysuru Jn (MYS)' }
+      ],
+      'MAS': [
+        { code: 'MAS', name: 'MGR Chennai Central (MAS)' },
+        { code: 'MS', name: 'Chennai Egmore (MS)' },
+        { code: 'TBM', name: 'Tambaram (TBM)' }
+      ]
+    };
+
+    function getBoardingPointsForOrigin() {
       const hub = typeof getActiveOriginStationHub === 'function' ? getActiveOriginStationHub() : null;
+      const hubCode = (userOrigin?.cityCode || hub?.code || detectNearestHubCode(userOrigin?.lat || 17.4948, userOrigin?.lon || 78.5011) || 'HYD');
+      if (LOCATION_BOARDING_POINTS[hubCode]) return LOCATION_BOARDING_POINTS[hubCode];
+      if (hub && Array.isArray(hub.stations) && hub.stations.length) {
+        return hub.stations.map(s => ({ code: s.code, name: `${s.name} (${s.code})` }));
+      }
+      const fallbackCode = userOrigin?.cityCode || 'SC';
+      return [{ code: fallbackCode, name: `${userOrigin?.name || fallbackCode} (${fallbackCode})` }];
+    }
+
+    function buildConfirmTktUrl(fromCode, toCode, dateIso) {
+      const [yyyy, mm, dd] = (dateIso || '').split('-');
+      const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : '04-12-2026';
+      return `https://www.confirmtkt.com/rbooking/trains/from/${encodeURIComponent(fromCode)}/to/${encodeURIComponent(toCode)}/${encodeURIComponent(ddmmyyyy)}`;
+    }
+
+    function buildConfirmTktSearchContext(t, overrideFrom = '') {
+      const points = getBoardingPointsForOrigin();
       const selTerm = document.getElementById('terminalSelect')?.value || 'ALL';
-      const hubCodes = (hub && Array.isArray(hub.stations) ? hub.stations.map(s => s.code) : []).filter(Boolean);
-      const fromCode = (selTerm && selTerm !== 'ALL') ? selTerm : (hubCodes[0] || userOrigin?.cityCode || 'SC');
+      const defaultFrom = (selTerm && selTerm !== 'ALL') ? selTerm : (points[0]?.code || userOrigin?.cityCode || 'SC');
+      const fromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || defaultFrom;
       const toCode = (typeof resolveDestStationCodeForApi === 'function' ? resolveDestStationCodeForApi(t) : (t?.corridor || 'TPTY')) || 'TPTY';
       const dateIso = typeof getJourneyDateIsoForTrains === 'function'
         ? getJourneyDateIsoForTrains()
         : (document.getElementById('datePicker')?.value || new Date().toISOString().slice(0, 10));
       const [yyyy, mm, dd] = dateIso.split('-');
       const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : dateIso;
-      const ddmmyyyySlash = (yyyy && mm && dd) ? `${dd}/${mm}/${yyyy}` : dateIso;
-
-      // Primary IRCTC NGeT portal + route summary query params for convenience
-      const irctcUrl = `https://www.irctc.co.in/nget/train-search?from=${encodeURIComponent(fromCode)}&to=${encodeURIComponent(toCode)}&date=${encodeURIComponent(ddmmyyyy)}`;
-      const originLabel = (hub && selTerm === 'ALL' && hub.stations?.length)
-        ? `${userOrigin?.name || hub.label} (${hubCodes.join(', ')})`
-        : `${userOrigin?.name || fromCode} (${fromCode})`;
+      const url = buildConfirmTktUrl(fromCode, toCode, dateIso);
       const destLabel = t?.travelGuide?.alightStation ? `${t.name} — ${t.travelGuide.alightStation}` : `${t?.name || toCode} (${toCode})`;
 
-      return { fromCode, hubCodes, toCode, dateIso, ddmmyyyy, ddmmyyyySlash, irctcUrl, originLabel, destLabel };
+      return { fromCode, toCode, dateIso, ddmmyyyy, url, points, destLabel };
     }
 
-    window.redirectToIrctcForTemple = (templeId, event) => {
+    window.onBoardingPointChange = (templeId, fromCode, dateIso) => {
+      window._panchtattvaSelectedBoarding = window._panchtattvaSelectedBoarding || {};
+      window._panchtattvaSelectedBoarding[templeId] = fromCode;
+      const t = (BASE_TEMPLES || []).find(item => item.id === templeId);
+      if (!t) return;
+      const ctx = buildConfirmTktSearchContext(t, fromCode);
+      if (dateIso) ctx.url = buildConfirmTktUrl(fromCode, ctx.toCode, dateIso);
+      const previewEl = document.getElementById('confirmTktUrlPreview');
+      if (previewEl) previewEl.textContent = ctx.url;
+      const linkEl = document.getElementById('confirmTktGoBtn');
+      if (linkEl) linkEl.href = ctx.url;
+    };
+
+    window.redirectToConfirmTktForTemple = (templeId, event) => {
       if (event) event.stopPropagation();
       const t = (BASE_TEMPLES || []).find(item => item.id === templeId);
       if (!t) {
-        window.open('https://www.irctc.co.in/nget/train-search', '_blank', 'noopener');
+        window.open('https://www.confirmtkt.com/rbooking/trains/from/SC/to/TPTY/04-12-2026', '_blank', 'noopener');
         return;
       }
-      const ctx = buildIrctcSearchContext(t);
-      try {
-        localStorage.setItem('panchtattva_last_irctc_search', JSON.stringify({
-          templeId: t.id,
-          templeName: t.name,
-          from: ctx.fromCode,
-          fromCandidates: ctx.hubCodes,
-          to: ctx.toCode,
-          date: ctx.dateIso,
-          ddmmyyyy: ctx.ddmmyyyy,
-          ts: Date.now()
-        }));
-      } catch (e) {}
-      window.open(ctx.irctcUrl, '_blank', 'noopener');
+      const dateInputVal = document.getElementById('modalTrainDateInput')?.value;
+      const ctx = buildConfirmTktSearchContext(t);
+      const finalUrl = dateInputVal ? buildConfirmTktUrl(ctx.fromCode, ctx.toCode, dateInputVal) : ctx.url;
+      window.open(finalUrl, '_blank', 'noopener');
     };
 
     function getTrainsForTemple(t, terminalFilter) {
@@ -4901,7 +4959,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                 <button type="button" onclick="openTempleModal('${t.id}', 'details')" class="py-2 px-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-[11px]">
                   📜 History & Info
                 </button>
-                <button type="button" onclick="redirectToIrctcForTemple('${t.id}', event)" class="py-2 px-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-[11px]">
+                <button type="button" onclick="openTempleModal('${t.id}', 'trains')" class="py-2 px-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-[11px]">
                   🚆 IRCTC Trains (${resolveDestStationCodeForApi(t)}) ↗
                 </button>
                 <button type="button" onclick="openTempleModal('${t.id}', 'buses')" class="py-2 px-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-bold text-[11px]">
@@ -5000,31 +5058,38 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const trainModeBadge = isLiveTrains
         ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold" title="Fetched live from configured railway API">⚡ Live API</span>'
         : '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-semibold" title="Status indicator: Using built-in offline corridor timetable">📋 Offline Timetable</span>';
-      const irctcCtx = buildIrctcSearchContext(t);
+      const ctCtx = buildConfirmTktSearchContext(t);
+      const boardingOptionsHtml = ctCtx.points.map(bp =>
+        `<option value="${bp.code}" ${bp.code === ctCtx.fromCode ? 'selected' : ''}>${bp.name}</option>`
+      ).join('');
       const trainsHtml = `
         <div class="space-y-3 text-xs">
           <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/35 space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🚆 DIRECT IRCTC TRAIN SEARCH</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">${irctcCtx.fromCode} ➔ ${irctcCtx.toCode}</span>
+              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🎫 CONFIRMTKT TRAIN SEARCH</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">${ctCtx.fromCode} ➔ ${ctCtx.toCode}</span>
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-950/75 border border-white/10 space-y-1 font-mono text-[11px]">
-              <div class="text-slate-300">From (Selected Location): <strong class="text-sky-300">${irctcCtx.originLabel}</strong></div>
-              <div class="text-slate-300">To (Temple / Alight): <strong class="text-amber-300">${irctcCtx.destLabel}</strong></div>
-              <div class="text-slate-300">Journey Date: <strong class="text-emerald-300">${irctcCtx.dateIso}</strong> <span class="text-slate-400">(${irctcCtx.ddmmyyyySlash})</span></div>
+            <div class="space-y-1">
+              <label for="modalBoardingSelect" class="block text-[11px] font-bold text-sky-300">
+                From where will you board? (Boarding points for ${userOrigin?.name || 'Selected Location'}):
+              </label>
+              <select id="modalBoardingSelect" onchange="onBoardingPointChange('${t.id}', this.value, document.getElementById('modalTrainDateInput')?.value)" class="w-full bg-slate-950 border border-sky-400/40 rounded-xl px-2.5 py-2 text-xs text-white font-semibold">
+                ${boardingOptionsHtml}
+              </select>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/75 border border-white/10 space-y-1 font-mono text-[10px]">
+              <div class="text-slate-300">Destination: <strong class="text-amber-300">${ctCtx.destLabel}</strong></div>
+              <div id="confirmTktUrlPreview" class="text-emerald-300 break-all">${ctCtx.url}</div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
                 <label for="modalTrainDateInput" class="text-[11px] font-bold text-amber-200">📅 Date:</label>
-                <input id="modalTrainDateInput" type="date" value="${irctcCtx.dateIso}" onchange="onModalTrainDateChange(this.value, '${t.id}')" class="bg-slate-950 border border-amber-400/40 rounded-lg px-2 py-1 text-[11px] text-amber-200 font-mono" />
+                <input id="modalTrainDateInput" type="date" value="${ctCtx.dateIso}" onchange="onModalTrainDateChange(this.value, '${t.id}')" class="bg-slate-950 border border-amber-400/40 rounded-lg px-2 py-1 text-[11px] text-amber-200 font-mono" />
               </div>
-              <button type="button" onclick="redirectToIrctcForTemple('${t.id}', event)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-xs shadow">
-                🎫 Search & Book on IRCTC ↗
-              </button>
+              <a id="confirmTktGoBtn" href="${ctCtx.url}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-xs shadow">
+                🎫 Open ConfirmTkt ↗
+              </a>
             </div>
-            <p class="text-[10px] text-slate-400 leading-snug">
-              Opens IRCTC with your selected source station (<strong>${irctcCtx.fromCode}</strong>), destination (<strong>${irctcCtx.toCode}</strong>), and date (<strong>${irctcCtx.ddmmyyyySlash}</strong>) context so you can view all live trains and seat availability directly on IRCTC.
-            </p>
           </div>
           <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30 space-y-2">
             <div>
