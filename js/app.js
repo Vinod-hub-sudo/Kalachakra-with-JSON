@@ -3339,12 +3339,15 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           stateBadge: stLoc,
           locLine,
           bestTime: 'అక్టోబర్ నుండి మార్చి వరకు (దర్శనానికి అత్యంత అనుకూలం)',
-          historyShort: `స్థల పురాణం & విశేషాలు: ${stLoc} రాష్ట్రంలోని ${distLoc} జిల్లాలో కొలువైన పవిత్ర ఆలయం. ఆగమ సంప్రదాయాల ప్రకారం నిత్య పూజలు, ఉత్సవాలు జరుగుతాయి.`,
-          historyParagraphs: [
-            `స్థల పురాణం & ఆవిర్భావం: ${stLoc} రాష్ట్రంలోని ${distLoc} జిల్లాలో కొలువైన పవిత్ర క్షేత్రం ఇది. పురాణ గాథలు మరియు ఆగమ సంప్రదాయాల ప్రకారం భక్తులకు అనుగ్రహం ప్రసాదిస్తోంది.`,
-            `చారిత్రక నేపథ్యం & శిల్పకళ: ప్రాచీన రాజవంశాలు మరియు భక్తుల పోషణతో ఆలయ మండపాలు, గోపురాలు, పుష్కరిణులు నిర్మితమై భారతీయ సంప్రదాయ వాస్తుశిల్పానికి నిదర్శనంగా నిలిచాయి.`,
-            `నిత్య పూజలు & ఉత్సవాలు: ప్రతిరోజూ సుప్రభాతం, అభిషేకం, అర్చన, నైవేద్య సేవలు జరుగుతాయి.`
-          ]
+          historyShort: (Array.isArray(t.teluguHistoryParagraphs) && t.teluguHistoryParagraphs.length)
+            ? t.teluguHistoryParagraphs[0]
+            : `స్థల పురాణం & విశేషాలు: ${stLoc} రాష్ట్రంలోని ${distLoc} జిల్లాలో కొలువైన ${cleanTeName || t.teluguName || ''} ఆలయం ఎంతో ప్రాచీనమైన పుణ్యక్షేత్రం.`,
+          historyParagraphs: (Array.isArray(t.teluguHistoryParagraphs) && t.teluguHistoryParagraphs.length)
+            ? t.teluguHistoryParagraphs
+            : [
+                `స్థల పురాణం & ఆవిర్భావం: ${stLoc} రాష్ట్రంలోని ${distLoc} జిల్లాలో కొలువైన ${cleanTeName || t.teluguName || ''} పవిత్ర క్షేత్రం ఇది.`,
+                `నిత్య పూజలు & ఉత్సవాలు: ప్రతిరోజూ సుప్రభాతం, అభిషేకం, అర్చన, నైవేద్య సేవలు ఆగమ సంప్రదాయాల ప్రకారం జరుగుతాయి.`
+              ]
         };
       }
       if (false) {
