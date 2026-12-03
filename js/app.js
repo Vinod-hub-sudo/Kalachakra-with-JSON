@@ -393,10 +393,21 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         homeSel.options[0].text = isTe ? '🇮🇳 నగరాన్ని ఎంచుకోండి...' : isHi ? '🇮🇳 शहर चुनें...' : '🇮🇳 Select Indian City...';
       }
 
-      // Add World City dropdown placeholder & group labels
+      // Add World City dropdown placeholder & localized city option labels
       const addSel = document.getElementById('addCitySelect');
       if (addSel && addSel.options.length > 0) {
         addSel.options[0].text = isTe ? '+ ప్రపంచ నగరాన్ని చేర్చండి' : isHi ? '+ विश्व शहर जोड़ें' : '+ Add World City (All Zones)';
+        Array.from(addSel.options).slice(1).forEach(opt => {
+          if (!opt.dataset.origText) opt.dataset.origText = opt.text;
+          if (isTe) {
+            const pipeParts = (opt.value || '').split('|');
+            const cityEn = pipeParts[0] || '';
+            const teCity = localizePlaceName(cityEn);
+            opt.text = opt.dataset.origText.replace(cityEn, teCity);
+          } else {
+            opt.text = opt.dataset.origText;
+          }
+        });
       }
 
       // Panchangam suitability card & OnlineJyotish card
@@ -5121,6 +5132,31 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             </div>
           </div>
           <a href="${mapsDrive}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Open Google Maps Route</a>
+        </div>
+      `;
+      const busesHtml = `
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-purple-950/35 border border-purple-400/30 space-y-2">
+            <div class="text-[10px] uppercase tracking-wider text-purple-300 font-bold">🚌 State RTC & AbhiBus Services (${t.corridor})</div>
+            ${buses.map(b => `
+              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-white">${b.op}</span>
+                  <span class="text-[10px] font-mono text-emerald-300">${b.fare || ''}</span>
+                </div>
+                <div class="text-[11px] text-slate-300">${b.from} ➔ ${b.to}</div>
+                <div class="text-[10px] font-mono text-amber-200">🕒 ${b.timings} • ${b.dur || ''}</div>
+              </div>
+            `).join('')}
+          </div>
+          <a href="${mapsDrive}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Open Google Maps Route</a>
+        </div>
+      `;
+      const modalTabs = `
+        <div class="grid grid-cols-3 gap-1.5 my-2.5 text-[11px] font-bold">
+          <button type="button" onclick="openTempleModal('${t.id}', 'details')" class="py-2 px-2 rounded-xl border ${activeFocus === 'details' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-white/5 text-amber-200 border-white/10'}">📜 History & Info</button>
+          <button type="button" onclick="openTempleModal('${t.id}', 'trains')" class="py-2 px-2 rounded-xl border ${activeFocus === 'trains' ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-white/5 text-sky-300 border-white/10'}">🎫 ConfirmTkt</button>
+          <button type="button" onclick="openTempleModal('${t.id}', 'buses')" class="py-2 px-2 rounded-xl border ${activeFocus === 'buses' ? 'bg-purple-500 text-white border-purple-400' : 'bg-white/5 text-purple-200 border-white/10'}">🚌 Buses</button>
         </div>
       `;
       document.getElementById('templeModalBody').innerHTML = `
