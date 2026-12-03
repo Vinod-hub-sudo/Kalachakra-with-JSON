@@ -4960,7 +4960,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   📜 History & Info
                 </button>
                 <button type="button" onclick="openTempleModal('${t.id}', 'trains')" class="py-2 px-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-[11px]">
-                  🚆 IRCTC Trains (${resolveDestStationCodeForApi(t)}) ↗
+                  🎫 ConfirmTkt (${resolveDestStationCodeForApi(t)})
                 </button>
                 <button type="button" onclick="openTempleModal('${t.id}', 'buses')" class="py-2 px-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-bold text-[11px]">
                   🚌 State RTC / AbhiBus
@@ -5090,6 +5090,21 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                 🎫 Open ConfirmTkt ↗
               </a>
             </div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">🚆 Corridor Trains (${displayTrains.length}) • ${curDayLabel}</span>
+              ${trainModeBadge}
+            </div>
+            ${displayTrains.length ? displayTrains.map(tr => `
+              <div class="p-2.5 rounded-xl bg-slate-950/70 border border-white/10 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-white">${tr.no ? tr.no + ' — ' : ''}${tr.name}</span>
+                  <span class="text-[10px] font-mono text-amber-300">${tr.dep} ➔ ${tr.arr}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 font-mono">From: ${tr.origin} • ${tr.dur || ''} • ${tr.days || ''} • ${tr.classes || ''}</div>
+              </div>
+            `).join('') : '<div class="text-[11px] text-slate-400">Select your boarding point & date above and tap Open ConfirmTkt to view all trains for this route.</div>'}
           </div>
           <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30 space-y-2">
             <div>
@@ -5317,6 +5332,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         `;
       }).join('');
     }
+      if (currentLang === 'te') enforcePureTeluguDom();
 
     function renderSelectedDateInspector() {
       const iso = datePicker.value;
