@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <title>PanchTattva — World Clock, Panchangam, Jyothishyam, Temples & Sightseeing</title>
+  <title>PanchTattva — World Clock, Panchangam, Jyothishyam & Temples</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Tiro+Telugu&display=swap" rel="stylesheet">
@@ -33,9 +33,7 @@
     }
   </script>
   <link rel="stylesheet" href="./css/styles.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-</head>
+  </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;">
 
   <!-- Top Native App Bar -->
@@ -727,58 +725,7 @@
         <div id="yatraPlannerBody" class="text-xs text-slate-300">Tap "+ Add to Yatra" on any temple card below to compute multi-stop route distance and Google Maps multi-stop navigation.</div>
       </div>
 
-            <!-- REAL INTERACTIVE INDIA MAP (LEAFLET + GOLDEN DOTS) -->
-      <div id="indiaTempleMapCard" class="glass gold-border rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🗺️ KSHETRA BHARAT ATLAS • LIVE MAP</span>
-            <h3 class="text-xs font-bold text-white">Interactive India Temple Map (Tap Any Golden Dot)</h3>
-          </div>
-          <button type="button" onclick="resetIndiaMapZoom()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">Reset India View</button>
-        </div>
-        <div id="indiaLeafletMap" class="w-full h-[380px] sm:h-[450px] rounded-xl overflow-hidden border border-amber-400/30 z-10"></div>
-        <div class="flex items-center justify-between text-[10px] text-slate-300 px-0.5">
-          <span>🟡 Golden Dot = Exact Temple Coordinate (Tap to open transparent detail sub-tab)</span>
-          <span class="text-emerald-300 font-semibold">🟢 Current Origin</span>
-        </div>
-      </div>
-
       <div id="templeListContainer" class="space-y-3.5"></div>
-    </section>
-
-    <!-- TAB 5: SIGHTSEEING -->
-    <section id="tab-sightseeing" class="hidden space-y-3.5">
-      <div class="glass gold-border rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🧭 LOCAL TOURIST & SIGHTSEEING GUIDE</span>
-            <h2 id="sightseeingTabTitle" class="text-base font-bold text-white">Sightseeing Near Your Location</h2>
-          </div>
-          <button type="button" onclick="triggerGps()" class="px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-bold shrink-0">
-            🛰️ Live GPS
-          </button>
-        </div>
-        <div class="grid grid-cols-12 gap-1.5">
-          <select id="sightseeingLocationPreset" onchange="changeUserOriginPreset(this.value)" class="col-span-7 bg-slate-900 border border-emerald-400/35 rounded-xl px-2 py-2 text-xs text-emerald-300 font-semibold">
-            <option value="17.4344|78.5013|Secunderabad / Hyderabad|HYD">📍 Secunderabad / Hyderabad</option>
-            <option value="16.5062|80.6480|Vijayawada|BZA">📍 Vijayawada</option>
-            <option value="17.6868|83.2185|Visakhapatnam|VSKP">📍 Visakhapatnam</option>
-            <option value="13.6288|79.4192|Tirupati|TPTY">📍 Tirupati</option>
-            <option value="12.9716|77.5946|Bengaluru|SBC">📍 Bengaluru</option>
-            <option value="13.0827|80.2707|Chennai|MAS">📍 Chennai</option>
-            <option value="9.9252|78.1198|Madurai|MDU">📍 Madurai</option>
-            <option value="18.5204|73.8567|Pune|PUNE">📍 Pune</option>
-            <option value="25.3176|82.9739|Varanasi|BSB">📍 Varanasi</option>
-            <option value="28.6139|77.2090|New Delhi|NDLS">📍 New Delhi</option>
-          </select>
-          <div class="col-span-5 flex gap-1">
-            <input id="customSightseeingInput" type="text" placeholder="Any city..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-xs text-white" />
-            <button type="button" onclick="setCustomSightseeingCity()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Go</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between gap-2 flex-wrap"><p class="text-xs text-slate-400">📍 Current Location: <strong id="sightseeingOriginLabel" class="text-emerald-300">Secunderabad / Hyderabad</strong></p><span class="origin-live-temp-badge text-[11px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">🌡️ Loading...</span></div>
-      </div>
-      <div id="localSightseeingContainer" class="space-y-3"></div>
     </section>
 
     <!-- TAB 6: FESTIVALS & DETAILED PURANIC STORIES -->
@@ -841,7 +788,7 @@
     <div class="w-full max-w-2xl my-4 rounded-3xl bg-slate-900/55 backdrop-blur-xl border border-amber-400/40 shadow-2xl p-4 sm:p-5 text-white">
       <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/15">
         <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🛕 TEMPLE SUB-TAB • TRANSPARENT VIEW</span>
-        <button id="closeModalBtn" type="button" onclick="closeTempleModal()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold">✕ Back to Map & List</button>
+        <button id="closeModalBtn" type="button" onclick="closeTempleModal()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold">✕ Back to List</button>
       </div>
       <div id="templeModalBody" class="space-y-3.5"></div>
     </div>
@@ -860,9 +807,6 @@
     </button>
     <button type="button" data-tab="temples" onclick="switchTab('temples')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
       <span class="text-base">🛕</span><span id="nav-lbl-temples" class="text-[9px] font-semibold mt-0.5">Temples</span>
-    </button>
-    <button type="button" data-tab="sightseeing" onclick="switchTab('sightseeing')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
-      <span class="text-base">🧭</span><span id="nav-lbl-sightseeing" class="text-[9px] font-semibold mt-0.5">Sightseeing</span>
     </button>
     <button type="button" data-tab="festivals" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
       <span class="text-base">📅</span><span id="nav-lbl-festivals" class="text-[9px] font-semibold mt-0.5">Festivals</span>
