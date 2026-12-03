@@ -4474,6 +4474,54 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (templeId) window.openTempleModal(templeId, 'trains');
     };
 
+    
+    // --- DIRECT IRCTC REDIRECT FOR ANY ORIGIN LOCATION -> TEMPLE DESTINATION ---
+    function buildIrctcSearchContext(t) {
+      const hub = typeof getActiveOriginStationHub === 'function' ? getActiveOriginStationHub() : null;
+      const selTerm = document.getElementById('terminalSelect')?.value || 'ALL';
+      const hubCodes = (hub && Array.isArray(hub.stations) ? hub.stations.map(s => s.code) : []).filter(Boolean);
+      const fromCode = (selTerm && selTerm !== 'ALL') ? selTerm : (hubCodes[0] || userOrigin?.cityCode || 'SC');
+      const toCode = (typeof resolveDestStationCodeForApi === 'function' ? resolveDestStationCodeForApi(t) : (t?.corridor || 'TPTY')) || 'TPTY';
+      const dateIso = typeof getJourneyDateIsoForTrains === 'function'
+        ? getJourneyDateIsoForTrains()
+        : (document.getElementById('datePicker')?.value || new Date().toISOString().slice(0, 10));
+      const [yyyy, mm, dd] = dateIso.split('-');
+      const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : dateIso;
+      const ddmmyyyySlash = (yyyy && mm && dd) ? `${dd}/${mm}/${yyyy}` : dateIso;
+
+      // Primary IRCTC NGeT portal + route summary query params for convenience
+      const irctcUrl = `https://www.irctc.co.in/nget/train-search?from=${encodeURIComponent(fromCode)}&to=${encodeURIComponent(toCode)}&date=${encodeURIComponent(ddmmyyyy)}`;
+      const originLabel = (hub && selTerm === 'ALL' && hub.stations?.length)
+        ? `${userOrigin?.name || hub.label} (${hubCodes.join(', ')})`
+        : `${userOrigin?.name || fromCode} (${fromCode})`;
+      const destLabel = t?.travelGuide?.alightStation ? `${t.name} — ${t.travelGuide.alightStation}` : `${t?.name || toCode} (${toCode})`;
+
+      return { fromCode, hubCodes, toCode, dateIso, ddmmyyyy, ddmmyyyySlash, irctcUrl, originLabel, destLabel };
+    }
+
+    window.redirectToIrctcForTemple = (templeId, event) => {
+      if (event) event.stopPropagation();
+      const t = (BASE_TEMPLES || []).find(item => item.id === templeId);
+      if (!t) {
+        window.open('https://www.irctc.co.in/nget/train-search', '_blank', 'noopener');
+        return;
+      }
+      const ctx = buildIrctcSearchContext(t);
+      try {
+        localStorage.setItem('panchtattva_last_irctc_search', JSON.stringify({
+          templeId: t.id,
+          templeName: t.name,
+          from: ctx.fromCode,
+          fromCandidates: ctx.hubCodes,
+          to: ctx.toCode,
+          date: ctx.dateIso,
+          ddmmyyyy: ctx.ddmmyyyy,
+          ts: Date.now()
+        }));
+      } catch (e) {}
+      window.open(ctx.irctcUrl, '_blank', 'noopener');
+    };
+
     function getTrainsForTemple(t, terminalFilter) {
       return getTrainsForTempleSync(t, terminalFilter);
     }
@@ -4853,8 +4901,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                 <button type="button" onclick="openTempleModal('${t.id}', 'details')" class="py-2 px-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-[11px]">
                   📜 History & Info
                 </button>
-                <button type="button" onclick="openTempleModal('${t.id}', 'trains')" class="py-2 px-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-[11px]">
-                  🚆 Trains (${trains.length})
+                <button type="button" onclick="redirectToIrctcForTemple('${t.id}', event)" class="py-2 px-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-[11px]">
+                  🚆 IRCTC Trains (${resolveDestStationCodeForApi(t)}) ↗
                 </button>
                 <button type="button" onclick="openTempleModal('${t.id}', 'buses')" class="py-2 px-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-bold text-[11px]">
                   🚌 State RTC / AbhiBus
@@ -4952,21 +5000,31 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const trainModeBadge = isLiveTrains
         ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold" title="Fetched live from configured railway API">⚡ Live API</span>'
         : '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-semibold" title="Status indicator: Using built-in offline corridor timetable">📋 Offline Timetable</span>';
+      const irctcCtx = buildIrctcSearchContext(t);
       const trainsHtml = `
-        <div class="space-y-2.5 text-xs">
-          <div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-400/30 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <label for="modalTrainDateInput" class="text-[11px] font-bold text-amber-300">📅 Travel Date:</label>
-              <input id="modalTrainDateInput" type="date" value="${curTrainDateIso}" onchange="onModalTrainDateChange(this.value, '${t.id}')" class="bg-slate-950 border border-amber-400/40 rounded-lg px-2 py-1 text-[11px] text-amber-200 font-mono" />
-              <span class="text-[10px] text-slate-300 font-mono">(${curDayLabel})</span>
+        <div class="space-y-3 text-xs">
+          <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/35 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🚆 DIRECT IRCTC TRAIN SEARCH</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">${irctcCtx.fromCode} ➔ ${irctcCtx.toCode}</span>
             </div>
-            <button type="button" onclick="toggleShowAllTrainDays('${t.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${showAllDays ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-white/10 text-amber-200 border-white/15'}">
-              ${showAllDays ? '✓ Showing All Weekdays' : 'Show All Weekdays'}
-            </button>
-          </div>
-          <div class="flex items-center justify-between gap-2 px-1">
-            <span class="text-[10px] font-mono text-slate-400">From: <strong class="text-sky-300">${stationNamesStr}</strong> ➔ <strong class="text-amber-300">${t.travelGuide.alightStation}</strong></span>
-            ${trainModeBadge}
+            <div class="p-2.5 rounded-xl bg-slate-950/75 border border-white/10 space-y-1 font-mono text-[11px]">
+              <div class="text-slate-300">From (Selected Location): <strong class="text-sky-300">${irctcCtx.originLabel}</strong></div>
+              <div class="text-slate-300">To (Temple / Alight): <strong class="text-amber-300">${irctcCtx.destLabel}</strong></div>
+              <div class="text-slate-300">Journey Date: <strong class="text-emerald-300">${irctcCtx.dateIso}</strong> <span class="text-slate-400">(${irctcCtx.ddmmyyyySlash})</span></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <label for="modalTrainDateInput" class="text-[11px] font-bold text-amber-200">📅 Date:</label>
+                <input id="modalTrainDateInput" type="date" value="${irctcCtx.dateIso}" onchange="onModalTrainDateChange(this.value, '${t.id}')" class="bg-slate-950 border border-amber-400/40 rounded-lg px-2 py-1 text-[11px] text-amber-200 font-mono" />
+              </div>
+              <button type="button" onclick="redirectToIrctcForTemple('${t.id}', event)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-xs shadow">
+                🎫 Search & Book on IRCTC ↗
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400 leading-snug">
+              Opens IRCTC with your selected source station (<strong>${irctcCtx.fromCode}</strong>), destination (<strong>${irctcCtx.toCode}</strong>), and date (<strong>${irctcCtx.ddmmyyyySlash}</strong>) context so you can view all live trains and seat availability directly on IRCTC.
+            </p>
           </div>
           <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30 space-y-2">
             <div>
@@ -4974,7 +5032,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="text-slate-200 mt-0.5 leading-relaxed">${reachStationsGuide}</div>
             </div>
             <div class="pt-1.5 border-t border-white/10">
-              <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">2. Boarding & Departure Stations</div>
+              <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">2. Boarding & Alighting Stations</div>
               <div class="text-slate-200 mt-0.5 leading-relaxed">Board at <strong>${stationNamesStr}</strong> (${t.travelGuide.directStatus}).</div>
             </div>
             <div class="pt-1.5 border-t border-white/10">
@@ -4982,35 +5040,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="text-slate-200 mt-0.5 leading-relaxed">${onwardToTempleGuide}</div>
             </div>
           </div>
-          ${displayTrains.length ? displayTrains.map(tr => `
-            <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div class="flex justify-between font-bold gap-2">
-                <span class="text-sky-300">${tr.no} ${tr.name}</span>
-                <span class="text-emerald-300 shrink-0">${tr.days}</span>
-              </div>
-              <div class="font-mono text-[11px] text-amber-200">Board: ${tr.origin} • Dep: ${tr.dep} ➔ ${t.travelGuide.alightStation} (${tr.arr}, ${tr.dur})</div>
-              <div class="text-[10px] text-slate-300">Classes: ${tr.classes} • Onward: ${t.lastMile}</div>
-            </div>
-          `).join('') : `
-            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-relaxed">
-              No trains scheduled on <strong>${curDayLabel}</strong> for <strong>${userOrigin.name} (${stationNamesStr})</strong> ➔ <strong>${t.travelGuide.alightStation}</strong>. Tap <strong>Show All Weekdays</strong> above or pick another travel date.
-            </div>
-          `}
           <a href="${mapsDrive}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Open Google Maps Route</a>
         </div>
-      `;      const modalTabs = isLocalCityTemple ? `
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950 border border-white/10 text-[11px] font-bold">
-          <button type="button" onclick="openTempleModal('${t.id}', 'details')" class="py-2 rounded-lg ${activeFocus==='details'?'bg-amber-500 text-slate-950':'text-slate-300'}">📜 Details</button>
-          <button type="button" onclick="openTempleModal('${t.id}', 'citytransit')" class="py-2 rounded-lg ${activeFocus==='citytransit'?'bg-cyan-500 text-slate-950':'text-cyan-300'}">🚇 Local City Transit</button>
-        </div>
-      ` : `
-        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-950 border border-white/10 text-[11px] font-bold">
-          <button type="button" onclick="openTempleModal('${t.id}', 'details')" class="py-2 rounded-lg ${activeFocus==='details'?'bg-amber-500 text-slate-950':'text-slate-300'}">📜 Details</button>
-          <button type="button" onclick="openTempleModal('${t.id}', 'trains')" class="py-2 rounded-lg ${activeFocus==='trains'?'bg-sky-500 text-slate-950':'text-sky-300'}">🚆 Trains (${displayTrains.length})</button>
-          <button type="button" onclick="openTempleModal('${t.id}', 'buses')" class="py-2 rounded-lg ${activeFocus==='buses'?'bg-purple-500 text-white':'text-purple-300'}">🚌 Buses (${buses.length})</button>
-        </div>
       `;
-
       document.getElementById('templeModalBody').innerHTML = `
         <div class="pr-8">
           <div class="flex items-center gap-1.5 flex-wrap"><span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">${t.state} • ~${distKm} km</span><span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span></div>
