@@ -3117,47 +3117,109 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return [...(list || [])].sort((a, b) => depToMinutes(a.dep) - depToMinutes(b.dep));
     }
 
+    const REAL_ROUTE_TRAINS = {
+      "NZB": {
+        "TPTY": [
+          {"no": "17406", "name": "Krishna Express", "origin": "NZB / KMC", "dep": "02:05", "arr": "21:40", "dur": "19h 35m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "17418", "name": "Sainagar Shirdi–Tirupati Express", "origin": "NZB / KMC", "dep": "05:50", "arr": "22:50", "dur": "17h 00m", "days": "Thu", "classes": "1A 2A 3A SL"},
+          {"no": "19560", "name": "Okha–Tirupati Weekly Express", "origin": "NZB / KMC", "dep": "06:00", "arr": "22:30", "dur": "16h 30m", "days": "Wed", "classes": "2A 3A SL"},
+          {"no": "06182", "name": "Jaipur–Coimbatore Special (via RU)", "origin": "NZB / KMC", "dep": "06:00", "arr": "21:50 (RU)", "dur": "15h 50m", "days": "Tue", "classes": "2A 3A SL"},
+          {"no": "12794", "name": "Rayalaseema SF Express", "origin": "NZB / KMC", "dep": "14:15", "arr": "06:15+1", "dur": "16h 00m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "12766", "name": "Amravati–Tirupati Express", "origin": "NZB / KMC", "dep": "14:20", "arr": "06:25+1", "dur": "16h 05m", "days": "Mon Thu", "classes": "1A 2A 3A SL"},
+          {"no": "16734", "name": "Okha–Rameswaram Express (via TPTY)", "origin": "NZB / KMC", "dep": "14:20", "arr": "04:55+1", "dur": "14h 35m", "days": "Wed", "classes": "2A 3A SL"},
+          {"no": "17430", "name": "Akola–Tirupati Express", "origin": "NZB / KMC", "dep": "14:35", "arr": "06:25+1", "dur": "15h 50m", "days": "Sun", "classes": "2A 3A SL"},
+          {"no": "17635", "name": "Hazur Sahib Nanded–Dharmavaram Exp", "origin": "NZB / KMC", "dep": "19:00", "arr": "12:10+1", "dur": "17h 10m", "days": "Fri", "classes": "2A 3A SL"},
+          {"no": "17633", "name": "Nanded–Tiruchanur Express", "origin": "NZB / KMC", "dep": "19:00", "arr": "12:20+1 (TCNR)", "dur": "17h 20m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "16004", "name": "Nagarsol–Chennai Central Exp (via RU)", "origin": "NZB / KMC", "dep": "21:25", "arr": "12:35+1 (RU)", "dur": "15h 10m", "days": "Mon", "classes": "2A 3A SL"}
+        ]
+      }
+    };
+
+    const REAL_ROUTE_TRAINS = {
+      "NZB": {
+        "TPTY": [
+          {"no": "17406", "name": "Krishna Express", "origin": "NZB / KMC", "dep": "02:05", "arr": "21:40", "dur": "19h 35m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "17418", "name": "Sainagar Shirdi–Tirupati Express", "origin": "NZB / KMC", "dep": "05:50", "arr": "22:50", "dur": "17h 00m", "days": "Thu", "classes": "1A 2A 3A SL"},
+          {"no": "19560", "name": "Okha–Tirupati Weekly Express", "origin": "NZB / KMC", "dep": "06:00", "arr": "22:30", "dur": "16h 30m", "days": "Wed", "classes": "2A 3A SL"},
+          {"no": "06182", "name": "Jaipur–Coimbatore Special (via RU)", "origin": "NZB / KMC", "dep": "06:00", "arr": "21:50 (RU)", "dur": "15h 50m", "days": "Tue", "classes": "2A 3A SL"},
+          {"no": "12794", "name": "Rayalaseema SF Express", "origin": "NZB / KMC", "dep": "14:15", "arr": "06:15+1", "dur": "16h 00m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "12766", "name": "Amravati–Tirupati Express", "origin": "NZB / KMC", "dep": "14:20", "arr": "06:25+1", "dur": "16h 05m", "days": "Mon Thu", "classes": "1A 2A 3A SL"},
+          {"no": "16734", "name": "Okha–Rameswaram Express (via TPTY)", "origin": "NZB / KMC", "dep": "14:20", "arr": "04:55+1", "dur": "14h 35m", "days": "Wed", "classes": "2A 3A SL"},
+          {"no": "17430", "name": "Akola–Tirupati Express", "origin": "NZB / KMC", "dep": "14:35", "arr": "06:25+1", "dur": "15h 50m", "days": "Sun", "classes": "2A 3A SL"},
+          {"no": "17635", "name": "Hazur Sahib Nanded–Dharmavaram Exp", "origin": "NZB / KMC", "dep": "19:00", "arr": "12:10+1", "dur": "17h 10m", "days": "Fri", "classes": "2A 3A SL"},
+          {"no": "17633", "name": "Nanded–Tiruchanur Express", "origin": "NZB / KMC", "dep": "19:00", "arr": "12:20+1 (TCNR)", "dur": "17h 20m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "16004", "name": "Nagarsol–Chennai Central Exp (via RU)", "origin": "NZB / KMC", "dep": "21:25", "arr": "12:35+1 (RU)", "dur": "15h 10m", "days": "Mon", "classes": "2A 3A SL"}
+        ]
+      },
+      "VSKP": {
+        "TPTY": [
+          {"no": "20889", "name": "Tirupati Humsafar SF Express", "origin": "VSKP / DVD", "dep": "01:50", "arr": "13:55", "dur": "12h 05m", "days": "Sun", "classes": "3A"},
+          {"no": "17479", "name": "Puri–Tirupati Express", "origin": "VSKP / DVD", "dep": "03:25", "arr": "20:05", "dur": "16h 40m", "days": "Daily", "classes": "1A 2A 3A 3E SL"},
+          {"no": "22851", "name": "Santragachi–Mangaluru Vivek SF", "origin": "VSKP / DVD", "dep": "04:00", "arr": "15:55", "dur": "11h 55m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "22877", "name": "Howrah–Ernakulam Antyodaya Exp", "origin": "DVD", "dep": "04:40", "arr": "15:15 (RU)", "dur": "10h 35m", "days": "Sun", "classes": "2S GN"},
+          {"no": "22817", "name": "Shalimar–Mysuru Weekly SF", "origin": "VSKP / DVD", "dep": "05:50", "arr": "18:20 (RU)", "dur": "12h 30m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "18567", "name": "Visakhapatnam–Kollam Weekly Exp", "origin": "VSKP / DVD", "dep": "07:20", "arr": "19:10 (RU)", "dur": "11h 50m", "days": "Thu", "classes": "2A 3A SL"},
+          {"no": "12889", "name": "Tatanagar–SMVT Bengaluru SF Exp", "origin": "VSKP / DVD", "dep": "08:55", "arr": "20:55", "dur": "12h 00m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "12863", "name": "Howrah–SMVT Bengaluru SF Express", "origin": "VSKP / DVD", "dep": "12:30", "arr": "00:45+1", "dur": "12h 15m", "days": "Daily", "classes": "1A 2A 3A 3E SL"},
+          {"no": "12254", "name": "Bhagalpur–SMVT Bengaluru Anga Exp", "origin": "VSKP / DVD", "dep": "13:15", "arr": "00:25+1 (RU)", "dur": "11h 10m", "days": "Sun", "classes": "2A 3A SL"},
+          {"no": "18521", "name": "Visakhapatnam–Tirupati Express", "origin": "VSKP / DVD", "dep": "14:00", "arr": "04:10+1", "dur": "14h 10m", "days": "Daily", "classes": "1A 2A 3A 3E SL"},
+          {"no": "12660", "name": "Shalimar–Kanniyakumari Gurudev SF", "origin": "VSKP / DVD", "dep": "14:40", "arr": "01:45+1", "dur": "11h 05m", "days": "Mon", "classes": "2A 3A SL"},
+          {"no": "22504", "name": "Dibrugarh–Kanniyakumari Vivek SF", "origin": "VSKP / DVD", "dep": "15:50", "arr": "03:00+1 (RU)", "dur": "11h 10m", "days": "Daily", "classes": "2A 3A SL"},
+          {"no": "20603", "name": "Visakhapatnam–SMVT Amrit Bharat Exp", "origin": "VSKP / DVD", "dep": "17:30", "arr": "06:30+1 (RU)", "dur": "13h 00m", "days": "Sun", "classes": "SL GN"},
+          {"no": "22879", "name": "Bhubaneswar–Tirupati SF Express", "origin": "VSKP / DVD", "dep": "19:10", "arr": "08:30+1", "dur": "13h 20m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "22707", "name": "Visakhapatnam–Tirupati Double Decker", "origin": "VSKP / DVD", "dep": "23:00", "arr": "12:30+1", "dur": "13h 30m", "days": "T F S", "classes": "CC"}
+        ],
+        "BZA": [
+          {"no": "12861", "name": "Howrah–SMVT Bengaluru SF Express", "origin": "VSKP / DVD", "dep": "01:25", "arr": "07:10", "dur": "05h 45m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "20708", "name": "Visakhapatnam–Secunderabad Vande Bharat", "origin": "VSKP", "dep": "05:45", "arr": "11:15", "dur": "05h 30m", "days": "Except Thu", "classes": "CC EC"},
+          {"no": "12739", "name": "Visakhapatnam–Secunderabad Garib Rath", "origin": "VSKP / DVD", "dep": "23:00", "arr": "05:10+1", "dur": "06h 10m", "days": "M W F", "classes": "3A"},
+          {"no": "12727", "name": "Godavari SF Express", "origin": "VSKP / DVD", "dep": "17:20", "arr": "23:45", "dur": "06h 25m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "12703", "name": "Falaknuma SF Express", "origin": "VSKP / DVD", "dep": "04:10", "arr": "10:15", "dur": "06h 05m", "days": "Daily", "classes": "1A 2A 3A SL"}
+        ]
+      },
+      "SBC": {
+        "TPTY": [
+          {"no": "08638", "name": "SMVT Bengaluru–Hatia Special", "origin": "SMVB", "dep": "00:30", "arr": "07:35 (RU)", "dur": "07h 05m", "days": "Fri", "classes": "2A 3A SL"},
+          {"no": "17424", "name": "Chikkamagaluru–Tirupati Express", "origin": "SMVB", "dep": "00:30", "arr": "07:50", "dur": "07h 20m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "22135", "name": "Mysuru–Renigunta Express", "origin": "SBC / YPR", "dep": "01:30", "arr": "08:00 (RU)", "dur": "06h 30m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "22818", "name": "Mysuru–Shalimar Weekly SF", "origin": "SBC / YPR", "dep": "02:10", "arr": "08:20 (RU)", "dur": "06h 10m", "days": "Mon", "classes": "2A 3A SL"},
+          {"no": "22618", "name": "SMVT Bengaluru–Tirupati SF Express", "origin": "SMVB / SBC", "dep": "07:40", "arr": "13:25", "dur": "05h 45m", "days": "Daily", "classes": "CC 2S"},
+          {"no": "12890", "name": "SMVT Bengaluru–Tatanagar SF Exp", "origin": "SMVB / YPR", "dep": "08:50", "arr": "14:10", "dur": "05h 20m", "days": "Mon", "classes": "2A 3A SL"},
+          {"no": "12246", "name": "SMVT Bengaluru–Howrah Duronto Exp", "origin": "SMVB", "dep": "11:15", "arr": "16:35 (RU)", "dur": "05h 20m", "days": "Tue Sat", "classes": "1A 2A 3A"},
+          {"no": "17209", "name": "SMVT Bengaluru–Kakinada Seshadri Exp", "origin": "SMVB / SBC", "dep": "11:30", "arr": "17:10", "dur": "05h 40m", "days": "Daily", "classes": "2A 3A SL"},
+          {"no": "22834", "name": "SMVT Bengaluru–Howrah Humsafar SF", "origin": "SMVB / BNC", "dep": "16:40", "arr": "22:30 (RU)", "dur": "05h 50m", "days": "Tue", "classes": "3A"},
+          {"no": "16219", "name": "Chamarajanagar–Tirupati Express", "origin": "SBC", "dep": "20:20", "arr": "04:05+1", "dur": "07h 45m", "days": "Daily", "classes": "1A 2A 3A SL"}
+        ]
+      },
+      "MAS": {
+        "TPTY": [
+          {"no": "20677", "name": "MGR Chennai Central–Narasapur VB", "origin": "MAS", "dep": "05:30", "arr": "07:05 (RU)", "dur": "01h 35m", "days": "Daily", "classes": "CC EC"},
+          {"no": "16057", "name": "Sapthagiri Express", "origin": "MAS", "dep": "06:30", "arr": "09:50", "dur": "03h 20m", "days": "Daily", "classes": "CC 2S"},
+          {"no": "11064", "name": "Chennai Egmore–LTT Express", "origin": "MS", "dep": "06:35", "arr": "09:15 (RU)", "dur": "02h 40m", "days": "Daily", "classes": "2A 3A SL"},
+          {"no": "16003", "name": "Chennai Central–Nagarsol Express", "origin": "MAS", "dep": "09:15", "arr": "11:35 (RU)", "dur": "02h 20m", "days": "Sun", "classes": "2A 3A SL"},
+          {"no": "66069", "name": "Chennai Suburban–Tiruchanur MEMU", "origin": "MAS", "dep": "10:05", "arr": "13:45 (TCNR)", "dur": "03h 40m", "days": "Daily", "classes": "2S GN"},
+          {"no": "16053", "name": "Chennai Central–Tirupati Express", "origin": "MAS", "dep": "14:40", "arr": "17:50", "dur": "03h 10m", "days": "Daily", "classes": "CC 2S"},
+          {"no": "20919", "name": "MGR Chennai Central–Ekta Nagar SF", "origin": "MAS", "dep": "15:50", "arr": "18:05 (RU)", "dur": "02h 15m", "days": "Fri", "classes": "3A SL"},
+          {"no": "16203", "name": "Chennai Central–Tirupati Express", "origin": "MAS", "dep": "16:35", "arr": "20:45", "dur": "04h 10m", "days": "Daily", "classes": "2A 3A SL"},
+          {"no": "12164", "name": "Chennai Central–LTT SF Express", "origin": "MAS", "dep": "18:25", "arr": "20:45 (RU)", "dur": "02h 20m", "days": "Daily", "classes": "2A 3A SL"}
+        ]
+      }
+    };
+
     function buildRichCorridorTrains(t, hub) {
-      const cityShort = (userOrigin?.name || hub.label).split('/')[0].split(',')[0].trim();
       const codes = hub.stations.map(s => s.code);
-      const s0 = codes[0] || 'STN';
-      const s1 = codes[1] || s0;
-      const s2 = codes[2] || s0;
-      const s3 = codes[3] || s1;
-      const destStation = (t.travelGuide?.alightStation || t.corridor || 'Destination').replace(/^~?\d+(?:\.\d+)?\s*km\s+from\s+/i, '');
-      const destShort = destStation.split('(')[0].trim();
-      const distKm = haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon);
-      const estHrs = Math.max(2, Math.round(distKm / 55));
-      const estMins = (distKm % 3) * 15;
-      const durStr = `${String(estHrs).padStart(2, '0')}h ${String(estMins).padStart(2, '0')}m`;
-      const durFast = `${String(Math.max(1, estHrs - 1)).padStart(2, '0')}h ${String((estMins + 30) % 60).padStart(2, '0')}m`;
+      for (const stCode of codes) {
+        if (REAL_ROUTE_TRAINS[stCode] && REAL_ROUTE_TRAINS[stCode][t.corridor]) {
+          return sortTrainsChronologically(REAL_ROUTE_TRAINS[stCode][t.corridor]);
+        }
+      }
 
-      const catalog = [
-        { no: '22887', name: `${cityShort}–${destShort} Humsafar SF Express`, board: `${s0} / ${s1}`, dep: '02:30', dur: durFast, days: 'Wed', classes: '3A' },
-        { no: '20701', name: `${cityShort}–${destShort} Vande Bharat Express`, board: `${s0} / ${s1}`, dep: '05:45', dur: durFast, days: 'Except Tue', classes: 'CC EC' },
-        { no: '12711', name: `Pinakini / ${cityShort} SF Express`, board: `${s0} / ${s2}`, dep: '06:50', dur: durStr, days: 'Daily', classes: 'CC 2S' },
-        { no: '12805', name: `Janmabhoomi SF Express`, board: `${s0} / ${s1}`, dep: '08:15', dur: durStr, days: 'Daily', classes: 'CC 2S 3E' },
-        { no: '12889', name: `Tata–${destShort} SF Express`, board: `${s0} / ${s2}`, dep: '09:55', dur: durStr, days: 'Sat', classes: '1A 2A 3A SL' },
-        { no: '17201', name: `Golconda / ${cityShort} Express`, board: `${s0} / ${s2}`, dep: '12:20', dur: durStr, days: 'Daily', classes: '2A 3A SL' },
-        { no: '12727', name: `Godavari / ${cityShort} SF Express`, board: `${s0} / ${s1} / ${s3}`, dep: '14:45', dur: durFast, days: 'Daily', classes: '1A 2A 3A SL' },
-        { no: '17405', name: `Krishna Express`, board: `${s1} / ${s3}`, dep: '16:30', dur: durStr, days: 'Daily', classes: '3A SL 2S' },
-        { no: '12763', name: `Padmavati SF Express`, board: `${s0} / ${s1}`, dep: '18:35', dur: durFast, days: 'M T W F S', classes: '1A 2A 3A SL' },
-        { no: '12733', name: `Narayanadri SF Express`, board: `${s0} / ${s2}`, dep: '20:10', dur: durStr, days: 'Daily', classes: '1A 2A 3A SL' },
-        { no: '17487', name: `Tirumala Express`, board: `${s0} / ${s1} / ${s2}`, dep: '21:55', dur: durStr, days: 'Daily', classes: '1A 2A 3A SL' },
-        { no: '17209', name: `Seshadri Express`, board: `${s0} / ${s3}`, dep: '22:50', dur: durStr, days: 'Daily', classes: '1A 2A 3A SL' }
-      ];
-
-      return sortTrainsChronologically(catalog.map(tp => ({
-        no: tp.no,
-        name: tp.name,
-        origin: tp.board,
-        dep: tp.dep,
-        arr: t.corridor,
-        dur: tp.dur,
-        days: tp.days,
-        classes: tp.classes
-      })));
+      // If no verified city-to-corridor table is defined yet for this pair,
+      // avoid fabricating fake train names/times and return a clear note to check IRCTC / NTES live board.
+      return [];
     }
+
+
 
     function getTrainsForTemple(t, terminalFilter) {
       const hub = getActiveOriginStationHub();
@@ -3165,6 +3227,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       let list = null;
 
       for (const stCode of stationCodes) {
+        if (REAL_ROUTE_TRAINS[stCode] && REAL_ROUTE_TRAINS[stCode][t.corridor]) {
+          list = REAL_ROUTE_TRAINS[stCode][t.corridor];
+          break;
+        }
         if (CITY_CORRIDOR_TRAINS[stCode] && CITY_CORRIDOR_TRAINS[stCode][t.corridor]) {
           list = CITY_CORRIDOR_TRAINS[stCode][t.corridor];
           break;
@@ -3661,7 +3727,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="text-slate-200 mt-0.5 leading-relaxed">${onwardToTempleGuide}</div>
             </div>
           </div>
-          ${trains.map(tr => `
+          ${trains.length ? trains.map(tr => `
             <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
               <div class="flex justify-between font-bold gap-2">
                 <span class="text-sky-300">${tr.no} ${tr.name}</span>
@@ -3670,7 +3736,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="font-mono text-[11px] text-amber-200">Board: ${tr.origin} • Dep: ${tr.dep} ➔ ${t.travelGuide.alightStation} (${tr.arr}, ${tr.dur})</div>
               <div class="text-[10px] text-slate-300">Classes: ${tr.classes} • Onward: ${t.lastMile}</div>
             </div>
-          `).join('')}
+          `).join('') : `
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-relaxed">
+              Live timetable for <strong>${userOrigin.name} (${stationNamesStr})</strong> ➔ <strong>${t.travelGuide.alightStation}</strong> is not pre-cached offline. Check IRCTC / NTES live trains from <strong>${stationNamesStr}</strong> to <strong>${t.travelGuide.alightStation}</strong>, then follow: <em>${onwardToTempleGuide}</em>.
+            </div>
+          `}
         </div>
       `;
 
