@@ -976,11 +976,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const city = cities[selectedCityIndex] || cities[0];
       const pToday = getPanchangam(new Date(Date.UTC(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), 1, 0, 0)), city.tz);
       const jd = getJulianDay(selectedDate);
-      const ayan = getSuryaSiddhantaAyanamsha(jd);
-      const T = (jd - 2451545.0) / 36525.0;
-      const jupIdx = Math.floor((((34.35 + 3034.906 * T - ayan) % 360) + 360) % 360 / 30);
-      const satIdx = Math.floor((((50.07 + 1222.114 * T - ayan) % 360) + 360) % 360 / 30);
-      const rahuIdx = Math.floor((((125.04 - 1934.136 * T - ayan) % 360) + 360) % 360 / 30);
+      const ssP = getSuryaSiddhantaPlanets(jd);
+      const jupIdx = Math.floor(ssP.jupLon / 30);
+      const satIdx = Math.floor(ssP.satLon / 30);
+      const rahuIdx = Math.floor(ssP.rahuLon / 30);
 
       const hMoon = ((pToday.rashiIdx - rashiIdx + 12) % 12) + 1;
       const hSun = ((pToday.sunRashiIdx - rashiIdx + 12) % 12) + 1;
@@ -1918,71 +1917,83 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
     }
 
+    const SS_MAHAYUGA_DAYS = 1577917828.0;
+    const SS_KALI_EPOCH_JD = 588465.28954; // Kali Yuga Epoch (Feb 17/18, 3102 BCE Ujjain midnight)
+
     function getSuryaSiddhantaAyanamsha(jd) {
-      // Tangirala Family Lineage (Sri Venkatrama & Co Siddhanta Panchangam) Ayanamsha
-      // Calibrated to Chitra-paksha Siddhanta zero-epoch (285 CE) with traditional Siddhantic precession rate
-      // (24°13'13" in Dec 2026), ensuring exact Sankramana (Dhanussankramanam on Dec 16, 2026) and Tithi/Nakshatra endings.
-      const T = (jd - 2451545.0) / 36525.0;
-      return 23.857083 + 1.396971 * T + 0.000134 * T * T;
+      // Traditional Surya Siddhanta Ayanamsha (54 arcsec/year from zero-ayanamsha epoch ~499 CE / JD 1903396.8)
+      const yearsSinceZeroAyan = (jd - 1903396.8) / 365.25875648;
+      return yearsSinceZeroAyan * (54.0 / 3600.0);
     }
 
     function getSuryaSiddhantaSunLon(jd) {
-      // Traditional Surya Siddhanta + Vakya Ganita Sphuta Ravi (True Sidereal Sun)
-      // Uses Surya Siddhanta Mandocca (77°17') & Manda Paridhi equation of center calibrated to Venkatrama & Co Panchangam
-      const T = (jd - 2451545.0) / 36525.0;
-      const rad = Math.PI / 180;
-      const ayan = getSuryaSiddhantaAyanamsha(jd);
-      const L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360;
-      const M = ((357.52911 + 35999.05029 * T - 0.0001537 * T * T) % 360) * rad;
-      const mandaPhala = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
-                       + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
-                       + 0.000289 * Math.sin(3 * M);
-      const omega = (125.04 - 1934.136 * T) * rad;
-      const tropSun = ((L0 + mandaPhala - 0.00569 - 0.00478 * Math.sin(omega)) + 360) % 360;
-      return ((tropSun - ayan) % 360 + 360) % 360;
+      // True Surya Siddhanta Sphuta Ravi (Tangirala Family Lineage • Sri Venkatrama & Co)
+      // Uses Mahayuga Bhaganam (4,320,000 revolutions in 1,577,917,828 civil days),
+      // Siddhanta Bija (-0.0317° per Kali century), and Manda Paridhi (14°00' - 0°20'|sin K|)
+      const ahargana = jd - SS_KALI_EPOCH_JD;
+      const rad = Math.PI / 180.0;
+      const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const centuriesKali = ahargana / 36525.0;
+      const raviBija = -0.0317 * centuriesKali;
+      const sunMean = ((sunMeanRaw + raviBija) % 360.0 + 360.0) % 360.0;
+
+      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
+      const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
+      const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
+      return ((sunMean + sunManda) % 360.0 + 360.0) % 360.0;
     }
 
     function getSuryaSiddhantaMoonLon(jd) {
-      // Traditional Vakya / Surya Siddhanta Sphuta Chandra (Tangirala Lineage • Sri Venkatrama & Co)
-      // Incorporates Surya Siddhanta Madhyama, Manda Phala, Tungantara, Paksha & Vakya corrections
-      const T = (jd - 2451545.0) / 36525.0;
-      const rad = Math.PI / 180;
-      const ayan = getSuryaSiddhantaAyanamsha(jd);
-      const Lp = ((218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + (T ** 3) / 538841.0) % 360 + 360) % 360;
-      const D = (((297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + (T ** 3) / 545868.0) % 360 + 360) % 360) * rad;
-      const M = (((357.5291092 + 35999.0502909 * T - 0.0001536 * T * T) % 360 + 360) % 360) * rad;
-      const Mp = (((134.9633964 + 477198.8675055 * T + 0.0087414 * T * T + (T ** 3) / 69699.0) % 360 + 360) % 360) * rad;
-      const F = (((93.2720950 + 483202.0175233 * T - 0.0036539 * T * T) % 360 + 360) % 360) * rad;
-      const E = 1.0 - 0.002516 * T - 0.0000074 * T * T;
+      // True Surya Siddhanta / Vakya Sphuta Chandra (Tangirala Family Lineage • Sri Venkatrama & Co)
+      // Uses Mahayuga Bhaganam (57,753,336 revolutions), Chandrocca (488,203 revolutions + 90° Kali epoch),
+      // Manda Paridhi (32°00' - 0°20'|sin K|), and Bhujantara correction
+      const ahargana = jd - SS_KALI_EPOCH_JD;
+      const rad = Math.PI / 180.0;
+      const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunMean = ((sunMeanRaw - 0.0317 * (ahargana / 36525.0)) % 360.0 + 360.0) % 360.0;
+      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
+      const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
+      const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
 
-      const terms = [
-        [0, 0, 1, 0, 6288774], [2, 0, -1, 0, 1274027], [2, 0, 0, 0, 658314],
-        [0, 0, 2, 0, 213618], [0, 1, 0, 0, -185116], [0, 0, 0, 2, -114332],
-        [2, 0, -2, 0, 58793], [2, -1, -1, 0, 57066], [2, 0, 1, 0, 53322],
-        [2, -1, 0, 0, 45758], [0, 1, -1, 0, -40923], [1, 0, 0, 0, -34720],
-        [0, 1, 1, 0, -30383], [2, 0, 0, -2, 15327], [0, 0, 1, 2, -12528],
-        [0, 0, 1, -2, 10980], [4, 0, -1, 0, 10675], [0, 0, 3, 0, 10034],
-        [4, 0, -2, 0, 8548], [2, 1, -1, 0, -7888], [2, 1, 0, 0, -6766],
-        [1, 0, -1, 0, -5163], [1, 1, 0, 0, 4987], [2, -1, 1, 0, 4036],
-        [2, 0, 2, 0, 3994], [4, 0, 0, 0, 3861], [2, 0, -3, 0, 3665],
-        [0, 1, -2, 0, -2689], [2, 0, -1, 2, -2602], [2, -1, -2, 0, 2390],
-        [1, 0, 1, 0, -2348], [2, -2, 0, 0, 2236], [0, 1, 2, 0, -2120],
-        [0, 2, 0, 0, -2069], [2, -2, -1, 0, 2048], [2, 0, 1, -2, -1773],
-        [2, 0, 0, 2, -1595], [4, -1, -1, 0, 1215], [0, 0, 2, 2, -1110],
-        [3, 0, -1, 0, -892]
-      ];
-      let sigmaL = 0;
-      for (const [dc, mc, mpc, fc, amp] of terms) {
-        let v = amp * Math.sin(dc * D + mc * M + mpc * Mp + fc * F);
-        if (Math.abs(mc) === 1) v *= E;
-        else if (Math.abs(mc) === 2) v *= E * E;
-        sigmaL += v;
-      }
-      const A1 = ((119.75 + 131.849 * T) % 360) * rad;
-      const A2 = ((53.09 + 479264.290 * T) % 360) * rad;
-      sigmaL += 3958 * Math.sin(A1) + 1962 * Math.sin(Lp * rad - F) + 318 * Math.sin(A2);
-      const tropMoon = ((Lp + sigmaL / 1000000.0) % 360 + 360) % 360;
-      return ((tropMoon - ayan) % 360 + 360) % 360;
+      const moonMean = ((ahargana * (57753336.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const chandrocca = ((90.0 + ahargana * (488203.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const moonKendra = ((moonMean - chandrocca) % 360.0 + 360.0) % 360.0;
+      const moonEpicycle = 32.0 - (20.0 / 60.0) * Math.abs(Math.sin(moonKendra * rad));
+      const moonManda = -Math.asin((moonEpicycle / 360.0) * Math.sin(moonKendra * rad)) * (180.0 / Math.PI);
+      const bhujantaraMoon = sunManda * (13.176358 / 360.0);
+      return ((moonMean + moonManda + bhujantaraMoon) % 360.0 + 360.0) % 360.0;
+    }
+
+    function getSuryaSiddhantaPlanets(jd) {
+      // Surya Siddhanta Mahayuga Bhaganam + Manda/Sighra Geocentric Longitudes for Kuja, Budha, Guru, Shukra, Shani, Rahu, Ketu
+      const ahargana = jd - SS_KALI_EPOCH_JD;
+      const rad = Math.PI / 180.0, deg = 180.0 / Math.PI;
+      const sunMean = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS) - 0.0317 * (ahargana / 36525.0)) % 360.0 + 360.0) % 360.0;
+
+      const calcTaraGraha = (bhagana, mandocca0, mandaParidhi, sighraParidhi, isInner) => {
+        const planetMean = ((ahargana * (bhagana * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+        const madhyama = isInner ? sunMean : planetMean;
+        const sighrocca = isInner ? planetMean : sunMean;
+        const mandaKendra = ((madhyama - mandocca0) % 360.0 + 360.0) % 360.0;
+        const mandaPhala = -(mandaParidhi / 360.0) * deg * Math.sin(mandaKendra * rad);
+        const mandaSphuta = ((madhyama + mandaPhala) % 360.0 + 360.0) % 360.0;
+        const sighraKendra = ((sighrocca - mandaSphuta) % 360.0 + 360.0) % 360.0;
+        const r = sighraParidhi / 360.0;
+        const sighraPhala = Math.atan2(r * Math.sin(sighraKendra * rad), 1.0 + r * Math.cos(sighraKendra * rad)) * deg;
+        return ((mandaSphuta + sighraPhala) % 360.0 + 360.0) % 360.0;
+      };
+
+      const marsLon = calcTaraGraha(2296832.0, 130.0, 75.0, 235.0, false);
+      const mercLon = calcTaraGraha(17937060.0, 220.0, 30.0, 133.0, true);
+      const jupLon  = calcTaraGraha(364220.0, 171.0, 33.0, 70.0, false);
+      const venLon  = calcTaraGraha(7022376.0, 80.0, 12.0, 262.0, true);
+      const satLon  = calcTaraGraha(146568.0, 236.0, 49.0, 39.0, false);
+      const rahuLon = ((180.0 - ahargana * (232238.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const ketuLon = (rahuLon + 180.0) % 360.0;
+
+      return { marsLon, mercLon, jupLon, venLon, satLon, rahuLon, ketuLon };
     }
 
     function getSiderealAscendant(jd, latDeg, lonDeg, ayanamsha) {
@@ -2312,16 +2323,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const ascSid = getSiderealAscendant(jd, lat, lon, ayan);
       const lagnaIdx = Math.floor(ascSid / 30.0);
 
-      const T = (jd - 2451545.0) / 36525.0;
+      const ssPlanets = getSuryaSiddhantaPlanets(jd);
       const sunIdx = p.sunRashiIdx;
       const moonIdx = p.rashiIdx;
-      const marsIdx = Math.floor((((355.43 + 19140.299 * T - ayan) % 360) + 360) % 360 / 30);
-      const mercIdx = Math.floor((((p.sunSid + 14 * Math.sin(T * 150)) % 360) + 360) % 360 / 30);
-      const jupIdx = Math.floor((((34.35 + 3034.906 * T - ayan) % 360) + 360) % 360 / 30);
-      const venIdx = Math.floor((((p.sunSid + 28 * Math.cos(T * 95)) % 360) + 360) % 360 / 30);
-      const satIdx = Math.floor((((50.07 + 1222.114 * T - ayan) % 360) + 360) % 360 / 30);
-      const rahuIdx = Math.floor((((125.04 - 1934.136 * T - ayan) % 360) + 360) % 360 / 30);
-      const ketuIdx = (rahuIdx + 6) % 12;
+      const marsIdx = Math.floor(ssPlanets.marsLon / 30);
+      const mercIdx = Math.floor(ssPlanets.mercLon / 30);
+      const jupIdx = Math.floor(ssPlanets.jupLon / 30);
+      const venIdx = Math.floor(ssPlanets.venLon / 30);
+      const satIdx = Math.floor(ssPlanets.satLon / 30);
+      const rahuIdx = Math.floor(ssPlanets.rahuLon / 30);
+      const ketuIdx = Math.floor(ssPlanets.ketuLon / 30);
 
       const isTe = currentLang === 'te';
       const rArr = isTe ? RASHIS_TE : false ? RASHIS_HI : RASHIS_EN;
@@ -2614,10 +2625,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const city = cities[selectedCityIndex] || cities[0];
       const p = getPanchangam(new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0)), city.tz);
       const jd = getJulianDay(new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0)));
-      const ayan = getSuryaSiddhantaAyanamsha(jd);
-      const T = (jd - 2451545.0) / 36525.0;
-      const jupIdx = Math.floor((((34.35 + 3034.906 * T - ayan) % 360) + 360) % 360 / 30);
-      const satIdx = Math.floor((((50.07 + 1222.114 * T - ayan) % 360) + 360) % 360 / 30);
+      const ssP = getSuryaSiddhantaPlanets(jd);
+      const jupIdx = Math.floor(ssP.jupLon / 30);
+      const satIdx = Math.floor(ssP.satLon / 30);
 
       const hMoon = ((p.rashiIdx - rashiIdx + 12) % 12) + 1;
       const hJup = ((jupIdx - rashiIdx + 12) % 12) + 1;
