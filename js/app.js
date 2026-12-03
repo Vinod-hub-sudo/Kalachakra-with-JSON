@@ -25,8 +25,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     };
     const RASHI_PHALALU = [{"rashiEn": "Mesha (Aries)", "rashiTe": "మేష రాశి", "rashiHi": "मेष राशि", "lord": "Kuja (Mars)", "daily": {"en": "High energy and initiative today; favorable for resolving pending work tasks and family discussions. Avoid impulsive spending in the evening.", "te": "నేడు ఉత్సాహం, ఆత్మవిశ్వాసం పెరుగుతాయి. పెండింగ్ పనులు పూర్తవుతాయి. సాయంత్రం అనవసర ఖర్చులను నియంత్రించండి.", "hi": "आज ऊर्जा और आत्मविश्वास बढ़ेगा। लंबित कार्य पूरे होंगे। शाम को अनावश्यक खर्चों से बचें।"}, "monthly": {"en": "Career recognition and steady financial inflow mark this month. Mid-month brings auspicious family travel; guard against minor heat or fatigue.", "te": "ఈ నెల ఉద్యోగ, వ్యాపారాలలో గుర్తింపు లభిస్తుంది. ఆదాయ మార్గాలు మెరుగుపడతాయి. మధ్యభాగంలో శుభప్రయాణాలు ఉంటాయి.", "hi": "इस माह कार्यक्षेत्र में मान-सम्मान और धन लाभ के योग हैं। माह के मध्य में शुभ यात्रा संभव है।"}, "quarterly": {"en": "Strong quarter for skill upgrades, property planning, and clearing old debts. Collaborative projects yield measurable progress.", "te": "ఈ త్రైమాసికంలో నూతన నైపుణ్యాలు, గృహ/భూ సంబంధిత ప్రణాళికలు ఫలిస్తాయి. పాత బాకీలు తీరుతాయి.", "hi": "यह तिमाही नए कौशल सीखने, संपत्ति योजना और पुराने ऋण चुकाने के लिए अत्यंत अनुकूल है।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Jupiter's supportive transit brings career elevation, spiritual pilgrimage, and household prosperity; perform Subrahmanya & Hanuman Archana on Tuesdays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): గురు బలం వల్ల వృత్తిలో ఉన్నతి, తీర్థయాత్రలు మరియు గృహ సౌఖ్యం కలుగుతాయి. మంగళవారం సుబ్రహ్మణ్య/హనుమాన్ అర్చన శుభప్రదం.", "hi": "श्री पराभव नाम संवत्सर (2026–27): गुरु के शुभ गोचर से पदोन्नति, तीर्थयात्रा और पारिवारिक समृद्धि मिलेगी। मंगलवार को हनुमान जी की आराधना करें।"}}, {"rashiEn": "Vrishabha (Taurus)", "rashiTe": "వృషభ రాశి", "rashiHi": "वृषभ राशि", "lord": "Shukra (Venus)", "daily": {"en": "Harmonious domestic atmosphere and steady focus. Good day for financial review, artistic pursuits, and temple visits.", "te": "కుటుంబంలో ఆనందకర వాతావరణం ఉంటుంది. ఆర్థిక ప్రణాళికలు, దైవ దర్శనాలకు అనుకూలమైన రోజు.", "hi": "परिवार में सुखद वातावरण रहेगा। आर्थिक समीक्षा और देव दर्शन के लिए आज का दिन शुभ है।"}, "monthly": {"en": "Gains through long-term investments and supportive elders. Communications with distant relatives bring happy news.", "te": "దీర్ఘకాలిక పెట్టుబడుల ద్వారా లాభాలు, పెద్దల ఆశీస్సులు లభిస్తాయి. బంధువుల నుండి శుభవార్తలు వింటారు.", "hi": "दीर्घकालिक निवेश से लाभ और बड़ों का आशीर्वाद मिलेगा। रिश्तेदारों से शुभ समाचार प्राप्त होगा।"}, "quarterly": {"en": "Stability strengthens across finances and home life. Ideal window for vehicle or home upgrades and family celebrations.", "te": "ఆర్థిక స్థిరత్వం బలపడుతుంది. గృహోపకరణాలు లేదా వాహన కొనుగోలుకు అనుకూల త్రైమాసికం.", "hi": "आर्थिक स्थिरता मजबूत होगी। वाहन या घर की सुख-सुविधाओं में वृद्धि के योग हैं।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): A year of wealth accumulation, melodious family events, and steady career authority; recite Sri Suktam on Fridays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): ధన సంచయం, కుటుంబంలో శుభకార్యాలు మరియు వృత్తి స్థిరత్వం లభిస్తాయి. శుక్రవారం శ్రీసూక్త పారాయణం శుభకరం.", "hi": "श्री पराभव नाम संवत्सर (2026–27): धन संचय, पारिवारिक मांगलिक कार्य और कार्यक्षेत्र में स्थायित्व का वर्ष है। शुक्रवार को श्रीसूक्त का पाठ करें।"}}, {"rashiEn": "Mithuna (Gemini)", "rashiTe": "మిథున రాశి", "rashiHi": "मिथुन राशि", "lord": "Budha (Mercury)", "daily": {"en": "Sharp intellect and persuasive communication open new doors today. Ideal for interviews, technical problem-solving, and learning.", "te": "నేడు మీ వాక్చాతుర్యం, మేధస్సుతో క్లిష్ట సమస్యలను సులభంగా పరిష్కరిస్తారు. ఇంటర్వ్యూలు, నూతన అధ్యయనాలకు అత్యంత అనుకూలం.", "hi": "आज आपकी बुद्धि और संवाद कौशल से कठिन कार्य भी सिद्ध होंगे। साक्षात्कार और अध्ययन के लिए उत्तम दिन है।"}, "monthly": {"en": "Networking and analytical projects flourish this month. Unexpected travel or a new responsibility enhances your visibility.", "te": "ఈ నెల వృత్తిపరమైన పరిచయాలు పెరుగుతాయి. నూతన బాధ్యతల ద్వారా మీ ప్రతిభకు తగిన గుర్తింపు లభిస్తుంది.", "hi": "इस माह नए संपर्क बनेंगे और नई जिम्मेदारियों से आपकी प्रतिष्ठा बढ़ेगी।"}, "quarterly": {"en": "High momentum for certifications, career transitions, and financial diversification. Keep sleep and eye rest balanced.", "te": "సర్టిఫికేషన్లు, కెరీర్ పురోగతి మరియు పొదుపు ప్రణాళికలకు ఈ త్రైమాసికం అద్భుతంగా ఉంటుంది.", "hi": "प्रमाणन, करियर उन्नति और बचत योजनाओं के लिए यह तिमाही अत्यंत फलदायी है।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Expansive growth in knowledge, technology/cloud careers, and family milestones; offer Tulasi Archana to Lord Vishnu on Wednesdays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): జ్ఞానం, వృత్తిపరమైన ఉన్నతి మరియు సంతాన/కుటుంబ అభివృద్ధి విశేషంగా ఉంటాయి. బుధవారం విష్ణు సహస్రనామ పారాయణం శుభప్రదం.", "hi": "श्री पराभव नाम संवत्सर (2026–27): ज्ञान, करियर उन्नति और पारिवारिक खुशियों में वृद्धि होगी। बुधवार को विष्णु सहस्रनाम का पाठ करें।"}}, {"rashiEn": "Karkataka (Cancer)", "rashiTe": "కర్కాటక రాశి", "rashiHi": "कर्क राशि", "lord": "Chandra (Moon)", "daily": {"en": "Emotional clarity and intuitive decisions favor home and financial matters. Stay hydrated and prioritize peaceful evening routines.", "te": "మనస్సు ప్రశాంతంగా ఉంటుంది. కుటుంబ విషయాలలో తీసుకునే నిర్ణయాలు సత్ఫలితాలను ఇస్తాయి.", "hi": "मन शांत रहेगा और पारिवारिक मामलों में लिए गए निर्णय लाभदायक सिद्ध होंगे।"}, "monthly": {"en": "Support from mother/elders and steady domestic comfort. Second half brings resolution to a lingering workplace concern.", "te": "మాతృమూర్తి, పెద్దల ఆశీస్సులు లభిస్తాయి. నెల రెండవ భాగంలో వృత్తిపరమైన ఆందోళనలు తొలగిపోతాయి.", "hi": "माता व बड़ों का सहयोग मिलेगा। माह के उत्तरार्ध में कार्यक्षेत्र की चिंताएं दूर होंगी।"}, "quarterly": {"en": "A nurturing quarter for real-estate planning, savings, and spiritual retreats. Avoid overthinking minor delays.", "te": "గృహ, ఆస్తి ప్రణాళికలు మరియు ఆధ్యాత్మిక యాత్రలకు ఈ త్రైమాసికం అనుకూలం.", "hi": "संपत्ति योजना, बचत और आध्यात्मिक यात्राओं के लिए यह तिमाही अनुकूल है।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Jupiter's grace brings domestic harmony, career stability, and sacred river/temple visits; perform Shiva Abhishekam on Mondays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): గురు అనుగ్రహంతో గృహ శాంతి, ఉద్యోగ స్థిరత్వం మరియు పుణ్యక్షేత్ర దర్శనాలు కలుగుతాయి. సోమవారం శివాభిషేకం శుభప్రదం.", "hi": "श्री पराभव नाम संवत्सर (2026–27): गुरु कृपा से गृह सुख, करियर में स्थिरता और तीर्थ दर्शन के योग हैं। सोमवार को शिव अभिषेक करें।"}}, {"rashiEn": "Simha (Leo)", "rashiTe": "సింహ రాశి", "rashiHi": "सिंह राशि", "lord": "Surya (Sun)", "daily": {"en": "Leadership qualities shine today; seniors appreciate your clarity. Avoid rigid arguments and share credit generously.", "te": "నేడు మీ నాయకత్వ లక్షణాలు ప్రకాశిస్తాయి. ఉన్నతాధికారుల ప్రశంసలు పొందుతారు.", "hi": "आज आपके नेतृत्व गुणों की सराहना होगी। वरिष्ठ अधिकारियों का सहयोग मिलेगा।"}, "monthly": {"en": "Strong month for public recognition, promotions, and government/administrative clearances. Keep expenses disciplined.", "te": "ఈ నెల పదోన్నతులు, ప్రభుత్వ/పరిపాలనా పనులలో విజయం లభిస్తుంది. ఖర్చులలో నియంత్రణ అవసరం.", "hi": "इस माह पदोन्नति और प्रशासनिक कार्यों में सफलता मिलेगी। खर्चों पर नियंत्रण रखें।"}, "quarterly": {"en": "Momentum builds in career authority and ancestral/family matters. Regular morning Surya Namaskar boosts vitality.", "te": "వృత్తిలో అధికార యోగం, పితృ సంబంధిత వ్యవహారాలలో అనుకూలత పెరుగుతాయి.", "hi": "कार्यक्षेत्र में अधिकार बढ़ेंगे और पैतृक मामलों में अनुकूलता रहेगी।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Respect, leadership growth, and pilgrimage opportunities rise; chant Aditya Hridayam on Sundays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): సమాజంలో గౌరవం, వృత్తి ఉన్నతి మరియు తీర్థయాత్రా యోగం ఉన్నాయి. ఆదివారం ఆదిత్య హృదయం పఠించండి.", "hi": "श्री पराभव नाम संवत्सर (2026–27): मान-सम्मान, नेतृत्व वृद्धि और तीर्थयात्रा के योग हैं। रविवार को आदित्य हृदय स्तोत्र का पाठ करें।"}}, {"rashiEn": "Kanya (Virgo)", "rashiTe": "కన్యా రాశి", "rashiHi": "कन्या राशि", "lord": "Budha (Mercury)", "daily": {"en": "Attention to detail brings success in audits, documentation, and technical tasks. A pleasant surprise arrives from a friend.", "te": "సూక్ష్మ పరిశీలనతో పనులను విజయవంతంగా పూర్తి చేస్తారు. మిత్రుల ద్వారా శుభవార్త అందుతుంది.", "hi": "बारीकी से किए गए कार्यों में सफलता मिलेगी। मित्रों से शुभ समाचार प्राप्त होगा।"}, "monthly": {"en": "Financial inflows improve through disciplined budgeting. Health and daily routines stabilize positively.", "te": "క్రమశిక్షణతో కూడిన ఆర్థిక ప్రణాళిక వల్ల ధన లాభం కలుగుతుంది. ఆరోగ్యం మెరుగుపడుతుంది.", "hi": "अनुशासित बजट से धन लाभ होगा और स्वास्थ्य में सुधार आएगा।"}, "quarterly": {"en": "Productive quarter for career specialization, clearing pending paperwork, and strengthening family bonds.", "te": "వృత్తి నైపుణ్యం పెరుగుతుంది. పెండింగ్ పనులు పూర్తయి కుటుంబ బంధాలు బలపడతాయి.", "hi": "करियर विशेषज्ञता और लंबित कार्यों को पूरा करने के लिए यह तिमाही उत्तम है।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Steady prosperity, debt reduction, and spiritual contentment; offer green gram / Tulasi prayers on Wednesdays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): ఆర్థిక అభివృద్ధి, రుణ విముక్తి మరియు ఆధ్యాత్మిక తృప్తి లభిస్తాయి. బుధవారం శ్రీమహావిష్ణువును ఆరాధించండి.", "hi": "श्री पराभव नाम संवत्सर (2026–27): आर्थिक उन्नति, ऋण मुक्ति और आध्यात्मिक संतोष मिलेगा। बुधवार को भगवान विष्णु की पूजा करें।"}}, {"rashiEn": "Tula (Libra)", "rashiTe": "తులా రాశి", "rashiHi": "तुला राशि", "lord": "Shukra (Venus)", "daily": {"en": "Balanced partnerships and diplomacy bring harmony at work and home. Favorable for creative planning and social gatherings.", "te": "సమతుల్య నిర్ణయాలతో ఇంటా బయటా సామరస్యం నెలకొంటుంది. శుభకార్య చర్చలకు అనుకూలం.", "hi": "संतुलित निर्णयों से घर और कार्यस्थल पर सामंजस्य बना रहेगा।"}, "monthly": {"en": "Collaborative ventures and spouse/partner support bring joy. Watch discretionary luxury spending mid-month.", "te": "భాగస్వామ్య వ్యవహారాలు, జీవిత భాగస్వామి సహకారంతో విజయం సాధిస్తారు.", "hi": "साझेदारी के कार्यों और जीवनसाथी के सहयोग से सफलता मिलेगी।"}, "quarterly": {"en": "New professional alliances and long-distance travel open rewarding prospects.", "te": "నూతన వృత్తి ఒప్పందాలు మరియు దూర ప్రయాణాలు లాభదాయకంగా ఉంటాయి.", "hi": "नए व्यावसायिक गठजोड़ और लंबी यात्राएं लाभदायक सिद्ध होंगी।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Auspicious family ceremonies, career elevation, and artistic fulfillment; worship Goddess Mahalakshmi on Fridays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): కుటుంబంలో శుభకార్యాలు, వృత్తిలో పురోగతి కలుగుతాయి. శుక్రవారం మహాలక్ష్మి అష్టోత్తరం పఠించండి.", "hi": "श्री पराभव नाम संवत्सर (2026–27): परिवार में मांगलिक कार्य और करियर में उन्नति होगी। शुक्रवार को माँ लक्ष्मी की आराधना करें।"}}, {"rashiEn": "Vrischika (Scorpio)", "rashiTe": "వృశ్చిక రాశి", "rashiHi": "वृश्चिक राशि", "lord": "Kuja (Mars)", "daily": {"en": "Deep focus and resilience help you overcome obstacles effortlessly. Trust your research and avoid hasty reactions.", "te": "మీ పట్టుదల, ఏకాగ్రతతో అడ్డంకులను అధిగమిస్తారు. తొందరపాటు నిర్ణయాలకు దూరంగా ఉండండి.", "hi": "आपकी एकाग्रता और दृढ़ संकल्प से बाधाएं दूर होंगी। जल्दबाजी में निर्णय न लें।"}, "monthly": {"en": "Strong month for strategic breakthroughs, hidden gains, and spiritual sadhana. Take care of rest and hydration.", "te": "వ్యూహాత్మక విజయాలకు, ఆధ్యాత్మిక సాధనకు ఈ నెల ఎంతో అనుకూలంగా ఉంటుంది.", "hi": "रणनीतिक सफलता और आध्यात्मिक साधना के लिए यह माह अनुकूल है।"}, "quarterly": {"en": "Transformative progress in career responsibilities and financial discipline; ancestral blessings protect your path.", "te": "వృత్తి బాధ్యతలలో నూతన మార్పులు, ఆర్థిక క్రమశిక్షణ ద్వారా ఉన్నతి సాధిస్తారు.", "hi": "करियर की जिम्मेदारियों में सकारात्मक बदलाव और आर्थिक अनुशासन से लाभ होगा।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Victory over rivals, property/asset growth, and sacred Jyotirlinga pilgrimage; worship Lord Narasimha & Kartikeya.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): శత్రు విజయం, స్థిరాస్తి వృద్ధి మరియు జ్యోతిర్లింగ దర్శన యోగం ఉన్నాయి. శ్రీ నృసింహ స్వామిని ఆరాధించండి.", "hi": "श्री पराभव नाम संवत्सर (2026–27): विरोधियों पर विजय, संपत्ति वृद्धि और ज्योतिर्लिंग दर्शन के योग हैं। भगवान नृसिंह की उपासना करें।"}}, {"rashiEn": "Dhanus (Sagittarius)", "rashiTe": "ధనుస్సు రాశి", "rashiHi": "धनु राशि", "lord": "Guru (Jupiter)", "daily": {"en": "Optimism, mentorship, and auspicious news brighten your day. Favorable for teaching, travel planning, and temple darshan.", "te": "ఆశావాద దృక్పథం, పెద్దల మార్గదర్శకత్వంతో పనులు సానుకూలమవుతాయి. ఆలయ దర్శనం శుభప్రదం.", "hi": "आशावादी सोच और बड़ों के मार्गदर्शन से कार्य सफल होंगे। मंदिर दर्शन शुभ रहेगा।"}, "monthly": {"en": "Expansion in knowledge, career recognition, and joyful family gatherings define this month.", "te": "జ్ఞానాభివృద్ధి, వృత్తిలో గౌరవం మరియు కుటుంబ వేడుకలతో ఈ నెల ఆనందంగా సాగుతుంది.", "hi": "ज्ञान वृद्धि, कार्यक्षेत्र में सम्मान और पारिवारिक उत्सवों से यह माह सुखद रहेगा।"}, "quarterly": {"en": "Excellent quarter for higher learning, long-term financial growth, and pilgrimages.", "te": "ఉన్నత విద్య, దీర్ఘకాలిక ఆర్థిక వృద్ధి మరియు తీర్థయాత్రలకు ఉత్తమ త్రైమాసికం.", "hi": "उच्च शिक्षा, दीर्घकालिक आर्थिक विकास और तीर्थयात्रा के लिए उत्तम तिमाही।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Guru's blessings bring wisdom, prosperity, children's progress, and spiritual fulfillment; worship Sri Dakshinamurthy / Raghavendra Swamy on Thursdays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): గురు అనుగ్రహంతో ఐశ్వర్యం, సంతాన అభివృద్ధి మరియు ఆధ్యాత్మిక ఉన్నతి కలుగుతాయి. గురువారం దక్షిణామూర్తి/రాఘవేంద్ర స్వామిని పూజించండి.", "hi": "श्री पराभव नाम संवत्सर (2026–27): गुरु की कृपा से समृद्धि, संतान प्रगति और आध्यात्मिक उन्नति होगी। गुरुवार को गुरु आराधना करें।"}}, {"rashiEn": "Makara (Capricorn)", "rashiTe": "మకర రాశి", "rashiHi": "मकर राशि", "lord": "Shani (Saturn)", "daily": {"en": "Disciplined effort yields tangible results today. Stay patient with colleagues and review long-term goals calmly.", "te": "క్రమశిక్షణతో కూడిన శ్రమకు నేడు తగిన ఫలితం లభిస్తుంది. సహనంతో వ్యవహరించండి.", "hi": "अनुशासित परिश्रम का आज सार्थक परिणाम मिलेगा। धैर्य बनाए रखें।"}, "monthly": {"en": "Steady consolidation in career and savings; relief from Sade Sati pressures brings renewed confidence.", "te": "ఉద్యోగం, పొదుపులో స్థిరత్వం పెరుగుతుంది. మానసిక ఒత్తిడులు తగ్గి ఆత్మవిశ్వాసం కలుగుతుంది.", "hi": "करियर और बचत में स्थिरता आएगी। पुराने तनाव कम होने से आत्मविश्वास बढ़ेगा।"}, "quarterly": {"en": "Rewarding quarter for structured projects, real-estate planning, and family responsibilities.", "te": "ప్రణాళికాబద్ధమైన ప్రాజెక్టులు, గృహ బాధ్యతలలో విజయం సాధిస్తారు.", "hi": "सुनियोजित परियोजनाओं और पारिवारिक जिम्मेदारियों में सफलता मिलेगी।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Freedom from prolonged delays, steady wealth rise, and career authority; light sesame oil lamp for Hanuman / Shiva on Saturdays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): దీర్ఘకాలిక ఆటంకాలు తొలగి ఆర్థిక, వృత్తిపరమైన ఉన్నతి కలుగుతుంది. శనివారం హనుమాన్/శివ ఆరాధన శుభప్రదం.", "hi": "श्री पराभव नाम संवत्सर (2026–27): लंबे समय से रुके कार्य पूरे होंगे और आर्थिक उन्नति होगी। शनिवार को हनुमान जी और शिव जी की पूजा करें।"}}, {"rashiEn": "Kumbha (Aquarius)", "rashiTe": "కుంభ రాశి", "rashiHi": "कुंभ राशि", "lord": "Shani (Saturn)", "daily": {"en": "Innovative ideas and community support bring positive momentum. Good day for technology, networking, and charity.", "te": "నూతన ఆలోచనలు, మిత్రుల సహకారంతో పనులు వేగంగా పూర్తవుతాయి. దానధర్మాలు శుభప్రదం.", "hi": "नए विचारों और मित्रों के सहयोग से कार्य गति पकड़ेंगे। दान-पुण्य शुभ रहेगा।"}, "monthly": {"en": "Income flow improves while spiritual discipline keeps your mind centered. Avoid overcommitting your schedule.", "te": "ఆదాయం మెరుగుపడుతుంది. ఆధ్యాత్మిక క్రమశిక్షణ వల్ల మనశ్శాంతి లభిస్తుంది.", "hi": "आय में सुधार होगा और आध्यात्मिक अनुशासन से मानसिक शांति मिलेगी।"}, "quarterly": {"en": "Progress in technical leadership, financial reserves, and harmonious family decisions.", "te": "వృత్తి నాయకత్వం, ఆర్థిక నిల్వలు మరియు కుటుంబ నిర్ణయాలలో పురోగతి ఉంటుంది.", "hi": "तकनीकी नेतृत्व, आर्थिक बचत और पारिवारिक निर्णयों में प्रगति होगी।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Hard work matures into lasting stability, foreign/distant connections, and spiritual wisdom; chant Rudram & Hanuman Chalisa.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): కష్టానికి తగిన ప్రతిఫలం, స్థిరత్వం మరియు దూర ప్రాంత లాభాలు కలుగుతాయి. రుద్రాభిషేకం, హనుమాన్ చాలీసా పఠించండి.", "hi": "श्री पराभव नाम संवत्सर (2026–27): परिश्रम से स्थायी सफलता, दूरस्थ संपर्क और आध्यात्मिक ज्ञान प्राप्त होगा। रुद्राभिषेक व हनुमान चालीसा का पाठ करें।"}}, {"rashiEn": "Meena (Pisces)", "rashiTe": "మీన రాశి", "rashiHi": "मीन राशि", "lord": "Guru (Jupiter)", "daily": {"en": "Intuition, creativity, and compassion guide you well today. Favorable for spiritual reading, family peace, and wise financial choices.", "te": "నేడు మీ అంతర్దృష్టి, సృజనాత్మకత సత్ఫలితాలను ఇస్తాయి. కుటుంబ శాంతి, దైవ చింతన పెరుగుతాయి.", "hi": "आज आपकी अंतर्दृष्टि और रचनात्मकता से लाभ होगा। परिवार में शांति रहेगी।"}, "monthly": {"en": "Supportive mentors and steady progress in creative or advisory roles. Prioritize balanced diet and rest.", "te": "గురువులు, పెద్దల సహకారం లభిస్తుంది. వృత్తిలో నిలకడైన పురోగతి ఉంటుంది.", "hi": "गुरुजनों का सहयोग मिलेगा और कार्यक्षेत्र में निरंतर प्रगति होगी।"}, "quarterly": {"en": "A meaningful quarter for spiritual pilgrimages, skill mastery, and strengthening household savings.", "te": "పుణ్యక్షేత్ర దర్శనాలు, నైపుణ్యాభివృద్ధి మరియు పొదుపు పెరుగుదలకు అనుకూల త్రైమాసికం.", "hi": "तीर्थयात्रा, कौशल विकास और बचत बढ़ाने के लिए यह तिमाही अत्यंत शुभ है।"}, "yearly": {"en": "Sri Parabhava Nama Samvatsaram (2026–27): Spiritual elevation, graceful handling of responsibilities, and family blessings; worship Lord Vishnu & Guru Dattatreya on Thursdays.", "te": "శ్రీ పరాభవ నామ సంవత్సరం (2026–27): ఆధ్యాత్మిక ఉన్నతి, బాధ్యతల నిర్వహణలో విజయం మరియు కుటుంబ సౌఖ్యం లభిస్తాయి. గురువారం దత్తాత్రేయ/విష్ణు ఆరాధన శుభప్రదం.", "hi": "श्री पराभव नाम संवत्सर (2026–27): आध्यात्मिक उन्नति, जिम्मेदारियों में सफलता और पारिवारिक सुख मिलेगा। गुरुवार को भगवान विष्णु व दत्तात्रेय की पूजा करें।"}}];
     const FESTIVALS = [{"date": "2026-01-14", "te": "భోగి పండుగ (Bhogi Panduga)", "en": "Bhogi Panduga — First Day of Sankranti", "desc": "Dawn Bhogi Mantalu bonfire, Gobbemmalu rangoli & evening Regi Pallu blessings for children.", "story": ["Origin & Meaning: Bhogi marks the final day of the sacred Dhanurmasam and the Sun's transition into Uttarayanam. The word 'Bhogi' derives from 'Bhoga' (prosperity and abundance), thanking Lord Indra—the Vedic deity of rain and clouds—for bountiful harvests.", "Puranic Legend (Andal & Vamana Avatar): In Vaishnava tradition, Bhogi celebrates the divine marriage of Goda Devi (Andal) with Lord Ranganatha after her 30-day Thiruppavai vrata. In the evening, families perform 'Bhogi Pallu'—pouring jujube berries (Regi Pallu), sugarcane pieces, flowers, and coins over young children to invoke the protective grace of Lord Narayana, who appeared as the young Vamana (Badari Narayana) amidst jujube groves.", "Traditional Observances: At dawn, households light 'Bhogi Mantalu' bonfires using dried wood and cow-dung cakes to discard old negativity and welcome fresh solar warmth, followed by decorating courtyards with colorful Muggulu and cow-dung Gobbemmalu."], "teStory": ["ఆవిర్భావం & అర్థం: భోగి పండుగ ధనుర్మాసపు ముగింపును మరియు సూర్యుని ఉత్తరాయణ ప్రవేశాన్ని సూచిస్తుంది. వర్షాధిపతి ఇంద్రుడికి మరియు పంటల సమృద్ధికి కృతజ్ఞతగా భోగి జరుపుకుంటారు.", "పురాణ గాథ: వైష్ణవ సంప్రదాయంలో గోదాదేవి (ఆండాళ్) తిరుప్పావై వ్రతానంతరం శ్రీ రంగనాథునితో జరిగిన దివ్య కల్యాణాన్ని భోగిగా భావిస్తారు. సాయంత్రం చిన్నారులపై రేగుపళ్లు, చెరకు ముక్కలు, పూలు పోసి భోగిపళ్లు వేస్తారు.", "ఆచారాలు: తెల్లవారుజామున భోగి మంటలు వేసి, ముగ్గులు, గొబ్బెమ్మలతో వాకిళ్లను అలంకరిస్తారు."], "hiStory": ["उत्पत्ति एवं महत्व: भोगी पर्व धनुर्मास के समापन और सूर्य के उत्तरायण होने का प्रतीक है। वर्षा व समृद्धि के देवता इंद्र को धन्यवाद दिया जाता है।", "पौराणिक प्रसंग: वैष्णव परंपरा में गोदादेवी (अंडाल) के तिरुप्पावै व्रत के पूर्ण होने और संध्या को बच्चों पर बेर व गन्ने के टुकड़ों से भोगी पल्लू की परंपरा निभाई जाती है।", "परंपराएं: प्रातः भोगी की अग्नि प्रज्वलित कर रंगोली और गोबर के गोब्बेम्मलु से आंगन सजाया जाता है।"]}, {"date": "2026-01-15", "te": "మకర సంక్రాంతి (Makara Sankranti)", "en": "Makara Sankranti — Pedda Panduga", "desc": "Sun enters Makara Rashi; Uttarayanam Punya Kalam, Ariselu & Gangireddulu.", "story": ["Astronomical & Puranic Significance: Makara Sankranti celebrates the Sun God (Surya Bhagavan) entering Makara Rashi (Capricorn), initiating the six-month auspicious northward journey known as Uttarayanam—considered the daytime of the Devas.", "Story of Surya & Shani and Bhishma Pitamaha: According to the Puranas, on this day Surya visits the house of his son Shani (ruler of Makara Rashi), forgiving past estrangement and symbolizing harmony between father and son. In the Mahabharata, grandsire Bhishma Pitamaha—who possessed the boon of Ichcha Mrityu (death at will)—waited on his bed of arrows specifically for Uttarayanam to dawn on Makara Sankranti before departing his mortal body to attain Moksha.", "Telugu Cultural Celebrations: Known as 'Pedda Panduga', families prepare Ariselu, Sakinalu, Bobbatlu, and Til-Gud sweets, welcome Haridasulu singing Hari keertans, decorate Gangireddulu (ceremonial bulls), and fly kites to absorb healing morning sunlight."], "teStory": ["ఖగోళ & పురాణ విశేషం: సూర్యుడు మకర రాశిలోకి ప్రవేశించే పుణ్యకాలమే మకర సంక్రాంతి. ఇక్కడి నుండి ఉత్తరాయణ పుణ్యకాలం ప్రారంభమవుతుంది.", "సూర్య – శని & భీష్మ కథ: ఈ రోజు సూర్యభగవానుడు తన కుమారుడైన శని ఇంటికి వస్తాడని పురాణ కథనం. భీష్మ పితామహుడు ఉత్తరాయణ పుణ్యకాలం కోసం అంపశయ్యపై నిరీక్షించి సంక్రాంతి వేళ తనువు చాలించాడని మహాభారతం చెబుతోంది.", "తెలుగు సంప్రదాయం: పెద్ద పండుగగా జరుపుకునే సంక్రాంతి వేళ అరిసెలు, పిండివంటలు, గంగిరెద్దుల సందడి ప్రత్యేక ఆకర్షణ."], "hiStory": ["खगोलीय व पौराणिक महत्व: सूर्य के मकर राशि में प्रवेश करने पर मकर संक्रांति मनाई जाती है और यहीं से उत्तरायण पुण्यकाल आरंभ होता है।", "सूर्य-शनि व भीष्म कथा: मान्यता है कि इस दिन सूर्यदेव अपने पुत्र शनि के घर आते हैं। महाभारत में भीष्म पितामह ने उत्तरायण की प्रतीक्षा कर इसी पुण्यकाल में देह त्याग किया था।", "उत्सव: तेलुगु क्षेत्रों में इसे 'पेद्दा पंडुगा' (बड़ा पर्व) के रूप में पारंपरिक व्यंजनों के साथ मनाया जाता है।"]}, {"date": "2026-01-16", "te": "కనుమ పండుగ (Kanuma Panduga)", "en": "Kanuma — Cattle & Harvest Gratitude Festival", "desc": "Worship of Gomata, farm cattle & Govardhana Puja on the third day of Sankranti.", "story": ["Puranic Story of Govardhana Giri: Kanuma honors cattle, agriculture, and the natural ecosystem that sustains human life. It is deeply linked to Lord Sri Krishna lifting Mount Govardhana on his little finger for seven days to shelter the villagers and cows of Gokulam from Indra's torrential rains, teaching reverence for nature and livestock.", "Observances in Telugu Households: Farmers bathe and adorn cows and bulls with turmeric, kumkum, bells, and marigold garlands, feeding them Pongal and sweet rice. In rural Andhra Pradesh and Telangana, traditional 'Prabhala Teertham' temple processions and family gatherings take place."], "teStory": ["కృతజ్ఞతా పండుగ: సంక్రాంతి మరుసటి రోజు కనుమ పండుగ. వ్యవసాయ పనులలో రైతుకు అండగా నిలిచే గోవులకు, ఎద్దులకు కృతజ్ఞత తెలిపే రోజు.", "ఆచారాలు: గోపూజ చేసి, పసుపు కుంకుమలతో అలంకరించి, నైవేద్యం సమర్పిస్తారు. కనుమ రోజు ప్రయాణాలు చేయకుండా కుటుంబ సభ్యులతో కలిసి వేడుక చేసుకుంటారు."], "hiStory": ["कृतज्ञता पर्व: संक्रांति के अगले दिन कनुमा पर्व में कृषि व परिवार की सेवा करने वाले गोधन व बैलों के प्रति कृतज्ञता व्यक्त की जाती है।", "परंपराएं: गोपूजा कर उन्हें सजाया जाता है और परिवार के साथ उत्सव मनाया जाता है।"]}, {"date": "2026-01-23", "te": "వసంత పంచమి (Vasant Panchami / Sri Panchami)", "en": "Vasant Panchami — Saraswati Puja & Aksharabhyasam", "desc": "Magha Shukla Panchami worship of Goddess Saraswati & initiation of learning.", "story": ["Manifestation of Goddess Saraswati: Celebrated on Magha Shukla Panchami, Vasant Panchami marks the arrival of spring and the manifestation of Goddess Saraswati—the deity of knowledge, music, arts, and speech—emerging from Lord Brahma's creation with her Veena, sacred scriptures, and swan.", "Aksharabhyasam Tradition: Across Basara Gnana Saraswati Temple, Wargal, and Telugu homes, parents perform 'Aksharabhyasam'—guiding young children to write 'Om Namah Shivaya' or 'Sri Saraswatyai Namah' on a plate of raw rice, invoking lifelong wisdom."], "teStory": ["సరస్వతీ దేవి ఆవిర్భావం: మాఘ శుద్ధ పంచమి నాడు జరుపుకునే వసంత పంచమి వసంత రుతువు ఆగమనానికి మరియు జ్ఞాన, కళా, వాగ్దేవి సరస్వతీ ఆవిర్భావానికి ప్రతీక.", "అక్షరాభ్యాసం: బాసర జ్ఞాన సరస్వతీ ఆలయం, వర్గల్ మరియు తెలుగు ఇళ్లలో చిన్నారులకు బియ్యంలో అక్షరాభ్యాసం జరిపిస్తారు.", "ఆచారాలు: అమ్మవారికి పసుపు రంగు వస్త్రాలు, పుష్పాలు, ప్రసాదాలు సమర్పించి విద్యాబుద్ధులు ప్రసాదించమని ప్రార్థిస్తారు."], "hiStory": ["मां सरस्वती का प्राकट्य: माघ शुक्ल पंचमी को वसंत पंचमी मनाई जाती है, जो ज्ञान, कला, संगीत और वाणी की देवी सरस्वती के प्राकट्य का पावन दिन है।", "अक्षराभ्यास: बासर, वर्गल व घरों में बच्चों का अक्षराभ्यास कराकर विद्या व बुद्धि का आशीर्वाद लिया जाता है।"]}, {"date": "2026-01-25", "te": "రథ సప్తమి (Ratha Saptami)", "en": "Ratha Saptami — Surya Jayanti", "desc": "Birthday of Surya Bhagavan; ceremonial bath with 7 Jilledu leaves.", "story": ["Surya Jayanti Legend: Falling on Magha Shukla Saptami, Ratha Saptami commemorates the birth of Surya Bhagavan to Sage Kashyapa and Aditi, and the day Surya turned his seven-horse golden chariot (driven by Aruna) toward the Northern Hemisphere.", "Arka Patra Snanam Ritual: Devotees take a sacred sunrise bath placing seven Jilledu (Calotropis / Arka) leaves and Regi berries on their head, shoulders, knees, and feet while chanting 'Sapta Sapta Maha Sapta', praying for vitality, eyesight, and freedom from ailments. At Tirumala, Lord Malayappa Swamy rides seven different Vahanams from dawn to night."], "teStory": ["సూర్య జయంతి: మాఘ శుద్ధ సప్తమిని రథసప్తమి లేదా సూర్య జయంతిగా జరుపుకుంటారు. సూర్యుడు ఏడు గుర్రాల రథంపై ఉత్తర దిశగా పయనించే పుణ్యదినం.", "ఆచారాలు: ఉదయాన్నే జిల్లేడు ఆకులు, రేగు ఆకులు తలపై ఉంచుకుని స్నానం చేసి, ఆరుబయట పొంగలి చేసి సూర్యభగవానునికి నివేదిస్తారు."], "hiStory": ["सूर्य जयंती: माघ शुक्ल सप्तमी को रथसप्तमी के रूप में सूर्यदेव की आराधना की जाती है।", "परंपराएं: प्रातः स्नान कर सूर्यदेव को अर्घ्य व नैवेद्य अर्पित किया जाता है।"]}, {"date": "2026-02-15", "te": "మహా శివరాత్రి (Maha Shivaratri)", "en": "Maha Shivaratri — Lingodbhava & Shiva-Parvati Kalyanam", "desc": "Magha Bahula Chaturdashi night-long Jagaram, Bilva Archana & Rudrabhishekam.", "story": ["Lingodbhava Puranic Legend: On Magha Bahula Chaturdashi at midnight (Lingodbhava Kala), Lord Shiva manifested as an infinite, radiant column of fire (Jyotirlinga) to resolve a dispute of supremacy between Lord Brahma and Lord Vishnu, revealing the boundless nature of Supreme Consciousness.", "Samudra Manthan & Shiva-Parvati Marriage: Shivaratri also celebrates the night Lord Shiva swallowed the deadly Halahala poison emerging from the churning of the ocean (Samudra Manthan) to save the universe, holding it in His throat (Neelakantha), as well as the sacred wedding night of Shiva and Goddess Parvati.", "Four-Praharam Worship: Devotees observe strict fasting, night-long Jagaram (vigil), chanting of 'Om Namah Shivaya' and Sri Rudram, and Abhishekam with milk, curd, honey, ghee, sugar, and Bilva leaves across Srisailam, Vemulawada, Srikalahasti, and Kashi."], "teStory": ["మహాశివరాత్రి: మాఘ బహుళ చతుర్దశి రాత్రి పరమశివుడు లింగోద్భవ రూపంలో ఆవిర్భవించిన పవిత్ర రాత్రి.", "జాగరణ & అభిషేకం: రోజంతా ఉపవాసం ఉండి రాత్రి నాలుగు యామాలలో రుద్రాభిషేకం, బిల్వార్చన చేస్తూ శివనామ స్మరణతో జాగరణ చేస్తారు."], "hiStory": ["महाशिवरात्रि: माघ कृष्ण चतुर्दशी की पावन रात्रि में भगवान शिव के लिंगोद्भव रूप का पूजन व रात्रि जागरण किया जाता है।"]}, {"date": "2026-03-03", "te": "హోళీ పౌర్ణమి (Holi & Kamadahana Pournami)", "en": "Holi Pournami — Triumph of Prahlada & Spring Colors", "desc": "Phalguna Pournami Holika Dahan & joyful celebration of divine devotion.", "story": ["Legend of Bhakta Prahlada & Holika: Demon king Hiranyakashipu enlisted his sister Holika—who possessed a fire-proof shawl—to sit in a blazing pyre with young Prahlada on her lap. By the grace of Lord Narayana, whom Prahlada chanted unceasingly, the shawl flew onto Prahlada, reducing Holika to ashes and proving that supreme devotion conquers all evil.", "Radha-Krishna Vasantotsavam: In Vrindavan and across India, Holi also celebrates the eternal playful love of Radha and Krishna in spring, marking the transition of seasons with natural colors and community harmony."], "teStory": ["హోళీ & కామదహనం: వసంత ఆగమన వేడుకగా కామదహనం మరియు రంగుల హోళీ పండుగను ఆనందంగా జరుపుకుంటారు.", "పురాణ కథ: భక్తుడైన ప్రహ్లాదుని రక్షణ మరియు అధర్మంపై ధర్మ విజయాన్ని ఈ పండుగ స్ఫూర్తిగా నిలుపుతుంది."], "hiStory": ["होली व होलिका दहन: वसंत के स्वागत और भक्त प्रह्लाद की रक्षा व धर्म की विजय के प्रतीक रूप में होली मनाई जाती है।"]}, {"date": "2026-03-19", "te": "శ్రీ పరాభవ నామ ఉగాది (Ugadi — Telugu New Year)", "en": "Ugadi — Telugu & Kannada New Year", "desc": "Chaitra Shuddha Padyami; Ugadi Pachadi (Shadruchulu) & Panchanga Shravanam.", "story": ["Creation of the Universe (Yugadi): 'Ugadi' (Yuga + Adi) marks the beginning of a new cosmic age on Chaitra Shuddha Padyami, the exact moment Lord Brahma commenced the creation of the universe, time, planets, and constellations.", "Philosophy of Ugadi Pachadi (Six Tastes): Families begin the year by tasting 'Ugadi Pachadi' made of six symbolic ingredients representing all emotions of life: Neem flowers (bitterness/sadness), Jaggery (sweetness/joy), Raw Mango (tanginess/surprises), Tamarind (sourness/challenges), Salt (fear/zest), and Pepper/Chili (anger).", "Panchanga Shravanam: In the evening, families and temples gather for 'Panchanga Shravanam', listening to the Siddhanti read the annual planetary almanac, rainfall forecast, and Rashi Phalalu for the new year."], "teStory": ["తెలుగు నూతన సంవత్సరం (ఉగాది): చైత్ర శుద్ధ పాడ్యమి నాడు శ్రీ పరాభవ నామ సంవత్సర ఉగాది వేడుకలు ఘనంగా జరుగుతాయి.", "ఉగాది పచ్చడి: తీపి, పులుపు, కారం, చేదు, వగరు, ఉప్పు ఆరు రుచుల సమ్మేళనమైన ఉగాది పచ్చడి జీవితంలోని కష్టసుఖాలను సమభావంతో స్వీకరించాలని బోధిస్తుంది."], "hiStory": ["युगादि (तेलुगु नववर्ष): चैत्र शुक्ल प्रतिपदा को पराभव नाम संवत्सर के युगादि पर्व पर नीम-गुड़ का प्रसाद ग्रहण कर नववर्ष का स्वागत किया जाता है।"]}, {"date": "2026-03-27", "te": "శ్రీరామ నవమి (Sri Rama Navami)", "en": "Sri Rama Navami — Birth & Celestial Wedding of Sri Rama", "desc": "Chaitra Shuddha Navami Sita Rama Kalyanam, Panakam & Vadapappu.", "story": ["Avatara of Maryada Purushottama: Celebrated on Chaitra Shuddha Navami in Punarvasu Nakshatra at Abhijit Muhurtham (noon), Sri Rama Navami marks the birth of Lord Sri Rama to King Dasharatha and Queen Kausalya in Ayodhya to vanquish Ravana and uphold Dharma.", "Sita Rama Kalyanam at Bhadrachalam & Vontimitta: In Telugu tradition, Sri Rama Navami is celebrated as the celestial wedding anniversary (Kalyanotsavam) of Sri Sita and Rama. At Bhadrachalam and Vontimitta, priests perform the sacred wedding with pearl Talambralu, while devotees distribute cooling Panakam (jaggery-pepper drink), Vadapappu (soaked moong dal), and Chalimidi."], "teStory": ["శ్రీరామ నవమి: చైత్ర శుద్ధ నవమి నాడు మధ్యాహ్నం అభిజిత్ లగ్నంలో అయోధ్యలో శ్రీరామచంద్రుడు జన్మించిన పవిత్ర తిథి.", "సీతారాముల కల్యాణం: ఆలయాలలో సీతారాముల కల్యాణ మహోత్సవం, వడపప్పు, పానకం, కోసంబరి ప్రసాదాల పంపిణీ జరుగుతుంది."], "hiStory": ["श्रीराम नवमी: चैत्र शुक्ल नवमी को मर्यादा पुरुषोत्तम भगवान श्रीराम के जन्मोत्सव पर भजन, पूजन व उत्सव मनाए जाते हैं।"]}, {"date": "2026-04-02", "te": "హనుమాన్ జయంతి (Chaitra Hanuman Purnima)", "en": "Hanuman Purnima — Birth of Chiranjeevi Anjaneya", "desc": "Chaitra Pournami Sindhoora Archana, Sundarakanda Parayanam & Vadamala.", "story": ["Birth of Vayuputra Hanuman: Celebrated on Chaitra Pournami (and Vaishakha Bahula Dashami in Telugu states), this sacred day honors the birth of Lord Hanuman to Mata Anjana and Kesari with the blessings of Vayu Deva and Lord Shiva.", "Significance of Sindhooram: Devi Sita once explained to Hanuman that she applied vermilion (Sindhooram) in her hair parting for Lord Rama's long life; out of boundless devotion, Hanuman covered His entire body in Sindhooram. Devotees offer Sindhooram, betel leaf garlands (Aakupuja), and Vadamala while reciting Hanuman Chalisa and Sundarakanda."], "teStory": ["పండుగ విశేషం: హనుమాన్ జయంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: హనుమాన్ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-04-20", "te": "అక్షయ తృతీయ (Akshaya Tritiya)", "en": "Akshaya Tritiya — Eternal Prosperity & Chandanotsavam", "desc": "Vaishakha Shuddha Tritiya; Simhachalam Nijaroopa Darshanam & Parasurama Jayanti.", "story": ["Meaning of 'Akshaya' (Imperishable): Falling on Vaishakha Shuddha Tritiya when both the Sun and Moon are at their peak exaltation, any charity, japa, homam, or auspicious beginning undertaken on this day yields imperishable ('Akshaya') merit.", "Multiple Puranic Milestones: Akshaya Tritiya marks the birth of Lord Parasurama (6th avatar of Vishnu), the descent of Goddess Ganga to Earth, the gifting of the inexhaustible Akshaya Patra by Surya to the Pandavas during exile, and the day Lord Krishna blessed his childhood friend Sudama with limitless prosperity from a handful of beaten rice (Atukulu).", "Simhachalam Chandanotsavam: On this sole day of the year, the sandalwood paste covering Sri Varaha Lakshmi Narasimha Swamy at Simhachalam is removed for 12 hours of Nijaroopa Darshanam."], "teStory": ["అక్షయ తృతీయ: వైశాఖ శుద్ధ తదియ నాడు చేసే దానం, జపం, పూజ మరియు శుభకార్యాలు అక్షయ ఫలితాలను ఇస్తాయని శాస్త్ర వచనం.", "పురాణ కథ: కృతయుగ ఆరంభం, గంగావతరణం మరియు కుచేలునికి శ్రీకృష్ణుడు అఖండ సంపదను ప్రసాదించిన రోజుగా ప్రసిద్ధి."], "hiStory": ["अक्षय तृतीया: वैशाख शुक्ल तृतीया को किए गए दान, जप व शुभ कर्म का फल कभी क्षय नहीं होता।"]}, {"date": "2026-05-01", "te": "నృసింహ జయంతి (Sri Narasimha Jayanti)", "en": "Sri Narasimha Jayanti — Appearance of Ugra Narasimha", "desc": "Vaishakha Shuddha Chaturdashi twilight worship of Prahlada Varada Narasimha.", "story": ["Manifestation from the Pillar: At twilight (Godhuli Vela) on Vaishakha Shuddha Chaturdashi in Swati Nakshatra, when tyrant Hiranyakashipu struck a palace pillar asking 'Is your Hari inside this pillar?', Lord Maha Vishnu burst forth in the awe-inspiring half-man, half-lion form of Sri Narasimha to protect young Prahlada without violating Brahma's boons.", "Worship at Yadadri & Ahobilam: Devotees fast until sunset and offer Panakam, Vadapappu, and Narasimha Kavacham prayers across Yadadri, Ahobilam, Simhachalam, and Mangalagiri."], "teStory": ["పండుగ విశేషం: నృసింహ జయంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: నృసింహ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-07-16", "te": "తొలి ఏకాదశి (Toli Ekadashi / Shayani Ekadashi)", "en": "Toli Ekadashi — Beginning of Chaturmasya Vratam", "desc": "Ashadha Shuddha Ekadashi; Lord Vishnu enters Yoga Nidra & Pelala Pindi naivedyam.", "story": ["Yoga Nidra & Chaturmasya: Celebrated on Ashadha Shuddha Ekadashi, Toli Ekadashi marks the day Lord Maha Vishnu enters cosmic Yoga Nidra on Adi Sesha in the Milk Ocean (Ksheera Sagara) for four months until Utthana Ekadashi in Kartika Masam, inaugurating the sacred Chaturmasya Vratam.", "Telugu Tradition of Pelala Pindi: In Telangana and Andhra Pradesh, Toli Ekadashi is the very first major festival of the Telugu calendar year after Ugadi. Households fast and offer 'Pelala Pindi' (roasted jowar/corn flour mixed with jaggery and cardamom), symbolizing warmth and immunity at the onset of the monsoon."], "teStory": ["పండుగ విశేషం: తొలి ఏకాదశి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: తొలి ఏకాదశి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-07-29", "te": "గురు పూర్ణిమ (Guru Purnima / Vyasa Purnima)", "en": "Guru Purnima — Tribute to Maharshi Veda Vyasa", "desc": "Ashadha Pournami worship of Adi Guru Veda Vyasa & spiritual teachers.", "story": ["Birth of Maharshi Krishna Dvaipayana Vyasa: Ashadha Pournami honors the birth of Sage Veda Vyasa, who classified the eternal Vedas into four (Rig, Yajur, Sama, Atharva), authored the Mahabharata, Srimad Bhagavatam, and 18 Puranas, and established the Guru-Shishya Parampara.", "Shirdi & Sringeri Celebrations: Millions of devotees visit Shirdi Sai Baba Samadhi Mandir, Sringeri Sharada Peetham, and Mantralayam to offer Paduka Puja and seek their Guru's grace."], "teStory": ["పండుగ విశేషం: గురు పూర్ణిమ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: గురు పూర్ణిమ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-08-02", "te": "తెలంగాణ బోనాలు (Telangana Ashadha Bonalu)", "en": "Telangana Bonalu — Mahankali Jatara", "desc": "Traditional Bonam pot offering to Goddess Mahankali across Hyderabad & Secunderabad.", "story": ["Historical Origin (1813 AD): Bonalu ('Bhojanamu' — sacred feast) originated in the early 19th century when a devastating plague struck the twin cities of Hyderabad and Secunderabad. Military battalion soldiers stationed at Ujjain prayed to Goddess Mahankali, vowing to install her idol and offer Bonam upon returning safely; upon their return, the plague subsided.", "Cultural Rituals (Ghatam, Pothuraju & Rangam): Women carry decorated brass or clay pots filled with cooked rice, jaggery, curd, and neem leaves topped with a lit lamp on their heads to Ujjaini Mahankali (Secunderabad), Golconda Jagadambika, and Lal Darwaza temples, accompanied by Pothuraju dances and the prophetic 'Rangam' oracle."], "teStory": ["పండుగ విశేషం: తెలంగాణ బోనాలు పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: తెలంగాణ బోనాలు एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-08-17", "te": "నాగ పంచమి (Naga Panchami)", "en": "Naga Panchami — Worship of Ananta, Vasuki & Subrahmanya", "desc": "Shravana Shuddha Panchami milk & turmeric offerings at Valmikam (ant-hills).", "story": ["Puranic Legend of Takshaka & Janamejaya: Celebrated on Shravana Shuddha Panchami, Naga Panchami commemorates the day Sage Astika halted King Janamejaya's Sarpa Satra (serpent sacrifice), saving the Naga race, and also marks Lord Krishna's victory over the venomous serpent Kaliya in the Yamuna River.", "Subrahmanya & Naga Devata Grace: Devotees offer cow milk, turmeric, kumkum, and soaked pulses at sacred ant-hills and Naga shrines (like Kukke Subramanya and Mannarasala) for family health and progeny."], "teStory": ["పండుగ విశేషం: నాగ పంచమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: నాగ పంచమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-08-21", "te": "వరలక్ష్మీ వ్రతం (Varalakshmi Vratam)", "en": "Varalakshmi Vratam — Shravana Friday Lakshmi Puja", "desc": "Auspicious Shravana Friday Kalasha Puja invoking Ashta Lakshmi.", "story": ["Story of Charumathi Devi: Narrated by Lord Shiva to Goddess Parvati in the Bhavishyottara Purana, Goddess Mahalakshmi appeared in the dream of a virtuous woman named Charumathi in Kundinapura, instructing her to perform Varalakshmi Vratam on the Friday preceding Shravana Pournami. Worshipping Varalakshmi grants the combined blessings of all eight forms of Lakshmi (Ashta Lakshmi).", "Kalasha & Toram Rituals: Married women establish a decorated Kalasham with coconut, mango leaves, and a silver/brass Lakshmi face, tying a nine-knotted sacred thread (Toram) on their right wrist and offering nine varieties of Naivedyam."], "teStory": ["పండుగ విశేషం: వరలక్ష్మీ వ్రతం పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వరలక్ష్మీ వ్రతం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-08-28", "te": "రాఖీ పౌర్ణమి & శ్రావణ పూర్ణిమ (Raksha Bandhan & Hayagriva Jayanti)", "en": "Raksha Bandhan & Jandhyala Purnima", "desc": "Shravana Pournami Upakarma, Hayagriva Jayanti & sibling bond festival.", "story": ["Sacred Thread & Puranic Legends: On Shravana Pournami, Goddess Lakshmi tied a sacred protective thread (Raksha) on King Bali's wrist to request Lord Vishnu's return from Sutala, and Draupadi tore a strip of her silk sari to bandage Lord Krishna's bleeding finger—to which Krishna responded by protecting her honor in the Kaurava court.", "Upakarma (Jandhyala Purnima): Vedic scholars also perform annual Upakarma and Yajnopavita renewal on this day alongside Sri Hayagriva Jayanti."], "teStory": ["పండుగ విశేషం: రాఖీ పౌర్ణమి & శ్రావణ పూర్ణిమ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: రాఖీ పౌర్ణమి & శ్రావణ పూర్ణిమ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-09-04", "te": "శ్రీకృష్ణాష్టమి (Sri Krishna Janmashtami)", "en": "Sri Krishna Janmashtami — Gokulashtami", "desc": "Shravana Bahula Ashtami midnight Rohini Nakshatra birth of Bala Krishna.", "story": ["Midnight Avatara in Mathura: Born at midnight on Shravana Bahula Ashtami under Rohini Nakshatra inside King Kamsa's prison in Mathura to Devaki and Vasudeva, Lord Sri Krishna manifested in His four-armed Vishnu form before assuming the form of an infant whom Vasudeva carried across the parted Yamuna River to Nanda and Yashoda in Gokulam.", "Utlotsavam & Bala Gopala Worship: Devotees fast until midnight, draw tiny baby Krishna footprints with rice flour leading into the puja room, offer butter, Avalakki (beaten rice), and milk sweets, and celebrate Utlotsavam (Dahi Handi)."], "teStory": ["పండుగ విశేషం: శ్రీకృష్ణాష్టమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: శ్రీకృష్ణాష్టమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-09-14", "te": "వినాయక చవితి (Vinayaka Chavithi)", "en": "Vinayaka Chavithi — Ganesh Chaturthi", "desc": "Bhadrapada Shuddha Chaturthi clay Ganesha Puja & 21 Patri Archana.", "story": ["Creation & Re-Birth of Gajanana: Celebrated on Bhadrapada Shuddha Chaturthi, Goddess Parvati sculpted a boy from fragrant sandalwood-turmeric paste and breathed life into him to guard her chamber. When Lord Shiva restored his head with that of an elephant, He appointed him 'Ganapati'—leader of the Ganas and Vighnaharta, worshipped first before every auspicious undertaking.", "Syamantaka Mani Katha & 21 Patri Puja: Devotees install eco-friendly clay idols (Matti Vinayakudu), perform Ekavimshati (21 sacred leaves) Puja, offer Kudumulu and Undrallu, and listen to the Syamantaka Mani story to ward off false accusations (Neela Apavada)."], "teStory": ["పండుగ విశేషం: వినాయక చవితి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వినాయక చవితి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-10-11", "te": "బతుకమ్మ & దేవీ నవరాత్రులు (Bathukamma & Sharad Navaratri)", "en": "Engili Pula Bathukamma & Sharad Navaratri Begins", "desc": "Ashwayuja Shuddha Padyami Ghatasthapana & 9-day floral Bathukamma festival.", "story": ["Puranic Origin of Bathukamma: Bathukamma ('Mother Goddess Come Alive') celebrates Goddess Gauri as the patron deity of womanhood and nature in Telangana. According to legend, after Goddess Durga slayed Mahishasura following a fierce nine-day battle, she fell into deep exhaustion on Ashwayuja Padyami; women sang soulful songs around towering concentric floral stacks of Gunugu, Tangedu, and Chamanti flowers praying 'Bathukamma Bathuku' (Awaken, O Mother!).", "Nine Nights of Shakti: Simultaneously begins Sharad Navaratri (Devi Navaratrulu), worshipping Goddess Durga across nine Alankarams—Balatripurasundari, Gayatri, Annapoorna, Lalita, Saraswati, Mahalakshmi, Durga, Mahishasuramardini, and Raja Rajeshwari."], "teStory": ["పండుగ విశేషం: బతుకమ్మ & దేవీ నవరాత్రులు పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: బతుకమ్మ & దేవీ నవరాత్రులు एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-10-18", "te": "సద్దుల బతుకమ్మ & దుర్గాష్టమి (Saddula Bathukamma & Durgashtami)", "en": "Saddula Bathukamma & Maha Durgashtami", "desc": "Grand 9th-day Bathukamma immersion with five varieties of Saddulu prasadam.", "story": ["Grand Finale of Bathukamma: Celebrated on Durgashtami (Ashwayuja Shuddha Ashtami), women craft magnificent seven-tiered floral Bathukammas, dance in rhythmic circles clapping in unison until dusk, and immerse them in lakes and rivers while sharing 'Saddulu'—five seasoned rice dishes (curd, tamarind, lemon, sesame, and coconut rice) and Maleeda."], "teStory": ["పండుగ విశేషం: సద్దుల బతుకమ్మ & దుర్గాష్టమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: సద్దుల బతుకమ్మ & దుర్గాష్టమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-10-20", "te": "విజయదశమి / దసరా (Vijaya Dashami — Dasara)", "en": "Vijaya Dashami — Triumph of Dharma & Shami Puja", "desc": "Ashwayuja Shuddha Dashami Shami Vriksha Puja, Ayudha Puja & Pala Pitta darshan.", "story": ["Triumph of Durga & Sri Rama: Vijaya Dashami marks the dual victory of Goddess Chamundeshwari/Durga over Mahishasura and Lord Sri Rama's triumph over Ravana in Lanka, symbolizing the eternal victory of Dharma over Adharma.", "Shami Vriksha & Pandava Weapons Legend: During their one-year Agyatavasa (incognito exile), the Pandavas concealed their celestial weapons inside a Shami (Jammi) tree. On Vijaya Dashami, Arjuna retrieved the weapons and defeated the Kaurava army at Virata's kingdom. Telugu families worship the Jammi tree chanting 'Shami Shamayate Papam', exchange Jammi leaves as 'Bangaram' (gold), and spot the auspicious Pala Pitta (Indian Roller bird)."], "teStory": ["పండుగ విశేషం: విజయదశమి / దసరా పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: విజయదశమి / దసరా एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-11-08", "te": "దీపావళి అమావాస్య (Deepavali & Kedareswara Vratam)", "en": "Deepavali — Festival of Lights & Dhanalakshmi Puja", "desc": "Ashwayuja Amavasya Naraka Chaturdashi victory, Lakshmi Puja & Kedareswara Vratam.", "story": ["Victory over Narakasura & Return to Ayodhya: Deepavali celebrates Lord Sri Krishna and Satyabhama vanquishing the tyrannical demon Narakasura (Naraka Chaturdashi) and the triumphant return of Lord Sri Rama, Sita, and Lakshmana to Ayodhya after 14 years of exile, when citizens lit rows of ghee lamps (Deepavali) across the kingdom.", "Lakshmi Puja & Kedareswara Vratam: In the evening of Ashwayuja Amavasya, Telugu households light clay diyas, perform Dhanalakshmi Puja, and observe the sacred Kedareswara Swamy Vratam—honoring the Ardhanareeswara union of Shiva and Parvati."], "teStory": ["పండుగ విశేషం: దీపావళి అమావాస్య పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: దీపావళి అమావాస్య एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-11-21", "te": "ఉత్థాన ఏకాదశి (Utthana / Prabodhini Ekadashi)", "en": "Utthana Ekadashi — Awakening of Lord Maha Vishnu", "desc": "Kartika Shuddha Ekadashi end of Chaturmasya & Tulasi Kalyanam.", "story": ["Cosmic Awakening of Lord Vishnu: Falling on Kartika Shuddha Ekadashi, Utthana (Prabodhini) Ekadashi marks the moment Lord Maha Vishnu awakens from His four-month Yoga Nidra, concluding the sacred Chaturmasya Vratam and reopening the auspicious season for weddings and housewarmings.", "Ksheerabdi Dwadashi & Tulasi Kalyanam: Devotees observe Ekadashi fasting and prepare for Tulasi-Damodara Kalyanam, lighting lamps around the sacred Tulasi Brindavanam."], "teStory": ["పండుగ విశేషం: ఉత్థాన ఏకాదశి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: ఉత్థాన ఏకాదశి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-11-24", "te": "కార్తీక పౌర్ణమి (Kartika Pournami & Jwala Toranam)", "en": "Kartika Pournami — 365-Wick Deepam & Tripurantaka Vijayam", "desc": "Holiest full moon of Kartika Masam; 365-wick lamp, Jwala Toranam & Karthika Deepam.", "story": ["Tripurasura Samharam & Hari-Hara Unity: Celebrated on Kartika Pournami when the Moon is in Krittika Nakshatra, this day commemorates Lord Shiva destroying the three flying demon citadels of Tripurasura with a single arrow—celebrated as 'Jwala Toranam' where a burning arch of dried grass is lit at Shiva temple entrances and devotees walk beneath it.", "365-Wick Deepotsavam: Because Kartika Masam is equally sacred to both Lord Shiva and Lord Maha Vishnu, devotees take pre-dawn river baths, light 365 cotton wicks (one for each day of the year) in cow ghee inside gooseberry (Usirikaya) or clay lamps, and float lamps on rivers."], "teStory": ["పండుగ విశేషం: కార్తీక పౌర్ణమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: కార్తీక పౌర్ణమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2026-12-20", "te": "వైకుంఠ ఏకాదశి (Vaikuntha / Mukkoti Ekadashi)", "en": "Vaikuntha Ekadashi — Uttara Dwara Darshanam", "desc": "Margashira Shuddha Ekadashi opening of Vaikuntha Dwaram at Tirumala & Vishnu temples.", "story": ["Legend of Mura & Goddess Ekadashi: According to the Padma Purana, when the demon Mura threatened the Devas, a radiant feminine energy (Yogamaya) emerged from Lord Vishnu's body on Margashira Shuddha Ekadashi and reduced Mura to ashes. Pleased, Lord Vishnu named her 'Ekadashi' and granted that anyone who fasts and has darshan on this day enters Vaikuntham.", "Uttara Dwara Darshanam: At Tirumala, Srirangam, Bhadrachalam, and Yadadri, the northern gateway ('Vaikuntha Dwaram') opens early in the morning, allowing devotees to circumambulate the inner sanctum."], "teStory": ["పండుగ విశేషం: వైకుంఠ ఏకాదశి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వైకుంఠ ఏకాదశి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, {"date": "2027-01-15", "te": "మకర సంక్రాంతి 2027 (Makara Sankranti 2027)", "en": "Makara Sankranti — Uttarayanam Punya Kalam", "desc": "Sun enters Makara Rashi; Pedda Panduga harvest celebration.", "story": ["Astronomical & Puranic Significance: Makara Sankranti marks Surya Bhagavan's entry into Makara Rashi and the dawn of Uttarayanam, honoring harvest abundance, Bhishma Pitamaha's Moksha, and family gatherings across Andhra Pradesh and Telangana."], "teStory": ["పండుగ విశేషం: మకర సంక్రాంతి 2027 పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: మకర సంక్రాంతి 2027 एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}];
-    const LOCAL_SIGHTSEEING = {"HYD": {"hubEn": "Hyderabad & Secunderabad", "hubTe": "హైదరాబాద్ & సికింద్రాబాద్", "hubHi": "हैदराबाद और सिकंदराबाद", "places": [{"nameEn": "Birla Mandir & Hussain Sagar Lake", "nameTe": "బిర్లా మందిరం & హుస్సేన్ సాగర్", "nameHi": "बिरला मंदिर और हुसैन सागर", "dist": "5 km", "rating": "4.7★", "catEn": "Temple & Lakefront", "descEn": "White marble hilltop Venkateswara shrine overlooking Buddha Statue & Necklace Road.", "descTe": "నౌబత్ పహాడ్ కొండపై తెల్లని పాలరాతి వేంకటేశ్వర ఆలయం మరియు బుద్ధ విగ్రహ దృశ్యం.", "descHi": "नौबत पहाड़ पर स्थित संगमरमर का वेंकटेश्वर मंदिर और हुसैन सागर झील।"}, {"nameEn": "Charminar & Chowmahalla Palace", "nameTe": "చార్మినార్ & చౌమహల్లా ప్యాలెస్", "nameHi": "चारमीनार और चौमहल्ला पैलेस", "dist": "11 km", "rating": "4.5★", "catEn": "Heritage Monument", "descEn": "1591 iconic four-minaret monument, Laad Bazaar pearls & Nizam royal palace complex.", "descTe": "1591 నాటి చారిత్రక చార్మినార్, లాడ్ బజార్ ముత్యాలు మరియు నిజాం రాచమహల్.", "descHi": "1591 का ऐतिहासिक चारमीनार और शाही महल परिसर।"}, {"nameEn": "Golconda Fort & Qutb Shahi Tombs", "nameTe": "గోల్కొండ కోట & కుతుబ్ షాహీ సమాధులు", "nameHi": "गोलकोंडा किला", "dist": "15 km", "rating": "4.5★", "catEn": "Fort & Acoustic Marvel", "descEn": "Majestic hilltop citadel famed for acoustic clap echo at Fateh Darwaza & evening sound-light show.", "descTe": "ఫతే దర్వాజా వద్ద చప్పట్ల ప్రతిధ్వని మరియు సాయంత్రం సౌండ్ & లైట్ షోకు ప్రసిద్ధి.", "descHi": "ध्वनि प्रतिध्वनि और लाइट एंड साउंड शो के लिए प्रसिद्ध पहाड़ी किला।"}, {"nameEn": "Salar Jung Museum", "nameTe": "సాలార్ జంగ్ మ్యూజియం", "nameHi": "सालार जंग संग्रहालय", "dist": "9 km", "rating": "4.4★", "catEn": "Art & Antiques Museum", "descEn": "World-renowned museum housing the Veiled Rebecca sculpture & 19th-century musical clock.", "descTe": "ప్రపంచ ప్రఖ్యాత వీల్డ్ రెబెక్కా శిల్పం మరియు మ్యూజికల్ క్లాక్ ఉన్న మ్యూజియం.", "descHi": "विश्व प्रसिद्ध कलाकृतियों और संगीतमय घड़ी का संग्रहालय।"}, {"nameEn": "Ramoji Film City & Sanghi Temple", "nameTe": "రామోజీ ఫిల్మ్ సిటీ & సంఘీ ఆలయం", "nameHi": "रामोजी फिल्म सिटी व संघी मंदिर", "dist": "32 km", "rating": "4.5★", "catEn": "Day Excursion", "descEn": "World's largest integrated film studio complex paired with serene hilltop Sanghi Venkateswara shrine.", "descTe": "ప్రపంచంలోనే అతిపెద్ద ఫిల్మ్ స్టూడియో మరియు సమీపంలోని సంఘీ వేంకటేశ్వర ఆలయం.", "descHi": "विश्व का सबसे बड़ा फिल्म स्टूडियो परिसर और समीपस्थ संघी मंदिर।"}, {"nameEn": "Shilparamam & Durgam Cheruvu Cable Bridge", "nameTe": "శిల్పారామం & దుర్గం చెరువు కేబుల్ బ్రిడ్జ్", "nameHi": "शिल्परामम और दुर्गम चेरुवु ब्रिज", "dist": "16 km", "rating": "4.5★", "catEn": "Arts Village & Lake", "descEn": "Traditional Indian arts & crafts village beside the illuminated cable-stayed lake bridge.", "descTe": "భారతీయ హస్తకళా గ్రామం మరియు రాత్రివేళ విద్యుత్ దీపాలతో వెలిగే కేబుల్ బ్రిడ్జ్.", "descHi": "पारंपरिक हस्तशिल्प ग्राम और रोशनी से जगमगाता केबल ब्रिज।"}, {"nameEn": "Nehru Zoological Park & Mir Alam Tank", "nameTe": "నెహ్రూ జూలాజికల్ పార్క్", "nameHi": "नेहरू प्राणी उद्यान", "dist": "14 km", "rating": "4.3★", "catEn": "Wildlife & Nature", "descEn": "380-acre zoological park featuring safari rides, nocturnal house & lakeside greenery.", "descTe": "380 ఎకరాల విస్తీర్ణంలో సఫారీ రైడ్‌లు మరియు ప్రకృతి అందాలతో అలరారే జూ పార్క్.", "descHi": "380 एकड़ में फैला सफारी व वन्यजीव उद्यान।"}, {"nameEn": "Statue of Equality (Muchintal)", "nameTe": "సమతా మూర్తి (ముచ్చింతల్)", "nameHi": "स्टैच्यू ऑफ इक्वलिटी (मुचिंतल)", "dist": "38 km", "rating": "4.8★", "catEn": "Spiritual Landmark", "descEn": "216-ft panchalocha statue of Sri Ramanujacharya surrounded by 108 Divya Desam shrines.", "descTe": "108 దివ్య దేశాల నడుమ 216 అడుగుల శ్రీ రామానుజాచార్యుల పంచలోహ విగ్రహం.", "descHi": "108 दिव्य देशम मंदिरों से घिरी श्री रामानुजाचार्य की 216 फीट की भव्य प्रतिमा।"}]}, "BZA": {"hubEn": "Vijayawada & Amaravati", "hubTe": "విజయవాడ & అమరావతి", "hubHi": "विजयवाड़ा और अमरावती", "places": [{"nameEn": "Prakasam Barrage & Bhavani Island", "nameTe": "ప్రకాశం బ్యారేజీ & భవానీ ద్వీపం", "nameHi": "प्रकाशम बैराज और भवानी द्वीप", "dist": "2 km", "rating": "4.5★", "descEn": "Panoramic Krishna River barrage illuminated at night with boat rides to lush Bhavani Island.", "descTe": "కృష్ణా నదిపై అందమైన ప్రకాశం బ్యారేజీ మరియు బోటింగ్ ద్వారా చేరుకునే భవానీ ద్వీపం.", "descHi": "कृष्णा नदी पर प्रकाशम बैराज और भवानी द्वीप नौका विहार।"}, {"nameEn": "Undavalli Rock-Cut Caves", "nameTe": "ఉండవల్లి గుహాలయాలు", "nameHi": "उंडावल्ली गुफाएं", "dist": "6 km", "rating": "4.5★", "descEn": "Four-storeyed monolithic sandstone caves featuring a giant reclining Ananthapadmanabha statue.", "descTe": "ఏకశిలలో చెక్కిన నాలుగు అంతస్తుల గుహలు మరియు భారీ అనంతపద్మనాభ స్వామి విగ్రహం.", "descHi": "चार मंजिला अखंड बलुआ पत्थर की गुफाएं और विशाल अनंतपद्मनाभ प्रतिमा।"}, {"nameEn": "Amaravati Mahastupa & Amareswara Temple", "nameTe": "అమరావతి మహాస్తూపం & అమరేశ్వర ఆలయం", "nameHi": "अमरावती महास्तूप व अमरेश्वर मंदिर", "dist": "35 km", "rating": "4.6★", "descEn": "2,000-year-old Buddhist Stupa and 15-ft white marble Pancharama Shivalinga on Krishna banks.", "descTe": "2,000 ఏళ్ల నాటి బౌద్ధ స్తూపం మరియు కృష్ణా తీరాన 15 అడుగుల పాలరాతి పంచారామ లింగం.", "descHi": "प्राचीन बौद्ध स्तूप और कृष्णा तट पर पंचाराम शिवलिंग।"}, {"nameEn": "Kondapalli Fort & Toy Village", "nameTe": "కొండపల్లి కోట & బొమ్మల గ్రామం", "nameHi": "कोंडापल्ली किला", "dist": "22 km", "rating": "4.3★", "descEn": "Historic Musunuri/Reddy dynasty hill fort and traditional wooden Kondapalli toy artisans.", "descTe": "14వ శతాబ్దపు చారిత్రక కొండపల్లి కోట మరియు సంప్రదాయ కొండపల్లి కొయ్యబొమ్మల గ్రామం.", "descHi": "14वीं शताब्दी का किला और पारंपरिक लकड़ी के खिलौनों का गांव।"}, {"nameEn": "Mangalagiri Eco Park & Panakala Temple", "nameTe": "మంగళగిరి ఎకో పార్క్ & పానకాల ఆలయం", "nameHi": "मंगलगिरी इको पार्क", "dist": "14 km", "rating": "4.6★", "descEn": "Scenic hilltop Narasimha shrine paired with lush forest trails and hilltop views.", "descTe": "మంగళగిరి కొండపై పానకాల నరసింహ స్వామి ఆలయం మరియు ప్రకృతి వనం.", "descHi": "मंगलगिरी पहाड़ी मंदिर और प्राकृतिक वन उद्यान।"}]}, "VSKP": {"hubEn": "Visakhapatnam (Vizag)", "hubTe": "విశాఖపట్నం", "hubHi": "विशाखापत्तनम", "places": [{"nameEn": "Kailasagiri Hilltop Park", "nameTe": "కైలాసగిరి హిల్ పార్క్", "nameHi": "कैलासगिरी हिल पार्क", "dist": "8 km", "rating": "4.6★", "descEn": "40-ft Shiva-Parvati statues with panoramic Bay of Bengal coastline views and cable car.", "descTe": "40 అడుగుల శివపార్వతుల విగ్రహాలు, రోప్‌వే మరియు బంగాళాఖాతం తీర అందాలు.", "descHi": "40 फीट की शिव-पार्वती प्रतिमा और बंगाल की खाड़ी का विहंगम दृश्य।"}, {"nameEn": "RK Beach & INS Kursura Submarine Museum", "nameTe": "ఆర్.కె. బీచ్ & సబ్‌మెరైన్ మ్యూజియం", "nameHi": "आरके बीच और पनडुब्बी संग्रहालय", "dist": "4 km", "rating": "4.6★", "descEn": "Iconic coastal promenade featuring decommissioned Indian Navy submarine and TU-142 aircraft museum.", "descTe": "విశాఖ తీరంలో భారత నౌకాదళ సబ్‌మెరైన్ మరియు విమాన ప్రదర్శనశాల.", "descHi": "भारतीय नौसेना की वास्तविक पनडुब्बी और विमान संग्रहालय।"}, {"nameEn": "Rushikonda Beach & Thotlakonda", "nameTe": "రుషికొండ బీచ్ & తొట్లకొండ", "nameHi": "रुशिकोंडा बीच", "dist": "14 km", "rating": "4.5★", "descEn": "Golden crescent bay ideal for sunrise walks and ancient hilltop Buddhist heritage ruins.", "descTe": "బంగారు ఇసుక తిన్నెల రుషికొండ బీచ్ మరియు సమీపంలోని తొట్లకొండ బౌద్ధ క్షేత్రం.", "descHi": "सुनहरा समुद्र तट और प्राचीन बौद्ध विरासत स्थल।"}, {"nameEn": "Borra Caves & Araku Valley", "nameTe": "బొర్రా గుహలు & అరకు లోయ", "nameHi": "बोर्रा गुफाएं और अराकू घाटी", "dist": "90 km", "rating": "4.6★", "descEn": "Million-year-old karst limestone stalactite caves and lush coffee plantations in Eastern Ghats.", "descTe": "లక్షల ఏళ్ల నాటి సున్నపురాయి బొర్రా గుహలు మరియు అరకు కాఫీ తోటలు.", "descHi": "प्राचीन चूना पत्थर की गुफाएं और अराकू के कॉफी बागान।"}, {"nameEn": "Yarada Beach & Dolphin's Nose Lighthouse", "nameTe": "యారాడ బీచ్ & డాల్ఫిన్స్ నోస్", "nameHi": "याराडा बीच व लाइटहाउस", "dist": "16 km", "rating": "4.6★", "descEn": "Secluded golden bay surrounded by lush green hills and panoramic harbor lighthouse.", "descTe": "పచ్చని కొండల నడుమ ప్రశాంతమైన యారాడ తీరం మరియు లైట్ హౌస్.", "descHi": "हरी पहाड़ियों से घिरा शांत समुद्र तट और प्रकाशस्तंभ।"}]}, "TPTY": {"hubEn": "Tirupati & Chandragiri", "hubTe": "తిరుపతి & చంద్రగిరి", "hubHi": "तिरुपति और चंद्रगिरी", "places": [{"nameEn": "Kapila Theertham Sacred Waterfall", "nameTe": "కపిల తీర్థం జలపాతం & శివాలయం", "nameHi": "कपिल तीर्थम जलप्रपात", "dist": "3 km", "rating": "4.7★", "descEn": "Only Shiva temple in Tirupati situated right beneath a scenic Seshachalam mountain waterfall.", "descTe": "శేషాచల కొండల జలపాతం అడుగున కొలువైన తిరుపతిలోని ఏకైక శివాలయం.", "descHi": "शेषाचल झरने के नीचे स्थित तिरुपति का प्रसिद्ध शिव मंदिर।"}, {"nameEn": "Silathoranam & Srivari Padalu", "nameTe": "శిలాతోరణం & శ్రీవారి పాదాలు", "nameHi": "शिलातोरणम", "dist": "24 km", "rating": "4.7★", "descEn": "Rare pre-Cambrian natural stone arch on Tirumala hills matching the height of Lord Venkateswara.", "descTe": "తిరుమల కొండలపై వేంకటేశ్వర స్వామి ఎత్తుకు సమానంగా ఉన్న అరుదైన సహజ శిలాతోరణం.", "descHi": "तिरुमला पहाड़ियों पर स्थित दुर्लभ प्राकृतिक पत्थर का मेहराब।"}, {"nameEn": "Chandragiri Fort & Raja Mahal", "nameTe": "చంద్రగిరి కోట & రాజా మహల్", "nameHi": "चंद्रगिरी किला", "dist": "15 km", "rating": "4.3★", "descEn": "11th-century Vijayanagara royal citadel with an archaeological museum inside the Indo-Saracenic palace.", "descTe": "శ్రీకృష్ణదేవరాయల కాలం నాటి విజయనగర కోట మరియు పురావస్తు మ్యూజియం.", "descHi": "विजयनगर साम्राज्य का ऐतिहासिक किला और संग्रहालय।"}, {"nameEn": "Talakona Waterfall", "nameTe": "తలకోన జలపాతం", "nameHi": "तलकोना जलप्रपात", "dist": "58 km", "rating": "4.5★", "descEn": "270-ft medicinal waterfall inside Sri Venkateswara National Park with Siddheswara Swamy temple.", "descTe": "శ్రీ వేంకటేశ్వర నేషనల్ పార్క్‌లో 270 అడుగుల ఎత్తు నుండి జాలువారే ఔషధ జలపాతం.", "descHi": "270 फीट ऊंचा औषधीय जलप्रपात और सिद्धेश्वर स्वामी मंदिर।"}, {"nameEn": "Akasa Ganga & Papavinasam Theertham", "nameTe": "ఆకాశగంగ & పాపవినాశనం", "nameHi": "आकाश गंगा व पापविनाशनम", "dist": "27 km", "rating": "4.8★", "descEn": "Sacred perennial mountain waterfalls atop Tirumala hills revered in Srivari daily abhishekam.", "descTe": "తిరుమల కొండలపై శ్రీవారి అభిషేకానికి వినియోగించే పవిత్ర జలధారలు.", "descHi": "तिरुमला की पहाड़ियों पर स्थित पवित्र जलप्रपात।"}]}, "SBC": {"hubEn": "Bengaluru & Mysuru", "hubTe": "బెంగళూరు & మైసూరు", "hubHi": "बेंगलुरु और मैसूर", "places": [{"nameEn": "Lalbagh Botanical Garden & Glass House", "nameTe": "లాల్‌బాగ్ బొటానికల్ గార్డెన్", "nameHi": "लालबाग बॉटनिकल गार्डन", "dist": "4 km", "rating": "4.5★", "descEn": "240-acre historic garden with 3,000-million-year-old Peninsular Gneiss rock & century-old trees.", "descTe": "240 ఎకరాల విస్తీర్ణంలో చారిత్రక గ్లాస్ హౌస్ మరియు పురాతన వృక్షాలు గల ఉద్యానవనం.", "descHi": "240 एकड़ में फैला ऐतिहासिक उद्यान और ग्लास हाउस।"}, {"nameEn": "Nandi Hills Sunrise Viewpoint", "nameTe": "నంది హిల్స్ సూర్యోదయ వీక్షణ కేంద్రం", "nameHi": "नंदी हिल्स", "dist": "60 km", "rating": "4.5★", "descEn": "Misty hilltop fortress above the clouds with ancient Bhoganandishwara temple at the foothills.", "descTe": "మేఘాలను తాకే నంది కొండలు మరియు అడుగున ప్రాచీన భోగనందీశ్వర ఆలయం.", "descHi": "बादलों से घिरा पहाड़ी किला और भोगनंदीश्वर मंदिर।"}, {"nameEn": "Mysore Palace & Brindavan Gardens", "nameTe": "మైసూరు ప్యాలెస్ & బృందావన్ గార్డెన్స్", "nameHi": "मैसूर पैलेस और वृंदावन गार्डन", "dist": "140 km", "rating": "4.7★", "descEn": "Opulent Wadiyar dynasty palace illuminated by 97,000 bulbs & KRS Dam musical fountains.", "descTe": "97,000 విద్యుత్ దీపాలతో మెరిసే మైసూరు రాజభవనం మరియు బృందావన్ గార్డెన్స్.", "descHi": "97,000 बल्बों से जगमगाता मैसूर महल और संगीतमय फव्वारे।"}, {"nameEn": "Cubbon Park & Vidhana Soudha", "nameTe": "కబ్బన్ పార్క్ & విధాన సౌధ", "nameHi": "कब्बन पार्क और विधान सौध", "dist": "3 km", "rating": "4.6★", "descEn": "Lush 300-acre green lung in central Bengaluru beside the grand neo-Dravidian legislature building.", "descTe": "బెంగళూరు నడిబొడ్డున 300 ఎకరాల పచ్చని ఉద్యానవనం మరియు విధాన సౌధ.", "descHi": "बेंगलुरु के मध्य में स्थित हरा-भरा उद्यान और विधान सौध।"}]}};
-
     // 1. Service Worker & Install
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', () => {
@@ -56,7 +54,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         sunrise: 'Sunrise', daylight: 'Daylight Span', sunset: 'Sunset', noon: 'Noon',
         globalTz: 'Global Timezones',
         clock: 'Clock', panchangam: 'Panchangam', jyothishyam: 'Jyothishyam',
-        temples: 'Temples', sightseeing: 'Sightseeing', festivals: 'Festivals',
+        temples: 'Temples', festivals: 'Festivals',
         panchangTitle: 'Sri Parabhava Nama Samvatsaram',
         kalaVibhagam: 'Kala Vibhagam (Auspicious & Rahu Kalam)',
         tarabalam: 'Quick Tarabalam (Janma Nakshatra)',
@@ -68,7 +66,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         matchTitle: '💑 Vivaha Pontana (36 Gunas Ashtakoota)',
         partnerDob: 'Partner Date of Birth', matchBtn: 'Check Compatibility',
         templeHeading: 'Sacred Temples of India',
-        sightseeingHeading: 'Sightseeing Near Your Location',
         calHint: 'Tap any date below to inspect its complete Panchangam, Festivals & Puranic Story',
         festListTitle: 'Complete Pandugalu & Vratams (Full Puranic Stories)'
       },
@@ -78,7 +75,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         sunrise: 'సూర్యోదయం', daylight: 'పగటి సమయం', sunset: 'సూర్యాస్తమయం', noon: 'మధ్యాహ్నం',
         globalTz: 'ప్రపంచ సమయ మండలాలు',
         clock: 'గడియారం', panchangam: 'పంచాంగం', jyothishyam: 'జ్యోతిష్యం',
-        temples: 'ఆలయాలు', sightseeing: 'దర్శనీయ స్థలాలు', festivals: 'పండుగలు',
+        temples: 'ఆలయాలు', festivals: 'పండుగలు',
         panchangTitle: 'శ్రీ పరాభవ నామ సంవత్సరం',
         kalaVibhagam: 'కాల విభాగం (శుభ & రాహు కాలం)',
         tarabalam: 'జన్మ తారాబలం',
@@ -90,7 +87,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         matchTitle: '💑 వివాహ పొంతన (36 గుణాల అష్టకూటమి)',
         partnerDob: 'భాగస్వామి జన్మ తేదీ', matchBtn: 'పొంతన పరిశీలించండి',
         templeHeading: 'భారతీయ పవిత్ర ఆలయాలు',
-        sightseeingHeading: 'మీ ప్రాంత సమీప దర్శనీయ స్థలాలు',
         calHint: 'ఏదైనా తేదీని తాకి ఆ రోజు పూర్తి పంచాంగం, పండుగ & పురాణ కథను చదవండి',
         festListTitle: 'సంపూర్ణ తెలుగు పండుగలు & వ్రతాలు (పూర్తి పురాణ కథలతో)'
       },
@@ -100,7 +96,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         sunrise: 'सूर्योदय', daylight: 'दिन की अवधि', sunset: 'सूर्यास्त', noon: 'मध्याह्न',
         globalTz: 'विश्व समय क्षेत्र',
         clock: 'घड़ी', panchangam: 'पंचांग', jyothishyam: 'ज्योतिष',
-        temples: 'मंदिर', sightseeing: 'दर्शनीय स्थल', festivals: 'त्योहार',
+        temples: 'मंदिर', festivals: 'त्योहार',
         panchangTitle: 'श्री पराभव नाम संवत्सर',
         kalaVibhagam: 'काल विभाग (शुभ एवं राहु काल)',
         tarabalam: 'जन्म ताराबल',
@@ -112,7 +108,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         matchTitle: '💑 विवाह मिलान (36 गुण अष्टकूट)',
         partnerDob: 'जीवनसाथी की जन्म तिथि', matchBtn: 'मिलान जांचें',
         templeHeading: 'भारत के पवित्र मंदिर',
-        sightseeingHeading: 'आपके स्थान के पास दर्शनीय स्थल',
         calHint: 'किसी भी तिथि पर टैप करके संपूर्ण पंचांग और पौराणिक कथा पढ़ें',
         festListTitle: 'संपूर्ण पर्व एवं व्रत (विस्तृत पौराणिक कथाओं सहित)'
       }
@@ -279,7 +274,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ? 'ఆలయం, నగరం, దైవం, సమీప ప్రాంతం వెతకండి...'
         : isHi
           ? 'मंदिर, शहर, देवता, पास का स्थान खोजें...'
-          : 'Search temple, city, deity, nearby place...');
+          : 'Search temple, city, deity...');
 
       // Calendar weekday headers
       const calDaysGrid = document.querySelector('#tab-festivals .grid-cols-7.text-center');
@@ -312,7 +307,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('nav-lbl-panchangam', d.panchangam);
       setTxt('nav-lbl-jyothishyam', d.jyothishyam);
       setTxt('nav-lbl-temples', d.temples);
-      setTxt('nav-lbl-sightseeing', d.sightseeing);
       setTxt('nav-lbl-festivals', d.festivals);
       setTxt('panchangTitle', d.panchangTitle);
       setTxt('lblKalaVibhagam', d.kalaVibhagam);
@@ -329,7 +323,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('lblPartnerDob', d.partnerDob);
       setTxt('calcMatchBtn', d.matchBtn);
       setTxt('templeTotalHeading', d.templeHeading);
-      setTxt('sightseeingTabTitle', d.sightseeingHeading);
       setTxt('calHintText', d.calHint);
       setTxt('lblFestivalList', d.festListTitle);
 
@@ -339,7 +332,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderAll();
     };
 
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'sightseeing', 'festivals'];
+    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals'];
     window.switchTab = (tabId, skipScroll = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
@@ -359,7 +352,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         btn.classList.toggle('text-slate-400', !active);
       });
       if (tabId === 'temples') renderTemples();
-      if (tabId === 'sightseeing') renderLocalSightseeing();
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -579,7 +571,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderAll();
     };
 
-    window.pickCity = (idx) => { selectedCityIndex = idx; const c = cities[idx]; if (c) { userOrigin = { lat: c.lat, lon: c.lon, name: c.name, cityCode: detectNearestHubCode(c.lat, c.lon) }; const o1 = document.getElementById('originLabel'); const o2 = document.getElementById('sightseeingOriginLabel'); if (o1) o1.textContent = c.name; if (o2) o2.textContent = c.name; } tickClocks(); renderAll(); };
+    window.pickCity = (idx) => { selectedCityIndex = idx; const c = cities[idx]; if (c) { userOrigin = { lat: c.lat, lon: c.lon, name: c.name, cityCode: detectNearestHubCode(c.lat, c.lon) }; const o1 = document.getElementById('originLabel');
+      if (o1) o1.textContent = c.name;
+      if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
+      } tickClocks(); renderAll(); };
 
     window.handleAddCity = (val) => {
       if (!val) return;
@@ -1019,9 +1014,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         }
       }
       const o1 = document.getElementById('originLabel');
-      const o2 = document.getElementById('sightseeingOriginLabel');
       if (o1) o1.textContent = cleanName;
-      if (o2) o2.textContent = cleanName;
+      if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
       try {
         localStorage.setItem('panchtattva_shared_loc_v1', JSON.stringify({ lat: Number(lat), lon: Number(lon), name: cleanName, tz }));
       } catch (e) {}
@@ -1034,6 +1028,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     window.selectHomeIndiaCity = (val) => {
       if (!val) return;
       const [name, tz, latStr, lonStr] = val.split('|');
+      const presetEl = document.getElementById('userLocationPreset');
+      if (presetEl) {
+        const matchOpt = Array.from(presetEl.options).find(o => o.value.toLowerCase().includes(name.toLowerCase()));
+        if (matchOpt) presetEl.value = matchOpt.value;
+      }
       syncLocationAcrossAllTabs(parseFloat(latStr), parseFloat(lonStr), name, tz || 'Asia/Kolkata');
     };
 
@@ -2473,18 +2472,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function syncOriginLabels() {
       const o1 = document.getElementById('originLabel');
-      const o2 = document.getElementById('sightseeingOriginLabel');
       if (o1) o1.textContent = userOrigin.name;
-      if (o2) o2.textContent = userOrigin.name;
+      if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
       fetchOriginLiveTemp();
       renderTemples();
-      renderLocalSightseeing();
-    }
+      }
 
     window.changeUserOriginPreset = (val) => {
       if (!val) return;
       const [latS, lonS, name] = val.split('|');
-      ['userLocationPreset', 'sightseeingLocationPreset'].forEach(id => {
+      ['userLocationPreset'].forEach(id => {
         const el = document.getElementById(id);
         if (el && el.value !== val) el.value = val;
       });
@@ -2514,8 +2511,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     window.setCustomOriginCity = () => geocodeAndSetCity(document.getElementById('customOriginInput')?.value);
-    window.setCustomSightseeingCity = () => geocodeAndSetCity(document.getElementById('customSightseeingInput')?.value);
-
     window.triggerGps = () => {
       const msg = document.getElementById('gpsStatusMsg');
       if (!navigator.geolocation) {
@@ -2548,11 +2543,533 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderTemples();
     };
 
-    function getTrainsForTemple(t, terminalFilter) {
-      const list = CORRIDOR_TRAINS[t.corridor] || CORRIDOR_TRAINS["BZA"];
-      if (terminalFilter === 'ALL') return list;
-      return list.filter(tr => tr.origin.includes(terminalFilter));
+    const CITY_STATION_HUBS = [
+      { key: 'secunderabad|hyderabad', label: 'Hyderabad / Secunderabad', lat: 17.4344, lon: 78.5013, isHyd: true,
+        allLabel: '🚆 All 4 Hyd Terminals',
+        stations: [
+          { code: 'SC', name: 'Secunderabad Jn (SC)' },
+          { code: 'HYB', name: 'Hyderabad Deccan (HYB)' },
+          { code: 'KCG', name: 'Kacheguda (KCG)' },
+          { code: 'CHZ', name: 'Charlapalli Terminal (CHZ)' }
+        ]
+      },
+      { key: 'visakhapatnam|vizag', label: 'Visakhapatnam', lat: 17.6868, lon: 83.2185,
+        allLabel: '🚆 All Visakhapatnam Stations',
+        stations: [
+          { code: 'VSKP', name: 'Visakhapatnam Jn (VSKP)' },
+          { code: 'DVD', name: 'Duvvada (DVD)' },
+          { code: 'SCM', name: 'Simhachalam (SCM)' },
+          { code: 'AKP', name: 'Anakapalle (AKP)' }
+        ]
+      },
+      { key: 'vijayawada', label: 'Vijayawada', lat: 16.5062, lon: 80.6480,
+        allLabel: '🚆 All Vijayawada Stations',
+        stations: [
+          { code: 'BZA', name: 'Vijayawada Jn (BZA)' },
+          { code: 'GNT', name: 'Guntur Jn (GNT)' },
+          { code: 'TEL', name: 'Tenali Jn (TEL)' },
+          { code: 'RYP', name: 'Rayanapadu (RYP)' }
+        ]
+      },
+      { key: 'tirupati', label: 'Tirupati', lat: 13.6288, lon: 79.4192,
+        allLabel: '🚆 All Tirupati Stations',
+        stations: [
+          { code: 'TPTY', name: 'Tirupati Main (TPTY)' },
+          { code: 'RU', name: 'Renigunta Jn (RU)' },
+          { code: 'GDR', name: 'Gudur Jn (GDR)' },
+          { code: 'PAK', name: 'Pakala Jn (PAK)' }
+        ]
+      },
+      { key: 'warangal|hanamkonda|kazipet', label: 'Warangal / Hanamkonda', lat: 17.9689, lon: 79.5941,
+        allLabel: '🚆 All Warangal / Kazipet Stations',
+        stations: [
+          { code: 'KZJ', name: 'Kazipet Jn (KZJ)' },
+          { code: 'WL', name: 'Warangal (WL)' },
+          { code: 'DKJ', name: 'Dornakal Jn (DKJ)' },
+          { code: 'MABD', name: 'Mahbubabad (MABD)' }
+        ]
+      },
+      { key: 'nizamabad', label: 'Nizamabad', lat: 18.6725, lon: 78.0941,
+        allLabel: '🚆 All Nizamabad Stations',
+        stations: [
+          { code: 'NZB', name: 'Nizamabad Jn (NZB)' },
+          { code: 'KMC', name: 'Kamareddy (KMC)' },
+          { code: 'BSX', name: 'Basar (BSX)' },
+          { code: 'MUE', name: 'Mudkhed Jn (MUE)' }
+        ]
+      },
+      { key: 'karimnagar', label: 'Karimnagar', lat: 18.4386, lon: 79.1288,
+        allLabel: '🚆 All Karimnagar Stations',
+        stations: [
+          { code: 'KRMR', name: 'Karimnagar (KRMR)' },
+          { code: 'PDPL', name: 'Peddapalli Jn (PDPL)' },
+          { code: 'RDM', name: 'Ramagundam (RDM)' },
+          { code: 'KZJ', name: 'Kazipet Jn (KZJ)' }
+        ]
+      },
+      { key: 'khammam', label: 'Khammam', lat: 17.2473, lon: 80.1514,
+        allLabel: '🚆 All Khammam Stations',
+        stations: [
+          { code: 'KMT', name: 'Khammam (KMT)' },
+          { code: 'DKJ', name: 'Dornakal Jn (DKJ)' },
+          { code: 'BDCR', name: 'Bhadrachalam Road (BDCR)' },
+          { code: 'MDR', name: 'Madhira (MDR)' }
+        ]
+      },
+      { key: 'nellore', label: 'Nellore', lat: 14.4426, lon: 79.9865,
+        allLabel: '🚆 All Nellore Stations',
+        stations: [
+          { code: 'NLR', name: 'Nellore (NLR)' },
+          { code: 'GDR', name: 'Gudur Jn (GDR)' },
+          { code: 'BTTR', name: 'Bitragunta (BTTR)' },
+          { code: 'KVZ', name: 'Kavali (KVZ)' }
+        ]
+      },
+      { key: 'kurnool', label: 'Kurnool', lat: 15.8281, lon: 78.0373,
+        allLabel: '🚆 All Kurnool Stations',
+        stations: [
+          { code: 'KRNT', name: 'Kurnool City (KRNT)' },
+          { code: 'DHNE', name: 'Dhone Jn (DHNE)' },
+          { code: 'NDL', name: 'Nandyal Jn (NDL)' },
+          { code: 'GTL', name: 'Guntakal Jn (GTL)' }
+        ]
+      },
+      { key: 'rajahmundry', label: 'Rajahmundry', lat: 17.0005, lon: 81.8040,
+        allLabel: '🚆 All Rajahmundry Stations',
+        stations: [
+          { code: 'RJY', name: 'Rajahmundry (RJY)' },
+          { code: 'SLO', name: 'Samalkot Jn (SLO)' },
+          { code: 'NDD', name: 'Nidadavolu Jn (NDD)' },
+          { code: 'CCT', name: 'Kakinada Town (CCT)' }
+        ]
+      },
+      { key: 'guntur', label: 'Guntur', lat: 16.3067, lon: 80.4365,
+        allLabel: '🚆 All Guntur Stations',
+        stations: [
+          { code: 'GNT', name: 'Guntur Jn (GNT)' },
+          { code: 'BZA', name: 'Vijayawada Jn (BZA)' },
+          { code: 'TEL', name: 'Tenali Jn (TEL)' },
+          { code: 'NRT', name: 'Narsaraopet (NRT)' }
+        ]
+      },
+      { key: 'bengaluru|bangalore', label: 'Bengaluru', lat: 12.9716, lon: 77.5946,
+        allLabel: '🚆 All Bengaluru Terminals',
+        stations: [
+          { code: 'SBC', name: 'KSR Bengaluru City Jn (SBC)' },
+          { code: 'YPR', name: 'Yesvantpur Jn (YPR)' },
+          { code: 'SMVB', name: 'SMVT Bengaluru (SMVB)' },
+          { code: 'BNC', name: 'Bengaluru Cantt (BNC)' }
+        ]
+      },
+      { key: 'mysuru|mysore', label: 'Mysuru', lat: 12.2958, lon: 76.6394,
+        allLabel: '🚆 All Mysuru Stations',
+        stations: [
+          { code: 'MYS', name: 'Mysuru Jn (MYS)' },
+          { code: 'MYA', name: 'Mandya (MYA)' },
+          { code: 'NTW', name: 'Nanjangud Town (NTW)' },
+          { code: 'SBC', name: 'KSR Bengaluru Jn (SBC)' }
+        ]
+      },
+      { key: 'mangaluru|mangalore', label: 'Mangaluru', lat: 12.9141, lon: 74.8560,
+        allLabel: '🚆 All Mangaluru Stations',
+        stations: [
+          { code: 'MAJN', name: 'Mangaluru Jn (MAJN)' },
+          { code: 'MAQ', name: 'Mangaluru Central (MAQ)' },
+          { code: 'SL', name: 'Surathkal (SL)' },
+          { code: 'UD', name: 'Udupi (UD)' }
+        ]
+      },
+      { key: 'hubballi|hubli', label: 'Hubballi', lat: 15.3647, lon: 75.1240,
+        allLabel: '🚆 All Hubballi Stations',
+        stations: [
+          { code: 'UBL', name: 'SSS Hubballi Jn (UBL)' },
+          { code: 'DWR', name: 'Dharwad (DWR)' },
+          { code: 'GDG', name: 'Gadag Jn (GDG)' },
+          { code: 'HPT', name: 'Hosapete Jn (HPT)' }
+        ]
+      },
+      { key: 'udupi', label: 'Udupi', lat: 13.3409, lon: 74.7421,
+        allLabel: '🚆 All Udupi Stations',
+        stations: [
+          { code: 'UD', name: 'Udupi (UD)' },
+          { code: 'KUDA', name: 'Kundapura (KUDA)' },
+          { code: 'BYNR', name: 'Byndoor Mookambika Rd (BYNR)' },
+          { code: 'MAJN', name: 'Mangaluru Jn (MAJN)' }
+        ]
+      },
+      { key: 'chennai', label: 'Chennai', lat: 13.0827, lon: 80.2707,
+        allLabel: '🚆 All Chennai Terminals',
+        stations: [
+          { code: 'MAS', name: 'MGR Chennai Central (MAS)' },
+          { code: 'MS', name: 'Chennai Egmore (MS)' },
+          { code: 'TBM', name: 'Tambaram (TBM)' },
+          { code: 'AJJ', name: 'Arakkonam Jn (AJJ)' }
+        ]
+      },
+      { key: 'madurai', label: 'Madurai', lat: 9.9252, lon: 78.1198,
+        allLabel: '🚆 All Madurai Stations',
+        stations: [
+          { code: 'MDU', name: 'Madurai Jn (MDU)' },
+          { code: 'DG', name: 'Dindigul Jn (DG)' },
+          { code: 'VPT', name: 'Virudhunagar Jn (VPT)' },
+          { code: 'TPJ', name: 'Tiruchirappalli Jn (TPJ)' }
+        ]
+      },
+      { key: 'coimbatore', label: 'Coimbatore', lat: 11.0168, lon: 76.9558,
+        allLabel: '🚆 All Coimbatore Stations',
+        stations: [
+          { code: 'CBE', name: 'Coimbatore Jn (CBE)' },
+          { code: 'PTJ', name: 'Podanur Jn (PTJ)' },
+          { code: 'ED', name: 'Erode Jn (ED)' },
+          { code: 'TUP', name: 'Tiruppur (TUP)' }
+        ]
+      },
+      { key: 'tiruchirappalli|trichy', label: 'Tiruchirappalli', lat: 10.7905, lon: 78.7047,
+        allLabel: '🚆 All Tiruchirappalli Stations',
+        stations: [
+          { code: 'TPJ', name: 'Tiruchirappalli Jn (TPJ)' },
+          { code: 'SRGM', name: 'Srirangam (SRGM)' },
+          { code: 'TJ', name: 'Thanjavur Jn (TJ)' },
+          { code: 'KRR', name: 'Karur Jn (KRR)' }
+        ]
+      },
+      { key: 'thanjavur', label: 'Thanjavur', lat: 10.7870, lon: 79.1378,
+        allLabel: '🚆 All Thanjavur Stations',
+        stations: [
+          { code: 'TJ', name: 'Thanjavur Jn (TJ)' },
+          { code: 'KMU', name: 'Kumbakonam (KMU)' },
+          { code: 'TPJ', name: 'Tiruchirappalli Jn (TPJ)' },
+          { code: 'MV', name: 'Mayiladuthurai Jn (MV)' }
+        ]
+      },
+      { key: 'kochi|ernakulam', label: 'Kochi / Ernakulam', lat: 9.9312, lon: 76.2673,
+        allLabel: '🚆 All Kochi / Ernakulam Stations',
+        stations: [
+          { code: 'ERS', name: 'Ernakulam Jn South (ERS)' },
+          { code: 'ERN', name: 'Ernakulam Town North (ERN)' },
+          { code: 'AWY', name: 'Aluva (AWY)' },
+          { code: 'TCR', name: 'Thrissur (TCR)' }
+        ]
+      },
+      { key: 'thiruvananthapuram|trivandrum', label: 'Thiruvananthapuram', lat: 8.5241, lon: 76.9366,
+        allLabel: '🚆 All Thiruvananthapuram Stations',
+        stations: [
+          { code: 'TVC', name: 'Thiruvananthapuram Central (TVC)' },
+          { code: 'KCVL', name: 'Kochuveli (KCVL)' },
+          { code: 'QLN', name: 'Kollam Jn (QLN)' },
+          { code: 'VAK', name: 'Varkala Sivagiri (VAK)' }
+        ]
+      },
+      { key: 'thrissur', label: 'Thrissur', lat: 10.5276, lon: 76.2144,
+        allLabel: '🚆 All Thrissur Stations',
+        stations: [
+          { code: 'TCR', name: 'Thrissur (TCR)' },
+          { code: 'GUV', name: 'Guruvayur (GUV)' },
+          { code: 'SRR', name: 'Shoranur Jn (SRR)' },
+          { code: 'ERS', name: 'Ernakulam Jn (ERS)' }
+        ]
+      },
+      { key: 'kozhikode|calicut', label: 'Kozhikode', lat: 11.2588, lon: 75.7804,
+        allLabel: '🚆 All Kozhikode Stations',
+        stations: [
+          { code: 'CLT', name: 'Kozhikode Main (CLT)' },
+          { code: 'TIR', name: 'Tirur (TIR)' },
+          { code: 'SRR', name: 'Shoranur Jn (SRR)' },
+          { code: 'CAN', name: 'Kannur (CAN)' }
+        ]
+      },
+      { key: 'kottayam', label: 'Kottayam', lat: 9.5916, lon: 76.5222,
+        allLabel: '🚆 All Kottayam Stations',
+        stations: [
+          { code: 'KTYM', name: 'Kottayam (KTYM)' },
+          { code: 'CNGR', name: 'Chengannur (CNGR)' },
+          { code: 'TRVL', name: 'Thiruvalla (TRVL)' },
+          { code: 'ERS', name: 'Ernakulam Jn (ERS)' }
+        ]
+      },
+      { key: 'pune', label: 'Pune', lat: 18.5204, lon: 73.8567,
+        allLabel: '🚆 All Pune Stations',
+        stations: [
+          { code: 'PUNE', name: 'Pune Jn (PUNE)' },
+          { code: 'SVJR', name: 'Shivajinagar (SVJR)' },
+          { code: 'DD', name: 'Daund Jn (DD)' },
+          { code: 'LNL', name: 'Lonavala (LNL)' }
+        ]
+      },
+      { key: 'mumbai', label: 'Mumbai', lat: 19.0760, lon: 72.8777,
+        allLabel: '🚆 All Mumbai Terminals',
+        stations: [
+          { code: 'CSMT', name: 'Mumbai CSMT (CSMT)' },
+          { code: 'LTT', name: 'Lokmanya Tilak Terminus (LTT)' },
+          { code: 'DR', name: 'Dadar Central/Western (DR)' },
+          { code: 'KYN', name: 'Kalyan Jn (KYN)' }
+        ]
+      },
+      { key: 'nagpur', label: 'Nagpur', lat: 21.1458, lon: 79.0882,
+        allLabel: '🚆 All Nagpur Stations',
+        stations: [
+          { code: 'NGP', name: 'Nagpur Jn (NGP)' },
+          { code: 'AJNI', name: 'Ajni (AJNI)' },
+          { code: 'WR', name: 'Wardha Jn (WR)' },
+          { code: 'G', name: 'Gondia Jn (G)' }
+        ]
+      },
+      { key: 'nashik', label: 'Nashik', lat: 19.9975, lon: 73.7898,
+        allLabel: '🚆 All Nashik Stations',
+        stations: [
+          { code: 'NK', name: 'Nashik Road (NK)' },
+          { code: 'MMR', name: 'Manmad Jn (MMR)' },
+          { code: 'IGP', name: 'Igatpuri (IGP)' },
+          { code: 'CSN', name: 'Chalisgaon Jn (CSN)' }
+        ]
+      },
+      { key: 'shirdi', label: 'Shirdi', lat: 19.7645, lon: 74.4762,
+        allLabel: '🚆 All Shirdi Stations',
+        stations: [
+          { code: 'SNSI', name: 'Sainagar Shirdi (SNSI)' },
+          { code: 'KPG', name: 'Kopargaon (KPG)' },
+          { code: 'MMR', name: 'Manmad Jn (MMR)' },
+          { code: 'BAP', name: 'Belapur (BAP)' }
+        ]
+      },
+      { key: 'bhubaneswar|puri', label: 'Bhubaneswar / Puri', lat: 20.2961, lon: 85.8245,
+        allLabel: '🚆 All BBS / Puri Stations',
+        stations: [
+          { code: 'BBS', name: 'Bhubaneswar (BBS)' },
+          { code: 'PURI', name: 'Puri Terminus (PURI)' },
+          { code: 'KUR', name: 'Khurda Road Jn (KUR)' },
+          { code: 'CTC', name: 'Cuttack Jn (CTC)' }
+        ]
+      },
+      { key: 'cuttack', label: 'Cuttack', lat: 20.4625, lon: 85.8830,
+        allLabel: '🚆 All Cuttack Stations',
+        stations: [
+          { code: 'CTC', name: 'Cuttack Jn (CTC)' },
+          { code: 'BBS', name: 'Bhubaneswar (BBS)' },
+          { code: 'JJKR', name: 'Jajpur Keonjhar Rd (JJKR)' },
+          { code: 'KUR', name: 'Khurda Road Jn (KUR)' }
+        ]
+      },
+      { key: 'kolkata', label: 'Kolkata', lat: 22.5726, lon: 88.3639,
+        allLabel: '🚆 All Kolkata Terminals',
+        stations: [
+          { code: 'HWH', name: 'Howrah Jn (HWH)' },
+          { code: 'SDAH', name: 'Sealdah (SDAH)' },
+          { code: 'KOAA', name: 'Kolkata Chitpur (KOAA)' },
+          { code: 'SHM', name: 'Shalimar (SHM)' }
+        ]
+      },
+      { key: 'varanasi', label: 'Varanasi', lat: 25.3176, lon: 82.9739,
+        allLabel: '🚆 All Varanasi Stations',
+        stations: [
+          { code: 'BSB', name: 'Varanasi Jn Cantt (BSB)' },
+          { code: 'BSBS', name: 'Banaras (BSBS)' },
+          { code: 'DDU', name: 'Pt. DD Upadhyaya Jn (DDU)' },
+          { code: 'PRYJ', name: 'Prayagraj Jn (PRYJ)' }
+        ]
+      },
+      { key: 'ayodhya', label: 'Ayodhya', lat: 26.7922, lon: 82.1998,
+        allLabel: '🚆 All Ayodhya Stations',
+        stations: [
+          { code: 'AY', name: 'Ayodhya Dham Jn (AY)' },
+          { code: 'AYC', name: 'Ayodhya Cantt (AYC)' },
+          { code: 'SLN', name: 'Sultanpur Jn (SLN)' },
+          { code: 'LKO', name: 'Lucknow NR (LKO)' }
+        ]
+      },
+      { key: 'prayagraj|allahabad', label: 'Prayagraj', lat: 25.4358, lon: 81.8463,
+        allLabel: '🚆 All Prayagraj Stations',
+        stations: [
+          { code: 'PRYJ', name: 'Prayagraj Jn (PRYJ)' },
+          { code: 'PRRB', name: 'Prayagraj Rambag (PRRB)' },
+          { code: 'NYN', name: 'Naini Jn (NYN)' },
+          { code: 'COI', name: 'Prayagraj Chheoki (COI)' }
+        ]
+      },
+      { key: 'lucknow', label: 'Lucknow', lat: 26.8467, lon: 80.9462,
+        allLabel: '🚆 All Lucknow Stations',
+        stations: [
+          { code: 'LKO', name: 'Lucknow Charbagh (LKO)' },
+          { code: 'LJN', name: 'Lucknow Jn NER (LJN)' },
+          { code: 'ASH', name: 'Aishbagh Jn (ASH)' },
+          { code: 'CNB', name: 'Kanpur Central (CNB)' }
+        ]
+      },
+      { key: 'delhi', label: 'New Delhi', lat: 28.6139, lon: 77.2090,
+        allLabel: '🚆 All Delhi Terminals',
+        stations: [
+          { code: 'NDLS', name: 'New Delhi (NDLS)' },
+          { code: 'NZM', name: 'Hazrat Nizamuddin (NZM)' },
+          { code: 'DLI', name: 'Old Delhi Jn (DLI)' },
+          { code: 'ANVT', name: 'Anand Vihar Terminal (ANVT)' }
+        ]
+      },
+      { key: 'haridwar|rishikesh|dehradun', label: 'Haridwar / Rishikesh', lat: 29.9457, lon: 78.1642,
+        allLabel: '🚆 All Haridwar / Uttarakhand Stations',
+        stations: [
+          { code: 'HW', name: 'Haridwar Jn (HW)' },
+          { code: 'YNRK', name: 'Yog Nagari Rishikesh (YNRK)' },
+          { code: 'DDN', name: 'Dehradun (DDN)' },
+          { code: 'LRJ', name: 'Laksar Jn (LRJ)' }
+        ]
+      },
+      { key: 'ahmedabad', label: 'Ahmedabad', lat: 23.0225, lon: 72.5714,
+        allLabel: '🚆 All Ahmedabad Stations',
+        stations: [
+          { code: 'ADI', name: 'Ahmedabad Jn Kalupur (ADI)' },
+          { code: 'SBIB', name: 'Sabarmati BG (SBIB)' },
+          { code: 'BRC', name: 'Vadodara Jn (BRC)' },
+          { code: 'ANND', name: 'Anand Jn (ANND)' }
+        ]
+      },
+      { key: 'surat|vadodara|rajkot|dwarka', label: 'Gujarat Hub', lat: 22.3072, lon: 73.1812,
+        allLabel: '🚆 All Gujarat Hub Stations',
+        stations: [
+          { code: 'BRC', name: 'Vadodara Jn (BRC)' },
+          { code: 'ST', name: 'Surat (ST)' },
+          { code: 'RJT', name: 'Rajkot Jn (RJT)' },
+          { code: 'DWK', name: 'Dwarka (DWK)' }
+        ]
+      },
+      { key: 'jaipur|udaipur|jodhpur|ajmer', label: 'Rajasthan Hub', lat: 26.9124, lon: 75.7873,
+        allLabel: '🚆 All Rajasthan Hub Stations',
+        stations: [
+          { code: 'JP', name: 'Jaipur Jn (JP)' },
+          { code: 'AII', name: 'Ajmer Jn (AII)' },
+          { code: 'UDZ', name: 'Udaipur City (UDZ)' },
+          { code: 'JU', name: 'Jodhpur Jn (JU)' }
+        ]
+      },
+      { key: 'ujjain|indore|bhopal|jabalpur', label: 'Madhya Pradesh Hub', lat: 23.2599, lon: 77.4126,
+        allLabel: '🚆 All MP Hub Stations',
+        stations: [
+          { code: 'UJN', name: 'Ujjain Jn (UJN)' },
+          { code: 'INDB', name: 'Indore Jn (INDB)' },
+          { code: 'BPL', name: 'Bhopal Jn (BPL)' },
+          { code: 'RKMP', name: 'Rani Kamalapati (RKMP)' }
+        ]
+      },
+      { key: 'patna|gaya|ranchi|guwahati', label: 'East India Hub', lat: 25.5941, lon: 85.1376,
+        allLabel: '🚆 All East India Stations',
+        stations: [
+          { code: 'PNBE', name: 'Patna Jn (PNBE)' },
+          { code: 'GAYA', name: 'Gaya Jn (GAYA)' },
+          { code: 'RNC', name: 'Ranchi Jn (RNC)' },
+          { code: 'GHY', name: 'Guwahati (GHY)' }
+        ]
+      },
+      { key: 'amritsar|chandigarh|jammu|srinagar', label: 'North India Hub', lat: 31.6340, lon: 74.8723,
+        allLabel: '🚆 All North India Stations',
+        stations: [
+          { code: 'ASR', name: 'Amritsar Jn (ASR)' },
+          { code: 'CDG', name: 'Chandigarh Jn (CDG)' },
+          { code: 'UMB', name: 'Ambala Cantt Jn (UMB)' },
+          { code: 'JAT', name: 'Jammu Tawi (JAT)' }
+        ]
+      }
+    ];
+
+    function getActiveOriginStationHub() {
+      const oName = (userOrigin?.name || '').toLowerCase();
+      for (const hub of CITY_STATION_HUBS) {
+        const keys = hub.key.split('|');
+        if (keys.some(k => oName.includes(k))) return hub;
+      }
+      // Fallback: pick nearest station hub by coordinates so GPS or any custom city gets its nearest major junctions
+      let bestHub = CITY_STATION_HUBS[0];
+      let bestDist = Infinity;
+      for (const hub of CITY_STATION_HUBS) {
+        const d = haversineKm(userOrigin.lat, userOrigin.lon, hub.lat, hub.lon);
+        if (d < bestDist) {
+          bestDist = d;
+          bestHub = hub;
+        }
+      }
+      return bestHub;
     }
+
+    function updateOriginTerminalsDropdown() {
+      const termSel = document.getElementById('terminalSelect');
+      if (!termSel) return;
+      const hub = getActiveOriginStationHub();
+      const prevVal = termSel.value;
+      const opts = [
+        `<option value="ALL">${hub.allLabel}</option>`,
+        ...hub.stations.map(st => `<option value="${st.code}">${st.name}</option>`)
+      ];
+      termSel.innerHTML = opts.join('');
+      const validCodes = ['ALL', ...hub.stations.map(s => s.code)];
+      termSel.value = validCodes.includes(prevVal) ? prevVal : 'ALL';
+    }
+
+
+    function getTrainsForTemple(t, terminalFilter) {
+      const hub = getActiveOriginStationHub();
+      if (hub.isHyd) {
+        const list = CORRIDOR_TRAINS[t.corridor] || CORRIDOR_TRAINS["BZA"];
+        if (terminalFilter === 'ALL') return list;
+        return list.filter(tr => tr.origin.includes(terminalFilter));
+      }
+
+      const cityShort = (userOrigin?.name || hub.label).split('/')[0].split(',')[0].trim();
+      const s0 = hub.stations[0]?.code || 'STN';
+      const s1 = hub.stations[1]?.code || s0;
+      const s2 = hub.stations[2]?.code || s0;
+      const s3 = hub.stations[3]?.code || s1;
+      const destStation = (t.travelGuide?.alightStation || t.corridor || 'Destination').replace(/^~?\d+(?:\.\d+)?\s*km\s+from\s+/i, '');
+      const distKm = haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon);
+      const estHrs = Math.max(2, Math.round(distKm / 55));
+      const estMins = (distKm % 3) * 15;
+      const durStr = `${String(estHrs).padStart(2, '0')}h ${String(estMins).padStart(2, '0')}m`;
+      const durFast = `${String(Math.max(1, estHrs - 1)).padStart(2, '0')}h ${String((estMins + 30) % 60).padStart(2, '0')}m`;
+
+      const dynamicTrains = [
+        {
+          no: '20801',
+          name: `${cityShort}–${destStation.split('(')[0].trim()} Superfast / Vande Bharat`,
+          origin: `${s0} / ${s1}`,
+          dep: '06:15',
+          arr: t.corridor,
+          dur: durFast,
+          days: 'Daily',
+          classes: 'CC EC 2A 3A SL'
+        },
+        {
+          no: '12711',
+          name: `${cityShort}–${t.state} Express (via ${s1} / ${s2})`,
+          origin: `${s0} / ${s1} / ${s2}`,
+          dep: '14:40',
+          arr: t.corridor,
+          dur: durStr,
+          days: 'Daily',
+          classes: '1A 2A 3A SL'
+        },
+        {
+          no: '17245',
+          name: `${cityShort} Overnight Pilgrim Express (via ${s3})`,
+          origin: `${s0} / ${s3}`,
+          dep: '21:10',
+          arr: t.corridor,
+          dur: durStr,
+          days: 'Daily',
+          classes: '2A 3A 3E SL'
+        },
+        {
+          no: '07482',
+          name: `${s1}–${s2} Junction Link Express`,
+          origin: `${s1} / ${s2}`,
+          dep: '18:25',
+          arr: t.corridor,
+          dur: durStr,
+          days: 'Mon Wed Fri Sun',
+          classes: '3A SL 2S'
+        }
+      ];
+
+      if (!terminalFilter || terminalFilter === 'ALL') return dynamicTrains;
+      return dynamicTrains.filter(tr => tr.origin.includes(terminalFilter));
+    }
+
 
     const STATE_I18N = {
       'Telangana': { te: 'తెలంగాణ', hi: 'तेलंगाना' },
@@ -2676,7 +3193,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
 
     // =========================================================================
-    // LIVE TEMPERATURE ENGINE (TEMPLES, SELECTED LOCATIONS & SIGHTSEEING)
+    // LIVE TEMPERATURE ENGINE (TEMPLES & SELECTED LOCATIONS)
     // =========================================================================
     const liveTempCache = {};
     const originLiveTemp = { temp: null, label: '--°C', live: false };
@@ -2790,15 +3307,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         }
       }
       fetchBatchOpenMeteo(uniquePts);
-    }
-
-    function getSightseeingPlaceCoords(placeIdx) {
-      // Slight deterministic coordinate offset around userOrigin so each sightseeing spot gets its own live coordinate reading
-      const angle = (placeIdx * 1.15) % (Math.PI * 2);
-      const radiusDeg = 0.04 + (placeIdx % 4) * 0.025;
-      const lat = userOrigin.lat + Math.sin(angle) * radiusDeg;
-      const lon = userOrigin.lon + Math.cos(angle) * radiusDeg;
-      return { lat, lon, key: getCoordTempKey(lat, lon) };
     }
 
     const TEMPLE_SEARCH_ALIASES = {
@@ -2947,8 +3455,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }).join('');
       fetchTempsForVisibleTemples(visible);
       renderYatraPlanner();
-      if (typeof renderIndiaTempleMap === 'function') renderIndiaTempleMap(filtered);
-    };
+      };
 
     window.openTempleModal = (id, focus = 'details') => {
       const t = BASE_TEMPLES.find(x => x.id === id);
@@ -2978,7 +3485,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             ${loc.historyParagraphs.map(p => `<p class="text-xs text-slate-200 leading-relaxed">${p}</p>`).join('')}
           </div>
           <div class="p-3 rounded-2xl bg-emerald-950/35 border border-emerald-500/30 space-y-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">🧭 Nearby Places & Sightseeing</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">🧭 Nearby Places</h3>
             <ul class="space-y-1.5 text-xs text-slate-200">
               ${t.nearby.map(pl => `<li>✦ ${pl}</li>`).join('')}
             </ul>
@@ -3019,7 +3526,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const trainsHtml = `
         <div class="space-y-2.5 text-xs">
           <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30">
-            <div><strong>🚉 Alight Station:</strong> ${t.travelGuide.alightStation} (${t.travelGuide.onwardDistance})</div>
+            <div><strong>🚉 Boarding (${userOrigin.name}):</strong> ${getActiveOriginStationHub().stations.map(s => s.name).join(' • ')}</div>
+            <div class="mt-1"><strong>🏁 Alight Station:</strong> ${t.travelGuide.alightStation} (${t.travelGuide.onwardDistance})</div>
             <div class="text-[11px] text-slate-300 mt-1">${t.lastMile}</div>
           </div>
           ${trains.map(tr => `
@@ -3035,9 +3543,29 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         </div>
       `;
 
+      const activeHub = getActiveOriginStationHub();
+      const displayBuses = activeHub.isHyd ? buses : [
+        {
+          op: `State RTC / Volvo AC Express (${userOrigin.name.split('/')[0].trim()})`,
+          from: `${userOrigin.name.split('/')[0].trim()} Central Bus Station`,
+          to: `${t.district} / ${t.name.split('(')[0].trim()}`,
+          timings: '06:00, 14:30, 19:30, 21:15',
+          dur: `~${Math.max(1, Math.round(distKm / 48))}h 30m`,
+          fare: `₹${Math.max(120, Math.round(distKm * 1.4))} – ₹${Math.max(250, Math.round(distKm * 2.4))}`
+        },
+        {
+          op: 'AbhiBus / RedBus Partner AC Sleeper & Seater',
+          from: `${userOrigin.name.split('/')[0].trim()} Major Boarding Points`,
+          to: `${t.district} Temple / Highway Stop`,
+          timings: '18:00, 20:00, 21:30, 22:30',
+          dur: `~${Math.max(1, Math.round(distKm / 50))}h 00m`,
+          fare: `₹${Math.max(180, Math.round(distKm * 1.6))} – ₹${Math.max(350, Math.round(distKm * 2.8))}`
+        },
+        ...buses
+      ];
       const busesHtml = `
         <div class="space-y-2.5 text-xs">
-          ${buses.map(b => `
+          ${displayBuses.map(b => `
             <div class="p-3 rounded-xl bg-white/5 border border-purple-400/25 space-y-1">
               <div class="flex justify-between font-bold">
                 <span class="text-purple-200">${b.op}</span>
@@ -3078,70 +3606,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       document.getElementById('templeModal').classList.remove('hidden');
     };
     window.closeTempleModal = () => document.getElementById('templeModal')?.classList.add('hidden');
-
-
-    window.renderLocalSightseeing = () => {
-      const box = document.getElementById('localSightseeingContainer');
-      if (!box) return;
-      const hubCode = LOCAL_SIGHTSEEING[userOrigin.cityCode] ? userOrigin.cityCode : detectNearestHubCode(userOrigin.lat, userOrigin.lon);
-      const hub = LOCAL_SIGHTSEEING[hubCode] || LOCAL_SIGHTSEEING.HYD;
-      const hubTitle = currentLang === 'te' ? hub.hubTe : currentLang === 'hi' ? hub.hubHi : hub.hubEn;
-
-      const placePts = hub.places.map((_, idx) => getSightseeingPlaceCoords(idx));
-
-      const nearbyTemples = BASE_TEMPLES
-        .map(t => ({ ...t, dist: haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon) }))
-        .filter(t => t.dist <= 75)
-        .sort((a, b) => a.dist - b.dist)
-        .slice(0, 6);
-
-      box.innerHTML = `
-        <div class="glass rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="text-xs font-bold text-emerald-300">🧭 ${hubTitle} — Tourist Highlights</div>
-            <span class="origin-live-temp-badge text-[11px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">${formatCoordTempBadge(userOrigin.lat, userOrigin.lon)}</span>
-          </div>
-          ${hub.places.map((p, idx) => {
-            const pName = currentLang === 'te' ? p.nameTe : currentLang === 'hi' ? p.nameHi : p.nameEn;
-            const pDesc = currentLang === 'te' ? p.descTe : currentLang === 'hi' ? p.descHi : p.descEn;
-            const pt = placePts[idx];
-            return `
-              <div class="bg-white/5 rounded-xl p-3 space-y-1 border border-white/10">
-                <div class="flex justify-between items-start gap-2">
-                  <span class="text-xs font-bold text-white">${pName}</span>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <span data-live-temp-key="${pt.key}" data-lat="${pt.lat}" data-lon="${pt.lon}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 font-bold">${formatCoordTempBadge(pt.lat, pt.lon)}</span>
-                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-200 font-bold">⭐ ${p.rating || "4.5★"}</span><span class="text-[11px] font-mono text-emerald-300">${p.dist}</span>
-                  </div>
-                </div>
-                <p class="text-xs text-slate-300 leading-relaxed">${pDesc}</p>
-              </div>
-            `;
-          }).join('')}
-        </div>
-        ${nearbyTemples.length ? `
-          <div class="glass rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-bold text-amber-300">🛕 Sacred Shrines Within 75 km of ${userOrigin.name}</div>
-            ${nearbyTemples.map(t => `
-              <div onclick="openTempleModal('${t.id}', 'details')" class="bg-white/5 rounded-xl p-3 flex justify-between items-center gap-2 border border-white/10">
-                <div>
-                  <div class="text-xs font-bold text-white">${getLocalizedTemple(t).displayName}</div>
-                  <div class="text-[11px] text-slate-400">${t.deity}</div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span>
-                  <span class="text-[11px] font-mono text-sky-300">~${t.dist} km →</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
-      `;
-
-      fetchOriginLiveTemp();
-      fetchBatchOpenMeteo(placePts);
-      fetchTempsForVisibleTemples(nearbyTemples);
-    };
     // 8. Festivals & Detailed Multi-Paragraph Puranic Stories
     const userNakSelect = document.getElementById('userNakshatra');
     NAK_EN.forEach((n, idx) => {
@@ -3622,8 +4086,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderFestivals();
       fetchOriginLiveTemp();
       renderTemples();
-      renderLocalSightseeing();
-    }
+      }
 
     datePicker.addEventListener('change', () => {
       if (!datePicker.value) return;
@@ -3946,65 +4409,3 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
   const obs = new MutationObserver(applyBg);
   if (document.body) obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
-
-
-
-let indiaLeafletMapInstance = null;
-let indiaMarkersLayer = null;
-
-window.resetIndiaMapZoom = () => {
-  if (indiaLeafletMapInstance) {
-    indiaLeafletMapInstance.setView([21.5, 79.0], 5);
-  }
-};
-
-window.renderIndiaTempleMap = (templesList) => {
-  const el = document.getElementById('indiaLeafletMap');
-  if (!el || typeof L === 'undefined') return;
-  if (!indiaLeafletMapInstance) {
-    indiaLeafletMapInstance = L.map('indiaLeafletMap', {
-      center: [21.5, 79.0],
-      zoom: 5,
-      zoomControl: true
-    });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 18
-    }).addTo(indiaLeafletMapInstance);
-    indiaMarkersLayer = L.layerGroup().addTo(indiaLeafletMapInstance);
-  }
-  setTimeout(() => {
-    if (indiaLeafletMapInstance) indiaLeafletMapInstance.invalidateSize();
-  }, 80);
-
-  indiaMarkersLayer.clearLayers();
-
-  if (userOrigin && typeof userOrigin.lat === 'number' && typeof userOrigin.lon === 'number') {
-    const originIcon = L.divIcon({
-      className: 'leaflet-origin-dot',
-      iconSize: [14, 14],
-      iconAnchor: [7, 7]
-    });
-    L.marker([userOrigin.lat, userOrigin.lon], { icon: originIcon })
-      .bindTooltip(`Origin: ${userOrigin.name}`)
-      .addTo(indiaMarkersLayer);
-  }
-
-  (templesList || []).forEach(t => {
-    if (typeof t.lat !== 'number' || typeof t.lon !== 'number') return;
-    const size = t.tier === 'TIER1' ? 12 : t.tier === 'TIER2' ? 10 : 8;
-    const goldIcon = L.divIcon({
-      className: 'leaflet-gold-dot',
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2]
-    });
-    const marker = L.marker([t.lat, t.lon], { icon: goldIcon })
-      .bindTooltip(`${t.name} (${t.district || t.state})`);
-    marker.on('click', () => {
-      if (typeof window.openTempleModal === 'function') {
-        window.openTempleModal(t.id, 'details');
-      }
-    });
-    marker.addTo(indiaMarkersLayer);
-  });
-};
