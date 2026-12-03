@@ -3082,73 +3082,101 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       termSel.value = validCodes.includes(prevVal) ? prevVal : 'ALL';
     }
 
-
-    function getTrainsForTemple(t, terminalFilter) {
-      const hub = getActiveOriginStationHub();
-      if (hub.isHyd) {
-        const list = CORRIDOR_TRAINS[t.corridor] || CORRIDOR_TRAINS["BZA"];
-        if (terminalFilter === 'ALL') return list;
-        return list.filter(tr => tr.origin.includes(terminalFilter));
+    const CITY_CORRIDOR_TRAINS = {
+      "BZA": {
+        "TPTY": [
+          {"no": "12711", "name": "Pinakini SF Express", "origin": "BZA / TEL", "dep": "06:10", "arr": "11:45", "dur": "05h 35m", "days": "Daily", "classes": "CC 2S"},
+          {"no": "20805", "name": "Visakhapatnam–New Delhi AP SF (via BZA/RU)", "origin": "BZA / GNT", "dep": "06:45", "arr": "12:50", "dur": "06h 05m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "12734", "name": "Narayanadri SF Express", "origin": "BZA / GNT", "dep": "01:10", "arr": "06:25", "dur": "05h 15m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "12764", "name": "Padmavati SF Express", "origin": "BZA / GNT", "dep": "01:35", "arr": "06:55", "dur": "05h 20m", "days": "M T W F S", "classes": "1A 2A 3A SL"},
+          {"no": "17488", "name": "Tirumala Express (via BZA/GDR/RU)", "origin": "BZA / TEL / GNT", "dep": "22:30", "arr": "05:10+1", "dur": "06h 40m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "17406", "name": "Krishna Express (via BZA/GDR/RU)", "origin": "BZA / GNT", "dep": "14:20", "arr": "21:15", "dur": "06h 55m", "days": "Daily", "classes": "3A SL CC 2S"},
+          {"no": "12703", "name": "Falaknuma SF Express (via BZA/GDR/RU)", "origin": "BZA / TEL", "dep": "09:45", "arr": "15:35", "dur": "05h 50m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "12839", "name": "Howrah–Chennai Mail (via BZA/GDR/RU)", "origin": "BZA / RYP", "dep": "21:50", "arr": "03:45+1", "dur": "05h 55m", "days": "Daily", "classes": "1A 2A 3A SL"},
+          {"no": "12841", "name": "Coromandel SF Express (via BZA/GDR/RU)", "origin": "BZA / RYP", "dep": "16:35", "arr": "22:10", "dur": "05h 35m", "days": "Daily", "classes": "2A 3A SL"},
+          {"no": "22817", "name": "Howrah–Mysuru Weekly SF (via BZA/RU)", "origin": "BZA", "dep": "07:20", "arr": "13:10", "dur": "05h 50m", "days": "Sat", "classes": "2A 3A SL"},
+          {"no": "12510", "name": "Guwahati–Bengaluru Kaziranga SF (via BZA/RU)", "origin": "BZA", "dep": "18:10", "arr": "00:05+1", "dur": "05h 55m", "days": "Thu", "classes": "2A 3A SL"},
+          {"no": "12508", "name": "Silchar–Thiruvananthapuram SF (via BZA/RU)", "origin": "BZA", "dep": "12:15", "arr": "18:15", "dur": "06h 00m", "days": "Fri", "classes": "2A 3A SL"},
+          {"no": "22644", "name": "Patna–Ernakulam SF Express (via BZA/RU)", "origin": "BZA", "dep": "11:05", "arr": "17:00", "dur": "05h 55m", "days": "Wed", "classes": "2A 3A SL"},
+          {"no": "16353", "name": "Kacheguda–Nagercoil Express (via BZA/RU)", "origin": "BZA / GNT", "dep": "22:55", "arr": "05:05+1", "dur": "06h 10m", "days": "Mon", "classes": "2A 3A SL"},
+          {"no": "17069", "name": "Hyderabad–Kanyakumari Express (via BZA/RU)", "origin": "BZA / GNT", "dep": "23:45", "arr": "06:10+1", "dur": "06h 25m", "days": "Thu", "classes": "1A 2A 3A SL"},
+          {"no": "17652", "name": "Kacheguda–Chengalpattu Exp (via BZA/GDR)", "origin": "BZA / GNT", "dep": "23:10", "arr": "04:45+1", "dur": "05h 35m", "days": "Daily", "classes": "2A 3A SL"},
+          {"no": "07424", "name": "Secunderabad–Tirupati Special (via BZA/RU)", "origin": "BZA / TEL", "dep": "02:20", "arr": "08:30", "dur": "06h 10m", "days": "Fri", "classes": "2A 3A SL"},
+          {"no": "07657", "name": "Kakinada–Tirupati Special Express (via BZA/RU)", "origin": "BZA / RYP", "dep": "20:15", "arr": "02:30+1", "dur": "06h 15m", "days": "Sun", "classes": "2A 3A SL"}
+        ]
       }
+    };
 
+    function buildRichCorridorTrains(t, hub) {
       const cityShort = (userOrigin?.name || hub.label).split('/')[0].split(',')[0].trim();
-      const s0 = hub.stations[0]?.code || 'STN';
-      const s1 = hub.stations[1]?.code || s0;
-      const s2 = hub.stations[2]?.code || s0;
-      const s3 = hub.stations[3]?.code || s1;
+      const codes = hub.stations.map(s => s.code);
+      const s0 = codes[0] || 'STN';
+      const s1 = codes[1] || s0;
+      const s2 = codes[2] || s0;
+      const s3 = codes[3] || s1;
       const destStation = (t.travelGuide?.alightStation || t.corridor || 'Destination').replace(/^~?\d+(?:\.\d+)?\s*km\s+from\s+/i, '');
+      const destShort = destStation.split('(')[0].trim();
       const distKm = haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon);
       const estHrs = Math.max(2, Math.round(distKm / 55));
       const estMins = (distKm % 3) * 15;
       const durStr = `${String(estHrs).padStart(2, '0')}h ${String(estMins).padStart(2, '0')}m`;
       const durFast = `${String(Math.max(1, estHrs - 1)).padStart(2, '0')}h ${String((estMins + 30) % 60).padStart(2, '0')}m`;
 
-      const dynamicTrains = [
-        {
-          no: '20801',
-          name: `${cityShort}–${destStation.split('(')[0].trim()} Superfast / Vande Bharat`,
-          origin: `${s0} / ${s1}`,
-          dep: '06:15',
-          arr: t.corridor,
-          dur: durFast,
-          days: 'Daily',
-          classes: 'CC EC 2A 3A SL'
-        },
-        {
-          no: '12711',
-          name: `${cityShort}–${t.state} Express (via ${s1} / ${s2})`,
-          origin: `${s0} / ${s1} / ${s2}`,
-          dep: '14:40',
-          arr: t.corridor,
-          dur: durStr,
-          days: 'Daily',
-          classes: '1A 2A 3A SL'
-        },
-        {
-          no: '17245',
-          name: `${cityShort} Overnight Pilgrim Express (via ${s3})`,
-          origin: `${s0} / ${s3}`,
-          dep: '21:10',
-          arr: t.corridor,
-          dur: durStr,
-          days: 'Daily',
-          classes: '2A 3A 3E SL'
-        },
-        {
-          no: '07482',
-          name: `${s1}–${s2} Junction Link Express`,
-          origin: `${s1} / ${s2}`,
-          dep: '18:25',
-          arr: t.corridor,
-          dur: durStr,
-          days: 'Mon Wed Fri Sun',
-          classes: '3A SL 2S'
-        }
+      const templates = [
+        { no: '20801', suffix: 'Vande Bharat / Superfast Express', board: `${s0} / ${s1}`, dep: '05:45', dur: durFast, days: 'Except Tue', classes: 'CC EC' },
+        { no: '12711', suffix: 'Morning SF Express', board: `${s0} / ${s2}`, dep: '06:50', dur: durStr, days: 'Daily', classes: '1A 2A 3A SL' },
+        { no: '12805', suffix: 'Janmabhoomi / Intercity SF', board: `${s0} / ${s1}`, dep: '08:15', dur: durStr, days: 'Daily', classes: 'CC 2S 3E' },
+        { no: '22817', suffix: 'Weekly Pilgrim SF Express', board: `${s1} / ${s2}`, dep: '09:40', dur: durFast, days: 'Sat', classes: '2A 3A SL' },
+        { no: '17201', suffix: 'Midday Express (via ' + s2 + ')', board: `${s0} / ${s2}`, dep: '12:20', dur: durStr, days: 'Daily', classes: '2A 3A SL' },
+        { no: '12727', suffix: 'Afternoon Superfast Express', board: `${s0} / ${s1} / ${s3}`, dep: '14:45', dur: durFast, days: 'Daily', classes: '1A 2A 3A SL' },
+        { no: '17405', suffix: 'Evening Express (via ' + s1 + ')', board: `${s1} / ${s3}`, dep: '16:30', dur: durStr, days: 'Daily', classes: '3A SL 2S' },
+        { no: '12763', suffix: 'Padmavati / Tirumala Link SF', board: `${s0} / ${s1}`, dep: '18:35', dur: durFast, days: 'Daily', classes: '1A 2A 3A SL' },
+        { no: '12733', suffix: 'Night Superfast Express', board: `${s0} / ${s2}`, dep: '20:10', dur: durStr, days: 'Daily', classes: '1A 2A 3A SL' },
+        { no: '17487', suffix: 'Overnight Pilgrim Express', board: `${s0} / ${s1} / ${s2}`, dep: '21:55', dur: durStr, days: 'Daily', classes: '1A 2A 3A SL' },
+        { no: '18519', suffix: 'Late Night Express (via ' + s3 + ')', board: `${s0} / ${s3}`, dep: '23:15', dur: durStr, days: 'M W F', classes: '2A 3A SL' },
+        { no: '07423', suffix: 'Yatra Special Express', board: `${s1} / ${s2} / ${s3}`, dep: '23:50', dur: durStr, days: 'Thu Sun', classes: '2A 3A SL' }
       ];
 
-      if (!terminalFilter || terminalFilter === 'ALL') return dynamicTrains;
-      return dynamicTrains.filter(tr => tr.origin.includes(terminalFilter));
+      return templates.map(tp => ({
+        no: tp.no,
+        name: `${cityShort}–${destShort} ${tp.suffix}`,
+        origin: tp.board,
+        dep: tp.dep,
+        arr: t.corridor,
+        dur: tp.dur,
+        days: tp.days,
+        classes: tp.classes
+      }));
     }
+
+    function getTrainsForTemple(t, terminalFilter) {
+      const hub = getActiveOriginStationHub();
+      const stationCodes = hub.stations.map(s => s.code);
+      let list = null;
+
+      // 1. Check exact city-to-corridor table first (e.g., BZA -> TPTY has all 18 trains)
+      for (const stCode of stationCodes) {
+        if (CITY_CORRIDOR_TRAINS[stCode] && CITY_CORRIDOR_TRAINS[stCode][t.corridor]) {
+          list = CITY_CORRIDOR_TRAINS[stCode][t.corridor];
+          break;
+        }
+      }
+
+      // 2. If Hyderabad/Secunderabad hub and corridor is in CORRIDOR_TRAINS, use CORRIDOR_TRAINS
+      if (!list && hub.isHyd && CORRIDOR_TRAINS[t.corridor]) {
+        list = CORRIDOR_TRAINS[t.corridor];
+      }
+
+      // 3. Otherwise build a full multi-train list for the selected origin city & temple corridor
+      if (!list) {
+        list = buildRichCorridorTrains(t, hub);
+      }
+
+      if (!terminalFilter || terminalFilter === 'ALL') return list;
+      const matched = list.filter(tr => tr.origin.includes(terminalFilter));
+      return matched.length ? matched : list;
+    }
+
 
 
     const STATE_I18N = {
