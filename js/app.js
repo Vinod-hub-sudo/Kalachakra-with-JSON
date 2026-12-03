@@ -3420,7 +3420,221 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
 
 
-    function getTrainsForTemple(t, terminalFilter) {
+    
+    // --- DYNAMIC TRAINS BETWEEN STATIONS ENGINE (WITH AUTOMATIC FALLBACK TO CORRIDOR_TRAINS) ---
+    window.PANCHTATTVA_TRAINS_API_ENDPOINT = window.PANCHTATTVA_TRAINS_API_ENDPOINT || '';
+    const dynamicTrainsCache = new Map();
+    const dynamicTrainsInflight = new Set();
+
+    function extractStationCode(raw) {
+      if (!raw) return '';
+      const paren = String(raw).match(/\(([A-Z]{2,5})\)/);
+      if (paren) return paren[1];
+      const tok = String(raw).trim().match(/^([A-Z]{2,5})\b/);
+      return tok ? tok[1] : '';
+    }
+
+    function resolveOriginStationCodesForApi(hub) {
+      const codes = (hub && Array.isArray(hub.stations) ? hub.stations.map(s => s.code) : []).filter(Boolean);
+      const sel = document.getElementById('terminalSelect');
+      if (sel && sel.value && sel.value !== 'ALL') {
+        return [sel.value];
+      }
+      return codes.length ? codes : ['SC'];
+    }
+
+    function resolveDestStationCodeForApi(t) {
+      const fromAlight = extractStationCode(t?.travelGuide?.alightStation);
+      if (fromAlight && fromAlight.length >= 2) return fromAlight;
+      return t?.corridor || 'TPTY';
+    }
+
+    function getJourneyDateIsoForTrains() {
+      try {
+        const dp = document.getElementById('datePicker');
+        if (dp && dp.value) return dp.value;
+      } catch (e) {}
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function normalizeApiTrainItem(item, fallbackOrigin, fallbackDest) {
+      if (!item || typeof item !== 'object') return null;
+      const no = String(item.no || item.train_number || item.trainNumber || item.number || '').trim();
+      const name = String(item.name || item.train_name || item.trainName || '').trim();
+      const dep = String(item.dep || item.departure || item.from_time || item.src_departure_time || '').trim();
+      const arr = String(item.arr || item.arrival || item.to_time || item.dest_arrival_time || '').trim();
+      if (!no && !name) return null;
+      return {
+        no: no || 'LIVE',
+        name: name || 'Express Train',
+        origin: String(item.origin || item.from || item.from_station_code || fallbackOrigin || '').trim(),
+        dest: String(item.dest || item.to || item.to_station_code || fallbackDest || '').trim(),
+        dep: dep || '--:--',
+        arr: arr || '--:--',
+        dur: String(item.dur || item.duration || item.travel_time || '--').trim(),
+        days: String(item.days || item.running_days || item.run_days || 'Check Date').trim(),
+        classes: String(item.classes || item.available_classes || '2A 3A SL').trim(),
+        _source: 'live'
+      };
+    }
+
+    function buildStationLookupUrls(fromCode, toCode, dateIso) {
+      const endpoint = (window.PANCHTATTVA_TRAINS_API_ENDPOINT || '').trim();
+      if (!endpoint) return [];
+      const [yyyy, mm, dd] = (dateIso || '').split('-');
+      const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : dateIso;
+      if (endpoint.includes('{from}') || endpoint.includes('{to}')) {
+        return [
+          endpoint
+            .replace(/\{from\}/g, encodeURIComponent(fromCode))
+            .replace(/\{to\}/g, encodeURIComponent(toCode))
+            .replace(/\{date\}/g, encodeURIComponent(dateIso))
+            .replace(/\{ddmmyyyy\}/g, encodeURIComponent(ddmmyyyy))
+        ];
+      }
+      const sep = endpoint.includes('?') ? '&' : '?';
+      return [`${endpoint}${sep}from=${encodeURIComponent(fromCode)}&to=${encodeURIComponent(toCode)}&date=${encodeURIComponent(dateIso)}&ddmmyyyy=${encodeURIComponent(ddmmyyyy)}`];
+    }
+
+    async function fetchDynamicTrainsBetweenStations(fromCodes, toCode, dateIso) {
+      const endpoint = (window.PANCHTATTVA_TRAINS_API_ENDPOINT || '').trim();
+      if (!endpoint || !fromCodes.length || !toCode) return null;
+
+      const cacheKey = `${fromCodes.join(',')}->${toCode}@${dateIso}`;
+      if (dynamicTrainsCache.has(cacheKey)) {
+        return dynamicTrainsCache.get(cacheKey);
+      }
+      if (dynamicTrainsInflight.has(cacheKey)) return null;
+      dynamicTrainsInflight.add(cacheKey);
+
+      try {
+        const collected = [];
+        const seenNos = new Set();
+
+        for (const fCode of fromCodes) {
+          const urls = buildStationLookupUrls(fCode, toCode, dateIso);
+          for (const url of urls) {
+            try {
+              const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+              const timer = controller ? setTimeout(() => controller.abort(), 5500) : null;
+              const resp = await fetch(url, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' },
+                signal: controller ? controller.signal : undefined
+              });
+              if (timer) clearTimeout(timer);
+              if (!resp || !resp.ok) continue;
+              const payload = await resp.json();
+              const rawList = Array.isArray(payload)
+                ? payload
+                : (Array.isArray(payload?.trains) ? payload.trains
+                  : (Array.isArray(payload?.data) ? payload.data
+                    : (Array.isArray(payload?.results) ? payload.results : [])));
+
+              for (const rawItem of rawList) {
+                const norm = normalizeApiTrainItem(rawItem, fCode, toCode);
+                if (!norm) continue;
+                const dedupKey = `${norm.no}|${norm.dep}|${norm.origin}`;
+                if (!seenNos.has(dedupKey)) {
+                  seenNos.add(dedupKey);
+                  collected.push(norm);
+                }
+              }
+            } catch (e) {
+              // Network/timeout/CORS error handled by automatic CORRIDOR_TRAINS fallback
+            }
+          }
+        }
+
+        if (collected.length > 0) {
+          const sortedLive = sortTrainsChronologically(collected);
+          dynamicTrainsCache.set(cacheKey, sortedLive);
+          return sortedLive;
+        }
+        return null;
+      } finally {
+        dynamicTrainsInflight.delete(cacheKey);
+      }
+    }
+
+    
+    // --- RUNNING DAYS FILTER FOR SELECTED JOURNEY DATE ---
+    function getWeekdayIndexFromIso(dateIso) {
+      if (!dateIso || typeof dateIso !== 'string') return new Date().getDay();
+      const m = dateIso.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) {
+        const parsed = new Date(dateIso);
+        return Number.isNaN(parsed.getTime()) ? new Date().getDay() : parsed.getDay();
+      }
+      const y = parseInt(m[1], 10);
+      const mo = parseInt(m[2], 10) - 1;
+      const d = parseInt(m[3], 10);
+      return new Date(Date.UTC(y, mo, d, 12, 0, 0)).getUTCDay();
+    }
+
+    function doesTrainRunOnWeekday(daysSpec, dow) {
+      if (!daysSpec || typeof daysSpec !== 'string') return true;
+      const raw = daysSpec.trim();
+      if (!raw || /^(daily|all\s*days|check\s*date|n\/a|na)$/i.test(raw)) return true;
+
+      const dayMatchers = [
+        { idx: 0, re: /\b(sun|sunday|ఆది|ఆదివారం|रवि)\b/i },
+        { idx: 1, re: /\b(mon|monday|సోమ|సోమవారం|सोम)\b/i },
+        { idx: 2, re: /\b(tue|tues|tuesday|మంగళ|మంగళవారం|मंगल)\b/i },
+        { idx: 3, re: /\b(wed|wednes|wednesday|బుధ|బుధవారం|बुध)\b/i },
+        { idx: 4, re: /\b(thu|thur|thurs|thursday|గురు|గురువారం|गुरु)\b/i },
+        { idx: 5, re: /\b(fri|friday|శుక్ర|శుక్రవారం|शुक्र)\b/i },
+        { idx: 6, re: /\b(sat|satur|saturday|శని|శనివారం|शनि)\b/i }
+      ];
+
+      // Handle "Except <days>" or "Ex <days>"
+      if (/^(except|ex)\b/i.test(raw)) {
+        const excluded = new Set();
+        for (const dm of dayMatchers) {
+          if (dm.re.test(raw)) excluded.add(dm.idx);
+        }
+        if (excluded.size > 0) return !excluded.has(dow);
+      }
+
+      // Handle compact letter tokens like "M T W T F S S" or "MTWTFSS" or "M T W F S"
+      const compact = raw.toUpperCase().replace(/[^A-Z]/g, '');
+      if (compact.length >= 2 && compact.length <= 7 && /^[MTWFS]+$/.test(compact)) {
+        const hasFullWords = /(MON|TUE|WED|THU|FRI|SAT|SUN)/i.test(raw);
+        if (!hasFullWords) {
+          const singleMap = { 0: 'S', 1: 'M', 2: 'T', 3: 'W', 4: 'T', 5: 'F', 6: 'S' };
+          // Check positional 7-char mask first (e.g. "MTWTFSS")
+          if (compact.length === 7) {
+            return compact[dow] !== '-' && compact[dow] !== '.';
+          }
+          const tokens = raw.toUpperCase().split(/[\s,;/]+/).filter(Boolean);
+          if (tokens.length > 1 && tokens.every(tk => tk.length === 1)) {
+            const targetChar = singleMap[dow];
+            return tokens.includes(targetChar);
+          }
+        }
+      }
+
+      // Standard named days (e.g. "Wed", "Mon Wed Fri", "Tue Thu Sun")
+      const matchedDays = new Set();
+      for (const dm of dayMatchers) {
+        if (dm.re.test(raw)) matchedDays.add(dm.idx);
+      }
+      if (matchedDays.size > 0) {
+        return matchedDays.has(dow);
+      }
+
+      return true;
+    }
+
+    function filterTrainsBySelectedDate(list, dateIso) {
+      const arr = Array.isArray(list) ? list : [];
+      if (!arr.length) return arr;
+      const dow = getWeekdayIndexFromIso(dateIso);
+      const matching = arr.filter(tr => doesTrainRunOnWeekday(tr && tr.days, dow));
+      return matching;
+    }
+
+    function getFallbackCorridorTrains(t, terminalFilter) {
       const hub = getActiveOriginStationHub();
       const stationCodes = hub.stations.map(s => s.code);
       let list = null;
@@ -3444,11 +3658,52 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         list = buildRichCorridorTrains(t, hub);
       }
 
-      const sorted = sortTrainsChronologically(list);
-      if (!terminalFilter || terminalFilter === 'ALL') return sorted;
-      const matched = sorted.filter(tr => tr.origin.includes(terminalFilter));
-      return sortTrainsChronologically(matched.length ? matched : sorted);
+      const dateIso = getJourneyDateIsoForTrains();
+      const dayFiltered = filterTrainsBySelectedDate(list, dateIso);
+      const sorted = sortTrainsChronologically(dayFiltered);
+      let filtered = sorted;
+      if (terminalFilter && terminalFilter !== 'ALL') {
+        const matched = sorted.filter(tr => tr.origin && tr.origin.includes(terminalFilter));
+        filtered = sortTrainsChronologically(matched.length ? matched : sorted);
+      }
+      return filtered.map(tr => ({ ...tr, _source: 'fallback' }));
     }
+
+    function getTrainsForTempleSync(t, terminalFilter) {
+      const hub = getActiveOriginStationHub();
+      const fromCodes = resolveOriginStationCodesForApi(hub);
+      const toCode = resolveDestStationCodeForApi(t);
+      const dateIso = getJourneyDateIsoForTrains();
+      const cacheKey = `${fromCodes.join(',')}->${toCode}@${dateIso}`;
+
+      if (dynamicTrainsCache.has(cacheKey)) {
+        const cachedLive = filterTrainsBySelectedDate(dynamicTrainsCache.get(cacheKey), dateIso);
+        if (terminalFilter && terminalFilter !== 'ALL') {
+          const matched = cachedLive.filter(tr => tr.origin && tr.origin.includes(terminalFilter));
+          return matched.length ? matched : cachedLive;
+        }
+        return cachedLive;
+      }
+
+      if ((window.PANCHTATTVA_TRAINS_API_ENDPOINT || '').trim() && typeof navigator !== 'undefined' && navigator.onLine !== false) {
+        fetchDynamicTrainsBetweenStations(fromCodes, toCode, dateIso).then((liveList) => {
+          if (liveList && liveList.length) {
+            if (typeof renderTemples === 'function') renderTemples();
+            const modal = document.getElementById('templeModal');
+            if (modal && !modal.classList.contains('hidden') && modal.dataset.activeTempleId === t.id && modal.dataset.activeFocus === 'trains') {
+              window.openTempleModal(t.id, 'trains');
+            }
+          }
+        }).catch(() => {});
+      }
+
+      return getFallbackCorridorTrains(t, terminalFilter);
+    }
+
+    function getTrainsForTemple(t, terminalFilter) {
+      return getTrainsForTempleSync(t, terminalFilter);
+    }
+
 
 
 
@@ -3845,6 +4100,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     window.openTempleModal = (id, focus = 'details') => {
       const t = BASE_TEMPLES.find(x => x.id === id);
       if (!t) return;
+      const modalEl = document.getElementById("templeModal");
+      if (modalEl) { modalEl.dataset.activeTempleId = id; modalEl.dataset.activeFocus = focus; }
       const trains = getTrainsForTemple(t, 'ALL');
       const buses = CORRIDOR_BUSES[t.corridor] || CORRIDOR_BUSES["BZA"];
       const distKm = haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon);
@@ -3913,8 +4170,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const reachStationsGuide = `From ${userOrigin.name}, reach ${stationNamesStr} via local city buses, metro/MMTS (where available), auto-rickshaw, or cab/app-ride (${distKm > 45 ? 'allow 30–60 mins buffer before train departure' : 'local city transfer'}).`;
       const onwardToTempleGuide = `From ${t.travelGuide.alightStation}, reach ${loc.displayName} via ${t.travelGuide.localTransportOptions && t.travelGuide.localTransportOptions.length ? t.travelGuide.localTransportOptions.join(' • ') : t.lastMile} (${t.travelGuide.onwardDistance}; ${t.lastMile}).`;
 
+      const isLiveTrains = trains.some(tr => tr._source === 'live');
+      const trainModeBadge = isLiveTrains
+        ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold">⚡ Live API</span>'
+        : '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-semibold">📋 Corridor Timetable / Offline Fallback</span>';
       const trainsHtml = `
         <div class="space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <span class="text-[10px] font-mono text-slate-400">From: <strong class="text-sky-300">${stationNamesStr}</strong> ➔ <strong class="text-amber-300">${t.travelGuide.alightStation}</strong></span>
+            ${trainModeBadge}
+          </div>
           <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30 space-y-2">
             <div>
               <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">1. Reaching Major Stations / Junctions in ${userOrigin.name}</div>
@@ -3940,13 +4205,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             </div>
           `).join('') : `
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-relaxed">
-              Live timetable for <strong>${userOrigin.name} (${stationNamesStr})</strong> ➔ <strong>${t.travelGuide.alightStation}</strong> is not pre-cached offline. Check IRCTC / NTES live trains from <strong>${stationNamesStr}</strong> to <strong>${t.travelGuide.alightStation}</strong>, then follow: <em>${onwardToTempleGuide}</em>.
+              Live timetable for <strong>${userOrigin.name} (${stationNamesStr})</strong> ➔ <strong>${t.travelGuide.alightStation}</strong> is not pre-cached offline. Check IRCTC / NTES live trains from <strong>${stationNamesStr}</strong> to <strong>${t.travelGuide.alightStation}</strong>.
             </div>
           `}
+          <a href="${mapsDrive}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Open Google Maps Route</a>
         </div>
-      `;
-
-      const activeHub = getActiveOriginStationHub();
+      `;      const activeHub = getActiveOriginStationHub();
       const displayBuses = activeHub.isHyd ? buses : [
         {
           op: `State RTC / Volvo AC Express (${userOrigin.name.split('/')[0].trim()})`,
