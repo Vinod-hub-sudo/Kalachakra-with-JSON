@@ -192,6 +192,135 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     
+    
+    const TE_PHRASE_MAP = [
+      ['NIGHT & LUNAR ARC TRACKER', 'రాత్రి & చంద్ర గమన పథం'],
+      ['Nightfall', 'సూర్యాస్తమయం / రాత్రి'],
+      ['Night Span', 'రాత్రి వ్యవధి'],
+      ['Next Dawn', 'తదుపరి ఉదయం'],
+      ['GOLDEN HOUR & TWILIGHT WINDOWS', 'గోల్డెన్ అవర్ & సంధ్యా సమయాలు'],
+      ['Morning Golden Hour', 'ఉదయ గోల్డెన్ అవర్'],
+      ['Evening Golden Hour', 'సాయంత్ర గోల్డెన్ అవర్'],
+      ['Dawn Blue Hour', 'ఉషః బ్లూ అవర్'],
+      ['Dusk Blue Hour', 'సంధ్యా బ్లూ అవర్'],
+      ['SUN & MOON CELESTIAL TELEMETRY', 'సూర్య & చంద్ర ఖగోళ వివరాలు'],
+      ['Upcoming Festival', 'రాబోయే పండుగ'],
+      ['Next Pournami (Full Moon)', 'తదుపరి పౌర్ణమి'],
+      ['Next Amavasya (New Moon)', 'తదుపరి అమావాస్య'],
+      ['LIVE WORLD TIMEZONE OVERLAP', 'ప్రపంచ సమయ మండలాల సమన్వయం'],
+      ['Day / Night Call Window', 'పగలు / రాత్రి సమయం'],
+      ['Day/Call Window', 'పగటి సమయం'],
+      ['TODAY AT A GLANCE • PANCHANGAM & YATRA', 'నేటి విశేషాలు • పంచాంగం & యాత్ర'],
+      ['Tithi & Nakshatra', 'తిథి & నక్షత్రం'],
+      ['Rahu Kalam', 'రాహు కాలం'],
+      ['Amrutha Gadiyalu', 'అమృత ఘడియలు'],
+      ['DRIK GANITA SIDDHANTA • AMANTA', 'దృక్ గణిత సిద్ధాంతం • అమాంతం'],
+      ['Share daily Panchangam & Rahu Kalam as image', 'నేటి పంచాంగం & రాహుకాలం చిత్రాన్ని షేర్ చేయండి'],
+      ['Share Panchangam Card', 'పంచాంగం కార్డు షేర్ చేయండి'],
+      ['ONLINEJYOTISH PANCHANGAM & RASHIFAL', 'ఆన్‌లైన్ జ్యోతిష్ పంచాంగం & రాశి ఫలాలు'],
+      ['BRIHAT PARASHARA HORA SHASTRA • FULL JANMA KUNDALI', 'బృహత్ పరాశర హోరా శాస్త్రం • సంపూర్ణ జన్మ కుండలి'],
+      ['RASHI KUNDALI', 'రాశి కుండలి'],
+      ['Lahiri Ayanamsha', 'లాహిరి అయనాంశం'],
+      ['GOCHARA PHALITALU • RASHI PHALALU', 'గోచార ఫలితాలు • రాశి ఫలాలు'],
+      ['KSHETRA DARSHINI • TEMPLE DIRECTORY', 'క్షేత్ర దర్శిని • దేవాలయాల సూచిక'],
+      ['MULTI-TEMPLE YATRA PLANNER', 'బహుళ ఆలయ యాత్ర ప్రణాళిక'],
+      ['Build Your Pilgrimage Route & Darshan Checklist', 'మీ తీర్థయాత్ర మార్గం & దర్శన జాబితాను రూపొందించండి'],
+      ['SELECTED DATE PANCHANGAM', 'ఎంచుకున్న తేదీ పంచాంగం'],
+      ['Darshan Timings:', 'దర్శన సమయాలు:'],
+      ['Best Time:', 'ఉత్తమ సమయం:'],
+      ['Alight at Nearby Station:', 'సమీప రైల్వే స్టేషన్:'],
+      ['Direct Railhead Town', 'నేరుగా రైలు సౌకర్యం ఉన్న క్షేత్రం'],
+      ['Nearby:', 'సమీప ప్రదేశాలు:'],
+      ['History & Info', 'ఆలయ చరిత్ర & వివరాలు'],
+      ['State RTC / AbhiBus', 'ఆర్టీసీ / అభిబస్ వివరాలు'],
+      ['Road Map', 'రోడ్డు మార్గం'],
+      ['All Tiers', 'అన్ని ఆలయాలు'],
+      ['Tier 1 (National)', 'స్థాయి 1 (ప్రముఖ క్షేత్రాలు)'],
+      ['Tier 2 (Regional)', 'స్థాయి 2 (ప్రాంతీయ క్షేత్రాలు)'],
+      ['Tier 3 (Local)', 'స్థాయి 3 (స్థానిక ఆలయాలు)'],
+      ['All Days', 'అన్ని రోజులు'],
+      ['Festivals', 'పండుగలు'],
+      ['Ekadashi', 'ఏకాదశి'],
+      ['Pournami', 'పౌర్ణమి'],
+      ['Amavasya', 'అమావాస్య'],
+      ['Pradosham', 'ప్రదోషం'],
+      ['Today', 'నేడు'],
+      ['Clear', 'తొలగించు'],
+      ['Use GPS', 'జీపీఎస్ వాడండి'],
+      ['Live GPS', 'లైవ్ జీపీఎస్'],
+      ['Selected Location', 'ఎంచుకున్న ప్రదేశం'],
+      ['Daily', 'రోజువారీ'],
+      ['Monthly', 'మాస'],
+      ['Quarterly', 'త్రైమాసిక'],
+      ['Yearly', 'వార్షిక'],
+      ['Rashi Lord:', 'రాశ్యాధిపతి:'],
+      ['Up to ', 'వరకు: '],
+      [', then ', ' • తదుపరి: '],
+      ['Andhra Pradesh', 'ఆంధ్రప్రదేశ్'],
+      ['Telangana', 'తెలంగాణ'],
+      ['Tamil Nadu', 'తమిళనాడు'],
+      ['Karnataka', 'కర్ణాటక'],
+      ['Kerala', 'కేరళ'],
+      ['Nandyal', 'నంద్యాల'],
+      ['Tirupati', 'తిరుపతి'],
+      ['Vijayawada', 'విజయవాడ'],
+      ['Visakhapatnam', 'విశాఖపట్నం'],
+      ['Hyderabad', 'హైదరాబాద్'],
+      ['Secunderabad', 'సికింద్రాబాద్'],
+      ['Macha Bolarum', 'మచ్చ బొల్లారం']
+    ];
+
+    function translateTextToTelugu(str) {
+      if (!str || currentLang !== 'te') return str;
+      let out = str;
+      for (const [en, te] of TE_PHRASE_MAP) {
+        if (out.includes(en)) out = out.split(en).join(te);
+      }
+      // Remove English parentheticals like "(Moon Sign)" or "(Subha Samayam)" when Telugu is already outside
+      out = out.replace(/\s*\([A-Za-z0-9\s\-–—/&.,']+\)/g, (m) => {
+        // Keep numeric time/degree/km parentheticals like (10.5°) or (2 km)
+        if (/^\s*\([0-9.:°%+\-–\s]+(?:AM|PM|km|కి\.మీ)?\)\s*$/i.test(m)) return m;
+        return '';
+      });
+      // Replace standalone English words/labels
+      out = out
+        .replace(/\bTrains\s*\((\d+)\)/g, 'రైళ్లు ($1)')
+        .replace(/\bShowing\s+(\d+)\s+of\s+(\d+)\s+temples.*/gi, 'మొత్తం $2 ఆలయాలలో $1 చూపబడుతున్నాయి')
+        .replace(/\bfrom railhead\b/gi, 'రైల్వే స్టేషన్ నుండి')
+        .replace(/\bkm away\b/gi, 'కి.మీ దూరం')
+        .replace(/\bLive\b/g, 'ప్రత్యక్ష')
+        .replace(/\bLunar Active\b/g, 'చంద్ర గమనం')
+        .replace(/\bMidnight\b/g, 'అర్ధరాత్రి')
+        .replace(/\bReminders:\s*On\b/gi, 'రిమైండర్లు: ఆన్')
+        .replace(/\bReminders:\s*Off\b/gi, 'రిమైండర్లు: ఆఫ్')
+        .replace(/\bTithi\b/g, 'తిథి')
+        .replace(/\bNakshatram\b/g, 'నక్షత్రం')
+        .replace(/\bLagna\b/g, 'లగ్నం')
+        .replace(/\bRashi\b/g, 'రాశి')
+        .replace(/\bNative\b/g, 'జాతకుడు')
+        .replace(/\bTula\b/g, 'తుల')
+        .replace(/\bKanya\b/g, 'కన్య')
+        .replace(/\bSimha\b/g, 'సింహం')
+        .replace(/\bKarka\b/g, 'కర్కాటకం')
+        .replace(/\bMithu\b/g, 'మిథునం')
+        .replace(/\bVrish\b/g, 'వృషభం')
+        .replace(/\bMesha\b/g, 'మేషం')
+        .replace(/\bMeena\b/g, 'మీనం')
+        .replace(/\bKumbh\b/g, 'కుంభం')
+        .replace(/\bMakar\b/g, 'మకరం')
+        .replace(/\bDhanu\b/g, 'ధనుస్సు')
+        .replace(/\bVrisch\b/g, 'వృశ్చికం')
+        .replace(/\bSun\b/g, 'ఆది')
+        .replace(/\bMon\b/g, 'సోమ')
+        .replace(/\bTue\b/g, 'మంగళ')
+        .replace(/\bWed\b/g, 'బుధ')
+        .replace(/\bThu\b/g, 'గురు')
+        .replace(/\bFri\b/g, 'శుక్ర')
+        .replace(/\bSat\b/g, 'శని');
+      return out.replace(/\s{2,}/g, ' ').trim();
+    }
+
+    let teObserverStarted = false;
     function enforcePureTeluguDom() {
       if (currentLang !== 'te') return;
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -204,13 +333,37 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (parent.closest('#langSwitcher')) continue;
         const orig = node.nodeValue || '';
         if (/[A-Za-z]/.test(orig)) {
-          const cleaned = orig
-            .replace(/[A-Za-z]+/g, '')
-            .replace(/\(\s*\)/g, '')
-            .replace(/\s{2,}/g, ' ')
-            .trim();
-          if (cleaned) node.nodeValue = cleaned;
+          const translated = translateTextToTelugu(orig);
+          if (translated && translated !== orig) {
+            node.nodeValue = translated;
+          }
         }
+      }
+      // Translate <select> option labels & placeholders in Telugu mode
+      document.querySelectorAll('select').forEach(sel => {
+        if (sel.id === 'langSwitcher') return;
+        Array.from(sel.options).forEach(opt => {
+          if (/[A-Za-z]/.test(opt.text)) {
+            opt.text = translateTextToTelugu(opt.text);
+          }
+        });
+      });
+      document.querySelectorAll('input[placeholder]').forEach(inp => {
+        const ph = inp.getAttribute('placeholder') || '';
+        if (/[A-Za-z]/.test(ph)) {
+          inp.setAttribute('placeholder', translateTextToTelugu(ph));
+        }
+      });
+      if (!teObserverStarted && typeof MutationObserver !== 'undefined') {
+        teObserverStarted = true;
+        const obs = new MutationObserver(() => {
+          if (currentLang === 'te') {
+            obs.disconnect();
+            enforcePureTeluguDom();
+            obs.observe(document.body, { childList: true, subtree: true });
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
       }
     }
 
@@ -353,6 +506,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderSavedJyProfiles();
       renderJathakam();
       renderRashiPhalalu();
+      if (currentLang === "te") enforcePureTeluguDom();
       renderAll();
     };
 
@@ -930,6 +1084,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         btn.className = `calvrat-chip px-2 py-0.5 rounded-full text-[10px] shrink-0 ${active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-200'}`;
       });
       renderCalendar();
+      if (currentLang === "te") enforcePureTeluguDom();
     };
 
 
@@ -1633,6 +1788,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         calViewYear = yNum;
         selectedFiftyYear = yNum;
         renderCalendar();
+      if (currentLang === "te") enforcePureTeluguDom();
         renderFiftyYearArchive();
       }
     };
@@ -1986,84 +2142,96 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         natureEn: 'Bold, pioneering, decisive, and action-oriented. Naturally steps forward in crises, dislikes stagnation, and thrives in leadership, engineering, or independent ventures. Warm-hearted and protective toward family, though occasional impatience requires mindful calm.',
         natureTe: 'ధైర్యవంతులు, స్వతంత్ర భావాలు మరియు నాయకత్వ లక్షణాలు కలవారు. కష్టమైన పరిస్థితులలో ముందుండి నడిపిస్తారు. కుటుంబానికి అండగా నిలుస్తారు; తొందరపాటు తగ్గించుకుంటే అద్భుత విజయాలు సాధిస్తారు.',
         strengthsEn: 'Courage, Quick Initiative, Loyalty, Technical Drive',
-        luckyEn: 'Tuesday • Red & Saffron • Coral (Pagadam)'
+        luckyEn: 'Tuesday • Red & Saffron • Coral (Pagadam)',
+        luckyTe: 'మంగళవారం • ఎరుపు & కుంకుమ రంగు • పగడం'
       },
       { // 1 Vrishabha
         element: 'Prithvi (Earth) • Sthira (Fixed)',
         natureEn: 'Grounded, patient, dependable, and appreciative of beauty, music, and comfort. Possesses strong financial acumen and steady perseverance—once committed to a goal or relationship, remains unwaveringly loyal and builds lasting security.',
         natureTe: 'స్థిరమైన మనస్తత్వం, సహనం, కళాభిరుచి మరియు ఆర్థిక క్రమశిక్షణ కలవారు. ఒకసారి లక్ష్యాన్ని నిర్దేశించుకుంటే పట్టుదలతో పూర్తి చేస్తారు. కుటుంబ ప్రేమ, విశ్వసనీయత వీరి ప్రధాన బలం.',
         strengthsEn: 'Perseverance, Financial Wisdom, Reliability, Artistic Taste',
-        luckyEn: 'Friday • White & Emerald • Diamond / Opal'
+        luckyEn: 'Friday • White & Emerald • Diamond / Opal',
+        luckyTe: 'శుక్రవారం • తెలుపు & ఆకుపచ్చ • వజ్రం / ఓపల్'
       },
       { // 2 Mithuna
         element: 'Vayu (Air) • Dwiswabhava (Dual)',
         natureEn: 'Intellectually sharp, articulate, curious, and adaptable. Excels at communication, problem-solving, software/analytical systems, and connecting people. Youthful spirit and versatile mind allow effortless multitasking across diverse interests.',
         natureTe: 'చురుకైన మేధస్సు, వాక్చాతుర్యం, విశ్లేషణాత్మక ఆలోచన మరియు నూతన విషయాలు నేర్చుకునే ఉత్సాహం కలవారు. సాంకేతిక, కమ్యూనికేషన్ రంగాలలో విశేష ప్రతిభ కనబరుస్తారు.',
         strengthsEn: 'Analytical Intellect, Eloquence, Adaptability, Wit',
-        luckyEn: 'Wednesday • Green • Emerald (Pacha)'
+        luckyEn: 'Wednesday • Green • Emerald (Pacha)',
+        luckyTe: 'బుధవారం • ఆకుపచ్చ • పచ్చ (మరకతం)'
       },
       { // 3 Karkataka
         element: 'Jala (Water) • Chara (Movable)',
         natureEn: 'Deeply empathetic, intuitive, nurturing, and fiercely devoted to home and heritage. Possesses strong emotional intelligence and memory, often sensing unspoken feelings of loved ones while quietly working toward family prosperity.',
         natureTe: 'దయాగుణం, కుటుంబం పట్ల అపారమైన ప్రేమ, సున్నితమైన మనస్సు మరియు అంతర్దృష్టి కలవారు. ఇతరుల కష్టాలను అర్థం చేసుకుని ఆదుకుంటారు.',
         strengthsEn: 'Empathy, Intuition, Family Devotion, Resilience',
-        luckyEn: 'Monday • Pearl White & Silver • Pearl (Muthyam)'
+        luckyEn: 'Monday • Pearl White & Silver • Pearl (Muthyam)',
+        luckyTe: 'సోమవారం • ముత్యపు తెలుపు & వెండి • ముత్యం'
       },
       { // 4 Simha
         element: 'Agni (Fire) • Sthira (Fixed)',
         natureEn: 'Dignified, generous, charismatic, and principled. Carries natural authority and self-respect, inspiring confidence in teams and family. Values honor, truth, and creative self-expression, shining brightest when given responsibility.',
         natureTe: 'ఆత్మగౌరవం, ఉదార స్వభావం, రాజసం మరియు సహజ నాయకత్వ లక్షణాలు కలవారు. సత్యం, ధర్మం పట్ల నిబద్ధతతో ఉండి అందరికీ ఆదర్శంగా నిలుస్తారు.',
         strengthsEn: 'Leadership, Generosity, Integrity, Confidence',
-        luckyEn: 'Sunday • Gold & Ruby Red • Ruby (Manikyam)'
+        luckyEn: 'Sunday • Gold & Ruby Red • Ruby (Manikyam)',
+        luckyTe: 'ఆదివారం • బంగారు & ఎరుపు • మాణిక్యం'
       },
       { // 5 Kanya
         element: 'Prithvi (Earth) • Dwiswabhava (Dual)',
         natureEn: 'Methodical, observant, humble, and perfection-oriented. Naturally spots details others overlook, making them exceptional analysts, troubleshooters, planners, and advisors. Practical kindness shows through helpful actions.',
         natureTe: 'సూక్ష్మ పరిశీలన, క్రమశిక్షణ, వినయం మరియు సమయపాలన కలవారు. ఏ పనినైనా పరిపూర్ణంగా చేయాలని భావిస్తారు. విశ్లేషణ, ప్రణాళికా రచనలో దిట్టలు.',
         strengthsEn: 'Precision, Practical Wisdom, Service, Problem-Solving',
-        luckyEn: 'Wednesday • Pastel Green • Emerald (Pacha)'
+        luckyEn: 'Wednesday • Pastel Green • Emerald (Pacha)',
+        luckyTe: 'బుధవారం • లేత ఆకుపచ్చ • పచ్చ (మరకతం)'
       },
       { // 6 Tula
         element: 'Vayu (Air) • Chara (Movable)',
         natureEn: 'Diplomatic, fair-minded, refined, and relationship-oriented. Seeks harmony, justice, and aesthetic balance in every sphere. Skilled mediator who brings people together with grace and thoughtful judgment.',
         natureTe: 'న్యాయబుద్ధి, సమతుల్యత, మృదుస్వభావం మరియు అందరినీ కలుపుకుపోయే గుణం కలవారు. వివాదాలను శాంతియుతంగా పరిష్కరించడంలో నేర్పరులు.',
         strengthsEn: 'Diplomacy, Fairness, Charm, Aesthetic Sense',
-        luckyEn: 'Friday • Ivory & Sky Blue • Diamond / White Sapphire'
+        luckyEn: 'Friday • Ivory & Sky Blue • Diamond / White Sapphire',
+        luckyTe: 'శుక్రవారం • తెలుపు & ఆకాశ నీలం • వజ్రం / తెల్ల పుష్యరాగం'
       },
       { // 7 Vrischika
         element: 'Jala (Water) • Sthira (Fixed)',
         natureEn: 'Intense, determined, courageous, and deeply perceptive. Capable of profound focus and quiet transformation; never gives up easily when pursuing truth or protecting loved ones. Drawn toward research, spirituality, and mastery.',
         natureTe: 'అసాధారణ పట్టుదల, లోతైన పరిశోధనా దృష్టి, ధైర్యం మరియు ఆధ్యాత్మిక ఆసక్తి కలవారు. కష్టాలకు వెరవక లక్ష్య సాధన దిశగా ముందుకు సాగుతారు.',
         strengthsEn: 'Determination, Depth, Fearlessness, Loyalty',
-        luckyEn: 'Tuesday • Maroon & Coral • Red Coral (Pagadam)'
+        luckyEn: 'Tuesday • Maroon & Coral • Red Coral (Pagadam)',
+        luckyTe: 'మంగళవారం • ముదురు ఎరుపు & పగడం • ఎర్ర పగడం'
       },
       { // 8 Dhanus
         element: 'Agni (Fire) • Dwiswabhava (Dual)',
         natureEn: 'Optimistic, philosophical, truthful, and freedom-loving. Driven by higher wisdom, dharma, teaching, and exploration. Honest and straightforward in speech, uplifting others with broad vision and spiritual faith.',
         natureTe: 'ఆశావాద దృక్పథం, ధార్మిక చింతన, జ్ఞాన తృష్ణ మరియు నిజాయితీ కలవారు. ఉన్నత ఆశయాలతో ఇతరులకు మార్గదర్శకులుగా నిలుస్తారు.',
         strengthsEn: 'Wisdom, Optimism, Honesty, Spiritual Vision',
-        luckyEn: 'Thursday • Yellow & Gold • Yellow Sapphire (Pushyaragam)'
+        luckyEn: 'Thursday • Yellow & Gold • Yellow Sapphire (Pushyaragam)',
+        luckyTe: 'గురువారం • పసుపు & బంగారు • కనక పుష్యరాగం'
       },
       { // 9 Makara
         element: 'Prithvi (Earth) • Chara (Movable)',
         natureEn: 'Disciplined, responsible, pragmatic, and enduring. Rises steadily through sustained hard work, integrity, and strategic patience—often achieving major authority and respect in the prime of life.',
         natureTe: 'కఠోర శ్రమ, బాధ్యతాయుత ప్రవర్తన, ఓర్పు మరియు వ్యూహాత్మక ఆలోచన కలవారు. జీవితంలో క్రమంగా ఉన్నత శిఖరాలను అధిరోహిస్తారు.',
         strengthsEn: 'Discipline, Endurance, Accountability, Strategy',
-        luckyEn: 'Saturday • Royal Blue & Black • Blue Sapphire (Neelam)'
+        luckyEn: 'Saturday • Royal Blue & Black • Blue Sapphire (Neelam)',
+        luckyTe: 'శనివారం • నీలం & నలుపు • ఇంద్రనీలం'
       },
       { // 10 Kumbha
         element: 'Vayu (Air) • Sthira (Fixed)',
         natureEn: 'Original, humanitarian, independent, and forward-thinking. Values intellectual freedom, innovation, and social fairness. Calm observer who often pioneers unconventional solutions ahead of the crowd.',
         natureTe: 'స్వతంత్ర ఆలోచనలు, మానవతా దృక్పథం, సృజనాత్మకత మరియు సేవాభావం కలవారు. నూతన ఆవిష్కరణలు, సమాజ హితం పట్ల ఆసక్తి చూపుతారు.',
         strengthsEn: 'Innovation, Humanitarianism, Objectivity, Vision',
-        luckyEn: 'Saturday • Electric Blue & Violet • Blue Sapphire / Amethyst'
+        luckyEn: 'Saturday • Electric Blue & Violet • Blue Sapphire / Amethyst',
+        luckyTe: 'శనివారం • నీలం & వంకాయ రంగు • ఇంద్రనీలం / అమెథిస్ట్'
       },
       { // 11 Meena
         element: 'Jala (Water) • Dwiswabhava (Dual)',
         natureEn: 'Compassionate, imaginative, spiritual, and deeply wise. Blends artistic sensitivity with intuitive understanding of human nature. Devoted to family peace, devotion, and selfless service.',
         natureTe: 'కరుణ, ఆధ్యాత్మిక చింతన, సృజనాత్మకత మరియు నిస్వార్థ సేవాభావం కలవారు. శాంతియుత జీవనం, దైవభక్తి వీరి జీవితానికి బలం.',
         strengthsEn: 'Compassion, Creativity, Spiritual Depth, Grace',
-        luckyEn: 'Thursday • Sea Green & Yellow • Yellow Sapphire (Pushyaragam)'
+        luckyEn: 'Thursday • Sea Green & Yellow • Yellow Sapphire (Pushyaragam)',
+        luckyTe: 'గురువారం • లేత ఆకుపచ్చ & పసుపు • కనక పుష్యరాగం'
       }
     ];
 
@@ -2283,7 +2451,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const userNak = document.getElementById('userNakshatra');
       if (userNak && userNak.options.length) userNak.value = chart.nakIdx;
       const rSel = document.getElementById('rashiPhalaluSelect');
-      if (rSel && rSel.options.length) { rSel.value = chart.rashiIdx; renderRashiPhalalu(); }
+      if (rSel && rSel.options.length) { rSel.value = chart.rashiIdx; renderRashiPhalalu();
+      if (currentLang === "te") enforcePureTeluguDom(); }
 
       const isTe = currentLang === 'te';
       const natTxt = isTe ? chart.personality.natureTe : chart.personality.natureEn;
@@ -2418,6 +2587,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         btn.className = `rperiod-btn py-1.5 rounded-lg ${active ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}`;
       });
       renderRashiPhalalu();
+      if (currentLang === "te") enforcePureTeluguDom();
     };
 
     
@@ -2531,7 +2701,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         : `Finance & Family: Balance cash flow carefully, avoid speculative haste, and value elder counsel at home.`;
 
       const healthRemedy = langKey === 'te'
-        ? `ఆరోగ్యం & పరిహారం: ${pers.luckyTe}`
+        ? `ఆరోగ్యం & పరిహారం: ${(pers.luckyTe || pers.luckyEn)}`
         : false
         ? `स्वास्थ्य व उपाय: ${pers.luckyEn}`
         : `Health & Remedy: ${pers.luckyEn}`;
@@ -3982,6 +4152,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       calViewYear = selectedDate.getFullYear();
       calViewMonth = selectedDate.getMonth();
       renderCalendar();
+      if (currentLang === "te") enforcePureTeluguDom();
       renderSelectedDateInspector();
       renderFestivals();
     };
@@ -4115,6 +4286,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
       if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
       renderCalendar();
+      if (currentLang === "te") enforcePureTeluguDom();
     };
 
     function renderCalendar() {
@@ -4315,6 +4487,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       `;
 
       renderCalendar();
+      if (currentLang === "te") enforcePureTeluguDom();
       renderSelectedDateInspector();
       renderFestivals();
       fetchOriginLiveTemp();
@@ -4329,6 +4502,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderAll();
 
       if (typeof renderRashiPhalalu === "function") renderRashiPhalalu();
+      if (currentLang === "te") enforcePureTeluguDom();
     });
 
     setAppLanguage(currentLang);
