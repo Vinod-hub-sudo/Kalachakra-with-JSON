@@ -80,106 +80,176 @@
             <div class="flex items-center gap-1.5 mt-2 flex-wrap">
                             <select id="homeIndiaCitySelect" onchange="selectHomeIndiaCity(this.value)" class="bg-slate-900 border border-emerald-400/35 rounded-lg px-2 py-1 text-[11px] text-emerald-200 font-semibold max-w-[175px]">
                 <option value="">🇮🇳 Select Indian City...</option>
-                <optgroup label="Telangana (TS)">
+                <optgroup label="Telangana (TS — 10+ Cities)">
                   <option value="Secunderabad|Asia/Kolkata|17.4948|78.5011">Secunderabad</option>
                   <option value="Hyderabad|Asia/Kolkata|17.3850|78.4867">Hyderabad</option>
                   <option value="Warangal|Asia/Kolkata|17.9689|79.5941">Warangal</option>
+                  <option value="Hanamkonda|Asia/Kolkata|18.0072|79.5584">Hanamkonda</option>
                   <option value="Karimnagar|Asia/Kolkata|18.4386|79.1288">Karimnagar</option>
                   <option value="Nizamabad|Asia/Kolkata|18.6725|78.0941">Nizamabad</option>
                   <option value="Khammam|Asia/Kolkata|17.2473|80.1514">Khammam</option>
+                  <option value="Yadagirigutta|Asia/Kolkata|17.5885|78.9437">Yadagirigutta</option>
+                  <option value="Bhadrachalam|Asia/Kolkata|17.6688|80.8936">Bhadrachalam</option>
+                  <option value="Basar|Asia/Kolkata|18.8789|77.9519">Basar</option>
+                  <option value="Mahbubnagar|Asia/Kolkata|16.7488|77.9882">Mahbubnagar</option>
+                  <option value="Siddipet|Asia/Kolkata|18.1009|78.8521">Siddipet</option>
                 </optgroup>
-                <optgroup label="Andhra Pradesh (AP)">
+                <optgroup label="Andhra Pradesh (AP — 10+ Cities)">
                   <option value="Vijayawada|Asia/Kolkata|16.5062|80.6480">Vijayawada</option>
                   <option value="Visakhapatnam|Asia/Kolkata|17.6868|83.2185">Visakhapatnam</option>
                   <option value="Tirupati|Asia/Kolkata|13.6288|79.4192">Tirupati</option>
+                  <option value="Tirumala|Asia/Kolkata|13.6833|79.3472">Tirumala</option>
                   <option value="Guntur|Asia/Kolkata|16.3067|80.4365">Guntur</option>
                   <option value="Rajahmundry|Asia/Kolkata|17.0005|81.8040">Rajahmundry</option>
                   <option value="Kurnool|Asia/Kolkata|15.8281|78.0373">Kurnool</option>
                   <option value="Nellore|Asia/Kolkata|14.4426|79.9865">Nellore</option>
+                  <option value="Eluru|Asia/Kolkata|16.7107|81.0952">Eluru</option>
+                  <option value="Kakinada|Asia/Kolkata|16.9891|82.2475">Kakinada</option>
+                  <option value="Srikakulam|Asia/Kolkata|18.2949|83.8938">Srikakulam</option>
+                  <option value="Anantapur|Asia/Kolkata|14.6819|77.6006">Anantapur</option>
                 </optgroup>
-                <optgroup label="Karnataka (KA)">
+                <optgroup label="Karnataka (KA — 10+ Cities)">
                   <option value="Bengaluru|Asia/Kolkata|12.9716|77.5946">Bengaluru</option>
                   <option value="Mysuru|Asia/Kolkata|12.2958|76.6394">Mysuru</option>
                   <option value="Mangaluru|Asia/Kolkata|12.9141|74.8560">Mangaluru</option>
                   <option value="Hubballi|Asia/Kolkata|15.3647|75.1240">Hubballi</option>
+                  <option value="Dharwad|Asia/Kolkata|15.4589|75.0078">Dharwad</option>
                   <option value="Udupi|Asia/Kolkata|13.3409|74.7421">Udupi</option>
+                  <option value="Hampi|Asia/Kolkata|15.3350|76.4600">Hampi</option>
+                  <option value="Belagavi|Asia/Kolkata|15.8497|74.4977">Belagavi</option>
+                  <option value="Shivamogga|Asia/Kolkata|13.9299|75.5681">Shivamogga</option>
+                  <option value="Kalaburagi|Asia/Kolkata|17.3297|76.8343">Kalaburagi</option>
                 </optgroup>
-                <optgroup label="Tamil Nadu (TN)">
+                <optgroup label="Tamil Nadu (TN — 10+ Cities)">
                   <option value="Chennai|Asia/Kolkata|13.0827|80.2707">Chennai</option>
                   <option value="Madurai|Asia/Kolkata|9.9252|78.1198">Madurai</option>
                   <option value="Coimbatore|Asia/Kolkata|11.0168|76.9558">Coimbatore</option>
                   <option value="Tiruchirappalli|Asia/Kolkata|10.7905|78.7047">Tiruchirappalli</option>
                   <option value="Thanjavur|Asia/Kolkata|10.7870|79.1378">Thanjavur</option>
+                  <option value="Kumbakonam|Asia/Kolkata|10.9617|79.3881">Kumbakonam</option>
+                  <option value="Tiruvannamalai|Asia/Kolkata|12.2253|79.0747">Tiruvannamalai</option>
+                  <option value="Kanchipuram|Asia/Kolkata|12.8342|79.7036">Kanchipuram</option>
+                  <option value="Rameswaram|Asia/Kolkata|9.2881|79.3129">Rameswaram</option>
+                  <option value="Kanyakumari|Asia/Kolkata|8.0883|77.5385">Kanyakumari</option>
                 </optgroup>
-                <optgroup label="Kerala (KL)">
+                <optgroup label="Kerala (KL — 10+ Cities)">
                   <option value="Kochi|Asia/Kolkata|9.9312|76.2673">Kochi</option>
                   <option value="Thiruvananthapuram|Asia/Kolkata|8.5241|76.9366">Thiruvananthapuram</option>
                   <option value="Thrissur|Asia/Kolkata|10.5276|76.2144">Thrissur</option>
+                  <option value="Guruvayur|Asia/Kolkata|10.5944|76.0392">Guruvayur</option>
                   <option value="Kozhikode|Asia/Kolkata|11.2588|75.7804">Kozhikode</option>
                   <option value="Kottayam|Asia/Kolkata|9.5916|76.5222">Kottayam</option>
+                  <option value="Alappuzha|Asia/Kolkata|9.4981|76.3388">Alappuzha</option>
+                  <option value="Kollam|Asia/Kolkata|8.8932|76.6141">Kollam</option>
+                  <option value="Palakkad|Asia/Kolkata|10.7867|76.6548">Palakkad</option>
+                  <option value="Kannur|Asia/Kolkata|11.8745|75.3704">Kannur</option>
                 </optgroup>
-                <optgroup label="Maharashtra (MH)">
+                <optgroup label="Maharashtra (MH — 10+ Cities)">
                   <option value="Mumbai|Asia/Kolkata|19.0760|72.8777">Mumbai</option>
                   <option value="Pune|Asia/Kolkata|18.5204|73.8567">Pune</option>
                   <option value="Nagpur|Asia/Kolkata|21.1458|79.0882">Nagpur</option>
                   <option value="Nashik|Asia/Kolkata|19.9975|73.7898">Nashik</option>
                   <option value="Shirdi|Asia/Kolkata|19.7645|74.4762">Shirdi</option>
+                  <option value="Chhatrapati Sambhajinagar|Asia/Kolkata|19.8762|75.3433">Chhatrapati Sambhajinagar</option>
+                  <option value="Kolhapur|Asia/Kolkata|16.7050|74.2433">Kolhapur</option>
+                  <option value="Solapur|Asia/Kolkata|17.6599|75.9064">Solapur</option>
+                  <option value="Nanded|Asia/Kolkata|19.1383|77.3210">Nanded</option>
+                  <option value="Amravati|Asia/Kolkata|20.9374|77.7796">Amravati</option>
                 </optgroup>
-                <optgroup label="Gujarat (GJ)">
+                <optgroup label="Gujarat (GJ — 10+ Cities)">
                   <option value="Ahmedabad|Asia/Kolkata|23.0225|72.5714">Ahmedabad</option>
                   <option value="Surat|Asia/Kolkata|21.1702|72.8311">Surat</option>
                   <option value="Vadodara|Asia/Kolkata|22.3072|73.1812">Vadodara</option>
                   <option value="Rajkot|Asia/Kolkata|22.3039|70.8022">Rajkot</option>
                   <option value="Dwarka|Asia/Kolkata|22.2442|68.9685">Dwarka</option>
+                  <option value="Somnath|Asia/Kolkata|20.8880|70.4012">Somnath</option>
+                  <option value="Bhavnagar|Asia/Kolkata|21.7645|72.1519">Bhavnagar</option>
+                  <option value="Jamnagar|Asia/Kolkata|22.4707|70.0577">Jamnagar</option>
+                  <option value="Junagadh|Asia/Kolkata|21.5222|70.4579">Junagadh</option>
+                  <option value="Gandhinagar|Asia/Kolkata|23.2156|72.6369">Gandhinagar</option>
                 </optgroup>
-                <optgroup label="Rajasthan (RJ)">
+                <optgroup label="Rajasthan (RJ — 10+ Cities)">
                   <option value="Jaipur|Asia/Kolkata|26.9124|75.7873">Jaipur</option>
                   <option value="Udaipur|Asia/Kolkata|24.5854|73.7125">Udaipur</option>
                   <option value="Jodhpur|Asia/Kolkata|26.2389|73.0243">Jodhpur</option>
                   <option value="Ajmer|Asia/Kolkata|26.4499|74.6399">Ajmer</option>
+                  <option value="Pushkar|Asia/Kolkata|26.4899|74.5511">Pushkar</option>
                   <option value="Bikaner|Asia/Kolkata|28.0229|73.3119">Bikaner</option>
+                  <option value="Kota|Asia/Kolkata|25.2138|75.8648">Kota</option>
+                  <option value="Jaisalmer|Asia/Kolkata|26.9157|70.9083">Jaisalmer</option>
+                  <option value="Mount Abu|Asia/Kolkata|24.5926|72.7156">Mount Abu</option>
+                  <option value="Alwar|Asia/Kolkata|27.5530|76.6346">Alwar</option>
                 </optgroup>
-                <optgroup label="Uttar Pradesh & Delhi (UP/DL)">
+                <optgroup label="Uttar Pradesh & Delhi (UP/DL — 10+ Cities)">
                   <option value="New Delhi|Asia/Kolkata|28.6139|77.2090">New Delhi</option>
                   <option value="Varanasi|Asia/Kolkata|25.3176|82.9739">Varanasi</option>
                   <option value="Ayodhya|Asia/Kolkata|26.7922|82.1998">Ayodhya</option>
                   <option value="Prayagraj|Asia/Kolkata|25.4358|81.8463">Prayagraj</option>
                   <option value="Mathura|Asia/Kolkata|27.4924|77.6737">Mathura</option>
+                  <option value="Vrindavan|Asia/Kolkata|27.5800|77.7006">Vrindavan</option>
                   <option value="Lucknow|Asia/Kolkata|26.8467|80.9462">Lucknow</option>
+                  <option value="Kanpur|Asia/Kolkata|26.4499|80.3319">Kanpur</option>
+                  <option value="Agra|Asia/Kolkata|27.1767|78.0081">Agra</option>
+                  <option value="Gorakhpur|Asia/Kolkata|26.7606|83.3732">Gorakhpur</option>
                 </optgroup>
-                <optgroup label="Uttarakhand & Himachal (UK/HP)">
+                <optgroup label="Uttarakhand & Himachal (UK/HP — 10+ Cities)">
                   <option value="Haridwar|Asia/Kolkata|29.9457|78.1642">Haridwar</option>
                   <option value="Rishikesh|Asia/Kolkata|30.0869|78.2676">Rishikesh</option>
                   <option value="Dehradun|Asia/Kolkata|30.3165|78.0322">Dehradun</option>
                   <option value="Badrinath|Asia/Kolkata|30.7433|79.4938">Badrinath</option>
+                  <option value="Kedarnath|Asia/Kolkata|30.7352|79.0669">Kedarnath</option>
+                  <option value="Nainital|Asia/Kolkata|29.3919|79.4542">Nainital</option>
                   <option value="Shimla|Asia/Kolkata|31.1048|77.1734">Shimla</option>
+                  <option value="Manali|Asia/Kolkata|32.2432|77.1892">Manali</option>
+                  <option value="Dharamshala|Asia/Kolkata|32.2190|76.3234">Dharamshala</option>
+                  <option value="Kullu|Asia/Kolkata|31.9579|77.1095">Kullu</option>
                 </optgroup>
-                <optgroup label="Odisha & West Bengal (OD/WB)">
+                <optgroup label="Odisha & West Bengal (OD/WB — 10+ Cities)">
                   <option value="Bhubaneswar|Asia/Kolkata|20.2961|85.8245">Bhubaneswar</option>
                   <option value="Puri|Asia/Kolkata|19.8135|85.8312">Puri</option>
                   <option value="Cuttack|Asia/Kolkata|20.4625|85.8830">Cuttack</option>
+                  <option value="Berhampur|Asia/Kolkata|19.3150|84.7941">Berhampur</option>
+                  <option value="Sambalpur|Asia/Kolkata|21.4669|83.9812">Sambalpur</option>
+                  <option value="Rourkela|Asia/Kolkata|22.2604|84.8536">Rourkela</option>
                   <option value="Kolkata|Asia/Kolkata|22.5726|88.3639">Kolkata</option>
                   <option value="Siliguri|Asia/Kolkata|26.7271|88.3953">Siliguri</option>
+                  <option value="Durgapur|Asia/Kolkata|23.5204|87.3119">Durgapur</option>
+                  <option value="Kharagpur|Asia/Kolkata|22.3458|87.3245">Kharagpur</option>
                 </optgroup>
-                <optgroup label="Madhya Pradesh & Chhattisgarh (MP/CG)">
+                <optgroup label="Madhya Pradesh & Chhattisgarh (MP/CG — 10+ Cities)">
                   <option value="Ujjain|Asia/Kolkata|23.1765|75.7885">Ujjain</option>
                   <option value="Indore|Asia/Kolkata|22.7196|75.8577">Indore</option>
                   <option value="Bhopal|Asia/Kolkata|23.2599|77.4126">Bhopal</option>
                   <option value="Jabalpur|Asia/Kolkata|23.1815|79.9864">Jabalpur</option>
+                  <option value="Gwalior|Asia/Kolkata|26.2183|78.1828">Gwalior</option>
+                  <option value="Omkareshwar|Asia/Kolkata|22.2450|76.1516">Omkareshwar</option>
                   <option value="Raipur|Asia/Kolkata|21.2514|81.6296">Raipur</option>
+                  <option value="Bilaspur|Asia/Kolkata|22.0797|82.1409">Bilaspur</option>
+                  <option value="Jagdalpur|Asia/Kolkata|19.0785|82.0218">Jagdalpur</option>
+                  <option value="Durg / Bhilai|Asia/Kolkata|21.1904|81.2849">Durg / Bhilai</option>
                 </optgroup>
-                <optgroup label="Bihar, Jharkhand & Assam (BR/JH/AS)">
+                <optgroup label="Bihar, Jharkhand & Assam (BR/JH/AS — 10+ Cities)">
                   <option value="Patna|Asia/Kolkata|25.5941|85.1376">Patna</option>
                   <option value="Gaya|Asia/Kolkata|24.7914|85.0002">Gaya</option>
+                  <option value="Bodh Gaya|Asia/Kolkata|24.6961|84.9912">Bodh Gaya</option>
+                  <option value="Muzaffarpur|Asia/Kolkata|26.1197|85.3910">Muzaffarpur</option>
+                  <option value="Bhagalpur|Asia/Kolkata|25.2425|86.9842">Bhagalpur</option>
                   <option value="Ranchi|Asia/Kolkata|23.3441|85.3096">Ranchi</option>
                   <option value="Deoghar|Asia/Kolkata|24.4852|86.6948">Deoghar</option>
+                  <option value="Jamshedpur|Asia/Kolkata|22.8046|86.2029">Jamshedpur</option>
                   <option value="Guwahati|Asia/Kolkata|26.1445|91.7362">Guwahati</option>
+                  <option value="Tezpur / Dibrugarh|Asia/Kolkata|26.6338|92.7926">Tezpur / Dibrugarh</option>
                 </optgroup>
-                <optgroup label="Punjab, Haryana & J&K (PB/HR/JK)">
+                <optgroup label="Punjab, Haryana & J&K (PB/HR/JK — 10+ Cities)">
                   <option value="Amritsar|Asia/Kolkata|31.6340|74.8723">Amritsar</option>
+                  <option value="Ludhiana|Asia/Kolkata|30.9010|75.8573">Ludhiana</option>
+                  <option value="Jalandhar|Asia/Kolkata|31.3260|75.5762">Jalandhar</option>
+                  <option value="Patiala|Asia/Kolkata|30.3398|76.3869">Patiala</option>
                   <option value="Chandigarh|Asia/Kolkata|30.7333|76.7794">Chandigarh</option>
                   <option value="Kurukshetra|Asia/Kolkata|29.9695|76.8783">Kurukshetra</option>
+                  <option value="Gurugram / Faridabad|Asia/Kolkata|28.4595|77.0266">Gurugram / Faridabad</option>
                   <option value="Jammu|Asia/Kolkata|32.7266|74.8570">Jammu</option>
+                  <option value="Katra|Asia/Kolkata|32.9916|74.9318">Katra (Vaishno Devi)</option>
                   <option value="Srinagar|Asia/Kolkata|34.0837|74.7973">Srinagar</option>
                 </optgroup>
               </select>
@@ -426,18 +496,20 @@
           <span id="glanceHdrTitle" class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">⚡ TODAY AT A GLANCE • PANCHANGAM & YATRA</span>
           <button id="reminderBellBtn" type="button" onclick="togglePanchTattvaReminders()" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-amber-200 border border-amber-400/30 font-semibold">🔔 Reminders: Off</button>
         </div>
-        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-          <div class="p-2 rounded-xl bg-white/5">
-            <div id="glanceTithiLbl" class="text-[9px] text-slate-400">Tithi & Nakshatra</div>
-            <div id="glanceTithiVal" class="font-bold text-white text-[10px] mt-0.5 truncate">--</div>
+        <div class="space-y-1.5 text-[11px]">
+          <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between gap-2">
+            <span id="glanceTithiLbl" class="text-[10px] text-slate-400 shrink-0">Tithi & Nakshatra</span>
+            <span id="glanceTithiVal" class="font-bold text-white text-[11px] text-right break-words">--</span>
           </div>
-          <div class="p-2 rounded-xl bg-white/5">
-            <div id="glanceRahuLbl" class="text-[9px] text-rose-300">Rahu Kalam</div>
-            <div id="glanceRahuVal" class="font-mono font-bold text-rose-200 text-[10px] mt-0.5 truncate">--</div>
-          </div>
-          <div onclick="switchTab('panchangam')" class="p-2 rounded-xl bg-white/5 cursor-pointer">
-            <div id="glanceAmruthaLbl" class="text-[9px] text-emerald-300">Amrutha Gadiyalu</div>
-            <div id="glanceAmruthaVal" class="font-mono font-bold text-emerald-200 text-[10px] mt-0.5 truncate">--</div>
+          <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-1.5">
+            <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-400/20 min-w-0">
+              <div id="glanceRahuLbl" class="text-[10px] text-rose-300 font-semibold">Rahu Kalam</div>
+              <div id="glanceRahuVal" class="font-mono font-bold text-rose-200 text-[11px] sm:text-xs mt-0.5 leading-snug break-words">--</div>
+            </div>
+            <div onclick="switchTab('panchangam')" class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-400/20 cursor-pointer min-w-0">
+              <div id="glanceAmruthaLbl" class="text-[10px] text-emerald-300 font-semibold">Amrutha Gadiyalu</div>
+              <div id="glanceAmruthaVal" class="font-mono font-bold text-emerald-200 text-[11px] sm:text-xs mt-0.5 leading-snug break-words">--</div>
+            </div>
           </div>
         </div>
         <div id="upcomingAlertsBanner" class="text-[10px] text-amber-200 bg-amber-500/10 border border-amber-400/20 rounded-xl px-2.5 py-1.5"></div>
@@ -625,28 +697,118 @@
         <!-- Expandable City Origin Selector + Custom City Search -->
         <div class="grid grid-cols-12 gap-1.5">
           <select id="userLocationPreset" onchange="changeUserOriginPreset(this.value)" class="col-span-7 bg-slate-900 border border-emerald-400/35 rounded-xl px-2 py-2 text-xs text-emerald-300 font-semibold">
-            <option value="17.4344|78.5013|Secunderabad / Hyderabad|HYD">📍 Secunderabad / Hyderabad</option>
-            <option value="16.5062|80.6480|Vijayawada|BZA">📍 Vijayawada</option>
-            <option value="17.6868|83.2185|Visakhapatnam|VSKP">📍 Visakhapatnam</option>
-            <option value="13.6288|79.4192|Tirupati|TPTY">📍 Tirupati</option>
-            <option value="17.9689|79.5941|Warangal / Hanamkonda|KZJ">📍 Warangal / Hanamkonda</option>
-            <option value="18.6725|78.0941|Nizamabad|NZB">📍 Nizamabad</option>
-            <option value="18.4386|79.1288|Karimnagar|KZJ">📍 Karimnagar</option>
-            <option value="17.2473|80.1514|Khammam|KZJ">📍 Khammam</option>
-            <option value="14.4426|79.9865|Nellore|TPTY">📍 Nellore</option>
-            <option value="15.8281|78.0373|Kurnool|KRNT">📍 Kurnool</option>
-            <option value="17.0005|81.8040|Rajahmundry|VSKP">📍 Rajahmundry</option>
-            <option value="16.3067|80.4365|Guntur|BZA">📍 Guntur</option>
-            <option value="12.9716|77.5946|Bengaluru|SBC">📍 Bengaluru</option>
-            <option value="13.0827|80.2707|Chennai|MAS">📍 Chennai</option>
-            <option value="9.9252|78.1198|Madurai|MDU">📍 Madurai</option>
-            <option value="9.9312|76.2673|Kochi / Ernakulam|ERS">📍 Kochi / Ernakulam</option>
-            <option value="18.5204|73.8567|Pune|PUNE">📍 Pune</option>
-            <option value="19.0760|72.8777|Mumbai|PUNE">📍 Mumbai</option>
-            <option value="20.2961|85.8245|Bhubaneswar / Puri|PURI">📍 Bhubaneswar / Puri</option>
-            <option value="25.3176|82.9739|Varanasi|BSB">📍 Varanasi</option>
-            <option value="28.6139|77.2090|New Delhi|NDLS">📍 New Delhi</option>
-            <option value="23.0225|72.5714|Ahmedabad|ADI">📍 Ahmedabad</option>
+            <optgroup label="Telangana (TS — 10+ Cities)">
+              <option value="17.4344|78.5013|Secunderabad / Hyderabad|HYD">📍 Secunderabad / Hyderabad</option>
+              <option value="17.3850|78.4867|Hyderabad|HYD">📍 Hyderabad</option>
+              <option value="17.9689|79.5941|Warangal / Hanamkonda|KZJ">📍 Warangal / Hanamkonda</option>
+              <option value="18.4386|79.1288|Karimnagar|KZJ">📍 Karimnagar</option>
+              <option value="18.6725|78.0941|Nizamabad|NZB">📍 Nizamabad</option>
+              <option value="17.2473|80.1514|Khammam|KZJ">📍 Khammam</option>
+              <option value="17.5885|78.9437|Yadagirigutta / Bhongir|KZJ">📍 Yadagirigutta / Bhongir</option>
+              <option value="17.6688|80.8936|Bhadrachalam / Kothagudem|KZJ">📍 Bhadrachalam / Kothagudem</option>
+              <option value="18.8789|77.9519|Basar / Nirmal|NZB">📍 Basar / Nirmal</option>
+              <option value="16.3396|77.8934|Mahbubnagar / Gadwal|KRNT">📍 Mahbubnagar / Gadwal</option>
+              <option value="18.1009|78.8521|Siddipet / Medak|KZJ">📍 Siddipet / Medak</option>
+              <option value="19.6647|78.5320|Adilabad / Mancherial|KZJ">📍 Adilabad / Mancherial</option>
+            </optgroup>
+            <optgroup label="Andhra Pradesh (AP — 10+ Cities)">
+              <option value="16.5062|80.6480|Vijayawada|BZA">📍 Vijayawada</option>
+              <option value="17.6868|83.2185|Visakhapatnam|VSKP">📍 Visakhapatnam</option>
+              <option value="13.6288|79.4192|Tirupati|TPTY">📍 Tirupati</option>
+              <option value="16.3067|80.4365|Guntur|BZA">📍 Guntur</option>
+              <option value="17.0005|81.8040|Rajahmundry|VSKP">📍 Rajahmundry</option>
+              <option value="15.8281|78.0373|Kurnool|KRNT">📍 Kurnool</option>
+              <option value="14.4426|79.9865|Nellore|TPTY">📍 Nellore</option>
+              <option value="16.9545|81.2566|Eluru / Dwaraka Tirumala|BZA">📍 Eluru / Dwaraka Tirumala</option>
+              <option value="17.1167|82.2533|Kakinada / Pithapuram|VSKP">📍 Kakinada / Pithapuram</option>
+              <option value="18.2949|83.8938|Srikakulam / Vizianagaram|VSKP">📍 Srikakulam / Vizianagaram</option>
+              <option value="14.6819|77.6006|Anantapur / Kadapa|KRNT">📍 Anantapur / Kadapa</option>
+              <option value="16.5449|81.5212|Bhimavaram / Ongole|BZA">📍 Bhimavaram / Ongole</option>
+            </optgroup>
+            <optgroup label="Karnataka (KA — 10+ Cities)">
+              <option value="12.9716|77.5946|Bengaluru|SBC">📍 Bengaluru</option>
+              <option value="12.2958|76.6394|Mysuru|SBC">📍 Mysuru</option>
+              <option value="12.9141|74.8560|Mangaluru|MAJN">📍 Mangaluru</option>
+              <option value="15.3647|75.1240|Hubballi / Dharwad|MAJN">📍 Hubballi / Dharwad</option>
+              <option value="13.3409|74.7421|Udupi / Manipal|MAJN">📍 Udupi / Manipal</option>
+              <option value="15.3350|76.4600|Hampi / Ballari|MAJN">📍 Hampi / Ballari</option>
+              <option value="15.8497|74.4977|Belagavi|MAJN">📍 Belagavi</option>
+              <option value="13.9299|75.5681|Shivamogga|MAJN">📍 Shivamogga</option>
+              <option value="17.3297|76.8343|Kalaburagi / Bidar|PUNE">📍 Kalaburagi / Bidar</option>
+              <option value="13.3392|77.1140|Tumakuru / Chikkamagaluru|SBC">📍 Tumakuru / Chikkamagaluru</option>
+            </optgroup>
+            <optgroup label="Tamil Nadu (TN — 10+ Cities)">
+              <option value="13.0827|80.2707|Chennai|MAS">📍 Chennai</option>
+              <option value="9.9252|78.1198|Madurai|MDU">📍 Madurai</option>
+              <option value="11.0168|76.9558|Coimbatore|SBC">📍 Coimbatore</option>
+              <option value="10.7905|78.7047|Tiruchirappalli|MDU">📍 Tiruchirappalli</option>
+              <option value="10.7870|79.1378|Thanjavur / Kumbakonam|MDU">📍 Thanjavur / Kumbakonam</option>
+              <option value="12.2253|79.0747|Tiruvannamalai|TPTY">📍 Tiruvannamalai</option>
+              <option value="12.8342|79.7036|Kanchipuram / Vellore|MAS">📍 Kanchipuram / Vellore</option>
+              <option value="9.2881|79.3129|Rameswaram|MDU">📍 Rameswaram</option>
+              <option value="8.0883|77.5385|Kanyakumari / Tirunelveli|MDU">📍 Kanyakumari / Tirunelveli</option>
+              <option value="11.6643|78.1460|Salem / Erode|SBC">📍 Salem / Erode</option>
+            </optgroup>
+            <optgroup label="Kerala (KL — 10+ Cities)">
+              <option value="9.9312|76.2673|Kochi / Ernakulam|ERS">📍 Kochi / Ernakulam</option>
+              <option value="8.5241|76.9366|Thiruvananthapuram|ERS">📍 Thiruvananthapuram</option>
+              <option value="10.5276|76.2144|Thrissur / Guruvayur|ERS">📍 Thrissur / Guruvayur</option>
+              <option value="11.2588|75.7804|Kozhikode|ERS">📍 Kozhikode</option>
+              <option value="9.5916|76.5222|Kottayam|ERS">📍 Kottayam</option>
+              <option value="9.4981|76.3388|Alappuzha|ERS">📍 Alappuzha</option>
+              <option value="8.8932|76.6141|Kollam / Varkala|ERS">📍 Kollam / Varkala</option>
+              <option value="10.7867|76.6548|Palakkad|ERS">📍 Palakkad</option>
+              <option value="11.8745|75.3704|Kannur / Kasaragod|MAJN">📍 Kannur / Kasaragod</option>
+              <option value="11.6854|76.1320|Wayanad / Malappuram|ERS">📍 Wayanad / Malappuram</option>
+            </optgroup>
+            <optgroup label="Maharashtra (MH — 10+ Cities)">
+              <option value="19.0760|72.8777|Mumbai|PUNE">📍 Mumbai</option>
+              <option value="18.5204|73.8567|Pune|PUNE">📍 Pune</option>
+              <option value="21.1458|79.0882|Nagpur|KZJ">📍 Nagpur</option>
+              <option value="19.9975|73.7898|Nashik|SNSI">📍 Nashik</option>
+              <option value="19.7645|74.4762|Shirdi|SNSI">📍 Shirdi</option>
+              <option value="19.8762|75.3433|Chhatrapati Sambhajinagar|SNSI">📍 Chhatrapati Sambhajinagar</option>
+              <option value="16.7050|74.2433|Kolhapur / Sangli|MAJN">📍 Kolhapur / Sangli</option>
+              <option value="17.6599|75.9064|Solapur / Pandharpur|PUNE">📍 Solapur / Pandharpur</option>
+              <option value="19.1383|77.3210|Nanded / Latur|NZB">📍 Nanded / Latur</option>
+              <option value="20.9374|77.7796|Amravati / Akola|NZB">📍 Amravati / Akola</option>
+            </optgroup>
+            <optgroup label="Odisha & West Bengal (OD/WB — 10+ Cities)">
+              <option value="20.2961|85.8245|Bhubaneswar|PURI">📍 Bhubaneswar</option>
+              <option value="19.8135|85.8312|Puri|PURI">📍 Puri</option>
+              <option value="20.4625|85.8830|Cuttack|PURI">📍 Cuttack</option>
+              <option value="19.3150|84.7941|Berhampur / Gopalpur|VSKP">📍 Berhampur / Gopalpur</option>
+              <option value="21.4669|83.9812|Sambalpur / Rourkela|VSKP">📍 Sambalpur / Rourkela</option>
+              <option value="22.5726|88.3639|Kolkata|PURI">📍 Kolkata</option>
+              <option value="26.7271|88.3953|Siliguri / Darjeeling|PURI">📍 Siliguri / Darjeeling</option>
+              <option value="23.5204|87.3119|Durgapur / Asansol|PURI">📍 Durgapur / Asansol</option>
+              <option value="22.3458|87.3245|Kharagpur / Midnapore|PURI">📍 Kharagpur / Midnapore</option>
+              <option value="24.1033|88.2500|Murshidabad / Malda|PURI">📍 Murshidabad / Malda</option>
+            </optgroup>
+            <optgroup label="Uttar Pradesh & Delhi (UP/DL — 10+ Cities)">
+              <option value="28.6139|77.2090|New Delhi|NDLS">📍 New Delhi</option>
+              <option value="25.3176|82.9739|Varanasi|BSB">📍 Varanasi</option>
+              <option value="26.7922|82.1998|Ayodhya|BSB">📍 Ayodhya</option>
+              <option value="25.4358|81.8463|Prayagraj|BSB">📍 Prayagraj</option>
+              <option value="27.4924|77.6737|Mathura / Vrindavan|NDLS">📍 Mathura / Vrindavan</option>
+              <option value="26.8467|80.9462|Lucknow|BSB">📍 Lucknow</option>
+              <option value="26.4499|80.3319|Kanpur|BSB">📍 Kanpur</option>
+              <option value="27.1767|78.0081|Agra|NDLS">📍 Agra</option>
+              <option value="26.7606|83.3732|Gorakhpur|BSB">📍 Gorakhpur</option>
+              <option value="28.9845|77.7064|Meerut / Ghaziabad|NDLS">📍 Meerut / Ghaziabad</option>
+            </optgroup>
+            <optgroup label="Gujarat & Rajasthan (GJ/RJ — 10+ Cities)">
+              <option value="23.0225|72.5714|Ahmedabad|ADI">📍 Ahmedabad</option>
+              <option value="21.1702|72.8311|Surat|ADI">📍 Surat</option>
+              <option value="22.3072|73.1812|Vadodara|ADI">📍 Vadodara</option>
+              <option value="22.3039|70.8022|Rajkot / Jamnagar|ADI">📍 Rajkot / Jamnagar</option>
+              <option value="22.2442|68.9685|Dwarka / Somnath|ADI">📍 Dwarka / Somnath</option>
+              <option value="26.9124|75.7873|Jaipur|ADI">📍 Jaipur</option>
+              <option value="24.5854|73.7125|Udaipur|ADI">📍 Udaipur</option>
+              <option value="26.2389|73.0243|Jodhpur|ADI">📍 Jodhpur</option>
+              <option value="26.4499|74.6399|Ajmer / Pushkar|ADI">📍 Ajmer / Pushkar</option>
+              <option value="25.1800|75.8648|Kota / Bikaner|NDLS">📍 Kota / Bikaner</option>
+            </optgroup>
           </select>
           <div class="col-span-5 flex gap-1">
             <input id="customOriginInput" type="text" placeholder="Any city..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-xs text-white" />
