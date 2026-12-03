@@ -44,7 +44,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     let currentLang = 'en';
     try {
       const savedL = localStorage.getItem('kalachakra_lang_v15');
-      if (savedL && ['en', 'te', 'hi'].includes(savedL)) currentLang = savedL;
+      if (savedL && ['en', 'te'].includes(savedL)) currentLang = savedL;
     } catch (e) {}
 
     const UI_STR = {
@@ -170,7 +170,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (currentLang === 'te') {
         return (teVal || '').replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '').replace(/\s{2,}/g, ' ').trim();
       }
-      if (currentLang === 'hi') {
+      if (false) {
         return (hiVal || teVal || '').replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '').replace(/\s{2,}/g, ' ').trim();
       }
       return enVal || teVal || '';
@@ -191,9 +191,33 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return rawName;
     }
 
+    
+    function enforcePureTeluguDom() {
+      if (currentLang !== 'te') return;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
+        if (parent.closest('#langSwitcher')) continue;
+        const orig = node.nodeValue || '';
+        if (/[A-Za-z]/.test(orig)) {
+          const cleaned = orig
+            .replace(/[A-Za-z]+/g, '')
+            .replace(/\(\s*\)/g, '')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+          if (cleaned) node.nodeValue = cleaned;
+        }
+      }
+    }
+
     function translateUiChromeForLanguage() {
+      if (currentLang === "te") setTimeout(enforcePureTeluguDom, 30);
       const isTe = currentLang === 'te';
-      const isHi = currentLang === 'hi';
+      const isHi = false;
 
       const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
       const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -290,7 +314,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     window.setAppLanguage = (lang) => {
-      currentLang = ['en', 'te', 'hi'].includes(lang) ? lang : 'en';
+      currentLang = ['en', 'te'].includes(lang) ? lang : 'en';
       try { localStorage.setItem('kalachakra_lang_v15', currentLang); } catch (e) {}
       const sw = document.getElementById('langSwitcher');
       if (sw) sw.value = currentLang;
@@ -595,7 +619,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     
     function getRelativeDayTag(nowDate, tz) {
       const isTe = currentLang === 'te';
-      const isHi = currentLang === 'hi';
+      const isHi = false;
       const lblToday = isTe ? 'నేడు' : isHi ? 'आज' : 'Today';
       const lblYesterday = isTe ? 'నిన్న' : isHi ? 'कल (बीता)' : 'Yesterday';
       const lblTomorrow = isTe ? 'రేపు' : isHi ? 'कल (आगामी)' : 'Tomorrow';
@@ -1134,7 +1158,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const teMonths = ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జూలై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'];
         return `${String(d.getDate()).padStart(2, '0')} ${teMonths[d.getMonth()]} ${d.getFullYear()}`;
       }
-      if (currentLang === 'hi') {
+      if (false) {
         const hiMonths = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
         return `${String(d.getDate()).padStart(2, '0')} ${hiMonths[d.getMonth()]} ${d.getFullYear()}`;
       }
@@ -1143,7 +1167,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function findNextLunarMilestone(refDateObj, targetTithiIdx) {
       const isTe = currentLang === 'te';
-      const isHi = currentLang === 'hi';
+      const isHi = false;
       const base = new Date(refDateObj.getFullYear(), refDateObj.getMonth(), refDateObj.getDate(), 12, 0, 0);
       for (let d = 0; d <= 32; d++) {
         const probe = new Date(base.getTime() + d * 86400000);
@@ -1165,7 +1189,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function findNextUpcomingFestival(refDateObj) {
       const isTe = currentLang === 'te';
-      const isHi = currentLang === 'hi';
+      const isHi = false;
       const isoRef = `${refDateObj.getFullYear()}-${String(refDateObj.getMonth() + 1).padStart(2, '0')}-${String(refDateObj.getDate()).padStart(2, '0')}`;
       const yr = refDateObj.getFullYear();
       const candidates = [
@@ -1267,7 +1291,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const tithiClean = !isRikta && !isAmavasya && !isAshtami && tNum !== 1;
 
       const isTe = currentLang === 'te';
-      const isHi = currentLang === 'hi';
+      const isHi = false;
 
       const mHdr = gridEl.closest('.glass')?.querySelector('h3');
       if (mHdr) {
@@ -1797,10 +1821,31 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return ((tropAsc - ayanamsha) % 360 + 360) % 360;
     }
 
+    function describeDayPartClear(hour24, isNextDay, lang) {
+      const isTe = lang === 'te';
+      if (isNextDay) {
+        if (hour24 < 12) return isTe ? 'రేపు ఉదయం వరకు' : 'till tomorrow morning';
+        if (hour24 < 17) return isTe ? 'రేపు మధ్యాహ్నం వరకు' : 'till tomorrow afternoon';
+        if (hour24 < 21) return isTe ? 'రేపు సాయంత్రం వరకు' : 'till tomorrow evening';
+        return isTe ? 'రేపు రాత్రి వరకు' : 'till tomorrow night';
+      }
+      if (hour24 < 5) return isTe ? 'తెల్లవారుజాము వరకు' : 'till early morning';
+      if (hour24 < 12) return isTe ? 'ఉదయం వరకు' : 'till morning';
+      if (hour24 < 16) return isTe ? 'మధ్యాహ్నం వరకు' : 'till afternoon';
+      if (hour24 < 20) return isTe ? 'సాయంత్రం వరకు' : 'till evening';
+      return isTe ? 'రాత్రి వరకు' : 'till night';
+    }
+
     function formatTransitionTime(targetUTC, remHours, tz) {
       const endUTC = new Date(targetUTC + remHours * 3600000);
       const timeStr = endUTC.toLocaleTimeString('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: true });
-      return Math.floor((endUTC.getTime() - targetUTC) / 86400000) >= 1 ? `${timeStr} (+1d)` : timeStr;
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).formatToParts(endUTC);
+      const hrVal = parseInt((parts.find(p => p.type === 'hour') || { value: '0' }).value, 10);
+      const tzDate = new Date(endUTC.toLocaleString('en-US', { timeZone: tz }));
+      const baseDate = new Date(new Date(targetUTC).toLocaleString('en-US', { timeZone: tz }));
+      const isNextDay = tzDate.getDate() !== baseDate.getDate() || tzDate.getMonth() !== baseDate.getMonth() || tzDate.getFullYear() !== baseDate.getFullYear() || Math.floor((endUTC.getTime() - targetUTC) / 86400000) >= 1;
+      const partPhrase = describeDayPartClear(hrVal, isNextDay, currentLang);
+      return `${timeStr} (${partPhrase})`;
     }
 
     function getPanchangam(dateObj, tz = 'Asia/Kolkata') {
@@ -1845,7 +1890,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       const amantaMonthIdx = (sunRashiIdx + (tithiIdx < 15 ? (sunRashiIdx === 7 ? 0 : 1) : 0)) % 12;
       const isTe = currentLang === 'te';
-      const isHi = currentLang === 'hi';
+      const isHi = false;
 
       const tArr = isTe ? TITHIS_TE : isHi ? TITHIS_HI : TITHIS_EN;
       const nArr = isTe ? NAK_TE : isHi ? NAK_HI : NAK_EN;
@@ -2092,7 +2137,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const ketuIdx = (rahuIdx + 6) % 12;
 
       const isTe = currentLang === 'te';
-      const rArr = isTe ? RASHIS_TE : currentLang === 'hi' ? RASHIS_HI : RASHIS_EN;
+      const rArr = isTe ? RASHIS_TE : false ? RASHIS_HI : RASHIS_EN;
 
       const houses = Array.from({ length: 12 }, () => []);
       houses[lagnaIdx].push(isTe ? 'లగ్నం' : 'Asc');
@@ -2409,7 +2454,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             : `నేడు (${dStr}) చంద్రుడు ${p.rashi} (మీ నుండి ${hMoon}వ స్థానం)లో ఉన్నాడు (${p.tithi}, ${p.nakshatra}); ముఖ్య నిర్ణయాలలో జాగ్రత్త అవసరం.`;
           return `${moonMsg} ${baseLine}`;
         }
-        if (langKey === 'hi') {
+        if (false) {
           const moonMsg = moonGood
             ? `आज (${dStr}) चंद्रमा ${p.rashi} (आपसे ${hMoon}वें भाव) में है और ${p.tithi}, ${p.nakshatra} के साथ अनुकूल फल दे रहा है।`
             : `आज (${dStr}) चंद्रमा ${p.rashi} (आपसे ${hMoon}वें भाव) में है (${p.tithi}, ${p.nakshatra}); महत्वपूर्ण कार्यों में धैर्य रखें।`;
@@ -2426,7 +2471,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (langKey === 'te') {
           return `${mName} (${p.teluguMonth}, ${p.ayana}): గురువు ${hJup}వ స్థానంలో (${jupGood ? 'అనుకూల గోచారం' : 'నిలకడైన కృషి'}) మరియు శని ${hSat}వ స్థానంలో ఉన్నారు. ${baseLine}`;
         }
-        if (langKey === 'hi') {
+        if (false) {
           return `${mName} (${p.teluguMonth}): बृहस्पति ${hJup}वें भाव (${jupGood ? 'अनुकूल गोचर' : 'संतुलित प्रयास'}) और शनि ${hSat}वें भाव में स्थित हैं। ${baseLine}`;
         }
         return `${mName} (${p.teluguMonth} • ${p.ayana}): Jupiter in House ${hJup} (${jupGood ? 'supportive transit' : 'steady effort'}) and Saturn in House ${hSat} shape this month. ${baseLine}`;
@@ -2436,7 +2481,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (langKey === 'te') {
           return `${yearNum} Q${qNum} త్రైమాసికం (${p.ayana}): గురు-శని సంచారాల (H${hJup} / H${hSat}) ఆధారంగా క్రమబద్ధమైన ప్రణాళికలు, నైపుణ్య వృద్ధి మరియు కుటుంబ సంక్షేమంపై దృష్టి పెట్టండి. ${baseLine}`;
         }
-        if (langKey === 'hi') {
+        if (false) {
           return `${yearNum} Q${qNum} तिमाही (${p.ayana}): गुरु-शनि गोचर (H${hJup} / H${hSat}) के अनुसार सुनियोजित योजना, कौशल विकास व पारिवारिक संतुलन बनाए रखें। ${baseLine}`;
         }
         return `${yearNum} Q${qNum} Quarter (${p.ayana}): With Jupiter in H${hJup} and Saturn in H${hSat}, focus on structured milestones, skill growth, and household balance. ${baseLine}`;
@@ -2450,7 +2495,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (langKey === 'te') {
         return `${yearNum} (${samName}): బృహస్పతి ${hJup}వ స్థానంలో మరియు శని ${hSat}వ స్థానంలో సంచరిస్తూ ఈ సంవత్సర ఫలితాలను ప్రభావితం చేస్తారు. ${baseLine}`;
       }
-      if (langKey === 'hi') {
+      if (false) {
         return `${yearNum} (${samName}): गुरु ${hJup}वें भाव और शनि ${hSat}वें भाव में रहकर इस वर्ष के प्रमुख परिणाम निर्धारित करेंगे। ${baseLine}`;
       }
       return `${yearNum} (${samName}): Jupiter in H${hJup} and Saturn in H${hSat} govern this year's arc. ${baseLine}`;
@@ -2462,32 +2507,32 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!box || !sel) return;
       const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 2;
       sel.innerHTML = RASHI_PHALALU.map((rp, idx) => {
-        const label = currentLang === 'te' ? rp.rashiTe : currentLang === 'hi' ? rp.rashiHi : rp.rashiEn;
+        const label = currentLang === 'te' ? rp.rashiTe : false ? rp.rashiHi : rp.rashiEn;
         return `<option value="${idx}">${label}</option>`;
       }).join('');
       sel.selectedIndex = prevIdx;
 
       const rp = RASHI_PHALALU[prevIdx] || RASHI_PHALALU[0];
-      const langKey = ['en', 'te', 'hi'].includes(currentLang) ? currentLang : 'en';
+      const langKey = ['en', 'te'].includes(currentLang) ? currentLang : 'en';
       const baseText = computeDynamicPeriodPhalalu(rp, prevIdx, activeRashiPeriod, selectedDate, langKey);
-      const rashiTitle = langKey === 'te' ? rp.rashiTe : (langKey === 'hi' ? rp.rashiHi : rp.rashiEn);
+      const rashiTitle = langKey === 'te' ? rp.rashiTe : (false ? rp.rashiHi : rp.rashiEn);
       const pers = RASHI_PERSONALITY[prevIdx] || RASHI_PERSONALITY[0];
 
       const careerNote = langKey === 'te'
         ? `వృత్తి & ఉద్యోగం (${activeRashiPeriod.toUpperCase()}): ${rp.lord} ఆధిపత్యం వల్ల బాధ్యతాయుత నిర్ణయాలు, క్రమశిక్షణతో పనిచేస్తే వృత్తిలో స్థిరత్వం లభిస్తుంది.`
-        : langKey === 'hi'
+        : false
         ? `करियर व कार्यक्षेत्र (${activeRashiPeriod.toUpperCase()}): ${rp.lord} के प्रभाव से योजनाबद्ध प्रयासों और अनुशासन से कार्य में स्थिरता व प्रगति मिलेगी।`
         : `Career & Work (${activeRashiPeriod.toUpperCase()}): Guided by ${rp.lord}, structured execution and timely follow-ups support steady professional progress.`;
 
       const financeNote = langKey === 'te'
         ? `ఆర్థికం & కుటుంబం: ఆదాయ వ్యయాలను సమతుల్యం చేసుకుంటూ పెద్దల సలహాతో ముందుకు సాగడం మంచిది.`
-        : langKey === 'hi'
+        : false
         ? `आर्थिक व परिवार: आय-व्यय में संतुलन रखें और बड़ों की सलाह से महत्वपूर्ण निर्णय लें।`
         : `Finance & Family: Balance cash flow carefully, avoid speculative haste, and value elder counsel at home.`;
 
       const healthRemedy = langKey === 'te'
         ? `ఆరోగ్యం & పరిహారం: ${pers.luckyTe}`
-        : langKey === 'hi'
+        : false
         ? `स्वास्थ्य व उपाय: ${pers.luckyEn}`
         : `Health & Remedy: ${pers.luckyEn}`;
 
@@ -3117,23 +3162,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return [...(list || [])].sort((a, b) => depToMinutes(a.dep) - depToMinutes(b.dep));
     }
 
-    const REAL_ROUTE_TRAINS = {
-      "NZB": {
-        "TPTY": [
-          {"no": "17406", "name": "Krishna Express", "origin": "NZB / KMC", "dep": "02:05", "arr": "21:40", "dur": "19h 35m", "days": "Daily", "classes": "1A 2A 3A SL"},
-          {"no": "17418", "name": "Sainagar Shirdi–Tirupati Express", "origin": "NZB / KMC", "dep": "05:50", "arr": "22:50", "dur": "17h 00m", "days": "Thu", "classes": "1A 2A 3A SL"},
-          {"no": "19560", "name": "Okha–Tirupati Weekly Express", "origin": "NZB / KMC", "dep": "06:00", "arr": "22:30", "dur": "16h 30m", "days": "Wed", "classes": "2A 3A SL"},
-          {"no": "06182", "name": "Jaipur–Coimbatore Special (via RU)", "origin": "NZB / KMC", "dep": "06:00", "arr": "21:50 (RU)", "dur": "15h 50m", "days": "Tue", "classes": "2A 3A SL"},
-          {"no": "12794", "name": "Rayalaseema SF Express", "origin": "NZB / KMC", "dep": "14:15", "arr": "06:15+1", "dur": "16h 00m", "days": "Daily", "classes": "1A 2A 3A SL"},
-          {"no": "12766", "name": "Amravati–Tirupati Express", "origin": "NZB / KMC", "dep": "14:20", "arr": "06:25+1", "dur": "16h 05m", "days": "Mon Thu", "classes": "1A 2A 3A SL"},
-          {"no": "16734", "name": "Okha–Rameswaram Express (via TPTY)", "origin": "NZB / KMC", "dep": "14:20", "arr": "04:55+1", "dur": "14h 35m", "days": "Wed", "classes": "2A 3A SL"},
-          {"no": "17430", "name": "Akola–Tirupati Express", "origin": "NZB / KMC", "dep": "14:35", "arr": "06:25+1", "dur": "15h 50m", "days": "Sun", "classes": "2A 3A SL"},
-          {"no": "17635", "name": "Hazur Sahib Nanded–Dharmavaram Exp", "origin": "NZB / KMC", "dep": "19:00", "arr": "12:10+1", "dur": "17h 10m", "days": "Fri", "classes": "2A 3A SL"},
-          {"no": "17633", "name": "Nanded–Tiruchanur Express", "origin": "NZB / KMC", "dep": "19:00", "arr": "12:20+1 (TCNR)", "dur": "17h 20m", "days": "Sat", "classes": "2A 3A SL"},
-          {"no": "16004", "name": "Nagarsol–Chennai Central Exp (via RU)", "origin": "NZB / KMC", "dep": "21:25", "arr": "12:35+1 (RU)", "dur": "15h 10m", "days": "Mon", "classes": "2A 3A SL"}
-        ]
-      }
-    };
+    
 
     const REAL_ROUTE_TRAINS = {
       "NZB": {
@@ -3300,7 +3329,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const stLoc = localizeGeoLabel(t.state, STATE_I18N);
       const distLoc = localizeGeoLabel(t.district, DISTRICT_I18N);
       const mandLoc = localizePlaceName(t.mandal || '');
-      const locLine = [mandLoc ? (currentLang === 'te' ? mandLoc + ' మండలం' : currentLang === 'hi' ? mandLoc + ' मंडल' : mandLoc + ' Mandal') : '', `${distLoc}, ${stLoc}`].filter(Boolean).join(' • ');
+      const locLine = [mandLoc ? (currentLang === 'te' ? mandLoc + ' మండలం' : false ? mandLoc + ' मंडल' : mandLoc + ' Mandal') : '', `${distLoc}, ${stLoc}`].filter(Boolean).join(' • ');
 
       if (currentLang === 'te') {
         const cleanTeName = pureScriptText(t.teluguName || t.name, '', '');
@@ -3318,7 +3347,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           ]
         };
       }
-      if (currentLang === 'hi') {
+      if (false) {
         const cleanHiName = pureScriptText(t.teluguName || t.name, '', '');
         return {
           displayName: cleanHiName || t.name,
@@ -3357,7 +3386,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           autoCab: `ఆటో, క్యాబ్, బైక్ టాక్సీ (~${distKm} కి.మీ, 15–40 నిమిషాల ప్రయాణం)`
         };
       }
-      if (currentLang === 'hi') {
+      if (false) {
         return {
           metro: `${cityLabel} मेट्रो / निकटतम स्टेशन + फीडर ऑटो (${distKm} किमी दूर)`,
           mmts: `${cityLabel} उपनगरीय रेल व रिंग रोड संपर्क`,
@@ -3578,9 +3607,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">${loc.stateBadge}</span>
                   <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${tierBadge}">${tierLabel}</span>
                   <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-200 font-bold">⭐ ${starRating}</span>
-                  <span class="text-[10px] font-mono text-sky-300 font-bold">${currentLang === 'te' ? `~${t.distKm} కి.మీ` : currentLang === 'hi' ? `~${t.distKm} किमी` : `~${t.distKm} km away`}</span><span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span>
-                  <button type="button" onclick="toggleYatraStop('${t.id}')" class="text-[10px] px-2 py-0.5 rounded font-bold ${yatraStopIds.includes(t.id) ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-amber-200 border border-amber-400/30'}">${yatraStopIds.includes(t.id) ? (currentLang === 'te' ? '✓ యాత్రలో ఉంది' : currentLang === 'hi' ? '✓ यात्रा में' : '✓ In Yatra') : (currentLang === 'te' ? '+ యాత్ర' : currentLang === 'hi' ? '+ यात्रा' : '+ Yatra')}</button>
-                  ${isLocalCityTemple ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">${currentLang === 'te' ? 'స్థానిక నగరం' : currentLang === 'hi' ? 'स्थानीय शहर' : 'Local City'}</span>` : ''}
+                  <span class="text-[10px] font-mono text-sky-300 font-bold">${currentLang === 'te' ? `~${t.distKm} కి.మీ` : false ? `~${t.distKm} किमी` : `~${t.distKm} km away`}</span><span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span>
+                  <button type="button" onclick="toggleYatraStop('${t.id}')" class="text-[10px] px-2 py-0.5 rounded font-bold ${yatraStopIds.includes(t.id) ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-amber-200 border border-amber-400/30'}">${yatraStopIds.includes(t.id) ? (currentLang === 'te' ? '✓ యాత్రలో ఉంది' : false ? '✓ यात्रा में' : '✓ In Yatra') : (currentLang === 'te' ? '+ యాత్ర' : false ? '+ यात्रा' : '+ Yatra')}</button>
+                  ${isLocalCityTemple ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">${currentLang === 'te' ? 'స్థానిక నగరం' : false ? 'स्थानीय शहर' : 'Local City'}</span>` : ''}
                 </div>
                 <h3 class="text-sm font-bold text-white mt-1.5 leading-snug">${loc.displayName}</h3>
                 <p class="text-[11px] text-slate-400">📍 ${loc.locLine}</p>
@@ -3591,9 +3620,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
             ${isLocalCityTemple ? `
               <div class="text-[11px] bg-white/5 rounded-xl p-2.5 text-slate-200 space-y-1">
-                <div>🕒 <strong class="text-amber-300">${currentLang === 'te' ? 'దర్శన వేళలు:' : currentLang === 'hi' ? 'दर्शन समय:' : 'Darshan Timings:'}</strong> ${t.timings}</div>
-                <div>🌤️ <strong class="text-emerald-300">${currentLang === 'te' ? 'అనుకూల సమయం:' : currentLang === 'hi' ? 'उत्तम समय:' : 'Best Time:'}</strong> ${loc.bestTime}</div>
-                <div>🚇 <strong class="text-cyan-300">${currentLang === 'te' ? 'స్థానిక రవాణా:' : currentLang === 'hi' ? 'स्थानीय परिवहन:' : 'Local City Transport:'}</strong> <span class="text-slate-300">${localTr.metro.split('(')[0].trim()} • ${currentLang === 'te' ? 'సిటీ బస్సు • ఆటో/క్యాబ్' : currentLang === 'hi' ? 'सिटी बस • ऑटो/कैब' : 'City Bus • Auto/Cab'}</span></div>
+                <div>🕒 <strong class="text-amber-300">${currentLang === 'te' ? 'దర్శన వేళలు:' : false ? 'दर्शन समय:' : 'Darshan Timings:'}</strong> ${t.timings}</div>
+                <div>🌤️ <strong class="text-emerald-300">${currentLang === 'te' ? 'అనుకూల సమయం:' : false ? 'उत्तम समय:' : 'Best Time:'}</strong> ${loc.bestTime}</div>
+                <div>🚇 <strong class="text-cyan-300">${currentLang === 'te' ? 'స్థానిక రవాణా:' : false ? 'स्थानीय परिवहन:' : 'Local City Transport:'}</strong> <span class="text-slate-300">${localTr.metro.split('(')[0].trim()} • ${currentLang === 'te' ? 'సిటీ బస్సు • ఆటో/క్యాబ్' : false ? 'सिटी बस • ऑटो/कैब' : 'City Bus • Auto/Cab'}</span></div>
               </div>
               <div class="text-[11px] text-slate-300 px-0.5">
                 🧭 <strong class="text-emerald-300">Nearby:</strong> ${t.nearby.slice(0, 3).join(' • ')}
@@ -3932,7 +3961,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function formatDateWithDay(isoStr) {
       const d = new Date(isoStr + 'T12:00:00');
-      const locale = currentLang === 'te' ? 'te-IN' : currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+      const locale = currentLang === 'te' ? 'te-IN' : false ? 'hi-IN' : 'en-IN';
       const dayName = d.toLocaleDateString(locale, { weekday: 'long' });
       const datePart = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       return { dayName, datePart, full: `${dayName}, ${datePart}` };
@@ -3976,7 +4005,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded ${isNat ? 'bg-sky-500/20 text-sky-300' : 'bg-amber-500/20 text-amber-300'} font-bold">
-                  ${currentLang === 'te' ? (isNat ? '🇮🇳 జాతీయ పండుగ' : '🎉 పండుగ & వ్రతం') : currentLang === 'hi' ? (isNat ? '🇮🇳 राष्ट्रीय पर्व' : '🎉 पर्व एवं व्रत') : (isNat ? '🇮🇳 NATIONAL FESTIVAL' : '🎉 RELIGIOUS FESTIVAL & VRATAM')}
+                  ${currentLang === 'te' ? (isNat ? '🇮🇳 జాతీయ పండుగ' : '🎉 పండుగ & వ్రతం') : false ? (isNat ? '🇮🇳 राष्ट्रीय पर्व' : '🎉 पर्व एवं व्रत') : (isNat ? '🇮🇳 NATIONAL FESTIVAL' : '🎉 RELIGIOUS FESTIVAL & VRATAM')}
                 </span>
                 <h4 class="text-base font-bold text-white mt-1">${pureScriptText(f.te, f.hi, f.en)}</h4>
                 ${currentLang === 'en' ? `<div class="text-xs text-amber-200">${f.te}</div>` : ''}
@@ -3987,8 +4016,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               </div>
             </div>
             <div class="space-y-2 pt-2 border-t border-white/10">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 ${currentLang === 'te' ? (isNat ? 'చారిత్రక ప్రాధాన్యత & వేడుకలు' : 'పురాణ గాథ & సంప్రదాయ ఆచారాలు') : currentLang === 'hi' ? (isNat ? 'ऐतिहासिक महत्व एवं उत्सव' : 'पौराणिक कथा एवं परंपराएं') : (isNat ? 'Historical Significance & Celebrations' : 'Puranic Origin, Legend & Traditional Observances')}</div>
-              ${((currentLang === 'te' && f.teStory) ? f.teStory : (currentLang === 'hi' && f.hiStory) ? f.hiStory : (f.story || [f.desc])).map(para => {
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 ${currentLang === 'te' ? (isNat ? 'చారిత్రక ప్రాధాన్యత & వేడుకలు' : 'పురాణ గాథ & సంప్రదాయ ఆచారాలు') : false ? (isNat ? 'ऐतिहासिक महत्व एवं उत्सव' : 'पौराणिक कथा एवं परंपराएं') : (isNat ? 'Historical Significance & Celebrations' : 'Puranic Origin, Legend & Traditional Observances')}</div>
+              ${((currentLang === 'te' && f.teStory) ? f.teStory : (false && f.hiStory) ? f.hiStory : (f.story || [f.desc])).map(para => {
                 const parts = para.split(': ');
                 if (parts.length > 1) {
                   return `<p class="text-xs text-slate-200 leading-relaxed"><strong class="text-amber-200">${parts[0]}:</strong> ${parts.slice(1).join(': ')}</p>`;
@@ -4191,13 +4220,13 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               </div>
               <div class="text-right shrink-0">
                 <span class="text-[11px] font-mono px-2 py-1 rounded bg-white/10 text-amber-200 block">${dtInfo.datePart}</span>
-                <span class="text-[10px] text-sky-300 font-semibold mt-1 block">${isExpanded ? (currentLang === 'te' ? '▲ వివరాలు దాచండి' : currentLang === 'hi' ? '▲ विवरण छिपाएं' : '▲ Hide Details') : (currentLang === 'te' ? '▼ వివరాలకు నొక్కండి' : currentLang === 'hi' ? '▼ विवरण देखें' : '▼ Tap for Details')}</span>
+                <span class="text-[10px] text-sky-300 font-semibold mt-1 block">${isExpanded ? (currentLang === 'te' ? '▲ వివరాలు దాచండి' : false ? '▲ विवरण छिपाएं' : '▲ Hide Details') : (currentLang === 'te' ? '▼ వివరాలకు నొక్కండి' : false ? '▼ विवरण देखें' : '▼ Tap for Details')}</span>
               </div>
             </div>
             ${isExpanded ? `
               <div class="space-y-2 pt-2 border-t border-white/10">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 ${currentLang === 'te' ? (isNat ? 'ప్రాధాన్యత & వేడుకలు' : 'పురాణ గాథ & ఆచారాలు') : currentLang === 'hi' ? (isNat ? 'महत्व एवं उत्सव' : 'पौराणिक कथा एवं परंपराएं') : (isNat ? 'Significance & Celebrations' : 'Puranic Story & Observances')}</div>
-                ${((currentLang === 'te' && f.teStory) ? f.teStory : (currentLang === 'hi' && f.hiStory) ? f.hiStory : paras).map(para => {
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 ${currentLang === 'te' ? (isNat ? 'ప్రాధాన్యత & వేడుకలు' : 'పురాణ గాథ & ఆచారాలు') : false ? (isNat ? 'महत्व एवं उत्सव' : 'पौराणिक कथा एवं परंपराएं') : (isNat ? 'Significance & Celebrations' : 'Puranic Story & Observances')}</div>
+                ${((currentLang === 'te' && f.teStory) ? f.teStory : (false && f.hiStory) ? f.hiStory : paras).map(para => {
                   const parts = para.split(': ');
                   if (parts.length > 1) {
                     return `<p class="text-xs text-slate-200 leading-relaxed"><strong class="text-amber-200">${parts[0]}:</strong> ${parts.slice(1).join(': ')}</p>`;
