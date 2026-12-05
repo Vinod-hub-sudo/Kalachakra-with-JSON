@@ -516,7 +516,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     window.setAppLanguage = (lang) => {
-      currentLang = ['en', 'te'].includes(lang) ? lang : 'en';
+      currentLang = (lang === 'te' || lang === 'తెలుగు') ? 'te' : 'en';
       try { localStorage.setItem('kalachakra_lang_v15', currentLang); } catch (e) {}
       const sw = document.getElementById('langSwitcher');
       if (sw) sw.value = currentLang;
@@ -560,6 +560,18 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderAll();
     };
 
+    
+    (function ensureFreshStartOnClockTab() {
+      try {
+        var navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+        var isReload = (navEntries.length && navEntries[0].type === 'reload') || (window.performance && performance.navigation && performance.navigation.type === 1);
+        if (!isReload) {
+          localStorage.setItem('panchtattva_active_tab', 'clock');
+          if (window.location.hash) history.replaceState(null, '', '#clock');
+        }
+      } catch (e) {}
+    })();
+    
     const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'mantras'];
     window.switchTab = (tabId, skipScroll = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
@@ -2027,7 +2039,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-bold text-amber-300">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
           <div class="flex items-center justify-between mt-1">
             <span class="text-[10px] text-slate-400 truncate">${currentLang === 'te' ? c.label.replace('IST • Home', 'భారత సమయం • స్వస్థానం').replace('Selected Location', 'ఎంచుకున్న ప్రదేశం') : c.label}</span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 shrink-0">${getCityTempLabel(c)}</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 truncate max-w-[118px]">${getCityTempLabel(c)}</span>
           </div>
         </div>
       `).join('');
@@ -2656,7 +2668,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             </div>
             <span class="text-[11px] font-mono text-sky-300 shrink-0">${dItem.period}</span>
           </div>
-          <p class="text-[11px] text-slate-200 leading-snug">${dItem.pred || ''}</p>
+          <p class="text-[11px] text-slate-200 leading-snug">${buildLogicalDashaExplanation(dItem, (i + 1), isTe)}</p>
         </div>
       `).join('');
 
@@ -2721,6 +2733,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           </div>
 
           <!-- NAVAGRAHA BHAVA TABLE -->
+          ${buildNavagrahaAndBhavaGuideHtml(isTe)}
           <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
             <div class="text-xs font-bold text-sky-300">🪐 ${isTe ? 'నవగ్రహ స్థితి & భావ ఫలిత సూచిక' : 'Navagraha Sthiti & House (Bhava) Mapping'}</div>
             <div class="overflow-x-auto">
@@ -6579,15 +6592,14 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Venkatesa Suprabhatam (Complete Morning Slokas)',
-            titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (సంపూర్ణ శ్లోకాలు)',
+            titleEn: 'Sri Venkatesa Suprabhatam (Morning Awakening Slokas)',
+            titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (ఉదయ శ్లోకాలు)',
             langCode: 'te-IN',
             lines: [
               'కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||',
               'ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||',
               'మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||',
-              'తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||',
-              'శ్రీశేషశైల సుప్రతిష్ఠిత మహాత్మనే నమో నమః ||'
+              'తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||'
             ]
           },
           {
@@ -6604,24 +6616,33 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Annamacharya Keertana — Brahma Kadigina Padamu',
-            titleTe: 'అన్నమాచార్య కీర్తన — బ్రహ్మ కడిగిన పాదము',
+            titleEn: 'Annamacharya Keertana — Brahma Kadigina Padamu & Podagantimayya',
+            titleTe: 'అన్నమాచార్య కీర్తన — బ్రహ్మ కడిగిన పాదము & పొడగంటిమయ్యా',
             langCode: 'te-IN',
             lines: [
               'బ్రహ్మ కడిగిన పాదము బ్రహ్మము తానె నీ పాదము ||',
               'చెలగి వసుధ గొలిచిన నీ పాదము బలి తల మోపిన పాదము | తలకగ గగనము తన్నిన పాదము బలరిపు గాచిన పాదము ||',
-              'కడుపున లోకము గన్న నీ పాదము అడుగన మడుగులైన పాదము | కడలేని వేదము గలిగిన పాదము తడవుగ తిరువేంకటగిరి పాదము ||'
+              'పొడగంటిమయ్యా మిమ్ము పురుషోత్తమా | కడు నిండు వేడుకతోడ కడలేని మహిమతో ||'
+            ]
+          },
+          {
+            cat: 'STORY',
+            titleEn: 'Story of Tirumala — Srinivasa & Padmavathi Kalyanam',
+            titleTe: 'తిరుమల శ్రీనివాసుని లీల & పద్మావతి కల్యాణం',
+            langCode: 'te-IN',
+            lines: [
+              'వైకుంఠంలోని శ్రీమహావిష్ణువు భూలోకంలో శేషాద్రి కొండపై శ్రీనివాసునిగా వెలసి, ఆకాశరాజు కుమార్తె పద్మావతి దేవిని వివాహమాడిన దివ్య గాథ తిరుమల క్షేత్ర మహత్మ్యాన్ని వివరిస్తుంది.',
+              'భక్తుల పాపాలను హరించే పుణ్యతీర్థంగా, కలియుగ ప్రత్యక్ష దైవంగా వేంకటేశ్వరుడు భక్తులకు వరాలిస్తాడు.'
             ]
           },
           {
             cat: 'HUMMING',
-            titleEn: 'Om Namo Narayanaya & Om Namo Venkatesaya (Dhyana Humming)',
-            titleTe: 'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ (ధ్యాన నాదం)',
+            titleEn: 'Om Namo Narayanaya • Om Namo Venkatesaya Humming',
+            titleTe: 'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ నాద ధ్యానం',
             langCode: 'te-IN',
             lines: [
-              'ఓం నమో నారాయణాయ... ఓం నమో నారాయణాయ... ఓం నమో నారాయణాయ...',
-              'ఓం నమో వేంకటేశాయ... ఓం నమో వేంకటేశాయ... ఓం నమో వేంకటేశాయ...',
-              'హరే రామ హరే రామ రామ రామ హరే హరే | హరే కృష్ణ హరే కృష్ణ కృష్ణ కృష్ణ హరే హరే ||'
+              'ఓం నమో నారాయణాయ... ఓం నమో నారాయణాయ...',
+              'ఓం నమో వేంకటేశాయ... ఓం నమో వేంకటేశాయ...'
             ]
           },
           {
@@ -6631,8 +6652,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             langCode: 'te-IN',
             lines: [
               'జయ మంగళం నిత్య శుభ మంగళం ||',
-              'శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే | మంగళం దేవదేవాయ శ్రీమతే మంగళం నిధిః ||',
-              'మంగళం కోసలేంద్రాయ మహనీయ గుణాబ్ధయే | చక్రవర్తి తనూజాయ సార్వభౌమాయ మంగళం ||'
+              'శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే | మంగళం దేవదేవాయ శ్రీమతే మంగళం నిధిః ||'
             ]
           }
         ]
@@ -6645,7 +6665,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Lingashtakam (Complete 8 Stanzas + Phalashruti)',
+            titleEn: 'Sri Lingashtakam (All 8 Verses + Phalashruti)',
             titleTe: 'శ్రీ లింగాష్టకం (సంపూర్ణ అష్టకం)',
             langCode: 'te-IN',
             lines: [
@@ -6661,44 +6681,40 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             ]
           },
           {
-            cat: 'SLOKA',
-            titleEn: 'Bilvashtakam & Maha Mrityunjaya Mantra',
-            titleTe: 'బిల్వాష్టకం & మహా మృత్యుంజయ మంత్రం',
-            langCode: 'te-IN',
-            lines: [
-              'త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారం ఏకబిల్వం శివార్పణమ్ ||',
-              'ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||'
-            ]
-          },
-          {
             cat: 'POEM',
-            titleEn: 'Shiva Panchakshara Stotram (Nagendra Haraya)',
-            titleTe: 'శివ పంచాక్షర స్తోత్రం (నాగేంద్ర హారాయ)',
+            titleEn: 'Shiva Panchakshara Stotram & Bilvashtakam',
+            titleTe: 'శివ పంచాక్షర స్తోత్రం & బిల్వాష్టకం',
             langCode: 'te-IN',
             lines: [
               'నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ | నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై న కారాయ నమః శివాయ ||',
-              'మందాకినీ సలిల చందన చర్చితాయ నందీశ్వర ప్రమథనాథ మహేశ్వరాయ | మందార పుష్ప బహుపుష్ప సుపూజితాయ తస్మై మ కారాయ నమః శివాయ ||',
-              'శివాయ గౌరీ వదనాబ్జ బృంద సూర్యాయ దక్షాధ్వర నాశకాయ | శ్రీనీలకంఠాయ వృషధ్వజాయ తస్మై శి కారాయ నమః శివాయ ||'
+              'త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారం ఏకబిల్వం శివార్పణమ్ ||'
+            ]
+          },
+          {
+            cat: 'STORY',
+            titleEn: 'Samudra Manthan & Neelakantha Story',
+            titleTe: 'క్షీరసాగర మథనం & నీలకంఠ కథ',
+            langCode: 'te-IN',
+            lines: [
+              'దేవదానవులు అమృతం కోసం క్షీరసాగరాన్ని మథించినప్పుడు మొదట ఉద్భవించిన హాలాహల విషాన్ని లోకాలను కాపాడటానికి పరమశివుడు తన కంఠంలో నిలిపి నీలకంఠుడయ్యాడు.'
             ]
           },
           {
             cat: 'HUMMING',
-            titleEn: 'Om Namah Shivaya — Panchakshari Nada Humming',
-            titleTe: 'ఓం నమః శివాయ — పంచాక్షరీ నాద ధ్యానం',
+            titleEn: 'Om Namah Shivaya • Har Har Mahadev Humming',
+            titleTe: 'ఓం నమః శివాయ • హర హర మహాదేవ నాద ధ్యానం',
             langCode: 'te-IN',
             lines: [
-              'ఓం నమః శివాయ... ఓం నమః శివాయ... హర హర మహాదేవ శంభో శంకర...',
-              'శివోహం శివోహం చిదానంద రూపః శివోహం శివోహమ్...'
+              'ఓం నమః శివాయ... ఓం నమః శివాయ... శివోహం శివోహం...'
             ]
           },
           {
             cat: 'HARATHI',
-            titleEn: 'Karpoora Gauram & Shiva Mangala Harathi',
-            titleTe: 'కర్పూర గౌరం & శివ మంగళ హారతి',
+            titleEn: 'Karpoora Gauram & Shiva Harathi',
+            titleTe: 'కర్పూర గౌరం & శివ హారతి',
             langCode: 'te-IN',
             lines: [
-              'కర్పూర గౌరం కరుణావతారం సంసార సారం భుజగేంద్ర హారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీ సహితం నమామి ||',
-              'జయ మంగళం నిత్య శుభ మంగళం — పార్వతీ పరమేశ్వరులకు దివ్య మంగళ హారతి ||'
+              'కర్పూర గౌరం కరుణావతారం సంసార సారం భుజగేంద్ర హారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీ సహితం నమామి ||'
             ]
           }
         ]
@@ -6711,47 +6727,41 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Hanuman Chalisa (Complete Doha & 40 Chaupais)',
-            titleTe: 'శ్రీ హనుమాన్ చాలీసా (సంపూర్ణ పారాయణం)',
+            titleEn: 'Sri Hanuman Chalisa (Doha, Chaupais & Closing Doha)',
+            titleTe: 'శ్రీ హనుమాన్ చాలీసా',
             langCode: 'hi-IN',
             lines: [
               'దోహా: శ్రీగురు చరణ సరోజ రజ నిజమన ముకుర సుధారి | బరనఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||',
-              'బుద్ధిహీన తను జానికే సుమిరౌ పవన-కుమార్ | బల బుద్ధి బిద్యా దేహు మోహి హరహు కలేశ బికార్ ||',
               'జయ హనుమాన జ్ఞాన గున సాగర | జయ కపీస తిహు లోక ఉజాగర || రామదూత అతులిత బల ధామా | అంజని-పుత్ర పవనసుత నామా ||',
               'మహాబీర బిక్రమ బజరంగీ | కుమతి నివార సుమతి కే సంగీ || కంచన బరన బిరాజ సుబేసా | కానన కుండల కుంచిత కేసా ||',
-              'హాథ బజ్ర ఔ ధ్వజా బిరాజై | కాంధే మూంజ జనేఊ సాజై || శంకర సువన కేసరీ నందన | తేజ ప్రతాప మహా జగ బందన ||',
-              'సంకట కటే మిటే సబ పీరా | జో సుమిరై హనుమత బలబీరా || జై జై జై హనుమాన గోసాఈం | కృపా కరహు గురుదేవ కీ నాఈం ||'
+              'సంకట కటే మిటే సబ పీరా | జో సుమిరై హనుమత బలబీరా ||'
             ]
           },
           {
-            cat: 'SLOKA',
-            titleEn: 'Hanuman Dhyana Slokam & Anjaneya Dandakam Excerpt',
-            titleTe: 'ఆంజనేయ ధ్యాన శ్లోకం & దండకం',
+            cat: 'STORY',
+            titleEn: 'Sanjeevani Parvata & Hanuman Bhakthi Story',
+            titleTe: 'సంజీవని పర్వత గాథ & హనుమంతుని భక్తి',
             langCode: 'te-IN',
             lines: [
-              'మనోజవం మారుత తుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ | వాతాత్మజం వానరయూథ ముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ||',
-              'బుద్ధిర్బలం యశో ధైర్యం నిర్భయత్వమరోగతా | అజాడ్యం వాక్పటుత్వం చ హనుమత్స్మరణాద్భవేత్ ||',
-              'శ్రీ ఆంజనేయం ప్రసన్నాంజనేయం ప్రభాదివ్యకాయం ప్రకీర్తి ప్రదాయమ్...'
+              'లంకాయుద్ధంలో లక్ష్మణుడు మూర్ఛిల్లినప్పుడు సంజీవని మూలిక కోసం హనుమంతుడు హిమాలయాలకు వెళ్లి, మూలిక గుర్తించలేక ఆ సంజీవని పర్వతాన్నే ఎత్తుకువచ్చి ప్రాణాలు కాపాడిన అద్భుత భక్తి గాథ.'
             ]
           },
           {
             cat: 'HUMMING',
-            titleEn: 'Sri Ram Jai Ram Jai Jai Ram — Hanuman Bhakti Humming',
-            titleTe: 'శ్రీరామ జయరామ జయజయ రామ — హనుమద్భక్తి నాదం',
+            titleEn: 'Sri Ram Jai Ram Jai Jai Ram Humming',
+            titleTe: 'శ్రీరామ జయరామ జయజయ రామ నాద ధ్యానం',
             langCode: 'te-IN',
             lines: [
-              'శ్రీరామ జయరామ జయజయ రామ... శ్రీరామ జయరామ జయజయ రామ...',
-              'ఓం హం హనుమతే రుద్రాత్మకాయ హుం ఫట్ స్వాహా...'
+              'శ్రీరామ జయరామ జయజయ రామ... ఓం హం హనుమతే నమః...'
             ]
           },
           {
             cat: 'HARATHI',
             titleEn: 'Sri Anjaneya Mangala Harathi',
-            titleTe: 'శ్రీ ఆంజనేయ స్వామి మంగళ హారతి',
+            titleTe: 'శ్రీ ఆంజనేయ మంగళ హారతి',
             langCode: 'te-IN',
             lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — అంజనా సుతునకు ఆనంద మంగళం ||',
-              'శ్రీరామ బంటుకు దివ్య మంగళ హారతి పట్టండి ||'
+              'జయ మంగళం నిత్య శుభ మంగళం — అంజనీ తనయునకు ఆనంద మంగళం ||'
             ]
           }
         ]
@@ -6764,53 +6774,49 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Mahishasura Mardini Stotram (Aigiri Nandini)',
-            titleTe: 'మహిషాసుర మర్దిని స్తోత్రం (అయిగిరి నందిని)',
+            titleEn: 'Mahishasura Mardini Stotram & Mahalakshmi Ashtakam',
+            titleTe: 'మహిషాసుర మర్దిని స్తోత్రం & మహాలక్ష్మి అష్టకం',
             langCode: 'te-IN',
             lines: [
               'అయిగిరి నందిని నందిత మేదిని విశ్వవినోదిని నందనుతే | గిరివర వింధ్య శిరోధి నివాసిని విష్ణువిలాసిని జిష్ణునుతే ||',
-              'భగవతి హే శితికంఠ కుటుంబిని భూరికుటుంబిని భూరికృతే | జయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ||',
-              'సర్వమంగళ మాంగల్యే శివే సర్వార్థ సాధికే | శరణ్యే త్ర్యంబకే గౌరీ నారాయణి నమోస్తుతే ||'
-            ]
-          },
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sri Mahalakshmi Ashtakam & Saraswati Vandana',
-            titleTe: 'శ్రీ మహాలక్ష్మి అష్టకం & సరస్వతీ వందనం',
-            langCode: 'te-IN',
-            lines: [
-              'నమస్తేస్తు మహామాయే శ్రీపీఠే సురపూజితే | శంఖచక్ర గదాహస్తే మహాలక్ష్మి నమోస్తుతే ||',
-              'యా కుందేందు తుషారహార ధవళా యా శుభ్రవస్త్రావృతా | యా వీణావరదండ మండితకరా యా శ్వేతపద్మాసనా ||'
+              'నమస్తేస్తు మహామాయే శ్రీపీఠే సురపూజితే | శంఖచక్ర గదాహస్తే మహాలక్ష్మి నమోస్తుతే ||'
             ]
           },
           {
             cat: 'POEM',
-            titleEn: 'Telugu Bathukamma & Kanakadurga Bhakthi Geetam',
-            titleTe: 'శ్రీ కనకదుర్గమ్మ & బతుకమ్మ భక్తి గీతం',
+            titleEn: 'Bathukamma & Kanakadurga Devotional Song',
+            titleTe: 'బతుకమ్మ & కనకదుర్గమ్మ భక్తి గీతం',
             langCode: 'te-IN',
             lines: [
-              'ఇంద్రకీలాద్రిపై వెలసిన తల్లి కనకదుర్గమ్మా | మమ్ము కరుణించి కాపాడు తల్లీ బంగారు దుర్గమ్మా ||',
-              'శ్రీ గౌరీ దేవి నీకు శరణు శరణమ్మా — బతుకమ్మ బతుకమ్మా ఉయ్యాలో ||'
+              'బతుకమ్మా బతుకమ్మా ఉయ్యాలో... తంగేడు పూలతో బతుకమ్మా ఉయ్యాలో ||',
+              'ఇంద్రకీలాద్రిపై వెలసిన తల్లి కనకదుర్గమ్మా ||'
+            ]
+          },
+          {
+            cat: 'STORY',
+            titleEn: 'Mahishasura Samharam & Devi Navaratri Story',
+            titleTe: 'మహిషాసుర వధ & దేవీ నవరాత్రుల కథ',
+            langCode: 'te-IN',
+            lines: [
+              'మహిషాసురుని పీడ నుండి లోకాలను రక్షించేందుకు దేవతల తేజస్సుతో ఆవిర్భవించిన ఆదిపరాశక్తి తొమ్మిది రోజుల యుద్ధానంతరం విజయదశమి నాడు దుష్ట సంహారం చేసి లోక శాంతిని నెలకొల్పింది.'
             ]
           },
           {
             cat: 'HUMMING',
-            titleEn: 'Om Aim Hreem Kleem Chamundayai Viche — Devi Dhyanam',
-            titleTe: 'ఓం ఐం హ్రీం క్లీం చాముండాయై విచ్చే — దేవీ ధ్యాన నాదం',
+            titleEn: 'Om Aim Hreem Kleem Chamundayai Viche Humming',
+            titleTe: 'ఓం ఐం హ్రీం క్లీం చాముండాయై విచ్చే నాద ధ్యానం',
             langCode: 'te-IN',
             lines: [
-              'ఓం ఐం హ్రీం క్లీం చాముండాయై విచ్చే... ఓం శ్రీ మాత్రే నమః...',
-              'శ్రీ లలితాంబికాయై నమో నమః...'
+              'ఓం ఐం హ్రీం క్లీం చాముండాయై విచ్చే... ఓం శ్రీ మాత్రే నమః...'
             ]
           },
           {
             cat: 'HARATHI',
-            titleEn: 'Amma Mangala Harathi (Durga / Lakshmi / Santoshi Mata)',
-            titleTe: 'అమ్మవారి దివ్య మంగళ హారతి',
+            titleEn: 'Amma Mangala Harathi',
+            titleTe: 'అమ్మవారి మంగళ హారతి',
             langCode: 'te-IN',
             lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — భవానీ శంకరి భద్రకాళికి మంగళం ||',
-              'క్షీరాబ్ధి తనయకు శ్రీ మహాలక్ష్మికి దివ్య మంగళ హారతి ||'
+              'జయ మంగళం నిత్య శుభ మంగళం — శ్రీ దుర్గా మహాలక్ష్మికి మంగళం ||'
             ]
           }
         ]
@@ -6818,27 +6824,26 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       {
         id: 'ganesha',
         nameEn: 'Lord Ganesha (Vighneshwara)',
-        nameTe: 'శ్రీ మహాగణపతి (విఘ్నేశ్వరుడు)',
+        nameTe: 'శ్రీ మహాగణపతి',
         emoji: '🐘',
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sankata Nashana Ganesha Stotram & Vakratunda Sloka',
-            titleTe: 'సంకట నాశన గణేశ స్తోత్రం & వక్రతుండ శ్లోకం',
+            titleEn: 'Vakratunda Mahakaya & Sankata Nashana Stotram',
+            titleTe: 'వక్రతుండ శ్లోకం & సంకట నాశన గణేశ స్తోత్రం',
             langCode: 'te-IN',
             lines: [
               'వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||',
-              'ప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ | భక్తావాసం స్మరేన్నిత్యం ఆయుష్కామార్థ సిద్ధయే ||',
-              'ప్రథమం వక్రతుండం చ ఏకదంతం ద్వితీయకమ్ | తృతీయం కృష్ణపింగాక్షం గజవక్త్రం చతుర్థకమ్ ||'
+              'ప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ | భక్తావాసం స్మరేన్నిత్యం ఆయుష్కామార్థ సిద్ధయే ||'
             ]
           },
           {
-            cat: 'HUMMING',
-            titleEn: 'Om Gam Ganapataye Namaha — Pranava Humming',
-            titleTe: 'ఓం గం గణపతయే నమః — ప్రణవ నాదం',
+            cat: 'STORY',
+            titleEn: 'Ganesha & Syamantaka Mani / Vignadhipatya Story',
+            titleTe: 'గణపతి అగ్రాధిపత్య కథ',
             langCode: 'te-IN',
             lines: [
-              'ఓం గం గణపతయే నమః... ఓం గం గణపతయే నమః... శ్రీ మహాగణాధిపతయే నమః...'
+              'జ్ఞానం, వివేకం, ఆటంకాలు తొలగించే శక్తి కల గణపతిని ఏ శుభకార్యానికైనా ముందుగా పూజించాలని శివుడు వరమిచ్చాడు.'
             ]
           },
           {
@@ -6847,8 +6852,70 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             titleTe: 'శ్రీ వినాయక మంగళ హారతి',
             langCode: 'te-IN',
             lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — పార్వతీ తనయునకు పరమ మంగళం ||',
-              'గజముఖ దేవునకు ఘన మంగళ హారతి ||'
+              'జయ మంగళం నిత్య శుభ మంగళం — గౌరీ తనయునకు ఘన మంగళం ||'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'rama',
+        nameEn: 'Lord Sri Rama',
+        nameTe: 'శ్రీ సీతారామచంద్ర స్వామి',
+        emoji: '🏹',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Rama Raksha Stotram & Sri Rama Dhyanam',
+            titleTe: 'శ్రీరామ రక్షా స్తోత్రం & ధ్యాన శ్లోకం',
+            langCode: 'te-IN',
+            lines: [
+              'శ్రీరామ రామ రామేతి రమే రామే మనోరమే | సహస్రనామ తత్తుల్యం రామనామ వరాననే ||',
+              'ధ్యాయేదాజానుబాహుం ధృతశరధనుషం బద్ధపద్మాసనస్థమ్ ||'
+            ]
+          },
+          {
+            cat: 'STORY',
+            titleEn: 'Bhadrachala Sita Rama Kalyanam & Ramadasu Bhakthi',
+            titleTe: 'భద్రాచల సీతారామ కల్యాణం & రామదాసు భక్తి',
+            langCode: 'te-IN',
+            lines: [
+              'గోదావరి తీరంలోని భద్రాచలంలో శ్రీరాముడు సీతాలక్ష్మణులతో వెలసి, భక్త రామదాసు కోసం రామలక్ష్మణులుగా వచ్చి పన్ను చెల్లించిన భక్తి చరిత్ర ప్రసిద్ధం.'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Sri Rama Mangala Harathi',
+            titleTe: 'శ్రీరామ మంగళ హారతి',
+            langCode: 'te-IN',
+            lines: [
+              'జయ మంగళం నిత్య శుభ మంగళం — సీతారాములకు శుభ మంగళం ||'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'subrahmanya',
+        nameEn: 'Lord Subrahmanya (Kartikeya)',
+        nameTe: 'శ్రీ సుబ్రహ్మణ్య స్వామి',
+        emoji: '🦚',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Subrahmanya Bhujangam (Opening Slokas)',
+            titleTe: 'సుబ్రహ్మణ్య భుజంగ స్తోత్రం',
+            langCode: 'te-IN',
+            lines: [
+              'సదా బాలరూపాపి విఘ్నాద్రిహంత్రీ మహాదంతివక్త్రాపి పంచాస్యమాన్యా | విధిశ్రీష విజ్ఞానదా శారదాంబో మహాం పాతు కామాదిదోషాదశేషాత్ ||',
+              'ఓం శరవణభవాయ నమః — శ్రీ సుబ్రహ్మణ్య స్వామినే నమో నమః ||'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Subrahmanya Swamy Harathi',
+            titleTe: 'సుబ్రహ్మణ్య స్వామి మంగళ హారతి',
+            langCode: 'te-IN',
+            lines: [
+              'జయ మంగళం నిత్య శుభ మంగళం — వల్లీ దేవసేనా సమేత సుబ్రహ్మణ్య స్వామికి మంగళం ||'
             ]
           }
         ]
@@ -7129,3 +7196,100 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (!f.emoji) f.emoji = f.category === 'national' ? '🇮🇳' : '🪔';
       });
     })();
+
+
+    function renderKrishnaTithiExplanation(p) {
+      const isTe = currentLang === 'te';
+      const isKrishna = p.tithiIdx >= 15;
+      const kDay = isKrishna ? (p.tithiIdx - 14) : 0;
+      if (isTe) {
+        return isKrishna
+          ? `🌙 <strong>కృష్ణ తిథి వివరణ (${p.tithi} — పౌర్ణమి తర్వాత ${kDay}వ రోజు):</strong> పౌర్ణమి తర్వాత అమావాస్య వైపు చంద్రుని వెలుతురు క్రమంగా తగ్గే కాలాన్ని <strong>కృష్ణ పక్షం / కృష్ణ తిథి</strong> అంటారు. ఈ సమయంలో అంతర్ముఖ ధ్యానం, జపం, పితృ తర్పణాలు, పాత పనుల పూర్తి మరియు క్రమశిక్షణకు ప్రాధాన్యత ఇస్తారు (ఉదాహరణకు కృష్ణ పక్ష ఏకాదశి, చతుర్దశి/మాస శివరాత్రి, అమావాస్య).`
+          : `🌕 <strong>శుక్ల తిథి వివరణ (${p.tithi} — అమావాస్య తర్వాత ${p.tithiIdx + 1}వ తిథి):</strong> అమావాస్య నుండి పౌర్ణమి వైపు చంద్రుని కాంతి వృద్ధి చెందే కాలాన్ని <strong>శుక్ల పక్షం</strong> అంటారు. కొత్త పనులు, శుభకార్యాలు, వ్రతాలు, విద్యాారంభాలకు ఇది అనుకూలమైన చంద్ర వృద్ధి కాలం.`;
+      }
+      return isKrishna
+        ? `🌙 <strong>Krishna Tithi Explained (${p.tithi} — Day ${kDay} after Pournami):</strong> <em>Krishna Paksha</em> is the waning lunar fortnight between Full Moon (Pournami) and New Moon (Amavasya) as Moon illumination decreases toward the Sun. Traditionally favored for inner reflection, mantra sadhana, completing pending tasks, ancestor/Shiva observances (like Krishna Ekadashi & Masa Shivaratri), and avoiding rash new commitments.`
+        : `🌕 <strong>Shukla Tithi Explained (${p.tithi} — Tithi ${p.tithiIdx + 1} after Amavasya):</strong> <em>Shukla Paksha</em> is the waxing lunar fortnight from New Moon to Full Moon as Moon light grows, traditionally favored for new beginnings, auspicious rituals, learning, and outward expansion.`;
+    }
+
+
+    function buildComprehensivePanchangCardHtml(p, sun, activeCity) {
+      const isTe = currentLang === 'te';
+      const win = getRecommendedTimeWindows(selectedDate, activeCity);
+      const amr = calcAmruthaGadiyalu(selectedDate, sun.sr.total, sun.ss.total);
+      const ktNote = renderKrishnaTithiExplanation(p);
+      const angas = [
+        [isTe ? 'తిథి' : 'Tithi', `${p.paksha} • ${p.tithi}`, `${isTe ? 'ముగింపు' : 'Ends'}: ${p.tithiEndStr}`],
+        [isTe ? 'నక్షత్రం & పాదం' : 'Nakshatra & Pada', p.nakshatra, `${isTe ? 'ముగింపు' : 'Ends'}: ${p.nakEndStr}`],
+        [isTe ? 'యోగం' : 'Yoga', p.yoga, `${isTe ? 'ముగింపు' : 'Ends'}: ${p.yogaEndStr}`],
+        [isTe ? 'కరణం' : 'Karana', p.karana, `${isTe ? 'ముగింపు' : 'Ends'}: ${p.karanaEndStr}`],
+        [isTe ? 'చంద్ర రాశి' : 'Chandra Rashi', p.rashi, `${isTe ? 'రాశ్యాధిపతి' : 'Lord'}: ${p.rashiLord}`],
+        [isTe ? 'సూర్యోదయం / సూర్యాస్తమయం' : 'Sunrise / Sunset', `${sun.sr.str12} • ${sun.ss.str12}`, `${isTe ? 'పగటి సమయం' : 'Daylight'}: ${sun.spanStr}`],
+        [isTe ? 'రాహు కాలం' : 'Rahu Kalam', win.rahuStr, isTe ? 'నూతన కార్యాలు వర్జ్యం' : 'Avoid new launches'],
+        [isTe ? 'అమృత ఘడియలు & అభిజిత్' : 'Amrutha & Abhijit', `${amr}`, `${isTe ? 'అభిజిత్' : 'Abhijit'}: ${win.abhijitStr}`]
+      ];
+
+      return `
+        <div class="rounded-3xl bg-gradient-to-br from-amber-950/75 via-slate-900 to-indigo-950/75 border-2 border-amber-400/50 p-4 space-y-3 shadow-2xl">
+          <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">✦ PANCHTATTVA DAILY PANCHANGAM GRAPHIC CARD</div>
+              <div class="text-sm font-telugu font-bold text-white mt-0.5">${p.ayana} • ${p.teluguMonth} • ${localizePlaceName(activeCity.name)}</div>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 font-bold">${datePicker.value}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${angas.map(([lbl, mainV, subV]) => `
+              <div class="p-2.5 rounded-2xl bg-black/35 border border-white/10">
+                <div class="text-[10px] uppercase tracking-wider text-amber-300/90 font-semibold">${lbl}</div>
+                <div class="text-xs font-bold text-white mt-0.5">${mainV}</div>
+                <div class="text-[10px] font-mono text-slate-300 mt-0.5">${subV}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="p-3 rounded-2xl bg-indigo-950/45 border border-indigo-400/30 text-[11px] text-slate-100 leading-relaxed">
+            ${ktNote}
+          </div>
+        </div>
+      `;
+    }
+
+
+    function buildNavagrahaAndBhavaGuideHtml(isTe) {
+      if (isTe) {
+        return `
+          <div class="p-3 rounded-2xl bg-sky-950/35 border border-sky-400/30 space-y-1.5 text-[11px] text-slate-200 leading-relaxed">
+            <div class="font-bold text-sky-300 text-xs">📘 నవగ్రహ స్థితి & భావ చక్రం ఎలా చదవాలి?</div>
+            <p>• <strong>భావం (Bhava H1–H12):</strong> లగ్నం నుండి లెక్కించే 12 జీవిత రంగాలు — H1 వ్యక్తిత్వం/ఆరోగ్యం, H2 ధనం/కుటుంబం, H4 గృహం/మాతృత్వం, H5 విద్య/సంతానం, H7 భాగస్వామ్యం/వివాహం, H8 మార్పులు/పరిశోధన, H9 భాగ్య/గురు బలం, H10 వృత్తి/కర్మ, H11 లాభాలు.</p>
+            <p>• <strong>కేంద్ర & త్రికోణ స్థానములు:</strong> 1, 4, 7, 10 (కేంద్రాలు) మరియు 1, 5, 9 (త్రికోణాలు) శుభ స్థానములు; 6, 8, 12 స్థానాలలో ఉన్న గ్రహాలు ఓర్పు, ఆరోగ్య జాగ్రత్త మరియు లోతైన కృషిని సూచిస్తాయి.</p>
+          </div>
+        `;
+      }
+      return `
+        <div class="p-3 rounded-2xl bg-sky-950/35 border border-sky-400/30 space-y-1.5 text-[11px] text-slate-200 leading-relaxed">
+          <div class="font-bold text-sky-300 text-xs">📘 How to Read Navagraha Sthiti & House (Bhava) Mapping</div>
+          <p>• <strong>Bhava (H1–H12):</strong> Each house represents a life domain counted from your Ascendant (Lagna) — <strong>H1</strong>: Self & Vitality, <strong>H2</strong>: Savings & Speech, <strong>H4</strong>: Home & Mother, <strong>H5</strong>: Intellect & Children, <strong>H7</strong>: Marriage & Partnerships, <strong>H8</strong>: Deep Research & Sudden Shifts, <strong>H9</strong>: Fortune & Dharma, <strong>H10</strong>: Career & Authority, <strong>H11</strong>: Gains & Networks.</p>
+          <p>• <strong>Key Rule:</strong> Planets in <strong>Kendras (1, 4, 7, 10)</strong> and <strong>Trikonas (1, 5, 9)</strong> strengthen action and growth; planets in <strong>6, 8, or 12</strong> often bring tests, health/stress checks, or behind-the-scenes effort until balanced by transit or Dasha lord.</p>
+        </div>
+      `;
+    }
+
+    function buildLogicalDashaExplanation(dItem, bhavaPos, isTe) {
+      const lordName = dItem.lord || '';
+      const inDusthana = [6, 8, 12].includes(bhavaPos);
+      const inKendraOrTrikona = [1, 4, 5, 7, 9, 10].includes(bhavaPos);
+      if (isTe) {
+        const reason = inDusthana
+          ? `${lordName} మీ కుండలిలో ${bhavaPos}వ భావంలో ఉండటం వల్ల ఈ కాలంలో ఖర్చులు, ఆరోగ్య/మానసిక ఒత్తిడి లేదా ప్రయాణ జాగ్రత్తలు రావచ్చు; క్రమశిక్షణ, దైవారాధనతో అధిగమించవచ్చు.`
+          : inKendraOrTrikona
+            ? `${lordName} అనుకూలమైన ${bhavaPos}వ భావంలో ఉండటం వల్ల ఈ కాలంలో వృత్తిలో కొత్త అవకాశాలు, ఆర్థిక పురోగతి, గౌరవం కలిగే అవకాశం ఎక్కువ.`
+            : `${lordName} ${bhavaPos}వ భావ ప్రభావం వల్ల కృషికి తగిన ఫలితాలు, కుటుంబ/వృత్తి సమతుల్యత కనిపిస్తాయి.`;
+        return `${reason} (${dItem.pred || ''})`;
+      }
+      const reason = inDusthana
+        ? `Because ${lordName} connects to House ${bhavaPos}, this window (${dItem.period}) can bring health/fatigue checks, unexpected expenses, or travel/schedule strain—so pace work, guard health, and avoid risky leaps.`
+        : inKendraOrTrikona
+          ? `Because ${lordName} links to supportive House ${bhavaPos}, this period (${dItem.period}) favors career growth, new opportunities, and steady progress when you act consistently.`
+          : `With ${lordName} influencing House ${bhavaPos} during ${dItem.period}, results match steady effort—focus on skill execution, budget discipline, and clear communication.`;
+      return `${reason} ${dItem.pred || ''}`;
+    }
