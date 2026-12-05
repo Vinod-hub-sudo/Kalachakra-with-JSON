@@ -688,14 +688,39 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return est.toFixed(1);
     }
 
+    function describeWeatherCondition(weatherCode, tempNum) {
+      const isTe = currentLang === 'te';
+      if (typeof weatherCode === 'number' && !Number.isNaN(weatherCode)) {
+        if (weatherCode === 0) return { icon: '☀️', text: isTe ? 'నిర్మల ఆకాశం' : 'Clear Sky' };
+        if ([1, 2].includes(weatherCode)) return { icon: '⛅', text: isTe ? 'పాక్షిక మేఘావృతం' : 'Partly Cloudy' };
+        if (weatherCode === 3) return { icon: '☁️', text: isTe ? 'మేఘావృతం' : 'Cloudy' };
+        if ([45, 48].includes(weatherCode)) return { icon: '🌫️', text: isTe ? 'పొగమంచు' : 'Misty / Foggy' };
+        if ([51, 53, 55, 56, 57].includes(weatherCode)) return { icon: '🌦️', text: isTe ? 'చిరుజల్లులు' : 'Drizzle' };
+        if ([61, 63, 65, 66, 67, 80, 81, 82].includes(weatherCode)) return { icon: '🌧️', text: isTe ? 'వర్షం' : 'Rain' };
+        if ([95, 96, 99].includes(weatherCode)) return { icon: '⛈️', text: isTe ? 'ఉరుములతో వర్షం' : 'Thunderstorm' };
+      }
+      if (typeof tempNum === 'number') {
+        if (tempNum >= 33) return { icon: '🔥', text: isTe ? 'ఎండ / వేడి' : 'Hot & Sunny' };
+        if (tempNum >= 26) return { icon: '🌤️', text: isTe ? 'వెచ్చని వాతావరణం' : 'Warm & Clear' };
+        if (tempNum >= 18) return { icon: '⛅', text: isTe ? 'ఆహ్లాదకరం' : 'Pleasant / Mild' };
+        return { icon: '❄️', text: isTe ? 'చల్లని వాతావరణం' : 'Cool' };
+      }
+      return { icon: '🌤️', text: isTe ? 'నిర్మల ఆకాశం' : 'Clear Sky' };
+    }
+
+    const cityWeatherCodeCache = {};
     function storeUnifiedTemp(lat, lon, tempNum, weatherCode = null) {
       if (typeof tempNum !== 'number' || Number.isNaN(tempNum)) return;
       const rounded = Math.round(tempNum * 10) / 10;
       const strVal = `${rounded.toFixed(1)}°C`;
       cityTempCache[`${lat},${lon}`] = strVal;
       cityTempCache[`${Number(lat).toFixed(2)},${Number(lon).toFixed(2)}`] = strVal;
+      if (typeof weatherCode === 'number') {
+        cityWeatherCodeCache[`${lat},${lon}`] = weatherCode;
+        cityWeatherCodeCache[`${Number(lat).toFixed(2)},${Number(lon).toFixed(2)}`] = weatherCode;
+      }
       if (typeof liveTempCache !== 'undefined' && typeof getCoordTempKey === 'function') {
-        const wInfo = typeof getWeatherBadgeInfo === 'function' ? getWeatherBadgeInfo(weatherCode) : { icon: '🌡️', text: 'Live' };
+        const wInfo = describeWeatherCondition(weatherCode, rounded);
         liveTempCache[getCoordTempKey(lat, lon)] = {
           temp: rounded,
           icon: wInfo.icon,
@@ -792,12 +817,21 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function getCityTempLabel(c) {
       const exactKey = `${c.lat},${c.lon}`;
       const roundKey = `${Number(c.lat).toFixed(2)},${Number(c.lon).toFixed(2)}`;
-      if (cityTempCache[exactKey]) return `🌡️ ${cityTempCache[exactKey]}`;
-      if (cityTempCache[roundKey]) return `🌡️ ${cityTempCache[roundKey]}`;
-      if (typeof liveTempCache !== 'undefined' && liveTempCache[roundKey]?.live) {
-        return `${liveTempCache[roundKey].icon} ${liveTempCache[roundKey].temp.toFixed(1)}°C`;
+      const wCode = cityWeatherCodeCache[exactKey] ?? cityWeatherCodeCache[roundKey] ?? null;
+      const cachedStr = cityTempCache[exactKey] || cityTempCache[roundKey];
+      if (cachedStr) {
+        const numVal = parseFloat(cachedStr);
+        const cond = describeWeatherCondition(wCode, numVal);
+        return `${cond.icon} ${cachedStr} • ${cond.text}`;
       }
-      return `🌡️ ~${getDiurnalFallbackTemp(c.lat, c.lon, c.tz)}°C`;
+      if (typeof liveTempCache !== 'undefined' && liveTempCache[roundKey]?.live) {
+        const numVal = liveTempCache[roundKey].temp;
+        const cond = describeWeatherCondition(wCode, numVal);
+        return `${cond.icon} ${numVal.toFixed(1)}°C • ${cond.text}`;
+      }
+      const estStr = getDiurnalFallbackTemp(c.lat, c.lon, c.tz);
+      const cond = describeWeatherCondition(null, parseFloat(estStr));
+      return `${cond.icon} ~${estStr}°C • ${cond.text}`;
     }
 
     window.deleteCity = (e, idx) => {
@@ -806,6 +840,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       cities.splice(idx, 1);
       if (selectedCityIndex >= cities.length) selectedCityIndex = 0;
       else if (selectedCityIndex > idx) selectedCityIndex--;
+      if (typeof fetchLocalOsmTemplesForOrigin === "function") fetchLocalOsmTemplesForOrigin();
       tickClocks();
       renderAll();
     };
@@ -952,8 +987,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           return `
             <div onclick="pickCity(${idx})" class="cursor-pointer p-2 rounded-xl bg-white/5 hover:bg-white/10 space-y-1">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="font-semibold text-white truncate">${c.name}</span>
-                <span class="font-mono ${isWork ? 'text-emerald-300' : 'text-indigo-300'}">${tStr} • ${isWork ? 'Day/Call Window' : 'Night'}</span>
+                <span class="font-semibold text-white truncate">${localizePlaceName(c.name)}</span>
+                <span class="font-mono ${isWork ? 'text-emerald-300' : 'text-indigo-300'}">${tStr} • ${isWork ? (currentLang === 'te' ? 'పగటి సమయం' : 'Day/Call Window') : (currentLang === 'te' ? 'రాత్రి' : 'Night')}</span>
               </div>
               <div class="h-1.5 rounded-full bg-slate-900 overflow-hidden relative">
                 <div class="absolute inset-y-0 left-[37.5%] right-[16.6%] bg-emerald-500/25"></div>
@@ -1212,7 +1247,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
     })();
 
-    const FEST_META = {"sankranti": {"te": "మకర సంక్రాంతి (Makara Sankranti)", "en": "Makara Sankranti — Pedda Panduga", "category": "religious", "desc": "Sun enters Makara Rashi; Uttarayanam Punya Kalam, Ariselu, Haridasulu & harvest blessings.", "story": ["Astronomical & Puranic Significance: Makara Sankranti marks Surya Bhagavan entering Makara Rashi (Capricorn), beginning the six-month Uttarayanam northward journey.", "Surya, Shani & Bhishma Pitamaha: Surya visits his son Shani's house in Makara, symbolizing harmony; Bhishma Pitamaha awaited Uttarayanam before attaining Moksha.", "Telugu Cultural Celebrations: Celebrated as Pedda Panduga with muggulu, Ariselu, Til-Gud, and gratitude toward farmers and cattle."], "teStory": ["పండుగ విశేషం: మకర సంక్రాంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: మకర సంక్రాంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "ratha_saptami": {"te": "రథ సప్తమి (Ratha Saptami)", "en": "Ratha Saptami — Surya Jayanti", "category": "religious", "desc": "Magha Shukla Saptami; sacred Jilledu leaf/Akshata bath and Surya Namaskaram.", "story": ["Origin & Meaning: Celebrated on Magha Shukla Saptami as Surya Bhagavan's sacred manifestation day guiding health, clarity, and vitality.", "Observances: Devotees place seven Calotropis (Jilledu) leaves and rice grains on the head and shoulders during morning abhyangana bath and chant Aditya Hridayam."], "teStory": ["పండుగ విశేషం: రథ సప్తమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: రథ సప్తమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "maha_shivaratri": {"te": "మహా శివరాత్రి (Maha Shivaratri)", "en": "Maha Shivaratri — Rudra Ratri", "category": "religious", "desc": "Magha Krishna Chaturdashi; four-yama Rudrabhishekam, Bilva archana & night jagarana.", "story": ["Puranic Significance: Marks the sacred union of Lord Shiva and Parvati Devi and the manifestation of the infinite Lingodbhava jyoti.", "Observances: Full-day fasting, four-prahar abhishekam with panchamritam and Bilva leaves, and night-long Shiva nama smarana."], "teStory": ["పండుగ విశేషం: మహా శివరాత్రి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: మహా శివరాత్రి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "holi": {"te": "హోలీ పండుగ (Holi)", "en": "Holi — Kamadahanam & Rang Panchami", "category": "religious", "desc": "Phalguna Purnima celebration of devotion (Prahlada) and spring renewal.", "story": ["Puranic Legend: Celebrates Prahlada's unshakeable devotion to Lord Narayana and the triumph of truth over ego.", "Observances: Evening bonfire and joyous spring colors symbolizing warmth and renewal."], "teStory": ["పండుగ విశేషం: హోలీ పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: హోలీ పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "ugadi": {"te": "ఉగాది పండుగ (Ugadi)", "en": "Ugadi — Telugu & Kannada New Year", "category": "religious", "desc": "Chaitra Shukla Pratipada; Ugadi Pachadi (six tastes), Panchanga Sravanam & new Samvatsaram.", "story": ["Yugadi & New Samvatsaram: 'Yuga-adi' marks the dawn of a new lunar year cycle in the Chaitra Shukla Pratipada under the Amanta calendar.", "Ugadi Pachadi (Shad-Ruchulu): Neem buds, jaggery, tamarind, raw mango, salt, and chili represent life's sorrow, joy, tang, surprise, fear, and anger accepted with equanimity.", "Panchanga Sravanam: Families gather at temples and homes to listen to the year's Samvatsara, Rashi, and rainfall forecast."], "teStory": ["పండుగ విశేషం: ఉగాది పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: ఉగాది పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "rama_navami": {"te": "శ్రీరామ నవమి (Sri Rama Navami)", "en": "Sri Rama Navami — Sita Rama Kalyanam", "category": "religious", "desc": "Chaitra Shukla Navami; birth of Maryada Purushottama Sri Rama, Panakam & Vadapappu.", "story": ["Sacred Birth: Lord Sri Rama was born on Chaitra Shukla Navami in Punarvasu Nakshatra to King Dasharatha and Queen Kausalya.", "Traditions: Sita Rama Kalyanam, Panakam (jaggery-pepper drink), Vadapappu (soaked moong dal), and Ramayana parayanam."], "teStory": ["పండుగ విశేషం: శ్రీరామ నవమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: శ్రీరామ నవమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "hanuman_jayanti": {"te": "హనుమాన్ జయంతి (Hanuman Jayanti)", "en": "Hanuman Jayanti (Telugu Tradition)", "category": "religious", "desc": "Vaishakha Krishna Dashami; Sindoora archana, Vada mala & Hanuman Chalisa.", "story": ["Devotion & Strength: Reveres Sri Anjaneya Swamy—chiranjeevi, embodiment of bhakti, intellect, and selfless service to Sri Rama.", "Observances: Morning abhishekam, sindoora and betel-leaf mala offerings, and Sundara Kanda / Hanuman Chalisa recitation."], "teStory": ["పండుగ విశేషం: హనుమాన్ జయంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: హనుమాన్ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "varalakshmi": {"te": "వరలక్ష్మీ వ్రతం (Varalakshmi Vratam)", "en": "Varalakshmi Vratam — Shravana Shukravaram", "category": "religious", "desc": "Friday before Shravana Pournami; Ashta Lakshmi puja, toramu & sacred vratam.", "story": ["Sacred Vratam: Observed on the Friday preceding Shravana Pournami to invoke Ashtalakshmi—Adilakshmi, Dhanya, Dhairya, Gaja, Santana, Vijaya, Vidya, and Dhana.", "Observances: Kalasha sthapana, nine-knotted sacred thread (Toramu) tying, and traditional naivedyam."], "teStory": ["పండుగ విశేషం: వరలక్ష్మీ వ్రతం పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వరలక్ష్మీ వ్రతం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "janmashtami": {"te": "శ్రీకృష్ణాష్టమి (Krishna Janmashtami)", "en": "Sri Krishna Janmashtami (Gokulashtami)", "category": "religious", "desc": "Shravana Krishna Ashtami in Rohini; midnight Krishna puja & Gopashtami/Utla traditions.", "story": ["Divine Advent: Lord Sri Krishna appeared at midnight on Shravana Krishna Ashtami to restore Dharma and protect devotees.", "Observances: Fasting, Bhagavad Gita / Bhagavatam recitation, and midnight puja with butter/makhan offerings."], "teStory": ["పండుగ విశేషం: శ్రీకృష్ణాష్టమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: శ్రీకృష్ణాష్టమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vinayaka_chavithi": {"te": "వినాయక చవితి (Vinayaka Chavithi)", "en": "Vinayaka Chavithi (Ganesh Chaturthi)", "category": "religious", "desc": "Bhadrapada Shukla Chaturthi; clay Vinayaka puja, 21 Patri leaves & Undrallu/Kudumulu.", "story": ["Vighnaharta: Lord Vigneshwara is worshipped first before every auspicious undertaking to remove obstacles and bestow wisdom.", "Observances: Eco-friendly clay idol puja with Ekavimsati Patri (21 sacred leaves), modak/undrallu naivedyam, and immersion."], "teStory": ["పండుగ విశేషం: వినాయక చవితి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వినాయక చవితి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "mahalaya_amavasya": {"te": "మహాలయ అమావాస్య (Mahalaya Amavasya)", "en": "Mahalaya Amavasya (Pitru Paksha Samapti)", "category": "religious", "desc": "Bhadrapada Amavasya; sacred Pitru Tarpanam, Shraddha & ancestral gratitude.", "story": ["Ancestral Gratitude: Marks the culmination of Pitru Paksha, honoring ancestors and elders with water libations (Tarpanam) and charity.", "Observances: Morning river/home tarpanam and annadanam before welcoming Devi Navaratri."], "teStory": ["పండుగ విశేషం: మహాలయ అమావాస్య పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: మహాలయ అమావాస్య एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vijaya_dashami": {"te": "విజయదశమి / దసరా (Vijaya Dashami)", "en": "Vijaya Dashami (Dasara)", "category": "religious", "desc": "Ashwayuja Shukla Dashami; Devi triumph, Ayudha/Vidya puja & Shami Vriksha darshanam.", "story": ["Victory of Dharma: Marks Goddess Durga's victory over Mahishasura and Lord Rama's triumph, celebrated across Andhra & Telangana as Pedda Panduga.", "Observances: Ayudha/books/tools puja, Shami leaf exchange with elders, and evening Devi procession."], "teStory": ["పండుగ విశేషం: విజయదశమి / దసరా పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: విజయదశమి / దసరా एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "deepavali": {"te": "దీపావళి పండుగ (Deepavali)", "en": "Deepavali — Festival of Lamps", "category": "religious", "desc": "Ashwayuja Krishna Amavasya (following Naraka Chaturdashi); oil lamps & Lakshmi-Kubera puja.", "story": ["Light Over Darkness: Celebrates Naraka Chaturdashi triumph and evening Lakshmi-Ganesha-Kubera puja with rows of earthen oil lamps (Deepalu).", "Observances: Dawn oil bath, evening deeparadhana around home and courtyard, and family gatherings."], "teStory": ["పండుగ విశేషం: దీపావళి పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: దీపావళి పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "nagula_chavithi": {"te": "నాగుల చవితి (Nagula Chavithi)", "en": "Nagula Chavithi — Naga Devata Puja", "category": "religious", "desc": "Karthika Shukla Chaturthi; milk/chalimidi/sesame offering at ant-hills & Naga shrines.", "story": ["Ecological & Puranic Harmony: Honors Naga Devatas—guardians of subterranean waters, fertility, and balance in nature.", "Observances: Offering milk, chalimidi, and chimili at sacred anthills or Nagendra shrines."], "teStory": ["పండుగ విశేషం: నాగుల చవితి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: నాగుల చవితి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "karthika_pournami": {"te": "కార్తీక పౌర్ణమి (Karthika Pournami)", "en": "Karthika Pournami & Deeparadhana", "category": "religious", "desc": "Karthika Shukla Purnima; 365 oil lamps, Karthika Deepam, Jwala Toranam & Shiva/Vishnu puja.", "story": ["Sacred Full Moon of Karthika: Considered one of the holiest Pournamis in Telugu tradition for lighting 365 wicks/lamps and temple deeparadhana.", "Observances: Evening lamp lighting at temples and river ghats, Satyanarayana Vratam, and Jwala Toranam."], "teStory": ["పండుగ విశేషం: కార్తీక పౌర్ణమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: కార్తీక పౌర్ణమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vaikuntha_ekadashi": {"te": "వైకుంఠ ఏకాదశి (Vaikuntha Ekadashi)", "en": "Vaikuntha Ekadashi (Mukkoti Ekadashi)", "category": "religious", "desc": "Margashirsha Shukla Ekadashi; Uttara Dwaram (Vaikuntha Dwaram) darshan & Vishnu worship.", "story": ["Vaikuntha Dwaram: Revered in Vaishnava agamas as the day the celestial gateway to Vaikuntha opens for devotees.", "Observances: Early morning Uttara Dwaram darshan, fasting/upavasam, and Vishnu sahasranama / Tiruppavai chanting."], "teStory": ["పండుగ విశేషం: వైకుంఠ ఏకాదశి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వైకుంఠ ఏకాదశి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "republic_day": {"te": "గణతంత్ర దినోత్సవం (Republic Day)", "en": "Republic Day of India", "category": "national", "desc": "Adoption of the Constitution of India on 26 January 1950.", "story": ["Constitutional Milestone: Commemorates January 26, 1950, when India's Constitution came into effect establishing a sovereign, socialist, secular, democratic republic."], "teStory": ["పండుగ విశేషం: గణతంత్ర దినోత్సవం పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: గణతంత్ర దినోత్సవం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "independence_day": {"te": "స్వాతంత్ర్య దినోత్సవం (Independence Day)", "en": "Independence Day of India", "category": "national", "desc": "National celebration of India's independence on 15 August 1947.", "story": ["Freedom & Sovereignty: Marks August 15, 1947, honoring freedom fighters and celebrating India's sovereignty with flag hoisting and cultural programs."], "teStory": ["పండుగ విశేషం: స్వాతంత్ర్య దినోత్సవం పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: స్వాతంత్ర్య దినోత్సవం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "gandhi_jayanti": {"te": "గాంధీ జయంతి (Gandhi Jayanti)", "en": "Gandhi Jayanti — Birth Anniversary of Mahatma Gandhi", "category": "national", "desc": "2 October birth anniversary of Mahatma Gandhi celebrating truth, ahimsa & service.", "story": ["Truth & Non-Violence: Honors Mahatma Gandhi (born October 2, 1869) and his ideals of Satya, Ahimsa, Swadeshi, and community service."], "teStory": ["పండుగ విశేషం: గాంధీ జయంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: గాంధీ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "good_friday": {"te": "గుడ్ ఫ్రైడే (Good Friday)", "en": "Good Friday (Public Holiday)", "category": "religious", "desc": "Christian public holiday commemorating the crucifixion and sacrificial love of Jesus Christ.", "story": ["Observance & Meaning: Observed on the Friday before Easter Sunday as a public holiday across India and worldwide.", "Reflection: A solemn day of prayer, meditation, and reflection on compassion, sacrifice, and forgiveness."], "teStory": ["పండుగ విశేషం: గుడ్ ఫ్రైడే పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: గుడ్ ఫ్రైడే एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "christmas_day": {"te": "క్రిస్మస్ పండుగ (Christmas Day)", "en": "Christmas Day (Public Holiday)", "category": "religious", "desc": "25 December public holiday celebrating the birth of Jesus Christ with peace, charity & family.", "story": ["Celebration & Spirit: Celebrated on December 25 every year as a national public holiday across India.", "Traditions: Carol singing, prayers, sharing gifts and sweets, and goodwill across communities."], "teStory": ["పండుగ విశేషం: క్రిస్మస్ పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: క్రిస్మస్ పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "eid_ul_fitr": {"te": "రంజాన్ / ఈద్-ఉల్-ఫితర్ (Eid-ul-Fitr)", "en": "Eid-ul-Fitr / Ramzan (Public Holiday)", "category": "religious", "desc": "Public holiday marking the end of Ramadan fasting with Eid prayers, charity (Zakat) & festive greetings.", "story": ["Sacred Significance: Marks 1st Shawwal following the month of Ramadan fasting, self-discipline, and reflection.", "Traditions: Morning Eid namaz, giving Zakat-ul-Fitr / charity to those in need, and sharing festive meals with family and neighbors."], "teStory": ["పండుగ విశేషం: రంజాన్ / ఈద్-ఉల్-ఫితర్ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: రంజాన్ / ఈద్-ఉల్-ఫితర్ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "bakrid_eid_al_adha": {"te": "బక్రీద్ / ఈద్-ఉల్-అదా (Bakrid / Eid-ul-Adha)", "en": "Bakrid / Eid-ul-Adha (Public Holiday)", "category": "religious", "desc": "Public holiday honoring Prophet Ibrahim's devotion, obedience, and sharing with the community.", "story": ["Heritage & Meaning: Observed on 10th Dhul Hijjah during the Hajj season, commemorating devotion and submission to God.", "Observances: Special morning prayers, charity, and sharing festive food with relatives and neighbors."], "teStory": ["పండుగ విశేషం: బక్రీద్ / ఈద్-ఉల్-అదా పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: బక్రీద్ / ఈద్-ఉల్-అదా एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "subrahmanya_shashthi": {"te": "సుబ్రహ్మణ్య షష్ఠి (Subrahmanya Shashthi)", "en": "Subrahmanya Shashthi — Skanda Shashthi", "category": "religious", "desc": "Margashira Shukla Shashthi; sacred worship of Lord Subrahmanya Swamy (Kartikeya) at Mopidevi, Kukke & Tiruttani.", "story": ["Victory of Devasenapati Kartikeya: Celebrated on Margashira Shukla Shashthi, honoring Lord Subrahmanya Swamy's triumph over Tarakasura and protection of devotees.", "Telugu Observances: Devotees visit Mopidevi, Biccavolu, and Kukke Subramanya temples, offering milk, panakam, and Subrahmanya Bhujangam prayers."]}, "dhanurmasam_begins": {"te": "ధనుర్మాస ప్రారంభం (Dhanurmasam Begins)", "en": "Dhanussankramanam — Dhanurmasam Begins", "category": "religious", "desc": "Sun enters Dhanus Rashi; dawn Tiruppavai parayanam and Vishnu temple worship.", "story": ["Sacred Month of Devotion: Begins when Surya Bhagavan enters Dhanus Rashi (Sagittarius). Dedicated entirely to Lord Maha Vishnu and Andal's 30 Tiruppavai hymns at dawn."]}, "datta_jayanti": {"te": "శ్రీ దత్త జయంతి (Sri Datta Jayanti)", "en": "Sri Datta Jayanti — Birth of Sri Dattatreya Swamy", "category": "religious", "desc": "Margashira Pournami birth anniversary of Trimurti Avatara Sri Dattatreya Swamy (Pithapuram & Ganagapur).", "story": ["Incarnation of Brahma, Vishnu & Maheshwara: Born on Margashira Pournami to Sage Atri and Mata Anasuya, Sri Dattatreya is revered as the Adi Guru across Pithapuram, Ganagapur, and Kuravapuram.", "Observances: Devotees recite Sri Guru Charitra, Dattatreya Vajra Kavacham, and perform Paduka Puja."]}};
+    const FEST_META = {"sankranti": { "emoji": "🪁","te": "మకర సంక్రాంతి (Makara Sankranti)", "en": "Makara Sankranti — Pedda Panduga", "category": "religious", "desc": "Sun enters Makara Rashi; Uttarayanam Punya Kalam, Ariselu, Haridasulu & harvest blessings.", "story": ["Astronomical & Puranic Significance: Makara Sankranti marks Surya Bhagavan entering Makara Rashi (Capricorn), beginning the six-month Uttarayanam northward journey.", "Surya, Shani & Bhishma Pitamaha: Surya visits his son Shani's house in Makara, symbolizing harmony; Bhishma Pitamaha awaited Uttarayanam before attaining Moksha.", "Telugu Cultural Celebrations: Celebrated as Pedda Panduga with muggulu, Ariselu, Til-Gud, and gratitude toward farmers and cattle."], "teStory": ["ఖగోళ & పురాణ విశేషం: సూర్యభగవానుడు మకర రాశిలోకి ప్రవేశించే పుణ్యకాలమే మకర సంక్రాంతి. ఇక్కడి నుండి దేవతల పగలు అయిన ఆరు నెలల ఉత్తరాయణ పుణ్యకాలం ప్రారంభమవుతుంది.", "సూర్య-శని & భీష్మ పితామహ కథ: ఈ రోజు సూర్యుడు తన కుమారుడు శని ఇంటికి వస్తాడని పురాణ కథనం. మహాభారతంలో అంపశయ్యపై ఉన్న భీష్మ పితామహుడు ఉత్తరాయణ పుణ్యకాలం కోసం వేచి ఉండి సంక్రాంతి వేళ మోక్షం పొందారు.", "తెలుగు సంస్కృతి: పెద్ద పండుగగా జరుపుకునే సంక్రాంతి వేళ అరిసెలు, సకినాలు, బొబ్బట్లు, నువ్వుల ఉండలు, హరిదాసుల కీర్తనలు, గంగిరెద్దుల సందడి మరియు గాలిపటాల వేడుకలు ఘనంగా జరుగుతాయి."], "hiStory": ["पर्व का महत्व: మకర సంక్రాంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "ratha_saptami": { "emoji": "☀️","te": "రథ సప్తమి (Ratha Saptami)", "en": "Ratha Saptami — Surya Jayanti", "category": "religious", "desc": "Magha Shukla Saptami; sacred Jilledu leaf/Akshata bath and Surya Namaskaram.", "story": ["Origin & Meaning: Celebrated on Magha Shukla Saptami as Surya Bhagavan's sacred manifestation day guiding health, clarity, and vitality.", "Observances: Devotees place seven Calotropis (Jilledu) leaves and rice grains on the head and shoulders during morning abhyangana bath and chant Aditya Hridayam."], "teStory": ["సూర్య జయంతి విశేషం: మాఘ శుద్ధ సప్తమి నాడు కశ్యప ప్రజాపతి, అదితి దంపతులకు సూర్యభగవానుడు జన్మించి ఏడు గుర్రాల రథంపై ఉత్తర దిశగా పయనించిన పుణ్యదినం.", "అర్క పత్ర స్నానం: ఉదయాన్నే తల, భుజాలు, మోకాళ్లపై ఏడు జిల్లేడు ఆకులు, రేగు పళ్లు ఉంచుకుని స్నానం చేసి, ఆరుబయట పొంగలి వండి సూర్యునికి నివేదిస్తారు. తిరుమలలో మలయప్ప స్వామి ఏడు వాహనాలపై ఊరేగుతారు."], "hiStory": ["पर्व का महत्व: రథ సప్తమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "maha_shivaratri": { "emoji": "🔱","te": "మహా శివరాత్రి (Maha Shivaratri)", "en": "Maha Shivaratri — Rudra Ratri", "category": "religious", "desc": "Magha Krishna Chaturdashi; four-yama Rudrabhishekam, Bilva archana & night jagarana.", "story": ["Puranic Significance: Marks the sacred union of Lord Shiva and Parvati Devi and the manifestation of the infinite Lingodbhava jyoti.", "Observances: Full-day fasting, four-prahar abhishekam with panchamritam and Bilva leaves, and night-long Shiva nama smarana."], "teStory": ["లింగోద్భవ పురాణ గాథ: మాఘ బహుళ చతుర్దశి అర్ధరాత్రి (లింగోద్భవ కాలం) పరమశివుడు ఆద్యంతాలు లేని జ్యోతిర్లింగ రూపంలో ఆవిర్భవించిన మహా పర్వదినం.", "హాలాహల పానం & శివపార్వతుల కల్యాణం: క్షీరసాగర మథనంలో వెలువడిన హాలాహల విషాన్ని లోక రక్షణార్థం శివుడు కంఠంలో దాచుకుని నీలకంఠుడైన రాత్రి, అలాగే శివపార్వతుల దివ్య కల్యాణం జరిగిన పవిత్ర రాత్రి.", "జాగరణ & రుద్రాభిషేకం: భక్తులు ఉపవాసం, రాత్రంతా జాగరణ, నాలుగు యామాలలో పంచామృత రుద్రాభిషేకం, బిల్వార్చన నిర్వహిస్తారు."], "hiStory": ["पर्व का महत्व: మహా శివరాత్రి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "holi": { "emoji": "🌈","te": "హోలీ పండుగ (Holi)", "en": "Holi — Kamadahanam & Rang Panchami", "category": "religious", "desc": "Phalguna Purnima celebration of devotion (Prahlada) and spring renewal.", "story": ["Puranic Legend: Celebrates Prahlada's unshakeable devotion to Lord Narayana and the triumph of truth over ego.", "Observances: Evening bonfire and joyous spring colors symbolizing warmth and renewal."], "teStory": ["భక్త ప్రహ్లాద & హోళికా దహనం: విష్ణుభక్తుడైన ప్రహ్లాదుని అగ్నిలో దహించబోయిన హోళిక అగ్నికి ఆహుతై, నారాయణ స్మరణతో ప్రహ్లాదుడు క్షేమంగా బయటపడిన ధర్మ విజయానికి ప్రతీక.", "వసంతోత్సవం: రాధాకృష్ణుల దివ్య ప్రేమకు, వసంత ఆగమనానికి గుర్తుగా సహజ రంగులతో ఆనందంగా జరుపుకుంటారు."], "hiStory": ["पर्व का महत्व: హోలీ పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "ugadi": { "emoji": "🥭","te": "ఉగాది పండుగ (Ugadi)", "en": "Ugadi — Telugu & Kannada New Year", "category": "religious", "desc": "Chaitra Shukla Pratipada; Ugadi Pachadi (six tastes), Panchanga Sravanam & new Samvatsaram.", "story": ["Yugadi & New Samvatsaram: 'Yuga-adi' marks the dawn of a new lunar year cycle in the Chaitra Shukla Pratipada under the Amanta calendar.", "Ugadi Pachadi (Shad-Ruchulu): Neem buds, jaggery, tamarind, raw mango, salt, and chili represent life's sorrow, joy, tang, surprise, fear, and anger accepted with equanimity.", "Panchanga Sravanam: Families gather at temples and homes to listen to the year's Samvatsara, Rashi, and rainfall forecast."], "teStory": ["యుగాది & సృష్టి ఆరంభం: చైత్ర శుద్ధ పాడ్యమి నాడు బ్రహ్మదేవుడు సృష్టిని ప్రారంభించిన శుభ ముహూర్తమే ఉగాది. తెలుగు నూతన సంవత్సరం ఈ రోజుతో మొదలవుతుంది.", "ఉగాది పచ్చడి (షడ్రుచులు): వేపపువ్వు (చేదు), బెల్లం (తీపి), మామిడికాయ (వగరు), చింతపండు (పులుపు), ఉప్పు, మిరియాలు/కారం కలిపిన ఉగాది పచ్చడి జీవితంలోని కష్టసుఖాలను సమభావంతో స్వీకరించాలని బోధిస్తుంది.", "పంచాంగ శ్రవణం: సాయంత్రం ఆలయాలలో, ఇళ్లలో పండితుల ద్వారా నూతన సంవత్సర పంచాంగ శ్రవణం వింటారు."], "hiStory": ["पर्व का महत्व: ఉగాది పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "rama_navami": { "emoji": "🏹","te": "శ్రీరామ నవమి (Sri Rama Navami)", "en": "Sri Rama Navami — Sita Rama Kalyanam", "category": "religious", "desc": "Chaitra Shukla Navami; birth of Maryada Purushottama Sri Rama, Panakam & Vadapappu.", "story": ["Sacred Birth: Lord Sri Rama was born on Chaitra Shukla Navami in Punarvasu Nakshatra to King Dasharatha and Queen Kausalya.", "Traditions: Sita Rama Kalyanam, Panakam (jaggery-pepper drink), Vadapappu (soaked moong dal), and Ramayana parayanam."], "teStory": ["శ్రీరామ జననం: చైత్ర శుద్ధ నవమి, పునర్వసు నక్షత్రం, అభిజిత్ లగ్నంలో అయోధ్యలో దశరథ కౌసల్యలకు శ్రీరామచంద్రుడు అవతరించిన పవిత్ర తిథి.", "సీతారామ కల్యాణం: భద్రాచలం, ఒంటిమిట్ట ఆలయాలలో ముత్యాల తలంబ్రాలతో సీతారాముల కల్యాణ మహోత్సవం, వడపప్పు, పానకం, చలిమిడి ప్రసాదాల పంపిణీ ఘనంగా జరుగుతాయి."], "hiStory": ["पर्व का महत्व: శ్రీరామ నవమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "hanuman_jayanti": { "emoji": "🐒","te": "హనుమాన్ జయంతి (Hanuman Jayanti)", "en": "Hanuman Jayanti (Telugu Tradition)", "category": "religious", "desc": "Vaishakha Krishna Dashami; Sindoora archana, Vada mala & Hanuman Chalisa.", "story": ["Devotion & Strength: Reveres Sri Anjaneya Swamy—chiranjeevi, embodiment of bhakti, intellect, and selfless service to Sri Rama.", "Observances: Morning abhishekam, sindoora and betel-leaf mala offerings, and Sundara Kanda / Hanuman Chalisa recitation."], "teStory": ["వాయుపుత్ర హనుమంతుని జననం: అంజనాదేవి, కేసరి దంపతులకు జన్మించిన చిరంజీవి శ్రీ ఆంజనేయ స్వామి జయంతి.", "సిందూర అర్చన: శ్రీరాముని దీర్ఘాయుష్షు కోసం సీతమ్మ నుదుట సిందూరం ధరించడం చూసి, హనుమంతుడు ఒళ్లంతా సిందూరం పూసుకున్న భక్తి తత్వానికి గుర్తుగా సిందూర పూజ, తమలపాకుల ఆకుపూజ, వడమాల సమర్పిస్తారు."], "hiStory": ["पर्व का महत्व: హనుమాన్ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "varalakshmi": { "emoji": "🪷","te": "వరలక్ష్మీ వ్రతం (Varalakshmi Vratam)", "en": "Varalakshmi Vratam — Shravana Shukravaram", "category": "religious", "desc": "Friday before Shravana Pournami; Ashta Lakshmi puja, toramu & sacred vratam.", "story": ["Sacred Vratam: Observed on the Friday preceding Shravana Pournami to invoke Ashtalakshmi—Adilakshmi, Dhanya, Dhairya, Gaja, Santana, Vijaya, Vidya, and Dhana.", "Observances: Kalasha sthapana, nine-knotted sacred thread (Toramu) tying, and traditional naivedyam."], "teStory": ["చారుమతి వ్రత కథ: శ్రావణ పౌర్ణమికి ముందు వచ్చే శుక్రవారం వరలక్ష్మీ వ్రతం ఆచరిస్తే అష్టలక్ష్ముల అనుగ్రహం లభిస్తుందని పరమశివుడు పార్వతీదేవికి వివరించారు.", "కలశ & తోర పూజ: ముత్తయిదువులు కలశ స్థాపన చేసి తొమ్మిది ముడుల తోరం కట్టుకుని తొమ్మిది రకాల పిండివంటలు నివేదిస్తారు."], "hiStory": ["पर्व का महत्व: వరలక్ష్మీ వ్రతం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "janmashtami": { "emoji": "🦚","te": "శ్రీకృష్ణాష్టమి (Krishna Janmashtami)", "en": "Sri Krishna Janmashtami (Gokulashtami)", "category": "religious", "desc": "Shravana Krishna Ashtami in Rohini; midnight Krishna puja & Gopashtami/Utla traditions.", "story": ["Divine Advent: Lord Sri Krishna appeared at midnight on Shravana Krishna Ashtami to restore Dharma and protect devotees.", "Observances: Fasting, Bhagavad Gita / Bhagavatam recitation, and midnight puja with butter/makhan offerings."], "teStory": ["శ్రీకృష్ణావతారం: శ్రావణ బహుళ అష్టమి అర్ధరాత్రి రోహిణి నక్షత్రంలో మధురలో దేవకీ వసుదేవులకు శ్రీకృష్ణుడు జన్మించిన పవిత్ర తిథి.", "ఉట్ల పండుగ: ఇళ్లలో చిన్ని కృష్ణుని పాదాలు వేసి వెన్న, అటుకులు, పాలు నివేదించి ఉట్ల పండుగ వేడుకలు జరుపుకుంటారు."], "hiStory": ["पर्व का महत्व: శ్రీకృష్ణాష్టమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vinayaka_chavithi": { "emoji": "🐘","te": "వినాయక చవితి (Vinayaka Chavithi)", "en": "Vinayaka Chavithi (Ganesh Chaturthi)", "category": "religious", "desc": "Bhadrapada Shukla Chaturthi; clay Vinayaka puja, 21 Patri leaves & Undrallu/Kudumulu.", "story": ["Vighnaharta: Lord Vigneshwara is worshipped first before every auspicious undertaking to remove obstacles and bestow wisdom.", "Observances: Eco-friendly clay idol puja with Ekavimsati Patri (21 sacred leaves), modak/undrallu naivedyam, and immersion."], "teStory": ["విఘ్నేశ్వరుని ఆవిర్భావం: భాద్రపద శుద్ధ చవితి నాడు పార్వతీదేవి నలుగుపిండితో బాలుడిని సృష్టించి, శివుని అనుగ్రహంతో గజాననుడిగా గణాధిపత్యం పొందిన శుభదినం.", "ఏకవింశతి పత్ర పూజ: మట్టి వినాయకుడిని ప్రతిష్ఠించి 21 రకాల పత్రాలతో పూజించి ఉండ్రాళ్లు, కుడుములు నివేదిస్తారు."], "hiStory": ["पर्व का महत्व: వినాయక చవితి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "mahalaya_amavasya": { "emoji": "🌾","te": "మహాలయ అమావాస్య (Mahalaya Amavasya)", "en": "Mahalaya Amavasya (Pitru Paksha Samapti)", "category": "religious", "desc": "Bhadrapada Amavasya; sacred Pitru Tarpanam, Shraddha & ancestral gratitude.", "story": ["Ancestral Gratitude: Marks the culmination of Pitru Paksha, honoring ancestors and elders with water libations (Tarpanam) and charity.", "Observances: Morning river/home tarpanam and annadanam before welcoming Devi Navaratri."], "teStory": ["పితృ పక్ష సమాప్తి: భాద్రపద అమావాస్య నాడు పితృదేవతలకు తర్పణాలు, శ్రాద్ధ విధులు, అన్నదానం నిర్వహించి పూర్వీకుల ఆశీస్సులు పొందుతారు."], "hiStory": ["पर्व का महत्व: మహాలయ అమావాస్య एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vijaya_dashami": { "emoji": "🏹","te": "విజయదశమి / దసరా (Vijaya Dashami)", "en": "Vijaya Dashami (Dasara)", "category": "religious", "desc": "Ashwayuja Shukla Dashami; Devi triumph, Ayudha/Vidya puja & Shami Vriksha darshanam.", "story": ["Victory of Dharma: Marks Goddess Durga's victory over Mahishasura and Lord Rama's triumph, celebrated across Andhra & Telangana as Pedda Panduga.", "Observances: Ayudha/books/tools puja, Shami leaf exchange with elders, and evening Devi procession."], "teStory": ["ధర్మ విజయం: మహిషాసురునిపై దుర్గాదేవి మరియు రావణునిపై శ్రీరాముడు విజయం సాధించిన పవిత్ర దినం.", "శమీ పూజ & పాలపిట్ట: అజ్ఞాతవాసంలో పాండవులు ఆయుధాలు దాచిన జమ్మి చెట్టుకు 'శమీ శమయతే పాపం' అంటూ పూజ చేసి జమ్మి ఆకులను బంగారంగా పంచుకుంటారు."], "hiStory": ["पर्व का महत्व: విజయదశమి / దసరా एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "deepavali": { "emoji": "🪔","te": "దీపావళి పండుగ (Deepavali)", "en": "Deepavali — Festival of Lamps", "category": "religious", "desc": "Ashwayuja Krishna Amavasya (following Naraka Chaturdashi); oil lamps & Lakshmi-Kubera puja.", "story": ["Light Over Darkness: Celebrates Naraka Chaturdashi triumph and evening Lakshmi-Ganesha-Kubera puja with rows of earthen oil lamps (Deepalu).", "Observances: Dawn oil bath, evening deeparadhana around home and courtyard, and family gatherings."], "teStory": ["నరకాసుర వధ & దీపోత్సవం: శ్రీకృష్ణ సత్యభామలు నరకాసురుని సంహరించిన నరక చతుర్దశి మరుసటి రోజు అమావాస్య సాయంత్రం ఇళ్లంతా దీపాలతో అలంకరించి ధనలక్ష్మీ పూజ, కేదారేశ్వర వ్రతం నిర్వహిస్తారు."], "hiStory": ["पर्व का महत्व: దీపావళి పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "nagula_chavithi": { "emoji": "🐍","te": "నాగుల చవితి (Nagula Chavithi)", "en": "Nagula Chavithi — Naga Devata Puja", "category": "religious", "desc": "Karthika Shukla Chaturthi; milk/chalimidi/sesame offering at ant-hills & Naga shrines.", "story": ["Ecological & Puranic Harmony: Honors Naga Devatas—guardians of subterranean waters, fertility, and balance in nature.", "Observances: Offering milk, chalimidi, and chimili at sacred anthills or Nagendra shrines."], "teStory": ["నాగుల చవితి: కార్తీక శుద్ధ చవితి నాడు పుట్టలో పాలు, చలిమిడి, చిమ్మిలి సమర్పించి నాగేంద్ర స్వామిని ఆరాధిస్తారు."], "hiStory": ["पर्व का महत्व: నాగుల చవితి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "karthika_pournami": { "emoji": "🌕","te": "కార్తీక పౌర్ణమి (Karthika Pournami)", "en": "Karthika Pournami & Deeparadhana", "category": "religious", "desc": "Karthika Shukla Purnima; 365 oil lamps, Karthika Deepam, Jwala Toranam & Shiva/Vishnu puja.", "story": ["Sacred Full Moon of Karthika: Considered one of the holiest Pournamis in Telugu tradition for lighting 365 wicks/lamps and temple deeparadhana.", "Observances: Evening lamp lighting at temples and river ghats, Satyanarayana Vratam, and Jwala Toranam."], "teStory": ["త్రిపురాసుర సంహారం & 365 ఒత్తుల దీపం: కార్తీక పౌర్ణమి నాడు పరమశివుడు త్రిపురాసురులను సంహరించిన సందర్భంగా శివాలయాలలో జ్వాలా తోరణం నిర్వహిస్తారు. భక్తులు ఉసిరికాయ లేదా మట్టి ప్రమిదలలో 365 ఒత్తుల దీపం వెలిగించి నదులలో దీపాలు వదులుతారు."], "hiStory": ["पर्व का महत्व: కార్తీక పౌర్ణమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vaikuntha_ekadashi": { "emoji": "🚪","te": "వైకుంఠ ఏకాదశి (Vaikuntha Ekadashi)", "en": "Vaikuntha Ekadashi (Mukkoti Ekadashi)", "category": "religious", "desc": "Margashirsha Shukla Ekadashi; Uttara Dwaram (Vaikuntha Dwaram) darshan & Vishnu worship.", "story": ["Vaikuntha Dwaram: Revered in Vaishnava agamas as the day the celestial gateway to Vaikuntha opens for devotees.", "Observances: Early morning Uttara Dwaram darshan, fasting/upavasam, and Vishnu sahasranama / Tiruppavai chanting."], "teStory": ["ఉత్తర ద్వార దర్శనం: మార్గశిర శుద్ధ ఏకాదశి నాడు తిరుమల, శ్రీరంగం, భద్రాచలం, యాదాద్రి ఆలయాలలో ఉత్తర ద్వారం (వైకుంఠ ద్వారం) తెరిచి భక్తులకు దర్శనం కల్పిస్తారు."], "hiStory": ["पर्व का महत्व: వైకుంఠ ఏకాదశి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "republic_day": { "emoji": "🇮🇳","te": "గణతంత్ర దినోత్సవం (Republic Day)", "en": "Republic Day of India", "category": "national", "desc": "Adoption of the Constitution of India on 26 January 1950.", "story": ["Constitutional Milestone: Commemorates January 26, 1950, when India's Constitution came into effect establishing a sovereign, socialist, secular, democratic republic."], "teStory": ["గణతంత్ర దినోత్సవం: 1950 జనవరి 26న భారత రాజ్యాంగం అమలులోకి వచ్చిన చారిత్రక దినోత్సవాన్ని జాతీయ పతాక వందనంతో ఘనంగా జరుపుకుంటారు."], "hiStory": ["पर्व का महत्व: గణతంత్ర దినోత్సవం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "independence_day": { "emoji": "🇮🇳","te": "స్వాతంత్ర్య దినోత్సవం (Independence Day)", "en": "Independence Day of India", "category": "national", "desc": "National celebration of India's independence on 15 August 1947.", "story": ["Freedom & Sovereignty: Marks August 15, 1947, honoring freedom fighters and celebrating India's sovereignty with flag hoisting and cultural programs."], "teStory": ["స్వాతంత్ర్య దినోత్సవం: 1947 ఆగస్టు 15న భారతదేశానికి స్వాతంత్ర్యం సిద్ధించిన శుభదినాన్ని దేశభక్తి గీతాలు, జాతీయ పతాకావిష్కరణతో జరుపుకుంటారు."], "hiStory": ["पर्व का महत्व: స్వాతంత్ర్య దినోత్సవం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "gandhi_jayanti": { "emoji": "🕊️","te": "గాంధీ జయంతి (Gandhi Jayanti)", "en": "Gandhi Jayanti — Birth Anniversary of Mahatma Gandhi", "category": "national", "desc": "2 October birth anniversary of Mahatma Gandhi celebrating truth, ahimsa & service.", "story": ["Truth & Non-Violence: Honors Mahatma Gandhi (born October 2, 1869) and his ideals of Satya, Ahimsa, Swadeshi, and community service."], "teStory": ["గాంధీ జయంతి: జాతిపిత మహాత్మా గాంధీ జన్మదినం (అక్టోబర్ 2) సందర్భంగా సత్యం, అహింస, స్వచ్ఛత ఆశయాలను స్మరించుకుంటారు."], "hiStory": ["पर्व का महत्व: గాంధీ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "good_friday": { "emoji": "✝️","te": "గుడ్ ఫ్రైడే (Good Friday)", "en": "Good Friday (Public Holiday)", "category": "religious", "desc": "Christian public holiday commemorating the crucifixion and sacrificial love of Jesus Christ.", "story": ["Observance & Meaning: Observed on the Friday before Easter Sunday as a public holiday across India and worldwide.", "Reflection: A solemn day of prayer, meditation, and reflection on compassion, sacrifice, and forgiveness."], "teStory": ["గుడ్ ఫ్రైడే: ఏసుక్రీస్తు త్యాగం, కరుణ మరియు క్షమాగుణాన్ని స్మరించుకుంటూ ప్రార్థనలు, ఉపవాసాలతో ఆచరించే పవిత్ర దినం."], "hiStory": ["पर्व का महत्व: గుడ్ ఫ్రైడే एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "christmas_day": { "emoji": "🎄","te": "క్రిస్మస్ పండుగ (Christmas Day)", "en": "Christmas Day (Public Holiday)", "category": "religious", "desc": "25 December public holiday celebrating the birth of Jesus Christ with peace, charity & family.", "story": ["Celebration & Spirit: Celebrated on December 25 every year as a national public holiday across India.", "Traditions: Carol singing, prayers, sharing gifts and sweets, and goodwill across communities."], "teStory": ["క్రిస్మస్ పండుగ: డిసెంబర్ 25న ఏసుక్రీస్తు జన్మదినాన్ని పురస్కరించుకుని చర్చిలలో ప్రత్యేక ప్రార్థనలు, క్యారల్స్, శాంతి మరియు ప్రేమ సందేశాలతో ఆనందంగా జరుపుకుంటారు."], "hiStory": ["पर्व का महत्व: క్రిస్మస్ పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "eid_ul_fitr": { "emoji": "🌙","te": "రంజాన్ / ఈద్-ఉల్-ఫితర్ (Eid-ul-Fitr)", "en": "Eid-ul-Fitr / Ramzan (Public Holiday)", "category": "religious", "desc": "Public holiday marking the end of Ramadan fasting with Eid prayers, charity (Zakat) & festive greetings.", "story": ["Sacred Significance: Marks 1st Shawwal following the month of Ramadan fasting, self-discipline, and reflection.", "Traditions: Morning Eid namaz, giving Zakat-ul-Fitr / charity to those in need, and sharing festive meals with family and neighbors."], "teStory": ["రంజాన్ (ఈద్-ఉల్-ఫితర్): పవిత్ర రంజాన్ మాస ఉపవాస దీక్షల అనంతరం ఈద్గాలలో సామూహిక ప్రార్థనలు, దానధర్మాలు (జకాత్) మరియు షీర్ ఖుర్మాతో ఆనందంగా జరుపుకుంటారు."], "hiStory": ["पर्व का महत्व: రంజాన్ / ఈద్-ఉల్-ఫితర్ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "bakrid_eid_al_adha": { "emoji": "🕌","te": "బక్రీద్ / ఈద్-ఉల్-అదా (Bakrid / Eid-ul-Adha)", "en": "Bakrid / Eid-ul-Adha (Public Holiday)", "category": "religious", "desc": "Public holiday honoring Prophet Ibrahim's devotion, obedience, and sharing with the community.", "story": ["Heritage & Meaning: Observed on 10th Dhul Hijjah during the Hajj season, commemorating devotion and submission to God.", "Observances: Special morning prayers, charity, and sharing festive food with relatives and neighbors."], "teStory": ["బక్రీద్ (ఈద్-ఉల్-అదా): త్యాగనిరతి, దైవభక్తి మరియు దాతృత్వానికి ప్రతీకగా ప్రత్యేక ప్రార్థనలు, పంచుకునే సంప్రదాయంతో జరుపుకుంటారు."], "hiStory": ["पर्व का महत्व: బక్రీద్ / ఈద్-ఉల్-అదా एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "subrahmanya_shashthi": { "emoji": "🦚","te": "సుబ్రహ్మణ్య షష్ఠి (Subrahmanya Shashthi)", "en": "Subrahmanya Shashthi — Skanda Shashthi", "category": "religious", "desc": "Margashira Shukla Shashthi; sacred worship of Lord Subrahmanya Swamy (Kartikeya) at Mopidevi, Kukke & Tiruttani.", "story": ["Victory of Devasenapati Kartikeya: Celebrated on Margashira Shukla Shashthi, honoring Lord Subrahmanya Swamy's triumph over Tarakasura and protection of devotees.", "Telugu Observances: Devotees visit Mopidevi, Biccavolu, and Kukke Subramanya temples, offering milk, panakam, and Subrahmanya Bhujangam prayers."], "teStory": ["సుబ్రహ్మణ్య షష్ఠి: మార్గశిర శుద్ధ షష్ఠి నాడు తారకాసురుని సంహరించిన దేవసేనాని శ్రీ సుబ్రహ్మణ్య స్వామిని మోపిదేవి, కుక్కే సుబ్రహ్మణ్య, తిరుత్తణి క్షేత్రాలలో భక్తులు ఆరాధిస్తారు."] }, "dhanurmasam_begins": { "emoji": "🌅","te": "ధనుర్మాస ప్రారంభం (Dhanurmasam Begins)", "en": "Dhanussankramanam — Dhanurmasam Begins", "category": "religious", "desc": "Sun enters Dhanus Rashi; dawn Tiruppavai parayanam and Vishnu temple worship.", "story": ["Sacred Month of Devotion: Begins when Surya Bhagavan enters Dhanus Rashi (Sagittarius). Dedicated entirely to Lord Maha Vishnu and Andal's 30 Tiruppavai hymns at dawn."], "teStory": ["ధనుర్మాస వ్రతం: సూర్యుడు ధనుస్సు రాశిలోకి ప్రవేశించినప్పటి నుండి మకర సంక్రాంతి వరకు తెల్లవారుజామున గోదాదేవి తిరుప్పావై పాశురాలతో శ్రీ మహావిష్ణువును ఆరాధిస్తారు."] }, "datta_jayanti": { "emoji": "🔱","te": "శ్రీ దత్త జయంతి (Sri Datta Jayanti)", "en": "Sri Datta Jayanti — Birth of Sri Dattatreya Swamy", "category": "religious", "desc": "Margashira Pournami birth anniversary of Trimurti Avatara Sri Dattatreya Swamy (Pithapuram & Ganagapur).", "story": ["Incarnation of Brahma, Vishnu & Maheshwara: Born on Margashira Pournami to Sage Atri and Mata Anasuya, Sri Dattatreya is revered as the Adi Guru across Pithapuram, Ganagapur, and Kuravapuram.", "Observances: Devotees recite Sri Guru Charitra, Dattatreya Vajra Kavacham, and perform Paduka Puja."], "teStory": ["శ్రీ దత్త జయంతి: మార్గశిర పౌర్ణమి నాడు అత్రి మహర్షి, అనసూయా దేవిలకు త్రిమూర్తి స్వరూపులుగా శ్రీ దత్తాత్రేయ స్వామి అవతరించిన పవిత్ర దినం."] }};
 
     function getMoonPhaseInfoFromTithi(tithiIdx, elongationDeg = null) {
       const elong = typeof elongationDeg === 'number' ? elongationDeg : ((tithiIdx + 0.5) * 12.0);
@@ -1937,11 +1972,13 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       panel.innerHTML = list.map(item => {
         const meta = FEST_META[item.key] || { te: item.key, en: item.key, category: 'religious' };
         const dtInfo = formatDateWithDay(item.date);
-        const label = currentLang === 'te' ? meta.te : meta.en;
+        const label = pureScriptText(meta.te, meta.hi, meta.en);
+        const fEmoji = meta.emoji || (meta.category === 'national' ? '🇮🇳' : '🪔');
         return `
-          <div onclick="jumpToFestivalDate('${item.date}')" class="cursor-pointer flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 hover:bg-amber-500/15 border border-white/10 text-[11px]">
-            <div class="min-w-0 truncate">
-              <span class="font-bold text-white">${label}</span>
+          <div onclick="jumpToFestivalDate('${item.date}')" class="cursor-pointer flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-white/5 to-orange-500/10 hover:from-amber-500/20 hover:to-orange-500/20 border border-amber-400/20 text-xs">
+            <div class="min-w-0 truncate flex items-center gap-1.5">
+              <span class="text-base shrink-0">${fEmoji}</span>
+              <span class="font-telugu font-bold text-white truncate">${label}</span>
             </div>
             <div class="text-right font-mono shrink-0">
               <span class="text-amber-300 font-bold">${item.date}</span>
@@ -2735,81 +2772,117 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     
     function computeDynamicPeriodPhalalu(rp, rashiIdx, period, dateObj, langKey) {
       const city = cities[selectedCityIndex] || cities[0];
-      const p = getPanchangam(new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0)), city.tz);
-      const jd = getJulianDay(new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0)));
+      const probeUtc = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0));
+      const p = getPanchangam(probeUtc, city.tz);
+      const jd = getJulianDay(probeUtc);
       const ssP = getSuryaSiddhantaPlanets(jd);
-      const jupIdx = Math.floor(ssP.jupLon / 30);
-      const satIdx = Math.floor(ssP.satLon / 30);
 
-      const hMoon = ((p.rashiIdx - rashiIdx + 12) % 12) + 1;
-      const hJup = ((jupIdx - rashiIdx + 12) % 12) + 1;
-      const hSat = ((satIdx - rashiIdx + 12) % 12) + 1;
+      const sunIdx = p.sunRashiIdx;
+      const moonIdx = p.rashiIdx;
+      const marsIdx = Math.floor(ssP.marsLon / 30);
+      const mercIdx = Math.floor(ssP.mercLon / 30);
+      const jupIdx = Math.floor(ssP.jupLon / 30);
+      const venIdx = Math.floor(ssP.venLon / 30);
+      const satIdx = Math.floor(ssP.satLon / 30);
+      const rahuIdx = Math.floor(ssP.rahuLon / 30);
+
+      const hSun  = ((sunIdx - rashiIdx + 12) % 12) + 1;
+      const hMoon = ((moonIdx - rashiIdx + 12) % 12) + 1;
+      const hMars = ((marsIdx - rashiIdx + 12) % 12) + 1;
+      const hMerc = ((mercIdx - rashiIdx + 12) % 12) + 1;
+      const hJup  = ((jupIdx - rashiIdx + 12) % 12) + 1;
+      const hVen  = ((venIdx - rashiIdx + 12) % 12) + 1;
+      const hSat  = ((satIdx - rashiIdx + 12) % 12) + 1;
+      const hRahu = ((rahuIdx - rashiIdx + 12) % 12) + 1;
+
+      // Tara Balam from each Rashi's middle Nakshatra (rashiIdx * 2.25)
+      const rashiBaseNak = Math.floor(rashiIdx * 2.25) % 27;
+      const taraNum = (((p.nakIdx - rashiBaseNak + 27) % 27) % 9) + 1;
+      const taraNamesEn = ['Janma (Self-Focus)','Sampat (Wealth & Gain)','Vipat (Obstacle Alert)','Kshema (Comfort & Well-being)','Pratyak (Review & Patience)','Sadhana (Achievement)','Naidhana (Avoid Risk)','Mitra (Support & Harmony)','Parama Mitra (High Fortune)'];
+      const taraNamesTe = ['జన్మ తార (ఆత్మపరిశీలన)','సంపత్ తార (ధన లాభం)','విపత్ తార (జాగ్రత్త అవసరం)','క్షేమ తార (సౌఖ్యం & శుభం)','ప్రత్యక్ తార (సహనం అవసరం)','సాధన తార (కార్యసిద్ధి)','నైధన తార (అప్రమత్తత)','మిత్ర తార (సహకారం & విజయం)','పరమ మిత్ర తార (అత్యంత శుభం)'];
+      const taraFavorable = [2, 4, 6, 8, 9].includes(taraNum);
 
       const yearNum = dateObj.getFullYear();
       const monthIdx = dateObj.getMonth();
-      const monthNamesEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      const monthNamesTe = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
-      const qNum = Math.floor(monthIdx / 3) + 1;
+      const dayNum = dateObj.getDate();
+      const dow = dateObj.getDay();
+      const dStr = `${yearNum}-${String(monthIdx + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
 
       const moonGood = [1, 3, 6, 7, 10, 11].includes(hMoon);
-      const jupGood = [2, 5, 7, 9, 11].includes(hJup);
-      const satGood = [3, 6, 11].includes(hSat);
+      const jupGood  = [2, 5, 7, 9, 11].includes(hJup);
+      const satGood  = [3, 6, 11].includes(hSat);
+      const venGood  = [1, 2, 3, 4, 5, 8, 9, 11, 12].includes(hVen);
+      const mercGood = [2, 4, 6, 8, 10, 11].includes(hMerc);
+      const marsGood = [3, 6, 11].includes(hMars);
 
-      const baseLine = rp[period]?.[langKey] || rp[period]?.en || '';
+      const isTe = langKey === 'te';
 
       if (period === 'daily') {
-        const dStr = `${yearNum}-${String(monthIdx + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
-        if (langKey === 'te') {
-          const moonMsg = moonGood
-            ? `నేడు (${dStr}) చంద్రుడు ${p.rashi} (మీ నుండి ${hMoon}వ స్థానం)లో ఉండి ${p.tithi}, ${p.nakshatra}తో శుభబలాన్ని ఇస్తున్నాడు.`
-            : `నేడు (${dStr}) చంద్రుడు ${p.rashi} (మీ నుండి ${hMoon}వ స్థానం)లో ఉన్నాడు (${p.tithi}, ${p.nakshatra}); ముఖ్య నిర్ణయాలలో జాగ్రత్త అవసరం.`;
-          return `${moonMsg} ${baseLine}`;
+        const weekdayAdviceEn = [
+          'Sunday Surya energy highlights leadership, seniors, and family honor.',
+          'Monday Chandra flow emphasizes domestic peace, hydration, and emotional balance.',
+          'Tuesday Kuja vigor favors decisive action while avoiding heated debates.',
+          'Wednesday Budha clarity boosts documentation, financial review, and communication.',
+          'Thursday Guru grace supports elders, learning, dharma, and wise counsel.',
+          'Friday Shukra harmony favors relationships, creative work, and household comforts.',
+          'Saturday Shani discipline rewards patience, pending tasks, and service.'
+        ][dow];
+        const weekdayAdviceTe = [
+          'ఆదివారం సూర్య బలం వల్ల పెద్దల సహకారం, వృత్తిలో గుర్తింపు లభిస్తాయి.',
+          'సోమవారం చంద్ర ప్రభావం వల్ల కుటుంబ శాంతి, ప్రశాంత ఆలోచనలు కలుగుతాయి.',
+          'మంగళవారం కుజ శక్తి వల్ల పనులలో వేగం ఉంటుంది; కోపం, తొందరపాటు తగ్గించుకోవాలి.',
+          'బుధవారం బుధ బలం వల్ల ఆర్థిక లెక్కలు, చదువు, కమ్యూనికేషన్ పనులు విజయవంతమవుతాయి.',
+          'గురువారం బృహస్పతి అనుగ్రహంతో దైవ చింతన, పెద్దల ఆశీస్సులు, శుభ నిర్ణయాలు ఫలిస్తాయి.',
+          'శుక్రవారం శుక్ర బలం వల్ల కుటుంబ సౌఖ్యం, కళాత్మక పనులు, ఆర్థిక సంతృప్తి ఉంటాయి.',
+          'శనివారం శని ప్రభావం వల్ల ఓర్పు, క్రమశిక్షణతో పెండింగ్ పనులు పూర్తి చేస్తారు.'
+        ][dow];
+
+        if (isTe) {
+          const moonLine = moonGood
+            ? `నేడు (${dStr}) చంద్రుడు మీ రాశి నుండి ${hMoon}వ స్థానమైన ${p.rashi}లో సంచరిస్తూ శుభబలాన్ని ఇస్తున్నాడు.`
+            : hMoon === 8
+              ? `నేడు (${dStr}) అష్టమ చంద్రుడు (${p.rashi} - 8వ స్థానం) మరియు ${p.tithi} కారణంగా కొత్త పెట్టుబడులు, ప్రయాణాలలో జాగ్రత్త అవసరం.`
+              : `నేడు (${dStr}) చంద్రుడు మీ రాశి నుండి ${hMoon}వ స్థానమైన ${p.rashi}లో (${p.tithi}) సంచరిస్తున్నాడు.`;
+          const taraLine = `నక్షత్ర బలం: ${p.nakshatra} మీకు ${taraNamesTe[taraNum - 1]} (${taraFavorable ? 'అనుకూల తారాబలం' : 'మధ్యమ తారాబలం'}).`;
+          const grahaLine = `గోచార ప్రభావం: బుధుడు ${hMerc}వ స్థానం (${mercGood ? 'వాక్ & వృత్తి లాభం' : 'జాగ్రత్తగా వ్యవహరించాలి'}), శుక్రుడు ${hVen}వ స్థానం (${venGood ? 'కుటుంబ సుఖం' : 'ఖర్చుల నియంత్రణ'}), కుజుడు ${hMars}వ స్థానం (${marsGood ? 'కార్యజయం' : 'సహనం అవసరం'}). ${weekdayAdviceTe}`;
+          return `${moonLine} ${taraLine} ${grahaLine}`;
         }
-        if (false) {
-          const moonMsg = moonGood
-            ? `आज (${dStr}) चंद्रमा ${p.rashi} (आपसे ${hMoon}वें भाव) में है और ${p.tithi}, ${p.nakshatra} के साथ अनुकूल फल दे रहा है।`
-            : `आज (${dStr}) चंद्रमा ${p.rashi} (आपसे ${hMoon}वें भाव) में है (${p.tithi}, ${p.nakshatra}); महत्वपूर्ण कार्यों में धैर्य रखें।`;
-          return `${moonMsg} ${baseLine}`;
-        }
-        const moonMsg = moonGood
-          ? `On ${dStr}, Moon transits ${p.rashi} (House ${hMoon} from your Rashi) with ${p.tithi} & ${p.nakshatra}, supporting clear execution.`
-          : `On ${dStr}, Moon transits ${p.rashi} (House ${hMoon} from your Rashi) with ${p.tithi} & ${p.nakshatra}; pace major commitments carefully.`;
-        return `${moonMsg} ${baseLine}`;
+
+        const moonLine = moonGood
+          ? `On ${dStr}, Chandra transits ${p.rashi} (House ${hMoon} from your Rashi) on ${p.tithi}, giving strong mental clarity and momentum.`
+          : hMoon === 8
+            ? `On ${dStr}, Ashtama Chandra in ${p.rashi} (House 8) with ${p.tithi} advises avoiding impulsive financial risks or arguments.`
+            : `On ${dStr}, Chandra moves through ${p.rashi} (House ${hMoon} from your Rashi) on ${p.tithi}, calling for steady pacing.`;
+        const taraLine = `Nakshatra Tara Balam: ${p.nakshatra} forms ${taraNamesEn[taraNum - 1]} (${taraFavorable ? 'Favorable Star' : 'Moderate Star'}).`;
+        const grahaLine = `Daily Gochara: Budha in H${hMerc} (${mercGood ? 'sharp communication & work gains' : 'double-check details'}), Shukra in H${hVen} (${venGood ? 'domestic harmony' : 'mindful spending'}), Kuja in H${hMars} (${marsGood ? 'high execution energy' : 'avoid haste'}). ${weekdayAdviceEn}`;
+        return `${moonLine} ${taraLine} ${grahaLine}`;
       }
 
       if (period === 'monthly') {
-        const mName = langKey === 'te' ? `${monthNamesTe[monthIdx]} ${yearNum}` : `${monthNamesEn[monthIdx]} ${yearNum}`;
-        if (langKey === 'te') {
-          return `${mName} (${p.teluguMonth}, ${p.ayana}): గురువు ${hJup}వ స్థానంలో (${jupGood ? 'అనుకూల గోచారం' : 'నిలకడైన కృషి'}) మరియు శని ${hSat}వ స్థానంలో ఉన్నారు. ${baseLine}`;
+        const monthNamesEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        const monthNamesTe = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+        if (isTe) {
+          return `${monthNamesTe[monthIdx]} ${yearNum} (${p.teluguMonth} • ${p.ayana}): రవి ${hSun}వ స్థానంలో, గురువు ${hJup}వ స్థానంలో (${jupGood ? 'ధన & వృత్తి వృద్ధి' : 'నిలకడైన కృషి'}), శని ${hSat}వ స్థానంలో (${satGood ? 'స్థిర విజయం' : 'క్రమశిక్షణ అవసరం'}) సంచరిస్తున్నారు. ఈ నెలలో ముఖ్య ఒప్పందాలు, కుటుంబ కార్యక్రమాలను శుభ ముహూర్తాలలో నిర్వహించండి.`;
         }
-        if (false) {
-          return `${mName} (${p.teluguMonth}): बृहस्पति ${hJup}वें भाव (${jupGood ? 'अनुकूल गोचर' : 'संतुलित प्रयास'}) और शनि ${hSat}वें भाव में स्थित हैं। ${baseLine}`;
-        }
-        return `${mName} (${p.teluguMonth} • ${p.ayana}): Jupiter in House ${hJup} (${jupGood ? 'supportive transit' : 'steady effort'}) and Saturn in House ${hSat} shape this month. ${baseLine}`;
+        return `${monthNamesEn[monthIdx]} ${yearNum} (${p.teluguMonth} • ${p.ayana}): Surya in H${hSun}, Guru in H${hJup} (${jupGood ? 'career & financial expansion' : 'steady consolidation'}), and Shani in H${hSat} (${satGood ? 'enduring gains' : 'structured effort'}) govern this month's outcomes.`;
       }
 
       if (period === 'quarterly') {
-        if (langKey === 'te') {
-          return `${yearNum} Q${qNum} త్రైమాసికం (${p.ayana}): గురు-శని సంచారాల (H${hJup} / H${hSat}) ఆధారంగా క్రమబద్ధమైన ప్రణాళికలు, నైపుణ్య వృద్ధి మరియు కుటుంబ సంక్షేమంపై దృష్టి పెట్టండి. ${baseLine}`;
+        const qNum = Math.floor(monthIdx / 3) + 1;
+        if (isTe) {
+          return `${yearNum} Q${qNum} త్రైమాసిక ఫలితాలు (${p.ayana}): గురువు ${hJup}వ స్థానం, శని ${hSat}వ స్థానం మరియు రాహువు ${hRahu}వ స్థాన సంచారాల వల్ల నూతన నైపుణ్యాలు, ఆర్థిక పొదుపు మరియు కుటుంబ బాధ్యతలలో స్పష్టమైన పురోగతి ఉంటుంది.`;
         }
-        if (false) {
-          return `${yearNum} Q${qNum} तिमाही (${p.ayana}): गुरु-शनि गोचर (H${hJup} / H${hSat}) के अनुसार सुनियोजित योजना, कौशल विकास व पारिवारिक संतुलन बनाए रखें। ${baseLine}`;
-        }
-        return `${yearNum} Q${qNum} Quarter (${p.ayana}): With Jupiter in H${hJup} and Saturn in H${hSat}, focus on structured milestones, skill growth, and household balance. ${baseLine}`;
+        return `${yearNum} Q${qNum} Quarter (${p.ayana}): Transits of Guru (H${hJup}), Shani (H${hSat}), and Rahu (H${hRahu}) shape this 3-month window—prioritize skill upgrades, disciplined savings, and timely family milestones.`;
       }
 
-      // yearly
+      // Yearly
       const samvatsaraIdx = (((yearNum - 1987) % 60) + 60) % 60;
       const samvatsarasEn = ['Prabhava','Vibhava','Shukla','Pramoduta','Prajothpatti','Angirasa','Shrimukha','Bhava','Yuva','Dhata','Ishvara','Bahudhanya','Pramathi','Vikrama','Vrisha','Chitrabhanu','Subhanu','Tarana','Parthiva','Vyaya','Sarvajit','Sarvadhari','Virodhi','Vikriti','Khara','Nandana','Vijaya','Jaya','Manmatha','Durmukhi','Hemalambi','Vilambi','Vikari','Sharvari','Plava','Shubhakrit','Shobhakrit','Krodhi','Vishvavasu','Parabhava','Plavanga','Kilaka','Saumya','Sadharana','Virodhikrit','Paridhavi','Pramadi','Ananda','Rakshasa','Nala','Pingala','Kalayukti','Siddharthi','Raudra','Durmati','Dundubhi','Rudhirodgari','Raktakshi','Krodhana','Akshaya'];
       const samvatsarasTe = ['ప్రభవ','విభవ','శుక్ల','ప్రమోదూత','ప్రజోత్పత్తి','అంగీరస','శ్రీముఖ','భావ','యువ','ధాత','ఈశ్వర','బహుధాన్య','ప్రమాది','విక్రమ','వృష','చిత్రభాను','సుభాను','తారణ','పార్థివ','వ్యయ','సర్వజిత్తు','సర్వధారి','విరోధి','వికృతి','ఖర','నందన','విజయ','జయ','మన్మథ','దుర్ముఖి','హేవిళంబి','విళంబి','వికారి','శార్వరి','ప్లవ','శుభకృతు','శోభకృతు','క్రోధి','విశ్వావసు','పరాభవ','ప్లవంగ','కీలక','సౌమ్య','సాధారణ','విరోధికృతు','పరీధావి','ప్రమాది','ఆనంద','రాక్షస','నళ','పింగళ','కాళయుక్తి','సిద్ధార్థి','రౌద్ర','దుర్మతి','దుందుభి','రుధిరోద్గారి','రక్తాక్షి','క్రోధన','అక్షయ'];
-      const samName = langKey === 'te' ? `శ్రీ ${samvatsarasTe[samvatsaraIdx]} నామ సంవత్సరం` : `Sri ${samvatsarasEn[samvatsaraIdx]} Samvatsaram`;
-      if (langKey === 'te') {
-        return `${yearNum} (${samName}): బృహస్పతి ${hJup}వ స్థానంలో మరియు శని ${hSat}వ స్థానంలో సంచరిస్తూ ఈ సంవత్సర ఫలితాలను ప్రభావితం చేస్తారు. ${baseLine}`;
+      if (isTe) {
+        return `${yearNum} శ్రీ ${samvatsarasTe[samvatsaraIdx]} నామ సంవత్సరం: బృహస్పతి ${hJup}వ స్థానంలో (${jupGood ? 'అనుకూల గురు బలం' : 'గురు ఆరాధన శుభం'}), శని ${hSat}వ స్థానంలో మరియు రాహువు ${hRahu}వ స్థానంలో సంచరిస్తున్నారు. ఈ ఏడాది వృత్తి, ఆర్థిక స్థిరత్వం మరియు తీర్థయాత్రలకు అనుకూల ఫలితాలు లభిస్తాయి.`;
       }
-      if (false) {
-        return `${yearNum} (${samName}): गुरु ${hJup}वें भाव और शनि ${hSat}वें भाव में रहकर इस वर्ष के प्रमुख परिणाम निर्धारित करेंगे। ${baseLine}`;
-      }
-      return `${yearNum} (${samName}): Jupiter in H${hJup} and Saturn in H${hSat} govern this year's arc. ${baseLine}`;
+      return `${yearNum} Sri ${samvatsarasEn[samvatsaraIdx]} Nama Samvatsaram: Guru in H${hJup} (${jupGood ? 'highly supportive transit' : 'steady spiritual growth'}), Shani in H${hSat}, and Rahu in H${hRahu} define your annual arc across career, finances, and family.`;
     }
 
     window.renderRashiPhalalu = () => {
@@ -5005,26 +5078,31 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
 
       const localCityTemples = filtered.filter(t => t.distKm <= 35);
-      const localSectionBanner = localCityTemples.length ? `
-        <div class="glass gold-border rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
+      const localSectionBanner = `
+        <div class="glass gold-border rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">📍 ${currentLang === 'te' ? 'స్థానిక ఆలయాలు' : 'LOCAL CITY & NEIGHBORHOOD TEMPLES'} (≤ 35 km)</span>
+              <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">📍 ${currentLang === 'te' ? 'స్థానిక నగర & పరిసర ఆలయాలు' : 'ALL LOCAL CITY & NEIGHBORHOOD TEMPLES'} (≤ 35 km)</span>
               <h3 class="text-sm font-bold text-white">${currentLang === 'te' ? `${localizePlaceName(userOrigin.name)} పరిసర ఆలయాలు` : `Temples in & around ${userOrigin.name}`} (${localCityTemples.length})</h3>
             </div>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Local + Tier 3</span>
+            <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/40">
+              🔄 Load More Local Shrines
+            </button>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${localCityTemples.slice(0, 12).map(lt => `
-              <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left px-2.5 py-1 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 text-[11px] text-amber-200">
-                🛕 ${lt.name} <span class="text-slate-400 font-mono text-[10px]">(${lt.distKm} km)</span>
-              </button>
-            `).join('')}
-          </div>
+          ${localCityTemples.length ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-64 overflow-y-auto pr-1">
+              ${localCityTemples.map(lt => `
+                <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+                  <span class="truncate">🛕 ${lt.name}</span>
+                  <span class="text-slate-400 font-mono text-[10px] shrink-0">${lt.distKm} km</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `<div class="text-xs text-slate-300">Fetching neighborhood temples within 35 km of ${userOrigin.name}...</div>`}
         </div>
-      ` : '';
+      `;
 
-      const visible = filtered.slice(0, 90);
+      const visible = filtered.slice(0, Math.max(120, localCityTemples.length + 60));
       container.innerHTML = localSectionBanner + visible.map(t => {
         const loc = getLocalizedTemple(t);
         const trains = getTrainsForTemple(t, termVal);
@@ -5673,7 +5751,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   </span>
                   <span class="text-[11px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
                 </div>
-                <div class="text-sm font-bold text-white mt-1">${pureScriptText(f.te, f.hi, f.en)}</div>
+                <div class="text-sm font-telugu font-bold text-amber-100 leading-snug mt-1">${f.emoji || "🪔"} ${pureScriptText(f.te, f.hi, f.en)}</div>
                 ${currentLang === 'en' ? `<div class="text-xs text-slate-400">${f.te}</div>` : ''}
               </div>
               <div class="text-right shrink-0">
@@ -6180,7 +6258,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     // --- HIGH-RES WELCOME SPLASH + SW UPDATE TOAST ---
         window.dismissWelcomeSplash = () => {
       const sp = document.getElementById('ptWelcomeSplash');
-      try { localStorage.setItem('pt_welcome_seen_v69', '1'); } catch (e) {}
+      try { localStorage.setItem('pt_welcome_seen_v70', '1'); } catch (e) {}
       if (!sp) return;
       sp.style.opacity = '0';
       sp.style.pointerEvents = 'none';
@@ -6193,7 +6271,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!sp) return;
       let alreadySeen = false;
       try {
-        alreadySeen = localStorage.getItem('pt_welcome_seen_v69') === '1';
+        alreadySeen = localStorage.getItem('pt_welcome_seen_v70') === '1';
       } catch (e) {}
       if (alreadySeen) {
         sp.style.display = 'none';
@@ -6486,182 +6564,568 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     setTimeout(() => {
-      try { window.selectStotram(_activeStotramKey); } catch (e) {}
+      
       try { renderSmartGpsAlerts(); } catch (e) {}
       try { renderMoonPhaseWidget(); } catch (e) {}
     }, 120);
 
 
-    const COMPLETE_MANTRAS_DATA = {
-      suprabhatam: {
-        titleEn: 'Sri Venkatesa Suprabhatam (Complete Morning Awakening)',
-        titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (సంపూర్ణ స్తోత్రం)',
-        langCode: 'te-IN',
-        verses: [
-          '1. కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||',
-          '2. మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||',
-          '3. తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||',
-          '4. ఓం శ్రీ వేంకటేశాయ నమో నమః — ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||',
-          '5. ప్రియాం వినాయకాం దేవీం విష్ణువక్షః స్థలాలయామ్ | శ్రీవేంకటేశ దయితాం ప్రపద్యే శరణం శుభామ్ ||'
+    const DEITY_MANTRAS_LIBRARY = [
+      {
+        id: 'venkateswara',
+        nameEn: 'Sri Venkateswara & Vishnu',
+        nameTe: 'శ్రీ వేంకటేశ్వర & మహావిష్ణువు',
+        emoji: '🪷',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Sri Venkatesa Suprabhatam (Complete Morning Slokas)',
+            titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (సంపూర్ణ శ్లోకాలు)',
+            langCode: 'te-IN',
+            lines: [
+              'కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||',
+              'ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||',
+              'మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||',
+              'తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||',
+              'శ్రీశేషశైల సుప్రతిష్ఠిత మహాత్మనే నమో నమః ||'
+            ]
+          },
+          {
+            cat: 'SLOKA',
+            titleEn: 'Sri Vishnu Sahasranamam (Dhyanam & Phalashruti)',
+            titleTe: 'శ్రీ విష్ణు సహస్రనామ స్తోత్రం',
+            langCode: 'te-IN',
+            lines: [
+              'శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ||',
+              'శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||',
+              'విశ్వం విష్ణుర్వషట్కారో భూతభవ్యభవత్ప్రభుః | భూతకృద్భూతభృద్భావో భూతాత్మా భూతభావనః ||',
+              'యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః | తత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ||'
+            ]
+          },
+          {
+            cat: 'POEM',
+            titleEn: 'Annamacharya Keertana — Brahma Kadigina Padamu',
+            titleTe: 'అన్నమాచార్య కీర్తన — బ్రహ్మ కడిగిన పాదము',
+            langCode: 'te-IN',
+            lines: [
+              'బ్రహ్మ కడిగిన పాదము బ్రహ్మము తానె నీ పాదము ||',
+              'చెలగి వసుధ గొలిచిన నీ పాదము బలి తల మోపిన పాదము | తలకగ గగనము తన్నిన పాదము బలరిపు గాచిన పాదము ||',
+              'కడుపున లోకము గన్న నీ పాదము అడుగన మడుగులైన పాదము | కడలేని వేదము గలిగిన పాదము తడవుగ తిరువేంకటగిరి పాదము ||'
+            ]
+          },
+          {
+            cat: 'HUMMING',
+            titleEn: 'Om Namo Narayanaya & Om Namo Venkatesaya (Dhyana Humming)',
+            titleTe: 'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ (ధ్యాన నాదం)',
+            langCode: 'te-IN',
+            lines: [
+              'ఓం నమో నారాయణాయ... ఓం నమో నారాయణాయ... ఓం నమో నారాయణాయ...',
+              'ఓం నమో వేంకటేశాయ... ఓం నమో వేంకటేశాయ... ఓం నమో వేంకటేశాయ...',
+              'హరే రామ హరే రామ రామ రామ హరే హరే | హరే కృష్ణ హరే కృష్ణ కృష్ణ కృష్ణ హరే హరే ||'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Sri Venkateswara Mangala Harathi',
+            titleTe: 'శ్రీ వేంకటేశ్వర మంగళ హారతి',
+            langCode: 'te-IN',
+            lines: [
+              'జయ మంగళం నిత్య శుభ మంగళం ||',
+              'శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే | మంగళం దేవదేవాయ శ్రీమతే మంగళం నిధిః ||',
+              'మంగళం కోసలేంద్రాయ మహనీయ గుణాబ్ధయే | చక్రవర్తి తనూజాయ సార్వభౌమాయ మంగళం ||'
+            ]
+          }
         ]
       },
-      sahasranamam: {
-        titleEn: 'Sri Vishnu Sahasranamam (Complete Dhyanam & Phala Shruti)',
-        titleTe: 'శ్రీ విష్ణు సహస్రనామ స్తోత్రం (ధ్యానం & ఫలశ్రుతి)',
-        langCode: 'te-IN',
-        verses: [
-          'ధ్యానం 1: శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ||',
-          'ధ్యానం 2: శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||',
-          'సహస్రనామ బీజం: ఓం నమో భగవతే వాసుదేవాయ | విశ్వం విష్ణుర్వషట్కారో భూతభవ్యభవత్ప్రభుః | భూతకృద్భూతభృద్భావో భూతాత్మా భూతభావనః ||',
-          'ఫలశ్రుతి: ఇతీదం కీర్తనీయస్య కేశవస్య మహాత్మనః | నామ్నాం సహస్రం దివ్యానాం అశేషేణ ప్రకీర్తితమ్ ||',
-          'యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః | తత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ||'
+      {
+        id: 'shiva',
+        nameEn: 'Lord Shiva (Parameshwara)',
+        nameTe: 'పరమశివుడు (మహాదేవుడు)',
+        emoji: '🔱',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Sri Lingashtakam (Complete 8 Stanzas + Phalashruti)',
+            titleTe: 'శ్రీ లింగాష్టకం (సంపూర్ణ అష్టకం)',
+            langCode: 'te-IN',
+            lines: [
+              '1. బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              '2. దేవముని ప్రవరార్చిత లింగం కామదహం కరుణాకర లింగమ్ | రావణ దర్ప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              '3. సర్వసుగంధ సులేపిత లింగం బుద్ధివివర్ధన కారణ లింగమ్ | సిద్ధసురాసుర వందిత లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              '4. కనక మహామణి భూషిత లింగం ఫణిపతి వేష్టిత శోభిత లింగమ్ | దక్షసుయజ్ఞ వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              '5. కుంకుమ చందన లేపిత లింగం పంకజహార సుశోభిత లింగమ్ | సంచిత పాప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              '6. దేవగణార్చిత సేవిత లింగం భావైర్భక్తిభిరేవ చ లింగమ్ | దినకరకోటి ప్రభాకర లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              '7. అష్టదళోపరి వేష్టిత లింగం సర్వసముద్భవ కారణ లింగమ్ | అష్టదరిద్ర వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              '8. సురగురు సురవర పూజిత లింగం సురవన పుష్ప సదార్చిత లింగమ్ | పరాత్పరం పరమాత్మక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+              'లింగాష్టకమిదం పుణ్యం యః పఠేత్ శివసన్నిధౌ | శివలోకమవాప్నోతి శివేన సహ మోదతే ||'
+            ]
+          },
+          {
+            cat: 'SLOKA',
+            titleEn: 'Bilvashtakam & Maha Mrityunjaya Mantra',
+            titleTe: 'బిల్వాష్టకం & మహా మృత్యుంజయ మంత్రం',
+            langCode: 'te-IN',
+            lines: [
+              'త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారం ఏకబిల్వం శివార్పణమ్ ||',
+              'ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||'
+            ]
+          },
+          {
+            cat: 'POEM',
+            titleEn: 'Shiva Panchakshara Stotram (Nagendra Haraya)',
+            titleTe: 'శివ పంచాక్షర స్తోత్రం (నాగేంద్ర హారాయ)',
+            langCode: 'te-IN',
+            lines: [
+              'నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ | నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై న కారాయ నమః శివాయ ||',
+              'మందాకినీ సలిల చందన చర్చితాయ నందీశ్వర ప్రమథనాథ మహేశ్వరాయ | మందార పుష్ప బహుపుష్ప సుపూజితాయ తస్మై మ కారాయ నమః శివాయ ||',
+              'శివాయ గౌరీ వదనాబ్జ బృంద సూర్యాయ దక్షాధ్వర నాశకాయ | శ్రీనీలకంఠాయ వృషధ్వజాయ తస్మై శి కారాయ నమః శివాయ ||'
+            ]
+          },
+          {
+            cat: 'HUMMING',
+            titleEn: 'Om Namah Shivaya — Panchakshari Nada Humming',
+            titleTe: 'ఓం నమః శివాయ — పంచాక్షరీ నాద ధ్యానం',
+            langCode: 'te-IN',
+            lines: [
+              'ఓం నమః శివాయ... ఓం నమః శివాయ... హర హర మహాదేవ శంభో శంకర...',
+              'శివోహం శివోహం చిదానంద రూపః శివోహం శివోహమ్...'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Karpoora Gauram & Shiva Mangala Harathi',
+            titleTe: 'కర్పూర గౌరం & శివ మంగళ హారతి',
+            langCode: 'te-IN',
+            lines: [
+              'కర్పూర గౌరం కరుణావతారం సంసార సారం భుజగేంద్ర హారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీ సహితం నమామి ||',
+              'జయ మంగళం నిత్య శుభ మంగళం — పార్వతీ పరమేశ్వరులకు దివ్య మంగళ హారతి ||'
+            ]
+          }
         ]
       },
-      lingashtakam: {
-        titleEn: 'Sri Lingashtakam (Complete 8 Stanzas + Phalashruti)',
-        titleTe: 'శ్రీ లింగాష్టకం (సంపూర్ణ అష్టకం & ఫలశ్రుతి)',
-        langCode: 'te-IN',
-        verses: [
-          '1. బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          '2. దేవముని ప్రవరార్చిత లింగం కామదహం కరుణాకర లింగమ్ | రావణ దర్ప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          '3. సర్వసుగంధ సులేపిత లింగం బుద్ధివివర్ధన కారణ లింగమ్ | సిద్ధసురాసుర వందిత లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          '4. కనక మహామణి భూషిత లింగం ఫణిపతి వేష్టిత శోభిత లింగమ్ | దక్షసుయజ్ఞ వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          '5. కుంకుమ చందన లేపిత లింగం పంకజహార సుశోభిత లింగమ్ | సంచిత పాప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          '6. దేవగణార్చిత సేవిత లింగం భావైర్భక్తిభిరేవ చ లింగమ్ | దినకరకోటి ప్రభాకర లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          '7. అష్టదళోపరి వేష్టిత లింగం సర్వసముద్భవ కారణ లింగమ్ | అష్టదరిద్ర వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          '8. సురగురు సురవర పూజిత లింగం సురవన పుష్ప సదార్చిత లింగమ్ | పరాత్పరం పరమాత్మక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-          'ఫలశ్రుతి: లింగాష్టకమిదం పుణ్యం యః పఠేత్ శివసన్నిధౌ | శివలోకమవాప్నోతి శివేన సహ మోదతే ||'
+      {
+        id: 'hanuman',
+        nameEn: 'Sri Anjaneya (Hanuman)',
+        nameTe: 'శ్రీ ఆంజనేయ స్వామి',
+        emoji: '🐒',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Sri Hanuman Chalisa (Complete Doha & 40 Chaupais)',
+            titleTe: 'శ్రీ హనుమాన్ చాలీసా (సంపూర్ణ పారాయణం)',
+            langCode: 'hi-IN',
+            lines: [
+              'దోహా: శ్రీగురు చరణ సరోజ రజ నిజమన ముకుర సుధారి | బరనఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||',
+              'బుద్ధిహీన తను జానికే సుమిరౌ పవన-కుమార్ | బల బుద్ధి బిద్యా దేహు మోహి హరహు కలేశ బికార్ ||',
+              'జయ హనుమాన జ్ఞాన గున సాగర | జయ కపీస తిహు లోక ఉజాగర || రామదూత అతులిత బల ధామా | అంజని-పుత్ర పవనసుత నామా ||',
+              'మహాబీర బిక్రమ బజరంగీ | కుమతి నివార సుమతి కే సంగీ || కంచన బరన బిరాజ సుబేసా | కానన కుండల కుంచిత కేసా ||',
+              'హాథ బజ్ర ఔ ధ్వజా బిరాజై | కాంధే మూంజ జనేఊ సాజై || శంకర సువన కేసరీ నందన | తేజ ప్రతాప మహా జగ బందన ||',
+              'సంకట కటే మిటే సబ పీరా | జో సుమిరై హనుమత బలబీరా || జై జై జై హనుమాన గోసాఈం | కృపా కరహు గురుదేవ కీ నాఈం ||'
+            ]
+          },
+          {
+            cat: 'SLOKA',
+            titleEn: 'Hanuman Dhyana Slokam & Anjaneya Dandakam Excerpt',
+            titleTe: 'ఆంజనేయ ధ్యాన శ్లోకం & దండకం',
+            langCode: 'te-IN',
+            lines: [
+              'మనోజవం మారుత తుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ | వాతాత్మజం వానరయూథ ముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ||',
+              'బుద్ధిర్బలం యశో ధైర్యం నిర్భయత్వమరోగతా | అజాడ్యం వాక్పటుత్వం చ హనుమత్స్మరణాద్భవేత్ ||',
+              'శ్రీ ఆంజనేయం ప్రసన్నాంజనేయం ప్రభాదివ్యకాయం ప్రకీర్తి ప్రదాయమ్...'
+            ]
+          },
+          {
+            cat: 'HUMMING',
+            titleEn: 'Sri Ram Jai Ram Jai Jai Ram — Hanuman Bhakti Humming',
+            titleTe: 'శ్రీరామ జయరామ జయజయ రామ — హనుమద్భక్తి నాదం',
+            langCode: 'te-IN',
+            lines: [
+              'శ్రీరామ జయరామ జయజయ రామ... శ్రీరామ జయరామ జయజయ రామ...',
+              'ఓం హం హనుమతే రుద్రాత్మకాయ హుం ఫట్ స్వాహా...'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Sri Anjaneya Mangala Harathi',
+            titleTe: 'శ్రీ ఆంజనేయ స్వామి మంగళ హారతి',
+            langCode: 'te-IN',
+            lines: [
+              'జయ మంగళం నిత్య శుభ మంగళం — అంజనా సుతునకు ఆనంద మంగళం ||',
+              'శ్రీరామ బంటుకు దివ్య మంగళ హారతి పట్టండి ||'
+            ]
+          }
         ]
       },
-      chalisa: {
-        titleEn: 'Sri Hanuman Chalisa (Complete Doha, 40 Chaupais & Closing Doha)',
-        titleTe: 'శ్రీ హనుమాన్ చాలీసా (సంపూర్ణ దోహా & చౌపాయిలు)',
-        langCode: 'hi-IN',
-        verses: [
-          'దోహా: శ్రీగురు చరణ సరోజ రజ నిజమన ముకుర సుధారి | బరనఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||',
-          '1–10: బుద్ధిహీన తను జానికే సుమిరౌ పవన-కుమార్ | బల బుద్ధి బిద్యా దేహు మోహి హరహు కలేశ బికార్ || జయ హనుమాన జ్ఞాన గున సాగర | జయ కపీస తిహు లోక ఉజాగర || రామదూత అతులిత బల ధామా | అంజని-పుత్ర పవనసుత నామా || మహాబీర బిక్రమ బజరంగీ | కుమతి నివార సుమతి కే సంగీ || కంచన బరన బిరాజ సుబేసా | కానన కుండల కుంచిత కేసా ||',
-          '11–20: హాథ బజ్ర ఔ ధ్వజా బిరాజై | కాంధే మూంజ జనేఊ సాజై || శంకర సువన కేసరీ నందన | తేజ ప్రతాప మహా జగ బందన || బిద్యావాన గునీ అతి చాతుర | రాము కాజ కరిబే కో ఆతుర || ప్రభు చరిత్ర సునిబే కో రసియా | రాములఖన సీతా మన బసియా || సూక్ష్మ రూప ధరి సియహి దిఖావా | బికట రూప ధరి లంక జరావా ||',
-          '21–30: భీమ రూప ధరి అసుర సంహారే | రామచంద్ర కే కాజ సంవారే || లాయ సజీవన లఖన జియాయే | శ్రీరఘుబీర హరషి ఉర లాయే || రఘుపతి కీన్హీ బహుత బడాయి | తుమ మమ ప్రియ భరతహి సమ భాఈ || సహస బదన తుమ్హరో జస గావహి | అస కహి శ్రీపతి కంఠ లగావహి || సనకాదిక బ్రహ్మాది మునీసా | నారద సారద సహిత అహీసా ||',
-          '31–40: జమ కుబేర దిగపాల జహాం తే | కబి కోబిద కహి సకే కహాం తే || తుమ ఉపకార సుగ్రీవహి కీన్హా | రాము మిలాయ రాజపద దీన్హా || తుమ్హరో మంత్ర బిభీషన మానా | లంకేశ్వర భఏ సబ జగ జానా || జుగ సహస్ర జోజన పర భానూ | లీల్యో తాహి మధుర ఫల జానూ || ప్రభు ముద్రికా మేలి ముఖ మాహీ | జలధి లాంఘి గయే అచరజ నాహీ || దుర్గమ కాజ జగత కే జేతే | సుగమ అనుగ్రహ తుమ్హరే తేతే || రాము దుఆరే తుమ రఖవారే | హోత న ఆజ్ఞా బిను పైసారే || సబ సుఖ లహై తుమ్హారీ సరనా | తుమ రచ్చక కాహూ కో డర నా || ఆపన తేజ సమ్హారో ఆపై | తీనోం లోక హాంక తే కాంపై || భూత పిసాచ నికట నహిం ఆవై | మహాబీర జబ నామ సునావై ||',
-          'అంతిమ దోహా: నాసై రోగ హరై సబ పీరా | జపత నిరంతర హనుమత బీరా || సంకట తే హనుమాన ఛుడావై | మన క్రమ బచన్ ధ్యాన జో లావై || సబ పర రాము తపస్వీ రాజా | తిన కే కాజ సకల తుమ సాజా ||'
+      {
+        id: 'devi',
+        nameEn: 'Goddess Durga, Lakshmi & Saraswati',
+        nameTe: 'శ్రీ దుర్గా, మహాలక్ష్మి & సరస్వతీ దేవి',
+        emoji: '🌺',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Mahishasura Mardini Stotram (Aigiri Nandini)',
+            titleTe: 'మహిషాసుర మర్దిని స్తోత్రం (అయిగిరి నందిని)',
+            langCode: 'te-IN',
+            lines: [
+              'అయిగిరి నందిని నందిత మేదిని విశ్వవినోదిని నందనుతే | గిరివర వింధ్య శిరోధి నివాసిని విష్ణువిలాసిని జిష్ణునుతే ||',
+              'భగవతి హే శితికంఠ కుటుంబిని భూరికుటుంబిని భూరికృతే | జయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ||',
+              'సర్వమంగళ మాంగల్యే శివే సర్వార్థ సాధికే | శరణ్యే త్ర్యంబకే గౌరీ నారాయణి నమోస్తుతే ||'
+            ]
+          },
+          {
+            cat: 'SLOKA',
+            titleEn: 'Sri Mahalakshmi Ashtakam & Saraswati Vandana',
+            titleTe: 'శ్రీ మహాలక్ష్మి అష్టకం & సరస్వతీ వందనం',
+            langCode: 'te-IN',
+            lines: [
+              'నమస్తేస్తు మహామాయే శ్రీపీఠే సురపూజితే | శంఖచక్ర గదాహస్తే మహాలక్ష్మి నమోస్తుతే ||',
+              'యా కుందేందు తుషారహార ధవళా యా శుభ్రవస్త్రావృతా | యా వీణావరదండ మండితకరా యా శ్వేతపద్మాసనా ||'
+            ]
+          },
+          {
+            cat: 'POEM',
+            titleEn: 'Telugu Bathukamma & Kanakadurga Bhakthi Geetam',
+            titleTe: 'శ్రీ కనకదుర్గమ్మ & బతుకమ్మ భక్తి గీతం',
+            langCode: 'te-IN',
+            lines: [
+              'ఇంద్రకీలాద్రిపై వెలసిన తల్లి కనకదుర్గమ్మా | మమ్ము కరుణించి కాపాడు తల్లీ బంగారు దుర్గమ్మా ||',
+              'శ్రీ గౌరీ దేవి నీకు శరణు శరణమ్మా — బతుకమ్మ బతుకమ్మా ఉయ్యాలో ||'
+            ]
+          },
+          {
+            cat: 'HUMMING',
+            titleEn: 'Om Aim Hreem Kleem Chamundayai Viche — Devi Dhyanam',
+            titleTe: 'ఓం ఐం హ్రీం క్లీం చాముండాయై విచ్చే — దేవీ ధ్యాన నాదం',
+            langCode: 'te-IN',
+            lines: [
+              'ఓం ఐం హ్రీం క్లీం చాముండాయై విచ్చే... ఓం శ్రీ మాత్రే నమః...',
+              'శ్రీ లలితాంబికాయై నమో నమః...'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Amma Mangala Harathi (Durga / Lakshmi / Santoshi Mata)',
+            titleTe: 'అమ్మవారి దివ్య మంగళ హారతి',
+            langCode: 'te-IN',
+            lines: [
+              'జయ మంగళం నిత్య శుభ మంగళం — భవానీ శంకరి భద్రకాళికి మంగళం ||',
+              'క్షీరాబ్ధి తనయకు శ్రీ మహాలక్ష్మికి దివ్య మంగళ హారతి ||'
+            ]
+          }
         ]
       },
-      mangala_harathi: {
-        titleEn: 'Telugu Mangala Harathi (Jaya Mangalam Nitya Shubha Mangalam)',
-        titleTe: 'మంగళ హారతి (జయ మంగళం నిత్య శుభ మంగళం)',
-        langCode: 'te-IN',
-        verses: [
-          'జయ మంగళం నిత్య శుభ మంగళం ||',
-          'మంగళం కోసలేంద్రాయ మహనీయ గుణాబ్ధయే | చక్రవర్తి తనూజాయ సార్వభౌమాయ మంగళం ||',
-          'శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే | మంగళం దేవదేవాయ శ్రీమతే మంగళం నిధిః ||',
-          'హారతి పట్టండి • శరణు శరణు శుభ మంగళమ్ — Invoking auspiciousness, health, peace & prosperity for home and family.'
-        ]
-      },
-      karpoora_harathi: {
-        titleEn: 'Karpoora & Deepa Harathi (Aarti & Jyothi Prayer)',
-        titleTe: 'కర్పూర హారతి & దీప జ్యోతి మంత్రం',
-        langCode: 'te-IN',
-        verses: [
-          'కర్పూర గౌరం కరుణావతారం సంసార సారం భుజగేంద్ర హారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీ సహితం నమామి ||',
-          'దీపం జ్యోతిః పరం బ్రహ్మ దీపం సర్వ తమోపహమ్ | దీపేన సాధ్యతే సర్వం సంధ్యా దీపం నమోస్తుతే ||',
-          'ఓం జయ జగదీశ హరే — Complete sacred camphor & lamp aarti invocation.'
+      {
+        id: 'ganesha',
+        nameEn: 'Lord Ganesha (Vighneshwara)',
+        nameTe: 'శ్రీ మహాగణపతి (విఘ్నేశ్వరుడు)',
+        emoji: '🐘',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Sankata Nashana Ganesha Stotram & Vakratunda Sloka',
+            titleTe: 'సంకట నాశన గణేశ స్తోత్రం & వక్రతుండ శ్లోకం',
+            langCode: 'te-IN',
+            lines: [
+              'వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||',
+              'ప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ | భక్తావాసం స్మరేన్నిత్యం ఆయుష్కామార్థ సిద్ధయే ||',
+              'ప్రథమం వక్రతుండం చ ఏకదంతం ద్వితీయకమ్ | తృతీయం కృష్ణపింగాక్షం గజవక్త్రం చతుర్థకమ్ ||'
+            ]
+          },
+          {
+            cat: 'HUMMING',
+            titleEn: 'Om Gam Ganapataye Namaha — Pranava Humming',
+            titleTe: 'ఓం గం గణపతయే నమః — ప్రణవ నాదం',
+            langCode: 'te-IN',
+            lines: [
+              'ఓం గం గణపతయే నమః... ఓం గం గణపతయే నమః... శ్రీ మహాగణాధిపతయే నమః...'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Sri Ganesha Mangala Harathi',
+            titleTe: 'శ్రీ వినాయక మంగళ హారతి',
+            langCode: 'te-IN',
+            lines: [
+              'జయ మంగళం నిత్య శుభ మంగళం — పార్వతీ తనయునకు పరమ మంగళం ||',
+              'గజముఖ దేవునకు ఘన మంగళ హారతి ||'
+            ]
+          }
         ]
       }
-    };
+    ];
 
-    let _activeMantraKey = 'suprabhatam';
+    let _selectedDeityId = 'venkateswara';
+    let _selectedMantraSubCat = 'ALL';
     let _chantAudioCtx = null;
-    let _chantTimer = null;
+    let _droneNodes = [];
 
-    function playTempleBellTone() {
+    function startSacredShrutiDrone() {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         if (!_chantAudioCtx) _chantAudioCtx = new AC();
         if (_chantAudioCtx.state === 'suspended') _chantAudioCtx.resume();
-        const osc = _chantAudioCtx.createOscillator();
-        const gain = _chantAudioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(528, _chantAudioCtx.currentTime);
-        gain.gain.setValueAtTime(0.08, _chantAudioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, _chantAudioCtx.currentTime + 1.1);
-        osc.connect(gain);
-        gain.connect(_chantAudioCtx.destination);
-        osc.start();
-        osc.stop(_chantAudioCtx.currentTime + 1.15);
+        stopSacredShrutiDrone();
+
+        const now = _chantAudioCtx.currentTime;
+        // Temple Bell chime at start
+        const bellOsc = _chantAudioCtx.createOscillator();
+        const bellGain = _chantAudioCtx.createGain();
+        bellOsc.type = 'sine';
+        bellOsc.frequency.setValueAtTime(528, now);
+        bellGain.gain.setValueAtTime(0.09, now);
+        bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+        bellOsc.connect(bellGain);
+        bellGain.connect(_chantAudioCtx.destination);
+        bellOsc.start(now);
+        bellOsc.stop(now + 1.65);
+
+        // Warm Tanpura Sa-Pa-Sa harmonic pad (130.81 Hz C3 + 196.00 Hz G3 + 261.63 Hz C4)
+        [130.81, 196.00, 261.63].forEach((freq, i) => {
+          const osc = _chantAudioCtx.createOscillator();
+          const filter = _chantAudioCtx.createBiquadFilter();
+          const gain = _chantAudioCtx.createGain();
+          osc.type = i === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(i === 0 ? 0.032 : 0.018, now + 0.8);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(_chantAudioCtx.destination);
+          osc.start(now);
+          _droneNodes.push({ osc, gain });
+        });
       } catch (e) {}
     }
 
-    window.selectMantraItem = (key) => {
-      _activeMantraKey = COMPLETE_MANTRAS_DATA[key] ? key : 'suprabhatam';
-      document.querySelectorAll('.mantra-cat-btn').forEach(btn => {
-        const active = btn.dataset.mkey === _activeMantraKey;
-        btn.className = `mantra-cat-btn py-2 px-2.5 rounded-xl text-left truncate ${active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/10 text-amber-200'}`;
-      });
-      const box = document.getElementById('fullMantraContentBox');
-      if (!box) return;
-      const item = COMPLETE_MANTRAS_DATA[_activeMantraKey];
-      const heading = currentLang === 'te' ? item.titleTe : item.titleEn;
-      box.innerHTML = `
-        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
-          <div class="font-bold text-amber-300 text-xs">${heading}</div>
-          <button type="button" onclick="playFullMantraChant()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold shrink-0">🔊 Chant</button>
-        </div>
-        ${item.verses.map(v => `<p class="text-xs text-slate-100 font-telugu leading-relaxed py-1 border-b border-white/5 last:border-b-0">${v}</p>`).join('')}
-      `;
+    function stopSacredShrutiDrone() {
+      try {
+        _droneNodes.forEach(({ osc, gain }) => {
+          try {
+            gain.gain.setTargetAtTime(0.0001, _chantAudioCtx.currentTime, 0.15);
+            osc.stop(_chantAudioCtx.currentTime + 0.4);
+          } catch (e) {}
+        });
+      } catch (e) {}
+      _droneNodes = [];
+    }
+
+    window.selectDeityGroup = (deityId) => {
+      _selectedDeityId = deityId;
+      renderDeityMantrasTab();
     };
 
+    window.setMantraSubCategory = (cat) => {
+      _selectedMantraSubCat = cat;
+      document.querySelectorAll('.mcat-pill').forEach(btn => {
+        const active = btn.dataset.mcat === cat;
+        btn.className = `mcat-pill px-2.5 py-1 rounded-full text-[11px] shrink-0 ${active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-200'}`;
+      });
+      renderDeityMantrasTab();
+    };
+
+    function renderDeityMantrasTab() {
+      const deityBar = document.getElementById('deitySelectorBar');
+      const box = document.getElementById('fullMantraContentBox');
+      if (!deityBar || !box) return;
+
+      deityBar.innerHTML = DEITY_MANTRAS_LIBRARY.map(d => {
+        const active = d.id === _selectedDeityId;
+        const lbl = currentLang === 'te' ? d.nameTe : d.nameEn;
+        return `
+          <button type="button" onclick="selectDeityGroup('${d.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${active ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 border-amber-300 shadow' : 'bg-white/5 text-amber-100 border-white/10 hover:bg-white/10'}">
+            ${d.emoji} ${lbl}
+          </button>
+        `;
+      }).join('');
+
+      const deity = DEITY_MANTRAS_LIBRARY.find(d => d.id === _selectedDeityId) || DEITY_MANTRAS_LIBRARY[0];
+      const filteredItems = deity.items.filter(it => _selectedMantraSubCat === 'ALL' || it.cat === _selectedMantraSubCat);
+
+      box.innerHTML = filteredItems.map((it, idx) => {
+        const title = currentLang === 'te' ? it.titleTe : it.titleEn;
+        const catBadge = it.cat === 'SLOKA' ? '📜 Sloka / Stotram' : it.cat === 'POEM' ? '🎶 Poem / Keertana' : it.cat === 'HUMMING' ? '🧘 Sacred Humming' : '🪔 Mangala Harathi';
+        return `
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-amber-400/20 space-y-2">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-white/10">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">${catBadge}</span>
+                <h3 class="text-sm font-telugu font-bold text-white mt-0.5">${title}</h3>
+              </div>
+              <button type="button" onclick="playSingleMantraItem('${deity.id}', ${idx})" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold shrink-0">
+                🕉️ Chant
+              </button>
+            </div>
+            <div class="space-y-1.5">
+              ${it.lines.map(line => `<p class="text-xs font-telugu text-slate-100 leading-relaxed">${line}</p>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     window.stopMantraChant = () => {
-      if (_chantTimer) { clearTimeout(_chantTimer); _chantTimer = null; }
+      stopSacredShrutiDrone();
       try {
         if (typeof window.speechSynthesis !== 'undefined') window.speechSynthesis.cancel();
       } catch (e) {}
       const st = document.getElementById('mantraChantStatus');
-      if (st) st.textContent = 'Chanting stopped';
+      if (st) st.textContent = 'Shruti & chanting stopped';
     };
 
-    window.playFullMantraChant = () => {
-      window.stopMantraChant();
-      playTempleBellTone();
-      const item = COMPLETE_MANTRAS_DATA[_activeMantraKey] || COMPLETE_MANTRAS_DATA.suprabhatam;
-      const st = document.getElementById('mantraChantStatus');
-      const fullStr = item.verses.join(' ').replace(/[|]/g, ', ');
-
-      if (typeof window.speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
-        try {
-          const utter = new SpeechSynthesisUtterance(fullStr);
-          utter.lang = item.langCode || (currentLang === 'te' ? 'te-IN' : 'en-IN');
-          utter.rate = 0.88;
-          utter.pitch = 1.0;
-          utter.onstart = () => {
-            if (st) st.textContent = `🔊 Chanting: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
-          };
-          utter.onend = () => {
-            if (st) st.textContent = 'Completed chanting';
-          };
-          utter.onerror = () => {
-            if (st) st.textContent = `🔔 Temple Bell & Reading Mode Active: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
-          };
-          window.speechSynthesis.speak(utter);
-          if (st) st.textContent = `🔊 Starting Chant: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
-          return;
-        } catch (e) {}
+    function pickBestDivineVoice(langCode) {
+      try {
+        const voices = window.speechSynthesis?.getVoices?.() || [];
+        return voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langCode.slice(0, 2).toLowerCase()) && /female|google|natural|lekha|shruti|heera|kalpana/i.test(v.name))
+          || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langCode.slice(0, 2).toLowerCase()))
+          || voices.find(v => v.lang && v.lang.toLowerCase().includes('in'))
+          || null;
+      } catch (e) {
+        return null;
       }
-      if (st) st.textContent = `🔔 Sacred Bell & Text Active: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
+    }
+
+    function speakLinesReverently(lines, langCode, titleLabel) {
+      window.stopMantraChant();
+      startSacredShrutiDrone();
+      const st = document.getElementById('mantraChantStatus');
+      if (st) st.textContent = `🕉️ Shruti Tanpura + Chanting: ${titleLabel}`;
+
+      if (typeof window.speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') return;
+      let idx = 0;
+      const speakNext = () => {
+        if (idx >= lines.length) {
+          stopSacredShrutiDrone();
+          if (st) st.textContent = `🙏 Completed: ${titleLabel}`;
+          return;
+        }
+        const cleanLine = lines[idx].replace(/\|\|/g, '. ').replace(/\|/g, ', ').replace(/\.\.\./g, ', ');
+        const utter = new SpeechSynthesisUtterance(cleanLine);
+        const chosenVoice = pickBestDivineVoice(langCode);
+        if (chosenVoice) utter.voice = chosenVoice;
+        utter.lang = langCode;
+        // Slower, deeper, melodic mantra recitation cadence (reduces robotic fast reading)
+        utter.rate = 0.76;
+        utter.pitch = 0.88;
+        utter.onend = () => {
+          idx++;
+          setTimeout(speakNext, 380);
+        };
+        utter.onerror = () => {
+          stopSacredShrutiDrone();
+        };
+        window.speechSynthesis.speak(utter);
+      };
+      speakNext();
+    }
+
+    window.playSingleMantraItem = (deityId, itemIdx) => {
+      const deity = DEITY_MANTRAS_LIBRARY.find(d => d.id === deityId) || DEITY_MANTRAS_LIBRARY[0];
+      const filteredItems = deity.items.filter(it => _selectedMantraSubCat === 'ALL' || it.cat === _selectedMantraSubCat);
+      const item = filteredItems[itemIdx] || deity.items[0];
+      if (!item) return;
+      speakLinesReverently(item.lines, item.langCode || 'te-IN', currentLang === 'te' ? item.titleTe : item.titleEn);
     };
 
-    window.toggleStotramSpeech = () => {
-      playTempleBellTone();
-      const mapKey = {
-        suprabhatam: 'suprabhatam',
-        sahasranamam: 'sahasranamam',
-        lingashtakam: 'lingashtakam',
-        chalisa: 'chalisa'
-      };
-      _activeMantraKey = mapKey[_activeStotramKey] || 'suprabhatam';
-      window.playFullMantraChant();
+    window.playDivineMantraChant = () => {
+      const deity = DEITY_MANTRAS_LIBRARY.find(d => d.id === _selectedDeityId) || DEITY_MANTRAS_LIBRARY[0];
+      const filteredItems = deity.items.filter(it => _selectedMantraSubCat === 'ALL' || it.cat === _selectedMantraSubCat);
+      const allLines = filteredItems.flatMap(it => it.lines);
+      const langCode = filteredItems[0]?.langCode || 'te-IN';
+      speakLinesReverently(allLines, langCode, currentLang === 'te' ? deity.nameTe : deity.nameEn);
     };
 
     setTimeout(() => {
-      try { window.selectMantraItem(_activeMantraKey); } catch (e) {}
-    }, 150);
+      try { renderDeityMantrasTab(); } catch (e) {}
+    }, 120);
+
+
+    const _osmFetchedKeys = new Set();
+    window.fetchLocalOsmTemplesForOrigin = async () => {
+      if (!userOrigin || typeof userOrigin.lat !== 'number') return;
+      const key = `${userOrigin.lat.toFixed(2)},${userOrigin.lon.toFixed(2)}`;
+      if (_osmFetchedKeys.has(key)) return;
+      _osmFetchedKeys.add(key);
+      try {
+        const radiusMeters = 25000;
+        const query = `[out:json][timeout:12];(node["amenity"="place_of_worship"]["religion"="hindu"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon});way["amenity"="place_of_worship"]["religion"="hindu"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon}););out center 80;`;
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          body: 'data=' + encodeURIComponent(query)
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const elements = Array.isArray(data.elements) ? data.elements : [];
+        const existingCoords = new Set(BASE_TEMPLES.map(t => `${Number(t.lat).toFixed(3)},${Number(t.lon).toFixed(3)}`));
+        let added = 0;
+        elements.forEach((el, idx) => {
+          const tags = el.tags || {};
+          const rawName = tags['name:en'] || tags.name || tags['name:te'];
+          if (!rawName) return;
+          const lat = el.lat || el.center?.lat;
+          const lon = el.lon || el.center?.lon;
+          if (!lat || !lon) return;
+          const cKey = `${Number(lat).toFixed(3)},${Number(lon).toFixed(3)}`;
+          if (existingCoords.has(cKey)) return;
+          existingCoords.add(cKey);
+          const id = `osm_${el.type}_${el.id || idx}`;
+          if (BASE_TEMPLES.some(x => x.id === id)) return;
+          BASE_TEMPLES.push({
+            id,
+            name: `${rawName} (${userOrigin.name})`,
+            teluguName: tags['name:te'] || rawName,
+            state: tags['addr:state'] || 'India',
+            district: tags['addr:district'] || userOrigin.name,
+            mandal: tags['addr:suburb'] || tags['addr:city'] || userOrigin.name,
+            tier: 'TIER3',
+            lat: Number(lat),
+            lon: Number(lon),
+            deity: tags.deity || 'Local Hindu Temple',
+            timings: tags.opening_hours || '06:00 AM – 12:00 PM, 05:00 PM – 08:30 PM',
+            corridor: userOrigin.cityCode || 'HYD',
+            lastMile: `Local shrine in ${userOrigin.name}`,
+            nearby: [userOrigin.name],
+            historyParagraphs: [
+              `Local Neighborhood Kshetra: ${rawName} is an active local Hindu temple serving devotees in ${userOrigin.name}.`,
+              `Daily Worship: Morning Suprabhatam, Archana, and evening Deeparadhana are observed daily.`
+            ],
+            teluguHistoryParagraphs: [
+              `స్థానిక ఆలయం: ${tags['name:te'] || rawName} — ${userOrigin.name} పరిసర భక్తులకు ఆధ్యాత్మిక కేంద్రంగా విలసిల్లుతున్న స్థానిక ఆలయం.`,
+              `నిత్య పూజలు: ఉదయం అర్చన, అభిషేకం మరియు సాయంత్రం దీపారాధన నిత్యం నిర్వహించబడతాయి.`
+            ],
+            travelGuide: {
+              directStatus: `Local Neighborhood Shrine (${userOrigin.name})`,
+              isDirect: true,
+              alightStation: userOrigin.name,
+              onwardDistance: 'Local transfer',
+              localTransportOptions: ['Local Auto / City Bus / Walk']
+            },
+            rating: 4.5
+          });
+          added++;
+        });
+        if (added > 0 && typeof renderTemples === 'function') {
+          renderTemples();
+        }
+      } catch (e) {}
+    };
+
+
+    (function enrichAllFestivalsTeluguAndEmojis() {
+      if (typeof ALL_FESTIVALS === 'undefined' || !Array.isArray(ALL_FESTIVALS)) return;
+      ALL_FESTIVALS.forEach(f => {
+        const hay = ((f.en || '') + ' ' + (f.te || '')).toLowerCase();
+        for (const [k, meta] of Object.entries(FEST_META || {})) {
+          const mEn = (meta.en || '').split('—')[0].trim().toLowerCase();
+          if ((mEn && hay.includes(mEn)) || hay.includes(k.replace('_', ' '))) {
+            if (meta.emoji && !f.emoji) f.emoji = meta.emoji;
+            if (meta.teStory && meta.teStory.length >= 2) f.teStory = meta.teStory;
+            break;
+          }
+        }
+        if (!f.emoji) f.emoji = f.category === 'national' ? '🇮🇳' : '🪔';
+      });
+    })();
