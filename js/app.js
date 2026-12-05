@@ -162,6 +162,24 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       'Toronto': { te: 'టొరంటో', hi: 'टोरंटो' },
       'Sydney': { te: 'సిడ్నీ', hi: 'सिडनी' },
       'Melbourne': { te: 'మెల్‌బోర్న్', hi: 'मेलबर्न' },
+            'Abu Dhabi': { te: 'అబుదాబి', hi: 'अबू धाबी' },
+      'Kuwait City': { te: 'కువైట్ సిటీ', hi: 'कुवैत सिटी' },
+      'Muscat': { te: 'మస్కట్', hi: 'मस्कट' },
+      'Manama': { te: 'మనామా', hi: 'मनामा' },
+      'Kuala Lumpur': { te: 'కౌలాలంపూర్', hi: 'कुआलालंपुर' },
+      'Bangkok': { te: 'బ్యాంకాక్', hi: 'बैंकॉक' },
+      'Hong Kong': { te: 'హాంకాంగ్', hi: 'हांगकांग' },
+      'Shanghai': { te: 'షాంఘై', hi: 'शंघाई' },
+      'Perth': { te: 'పెర్త్', hi: 'पर्थ' },
+      'Auckland': { te: 'ఆక్లాండ్', hi: 'ऑकलैंड' },
+      'Berlin': { te: 'బెర్లిన్', hi: 'बर्लिन' },
+      'Amsterdam': { te: 'ఆమ్‌స్టర్‌డ్యామ్', hi: 'एम्स्टर्डम' },
+      'Dublin': { te: 'డబ్లిన్', hi: 'डबलिन' },
+      'Los Angeles': { te: 'లాస్ ఏంజిల్స్', hi: 'लॉस एंजिल्स' },
+      'Seattle': { te: 'సియాటెల్', hi: 'सिएटल' },
+      'Houston': { te: 'హ్యూస్టన్', hi: 'ह्यूस्टन' },
+      'Boston': { te: 'బోస్టన్', hi: 'बोस्टन' },
+      'Vancouver': { te: 'వాంకోవర్', hi: 'वैंकूवर' },
       'My GPS Location': { te: 'నా జీపీఎస్ స్థానం', hi: 'मेरा जीपीएस स्थान' }
     };
 
@@ -397,6 +415,20 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const addSel = document.getElementById('addCitySelect');
       if (addSel && addSel.options.length > 0) {
         addSel.options[0].text = isTe ? '+ ప్రపంచ నగరాన్ని చేర్చండి' : isHi ? '+ विश्व शहर जोड़ें' : '+ Add World City (All Zones)';
+        Array.from(addSel.querySelectorAll('optgroup')).forEach(og => {
+          if (!og.dataset.origLabel) og.dataset.origLabel = og.label;
+          if (isTe) {
+            og.label = og.dataset.origLabel
+              .replace('India', 'భారతదేశం')
+              .replace('Middle East', 'మధ్యప్రాచ్యం')
+              .replace('Asia-Pacific', 'ఆసియా-పసిఫిక్')
+              .replace('Europe & UK', 'యూరప్ & యూకే')
+              .replace('North America', 'ఉత్తర అమెరికా')
+              .replace('Australia & NZ', 'ఆస్ట్రేలియా & న్యూజిలాండ్');
+          } else {
+            og.label = og.dataset.origLabel;
+          }
+        });
         Array.from(addSel.options).slice(1).forEach(opt => {
           if (!opt.dataset.origText) opt.dataset.origText = opt.text;
           if (isTe) {
@@ -1115,6 +1147,68 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     const INDIA_DIVISIONS = {"Telangana": {"Medchal-Malkajgiri": {"Alwal": ["Macha Bolarum - 133", "Alwal - 132", "Venkatapuram - 134"], "Malkajgiri": ["Malkajgiri - 136", "Gautam Nagar - 137", "Neredmet - 135"], "Quthbullapur": ["Jeedimetla - 129", "Suraram - 128", "Chintal - 130"], "Kukatpally": ["Kukatpally - 114", "Allwyn Colony - 115", "Moosapet - 116"]}, "Hyderabad": {"Secunderabad": ["Trimulgherry - 131", "Bolarum / Cantonment", "Addagutta - 147", "Metuguda - 144", "Sitaphalmandi - 145"], "Khairatabad": ["Jubilee Hills - 91", "Banjara Hills - 92", "Khairatabad - 93", "Somajiguda - 94"], "Amberpet": ["Amberpet - 22", "Kachiguda - 24", "Golnaka - 23"], "Charminar": ["Charminar - 54", "Falaknuma - 57", "Pathergatti - 52"], "Nampally": ["Nampally - 75", "Goshamahal - 76", "Malakpet - 25"]}, "Yadadri Bhuvanagiri": {"Yadagirigutta": ["Yadadri Hilltop", "Raigir", "Vangapally"], "Bhongir": ["Bhongir Town", "Bommalaramaram", "Bibinagar"]}, "Hanamkonda": {"Hanamkonda": ["Hanamkonda Central", "Subedari", "Kazipet"], "Mulugu": ["Ramappa / Palampet", "Venkatapur", "Laknavaram"]}, "Warangal": {"Warangal": ["Warangal Fort", "Bhadrakali Bund", "Matwada"]}, "Bhadradri Kothagudem": {"Bhadrachalam": ["Bhadrachalam Town", "Parnasala", "Dummugudem"]}, "Rajanna Sircilla": {"Vemulawada": ["Vemulawada Town", "Konaraopeta", "Boinpalli"]}, "Nirmal": {"Basar": ["Basar Saraswati Kshetra", "Mudhole", "Tanoor"]}, "Jogulamba Gadwal": {"Alampur": ["Alampur Town", "Undavelli / Sangamam", "Beechupally"]}, "Jagtial": {"Jagtial": ["Kondagattu Ghat", "Dharmapuri", "Mallial"]}, "Jayashankar Bhupalpally": {"Mahadevpur": ["Kaleshwaram Sangamam", "Mahadevpur Town"]}, "Siddipet": {"Komuravelli": ["Komuravelli Mallanna", "Wargal Saraswati"]}, "Rangareddy": {"Moinabad": ["Chilkur", "Moinabad Town"], "Hayathnagar": ["Sanghi Nagar", "Ramoji Corridor", "Abdullapurmet"]}}, "Andhra Pradesh": {"Tirupati": {"Tirumala": ["Tirumala Hilltop", "Papavinasam / Akasa Ganga", "Silathoranam"], "Tirupati Urban": ["Tirupati Central", "Tiruchanur", "Kapila Theertham"], "Srikalahasti": ["Srikalahasti Town", "Bharadwaja Theertham"]}, "Nandyal": {"Srisailam": ["Srisailam Hilltop", "Pathala Ganga", "Sakshi Ganapati"], "Mahanandi": ["Mahanandi Kshetra", "Nandyal Town"], "Ahobilam": ["Lower Ahobilam", "Upper Ahobilam"]}, "Vijayawada": {"Vijayawada Central": ["Indrakeeladri Hill", "One Town / Bhavani Island", "Benz Circle"]}, "Visakhapatnam": {"Pendurthi / Simhachalam": ["Simhagiri Hilltop", "Pendurthi", "Gopalapatnam"], "Visakhapatnam Urban": ["RK Beach / Kailasagiri", "Rushikonda", "MVP Colony"]}, "Kakinada": {"Annavaram": ["Ratnagiri Hilltop", "Annavaram Town"], "Pithapuram": ["Pithapuram Shakti Peetha", "Pada Gaya"]}, "Konaseema": {"Draksharama": ["Draksharama Pancharama", "Kotipalli"], "Antarvedi": ["Antarvedi Sangamam", "Narasapur / Palakollu"]}, "Eluru": {"Dwaraka Tirumala": ["Chinna Tirupati Hill", "Bhimadole"]}, "Guntur": {"Mangalagiri": ["Mangalagiri Hilltop", "Tenali"]}, "Palnadu": {"Amaravati": ["Amaravati Riverfront", "Dharanikota"]}, "West Godavari": {"Bhimavaram": ["Bhimavaram Town", "Undi"]}, "Srikakulam": {"Arasavalli": ["Arasavalli Surya Kshetra", "Srikurmam"]}, "Nellore": {"Nellore": ["Nellore Pennar Bank", "Kavali"]}, "Anantapur": {"Guntakal": ["Kasapuram", "Gooty"]}, "Kurnool": {"Mantralayam": ["Mantralayam Tungabhadra", "Yemmiganur"]}, "Sri Sathya Sai": {"Lepakshi": ["Lepakshi Heritage", "Hindupur", "Puttaparthi"]}, "Chittoor": {"Kanipakam": ["Kanipakam Temple", "Chittoor Town"]}}, "Tamil Nadu": {"Madurai": {"Madurai North": ["Meenakshi Temple Ward", "Goripalayam", "Thirumalai Nayak"]}, "Ramanathapuram": {"Rameswaram": ["Rameswaram Island", "Dhanushkodi"]}, "Tiruchirappalli": {"Srirangam": ["Srirangam Island", "Thiruvanaikaval", "Rockfort"]}, "Thanjavur": {"Thanjavur": ["Big Temple Ward", "Kumbakonam", "Swamimalai"]}, "Tiruvannamalai": {"Tiruvannamalai": ["Arunachaleswarar Girivalam", "Chengam"]}, "Cuddalore": {"Chidambaram": ["Thillai Nataraja Ward", "Bhuvanagiri"]}, "Kanchipuram": {"Kanchipuram": ["Ekambareswarar / Kamakshi Ward", "Varadaraja Perumal"]}, "Dindigul": {"Palani": ["Palani Hilltop", "Kodaikanal"]}, "Thoothukudi": {"Tiruchendur": ["Tiruchendur Seashore", "Tuticorin"]}, "Chennai": {"Mylapore": ["Mylapore Tank", "Triplicane", "Adyar"]}, "Tirunelveli": {"Tirunelveli": ["Nellaiappar Ward", "Palayamkottai"]}, "Kanyakumari": {"Kanyakumari": ["Triveni Sangamam", "Suchindram", "Nagercoil"]}, "Mayiladuthurai": {"Sirkazhi": ["Vaitheeswaran Koil", "Thirukadaiyur"]}, "Karaikal": {"Thirunallar": ["Thirunallar Sani Kshetra", "Karaikal Town"]}, "Coimbatore": {"Coimbatore North": ["Marudhamalai", "Karamadai", "Gandhipuram"]}, "Virudhunagar": {"Srivilliputhur": ["Andal Temple Ward", "Rajapalayam"]}, "Chengalpattu": {"Mahabalipuram": ["Shore Temple Ward", "Thirukazhukundram"]}, "Ranipet": {"Sholinghur": ["Sholinghur Hill", "Arakkonam"]}, "Tiruvallur": {"Tiruttani": ["Tiruttani Hill", "Tiruvallur Town"]}}, "Karnataka": {"Vijayanagara": {"Hospet": ["Hampi Virupaksha", "Kamalapur", "Anjanadri"]}, "Udupi": {"Udupi": ["Car Street Krishna Matha", "Malpe"], "Kollur": ["Kollur Mookambika", "Byndoor"]}, "Dakshina Kannada": {"Kadaba": ["Kukke Subramanya", "Subrahmanya"], "Belthangady": ["Dharmasthala", "Ujire"], "Mangaluru": ["Kadri", "Kateel", "Hampankatta"]}, "Uttara Kannada": {"Bhatkal": ["Murudeshwar Coast", "Bhatkal"], "Kumta": ["Gokarna Mahabaleshwar", "Om Beach"], "Sirsi": ["Sirsi Town", "Banavasi"]}, "Mysuru": {"Mysuru": ["Chamundi Hills", "Mysore Palace", "Nanjangud"]}, "Chikkamagaluru": {"Sringeri": ["Sringeri Tunga Bank", "Horanadu", "Kalasa"]}, "Hassan": {"Belur": ["Belur Temple Ward", "Halebidu"]}, "Mandya": {"Srirangapatna": ["Srirangapatna Island", "Melukote"]}, "Bengaluru": {"Bengaluru North": ["Rajajinagar / ISKCON", "Malleshwaram", "Yesvantpur"], "Bengaluru South": ["Basavanagudi Bull Temple", "Jayanagar", "Lalbagh"]}, "Bagalkot": {"Badami": ["Badami Caves", "Pattadakal", "Aihole"]}, "Tumakuru": {"Tumakuru": ["Devarayanadurga", "Siddaganga"]}}, "Kerala": {"Thiruvananthapuram": {"Thiruvananthapuram": ["Fort / Padmanabhaswamy", "Attukal", "Varkala"]}, "Pathanamthitta": {"Ranni": ["Sabarimala / Pamba", "Nilakkal"], "Kozhencherry": ["Aranmula", "Thiruvalla"]}, "Thrissur": {"Chavakkad": ["Guruvayur", "Mammiyoor"], "Thrissur": ["Thekkinkadu Maidan", "Kodungallur", "Thiruvilwamala"]}, "Ernakulam": {"Kanayannur": ["Chottanikkara", "Tripunithura", "Ernakulam"]}, "Alappuzha": {"Ambalappuzha": ["Ambalappuzha", "Alleppey"], "Karthikappally": ["Mannarasala", "Haripad"]}, "Kollam": {"Kottarakkara": ["Kottarakkara", "Kollam"]}, "Wayanad": {"Mananthavady": ["Thirunelli", "Kalpetta"]}, "Kasaragod": {"Kasaragod": ["Ananthapura", "Bekal"]}, "Kannur": {"Taliparamba": ["Taliparamba", "Parassinikadavu", "Kannur"]}, "Malappuram": {"Tirur": ["Tirunavaya", "Kottakkal"]}}};
     const FEST_50YR = {"2026": [{"date": "2026-01-15", "key": "sankranti"}, {"date": "2026-01-25", "key": "ratha_saptami"}, {"date": "2026-01-26", "key": "republic_day"}, {"date": "2026-02-16", "key": "maha_shivaratri"}, {"date": "2026-03-03", "key": "holi"}, {"date": "2026-03-20", "key": "eid_ul_fitr"}, {"date": "2026-03-27", "key": "rama_navami"}, {"date": "2026-04-03", "key": "good_friday"}, {"date": "2026-05-12", "key": "hanuman_jayanti"}, {"date": "2026-05-27", "key": "bakrid_eid_al_adha"}, {"date": "2026-08-15", "key": "independence_day"}, {"date": "2026-08-28", "key": "varalakshmi"}, {"date": "2026-09-04", "key": "janmashtami"}, {"date": "2026-09-15", "key": "vinayaka_chavithi"}, {"date": "2026-10-02", "key": "gandhi_jayanti"}, {"date": "2026-10-10", "key": "mahalaya_amavasya"}, {"date": "2026-10-21", "key": "vijaya_dashami"}, {"date": "2026-11-09", "key": "deepavali"}, {"date": "2026-11-13", "key": "nagula_chavithi"}, {"date": "2026-11-24", "key": "karthika_pournami"}, {"date": "2026-12-15", "key": "subrahmanya_shashthi"}, {"date": "2026-12-16", "key": "dhanurmasam_begins"}, {"date": "2026-12-20", "key": "vaikuntha_ekadashi"}, {"date": "2026-12-23", "key": "datta_jayanti"}, {"date": "2026-12-25", "key": "christmas_day"}], "2027": [{"date": "2027-01-15", "key": "sankranti"}, {"date": "2027-01-26", "key": "republic_day"}, {"date": "2027-02-13", "key": "ratha_saptami"}, {"date": "2027-03-07", "key": "maha_shivaratri"}, {"date": "2027-03-09", "key": "eid_ul_fitr"}, {"date": "2027-03-22", "key": "holi"}, {"date": "2027-03-26", "key": "good_friday"}, {"date": "2027-04-07", "key": "ugadi"}, {"date": "2027-04-15", "key": "rama_navami"}, {"date": "2027-05-16", "key": "bakrid_eid_al_adha"}, {"date": "2027-05-31", "key": "hanuman_jayanti"}, {"date": "2027-08-13", "key": "varalakshmi"}, {"date": "2027-08-15", "key": "independence_day"}, {"date": "2027-08-25", "key": "janmashtami"}, {"date": "2027-09-04", "key": "vinayaka_chavithi"}, {"date": "2027-09-30", "key": "mahalaya_amavasya"}, {"date": "2027-10-02", "key": "gandhi_jayanti"}, {"date": "2027-10-10", "key": "vijaya_dashami"}, {"date": "2027-10-29", "key": "deepavali"}, {"date": "2027-11-02", "key": "nagula_chavithi"}, {"date": "2027-11-14", "key": "karthika_pournami"}, {"date": "2027-12-09", "key": "vaikuntha_ekadashi"}, {"date": "2027-12-25", "key": "christmas_day"}], "2028": [{"date": "2028-01-15", "key": "sankranti"}, {"date": "2028-01-26", "key": "republic_day"}, {"date": "2028-02-03", "key": "ratha_saptami"}, {"date": "2028-02-24", "key": "maha_shivaratri"}, {"date": "2028-02-27", "key": "eid_ul_fitr"}, {"date": "2028-03-11", "key": "holi"}, {"date": "2028-03-27", "key": "ugadi"}, {"date": "2028-04-04", "key": "rama_navami"}, {"date": "2028-04-14", "key": "good_friday"}, {"date": "2028-05-05", "key": "bakrid_eid_al_adha"}, {"date": "2028-05-19", "key": "hanuman_jayanti"}, {"date": "2028-08-04", "key": "varalakshmi"}, {"date": "2028-08-13", "key": "janmashtami"}, {"date": "2028-08-15", "key": "independence_day"}, {"date": "2028-08-23", "key": "vinayaka_chavithi"}, {"date": "2028-09-18", "key": "mahalaya_amavasya"}, {"date": "2028-09-28", "key": "vijaya_dashami"}, {"date": "2028-10-02", "key": "gandhi_jayanti"}, {"date": "2028-10-18", "key": "deepavali"}, {"date": "2028-10-21", "key": "nagula_chavithi"}, {"date": "2028-11-02", "key": "karthika_pournami"}, {"date": "2028-11-27", "key": "vaikuntha_ekadashi"}, {"date": "2028-12-25", "key": "christmas_day"}], "2029": [{"date": "2029-01-15", "key": "sankranti"}, {"date": "2029-01-22", "key": "ratha_saptami"}, {"date": "2029-01-26", "key": "republic_day"}, {"date": "2029-02-12", "key": "maha_shivaratri"}, {"date": "2029-02-15", "key": "eid_ul_fitr"}, {"date": "2029-02-28", "key": "holi"}, {"date": "2029-03-30", "key": "good_friday"}, {"date": "2029-04-14", "key": "ugadi"}, {"date": "2029-04-23", "key": "rama_navami"}, {"date": "2029-04-24", "key": "bakrid_eid_al_adha"}, {"date": "2029-06-06", "key": "hanuman_jayanti"}, {"date": "2029-08-15", "key": "independence_day"}, {"date": "2029-08-24", "key": "varalakshmi"}, {"date": "2029-09-01", "key": "janmashtami"}, {"date": "2029-10-02", "key": "gandhi_jayanti"}, {"date": "2029-10-07", "key": "mahalaya_amavasya"}, {"date": "2029-10-16", "key": "vijaya_dashami"}, {"date": "2029-11-06", "key": "deepavali"}, {"date": "2029-11-09", "key": "nagula_chavithi"}, {"date": "2029-11-21", "key": "karthika_pournami"}, {"date": "2029-12-16", "key": "vaikuntha_ekadashi"}, {"date": "2029-12-25", "key": "christmas_day"}], "2030": [{"date": "2030-01-15", "key": "sankranti"}, {"date": "2030-01-26", "key": "republic_day"}, {"date": "2030-02-04", "key": "eid_ul_fitr"}, {"date": "2030-02-09", "key": "ratha_saptami"}, {"date": "2030-03-03", "key": "maha_shivaratri"}, {"date": "2030-03-19", "key": "holi"}, {"date": "2030-04-03", "key": "ugadi"}, {"date": "2030-04-12", "key": "rama_navami"}, {"date": "2030-04-13", "key": "bakrid_eid_al_adha"}, {"date": "2030-04-19", "key": "good_friday"}, {"date": "2030-05-26", "key": "hanuman_jayanti"}, {"date": "2030-08-09", "key": "varalakshmi"}, {"date": "2030-08-15", "key": "independence_day"}, {"date": "2030-08-21", "key": "janmashtami"}, {"date": "2030-09-01", "key": "vinayaka_chavithi"}, {"date": "2030-09-27", "key": "mahalaya_amavasya"}, {"date": "2030-10-02", "key": "gandhi_jayanti"}, {"date": "2030-10-06", "key": "vijaya_dashami"}, {"date": "2030-10-26", "key": "deepavali"}, {"date": "2030-10-30", "key": "nagula_chavithi"}, {"date": "2030-11-10", "key": "karthika_pournami"}, {"date": "2030-12-05", "key": "vaikuntha_ekadashi"}, {"date": "2030-12-25", "key": "christmas_day"}], "2031": [{"date": "2031-01-15", "key": "sankranti"}, {"date": "2031-01-25", "key": "eid_ul_fitr"}, {"date": "2031-01-26", "key": "republic_day"}, {"date": "2031-01-29", "key": "ratha_saptami"}, {"date": "2031-02-20", "key": "maha_shivaratri"}, {"date": "2031-03-09", "key": "holi"}, {"date": "2031-03-24", "key": "ugadi"}, {"date": "2031-04-01", "key": "rama_navami"}, {"date": "2031-04-03", "key": "bakrid_eid_al_adha"}, {"date": "2031-04-11", "key": "good_friday"}, {"date": "2031-05-16", "key": "hanuman_jayanti"}, {"date": "2031-08-01", "key": "varalakshmi"}, {"date": "2031-08-10", "key": "janmashtami"}, {"date": "2031-08-15", "key": "independence_day"}, {"date": "2031-09-20", "key": "vinayaka_chavithi"}, {"date": "2031-10-02", "key": "gandhi_jayanti"}, {"date": "2031-10-16", "key": "mahalaya_amavasya"}, {"date": "2031-10-25", "key": "vijaya_dashami"}, {"date": "2031-11-14", "key": "deepavali"}, {"date": "2031-11-18", "key": "nagula_chavithi"}, {"date": "2031-11-28", "key": "karthika_pournami"}, {"date": "2031-12-24", "key": "vaikuntha_ekadashi"}, {"date": "2031-12-25", "key": "christmas_day"}], "2032": [{"date": "2032-01-14", "key": "eid_ul_fitr"}, {"date": "2032-01-15", "key": "sankranti"}, {"date": "2032-01-26", "key": "republic_day"}, {"date": "2032-02-17", "key": "ratha_saptami"}, {"date": "2032-03-10", "key": "maha_shivaratri"}, {"date": "2032-03-22", "key": "bakrid_eid_al_adha"}, {"date": "2032-03-26", "key": "good_friday"}, {"date": "2032-03-27", "key": "holi"}, {"date": "2032-04-19", "key": "rama_navami"}, {"date": "2032-06-03", "key": "hanuman_jayanti"}, {"date": "2032-08-15", "key": "independence_day"}, {"date": "2032-08-20", "key": "varalakshmi"}, {"date": "2032-08-28", "key": "janmashtami"}, {"date": "2032-09-09", "key": "vinayaka_chavithi"}, {"date": "2032-10-02", "key": "gandhi_jayanti"}, {"date": "2032-10-04", "key": "mahalaya_amavasya"}, {"date": "2032-10-14", "key": "vijaya_dashami"}, {"date": "2032-11-03", "key": "deepavali"}, {"date": "2032-11-07", "key": "nagula_chavithi"}, {"date": "2032-11-17", "key": "karthika_pournami"}, {"date": "2032-12-13", "key": "vaikuntha_ekadashi"}, {"date": "2032-12-25", "key": "christmas_day"}], "2033": [{"date": "2033-01-03", "key": "eid_ul_fitr"}, {"date": "2033-01-15", "key": "sankranti"}, {"date": "2033-01-26", "key": "republic_day"}, {"date": "2033-02-06", "key": "ratha_saptami"}, {"date": "2033-02-28", "key": "maha_shivaratri"}, {"date": "2033-03-12", "key": "bakrid_eid_al_adha"}, {"date": "2033-03-16", "key": "holi"}, {"date": "2033-03-31", "key": "ugadi"}, {"date": "2033-04-08", "key": "rama_navami"}, {"date": "2033-04-15", "key": "good_friday"}, {"date": "2033-05-24", "key": "hanuman_jayanti"}, {"date": "2033-08-15", "key": "independence_day"}, {"date": "2033-08-17", "key": "janmashtami"}, {"date": "2033-08-29", "key": "vinayaka_chavithi"}, {"date": "2033-09-23", "key": "mahalaya_amavasya"}, {"date": "2033-10-02", "key": "gandhi_jayanti"}, {"date": "2033-10-04", "key": "vijaya_dashami"}, {"date": "2033-10-23", "key": "deepavali"}, {"date": "2033-10-27", "key": "nagula_chavithi"}, {"date": "2033-11-06", "key": "karthika_pournami"}, {"date": "2033-12-02", "key": "vaikuntha_ekadashi"}, {"date": "2033-12-23", "key": "eid_ul_fitr"}, {"date": "2033-12-25", "key": "christmas_day"}], "2034": [{"date": "2034-01-15", "key": "sankranti"}, {"date": "2034-01-26", "key": "republic_day"}, {"date": "2034-01-26", "key": "ratha_saptami"}, {"date": "2034-02-18", "key": "maha_shivaratri"}, {"date": "2034-03-01", "key": "bakrid_eid_al_adha"}, {"date": "2034-03-05", "key": "holi"}, {"date": "2034-03-21", "key": "ugadi"}, {"date": "2034-03-28", "key": "rama_navami"}, {"date": "2034-04-07", "key": "good_friday"}, {"date": "2034-05-13", "key": "hanuman_jayanti"}, {"date": "2034-08-15", "key": "independence_day"}, {"date": "2034-08-25", "key": "varalakshmi"}, {"date": "2034-09-16", "key": "vinayaka_chavithi"}, {"date": "2034-10-02", "key": "gandhi_jayanti"}, {"date": "2034-10-12", "key": "mahalaya_amavasya"}, {"date": "2034-10-23", "key": "vijaya_dashami"}, {"date": "2034-11-11", "key": "deepavali"}, {"date": "2034-11-15", "key": "nagula_chavithi"}, {"date": "2034-12-12", "key": "eid_ul_fitr"}, {"date": "2034-12-25", "key": "christmas_day"}], "2035": [{"date": "2035-01-15", "key": "sankranti"}, {"date": "2035-01-26", "key": "republic_day"}, {"date": "2035-02-15", "key": "ratha_saptami"}, {"date": "2035-02-18", "key": "bakrid_eid_al_adha"}, {"date": "2035-03-08", "key": "maha_shivaratri"}, {"date": "2035-03-23", "key": "holi"}, {"date": "2035-03-23", "key": "good_friday"}, {"date": "2035-04-09", "key": "ugadi"}, {"date": "2035-04-16", "key": "rama_navami"}, {"date": "2035-06-01", "key": "hanuman_jayanti"}, {"date": "2035-08-15", "key": "independence_day"}, {"date": "2035-08-17", "key": "varalakshmi"}, {"date": "2035-08-26", "key": "janmashtami"}, {"date": "2035-09-05", "key": "vinayaka_chavithi"}, {"date": "2035-10-01", "key": "mahalaya_amavasya"}, {"date": "2035-10-02", "key": "gandhi_jayanti"}, {"date": "2035-10-12", "key": "vijaya_dashami"}, {"date": "2035-10-31", "key": "deepavali"}, {"date": "2035-11-04", "key": "nagula_chavithi"}, {"date": "2035-11-15", "key": "karthika_pournami"}, {"date": "2035-12-02", "key": "eid_ul_fitr"}, {"date": "2035-12-11", "key": "vaikuntha_ekadashi"}, {"date": "2035-12-25", "key": "christmas_day"}], "2036": [{"date": "2036-01-15", "key": "sankranti"}, {"date": "2036-01-26", "key": "republic_day"}, {"date": "2036-02-04", "key": "ratha_saptami"}, {"date": "2036-02-08", "key": "bakrid_eid_al_adha"}, {"date": "2036-02-26", "key": "maha_shivaratri"}, {"date": "2036-03-12", "key": "holi"}, {"date": "2036-03-28", "key": "ugadi"}, {"date": "2036-04-05", "key": "rama_navami"}, {"date": "2036-04-11", "key": "good_friday"}, {"date": "2036-05-21", "key": "hanuman_jayanti"}, {"date": "2036-08-15", "key": "independence_day"}, {"date": "2036-08-15", "key": "janmashtami"}, {"date": "2036-08-25", "key": "vinayaka_chavithi"}, {"date": "2036-09-20", "key": "mahalaya_amavasya"}, {"date": "2036-09-29", "key": "vijaya_dashami"}, {"date": "2036-10-02", "key": "gandhi_jayanti"}, {"date": "2036-10-19", "key": "deepavali"}, {"date": "2036-10-23", "key": "nagula_chavithi"}, {"date": "2036-11-20", "key": "eid_ul_fitr"}, {"date": "2036-11-29", "key": "vaikuntha_ekadashi"}, {"date": "2036-12-25", "key": "christmas_day"}], "2037": [{"date": "2037-01-15", "key": "sankranti"}, {"date": "2037-01-24", "key": "ratha_saptami"}, {"date": "2037-01-26", "key": "republic_day"}, {"date": "2037-01-27", "key": "bakrid_eid_al_adha"}, {"date": "2037-02-14", "key": "maha_shivaratri"}, {"date": "2037-03-18", "key": "ugadi"}, {"date": "2037-03-26", "key": "rama_navami"}, {"date": "2037-04-03", "key": "good_friday"}, {"date": "2037-05-09", "key": "hanuman_jayanti"}, {"date": "2037-08-15", "key": "independence_day"}, {"date": "2037-08-21", "key": "varalakshmi"}, {"date": "2037-09-03", "key": "janmashtami"}, {"date": "2037-09-13", "key": "vinayaka_chavithi"}, {"date": "2037-10-02", "key": "gandhi_jayanti"}, {"date": "2037-10-09", "key": "mahalaya_amavasya"}, {"date": "2037-10-18", "key": "vijaya_dashami"}, {"date": "2037-11-07", "key": "deepavali"}, {"date": "2037-11-09", "key": "eid_ul_fitr"}, {"date": "2037-11-11", "key": "nagula_chavithi"}, {"date": "2037-11-22", "key": "karthika_pournami"}, {"date": "2037-12-18", "key": "vaikuntha_ekadashi"}, {"date": "2037-12-25", "key": "christmas_day"}], "2038": [{"date": "2038-01-15", "key": "sankranti"}, {"date": "2038-01-16", "key": "bakrid_eid_al_adha"}, {"date": "2038-01-26", "key": "republic_day"}, {"date": "2038-02-11", "key": "ratha_saptami"}, {"date": "2038-03-04", "key": "maha_shivaratri"}, {"date": "2038-03-21", "key": "holi"}, {"date": "2038-04-05", "key": "ugadi"}, {"date": "2038-04-14", "key": "rama_navami"}, {"date": "2038-04-23", "key": "good_friday"}, {"date": "2038-05-28", "key": "hanuman_jayanti"}, {"date": "2038-08-13", "key": "varalakshmi"}, {"date": "2038-08-15", "key": "independence_day"}, {"date": "2038-08-23", "key": "janmashtami"}, {"date": "2038-09-28", "key": "mahalaya_amavasya"}, {"date": "2038-10-02", "key": "gandhi_jayanti"}, {"date": "2038-10-07", "key": "vijaya_dashami"}, {"date": "2038-10-28", "key": "deepavali"}, {"date": "2038-10-30", "key": "eid_ul_fitr"}, {"date": "2038-10-31", "key": "nagula_chavithi"}, {"date": "2038-11-11", "key": "karthika_pournami"}, {"date": "2038-12-07", "key": "vaikuntha_ekadashi"}, {"date": "2038-12-25", "key": "christmas_day"}], "2039": [{"date": "2039-01-06", "key": "bakrid_eid_al_adha"}, {"date": "2039-01-15", "key": "sankranti"}, {"date": "2039-01-26", "key": "republic_day"}, {"date": "2039-01-31", "key": "ratha_saptami"}, {"date": "2039-02-22", "key": "maha_shivaratri"}, {"date": "2039-03-10", "key": "holi"}, {"date": "2039-03-25", "key": "ugadi"}, {"date": "2039-04-03", "key": "rama_navami"}, {"date": "2039-04-08", "key": "good_friday"}, {"date": "2039-05-17", "key": "hanuman_jayanti"}, {"date": "2039-08-12", "key": "janmashtami"}, {"date": "2039-08-15", "key": "independence_day"}, {"date": "2039-08-23", "key": "vinayaka_chavithi"}, {"date": "2039-09-18", "key": "mahalaya_amavasya"}, {"date": "2039-10-02", "key": "gandhi_jayanti"}, {"date": "2039-10-19", "key": "eid_ul_fitr"}, {"date": "2039-10-26", "key": "vijaya_dashami"}, {"date": "2039-11-16", "key": "deepavali"}, {"date": "2039-11-19", "key": "nagula_chavithi"}, {"date": "2039-11-30", "key": "karthika_pournami"}, {"date": "2039-12-25", "key": "christmas_day"}, {"date": "2039-12-26", "key": "vaikuntha_ekadashi"}, {"date": "2039-12-26", "key": "bakrid_eid_al_adha"}], "2040": [{"date": "2040-01-15", "key": "sankranti"}, {"date": "2040-01-26", "key": "republic_day"}, {"date": "2040-02-19", "key": "ratha_saptami"}, {"date": "2040-03-12", "key": "maha_shivaratri"}, {"date": "2040-03-28", "key": "holi"}, {"date": "2040-03-30", "key": "good_friday"}, {"date": "2040-04-12", "key": "ugadi"}, {"date": "2040-04-21", "key": "rama_navami"}, {"date": "2040-06-04", "key": "hanuman_jayanti"}, {"date": "2040-08-15", "key": "independence_day"}, {"date": "2040-08-29", "key": "janmashtami"}, {"date": "2040-09-10", "key": "vinayaka_chavithi"}, {"date": "2040-10-02", "key": "gandhi_jayanti"}, {"date": "2040-10-06", "key": "mahalaya_amavasya"}, {"date": "2040-10-08", "key": "eid_ul_fitr"}, {"date": "2040-10-15", "key": "vijaya_dashami"}, {"date": "2040-11-04", "key": "deepavali"}, {"date": "2040-11-08", "key": "nagula_chavithi"}, {"date": "2040-11-18", "key": "karthika_pournami"}, {"date": "2040-12-14", "key": "vaikuntha_ekadashi"}, {"date": "2040-12-15", "key": "bakrid_eid_al_adha"}, {"date": "2040-12-25", "key": "christmas_day"}], "2041": [{"date": "2041-01-15", "key": "sankranti"}, {"date": "2041-01-26", "key": "republic_day"}, {"date": "2041-02-07", "key": "ratha_saptami"}, {"date": "2041-03-01", "key": "maha_shivaratri"}, {"date": "2041-03-17", "key": "holi"}, {"date": "2041-04-10", "key": "rama_navami"}, {"date": "2041-04-19", "key": "good_friday"}, {"date": "2041-05-25", "key": "hanuman_jayanti"}, {"date": "2041-08-09", "key": "varalakshmi"}, {"date": "2041-08-15", "key": "independence_day"}, {"date": "2041-08-19", "key": "janmashtami"}, {"date": "2041-08-31", "key": "vinayaka_chavithi"}, {"date": "2041-09-25", "key": "mahalaya_amavasya"}, {"date": "2041-09-27", "key": "eid_ul_fitr"}, {"date": "2041-10-02", "key": "gandhi_jayanti"}, {"date": "2041-10-05", "key": "vijaya_dashami"}, {"date": "2041-10-25", "key": "deepavali"}, {"date": "2041-10-29", "key": "nagula_chavithi"}, {"date": "2041-11-08", "key": "karthika_pournami"}, {"date": "2041-12-04", "key": "bakrid_eid_al_adha"}, {"date": "2041-12-25", "key": "christmas_day"}], "2042": [{"date": "2042-01-15", "key": "sankranti"}, {"date": "2042-01-26", "key": "republic_day"}, {"date": "2042-01-28", "key": "ratha_saptami"}, {"date": "2042-02-19", "key": "maha_shivaratri"}, {"date": "2042-03-06", "key": "holi"}, {"date": "2042-03-22", "key": "ugadi"}, {"date": "2042-03-30", "key": "rama_navami"}, {"date": "2042-04-04", "key": "good_friday"}, {"date": "2042-05-15", "key": "hanuman_jayanti"}, {"date": "2042-08-15", "key": "independence_day"}, {"date": "2042-08-29", "key": "varalakshmi"}, {"date": "2042-09-07", "key": "janmashtami"}, {"date": "2042-09-16", "key": "eid_ul_fitr"}, {"date": "2042-09-18", "key": "vinayaka_chavithi"}, {"date": "2042-10-02", "key": "gandhi_jayanti"}, {"date": "2042-10-14", "key": "mahalaya_amavasya"}, {"date": "2042-10-24", "key": "vijaya_dashami"}, {"date": "2042-11-12", "key": "deepavali"}, {"date": "2042-11-17", "key": "nagula_chavithi"}, {"date": "2042-11-23", "key": "bakrid_eid_al_adha"}, {"date": "2042-11-27", "key": "karthika_pournami"}, {"date": "2042-12-23", "key": "vaikuntha_ekadashi"}, {"date": "2042-12-25", "key": "christmas_day"}], "2043": [{"date": "2043-01-15", "key": "sankranti"}, {"date": "2043-01-26", "key": "republic_day"}, {"date": "2043-02-16", "key": "ratha_saptami"}, {"date": "2043-03-10", "key": "maha_shivaratri"}, {"date": "2043-03-25", "key": "holi"}, {"date": "2043-03-27", "key": "good_friday"}, {"date": "2043-04-10", "key": "ugadi"}, {"date": "2043-04-17", "key": "rama_navami"}, {"date": "2043-06-03", "key": "hanuman_jayanti"}, {"date": "2043-08-15", "key": "independence_day"}, {"date": "2043-09-06", "key": "eid_ul_fitr"}, {"date": "2043-09-07", "key": "vinayaka_chavithi"}, {"date": "2043-10-02", "key": "gandhi_jayanti"}, {"date": "2043-10-03", "key": "mahalaya_amavasya"}, {"date": "2043-10-13", "key": "vijaya_dashami"}, {"date": "2043-11-01", "key": "deepavali"}, {"date": "2043-11-06", "key": "nagula_chavithi"}, {"date": "2043-11-13", "key": "bakrid_eid_al_adha"}, {"date": "2043-12-12", "key": "vaikuntha_ekadashi"}, {"date": "2043-12-25", "key": "christmas_day"}], "2044": [{"date": "2044-01-15", "key": "sankranti"}, {"date": "2044-01-26", "key": "republic_day"}, {"date": "2044-02-06", "key": "ratha_saptami"}, {"date": "2044-02-27", "key": "maha_shivaratri"}, {"date": "2044-03-13", "key": "holi"}, {"date": "2044-03-30", "key": "ugadi"}, {"date": "2044-04-06", "key": "rama_navami"}, {"date": "2044-04-15", "key": "good_friday"}, {"date": "2044-05-22", "key": "hanuman_jayanti"}, {"date": "2044-08-05", "key": "varalakshmi"}, {"date": "2044-08-15", "key": "independence_day"}, {"date": "2044-08-16", "key": "janmashtami"}, {"date": "2044-08-25", "key": "eid_ul_fitr"}, {"date": "2044-08-26", "key": "vinayaka_chavithi"}, {"date": "2044-09-21", "key": "mahalaya_amavasya"}, {"date": "2044-10-01", "key": "vijaya_dashami"}, {"date": "2044-10-02", "key": "gandhi_jayanti"}, {"date": "2044-10-20", "key": "deepavali"}, {"date": "2044-10-25", "key": "nagula_chavithi"}, {"date": "2044-11-01", "key": "bakrid_eid_al_adha"}, {"date": "2044-11-05", "key": "karthika_pournami"}, {"date": "2044-12-01", "key": "vaikuntha_ekadashi"}, {"date": "2044-12-25", "key": "christmas_day"}], "2045": [{"date": "2045-01-15", "key": "sankranti"}, {"date": "2045-01-25", "key": "ratha_saptami"}, {"date": "2045-01-26", "key": "republic_day"}, {"date": "2045-02-15", "key": "maha_shivaratri"}, {"date": "2045-03-03", "key": "holi"}, {"date": "2045-03-19", "key": "ugadi"}, {"date": "2045-03-27", "key": "rama_navami"}, {"date": "2045-04-07", "key": "good_friday"}, {"date": "2045-05-11", "key": "hanuman_jayanti"}, {"date": "2045-08-14", "key": "eid_ul_fitr"}, {"date": "2045-08-15", "key": "independence_day"}, {"date": "2045-08-25", "key": "varalakshmi"}, {"date": "2045-09-04", "key": "janmashtami"}, {"date": "2045-09-14", "key": "vinayaka_chavithi"}, {"date": "2045-10-02", "key": "gandhi_jayanti"}, {"date": "2045-10-10", "key": "mahalaya_amavasya"}, {"date": "2045-10-20", "key": "vijaya_dashami"}, {"date": "2045-10-21", "key": "bakrid_eid_al_adha"}, {"date": "2045-11-08", "key": "deepavali"}, {"date": "2045-11-12", "key": "nagula_chavithi"}, {"date": "2045-11-24", "key": "karthika_pournami"}, {"date": "2045-12-20", "key": "vaikuntha_ekadashi"}, {"date": "2045-12-25", "key": "christmas_day"}], "2046": [{"date": "2046-01-15", "key": "sankranti"}, {"date": "2046-01-26", "key": "republic_day"}, {"date": "2046-02-13", "key": "ratha_saptami"}, {"date": "2046-03-06", "key": "maha_shivaratri"}, {"date": "2046-03-22", "key": "holi"}, {"date": "2046-03-23", "key": "good_friday"}, {"date": "2046-04-07", "key": "ugadi"}, {"date": "2046-04-15", "key": "rama_navami"}, {"date": "2046-05-30", "key": "hanuman_jayanti"}, {"date": "2046-08-04", "key": "eid_ul_fitr"}, {"date": "2046-08-15", "key": "independence_day"}, {"date": "2046-08-25", "key": "janmashtami"}, {"date": "2046-09-04", "key": "vinayaka_chavithi"}, {"date": "2046-09-30", "key": "mahalaya_amavasya"}, {"date": "2046-10-02", "key": "gandhi_jayanti"}, {"date": "2046-10-09", "key": "vijaya_dashami"}, {"date": "2046-10-11", "key": "bakrid_eid_al_adha"}, {"date": "2046-10-29", "key": "deepavali"}, {"date": "2046-11-13", "key": "karthika_pournami"}, {"date": "2046-12-09", "key": "vaikuntha_ekadashi"}, {"date": "2046-12-25", "key": "christmas_day"}], "2047": [{"date": "2047-01-15", "key": "sankranti"}, {"date": "2047-01-26", "key": "republic_day"}, {"date": "2047-02-02", "key": "ratha_saptami"}, {"date": "2047-02-23", "key": "maha_shivaratri"}, {"date": "2047-03-12", "key": "holi"}, {"date": "2047-03-27", "key": "ugadi"}, {"date": "2047-04-05", "key": "rama_navami"}, {"date": "2047-04-12", "key": "good_friday"}, {"date": "2047-05-19", "key": "hanuman_jayanti"}, {"date": "2047-07-24", "key": "eid_ul_fitr"}, {"date": "2047-08-02", "key": "varalakshmi"}, {"date": "2047-08-14", "key": "janmashtami"}, {"date": "2047-08-15", "key": "independence_day"}, {"date": "2047-09-19", "key": "mahalaya_amavasya"}, {"date": "2047-09-28", "key": "vijaya_dashami"}, {"date": "2047-09-30", "key": "bakrid_eid_al_adha"}, {"date": "2047-10-02", "key": "gandhi_jayanti"}, {"date": "2047-10-19", "key": "deepavali"}, {"date": "2047-10-22", "key": "nagula_chavithi"}, {"date": "2047-11-02", "key": "karthika_pournami"}, {"date": "2047-11-28", "key": "vaikuntha_ekadashi"}, {"date": "2047-12-25", "key": "christmas_day"}], "2048": [{"date": "2048-01-15", "key": "sankranti"}, {"date": "2048-01-22", "key": "ratha_saptami"}, {"date": "2048-01-26", "key": "republic_day"}, {"date": "2048-02-13", "key": "maha_shivaratri"}, {"date": "2048-02-29", "key": "holi"}, {"date": "2048-04-03", "key": "good_friday"}, {"date": "2048-04-14", "key": "ugadi"}, {"date": "2048-04-22", "key": "rama_navami"}, {"date": "2048-06-06", "key": "hanuman_jayanti"}, {"date": "2048-07-12", "key": "eid_ul_fitr"}, {"date": "2048-08-15", "key": "independence_day"}, {"date": "2048-08-21", "key": "varalakshmi"}, {"date": "2048-08-31", "key": "janmashtami"}, {"date": "2048-09-12", "key": "vinayaka_chavithi"}, {"date": "2048-09-18", "key": "bakrid_eid_al_adha"}, {"date": "2048-10-02", "key": "gandhi_jayanti"}, {"date": "2048-10-07", "key": "mahalaya_amavasya"}, {"date": "2048-10-16", "key": "vijaya_dashami"}, {"date": "2048-11-06", "key": "deepavali"}, {"date": "2048-11-09", "key": "nagula_chavithi"}, {"date": "2048-11-20", "key": "karthika_pournami"}, {"date": "2048-12-15", "key": "vaikuntha_ekadashi"}, {"date": "2048-12-25", "key": "christmas_day"}], "2049": [{"date": "2049-01-15", "key": "sankranti"}, {"date": "2049-01-26", "key": "republic_day"}, {"date": "2049-02-09", "key": "ratha_saptami"}, {"date": "2049-03-03", "key": "maha_shivaratri"}, {"date": "2049-03-19", "key": "holi"}, {"date": "2049-04-03", "key": "ugadi"}, {"date": "2049-04-11", "key": "rama_navami"}, {"date": "2049-04-16", "key": "good_friday"}, {"date": "2049-05-26", "key": "hanuman_jayanti"}, {"date": "2049-07-02", "key": "eid_ul_fitr"}, {"date": "2049-08-13", "key": "varalakshmi"}, {"date": "2049-08-15", "key": "independence_day"}, {"date": "2049-08-20", "key": "janmashtami"}, {"date": "2049-09-01", "key": "vinayaka_chavithi"}, {"date": "2049-09-08", "key": "bakrid_eid_al_adha"}, {"date": "2049-09-27", "key": "mahalaya_amavasya"}, {"date": "2049-10-02", "key": "gandhi_jayanti"}, {"date": "2049-10-06", "key": "vijaya_dashami"}, {"date": "2049-10-26", "key": "deepavali"}, {"date": "2049-10-30", "key": "nagula_chavithi"}, {"date": "2049-11-09", "key": "karthika_pournami"}, {"date": "2049-12-05", "key": "vaikuntha_ekadashi"}, {"date": "2049-12-25", "key": "christmas_day"}], "2050": [{"date": "2050-01-15", "key": "sankranti"}, {"date": "2050-01-26", "key": "republic_day"}, {"date": "2050-01-29", "key": "ratha_saptami"}, {"date": "2050-02-20", "key": "maha_shivaratri"}, {"date": "2050-03-08", "key": "holi"}, {"date": "2050-03-23", "key": "ugadi"}, {"date": "2050-03-31", "key": "rama_navami"}, {"date": "2050-04-08", "key": "good_friday"}, {"date": "2050-05-16", "key": "hanuman_jayanti"}, {"date": "2050-06-21", "key": "eid_ul_fitr"}, {"date": "2050-08-10", "key": "janmashtami"}, {"date": "2050-08-15", "key": "independence_day"}, {"date": "2050-08-28", "key": "bakrid_eid_al_adha"}, {"date": "2050-09-20", "key": "vinayaka_chavithi"}, {"date": "2050-10-02", "key": "gandhi_jayanti"}, {"date": "2050-10-15", "key": "mahalaya_amavasya"}, {"date": "2050-10-25", "key": "vijaya_dashami"}, {"date": "2050-11-14", "key": "deepavali"}, {"date": "2050-11-18", "key": "nagula_chavithi"}, {"date": "2050-11-28", "key": "karthika_pournami"}, {"date": "2050-12-24", "key": "vaikuntha_ekadashi"}, {"date": "2050-12-25", "key": "christmas_day"}], "2051": [{"date": "2051-01-15", "key": "sankranti"}, {"date": "2051-01-26", "key": "republic_day"}, {"date": "2051-02-17", "key": "ratha_saptami"}, {"date": "2051-03-11", "key": "maha_shivaratri"}, {"date": "2051-03-27", "key": "holi"}, {"date": "2051-03-31", "key": "good_friday"}, {"date": "2051-04-19", "key": "rama_navami"}, {"date": "2051-06-04", "key": "hanuman_jayanti"}, {"date": "2051-06-11", "key": "eid_ul_fitr"}, {"date": "2051-08-15", "key": "independence_day"}, {"date": "2051-08-18", "key": "varalakshmi"}, {"date": "2051-08-18", "key": "bakrid_eid_al_adha"}, {"date": "2051-08-29", "key": "janmashtami"}, {"date": "2051-09-09", "key": "vinayaka_chavithi"}, {"date": "2051-10-02", "key": "gandhi_jayanti"}, {"date": "2051-10-04", "key": "mahalaya_amavasya"}, {"date": "2051-10-15", "key": "vijaya_dashami"}, {"date": "2051-11-03", "key": "deepavali"}, {"date": "2051-11-07", "key": "nagula_chavithi"}, {"date": "2051-11-18", "key": "karthika_pournami"}, {"date": "2051-12-14", "key": "vaikuntha_ekadashi"}, {"date": "2051-12-25", "key": "christmas_day"}], "2052": [{"date": "2052-01-16", "key": "sankranti"}, {"date": "2052-01-26", "key": "republic_day"}, {"date": "2052-02-07", "key": "ratha_saptami"}, {"date": "2052-02-29", "key": "maha_shivaratri"}, {"date": "2052-03-15", "key": "holi"}, {"date": "2052-03-31", "key": "ugadi"}, {"date": "2052-04-07", "key": "rama_navami"}, {"date": "2052-04-19", "key": "good_friday"}, {"date": "2052-05-24", "key": "hanuman_jayanti"}, {"date": "2052-05-30", "key": "eid_ul_fitr"}, {"date": "2052-08-06", "key": "bakrid_eid_al_adha"}, {"date": "2052-08-09", "key": "varalakshmi"}, {"date": "2052-08-15", "key": "independence_day"}, {"date": "2052-08-18", "key": "janmashtami"}, {"date": "2052-08-28", "key": "vinayaka_chavithi"}, {"date": "2052-09-22", "key": "mahalaya_amavasya"}, {"date": "2052-10-02", "key": "gandhi_jayanti"}, {"date": "2052-10-03", "key": "vijaya_dashami"}, {"date": "2052-10-22", "key": "deepavali"}, {"date": "2052-10-26", "key": "nagula_chavithi"}, {"date": "2052-11-06", "key": "karthika_pournami"}, {"date": "2052-12-02", "key": "vaikuntha_ekadashi"}, {"date": "2052-12-25", "key": "christmas_day"}], "2053": [{"date": "2053-01-15", "key": "sankranti"}, {"date": "2053-01-26", "key": "republic_day"}, {"date": "2053-01-27", "key": "ratha_saptami"}, {"date": "2053-02-17", "key": "maha_shivaratri"}, {"date": "2053-03-04", "key": "holi"}, {"date": "2053-03-21", "key": "ugadi"}, {"date": "2053-03-28", "key": "rama_navami"}, {"date": "2053-04-04", "key": "good_friday"}, {"date": "2053-05-13", "key": "hanuman_jayanti"}, {"date": "2053-05-19", "key": "eid_ul_fitr"}, {"date": "2053-07-26", "key": "bakrid_eid_al_adha"}, {"date": "2053-08-15", "key": "independence_day"}, {"date": "2053-08-29", "key": "varalakshmi"}, {"date": "2053-09-06", "key": "janmashtami"}, {"date": "2053-09-16", "key": "vinayaka_chavithi"}, {"date": "2053-10-02", "key": "gandhi_jayanti"}, {"date": "2053-10-11", "key": "mahalaya_amavasya"}, {"date": "2053-10-22", "key": "vijaya_dashami"}, {"date": "2053-11-10", "key": "deepavali"}, {"date": "2053-11-14", "key": "nagula_chavithi"}, {"date": "2053-12-21", "key": "vaikuntha_ekadashi"}, {"date": "2053-12-25", "key": "christmas_day"}], "2054": [{"date": "2054-01-15", "key": "sankranti"}, {"date": "2054-01-26", "key": "republic_day"}, {"date": "2054-02-15", "key": "ratha_saptami"}, {"date": "2054-03-08", "key": "maha_shivaratri"}, {"date": "2054-03-23", "key": "holi"}, {"date": "2054-03-27", "key": "good_friday"}, {"date": "2054-04-09", "key": "ugadi"}, {"date": "2054-04-16", "key": "rama_navami"}, {"date": "2054-05-09", "key": "eid_ul_fitr"}, {"date": "2054-06-01", "key": "hanuman_jayanti"}, {"date": "2054-07-16", "key": "bakrid_eid_al_adha"}, {"date": "2054-08-14", "key": "varalakshmi"}, {"date": "2054-08-15", "key": "independence_day"}, {"date": "2054-08-26", "key": "janmashtami"}, {"date": "2054-09-05", "key": "vinayaka_chavithi"}, {"date": "2054-10-01", "key": "mahalaya_amavasya"}, {"date": "2054-10-02", "key": "gandhi_jayanti"}, {"date": "2054-10-11", "key": "vijaya_dashami"}, {"date": "2054-10-30", "key": "deepavali"}, {"date": "2054-11-03", "key": "nagula_chavithi"}, {"date": "2054-11-15", "key": "karthika_pournami"}, {"date": "2054-12-11", "key": "vaikuntha_ekadashi"}, {"date": "2054-12-25", "key": "christmas_day"}], "2055": [{"date": "2055-01-15", "key": "sankranti"}, {"date": "2055-01-26", "key": "republic_day"}, {"date": "2055-02-04", "key": "ratha_saptami"}, {"date": "2055-02-25", "key": "maha_shivaratri"}, {"date": "2055-03-13", "key": "holi"}, {"date": "2055-03-29", "key": "ugadi"}, {"date": "2055-04-06", "key": "rama_navami"}, {"date": "2055-04-16", "key": "good_friday"}, {"date": "2055-04-28", "key": "eid_ul_fitr"}, {"date": "2055-05-21", "key": "hanuman_jayanti"}, {"date": "2055-07-05", "key": "bakrid_eid_al_adha"}, {"date": "2055-08-06", "key": "varalakshmi"}, {"date": "2055-08-15", "key": "independence_day"}, {"date": "2055-08-16", "key": "janmashtami"}, {"date": "2055-08-26", "key": "vinayaka_chavithi"}, {"date": "2055-09-21", "key": "mahalaya_amavasya"}, {"date": "2055-09-30", "key": "vijaya_dashami"}, {"date": "2055-10-02", "key": "gandhi_jayanti"}, {"date": "2055-10-20", "key": "deepavali"}, {"date": "2055-10-23", "key": "nagula_chavithi"}, {"date": "2055-11-04", "key": "karthika_pournami"}, {"date": "2055-11-29", "key": "vaikuntha_ekadashi"}, {"date": "2055-12-25", "key": "christmas_day"}], "2056": [{"date": "2056-01-16", "key": "sankranti"}, {"date": "2056-01-24", "key": "ratha_saptami"}, {"date": "2056-01-26", "key": "republic_day"}, {"date": "2056-02-14", "key": "maha_shivaratri"}, {"date": "2056-03-17", "key": "ugadi"}, {"date": "2056-03-25", "key": "rama_navami"}, {"date": "2056-03-31", "key": "good_friday"}, {"date": "2056-04-16", "key": "eid_ul_fitr"}, {"date": "2056-06-07", "key": "hanuman_jayanti"}, {"date": "2056-06-23", "key": "bakrid_eid_al_adha"}, {"date": "2056-08-15", "key": "independence_day"}, {"date": "2056-08-25", "key": "varalakshmi"}, {"date": "2056-09-02", "key": "janmashtami"}, {"date": "2056-09-13", "key": "vinayaka_chavithi"}, {"date": "2056-10-02", "key": "gandhi_jayanti"}, {"date": "2056-10-09", "key": "mahalaya_amavasya"}, {"date": "2056-10-18", "key": "vijaya_dashami"}, {"date": "2056-11-07", "key": "deepavali"}, {"date": "2056-11-22", "key": "karthika_pournami"}, {"date": "2056-12-17", "key": "vaikuntha_ekadashi"}, {"date": "2056-12-25", "key": "christmas_day"}], "2057": [{"date": "2057-01-15", "key": "sankranti"}, {"date": "2057-01-26", "key": "republic_day"}, {"date": "2057-02-10", "key": "ratha_saptami"}, {"date": "2057-03-04", "key": "maha_shivaratri"}, {"date": "2057-04-05", "key": "ugadi"}, {"date": "2057-04-06", "key": "eid_ul_fitr"}, {"date": "2057-04-13", "key": "rama_navami"}, {"date": "2057-04-20", "key": "good_friday"}, {"date": "2057-05-27", "key": "hanuman_jayanti"}, {"date": "2057-06-13", "key": "bakrid_eid_al_adha"}, {"date": "2057-08-15", "key": "independence_day"}, {"date": "2057-08-22", "key": "janmashtami"}, {"date": "2057-09-03", "key": "vinayaka_chavithi"}, {"date": "2057-09-28", "key": "mahalaya_amavasya"}, {"date": "2057-10-02", "key": "gandhi_jayanti"}, {"date": "2057-10-07", "key": "vijaya_dashami"}, {"date": "2057-10-28", "key": "deepavali"}, {"date": "2057-10-31", "key": "nagula_chavithi"}, {"date": "2057-11-11", "key": "karthika_pournami"}, {"date": "2057-12-06", "key": "vaikuntha_ekadashi"}, {"date": "2057-12-25", "key": "christmas_day"}], "2058": [{"date": "2058-01-15", "key": "sankranti"}, {"date": "2058-01-26", "key": "republic_day"}, {"date": "2058-01-30", "key": "ratha_saptami"}, {"date": "2058-02-22", "key": "maha_shivaratri"}, {"date": "2058-03-10", "key": "holi"}, {"date": "2058-03-25", "key": "ugadi"}, {"date": "2058-03-26", "key": "eid_ul_fitr"}, {"date": "2058-04-02", "key": "rama_navami"}, {"date": "2058-04-12", "key": "good_friday"}, {"date": "2058-05-17", "key": "hanuman_jayanti"}, {"date": "2058-06-02", "key": "bakrid_eid_al_adha"}, {"date": "2058-08-02", "key": "varalakshmi"}, {"date": "2058-08-11", "key": "janmashtami"}, {"date": "2058-08-15", "key": "independence_day"}, {"date": "2058-08-23", "key": "vinayaka_chavithi"}, {"date": "2058-09-17", "key": "mahalaya_amavasya"}, {"date": "2058-09-27", "key": "vijaya_dashami"}, {"date": "2058-10-02", "key": "gandhi_jayanti"}, {"date": "2058-11-16", "key": "deepavali"}, {"date": "2058-11-19", "key": "nagula_chavithi"}, {"date": "2058-11-30", "key": "karthika_pournami"}, {"date": "2058-12-25", "key": "vaikuntha_ekadashi"}, {"date": "2058-12-25", "key": "christmas_day"}], "2059": [{"date": "2059-01-15", "key": "sankranti"}, {"date": "2059-01-26", "key": "republic_day"}, {"date": "2059-02-18", "key": "ratha_saptami"}, {"date": "2059-03-13", "key": "maha_shivaratri"}, {"date": "2059-03-15", "key": "eid_ul_fitr"}, {"date": "2059-03-28", "key": "good_friday"}, {"date": "2059-03-29", "key": "holi"}, {"date": "2059-04-13", "key": "ugadi"}, {"date": "2059-04-21", "key": "rama_navami"}, {"date": "2059-05-22", "key": "bakrid_eid_al_adha"}, {"date": "2059-06-05", "key": "hanuman_jayanti"}, {"date": "2059-08-15", "key": "independence_day"}, {"date": "2059-08-22", "key": "varalakshmi"}, {"date": "2059-08-30", "key": "janmashtami"}, {"date": "2059-09-11", "key": "vinayaka_chavithi"}, {"date": "2059-10-02", "key": "gandhi_jayanti"}, {"date": "2059-10-06", "key": "mahalaya_amavasya"}, {"date": "2059-10-16", "key": "vijaya_dashami"}, {"date": "2059-11-05", "key": "deepavali"}, {"date": "2059-11-09", "key": "nagula_chavithi"}, {"date": "2059-11-19", "key": "karthika_pournami"}, {"date": "2059-12-15", "key": "vaikuntha_ekadashi"}, {"date": "2059-12-25", "key": "christmas_day"}], "2060": [{"date": "2060-01-16", "key": "sankranti"}, {"date": "2060-01-26", "key": "republic_day"}, {"date": "2060-02-08", "key": "ratha_saptami"}, {"date": "2060-03-01", "key": "maha_shivaratri"}, {"date": "2060-03-04", "key": "eid_ul_fitr"}, {"date": "2060-03-17", "key": "holi"}, {"date": "2060-04-09", "key": "rama_navami"}, {"date": "2060-04-16", "key": "good_friday"}, {"date": "2060-05-11", "key": "bakrid_eid_al_adha"}, {"date": "2060-05-25", "key": "hanuman_jayanti"}, {"date": "2060-08-15", "key": "independence_day"}, {"date": "2060-08-19", "key": "janmashtami"}, {"date": "2060-08-30", "key": "vinayaka_chavithi"}, {"date": "2060-09-24", "key": "mahalaya_amavasya"}, {"date": "2060-10-02", "key": "gandhi_jayanti"}, {"date": "2060-10-05", "key": "vijaya_dashami"}, {"date": "2060-10-24", "key": "deepavali"}, {"date": "2060-10-28", "key": "nagula_chavithi"}, {"date": "2060-11-08", "key": "karthika_pournami"}, {"date": "2060-12-04", "key": "vaikuntha_ekadashi"}, {"date": "2060-12-25", "key": "christmas_day"}], "2061": [{"date": "2061-01-15", "key": "sankranti"}, {"date": "2061-01-26", "key": "republic_day"}, {"date": "2061-01-28", "key": "ratha_saptami"}, {"date": "2061-02-19", "key": "maha_shivaratri"}, {"date": "2061-02-21", "key": "eid_ul_fitr"}, {"date": "2061-03-06", "key": "holi"}, {"date": "2061-03-22", "key": "ugadi"}, {"date": "2061-03-29", "key": "rama_navami"}, {"date": "2061-04-08", "key": "good_friday"}, {"date": "2061-04-30", "key": "bakrid_eid_al_adha"}, {"date": "2061-05-15", "key": "hanuman_jayanti"}, {"date": "2061-08-15", "key": "independence_day"}, {"date": "2061-08-26", "key": "varalakshmi"}, {"date": "2061-09-07", "key": "janmashtami"}, {"date": "2061-09-17", "key": "vinayaka_chavithi"}, {"date": "2061-10-02", "key": "gandhi_jayanti"}, {"date": "2061-10-13", "key": "mahalaya_amavasya"}, {"date": "2061-10-24", "key": "vijaya_dashami"}, {"date": "2061-11-12", "key": "deepavali"}, {"date": "2061-11-16", "key": "nagula_chavithi"}, {"date": "2061-11-27", "key": "karthika_pournami"}, {"date": "2061-12-23", "key": "vaikuntha_ekadashi"}, {"date": "2061-12-25", "key": "christmas_day"}], "2062": [{"date": "2062-01-15", "key": "sankranti"}, {"date": "2062-01-26", "key": "republic_day"}, {"date": "2062-02-11", "key": "eid_ul_fitr"}, {"date": "2062-02-16", "key": "ratha_saptami"}, {"date": "2062-03-10", "key": "maha_shivaratri"}, {"date": "2062-03-24", "key": "good_friday"}, {"date": "2062-03-25", "key": "holi"}, {"date": "2062-04-10", "key": "ugadi"}, {"date": "2062-04-17", "key": "rama_navami"}, {"date": "2062-04-20", "key": "bakrid_eid_al_adha"}, {"date": "2062-06-02", "key": "hanuman_jayanti"}, {"date": "2062-08-15", "key": "independence_day"}, {"date": "2062-08-18", "key": "varalakshmi"}, {"date": "2062-08-28", "key": "janmashtami"}, {"date": "2062-09-07", "key": "vinayaka_chavithi"}, {"date": "2062-10-02", "key": "gandhi_jayanti"}, {"date": "2062-10-02", "key": "mahalaya_amavasya"}, {"date": "2062-10-13", "key": "vijaya_dashami"}, {"date": "2062-11-01", "key": "deepavali"}, {"date": "2062-11-05", "key": "nagula_chavithi"}, {"date": "2062-11-16", "key": "karthika_pournami"}, {"date": "2062-12-12", "key": "vaikuntha_ekadashi"}, {"date": "2062-12-25", "key": "christmas_day"}], "2063": [{"date": "2063-01-15", "key": "sankranti"}, {"date": "2063-01-26", "key": "republic_day"}, {"date": "2063-01-31", "key": "eid_ul_fitr"}, {"date": "2063-02-06", "key": "ratha_saptami"}, {"date": "2063-02-27", "key": "maha_shivaratri"}, {"date": "2063-03-14", "key": "holi"}, {"date": "2063-03-31", "key": "ugadi"}, {"date": "2063-04-07", "key": "rama_navami"}, {"date": "2063-04-09", "key": "bakrid_eid_al_adha"}, {"date": "2063-04-13", "key": "good_friday"}, {"date": "2063-05-23", "key": "hanuman_jayanti"}, {"date": "2063-08-15", "key": "independence_day"}, {"date": "2063-08-17", "key": "janmashtami"}, {"date": "2063-08-27", "key": "vinayaka_chavithi"}, {"date": "2063-09-22", "key": "mahalaya_amavasya"}, {"date": "2063-10-02", "key": "gandhi_jayanti"}, {"date": "2063-10-02", "key": "vijaya_dashami"}, {"date": "2063-10-21", "key": "deepavali"}, {"date": "2063-10-25", "key": "nagula_chavithi"}, {"date": "2063-11-06", "key": "karthika_pournami"}, {"date": "2063-12-01", "key": "vaikuntha_ekadashi"}, {"date": "2063-12-25", "key": "christmas_day"}], "2064": [{"date": "2064-01-16", "key": "sankranti"}, {"date": "2064-01-20", "key": "eid_ul_fitr"}, {"date": "2064-01-26", "key": "republic_day"}, {"date": "2064-01-26", "key": "ratha_saptami"}, {"date": "2064-02-16", "key": "maha_shivaratri"}, {"date": "2064-03-03", "key": "holi"}, {"date": "2064-03-19", "key": "ugadi"}, {"date": "2064-03-27", "key": "rama_navami"}, {"date": "2064-03-28", "key": "bakrid_eid_al_adha"}, {"date": "2064-04-04", "key": "good_friday"}, {"date": "2064-05-10", "key": "hanuman_jayanti"}, {"date": "2064-08-15", "key": "independence_day"}, {"date": "2064-08-22", "key": "varalakshmi"}, {"date": "2064-09-04", "key": "janmashtami"}, {"date": "2064-09-14", "key": "vinayaka_chavithi"}, {"date": "2064-10-02", "key": "gandhi_jayanti"}, {"date": "2064-10-10", "key": "mahalaya_amavasya"}, {"date": "2064-10-19", "key": "vijaya_dashami"}, {"date": "2064-11-08", "key": "deepavali"}, {"date": "2064-11-12", "key": "nagula_chavithi"}, {"date": "2064-11-24", "key": "karthika_pournami"}, {"date": "2064-12-19", "key": "vaikuntha_ekadashi"}, {"date": "2064-12-25", "key": "christmas_day"}], "2065": [{"date": "2065-01-09", "key": "eid_ul_fitr"}, {"date": "2065-01-15", "key": "sankranti"}, {"date": "2065-01-26", "key": "republic_day"}, {"date": "2065-02-12", "key": "ratha_saptami"}, {"date": "2065-03-06", "key": "maha_shivaratri"}, {"date": "2065-03-18", "key": "bakrid_eid_al_adha"}, {"date": "2065-03-22", "key": "holi"}, {"date": "2065-03-27", "key": "good_friday"}, {"date": "2065-04-06", "key": "ugadi"}, {"date": "2065-04-15", "key": "rama_navami"}, {"date": "2065-05-29", "key": "hanuman_jayanti"}, {"date": "2065-08-14", "key": "varalakshmi"}, {"date": "2065-08-15", "key": "independence_day"}, {"date": "2065-08-24", "key": "janmashtami"}, {"date": "2065-09-04", "key": "vinayaka_chavithi"}, {"date": "2065-09-30", "key": "mahalaya_amavasya"}, {"date": "2065-10-02", "key": "gandhi_jayanti"}, {"date": "2065-10-09", "key": "vijaya_dashami"}, {"date": "2065-10-29", "key": "deepavali"}, {"date": "2065-11-12", "key": "karthika_pournami"}, {"date": "2065-12-08", "key": "vaikuntha_ekadashi"}, {"date": "2065-12-25", "key": "christmas_day"}, {"date": "2065-12-29", "key": "eid_ul_fitr"}], "2066": [{"date": "2066-01-15", "key": "sankranti"}, {"date": "2066-01-26", "key": "republic_day"}, {"date": "2066-02-01", "key": "ratha_saptami"}, {"date": "2066-02-23", "key": "maha_shivaratri"}, {"date": "2066-03-07", "key": "bakrid_eid_al_adha"}, {"date": "2066-03-11", "key": "holi"}, {"date": "2066-03-26", "key": "ugadi"}, {"date": "2066-04-04", "key": "rama_navami"}, {"date": "2066-04-09", "key": "good_friday"}, {"date": "2066-05-18", "key": "hanuman_jayanti"}, {"date": "2066-08-13", "key": "janmashtami"}, {"date": "2066-08-15", "key": "independence_day"}, {"date": "2066-08-25", "key": "vinayaka_chavithi"}, {"date": "2066-09-19", "key": "mahalaya_amavasya"}, {"date": "2066-09-28", "key": "vijaya_dashami"}, {"date": "2066-10-02", "key": "gandhi_jayanti"}, {"date": "2066-10-19", "key": "deepavali"}, {"date": "2066-10-22", "key": "nagula_chavithi"}, {"date": "2066-11-02", "key": "karthika_pournami"}, {"date": "2066-11-27", "key": "vaikuntha_ekadashi"}, {"date": "2066-12-18", "key": "eid_ul_fitr"}, {"date": "2066-12-25", "key": "christmas_day"}], "2067": [{"date": "2067-01-15", "key": "sankranti"}, {"date": "2067-01-21", "key": "ratha_saptami"}, {"date": "2067-01-26", "key": "republic_day"}, {"date": "2067-02-13", "key": "maha_shivaratri"}, {"date": "2067-02-24", "key": "bakrid_eid_al_adha"}, {"date": "2067-03-01", "key": "holi"}, {"date": "2067-04-01", "key": "good_friday"}, {"date": "2067-04-14", "key": "ugadi"}, {"date": "2067-04-23", "key": "rama_navami"}, {"date": "2067-06-06", "key": "hanuman_jayanti"}, {"date": "2067-08-15", "key": "independence_day"}, {"date": "2067-09-01", "key": "janmashtami"}, {"date": "2067-09-12", "key": "vinayaka_chavithi"}, {"date": "2067-10-02", "key": "gandhi_jayanti"}, {"date": "2067-10-08", "key": "mahalaya_amavasya"}, {"date": "2067-11-06", "key": "deepavali"}, {"date": "2067-11-10", "key": "nagula_chavithi"}, {"date": "2067-12-08", "key": "eid_ul_fitr"}, {"date": "2067-12-16", "key": "vaikuntha_ekadashi"}, {"date": "2067-12-25", "key": "christmas_day"}], "2068": [{"date": "2068-01-16", "key": "sankranti"}, {"date": "2068-01-26", "key": "republic_day"}, {"date": "2068-02-09", "key": "ratha_saptami"}, {"date": "2068-02-14", "key": "bakrid_eid_al_adha"}, {"date": "2068-03-03", "key": "maha_shivaratri"}, {"date": "2068-03-18", "key": "holi"}, {"date": "2068-04-03", "key": "ugadi"}, {"date": "2068-04-11", "key": "rama_navami"}, {"date": "2068-04-20", "key": "good_friday"}, {"date": "2068-05-26", "key": "hanuman_jayanti"}, {"date": "2068-08-10", "key": "varalakshmi"}, {"date": "2068-08-15", "key": "independence_day"}, {"date": "2068-08-20", "key": "janmashtami"}, {"date": "2068-09-01", "key": "vinayaka_chavithi"}, {"date": "2068-09-26", "key": "mahalaya_amavasya"}, {"date": "2068-10-02", "key": "gandhi_jayanti"}, {"date": "2068-10-06", "key": "vijaya_dashami"}, {"date": "2068-10-26", "key": "deepavali"}, {"date": "2068-10-30", "key": "nagula_chavithi"}, {"date": "2068-11-09", "key": "karthika_pournami"}, {"date": "2068-11-26", "key": "eid_ul_fitr"}, {"date": "2068-12-05", "key": "vaikuntha_ekadashi"}, {"date": "2068-12-25", "key": "christmas_day"}], "2069": [{"date": "2069-01-15", "key": "sankranti"}, {"date": "2069-01-26", "key": "republic_day"}, {"date": "2069-01-29", "key": "ratha_saptami"}, {"date": "2069-02-02", "key": "bakrid_eid_al_adha"}, {"date": "2069-02-20", "key": "maha_shivaratri"}, {"date": "2069-03-07", "key": "holi"}, {"date": "2069-03-31", "key": "rama_navami"}, {"date": "2069-04-12", "key": "good_friday"}, {"date": "2069-05-16", "key": "hanuman_jayanti"}, {"date": "2069-08-15", "key": "independence_day"}, {"date": "2069-08-30", "key": "varalakshmi"}, {"date": "2069-09-08", "key": "janmashtami"}, {"date": "2069-09-19", "key": "vinayaka_chavithi"}, {"date": "2069-10-02", "key": "gandhi_jayanti"}, {"date": "2069-10-15", "key": "mahalaya_amavasya"}, {"date": "2069-10-25", "key": "vijaya_dashami"}, {"date": "2069-11-13", "key": "deepavali"}, {"date": "2069-11-16", "key": "eid_ul_fitr"}, {"date": "2069-11-18", "key": "nagula_chavithi"}, {"date": "2069-11-28", "key": "karthika_pournami"}, {"date": "2069-12-24", "key": "vaikuntha_ekadashi"}, {"date": "2069-12-25", "key": "christmas_day"}], "2070": [{"date": "2070-01-15", "key": "sankranti"}, {"date": "2070-01-23", "key": "bakrid_eid_al_adha"}, {"date": "2070-01-26", "key": "republic_day"}, {"date": "2070-02-17", "key": "ratha_saptami"}, {"date": "2070-03-11", "key": "maha_shivaratri"}, {"date": "2070-03-26", "key": "holi"}, {"date": "2070-03-28", "key": "good_friday"}, {"date": "2070-04-19", "key": "rama_navami"}, {"date": "2070-06-04", "key": "hanuman_jayanti"}, {"date": "2070-08-15", "key": "independence_day"}, {"date": "2070-08-29", "key": "janmashtami"}, {"date": "2070-09-08", "key": "vinayaka_chavithi"}, {"date": "2070-10-02", "key": "gandhi_jayanti"}, {"date": "2070-10-04", "key": "mahalaya_amavasya"}, {"date": "2070-10-14", "key": "vijaya_dashami"}, {"date": "2070-11-02", "key": "deepavali"}, {"date": "2070-11-05", "key": "eid_ul_fitr"}, {"date": "2070-11-07", "key": "nagula_chavithi"}, {"date": "2070-11-18", "key": "karthika_pournami"}, {"date": "2070-12-14", "key": "vaikuntha_ekadashi"}, {"date": "2070-12-25", "key": "christmas_day"}], "2071": [{"date": "2071-01-12", "key": "bakrid_eid_al_adha"}, {"date": "2071-01-15", "key": "sankranti"}, {"date": "2071-01-26", "key": "republic_day"}, {"date": "2071-02-07", "key": "ratha_saptami"}, {"date": "2071-02-28", "key": "maha_shivaratri"}, {"date": "2071-03-16", "key": "holi"}, {"date": "2071-04-01", "key": "ugadi"}, {"date": "2071-04-08", "key": "rama_navami"}, {"date": "2071-04-17", "key": "good_friday"}, {"date": "2071-05-24", "key": "hanuman_jayanti"}, {"date": "2071-08-07", "key": "varalakshmi"}, {"date": "2071-08-15", "key": "independence_day"}, {"date": "2071-08-19", "key": "janmashtami"}, {"date": "2071-08-28", "key": "vinayaka_chavithi"}, {"date": "2071-09-23", "key": "mahalaya_amavasya"}, {"date": "2071-10-02", "key": "gandhi_jayanti"}, {"date": "2071-10-03", "key": "vijaya_dashami"}, {"date": "2071-10-23", "key": "deepavali"}, {"date": "2071-10-25", "key": "eid_ul_fitr"}, {"date": "2071-10-27", "key": "nagula_chavithi"}, {"date": "2071-11-07", "key": "karthika_pournami"}, {"date": "2071-12-03", "key": "vaikuntha_ekadashi"}, {"date": "2071-12-25", "key": "christmas_day"}], "2072": [{"date": "2072-01-01", "key": "bakrid_eid_al_adha"}, {"date": "2072-01-16", "key": "sankranti"}, {"date": "2072-01-26", "key": "republic_day"}, {"date": "2072-01-27", "key": "ratha_saptami"}, {"date": "2072-02-17", "key": "maha_shivaratri"}, {"date": "2072-03-04", "key": "holi"}, {"date": "2072-03-20", "key": "ugadi"}, {"date": "2072-03-28", "key": "rama_navami"}, {"date": "2072-04-08", "key": "good_friday"}, {"date": "2072-05-12", "key": "hanuman_jayanti"}, {"date": "2072-08-15", "key": "independence_day"}, {"date": "2072-08-26", "key": "varalakshmi"}, {"date": "2072-09-06", "key": "janmashtami"}, {"date": "2072-09-15", "key": "vinayaka_chavithi"}, {"date": "2072-10-02", "key": "gandhi_jayanti"}, {"date": "2072-10-11", "key": "mahalaya_amavasya"}, {"date": "2072-10-14", "key": "eid_ul_fitr"}, {"date": "2072-10-21", "key": "vijaya_dashami"}, {"date": "2072-11-10", "key": "deepavali"}, {"date": "2072-11-13", "key": "nagula_chavithi"}, {"date": "2072-11-25", "key": "karthika_pournami"}, {"date": "2072-12-21", "key": "vaikuntha_ekadashi"}, {"date": "2072-12-21", "key": "bakrid_eid_al_adha"}, {"date": "2072-12-25", "key": "christmas_day"}], "2073": [{"date": "2073-01-15", "key": "sankranti"}, {"date": "2073-01-26", "key": "republic_day"}, {"date": "2073-02-14", "key": "ratha_saptami"}, {"date": "2073-03-07", "key": "maha_shivaratri"}, {"date": "2073-03-23", "key": "holi"}, {"date": "2073-03-24", "key": "good_friday"}, {"date": "2073-04-08", "key": "ugadi"}, {"date": "2073-04-16", "key": "rama_navami"}, {"date": "2073-05-31", "key": "hanuman_jayanti"}, {"date": "2073-08-15", "key": "independence_day"}, {"date": "2073-08-26", "key": "janmashtami"}, {"date": "2073-09-05", "key": "vinayaka_chavithi"}, {"date": "2073-10-01", "key": "mahalaya_amavasya"}, {"date": "2073-10-02", "key": "gandhi_jayanti"}, {"date": "2073-10-03", "key": "eid_ul_fitr"}, {"date": "2073-10-10", "key": "vijaya_dashami"}, {"date": "2073-10-30", "key": "deepavali"}, {"date": "2073-11-03", "key": "nagula_chavithi"}, {"date": "2073-11-14", "key": "karthika_pournami"}, {"date": "2073-12-10", "key": "vaikuntha_ekadashi"}, {"date": "2073-12-10", "key": "bakrid_eid_al_adha"}, {"date": "2073-12-25", "key": "christmas_day"}], "2074": [{"date": "2074-01-15", "key": "sankranti"}, {"date": "2074-01-26", "key": "republic_day"}, {"date": "2074-02-03", "key": "ratha_saptami"}, {"date": "2074-02-24", "key": "maha_shivaratri"}, {"date": "2074-03-13", "key": "holi"}, {"date": "2074-03-28", "key": "ugadi"}, {"date": "2074-04-06", "key": "rama_navami"}, {"date": "2074-04-13", "key": "good_friday"}, {"date": "2074-05-20", "key": "hanuman_jayanti"}, {"date": "2074-08-03", "key": "varalakshmi"}, {"date": "2074-08-15", "key": "independence_day"}, {"date": "2074-08-15", "key": "janmashtami"}, {"date": "2074-08-26", "key": "vinayaka_chavithi"}, {"date": "2074-09-21", "key": "mahalaya_amavasya"}, {"date": "2074-09-22", "key": "eid_ul_fitr"}, {"date": "2074-09-30", "key": "vijaya_dashami"}, {"date": "2074-10-02", "key": "gandhi_jayanti"}, {"date": "2074-10-20", "key": "deepavali"}, {"date": "2074-11-03", "key": "karthika_pournami"}, {"date": "2074-11-29", "key": "vaikuntha_ekadashi"}, {"date": "2074-11-29", "key": "bakrid_eid_al_adha"}, {"date": "2074-12-25", "key": "christmas_day"}], "2075": [{"date": "2075-01-15", "key": "sankranti"}, {"date": "2075-01-23", "key": "ratha_saptami"}, {"date": "2075-01-26", "key": "republic_day"}, {"date": "2075-02-14", "key": "maha_shivaratri"}, {"date": "2075-03-02", "key": "holi"}, {"date": "2075-03-17", "key": "ugadi"}, {"date": "2075-03-26", "key": "rama_navami"}, {"date": "2075-04-05", "key": "good_friday"}, {"date": "2075-06-08", "key": "hanuman_jayanti"}, {"date": "2075-08-15", "key": "independence_day"}, {"date": "2075-08-23", "key": "varalakshmi"}, {"date": "2075-09-02", "key": "janmashtami"}, {"date": "2075-09-12", "key": "eid_ul_fitr"}, {"date": "2075-09-14", "key": "vinayaka_chavithi"}, {"date": "2075-10-02", "key": "gandhi_jayanti"}, {"date": "2075-10-09", "key": "mahalaya_amavasya"}, {"date": "2075-10-19", "key": "vijaya_dashami"}, {"date": "2075-11-08", "key": "deepavali"}, {"date": "2075-11-12", "key": "nagula_chavithi"}, {"date": "2075-11-19", "key": "bakrid_eid_al_adha"}, {"date": "2075-11-22", "key": "karthika_pournami"}, {"date": "2075-12-18", "key": "vaikuntha_ekadashi"}, {"date": "2075-12-25", "key": "christmas_day"}]};
+    
+    (function populateRegionalTsApFestivalsAllYears() {
+      for (let y = 2026; y <= 2075; y++) {
+        const yStr = String(y);
+        if (!FEST_50YR[yStr]) FEST_50YR[yStr] = [];
+        const list = FEST_50YR[yStr];
+        const addIfMissing = (dateStr, key) => {
+          if (!dateStr) return;
+          if (!list.some(x => x.key === key)) list.push({ date: dateStr, key });
+        };
+        const shiftIso = (iso, deltaDays) => {
+          const d = new Date(iso + 'T12:00:00');
+          d.setDate(d.getDate() + deltaDays);
+          return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        };
+
+        // Fixed solar & national/public holidays in every year
+        addIfMissing(`${yStr}-01-14`, 'bhogi');
+        addIfMissing(`${yStr}-01-15`, 'sankranti');
+        addIfMissing(`${yStr}-01-16`, 'kanuma');
+        addIfMissing(`${yStr}-01-26`, 'republic_day');
+        addIfMissing(`${yStr}-08-15`, 'independence_day');
+        addIfMissing(`${yStr}-10-02`, 'gandhi_jayanti');
+        addIfMissing(`${yStr}-12-16`, 'dhanurmasam_begins');
+        addIfMissing(`${yStr}-12-25`, 'christmas_day');
+
+        // Derive lunar-anchored TS & AP festivals relative to existing anchors in that year
+        const ratha = list.find(x => x.key === 'ratha_saptami')?.date;
+        if (ratha) {
+          addIfMissing(shiftIso(ratha, -2), 'vasant_panchami');
+          addIfMissing(shiftIso(ratha, 4), 'bhishma_ekadashi');
+          if (y % 2 === 0) addIfMissing(shiftIso(ratha, 8), 'sammakka_jatara');
+        }
+        const rama = list.find(x => x.key === 'rama_navami')?.date;
+        if (rama) {
+          addIfMissing(shiftIso(rama, 24), 'akshaya_tritiya');
+          addIfMissing(shiftIso(rama, 35), 'narasimha_jayanti');
+        }
+        const vara = list.find(x => x.key === 'varalakshmi')?.date;
+        if (vara) {
+          addIfMissing(shiftIso(vara, -36), 'toli_ekadashi');
+          addIfMissing(shiftIso(vara, -23), 'guru_purnima');
+          addIfMissing(shiftIso(vara, -19), 'telangana_bonalu');
+          addIfMissing(shiftIso(vara, -4), 'naga_panchami');
+          addIfMissing(shiftIso(vara, 7), 'raksha_bandhan');
+        }
+        const dasara = list.find(x => x.key === 'vijaya_dashami')?.date;
+        if (dasara) {
+          addIfMissing(shiftIso(dasara, -9), 'bathukamma_start');
+          addIfMissing(shiftIso(dasara, -2), 'saddula_bathukamma');
+          addIfMissing(shiftIso(dasara, 8), 'atla_tadde');
+        }
+        const karthika = list.find(x => x.key === 'karthika_pournami')?.date;
+        if (karthika) {
+          addIfMissing(shiftIso(karthika, -4), 'utthana_ekadashi');
+          addIfMissing(shiftIso(karthika, 21), 'subrahmanya_shashthi');
+          addIfMissing(shiftIso(karthika, 29), 'datta_jayanti');
+        }
+        list.sort((a, b) => a.date.localeCompare(b.date));
+      }
+    })();
+
     const FEST_META = {"sankranti": {"te": "మకర సంక్రాంతి (Makara Sankranti)", "en": "Makara Sankranti — Pedda Panduga", "category": "religious", "desc": "Sun enters Makara Rashi; Uttarayanam Punya Kalam, Ariselu, Haridasulu & harvest blessings.", "story": ["Astronomical & Puranic Significance: Makara Sankranti marks Surya Bhagavan entering Makara Rashi (Capricorn), beginning the six-month Uttarayanam northward journey.", "Surya, Shani & Bhishma Pitamaha: Surya visits his son Shani's house in Makara, symbolizing harmony; Bhishma Pitamaha awaited Uttarayanam before attaining Moksha.", "Telugu Cultural Celebrations: Celebrated as Pedda Panduga with muggulu, Ariselu, Til-Gud, and gratitude toward farmers and cattle."], "teStory": ["పండుగ విశేషం: మకర సంక్రాంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: మకర సంక్రాంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "ratha_saptami": {"te": "రథ సప్తమి (Ratha Saptami)", "en": "Ratha Saptami — Surya Jayanti", "category": "religious", "desc": "Magha Shukla Saptami; sacred Jilledu leaf/Akshata bath and Surya Namaskaram.", "story": ["Origin & Meaning: Celebrated on Magha Shukla Saptami as Surya Bhagavan's sacred manifestation day guiding health, clarity, and vitality.", "Observances: Devotees place seven Calotropis (Jilledu) leaves and rice grains on the head and shoulders during morning abhyangana bath and chant Aditya Hridayam."], "teStory": ["పండుగ విశేషం: రథ సప్తమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: రథ సప్తమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "maha_shivaratri": {"te": "మహా శివరాత్రి (Maha Shivaratri)", "en": "Maha Shivaratri — Rudra Ratri", "category": "religious", "desc": "Magha Krishna Chaturdashi; four-yama Rudrabhishekam, Bilva archana & night jagarana.", "story": ["Puranic Significance: Marks the sacred union of Lord Shiva and Parvati Devi and the manifestation of the infinite Lingodbhava jyoti.", "Observances: Full-day fasting, four-prahar abhishekam with panchamritam and Bilva leaves, and night-long Shiva nama smarana."], "teStory": ["పండుగ విశేషం: మహా శివరాత్రి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: మహా శివరాత్రి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "holi": {"te": "హోలీ పండుగ (Holi)", "en": "Holi — Kamadahanam & Rang Panchami", "category": "religious", "desc": "Phalguna Purnima celebration of devotion (Prahlada) and spring renewal.", "story": ["Puranic Legend: Celebrates Prahlada's unshakeable devotion to Lord Narayana and the triumph of truth over ego.", "Observances: Evening bonfire and joyous spring colors symbolizing warmth and renewal."], "teStory": ["పండుగ విశేషం: హోలీ పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: హోలీ పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "ugadi": {"te": "ఉగాది పండుగ (Ugadi)", "en": "Ugadi — Telugu & Kannada New Year", "category": "religious", "desc": "Chaitra Shukla Pratipada; Ugadi Pachadi (six tastes), Panchanga Sravanam & new Samvatsaram.", "story": ["Yugadi & New Samvatsaram: 'Yuga-adi' marks the dawn of a new lunar year cycle in the Chaitra Shukla Pratipada under the Amanta calendar.", "Ugadi Pachadi (Shad-Ruchulu): Neem buds, jaggery, tamarind, raw mango, salt, and chili represent life's sorrow, joy, tang, surprise, fear, and anger accepted with equanimity.", "Panchanga Sravanam: Families gather at temples and homes to listen to the year's Samvatsara, Rashi, and rainfall forecast."], "teStory": ["పండుగ విశేషం: ఉగాది పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: ఉగాది పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "rama_navami": {"te": "శ్రీరామ నవమి (Sri Rama Navami)", "en": "Sri Rama Navami — Sita Rama Kalyanam", "category": "religious", "desc": "Chaitra Shukla Navami; birth of Maryada Purushottama Sri Rama, Panakam & Vadapappu.", "story": ["Sacred Birth: Lord Sri Rama was born on Chaitra Shukla Navami in Punarvasu Nakshatra to King Dasharatha and Queen Kausalya.", "Traditions: Sita Rama Kalyanam, Panakam (jaggery-pepper drink), Vadapappu (soaked moong dal), and Ramayana parayanam."], "teStory": ["పండుగ విశేషం: శ్రీరామ నవమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: శ్రీరామ నవమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "hanuman_jayanti": {"te": "హనుమాన్ జయంతి (Hanuman Jayanti)", "en": "Hanuman Jayanti (Telugu Tradition)", "category": "religious", "desc": "Vaishakha Krishna Dashami; Sindoora archana, Vada mala & Hanuman Chalisa.", "story": ["Devotion & Strength: Reveres Sri Anjaneya Swamy—chiranjeevi, embodiment of bhakti, intellect, and selfless service to Sri Rama.", "Observances: Morning abhishekam, sindoora and betel-leaf mala offerings, and Sundara Kanda / Hanuman Chalisa recitation."], "teStory": ["పండుగ విశేషం: హనుమాన్ జయంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: హనుమాన్ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "varalakshmi": {"te": "వరలక్ష్మీ వ్రతం (Varalakshmi Vratam)", "en": "Varalakshmi Vratam — Shravana Shukravaram", "category": "religious", "desc": "Friday before Shravana Pournami; Ashta Lakshmi puja, toramu & sacred vratam.", "story": ["Sacred Vratam: Observed on the Friday preceding Shravana Pournami to invoke Ashtalakshmi—Adilakshmi, Dhanya, Dhairya, Gaja, Santana, Vijaya, Vidya, and Dhana.", "Observances: Kalasha sthapana, nine-knotted sacred thread (Toramu) tying, and traditional naivedyam."], "teStory": ["పండుగ విశేషం: వరలక్ష్మీ వ్రతం పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వరలక్ష్మీ వ్రతం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "janmashtami": {"te": "శ్రీకృష్ణాష్టమి (Krishna Janmashtami)", "en": "Sri Krishna Janmashtami (Gokulashtami)", "category": "religious", "desc": "Shravana Krishna Ashtami in Rohini; midnight Krishna puja & Gopashtami/Utla traditions.", "story": ["Divine Advent: Lord Sri Krishna appeared at midnight on Shravana Krishna Ashtami to restore Dharma and protect devotees.", "Observances: Fasting, Bhagavad Gita / Bhagavatam recitation, and midnight puja with butter/makhan offerings."], "teStory": ["పండుగ విశేషం: శ్రీకృష్ణాష్టమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: శ్రీకృష్ణాష్టమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vinayaka_chavithi": {"te": "వినాయక చవితి (Vinayaka Chavithi)", "en": "Vinayaka Chavithi (Ganesh Chaturthi)", "category": "religious", "desc": "Bhadrapada Shukla Chaturthi; clay Vinayaka puja, 21 Patri leaves & Undrallu/Kudumulu.", "story": ["Vighnaharta: Lord Vigneshwara is worshipped first before every auspicious undertaking to remove obstacles and bestow wisdom.", "Observances: Eco-friendly clay idol puja with Ekavimsati Patri (21 sacred leaves), modak/undrallu naivedyam, and immersion."], "teStory": ["పండుగ విశేషం: వినాయక చవితి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వినాయక చవితి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "mahalaya_amavasya": {"te": "మహాలయ అమావాస్య (Mahalaya Amavasya)", "en": "Mahalaya Amavasya (Pitru Paksha Samapti)", "category": "religious", "desc": "Bhadrapada Amavasya; sacred Pitru Tarpanam, Shraddha & ancestral gratitude.", "story": ["Ancestral Gratitude: Marks the culmination of Pitru Paksha, honoring ancestors and elders with water libations (Tarpanam) and charity.", "Observances: Morning river/home tarpanam and annadanam before welcoming Devi Navaratri."], "teStory": ["పండుగ విశేషం: మహాలయ అమావాస్య పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: మహాలయ అమావాస్య एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vijaya_dashami": {"te": "విజయదశమి / దసరా (Vijaya Dashami)", "en": "Vijaya Dashami (Dasara)", "category": "religious", "desc": "Ashwayuja Shukla Dashami; Devi triumph, Ayudha/Vidya puja & Shami Vriksha darshanam.", "story": ["Victory of Dharma: Marks Goddess Durga's victory over Mahishasura and Lord Rama's triumph, celebrated across Andhra & Telangana as Pedda Panduga.", "Observances: Ayudha/books/tools puja, Shami leaf exchange with elders, and evening Devi procession."], "teStory": ["పండుగ విశేషం: విజయదశమి / దసరా పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: విజయదశమి / దసరా एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "deepavali": {"te": "దీపావళి పండుగ (Deepavali)", "en": "Deepavali — Festival of Lamps", "category": "religious", "desc": "Ashwayuja Krishna Amavasya (following Naraka Chaturdashi); oil lamps & Lakshmi-Kubera puja.", "story": ["Light Over Darkness: Celebrates Naraka Chaturdashi triumph and evening Lakshmi-Ganesha-Kubera puja with rows of earthen oil lamps (Deepalu).", "Observances: Dawn oil bath, evening deeparadhana around home and courtyard, and family gatherings."], "teStory": ["పండుగ విశేషం: దీపావళి పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: దీపావళి పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "nagula_chavithi": {"te": "నాగుల చవితి (Nagula Chavithi)", "en": "Nagula Chavithi — Naga Devata Puja", "category": "religious", "desc": "Karthika Shukla Chaturthi; milk/chalimidi/sesame offering at ant-hills & Naga shrines.", "story": ["Ecological & Puranic Harmony: Honors Naga Devatas—guardians of subterranean waters, fertility, and balance in nature.", "Observances: Offering milk, chalimidi, and chimili at sacred anthills or Nagendra shrines."], "teStory": ["పండుగ విశేషం: నాగుల చవితి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: నాగుల చవితి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "karthika_pournami": {"te": "కార్తీక పౌర్ణమి (Karthika Pournami)", "en": "Karthika Pournami & Deeparadhana", "category": "religious", "desc": "Karthika Shukla Purnima; 365 oil lamps, Karthika Deepam, Jwala Toranam & Shiva/Vishnu puja.", "story": ["Sacred Full Moon of Karthika: Considered one of the holiest Pournamis in Telugu tradition for lighting 365 wicks/lamps and temple deeparadhana.", "Observances: Evening lamp lighting at temples and river ghats, Satyanarayana Vratam, and Jwala Toranam."], "teStory": ["పండుగ విశేషం: కార్తీక పౌర్ణమి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: కార్తీక పౌర్ణమి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "vaikuntha_ekadashi": {"te": "వైకుంఠ ఏకాదశి (Vaikuntha Ekadashi)", "en": "Vaikuntha Ekadashi (Mukkoti Ekadashi)", "category": "religious", "desc": "Margashirsha Shukla Ekadashi; Uttara Dwaram (Vaikuntha Dwaram) darshan & Vishnu worship.", "story": ["Vaikuntha Dwaram: Revered in Vaishnava agamas as the day the celestial gateway to Vaikuntha opens for devotees.", "Observances: Early morning Uttara Dwaram darshan, fasting/upavasam, and Vishnu sahasranama / Tiruppavai chanting."], "teStory": ["పండుగ విశేషం: వైకుంఠ ఏకాదశి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: వైకుంఠ ఏకాదశి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "republic_day": {"te": "గణతంత్ర దినోత్సవం (Republic Day)", "en": "Republic Day of India", "category": "national", "desc": "Adoption of the Constitution of India on 26 January 1950.", "story": ["Constitutional Milestone: Commemorates January 26, 1950, when India's Constitution came into effect establishing a sovereign, socialist, secular, democratic republic."], "teStory": ["పండుగ విశేషం: గణతంత్ర దినోత్సవం పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: గణతంత్ర దినోత్సవం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "independence_day": {"te": "స్వాతంత్ర్య దినోత్సవం (Independence Day)", "en": "Independence Day of India", "category": "national", "desc": "National celebration of India's independence on 15 August 1947.", "story": ["Freedom & Sovereignty: Marks August 15, 1947, honoring freedom fighters and celebrating India's sovereignty with flag hoisting and cultural programs."], "teStory": ["పండుగ విశేషం: స్వాతంత్ర్య దినోత్సవం పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: స్వాతంత్ర్య దినోత్సవం एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "gandhi_jayanti": {"te": "గాంధీ జయంతి (Gandhi Jayanti)", "en": "Gandhi Jayanti — Birth Anniversary of Mahatma Gandhi", "category": "national", "desc": "2 October birth anniversary of Mahatma Gandhi celebrating truth, ahimsa & service.", "story": ["Truth & Non-Violence: Honors Mahatma Gandhi (born October 2, 1869) and his ideals of Satya, Ahimsa, Swadeshi, and community service."], "teStory": ["పండుగ విశేషం: గాంధీ జయంతి పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: గాంధీ జయంతి एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "good_friday": {"te": "గుడ్ ఫ్రైడే (Good Friday)", "en": "Good Friday (Public Holiday)", "category": "religious", "desc": "Christian public holiday commemorating the crucifixion and sacrificial love of Jesus Christ.", "story": ["Observance & Meaning: Observed on the Friday before Easter Sunday as a public holiday across India and worldwide.", "Reflection: A solemn day of prayer, meditation, and reflection on compassion, sacrifice, and forgiveness."], "teStory": ["పండుగ విశేషం: గుడ్ ఫ్రైడే పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: గుడ్ ఫ్రైడే एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "christmas_day": {"te": "క్రిస్మస్ పండుగ (Christmas Day)", "en": "Christmas Day (Public Holiday)", "category": "religious", "desc": "25 December public holiday celebrating the birth of Jesus Christ with peace, charity & family.", "story": ["Celebration & Spirit: Celebrated on December 25 every year as a national public holiday across India.", "Traditions: Carol singing, prayers, sharing gifts and sweets, and goodwill across communities."], "teStory": ["పండుగ విశేషం: క్రిస్మస్ పండుగ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: క్రిస్మస్ పండుగ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "eid_ul_fitr": {"te": "రంజాన్ / ఈద్-ఉల్-ఫితర్ (Eid-ul-Fitr)", "en": "Eid-ul-Fitr / Ramzan (Public Holiday)", "category": "religious", "desc": "Public holiday marking the end of Ramadan fasting with Eid prayers, charity (Zakat) & festive greetings.", "story": ["Sacred Significance: Marks 1st Shawwal following the month of Ramadan fasting, self-discipline, and reflection.", "Traditions: Morning Eid namaz, giving Zakat-ul-Fitr / charity to those in need, and sharing festive meals with family and neighbors."], "teStory": ["పండుగ విశేషం: రంజాన్ / ఈద్-ఉల్-ఫితర్ పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: రంజాన్ / ఈద్-ఉల్-ఫితర్ एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "bakrid_eid_al_adha": {"te": "బక్రీద్ / ఈద్-ఉల్-అదా (Bakrid / Eid-ul-Adha)", "en": "Bakrid / Eid-ul-Adha (Public Holiday)", "category": "religious", "desc": "Public holiday honoring Prophet Ibrahim's devotion, obedience, and sharing with the community.", "story": ["Heritage & Meaning: Observed on 10th Dhul Hijjah during the Hajj season, commemorating devotion and submission to God.", "Observances: Special morning prayers, charity, and sharing festive food with relatives and neighbors."], "teStory": ["పండుగ విశేషం: బక్రీద్ / ఈద్-ఉల్-అదా పవిత్ర సంప్రదాయ పర్వదినం.", "ఆచారాలు & ప్రాముఖ్యత: భక్తులు దైవ ఆరాధన, పూజలు, జపం మరియు దానాలు చేస్తూ కుటుంబ శ్రేయస్సు కోసం ప్రార్థిస్తారు."], "hiStory": ["पर्व का महत्व: బక్రీద్ / ఈద్-ఉల్-అదా एक पावन पारंपरिक उत्सव है।", "परंपराएं: श्रद्धालु पूजा-अर्चना, दान और मंगलकामनाओं के साथ यह पर्व मनाते हैं।"]}, "subrahmanya_shashthi": {"te": "సుబ్రహ్మణ్య షష్ఠి (Subrahmanya Shashthi)", "en": "Subrahmanya Shashthi — Skanda Shashthi", "category": "religious", "desc": "Margashira Shukla Shashthi; sacred worship of Lord Subrahmanya Swamy (Kartikeya) at Mopidevi, Kukke & Tiruttani.", "story": ["Victory of Devasenapati Kartikeya: Celebrated on Margashira Shukla Shashthi, honoring Lord Subrahmanya Swamy's triumph over Tarakasura and protection of devotees.", "Telugu Observances: Devotees visit Mopidevi, Biccavolu, and Kukke Subramanya temples, offering milk, panakam, and Subrahmanya Bhujangam prayers."]}, "dhanurmasam_begins": {"te": "ధనుర్మాస ప్రారంభం (Dhanurmasam Begins)", "en": "Dhanussankramanam — Dhanurmasam Begins", "category": "religious", "desc": "Sun enters Dhanus Rashi; dawn Tiruppavai parayanam and Vishnu temple worship.", "story": ["Sacred Month of Devotion: Begins when Surya Bhagavan enters Dhanus Rashi (Sagittarius). Dedicated entirely to Lord Maha Vishnu and Andal's 30 Tiruppavai hymns at dawn."]}, "datta_jayanti": {"te": "శ్రీ దత్త జయంతి (Sri Datta Jayanti)", "en": "Sri Datta Jayanti — Birth of Sri Dattatreya Swamy", "category": "religious", "desc": "Margashira Pournami birth anniversary of Trimurti Avatara Sri Dattatreya Swamy (Pithapuram & Ganagapur).", "story": ["Incarnation of Brahma, Vishnu & Maheshwara: Born on Margashira Pournami to Sage Atri and Mata Anasuya, Sri Dattatreya is revered as the Adi Guru across Pithapuram, Ganagapur, and Kuravapuram.", "Observances: Devotees recite Sri Guru Charitra, Dattatreya Vajra Kavacham, and perform Paduka Puja."]}};
 
     function getMoonPhaseInfoFromTithi(tithiIdx, elongationDeg = null) {
@@ -4907,8 +5001,28 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         return;
       }
 
-      const visible = filtered.slice(0, 80);
-      container.innerHTML = visible.map(t => {
+      const localCityTemples = filtered.filter(t => t.distKm <= 35);
+      const localSectionBanner = localCityTemples.length ? `
+        <div class="glass gold-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">📍 ${currentLang === 'te' ? 'స్థానిక ఆలయాలు' : 'LOCAL CITY & NEIGHBORHOOD TEMPLES'} (≤ 35 km)</span>
+              <h3 class="text-sm font-bold text-white">${currentLang === 'te' ? `${localizePlaceName(userOrigin.name)} పరిసర ఆలయాలు` : `Temples in & around ${userOrigin.name}`} (${localCityTemples.length})</h3>
+            </div>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Local + Tier 3</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${localCityTemples.slice(0, 12).map(lt => `
+              <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left px-2.5 py-1 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 text-[11px] text-amber-200">
+                🛕 ${lt.name} <span class="text-slate-400 font-mono text-[10px]">(${lt.distKm} km)</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const visible = filtered.slice(0, 90);
+      container.innerHTML = localSectionBanner + visible.map(t => {
         const loc = getLocalizedTemple(t);
         const trains = getTrainsForTemple(t, termVal);
         const mapsDrive = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${t.lat},${t.lon}&travelmode=driving`;
@@ -5617,6 +5731,35 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         </div>
       `).join('');
 
+      const kalaBox = document.getElementById('kalaVratamSuitabilityBox');
+      if (kalaBox) {
+        const festsToday = getFestivalsForDate(datePicker.value);
+        const tNum = (panchang.tithiIdx % 15) + 1;
+        const vratTags = [];
+        if (festsToday.length) festsToday.forEach(f => vratTags.push(pureScriptText(f.te, f.hi, f.en)));
+        if (tNum === 11) vratTags.push(isTe ? 'ఏకాదశి వ్రతం (ఉపవాసం & విష్ణు ఆరాధన)' : 'Ekadashi Vratam (Fasting & Vishnu Worship)');
+        if (tNum === 13) vratTags.push(isTe ? 'ప్రదోష వ్రతం (సాయంత్రం శివారాధన)' : 'Pradosha Vratam (Evening Shiva Puja)');
+        if (panchang.tithiIdx === 14) vratTags.push(isTe ? 'పౌర్ణమి వ్రతం & సత్యనారాయణ పూజ' : 'Pournami Vratam & Satyanarayana Puja');
+        if (panchang.tithiIdx === 29) vratTags.push(isTe ? 'అమావాస్య పితృ తర్పణం' : 'Amavasya Pitru Tarpanam');
+        if (panchang.tithiIdx === 18) vratTags.push(isTe ? 'సంకటహర చతుర్థి గణపతి పూజ' : 'Sankatahara Chaturthi Ganapati Puja');
+        if (panchang.tithiIdx === 28) vratTags.push(isTe ? 'మాస శివరాత్రి' : 'Masa Shivaratri');
+        if (!vratTags.length) vratTags.push(isTe ? 'నిత్య దేవతార్చన & సంధ్యా దీపారాధన' : 'Nitya Devatarchana & Sandhya Deeparadhana');
+
+        const isRiktaOrAma = (tNum === 4 || tNum === 9 || tNum === 14 || panchang.tithiIdx === 29);
+        const smallGoodFit = !isRiktaOrAma
+          ? (isTe
+            ? '✅ చిన్న శుభ కార్యాలు (కొత్త అధ్యయనం, పూజలు, దానధర్మాలు, సాధారణ ప్రయాణాలు) అభిజిత్ / అమృత ఘడియలలో ప్రారంభించవచ్చు.'
+            : '✅ Favorable for small auspicious beginnings (study/learning, puja, charity, routine travel & purchases) during Abhijit or Amrutha Gadiyalu.')
+          : (isTe
+            ? '⚠️ రిక్తా తిథి / అమావాస్య: పెద్ద నూతన ప్రారంభాలు వాయిదా వేసి జపం, దానం, పితృ/దైవ ఆరాధనకు ప్రాధాన్యత ఇవ్వండి.'
+            : '⚠️ Rikta Tithi / Amavasya: Postpone major new launches; ideal for japa, charity, and spiritual observances.');
+
+        kalaBox.innerHTML = `
+          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : 'Today’s Vratams & Small Auspicious Starts'}</div>
+          <div class="text-white font-semibold">${vratTags.join(' • ')}</div>
+          <div class="text-slate-200 text-[11px] leading-relaxed">${smallGoodFit}</div>
+        `;
+      }
       document.getElementById('muhurthamList').innerHTML = calcMuhurthams(selectedDate, sun.sr.total, sun.ss.total).map(m => `
         <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5">
           <span class="text-slate-200">${m.name}</span>
@@ -5672,14 +5815,46 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     });
 
     setAppLanguage(currentLang);
-    (function openHomeOnFreshLoad() {
+    (function restoreLastActiveTabAndScroll() {
+      let targetTab = 'clock';
       try {
-        localStorage.setItem('panchtattva_active_tab', 'clock');
-        if (window.location.hash) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
+        const hashTab = (window.location.hash || '').replace('#', '').trim();
+        const savedTab = localStorage.getItem('panchtattva_active_tab') || '';
+        if (VALID_TABS.includes(hashTab)) targetTab = hashTab;
+        else if (VALID_TABS.includes(savedTab)) targetTab = savedTab;
+      } catch (e) {}
+      switchTab(targetTab, true);
+      try {
+        const savedY = parseInt(sessionStorage.getItem('panchtattva_scroll_' + targetTab) || localStorage.getItem('panchtattva_scroll_' + targetTab) || '0', 10);
+        if (savedY > 0) {
+          setTimeout(() => window.scrollTo(0, savedY), 80);
+          setTimeout(() => window.scrollTo(0, savedY), 350);
         }
       } catch (e) {}
-      switchTab('clock', true);
+    })();
+
+    (function setupBackgroundStatePersistence() {
+      const saveScrollPos = () => {
+        try {
+          const curTab = localStorage.getItem('panchtattva_active_tab') || 'clock';
+          const y = Math.round(window.scrollY || window.pageYOffset || 0);
+          sessionStorage.setItem('panchtattva_scroll_' + curTab, String(y));
+          localStorage.setItem('panchtattva_scroll_' + curTab, String(y));
+        } catch (e) {}
+      };
+      window.addEventListener('scroll', saveScrollPos, { passive: true });
+      window.addEventListener('pagehide', saveScrollPos);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          saveScrollPos();
+        } else {
+          try {
+            const curTab = localStorage.getItem('panchtattva_active_tab') || 'clock';
+            const el = document.getElementById('tab-' + curTab);
+            if (el && el.classList.contains('hidden')) switchTab(curTab, true);
+          } catch (e) {}
+        }
+      });
     })();
     fetchCityTemperatures();
     tickClocks();
@@ -5809,14 +5984,25 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ctx.font = '600 23px sans-serif';
         ctx.fillText(`Sri Parabhava Nama Samvatsaram • ${p.ayana} • ${p.teluguMonth}`, 64, 190);
 
+        const brahmaItem = muh.find(m => m.name.includes('Brahma') || m.name.includes('బ్రహ్మ'));
+        const yamaItem = muh.find(m => m.name.includes('Yamagandam') || m.name.includes('యమగండం'));
+        const gulikaItem = muh.find(m => m.name.includes('Gulika') || m.name.includes('గుళిక'));
+        const tNumShare = (p.tithiIdx % 15) + 1;
+        const vratShare = tNumShare === 11 ? 'Ekadashi Vratam' : tNumShare === 13 ? 'Pradosha Vratam' : p.tithiIdx === 14 ? 'Pournami Vratam' : p.tithiIdx === 29 ? 'Amavasya Tarpana' : p.tithiIdx === 18 ? 'Sankatahara Chaturthi' : 'Nitya Panchangam & Deeparadhana';
+        const suitShare = (tNumShare === 4 || tNumShare === 9 || tNumShare === 14 || p.tithiIdx === 29)
+          ? 'Best for Japa, Charity & Temple Darshan (Avoid Major Launches)'
+          : 'Good for Small Auspicious Starts, Study & Travel in Subha Kala';
+
         const rows = [
           [currentLang === 'te' ? 'తిథి & పక్షం' : 'Tithi & Paksha', `${p.paksha} • ${p.tithi} (${currentLang === 'te' ? 'వరకు' : 'till'} ${p.tithiEndStr})`],
-          [currentLang === 'te' ? 'నక్షత్రం & రాశి' : 'Nakshatra & Chandra Rashi', `${p.nakshatra} (till ${p.nakEndStr}) • ${p.rashi}`],
+          [currentLang === 'te' ? 'నక్షత్రం & రాశి' : 'Nakshatra & Chandra Rashi', `${p.nakshatra} • ${p.rashi}`],
           [currentLang === 'te' ? 'యోగం & కరణం' : 'Yogam & Karanam', `${p.yoga}  •  ${p.karana}`],
           [currentLang === 'te' ? 'సూర్యోదయం / సూర్యాస్తమయం' : 'Sunrise / Sunset', `🌅 ${sun.sr.str12}   |   🌇 ${sun.ss.str12}`],
-          [currentLang === 'te' ? 'అమృత ఘడియలు & అభిజిత్' : 'Amrutha Gadiyalu & Abhijit', `${amruthaItem ? amruthaItem.time : '--'}  |  ${abhijitItem ? abhijitItem.time : '--'}`],
-          [currentLang === 'te' ? 'రాహు కాలం & దుర్ముహూర్తం' : 'Rahu Kalam & Durmuhurtham', `Rahu: ${rahuItem ? rahuItem.time : '--'}  |  Durm: ${durmItem ? durmItem.time : '--'}`],
-          [currentLang === 'te' ? 'నేటి విశేషం / పండుగ' : 'Festival / Vratam Highlight', festTitle]
+          [currentLang === 'te' ? 'బ్రహ్మ & అభిజిత్ ముహూర్తం' : 'Brahma & Abhijit Muhurtham', `${brahmaItem ? brahmaItem.time : '--'}  |  ${abhijitItem ? abhijitItem.time : '--'}`],
+          [currentLang === 'te' ? 'అమృత ఘడియలు & గుళిక' : 'Amrutha Gadiyalu & Gulika', `${amruthaItem ? amruthaItem.time : '--'}  |  ${gulikaItem ? gulikaItem.time : '--'}`],
+          [currentLang === 'te' ? 'రాహు కాలం & యమగండం' : 'Rahu Kalam & Yamagandam', `Rahu: ${rahuItem ? rahuItem.time : '--'}  |  Yama: ${yamaItem ? yamaItem.time : '--'}`],
+          [currentLang === 'te' ? 'దుర్ముహూర్తం' : 'Durmuhurtham (Avoid)', `${durmItem ? durmItem.time : '--'}`],
+          [currentLang === 'te' ? 'పండుగ / వ్రతం & అనుకూలత' : 'Festival / Vratam & Suitability', `${festTitle} (${vratShare}) • ${suitShare}`]
         ];
 
         let yPos = 258;
@@ -5891,8 +6077,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const isTe = currentLang === 'te';
       const city = cities[selectedCityIndex] || cities[0];
       const now = new Date();
-      const sun = calcSunTimes(now, city.lat, city.lon, city.tz);
-      const p = getPanchangam(now, city.tz);
+      const isTodaySel = datePicker.value === todayStr;
+      const refDt = isTodaySel ? now : new Date(Date.UTC(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), 1, 0, 0));
+      const sun = calcSunTimes(selectedDate, city.lat, city.lon, city.tz);
+      const p = getPanchangam(refDt, city.tz);
       const muh = calcMuhurthams(now, sun.sr.total, sun.ss.total);
       const rahuItem = muh.find(m => m.name.includes('Rahu') || m.name.includes('రాహు'));
 
@@ -5984,3 +6172,314 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
   const obs = new MutationObserver(applyBg);
   if (document.body) obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
+
+
+    // --- HIGH-RES WELCOME SPLASH + SW UPDATE TOAST ---
+    window.dismissWelcomeSplash = () => {
+      const sp = document.getElementById('ptWelcomeSplash');
+      if (!sp) return;
+      sp.style.opacity = '0';
+      sp.style.pointerEvents = 'none';
+      setTimeout(() => { sp.style.display = 'none'; }, 650);
+    };
+
+    (function initWelcomeSplash() {
+      const sp = document.getElementById('ptWelcomeSplash');
+      const bar = document.getElementById('ptSplashBar');
+      if (!sp) return;
+      try {
+        if (sessionStorage.getItem('pt_splash_shown_v1')) {
+          sp.style.display = 'none';
+          return;
+        }
+        sessionStorage.setItem('pt_splash_shown_v1', '1');
+      } catch (e) {}
+      if (bar) setTimeout(() => { bar.style.width = '100%'; }, 120);
+      setTimeout(() => { window.dismissWelcomeSplash(); }, 1850);
+    })();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        const b = document.getElementById('swUpdateBanner');
+        if (b) b.classList.remove('hidden');
+      });
+    }
+
+
+    // ==========================================================================
+    // FEATURE ENHANCEMENTS: SW UPDATE, SMART GPS ALERTS, STOTRAM DRAWER,
+    // MOON PHASE WIDGET & 2026–2075 FESTIVAL/VRATAM QUICK-SEARCH
+    // ==========================================================================
+    let _pendingSwReg = null;
+    window.applyPendingServiceWorkerUpdate = () => {
+      try {
+        if (_pendingSwReg && _pendingSwReg.waiting) {
+          _pendingSwReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }
+      } catch (e) {}
+      window.location.reload();
+    };
+
+    (function wireServiceWorkerUpdateBanner() {
+      if (!('serviceWorker' in navigator)) return;
+      const showBanner = () => {
+        const b = document.getElementById('swUpdateBanner');
+        if (b) b.classList.remove('hidden');
+      };
+      navigator.serviceWorker.addEventListener('controllerchange', showBanner);
+      navigator.serviceWorker.ready.then((reg) => {
+        if (reg.waiting) {
+          _pendingSwReg = reg;
+          showBanner();
+        }
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              _pendingSwReg = reg;
+              showBanner();
+            }
+          });
+        });
+      }).catch(() => {});
+    })();
+
+    // --- SMART GPS ALERTS ---
+    const SMART_ALERT_DEFAULTS = {
+      rahuStart: true,
+      amrutha: true,
+      vratam: true,
+      sandhya: true
+    };
+
+    function getSmartAlertPrefs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('panchtattva_smart_alerts_v1') || 'null');
+        return { ...SMART_ALERT_DEFAULTS, ...(saved && typeof saved === 'object' ? saved : {}) };
+      } catch (e) {
+        return { ...SMART_ALERT_DEFAULTS };
+      }
+    }
+
+    window.toggleSmartAlertKey = (key) => {
+      const prefs = getSmartAlertPrefs();
+      prefs[key] = !prefs[key];
+      try { localStorage.setItem('panchtattva_smart_alerts_v1', JSON.stringify(prefs)); } catch (e) {}
+      if (prefs[key] && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        try { Notification.requestPermission(); } catch (e) {}
+      }
+      renderSmartGpsAlerts();
+    };
+
+    function renderSmartGpsAlerts() {
+      const grid = document.getElementById('smartAlertTogglesGrid');
+      const sumEl = document.getElementById('smartAlertNextSummary');
+      if (!grid) return;
+
+      const isTe = currentLang === 'te';
+      const city = cities[selectedCityIndex] || cities[0];
+      const now = new Date();
+      const sun = calcSunTimes(selectedDate, city.lat, city.lon, city.tz);
+      const p = getPanchangam(selectedDate, city.tz);
+      const muh = calcMuhurthams(selectedDate, sun.sr.total, sun.ss.total);
+      const rahuItem = muh.find(m => m.name.includes('Rahu') || m.name.includes('రాహు'));
+      const rahuStartStr = rahuItem ? (rahuItem.time.split('–')[0] || rahuItem.time).trim() : '--';
+      const amrStr = calcAmruthaGadiyalu(selectedDate, sun.sr.total, sun.ss.total);
+      const sandhyaStr = sun.ss.str12;
+      const tNum = (p.tithiIdx % 15) + 1;
+      const vratLabel = tNum === 11
+        ? (isTe ? 'ఏకాదశి వ్రతం' : 'Ekadashi Vratam')
+        : tNum === 13
+          ? (isTe ? 'ప్రదోష వ్రతం' : 'Pradosha Vratam')
+          : p.tithiIdx === 14
+            ? (isTe ? 'పౌర్ణమి వ్రతం' : 'Pournami Vratam')
+            : p.tithiIdx === 29
+              ? (isTe ? 'అమావాస్య తర్పణం' : 'Amavasya Tarpana')
+              : (isTe ? `${p.tithi} • నిత్య పూజ` : `${p.tithi} • Nitya Puja`);
+
+      const prefs = getSmartAlertPrefs();
+      const rows = [
+        {
+          key: 'rahuStart',
+          icon: '⛔',
+          title: isTe ? 'రాహు కాలం ప్రారంభం' : 'Rahu Kalam Start',
+          timeStr: rahuStartStr
+        },
+        {
+          key: 'amrutha',
+          icon: '✨',
+          title: isTe ? 'అమృత ఘడియలు' : 'Amrutha Gadiyalu',
+          timeStr: amrStr
+        },
+        {
+          key: 'vratam',
+          icon: '🪔',
+          title: isTe ? 'ఏకాదశి / ప్రదోషం / వ్రతం' : 'Ekadashi / Pradosham / Vratam',
+          timeStr: vratLabel
+        },
+        {
+          key: 'sandhya',
+          icon: '🌇',
+          title: isTe ? 'సంధ్యా దీపారాధన (సూర్యాస్తమయం)' : 'Sandhya Deeparadhana (Sunset)',
+          timeStr: sandhyaStr
+        }
+      ];
+
+      if (sumEl) {
+        sumEl.textContent = `🌅 ${sun.sr.str12} • 🌇 ${sandhyaStr}`;
+      }
+
+      grid.innerHTML = rows.map(r => {
+        const enabled = Boolean(prefs[r.key]);
+        return `
+          <button type="button" onclick="toggleSmartAlertKey('${r.key}')" class="w-full flex items-center justify-between gap-2 p-2.5 rounded-xl border text-left ${enabled ? 'bg-amber-500/15 border-amber-400/35 text-white' : 'bg-white/5 border-white/10 text-slate-400'}">
+            <div class="min-w-0">
+              <div class="font-bold text-xs">${r.icon} ${r.title}</div>
+              <div class="text-[10px] font-mono text-amber-200 mt-0.5">${r.timeStr}</div>
+            </div>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full shrink-0 ${enabled ? 'bg-emerald-500/25 text-emerald-300 font-bold' : 'bg-white/10 text-slate-400'}">
+              ${enabled ? (isTe ? 'ఆన్' : 'ON') : (isTe ? 'ఆఫ్' : 'OFF')}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // --- STOTRAM DRAWER ---
+    const STOTRAM_TEXTS = {
+      suprabhatam: {
+        titleEn: 'Venkatesa Suprabhatam (Morning Awakening)',
+        titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (ఉదయ మేలుకొలుపు)',
+        verses: [
+          'కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||',
+          'ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||',
+          'శ్రీశేషశైల సుప్రతిష్ఠిత మహాత్మనే నమో నమః — Bhuloka Vaikuntham dawn invocation for peace, clarity & auspicious energy.'
+        ]
+      },
+      sahasranamam: {
+        titleEn: 'Sri Vishnu Sahasranamam (Dhyanam & Phala Shruti)',
+        titleTe: 'శ్రీ విష్ణు సహస్రనామ స్తోత్రం (ధ్యానం & ఫలశ్రుతి)',
+        verses: [
+          'శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ||',
+          'శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||',
+          'యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః | తత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ||'
+        ]
+      },
+      lingashtakam: {
+        titleEn: 'Sri Lingashtakam (Shiva Panchakshara & Ashtakam)',
+        titleTe: 'శ్రీ లింగాష్టకం (శివారాధన స్తోత్రం)',
+        verses: [
+          'బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          'దేవముని ప్రవరార్చిత లింగం కామదహం కరుణాకర లింగమ్ | రావణ దర్ప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          'ఓం నమః శివాయ — Invocation to Lord Parameshwara for removal of obstacles, inner stillness & grace.'
+        ]
+      },
+      chalisa: {
+        titleEn: 'Sri Hanuman Chalisa (Doha & Chaupai)',
+        titleTe: 'శ్రీ హనుమాన్ చాలీసా (భక్తి & ధైర్య స్తోత్రం)',
+        verses: [
+          'శ్రీగురు చరణ సరోజ రజ నిజమన ముకుర సుధారి | బరనఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||',
+          'బుద్ధిహీన తను జానికే సుమిరౌ పవన-కుమార్ | బల బుద్ధి బిద్యా దేహు మోహి హరహు కలేశ బికార్ ||',
+          'సంకట కటే మిటే సబ పీరా | జో సుమిరై హనుమత బలబీరా ||'
+        ]
+      }
+    };
+
+    let _activeStotramKey = 'suprabhatam';
+    window.selectStotram = (key) => {
+      _activeStotramKey = STOTRAM_TEXTS[key] ? key : 'suprabhatam';
+      document.querySelectorAll('.stotram-tab').forEach(btn => {
+        const active = btn.dataset.stotram === _activeStotramKey;
+        btn.className = `stotram-tab py-1.5 px-2 rounded-xl truncate ${active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/10 text-amber-200'}`;
+      });
+      const bodyEl = document.getElementById('stotramReaderBody');
+      if (!bodyEl) return;
+      const item = STOTRAM_TEXTS[_activeStotramKey];
+      const title = currentLang === 'te' ? item.titleTe : item.titleEn;
+      bodyEl.innerHTML = `
+        <div class="font-bold text-amber-300 text-xs">${title}</div>
+        ${item.verses.map(v => `<p class="text-xs text-slate-100 font-telugu leading-relaxed">${v}</p>`).join('')}
+      `;
+    };
+
+    window.toggleStotramSpeech = () => {
+      if (typeof window.speechSynthesis === 'undefined') return;
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        return;
+      }
+      const item = STOTRAM_TEXTS[_activeStotramKey] || STOTRAM_TEXTS.suprabhatam;
+      const utter = new SpeechSynthesisUtterance(item.verses.join(' '));
+      utter.lang = currentLang === 'te' ? 'te-IN' : 'en-IN';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    };
+
+    // --- MOON PHASE WIDGET + 2026–2075 FESTIVAL SEARCH ---
+    function renderMoonPhaseWidget() {
+      const emojiEl = document.getElementById('moonWidgetEmoji');
+      const detailEl = document.getElementById('moonWidgetDetail');
+      const illumEl = document.getElementById('moonWidgetIllum');
+      if (!emojiEl || !detailEl) return;
+      const city = cities[selectedCityIndex] || cities[0];
+      const p = getPanchangam(selectedDate, city.tz);
+      const elong = ((p.moonSid - p.sunSid) % 360 + 360) % 360;
+      const info = getMoonPhaseInfoFromTithi(p.tithiIdx, elong);
+      const pct = Math.round(info.illum * 100);
+      emojiEl.textContent = info.emoji;
+      detailEl.textContent = `${currentLang === 'te' ? info.labelTe : info.labelEn} • ${p.tithi} • ${p.nakshatra}`;
+      if (illumEl) illumEl.textContent = `${pct}% ${info.waxing ? 'Waxing' : 'Waning'}`;
+    }
+
+    window.renderFiftyYearSearchResults = (rawQuery) => {
+      const resBox = document.getElementById('fiftyYearSearchResults');
+      if (!resBox) return;
+      const q = (rawQuery || document.getElementById('fiftyYearFestSearchInput')?.value || '').trim().toLowerCase();
+      if (!q) {
+        resBox.innerHTML = '';
+        return;
+      }
+      const matches = [];
+      for (let y = 2026; y <= 2075; y++) {
+        const yList = FEST_50YR[String(y)] || [];
+        for (const item of yList) {
+          const meta = FEST_META[item.key] || { te: item.key, en: item.key, desc: '' };
+          const hay = `${item.date} ${item.key} ${meta.en || ''} ${meta.te || ''} ${meta.desc || ''}`.toLowerCase();
+          if (hay.includes(q)) {
+            matches.push({ date: item.date, label: currentLang === 'te' ? meta.te : meta.en, desc: meta.desc || '' });
+          }
+          if (matches.length >= 25) break;
+        }
+        if (matches.length >= 25) break;
+      }
+      if (!matches.length) {
+        resBox.innerHTML = `<div class="text-[11px] text-slate-400 p-2 rounded-xl bg-white/5">No matching festival or Vratam found across 2026–2075 for "${q}".</div>`;
+        return;
+      }
+      resBox.innerHTML = matches.map(m => `
+        <div onclick="jumpToFestivalDate('${m.date}')" class="cursor-pointer flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 hover:bg-indigo-500/20 border border-white/10 text-[11px]">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">${m.label}</div>
+            ${m.desc ? `<div class="text-[10px] text-slate-400 truncate">${m.desc}</div>` : ''}
+          </div>
+          <span class="font-mono text-amber-300 font-bold shrink-0">${m.date}</span>
+        </div>
+      `).join('');
+    };
+
+    const _origRenderAllForEnh = typeof renderAll === 'function' ? renderAll : null;
+    if (_origRenderAllForEnh) {
+      const _prevRenderAll = renderAll;
+      renderAll = function() {
+        _prevRenderAll();
+        try { renderSmartGpsAlerts(); } catch (e) {}
+        try { renderMoonPhaseWidget(); } catch (e) {}
+      };
+    }
+
+    setTimeout(() => {
+      try { window.selectStotram(_activeStotramKey); } catch (e) {}
+      try { renderSmartGpsAlerts(); } catch (e) {}
+      try { renderMoonPhaseWidget(); } catch (e) {}
+    }, 120);
