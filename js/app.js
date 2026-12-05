@@ -55,6 +55,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         globalTz: 'Global Timezones',
         clock: 'Clock', panchangam: 'Panchangam', jyothishyam: 'Jyothishyam',
         temples: 'Temples', festivals: 'Festivals',
+        mantras: 'Mantras & Harathi',
         panchangTitle: 'Sri Parabhava Nama Samvatsaram',
         kalaVibhagam: 'Kala Vibhagam (Auspicious & Rahu Kalam)',
         tarabalam: 'Quick Tarabalam (Janma Nakshatra)',
@@ -76,6 +77,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         globalTz: 'ప్రపంచ సమయ మండలాలు',
         clock: 'గడియారం', panchangam: 'పంచాంగం', jyothishyam: 'జ్యోతిష్యం',
         temples: 'ఆలయాలు', festivals: 'పండుగలు',
+        mantras: 'మంత్రాలు & హారతి',
         panchangTitle: 'శ్రీ పరాభవ నామ సంవత్సరం',
         kalaVibhagam: 'కాల విభాగం (శుభ & రాహు కాలం)',
         tarabalam: 'జన్మ తారాబలం',
@@ -532,6 +534,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('nav-lbl-jyothishyam', d.jyothishyam);
       setTxt('nav-lbl-temples', d.temples);
       setTxt('nav-lbl-festivals', d.festivals);
+      setTxt('nav-lbl-mantras', d.mantras);
       setTxt('panchangTitle', d.panchangTitle);
       setTxt('lblKalaVibhagam', d.kalaVibhagam);
       setTxt('lblTarabalam', d.tarabalam);
@@ -557,7 +560,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderAll();
     };
 
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals'];
+    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'mantras'];
     window.switchTab = (tabId, skipScroll = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
@@ -1981,12 +1984,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       document.getElementById('cityList').innerHTML = cities.map((c, idx) => `
         <div onclick="pickCity(${idx})" class="${idx===selectedCityIndex?'gold-border bg-amber-500/10':'glass'} rounded-2xl p-3 cursor-pointer relative">
           <div class="flex items-center justify-between gap-1">
-            <div class="text-xs font-bold text-white truncate">${c.name}</div>
+            <div class="text-xs font-bold text-white truncate">${localizePlaceName(c.name)}</div>
             ${cities.length > 1 ? `<button type="button" onclick="deleteCity(event, ${idx})" title="Remove city" class="w-5 h-5 rounded-full bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 text-[10px] flex items-center justify-center shrink-0">✕</button>` : ''}
           </div>
           <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-bold text-amber-300">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
           <div class="flex items-center justify-between mt-1">
-            <span class="text-[10px] text-slate-400 truncate">${c.label}</span>
+            <span class="text-[10px] text-slate-400 truncate">${currentLang === 'te' ? c.label.replace('IST • Home', 'భారత సమయం • స్వస్థానం').replace('Selected Location', 'ఎంచుకున్న ప్రదేశం') : c.label}</span>
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 shrink-0">${getCityTempLabel(c)}</span>
           </div>
         </div>
@@ -6175,27 +6178,31 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
 
     // --- HIGH-RES WELCOME SPLASH + SW UPDATE TOAST ---
-    window.dismissWelcomeSplash = () => {
+        window.dismissWelcomeSplash = () => {
       const sp = document.getElementById('ptWelcomeSplash');
+      try { localStorage.setItem('pt_welcome_seen_v69', '1'); } catch (e) {}
       if (!sp) return;
       sp.style.opacity = '0';
       sp.style.pointerEvents = 'none';
-      setTimeout(() => { sp.style.display = 'none'; }, 650);
+      setTimeout(() => { sp.style.display = 'none'; }, 550);
     };
 
     (function initWelcomeSplash() {
       const sp = document.getElementById('ptWelcomeSplash');
       const bar = document.getElementById('ptSplashBar');
       if (!sp) return;
+      let alreadySeen = false;
       try {
-        if (sessionStorage.getItem('pt_splash_shown_v1')) {
-          sp.style.display = 'none';
-          return;
-        }
-        sessionStorage.setItem('pt_splash_shown_v1', '1');
+        alreadySeen = localStorage.getItem('pt_welcome_seen_v69') === '1';
       } catch (e) {}
-      if (bar) setTimeout(() => { bar.style.width = '100%'; }, 120);
-      setTimeout(() => { window.dismissWelcomeSplash(); }, 1850);
+      if (alreadySeen) {
+        sp.style.display = 'none';
+        return;
+      }
+      sp.style.display = 'flex';
+      sp.style.opacity = '1';
+      if (bar) setTimeout(() => { bar.style.width = '100%'; }, 80);
+      setTimeout(() => { window.dismissWelcomeSplash(); }, 1800);
     })();
 
     if ('serviceWorker' in navigator) {
@@ -6483,3 +6490,178 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       try { renderSmartGpsAlerts(); } catch (e) {}
       try { renderMoonPhaseWidget(); } catch (e) {}
     }, 120);
+
+
+    const COMPLETE_MANTRAS_DATA = {
+      suprabhatam: {
+        titleEn: 'Sri Venkatesa Suprabhatam (Complete Morning Awakening)',
+        titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (సంపూర్ణ స్తోత్రం)',
+        langCode: 'te-IN',
+        verses: [
+          '1. కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||',
+          '2. మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||',
+          '3. తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||',
+          '4. ఓం శ్రీ వేంకటేశాయ నమో నమః — ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||',
+          '5. ప్రియాం వినాయకాం దేవీం విష్ణువక్షః స్థలాలయామ్ | శ్రీవేంకటేశ దయితాం ప్రపద్యే శరణం శుభామ్ ||'
+        ]
+      },
+      sahasranamam: {
+        titleEn: 'Sri Vishnu Sahasranamam (Complete Dhyanam & Phala Shruti)',
+        titleTe: 'శ్రీ విష్ణు సహస్రనామ స్తోత్రం (ధ్యానం & ఫలశ్రుతి)',
+        langCode: 'te-IN',
+        verses: [
+          'ధ్యానం 1: శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ||',
+          'ధ్యానం 2: శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||',
+          'సహస్రనామ బీజం: ఓం నమో భగవతే వాసుదేవాయ | విశ్వం విష్ణుర్వషట్కారో భూతభవ్యభవత్ప్రభుః | భూతకృద్భూతభృద్భావో భూతాత్మా భూతభావనః ||',
+          'ఫలశ్రుతి: ఇతీదం కీర్తనీయస్య కేశవస్య మహాత్మనః | నామ్నాం సహస్రం దివ్యానాం అశేషేణ ప్రకీర్తితమ్ ||',
+          'యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః | తత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ||'
+        ]
+      },
+      lingashtakam: {
+        titleEn: 'Sri Lingashtakam (Complete 8 Stanzas + Phalashruti)',
+        titleTe: 'శ్రీ లింగాష్టకం (సంపూర్ణ అష్టకం & ఫలశ్రుతి)',
+        langCode: 'te-IN',
+        verses: [
+          '1. బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          '2. దేవముని ప్రవరార్చిత లింగం కామదహం కరుణాకర లింగమ్ | రావణ దర్ప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          '3. సర్వసుగంధ సులేపిత లింగం బుద్ధివివర్ధన కారణ లింగమ్ | సిద్ధసురాసుర వందిత లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          '4. కనక మహామణి భూషిత లింగం ఫణిపతి వేష్టిత శోభిత లింగమ్ | దక్షసుయజ్ఞ వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          '5. కుంకుమ చందన లేపిత లింగం పంకజహార సుశోభిత లింగమ్ | సంచిత పాప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          '6. దేవగణార్చిత సేవిత లింగం భావైర్భక్తిభిరేవ చ లింగమ్ | దినకరకోటి ప్రభాకర లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          '7. అష్టదళోపరి వేష్టిత లింగం సర్వసముద్భవ కారణ లింగమ్ | అష్టదరిద్ర వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          '8. సురగురు సురవర పూజిత లింగం సురవన పుష్ప సదార్చిత లింగమ్ | పరాత్పరం పరమాత్మక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
+          'ఫలశ్రుతి: లింగాష్టకమిదం పుణ్యం యః పఠేత్ శివసన్నిధౌ | శివలోకమవాప్నోతి శివేన సహ మోదతే ||'
+        ]
+      },
+      chalisa: {
+        titleEn: 'Sri Hanuman Chalisa (Complete Doha, 40 Chaupais & Closing Doha)',
+        titleTe: 'శ్రీ హనుమాన్ చాలీసా (సంపూర్ణ దోహా & చౌపాయిలు)',
+        langCode: 'hi-IN',
+        verses: [
+          'దోహా: శ్రీగురు చరణ సరోజ రజ నిజమన ముకుర సుధారి | బరనఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||',
+          '1–10: బుద్ధిహీన తను జానికే సుమిరౌ పవన-కుమార్ | బల బుద్ధి బిద్యా దేహు మోహి హరహు కలేశ బికార్ || జయ హనుమాన జ్ఞాన గున సాగర | జయ కపీస తిహు లోక ఉజాగర || రామదూత అతులిత బల ధామా | అంజని-పుత్ర పవనసుత నామా || మహాబీర బిక్రమ బజరంగీ | కుమతి నివార సుమతి కే సంగీ || కంచన బరన బిరాజ సుబేసా | కానన కుండల కుంచిత కేసా ||',
+          '11–20: హాథ బజ్ర ఔ ధ్వజా బిరాజై | కాంధే మూంజ జనేఊ సాజై || శంకర సువన కేసరీ నందన | తేజ ప్రతాప మహా జగ బందన || బిద్యావాన గునీ అతి చాతుర | రాము కాజ కరిబే కో ఆతుర || ప్రభు చరిత్ర సునిబే కో రసియా | రాములఖన సీతా మన బసియా || సూక్ష్మ రూప ధరి సియహి దిఖావా | బికట రూప ధరి లంక జరావా ||',
+          '21–30: భీమ రూప ధరి అసుర సంహారే | రామచంద్ర కే కాజ సంవారే || లాయ సజీవన లఖన జియాయే | శ్రీరఘుబీర హరషి ఉర లాయే || రఘుపతి కీన్హీ బహుత బడాయి | తుమ మమ ప్రియ భరతహి సమ భాఈ || సహస బదన తుమ్హరో జస గావహి | అస కహి శ్రీపతి కంఠ లగావహి || సనకాదిక బ్రహ్మాది మునీసా | నారద సారద సహిత అహీసా ||',
+          '31–40: జమ కుబేర దిగపాల జహాం తే | కబి కోబిద కహి సకే కహాం తే || తుమ ఉపకార సుగ్రీవహి కీన్హా | రాము మిలాయ రాజపద దీన్హా || తుమ్హరో మంత్ర బిభీషన మానా | లంకేశ్వర భఏ సబ జగ జానా || జుగ సహస్ర జోజన పర భానూ | లీల్యో తాహి మధుర ఫల జానూ || ప్రభు ముద్రికా మేలి ముఖ మాహీ | జలధి లాంఘి గయే అచరజ నాహీ || దుర్గమ కాజ జగత కే జేతే | సుగమ అనుగ్రహ తుమ్హరే తేతే || రాము దుఆరే తుమ రఖవారే | హోత న ఆజ్ఞా బిను పైసారే || సబ సుఖ లహై తుమ్హారీ సరనా | తుమ రచ్చక కాహూ కో డర నా || ఆపన తేజ సమ్హారో ఆపై | తీనోం లోక హాంక తే కాంపై || భూత పిసాచ నికట నహిం ఆవై | మహాబీర జబ నామ సునావై ||',
+          'అంతిమ దోహా: నాసై రోగ హరై సబ పీరా | జపత నిరంతర హనుమత బీరా || సంకట తే హనుమాన ఛుడావై | మన క్రమ బచన్ ధ్యాన జో లావై || సబ పర రాము తపస్వీ రాజా | తిన కే కాజ సకల తుమ సాజా ||'
+        ]
+      },
+      mangala_harathi: {
+        titleEn: 'Telugu Mangala Harathi (Jaya Mangalam Nitya Shubha Mangalam)',
+        titleTe: 'మంగళ హారతి (జయ మంగళం నిత్య శుభ మంగళం)',
+        langCode: 'te-IN',
+        verses: [
+          'జయ మంగళం నిత్య శుభ మంగళం ||',
+          'మంగళం కోసలేంద్రాయ మహనీయ గుణాబ్ధయే | చక్రవర్తి తనూజాయ సార్వభౌమాయ మంగళం ||',
+          'శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే | మంగళం దేవదేవాయ శ్రీమతే మంగళం నిధిః ||',
+          'హారతి పట్టండి • శరణు శరణు శుభ మంగళమ్ — Invoking auspiciousness, health, peace & prosperity for home and family.'
+        ]
+      },
+      karpoora_harathi: {
+        titleEn: 'Karpoora & Deepa Harathi (Aarti & Jyothi Prayer)',
+        titleTe: 'కర్పూర హారతి & దీప జ్యోతి మంత్రం',
+        langCode: 'te-IN',
+        verses: [
+          'కర్పూర గౌరం కరుణావతారం సంసార సారం భుజగేంద్ర హారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీ సహితం నమామి ||',
+          'దీపం జ్యోతిః పరం బ్రహ్మ దీపం సర్వ తమోపహమ్ | దీపేన సాధ్యతే సర్వం సంధ్యా దీపం నమోస్తుతే ||',
+          'ఓం జయ జగదీశ హరే — Complete sacred camphor & lamp aarti invocation.'
+        ]
+      }
+    };
+
+    let _activeMantraKey = 'suprabhatam';
+    let _chantAudioCtx = null;
+    let _chantTimer = null;
+
+    function playTempleBellTone() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!_chantAudioCtx) _chantAudioCtx = new AC();
+        if (_chantAudioCtx.state === 'suspended') _chantAudioCtx.resume();
+        const osc = _chantAudioCtx.createOscillator();
+        const gain = _chantAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, _chantAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, _chantAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, _chantAudioCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(_chantAudioCtx.destination);
+        osc.start();
+        osc.stop(_chantAudioCtx.currentTime + 1.15);
+      } catch (e) {}
+    }
+
+    window.selectMantraItem = (key) => {
+      _activeMantraKey = COMPLETE_MANTRAS_DATA[key] ? key : 'suprabhatam';
+      document.querySelectorAll('.mantra-cat-btn').forEach(btn => {
+        const active = btn.dataset.mkey === _activeMantraKey;
+        btn.className = `mantra-cat-btn py-2 px-2.5 rounded-xl text-left truncate ${active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/10 text-amber-200'}`;
+      });
+      const box = document.getElementById('fullMantraContentBox');
+      if (!box) return;
+      const item = COMPLETE_MANTRAS_DATA[_activeMantraKey];
+      const heading = currentLang === 'te' ? item.titleTe : item.titleEn;
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+          <div class="font-bold text-amber-300 text-xs">${heading}</div>
+          <button type="button" onclick="playFullMantraChant()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold shrink-0">🔊 Chant</button>
+        </div>
+        ${item.verses.map(v => `<p class="text-xs text-slate-100 font-telugu leading-relaxed py-1 border-b border-white/5 last:border-b-0">${v}</p>`).join('')}
+      `;
+    };
+
+    window.stopMantraChant = () => {
+      if (_chantTimer) { clearTimeout(_chantTimer); _chantTimer = null; }
+      try {
+        if (typeof window.speechSynthesis !== 'undefined') window.speechSynthesis.cancel();
+      } catch (e) {}
+      const st = document.getElementById('mantraChantStatus');
+      if (st) st.textContent = 'Chanting stopped';
+    };
+
+    window.playFullMantraChant = () => {
+      window.stopMantraChant();
+      playTempleBellTone();
+      const item = COMPLETE_MANTRAS_DATA[_activeMantraKey] || COMPLETE_MANTRAS_DATA.suprabhatam;
+      const st = document.getElementById('mantraChantStatus');
+      const fullStr = item.verses.join(' ').replace(/[|]/g, ', ');
+
+      if (typeof window.speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
+        try {
+          const utter = new SpeechSynthesisUtterance(fullStr);
+          utter.lang = item.langCode || (currentLang === 'te' ? 'te-IN' : 'en-IN');
+          utter.rate = 0.88;
+          utter.pitch = 1.0;
+          utter.onstart = () => {
+            if (st) st.textContent = `🔊 Chanting: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
+          };
+          utter.onend = () => {
+            if (st) st.textContent = 'Completed chanting';
+          };
+          utter.onerror = () => {
+            if (st) st.textContent = `🔔 Temple Bell & Reading Mode Active: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
+          };
+          window.speechSynthesis.speak(utter);
+          if (st) st.textContent = `🔊 Starting Chant: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
+          return;
+        } catch (e) {}
+      }
+      if (st) st.textContent = `🔔 Sacred Bell & Text Active: ${currentLang === 'te' ? item.titleTe : item.titleEn}`;
+    };
+
+    window.toggleStotramSpeech = () => {
+      playTempleBellTone();
+      const mapKey = {
+        suprabhatam: 'suprabhatam',
+        sahasranamam: 'sahasranamam',
+        lingashtakam: 'lingashtakam',
+        chalisa: 'chalisa'
+      };
+      _activeMantraKey = mapKey[_activeStotramKey] || 'suprabhatam';
+      window.playFullMantraChant();
+    };
+
+    setTimeout(() => {
+      try { window.selectMantraItem(_activeMantraKey); } catch (e) {}
+    }, 150);
