@@ -99,12 +99,12 @@
           sp.style.display = 'flex';
           sp.style.opacity = '1';
           if (bar) {
-            bar.style.transition = 'width 3.0s linear';
-            setTimeout(function() { bar.style.width = '100%'; }, 40);
+            bar.style.transition = 'width 10.0s linear';
+            setTimeout(function() { bar.style.width = '100%'; }, 50);
           }
           setTimeout(function() {
             if (window.dismissWelcomeSplash) window.dismissWelcomeSplash();
-          }, 3200);
+          }, 10000);
         }
       } catch (e) {}
     })();
@@ -641,6 +641,7 @@
 
     </section>
 
+      <div id="vedaPurohithDeskBox" class="mt-3.5"></div>
     <!-- TAB 3: FULL VEDIC JYOTHISHYAM & KUNDALI CHARTS -->
     <section id="tab-jyothishyam" class="hidden space-y-3.5">
       <div class="glass gold-border rounded-2xl p-4 space-y-3">
@@ -1078,5 +1079,58 @@
   </nav>
 
   <script src="./js/app.js"></script>
+
+<script>
+  (function enableCollapsibleTabHeadings() {
+    function makeAccordionCard(cardEl, idx) {
+      if (!cardEl || cardEl.dataset.accReady === '1') return;
+      // Find first heading or prominent title bar inside card
+      const hdr = cardEl.querySelector(':scope > h2, :scope > h3, :scope > div:first-child');
+      if (!hdr) return;
+      const bodyNodes = Array.from(cardEl.children).filter(ch => ch !== hdr);
+      if (!bodyNodes.length) return;
+
+      cardEl.dataset.accReady = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'acc-body space-y-2.5 pt-2';
+      bodyNodes.forEach(bn => wrap.appendChild(bn));
+      cardEl.appendChild(wrap);
+
+      // Start first card in a tab expanded, subsequent cards collapsed to headings for clean scrolling
+      const startOpen = (idx === 0);
+      if (!startOpen) wrap.classList.add('hidden');
+
+      const badge = document.createElement('span');
+      badge.className = 'acc-chevron text-[10px] font-mono px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0 ml-2';
+      badge.textContent = startOpen ? '▼ Open' : '▶ Tap';
+
+      hdr.classList.add('cursor-pointer', 'select-none', 'flex', 'items-center', 'justify-between');
+      hdr.appendChild(badge);
+
+      hdr.addEventListener('click', function(ev) {
+        if (ev.target && (ev.target.tagName === 'BUTTON' || ev.target.tagName === 'SELECT' || ev.target.tagName === 'INPUT')) return;
+        const isHidden = wrap.classList.toggle('hidden');
+        badge.textContent = isHidden ? '▶ Tap' : '▼ Open';
+      });
+    }
+
+    function initAccordions() {
+      ['tab-panchangam', 'tab-jyothishyam', 'tab-festivals'].forEach(tabId => {
+        const sec = document.getElementById(tabId);
+        if (!sec) return;
+        const cards = Array.from(sec.querySelectorAll(':scope > .glass, :scope > div.glass'));
+        cards.forEach((c, i) => makeAccordionCard(c, i));
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(initAccordions, 150));
+    } else {
+      setTimeout(initAccordions, 150);
+    }
+    window.addEventListener('hashchange', () => setTimeout(initAccordions, 100));
+  })();
+</script>
+
 </body>
 </html>
