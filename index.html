@@ -92,16 +92,14 @@
         if (!sp) return;
         var navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
         var isReload = (navEntries.length && navEntries[0].type === 'reload') || (window.performance && performance.navigation && performance.navigation.type === 1);
-        var alreadyShownFresh = sessionStorage.getItem('pt_fresh_welcome_shown_v71') === '1';
-        if (isReload || alreadyShownFresh) {
+        if (isReload) {
           sp.style.display = 'none';
         } else {
-          sessionStorage.setItem('pt_fresh_welcome_shown_v71', '1');
           sp.style.display = 'flex';
           sp.style.opacity = '1';
           setTimeout(function() {
             if (window.dismissWelcomeSplash) window.dismissWelcomeSplash();
-          }, 1150);
+          }, 1100);
         }
       } catch (e) {}
     })();
@@ -151,7 +149,7 @@
             <div class="mt-1.5 space-y-1">
               <h2 id="heroCityName" class="text-lg font-bold text-white leading-snug break-words">Secunderabad</h2>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="heroCityTemp" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">🌡️ --°C</span>
+                <span id="heroCityTemp" class="inline-block text-[10px] font-mono px-2 py-0.5 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/30 whitespace-normal break-words">🌡️ --°C</span>
               </div>
             </div>
             <p id="heroCitySub" class="text-xs text-slate-400 mt-1 truncate">IST • Home • 17.49°N, 78.50°E</p>
@@ -589,6 +587,7 @@
           <div id="moonPhaseIcon" class="text-3xl">🌔</div>
         </div>
         <div class="grid grid-cols-1 gap-2 mt-3" id="panchaAngasGrid"></div>
+        <div id="krishnaTithiExplainBox" class="mt-3"></div>
         <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
           <span id="shareCardHint" class="text-[10px] text-slate-400">Share daily Panchangam & Rahu Kalam as image</span>
           <button id="sharePanchCardBtn" type="button" onclick="sharePanchangamCardImage()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px] shrink-0">📤 Share Panchangam Card</button>
@@ -628,7 +627,47 @@
       </div>
 
       
-      <!-- SAVED FAMILY KUNDALI PROFILES -->
+
+    <!-- TAB 3: FULL VEDIC JYOTHISHYAM & KUNDALI CHARTS -->
+    <section id="tab-jyothishyam" class="hidden space-y-3.5">
+      <div class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">BRIHAT PARASHARA HORA SHASTRA • JANMA KUNDALI</span>
+          <h2 id="jyHeading" class="text-lg font-telugu font-bold text-white">Janma Kundali, Rashi Chart &amp; Personality</h2>
+          <p id="jySubDesc" class="text-[11px] text-slate-400">Enter Date, Time &amp; Place of Birth for Lagna Kundali Chart, Navagraha Sthiti, Janma Rashi, Nakshatra Pada, Gana, Yoni, Nadi &amp; Detailed Nature Analysis.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <label id="lblJyName" class="text-[10px] text-slate-400 block mb-1">Full Name</label>
+            <input id="jyName" type="text" placeholder="e.g. Vinod / Rudransh" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label id="lblJyPlace" class="text-[10px] text-slate-400 block mb-1">Birth Place</label>
+            <select id="jyPlace" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-xs text-white">
+              <option value="17.3850|78.4867|Hyderabad / Secunderabad">Hyderabad / Secunderabad</option>
+              <option value="16.5062|80.6480|Vijayawada">Vijayawada</option>
+              <option value="17.6868|83.2185|Visakhapatnam">Visakhapatnam</option>
+              <option value="13.6288|79.4192|Tirupati">Tirupati</option>
+              <option value="17.9689|79.5941|Warangal">Warangal</option>
+              <option value="18.6725|78.0941|Nizamabad">Nizamabad</option>
+              <option value="14.4426|79.9865|Nellore">Nellore</option>
+              <option value="15.8281|78.0373|Kurnool">Kurnool</option>
+              <option value="12.9716|77.5946|Bengaluru">Bengaluru</option>
+              <option value="13.0827|80.2707|Chennai">Chennai</option>
+            </select>
+          </div>
+          <div>
+            <label id="lblJyDob" class="text-[10px] text-slate-400 block mb-1">Date of Birth</label>
+            <input id="jyDob" type="date" value="1995-10-15" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
+          </div>
+          <div>
+            <label id="lblJyTob" class="text-[10px] text-slate-400 block mb-1">Time of Birth</label>
+            <input id="jyTob" type="time" value="08:30" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
+          </div>
+        </div>
+
+              <!-- SAVED FAMILY KUNDALI PROFILES -->
         <div class="pt-1 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">👨‍👩‍👦 SAVED FAMILY PROFILES</span>
@@ -965,34 +1004,25 @@
     </section>
 
 
-    <!-- TAB 6: COMPLETE MANTRAS, SLOKAS, POEMS, STORIES & HARATHIS BY DEITY -->
+    <!-- TAB 6: COMPLETE DEVOTIONAL GRANTHAM (NO CHANTING) -->
     <section id="tab-mantras" class="hidden space-y-3.5">
-      <div class="rounded-3xl bg-gradient-to-br from-amber-950/60 via-slate-900/85 to-indigo-950/60 border border-amber-400/40 p-4 space-y-3.5 shadow-xl">
-        <div class="flex items-center justify-between gap-2 flex-wrap border-b border-white/10 pb-3">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">🕉️ SACRED DEVOTIONAL SANCTUARY</span>
-            <h2 class="text-lg font-telugu font-bold text-white mt-0.5">Deity Slokas, Keertanas, Stories &amp; Harathis</h2>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="mantraPlayBtn" onclick="playDivineMantraChant()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-bold text-xs shadow">🎶 Chant Deity</button>
-            <button type="button" id="mantraStopBtn" onclick="stopMantraChant()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold text-xs">⏹ Stop</button>
-          </div>
+      <div class="rounded-3xl bg-gradient-to-br from-amber-950/70 via-slate-900/95 to-indigo-950/75 border border-amber-400/40 p-4 space-y-3.5 shadow-2xl">
+        <div class="border-b border-white/10 pb-3">
+          <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">📿 SACRED DEVOTIONAL GRANTHAM</span>
+          <h2 class="text-lg font-telugu font-bold text-white mt-0.5">Deity Slokas, Keertanas, Stories, Hummings &amp; Harathis</h2>
+          <p class="text-[11px] text-slate-300 mt-0.5">Browse complete devotional texts segregated by Deity and category.</p>
         </div>
 
-        <div id="mantraChantStatus" class="text-[11px] font-mono text-amber-200 bg-black/35 border border-amber-400/20 rounded-xl px-3 py-2">
-          ✨ Shruti Tanpura + Reverent Chanting Ready • Choose a Deity below
-        </div>
-
-        <!-- DEITY SELECTOR CARDS -->
-        <div id="deitySelectorBar" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
+        <!-- DEITY SELECTOR GRID -->
+        <div id="deitySelectorBar" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
 
         <!-- CATEGORY FILTER PILLS -->
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
           <button type="button" data-mcat="ALL" onclick="setMantraSubCategory('ALL')" class="mcat-pill px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-[11px] shrink-0">All</button>
           <button type="button" data-mcat="SLOKA" onclick="setMantraSubCategory('SLOKA')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-amber-200 text-[11px] shrink-0">📜 Slokas &amp; Stotrams</button>
-          <button type="button" data-mcat="POEM" onclick="setMantraSubCategory('POEM')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] shrink-0">🎶 Poems &amp; Songs</button>
+          <button type="button" data-mcat="POEM" onclick="setMantraSubCategory('POEM')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] shrink-0">🎶 Songs &amp; Keertanas</button>
           <button type="button" data-mcat="STORY" onclick="setMantraSubCategory('STORY')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-orange-200 text-[11px] shrink-0">📖 Sacred Stories</button>
-          <button type="button" data-mcat="HUMMING" onclick="setMantraSubCategory('HUMMING')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-purple-200 text-[11px] shrink-0">🧘 Hummings</button>
+          <button type="button" data-mcat="HUMMING" onclick="setMantraSubCategory('HUMMING')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-purple-200 text-[11px] shrink-0">🧘 Nama Japa / Hummings</button>
           <button type="button" data-mcat="HARATHI" onclick="setMantraSubCategory('HARATHI')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-[11px] shrink-0">🪔 Harathis</button>
         </div>
 
