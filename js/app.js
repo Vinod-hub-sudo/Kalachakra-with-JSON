@@ -5882,11 +5882,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (ktBox && typeof renderKrishnaTithiExplanation === 'function') {
         ktBox.innerHTML = `<div class="p-3 rounded-xl bg-indigo-950/40 border border-indigo-400/30 text-xs text-slate-100 leading-relaxed">${renderKrishnaTithiExplanation(panchang)}</div>`;
       }
-
-      const vpBox = document.getElementById('vedaPurohithDeskBox');
-      if (vpBox && typeof renderVedaPurohithAssistant === 'function') {
-        vpBox.innerHTML = renderVedaPurohithAssistant(selectedDate, panchang, sun);
-      }
       const kalaBox = document.getElementById('kalaVratamSuitabilityBox');
       if (kalaBox) {
         const festsToday = getFestivalsForDate(datePicker.value);
@@ -7389,59 +7384,4 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       });
 
       return { detailedDashas, liveGrahas };
-    }
-
-
-    function renderVedaPurohithAssistant(dateObj, panchang, sun) {
-      const isTe = currentLang === 'te';
-      const activeCity = cities[selectedCityIndex] || cities[0];
-      const dtInfo = formatDateWithDay(datePicker.value);
-      const dow = dateObj.getDay();
-      const tNum = (panchang.tithiIdx % 15) + 1;
-      const isEkadashi = (tNum === 11);
-      const isPradosha = (tNum === 13);
-      const isPournami = (panchang.tithiIdx === 14);
-      const isAmavasya = (panchang.tithiIdx === 29);
-
-      const vratVidhi = isAmavasya
-        ? (isTe ? 'అమావాస్య పితృ తర్పణం • తిల తర్పణం • అన్నదానం ప్రాధాన్యం' : 'Amavasya Pitru Tarpanam, Sesha/Til Tarpanam & Annadanam')
-        : isPournami
-          ? (isTe ? 'పౌర్ణమి సత్యనారాయణ వ్రతం • లక్ష్మీ నారాయణ పూజ & దీపారాధన' : 'Pournami Satyanarayana Vratam, Lakshmi-Narayana Puja & Deeparadhana')
-          : isEkadashi
-            ? (isTe ? 'ఏకాదశి ఉపవాసం • విష్ణు సహస్రనామ పారాయణం & తులసీ పూజ' : 'Ekadashi Vratam, Vishnu Sahasranama Parayanam & Tulasi Puja')
-            : isPradosha
-              ? (isTe ? 'ప్రదోష కాల శివాభిషేకం • బిల్వార్చన & రుద్ర పారాయణం' : 'Pradosha Kala Shiva Abhishekam, Bilva Archana & Rudram')
-              : (isTe ? 'నిత్య సంధ్యావందనం • గణపతి పూజ • నవగ్రహ & ఇష్టదేవతార్చన' : 'Nitya Sandhyavandanam, Ganapati Puja, Navagraha & Ishta Devatarchana');
-
-      const samagriList = isTe
-        ? 'పసుపు, కుంకుమ, అక్షతలు, గంధం, తమలపాకులు, వక్కలు, అరటిపండ్లు, కొబ్బరికాయ, కర్పూరం, అగరుబత్తులు, నెయ్యి, దీపపు ప్రమిదలు, దర్భ/తులసి/బిల్వ పత్రాలు, కలశ వస్త్రాలు & దక్షిణ తాంబూలం.'
-        : 'Turmeric, Kumkum, Akshata (rice), Chandanam, Betel leaves & nuts, Bananas, Coconut, Camphor, Agarbatti, Cow Ghee, Deepam wicks, Darbha/Tulasi/Bilva leaves, Kalasha cloth & Dakshina.';
-
-      const sankalpamLine = isTe
-        ? `మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం • ${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha} • ${panchang.tithi} • ${panchang.nakshatra} • ${panchang.yoga} • ${panchang.karana} • ${localizePlaceName(activeCity.name)} (${dtInfo.dayName}).`
-        : `Mama upatta samasta duritakshaya dvara Sri Parameshwara prityartham • ${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha} • ${panchang.tithi} • ${panchang.nakshatra} • ${panchang.yoga} • ${panchang.karana} • ${activeCity.name} (${dtInfo.dayName}).`;
-
-      return `
-        <div class="glass gold-border rounded-2xl p-4 space-y-2.5 text-xs">
-          <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🕉️ VEDA PUROHITH DAILY DESK (వేద పురోహిత నిత్య సహాయకారి)</span>
-              <h3 class="text-sm font-telugu font-bold text-white mt-0.5">${isTe ? 'సంకల్పం, వ్రత విధానం & పూజా సామాగ్రి' : 'Sankalpam Reference, Vratam Vidhi & Pooja Samagri'}</h3>
-            </div>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">${sun.sr.str12}</span>
-          </div>
-          <div class="p-2.5 rounded-xl bg-amber-950/35 border border-amber-400/25 space-y-1">
-            <div class="text-[10px] font-bold text-amber-300 uppercase">${isTe ? '📜 సంకల్ప వివరములు' : '📜 Sankalpam Anga Summary'}</div>
-            <p class="text-[11px] font-telugu text-slate-100 leading-relaxed">${sankalpamLine}</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-white/5 space-y-1">
-            <div class="text-[10px] font-bold text-emerald-300 uppercase">${isTe ? '🪔 విశేష వ్రత / పూజా విధానం' : '🪔 Daily / Special Vratam & Archana Focus'}</div>
-            <p class="text-[11px] font-telugu text-slate-200 leading-relaxed">${vratVidhi}</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-white/5 space-y-1">
-            <div class="text-[10px] font-bold text-sky-300 uppercase">${isTe ? '🧺 పూజా & హోమ సామాగ్రి జాబితా' : '🧺 Essential Pooja & Homam Samagri'}</div>
-            <p class="text-[11px] font-telugu text-slate-300 leading-relaxed">${samagriList}</p>
-          </div>
-        </div>
-      `;
     }
