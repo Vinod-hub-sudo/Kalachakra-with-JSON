@@ -90,11 +90,16 @@
       try {
         var sp = document.getElementById('ptWelcomeSplash');
         if (!sp) return;
-        if (localStorage.getItem('pt_welcome_seen_v69') === '1') {
+        var navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+        var isReload = (navEntries.length && navEntries[0].type === 'reload') || (window.performance && performance.navigation && performance.navigation.type === 1);
+        var seen = localStorage.getItem('pt_welcome_seen_v70') === '1';
+        if (isReload || seen) {
           sp.style.display = 'none';
+          localStorage.setItem('pt_welcome_seen_v70', '1');
         } else {
           sp.style.display = 'flex';
           sp.style.opacity = '1';
+          localStorage.setItem('pt_welcome_seen_v70', '1');
         }
       } catch (e) {}
     })();
@@ -670,26 +675,6 @@
       </div>
 
       
-      <!-- TEMPLE DARSHAN & STOTRAM QUICK-DRAWER (OFFLINE READY) -->
-      <div id="stotramQuickDrawer" class="glass gold-border rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">📿 OFFLINE DARSHAN &amp; STOTRAM DRAWER</span>
-            <h3 class="text-sm font-telugu font-bold text-white">Suprabhatam • Vishnu Sahasranamam • Lingashtakam • Hanuman Chalisa</h3>
-          </div>
-          <button type="button" id="stotramVoiceBtn" onclick="toggleStotramSpeech()" class="px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-bold">
-            🔊 Chant / Speak
-          </button>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] font-bold">
-          <button type="button" data-stotram="suprabhatam" onclick="selectStotram('suprabhatam')" class="stotram-tab py-1.5 px-2 rounded-xl bg-amber-500 text-slate-950 truncate">🌅 Suprabhatam</button>
-          <button type="button" data-stotram="sahasranamam" onclick="selectStotram('sahasranamam')" class="stotram-tab py-1.5 px-2 rounded-xl bg-white/10 text-amber-200 truncate">🪷 Vishnu Sahasranamam</button>
-          <button type="button" data-stotram="lingashtakam" onclick="selectStotram('lingashtakam')" class="stotram-tab py-1.5 px-2 rounded-xl bg-white/10 text-sky-200 truncate">🔱 Lingashtakam</button>
-          <button type="button" data-stotram="chalisa" onclick="selectStotram('chalisa')" class="stotram-tab py-1.5 px-2 rounded-xl bg-white/10 text-orange-200 truncate">🐒 Hanuman Chalisa</button>
-        </div>
-        <div id="stotramReaderBody" class="p-3 rounded-xl bg-slate-950/70 border border-white/10 space-y-2 text-xs text-slate-100 leading-relaxed"></div>
-      </div>
-
       <div id="panchangFestivalStoryBox"></div>
     </section>
 
@@ -1069,34 +1054,36 @@
     </section>
 
 
-    <!-- TAB 6: COMPLETE MANTRAS, SUPRABHATAMS & HARATHIS -->
+    <!-- TAB 6: COMPLETE MANTRAS, SLOKAS, POEMS & HARATHIS BY DEITY -->
     <section id="tab-mantras" class="hidden space-y-3.5">
       <div class="glass gold-border rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">📿 COMPLETE STOTRAM, SUPRABHATAM &amp; HARATHI GRANTHAM</span>
-            <h2 class="text-base font-telugu font-bold text-white">Mantras, Suprabhatams &amp; Harathis (Full Text &amp; Chant)</h2>
+            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">📿 DEVOTIONAL GRANTHAM • SEGREGATED BY DEITY</span>
+            <h2 class="text-base font-telugu font-bold text-white">Slokas • Suprabhatams • Poems • Hummings • Harathis</h2>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" id="mantraPlayBtn" onclick="playFullMantraChant()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">▶ Chant All</button>
+            <button type="button" id="mantraPlayBtn" onclick="playDivineMantraChant()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow">🕉️ Divine Chant</button>
             <button type="button" id="mantraStopBtn" onclick="stopMantraChant()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold text-xs">⏹ Stop</button>
           </div>
         </div>
-        <div id="mantraChantStatus" class="text-[11px] font-mono text-amber-200 bg-white/5 rounded-xl px-3 py-1.5">Ready to chant in Telugu / Sanskrit / Hindi voice</div>
+        <div id="mantraChantStatus" class="text-[11px] font-mono text-amber-200 bg-white/5 rounded-xl px-3 py-1.5">Select a Deity &amp; Category below for Sacred Shruti Drone + Chanting</div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] font-bold">
-          <button type="button" data-mkey="suprabhatam" onclick="selectMantraItem('suprabhatam')" class="mantra-cat-btn py-2 px-2.5 rounded-xl bg-amber-500 text-slate-950 text-left truncate">🌅 Venkatesa Suprabhatam</button>
-          <button type="button" data-mkey="sahasranamam" onclick="selectMantraItem('sahasranamam')" class="mantra-cat-btn py-2 px-2.5 rounded-xl bg-white/10 text-amber-200 text-left truncate">🪷 Vishnu Sahasranamam</button>
-          <button type="button" data-mkey="lingashtakam" onclick="selectMantraItem('lingashtakam')" class="mantra-cat-btn py-2 px-2.5 rounded-xl bg-white/10 text-sky-200 text-left truncate">🔱 Sri Lingashtakam</button>
-          <button type="button" data-mkey="chalisa" onclick="selectMantraItem('chalisa')" class="mantra-cat-btn py-2 px-2.5 rounded-xl bg-white/10 text-orange-200 text-left truncate">🐒 Hanuman Chalisa (Full)</button>
-          <button type="button" data-mkey="mangala_harathi" onclick="selectMantraItem('mangala_harathi')" class="mantra-cat-btn py-2 px-2.5 rounded-xl bg-white/10 text-emerald-200 text-left truncate">🪔 Mangala Harathi (Telugu)</button>
-          <button type="button" data-mkey="karpoora_harathi" onclick="selectMantraItem('karpoora_harathi')" class="mantra-cat-btn py-2 px-2.5 rounded-xl bg-white/10 text-pink-200 text-left truncate">🔥 Karpoora &amp; Deepa Harathi</button>
+        <!-- DEITY SELECTOR PILLS -->
+        <div id="deitySelectorBar" class="flex gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
+
+        <!-- CATEGORY FILTER (ALL / SLOKAS / POEMS & SONGS / HUMMINGS / HARATHIS) -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-mcat="ALL" onclick="setMantraSubCategory('ALL')" class="mcat-pill px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-bold text-[11px] shrink-0">All</button>
+          <button type="button" data-mcat="SLOKA" onclick="setMantraSubCategory('SLOKA')" class="mcat-pill px-2.5 py-1 rounded-full bg-white/10 text-amber-200 text-[11px] shrink-0">📜 Slokas &amp; Stotrams</button>
+          <button type="button" data-mcat="POEM" onclick="setMantraSubCategory('POEM')" class="mcat-pill px-2.5 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] shrink-0">🎶 Poems &amp; Keertanas</button>
+          <button type="button" data-mcat="HUMMING" onclick="setMantraSubCategory('HUMMING')" class="mcat-pill px-2.5 py-1 rounded-full bg-white/10 text-purple-200 text-[11px] shrink-0">🧘 Hummings &amp; Dhyanam</button>
+          <button type="button" data-mcat="HARATHI" onclick="setMantraSubCategory('HARATHI')" class="mcat-pill px-2.5 py-1 rounded-full bg-white/10 text-emerald-200 text-[11px] shrink-0">🪔 Harathis</button>
         </div>
 
-        <div id="fullMantraContentBox" class="p-3.5 rounded-2xl bg-slate-950/75 border border-amber-400/25 space-y-2.5 text-xs text-slate-100 leading-relaxed max-h-[65vh] overflow-y-auto"></div>
+        <div id="fullMantraContentBox" class="space-y-3 max-h-[68vh] overflow-y-auto"></div>
       </div>
     </section>
-
   </main>
 
   <!-- Temple Transparent Frosted-Glass Sub-Tab Overlay -->
