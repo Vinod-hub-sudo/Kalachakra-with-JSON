@@ -6357,7 +6357,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       sp.style.display = 'flex';
       sp.style.opacity = '1';
       if (bar) setTimeout(() => { bar.style.width = '100%'; }, 60);
-      setTimeout(() => { window.dismissWelcomeSplash(); }, 1100);
+      setTimeout(() => { window.dismissWelcomeSplash(); }, 3200);
     })();
 
     if ('serviceWorker' in navigator) {
