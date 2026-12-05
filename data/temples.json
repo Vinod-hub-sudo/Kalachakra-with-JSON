@@ -21604,5 +21604,314 @@
       "స్థల పురాణం & విశిష్టత: తెలంగాణ రాష్ట్రంలోని మేడ్చల్-మల్కాజిగిరి జిల్లాలో కొలువైన శ్రీ గోదాదేవి సమేత లక్ష్మీ వేంకటేశ్వర స్వామి ఆలయం (ఏ.ఎస్.రావు నగర్) ఆలయం ఎంతో ప్రాచీనమైన మరియు మహిమాన్వితమైన పుణ్యక్షేత్రం. ఆగమ శాస్త్రం మరియు పురాణ గాథల ప్రకారం భక్తుల కోర్కెలను తీర్చే క్షేత్రంగా ప్రసిద్ధి చెందింది.",
       "ఆలయ సంప్రదాయం & శిల్పకళ: మేడ్చల్-మల్కాజిగిరి ప్రాంతపు సంప్రదాయ ఆలయ నిర్మాణ శైలిని ప్రతిబింబిస్తూ, తరతరాలుగా నిత్య అభిషేకాలు, అర్చనలు మరియు వార్షిక బ్రహ్మోత్సవాలు వైభవంగా నిర్వహించబడుతున్నాయి."
     ]
+  },
+  {
+    "id": "t_hyd_sitarambagh_temple",
+    "name": "Sri Sitaram Bagh Temple (Sitarambagh, Hyderabad)",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "mandal": "Nampally",
+    "village": "Sitarambagh",
+    "lat": 17.3765,
+    "lon": 78.4586,
+    "tier": "TIER2",
+    "rating": 4.7,
+    "deity": "Sri Sita Ramachandra Swamy",
+    "corridor": "HYD",
+    "timings": "06:00 AM – 12:00 PM & 05:00 PM – 08:30 PM",
+    "bestTime": "Sri Rama Navami & Vaikuntha Ekadashi",
+    "lastMile": "Auto/cab from Nampally (HYB) or Mallepally",
+    "nearby": [
+      "Nampally",
+      "Mallepally",
+      "Birla Mandir (4 km)"
+    ],
+    "history": [
+      "Heritage Architecture (1833 AD): Built by Seth Puranmal Ganeriwala with royal patronage of the Nizam of Hyderabad, Sri Sitaram Bagh Temple spans over 25 acres with towering Dravidian-Rajasthani Gopurams, pillared mandapams, and sacred pushkarini.",
+      "Festivals & Sevas: Celebrates grand Brahmotsavams during Sri Rama Navami and Kartika Masam deepotsavam."
+    ],
+    "travelGuide": {
+      "alightStation": "Hyderabad Deccan / Nampally (HYB)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "2.5 km",
+      "localTransportOptions": [
+        "City Bus",
+        "Auto / Cab"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_akkanna_madanna_mahankali",
+    "name": "Sri Akkanna Madanna Mahankali Mandiram (Haribowli, Old City)",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "mandal": "Charminar",
+    "village": "Haribowli / Shalibanda",
+    "lat": 17.3547,
+    "lon": 78.4764,
+    "tier": "TIER2",
+    "rating": 4.8,
+    "deity": "Goddess Sri Mahankali",
+    "corridor": "HYD",
+    "timings": "05:30 AM – 01:00 PM & 04:30 PM – 09:00 PM",
+    "bestTime": "Ashadha Bonalu & Devi Navaratrulu",
+    "lastMile": "Auto/cab from Charminar / Falaknuma",
+    "nearby": [
+      "Charminar (1.5 km)",
+      "Lal Darwaza Mahankali Temple (1.8 km)",
+      "Chowmahalla Palace"
+    ],
+    "history": [
+      "Golconda Era Lineage: Named after Akkanna and Madanna, the 17th-century ministers of the Golconda court who worshipped Goddess Mahankali here.",
+      "Historic Ashadha Bonalu: Famous for the royal elephant Ghatam procession across Hyderabad Old City during Ashadha Bonalu."
+    ],
+    "travelGuide": {
+      "alightStation": "Falaknuma / Kacheguda (KCG)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "3.5 km",
+      "localTransportOptions": [
+        "MMTS / City Bus",
+        "Auto / Cab"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_lal_darwaza_mahankali",
+    "name": "Sri Simhavahini Mahankali Temple (Lal Darwaza, Hyderabad)",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "mandal": "Charminar",
+    "village": "Lal Darwaza",
+    "lat": 17.3474,
+    "lon": 78.4812,
+    "tier": "TIER2",
+    "rating": 4.8,
+    "deity": "Sri Simhavahini Mahankali",
+    "corridor": "HYD",
+    "timings": "05:30 AM – 01:00 PM & 04:30 PM – 09:00 PM",
+    "bestTime": "Ashadha Bonalu & Navaratri",
+    "lastMile": "Auto/cab from Falaknuma or Charminar",
+    "nearby": [
+      "Charminar (2.2 km)",
+      "Akkanna Madanna Temple (1.8 km)"
+    ],
+    "history": [
+      "1908 Musi Flood Vow: Established over a century ago following the great Musi River floods when devotees prayed to Goddess Simhavahini Mahankali for the protection of Hyderabad.",
+      "Bonalu & Rangam: One of the primary epicenters of Telangana Ashadha Bonalu festivities."
+    ],
+    "travelGuide": {
+      "alightStation": "Falaknuma / Kacheguda (KCG)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "3.0 km",
+      "localTransportOptions": [
+        "City Bus",
+        "Auto / Cab"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_iskcon_abids",
+    "name": "ISKCON Sri Sri Radha Madanmohan Mandir (Abids, Hyderabad)",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "mandal": "Nampally",
+    "village": "Abids / Nampally Station Road",
+    "lat": 17.3912,
+    "lon": 78.4722,
+    "tier": "TIER2",
+    "rating": 4.8,
+    "deity": "Sri Sri Radha Madanmohan, Gaura Nitai & Jagannath",
+    "corridor": "HYD",
+    "timings": "04:30 AM – 01:00 PM & 04:15 PM – 08:30 PM",
+    "bestTime": "Sri Krishna Janmashtami, Radhashtami & Sunday Sandhya Aarti",
+    "lastMile": "Walkable (500 m) from Nampally Railway Station & Metro",
+    "nearby": [
+      "Nampally Station (0.5 km)",
+      "Birla Mandir (2.2 km)",
+      "Abids"
+    ],
+    "history": [
+      "Spiritual Landmark: Inaugurated in 1978, the Abids ISKCON temple is a vibrant center for Bhagavad Gita discourses, Mangala Aarti, Harinam Sankirtan, and Govinda prasadam.",
+      "Deities: Houses exquisitely adorned idols of Sri Sri Radha Madanmohan, Sri Gaura Nitai, and Lord Jagannath, Baladeva, and Subhadra."
+    ],
+    "travelGuide": {
+      "alightStation": "Hyderabad Deccan / Nampally (HYB)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "0.5 km",
+      "localTransportOptions": [
+        "Hyderabad Metro (Nampally)",
+        "Walk / Auto"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_ashtalakshmi_kothapet",
+    "name": "Sri Ashtalakshmi Temple (Vasavi Colony, Kothapet, Hyderabad)",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "mandal": "Saroornagar",
+    "village": "Kothapet / Dilsukhnagar",
+    "lat": 17.3728,
+    "lon": 78.5453,
+    "tier": "TIER2",
+    "rating": 4.8,
+    "deity": "Ashta Lakshmi (Eight Forms of Goddess Mahalakshmi)",
+    "corridor": "HYD",
+    "timings": "06:00 AM – 12:30 PM & 05:00 PM – 09:00 PM",
+    "bestTime": "Varalakshmi Vratam, Shravana Fridays & Deepavali",
+    "lastMile": "Metro to Chaitanyapuri / Victoria Memorial + 1 km auto",
+    "nearby": [
+      "Dilsukhnagar",
+      "Karmanghat Hanuman Temple (4.5 km)",
+      "LB Nagar"
+    ],
+    "history": [
+      "Chola-Style Rajagopuram: Built in 1996 by the Kanchi Kamakoti Peetham trust, featuring intricate sculptures of all eight manifestations of Goddess Lakshmi—Adi, Dhanya, Dhairya, Gaja, Santana, Vijaya, Vidya, and Dhana Lakshmi."
+    ],
+    "travelGuide": {
+      "alightStation": "Kacheguda (KCG) / Secunderabad (SC)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "8.5 km",
+      "localTransportOptions": [
+        "Hyderabad Metro (Red Line)",
+        "City Bus / Auto"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_tadbund_veeranjaneya",
+    "name": "Sri Tadbund Veeranjaneya Swamy Temple (Secunderabad)",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "mandal": "Secunderabad",
+    "village": "Tadbund / Bowenpally",
+    "lat": 17.4608,
+    "lon": 78.4876,
+    "tier": "TIER2",
+    "rating": 4.8,
+    "deity": "Sri Veeranjaneya Swamy (Self-Manifested Hanuman)",
+    "corridor": "HYD",
+    "timings": "05:30 AM – 12:30 PM & 04:30 PM – 09:00 PM",
+    "bestTime": "Tuesdays, Saturdays & Hanuman Jayanti",
+    "lastMile": "Auto/cab from Secunderabad Jn (4.5 km) or Paradise Metro",
+    "nearby": [
+      "Paradise Secunderabad (2.5 km)",
+      "Bolarum (6 km)",
+      "Ujjaini Mahankali Temple (4 km)"
+    ],
+    "history": [
+      "Swayambhu Kshetra: Over 250 years old, this revered shrine in Secunderabad Cantonment houses a powerful self-manifested (Swayambhu) granite murti of Sri Veeranjaneya Swamy discovered amidst palm groves (Tadbund).",
+      "Devotee Tradition: Thousands visit on Tuesdays and Saturdays for Sindoora Archana and Vadamala."
+    ],
+    "travelGuide": {
+      "alightStation": "Secunderabad Jn (SC)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "4.5 km",
+      "localTransportOptions": [
+        "Metro (Paradise)",
+        "City Bus / Auto"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_ratnalayam_shamirpet",
+    "name": "Sri Ratnalayam Venkateswara Swamy Temple (Shamirpet)",
+    "state": "Telangana",
+    "district": "Medchal-Malkajgiri",
+    "mandal": "Shamirpet",
+    "village": "Aliabad / Shamirpet",
+    "lat": 17.5892,
+    "lon": 78.5714,
+    "tier": "TIER2",
+    "rating": 4.7,
+    "deity": "Sri Lakshmi Venkateswara Swamy, Padmavathi & Andal",
+    "corridor": "HYD",
+    "timings": "06:00 AM – 01:00 PM & 04:00 PM – 08:30 PM",
+    "bestTime": "Saturdays, Vaikuntha Ekadashi & Brahmotsavams",
+    "lastMile": "TGSRTC buses or cab via Rajiv Rahadari (11 km from Bolarum)",
+    "nearby": [
+      "Bolarum (11 km)",
+      "Shamirpet Lake (3 km)",
+      "Keesaragutta (14 km)"
+    ],
+    "history": [
+      "Abhinava Tirupati of North Hyderabad: Situated along Rajiv Rahadari near Shamirpet, Ratnalayam was consecrated under Sri Chinna Jeeyar Swamy's guidance and is renowned for serene Agama worship and annual Kalyanotsavams."
+    ],
+    "travelGuide": {
+      "alightStation": "Bolarum (BMO) / Secunderabad Jn (SC)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "11 km",
+      "localTransportOptions": [
+        "TGSRTC Shamirpet Bus",
+        "Auto / Cab"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_ttd_jubilee_hills",
+    "name": "TTD Sri Venkateswara Swamy Temple (Jubilee Hills, Hyderabad)",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "mandal": "Khairatabad",
+    "village": "Jubilee Hills",
+    "lat": 17.4316,
+    "lon": 78.4068,
+    "tier": "TIER2",
+    "rating": 4.8,
+    "deity": "Sri Venkateswara Swamy",
+    "corridor": "HYD",
+    "timings": "06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM",
+    "bestTime": "Saturdays, Vaikuntha Ekadashi & Garuda Seva",
+    "lastMile": "Walkable from Jubilee Hills Check Post / Peddamma Temple Metro",
+    "nearby": [
+      "Sri Peddamma Talli Temple (1 km)",
+      "KBR Park",
+      "Banjara Hills"
+    ],
+    "history": [
+      "Tirumala Tirupati Devasthanams Shrine: Built and managed by TTD on a serene hillock in Jubilee Hills following authentic Vaikhanasa Agama rituals of Tirumala."
+    ],
+    "travelGuide": {
+      "alightStation": "Secunderabad Jn (SC) / Hyderabad (HYB)",
+      "directStatus": "Local City Shrine",
+      "onwardDistance": "11 km",
+      "localTransportOptions": [
+        "Hyderabad Metro (Blue Line)",
+        "Auto / Cab"
+      ]
+    }
+  },
+  {
+    "id": "t_hyd_anantha_padmanabha_vikarabad",
+    "name": "Sri Anantha Padmanabha Swamy Temple (Ananthagiri Hills)",
+    "state": "Telangana",
+    "district": "Vikarabad",
+    "mandal": "Vikarabad",
+    "village": "Ananthagiri Hills",
+    "lat": 17.3119,
+    "lon": 77.8617,
+    "tier": "TIER2",
+    "rating": 4.7,
+    "deity": "Sri Anantha Padmanabha Swamy",
+    "corridor": "HYD",
+    "timings": "06:00 AM – 01:00 PM & 03:30 PM – 07:30 PM",
+    "bestTime": "Kartika Masam & Monsoon/Winter Weekends",
+    "lastMile": "Vikarabad Railway Station (5 km) or 65 km drive from Hyderabad",
+    "nearby": [
+      "Ananthagiri Forest Viewpoint",
+      "Kotipally Reservoir"
+    ],
+    "history": [
+      "Birthplace of Musi River: Nestled in the lush Eastern Ghats forests of Ananthagiri Hills, this ancient shrine marks the origin of the Musi River and features a sacred cave sanctum of Lord Anantha Padmanabha."
+    ],
+    "travelGuide": {
+      "alightStation": "Vikarabad Jn (VKB)",
+      "directStatus": "Direct Railhead Town",
+      "onwardDistance": "5 km",
+      "localTransportOptions": [
+        "Auto / Local Jeep",
+        "TGSRTC Bus"
+      ]
+    }
   }
 ]
