@@ -4695,78 +4695,111 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     
     // --- DIRECT CONFIRMTKT REDIRECT WITH BOARDING POINTS FOR SELECTED LOCATION ---
-    const LOCATION_BOARDING_POINTS = {
-      'HYD': [
-        { code: 'SC', name: 'Secunderabad Jn (SC) — Platform 1–10' },
-        { code: 'HYB', name: 'Hyderabad Deccan / Nampally (HYB)' },
-        { code: 'KCG', name: 'Kacheguda (KCG)' },
-        { code: 'CHZ', name: 'Charlapalli Terminal (CHZ)' },
-        { code: 'BMO', name: 'Bolarum (BMO — Local/MMTS)' },
-        { code: 'MDK', name: 'Medchal / Malkajgiri / Alwal' }
+    const EXTRA_CITY_STATIONS = {
+      'karimnagar': [
+        { code: 'KRMR', name: 'Karimnagar (KRMR)' },
+        { code: 'PDPL', name: 'Peddapalli Jn (PDPL)' },
+        { code: 'JMKT', name: 'Jammikunta (JMKT)' },
+        { code: 'WL', name: 'Warangal (WL) / Kazipet (KZJ)' }
       ],
-      'BZA': [
+      'warangal': [
+        { code: 'WL', name: 'Warangal (WL)' },
+        { code: 'KZJ', name: 'Kazipet Jn (KZJ)' },
+        { code: 'KRMR', name: 'Karimnagar (KRMR)' }
+      ],
+      'nizamabad': [
+        { code: 'NZB', name: 'Nizamabad Jn (NZB)' },
+        { code: 'BSX', name: 'Basar (BSX)' },
+        { code: 'KMC', name: 'Kamareddy (KMC)' }
+      ],
+      'vijayawada': [
         { code: 'BZA', name: 'Vijayawada Jn (BZA)' },
         { code: 'GNT', name: 'Guntur Jn (GNT)' },
-        { code: 'EE', name: 'Eluru (EE)' },
-        { code: 'BVRM', name: 'Bhimavaram Town (BVRM)' }
+        { code: 'EE', name: 'Eluru (EE)' }
       ],
-      'VSKP': [
+      'visakhapatnam': [
         { code: 'VSKP', name: 'Visakhapatnam Jn (VSKP)' },
         { code: 'VZM', name: 'Vizianagaram Jn (VZM)' },
-        { code: 'RJY', name: 'Rajahmundry (RJY)' },
-        { code: 'SLO', name: 'Samalkot / Kakinada (SLO / COA)' }
+        { code: 'RJY', name: 'Rajahmundry (RJY)' }
       ],
-      'TPTY': [
+      'tirupati': [
         { code: 'TPTY', name: 'Tirupati Main (TPTY)' },
         { code: 'RU', name: 'Renigunta Jn (RU)' },
-        { code: 'KHT', name: 'Srikalahasti (KHT)' },
-        { code: 'NLR', name: 'Nellore (NLR)' }
+        { code: 'KHT', name: 'Srikalahasti (KHT)' }
       ],
-      'SBC': [
+      'bengaluru': [
         { code: 'SBC', name: 'KSR Bengaluru City (SBC)' },
         { code: 'YPR', name: 'Yesvantpur Jn (YPR)' },
-        { code: 'SMVB', name: 'SMVT Bengaluru (SMVB)' },
-        { code: 'MYS', name: 'Mysuru Jn (MYS)' }
+        { code: 'SMVB', name: 'SMVT Bengaluru (SMVB)' }
       ],
-      'MAS': [
+      'chennai': [
         { code: 'MAS', name: 'MGR Chennai Central (MAS)' },
         { code: 'MS', name: 'Chennai Egmore (MS)' },
         { code: 'TBM', name: 'Tambaram (TBM)' }
+      ],
+      'secunderabad': [
+        { code: 'SC', name: 'Secunderabad Jn (SC)' },
+        { code: 'HYB', name: 'Hyderabad Deccan (HYB)' },
+        { code: 'KCG', name: 'Kacheguda (KCG)' },
+        { code: 'CHZ', name: 'Charlapalli Terminal (CHZ)' }
       ]
     };
 
     function getBoardingPointsForOrigin() {
-      const hub = typeof getActiveOriginStationHub === 'function' ? getActiveOriginStationHub() : null;
-      const hubCode = (userOrigin?.cityCode || hub?.code || detectNearestHubCode(userOrigin?.lat || 17.4948, userOrigin?.lon || 78.5011) || 'HYD');
-      if (LOCATION_BOARDING_POINTS[hubCode]) return LOCATION_BOARDING_POINTS[hubCode];
-      if (hub && Array.isArray(hub.stations) && hub.stations.length) {
-        return hub.stations.map(s => ({ code: s.code, name: `${s.name} (${s.code})` }));
+      const originName = (userOrigin?.name || '').trim();
+      const lower = originName.toLowerCase();
+
+      // Match exact/known city boarding list first (never fall back to SC unless origin is Hyderabad/Secunderabad)
+      for (const [k, stList] of Object.entries(EXTRA_CITY_STATIONS)) {
+        if (lower.includes(k)) {
+          return stList;
+        }
       }
-      const fallbackCode = userOrigin?.cityCode || 'SC';
-      return [{ code: fallbackCode, name: `${userOrigin?.name || fallbackCode} (${fallbackCode})` }];
+
+      // Check CITY_STATION_HUBS by name match
+      if (typeof CITY_STATION_HUBS !== 'undefined' && Array.isArray(CITY_STATION_HUBS)) {
+        for (const hub of CITY_STATION_HUBS) {
+          const keys = (hub.key || '').split('|').map(s => s.trim().toLowerCase()).filter(Boolean);
+          if (keys.some(k => lower.includes(k)) && Array.isArray(hub.stations) && hub.stations.length) {
+            return hub.stations.map(s => ({ code: s.code, name: `${s.name} (${s.code})` }));
+          }
+        }
+      }
+
+      // Dynamic city code for any custom or GPS city
+      const words = originName.replace(/[^A-Za-z\s]/g, '').trim().split(/\s+/).filter(Boolean);
+      const dynCode = words.length > 1
+        ? (words[0][0] + words[1][0] + (words[1][1] || 'X')).toUpperCase()
+        : ((originName.replace(/[^A-Za-z]/g, '').slice(0, 3) || 'SRC').toUpperCase());
+
+      return [
+        { code: dynCode, name: `${originName || 'Selected City'} Jn (${dynCode})` },
+        { code: 'SC', name: 'Secunderabad Jn (SC — Connecting)' }
+      ];
     }
 
     function buildConfirmTktUrl(fromCode, toCode, dateIso) {
       const [yyyy, mm, dd] = (dateIso || '').split('-');
-      const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : '04-12-2026';
+      const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : '05-12-2026';
       return `https://www.confirmtkt.com/rbooking/trains/from/${encodeURIComponent(fromCode)}/to/${encodeURIComponent(toCode)}/${encodeURIComponent(ddmmyyyy)}`;
     }
 
     function buildConfirmTktSearchContext(t, overrideFrom = '') {
       const points = getBoardingPointsForOrigin();
-      const selTerm = document.getElementById('terminalSelect')?.value || 'ALL';
-      const defaultFrom = (selTerm && selTerm !== 'ALL') ? selTerm : (points[0]?.code || userOrigin?.cityCode || 'SC');
-      const fromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || defaultFrom;
+      const preferredDefault = points[0]?.code || 'KRMR';
+      const fromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || preferredDefault;
       const toCode = (typeof resolveDestStationCodeForApi === 'function' ? resolveDestStationCodeForApi(t) : (t?.corridor || 'TPTY')) || 'TPTY';
-      const dateIso = typeof getJourneyDateIsoForTrains === 'function'
-        ? getJourneyDateIsoForTrains()
-        : (document.getElementById('datePicker')?.value || new Date().toISOString().slice(0, 10));
-      const [yyyy, mm, dd] = dateIso.split('-');
-      const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : dateIso;
+      const dateIso = (typeof getJourneyDateIsoForTrains === 'function' ? getJourneyDateIsoForTrains() : (document.getElementById('datePicker')?.value || '2026-12-05'));
       const url = buildConfirmTktUrl(fromCode, toCode, dateIso);
-      const destLabel = t?.travelGuide?.alightStation ? `${t.name} — ${t.travelGuide.alightStation}` : `${t?.name || toCode} (${toCode})`;
-
-      return { fromCode, toCode, dateIso, ddmmyyyy, url, points, destLabel };
+      const destStationName = (typeof getDestStationDisplayName === 'function' ? getDestStationDisplayName(t) : (t?.city || t?.name || toCode));
+      return {
+        points,
+        fromCode,
+        toCode,
+        dateIso,
+        url,
+        destLabel: `${t?.name || ''} — ${destStationName} (${toCode})`
+      };
     }
 
     window.onBoardingPointChange = (templeId, fromCode, dateIso) => {
@@ -5850,6 +5883,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ktBox.innerHTML = `<div class="p-3 rounded-xl bg-indigo-950/40 border border-indigo-400/30 text-xs text-slate-100 leading-relaxed">${renderKrishnaTithiExplanation(panchang)}</div>`;
       }
 
+      const vpBox = document.getElementById('vedaPurohithDeskBox');
+      if (vpBox && typeof renderVedaPurohithAssistant === 'function') {
+        vpBox.innerHTML = renderVedaPurohithAssistant(selectedDate, panchang, sun);
+      }
       const kalaBox = document.getElementById('kalaVratamSuitabilityBox');
       if (kalaBox) {
         const festsToday = getFestivalsForDate(datePicker.value);
@@ -6357,7 +6394,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       sp.style.display = 'flex';
       sp.style.opacity = '1';
       if (bar) setTimeout(() => { bar.style.width = '100%'; }, 60);
-      setTimeout(() => { window.dismissWelcomeSplash(); }, 3200);
+      setTimeout(() => { window.dismissWelcomeSplash(); }, 10000);
     })();
 
     if ('serviceWorker' in navigator) {
@@ -6586,20 +6623,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Venkatesa Suprabhatam (Complete Dawn Slokas)',
-            titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (సంపూర్ణ శ్లోకాలు)',
+            titleEn: 'Sri Venkatesa Suprabhatam (Tirumala Dawn Slokas)',
+            titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (తిరుమల ప్రాతః శ్లోకాలు)',
             lines: [
               'కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||',
               'ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||',
               'మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||',
-              'తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||',
-              'శ్రీశేషశైల సుప్రతిష్ఠిత మహాత్మనే నమో నమః ||'
+              'తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||'
             ]
           },
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Vishnu Sahasranamam (Dhyanam & Phalashruti)',
-            titleTe: 'శ్రీ విష్ణు సహస్రనామ స్తోత్రం',
+            titleEn: 'Sri Vishnu Sahasranamam (Mahabharata Anushasana Parva)',
+            titleTe: 'శ్రీ విష్ణు సహస్రనామ స్తోత్రం (మహాభారత అనుశాసన పర్వం)',
             lines: [
               'శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ||',
               'శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||',
@@ -6609,30 +6645,28 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Annamacharya Keertanalu (Brahma Kadigina Padamu & Tandananana)',
-            titleTe: 'అన్నమాచార్య కీర్తనలు (బ్రహ్మ కడిగిన పాదము & తందనాన ఆహి)',
+            titleEn: 'Annamacharya Keertanalu (Brahma Kadigina Padamu & Podagantimayya)',
+            titleTe: 'అన్నమాచార్య కీర్తనలు (బ్రహ్మ కడిగిన పాదము & పొడగంటిమయ్యా)',
             lines: [
               'బ్రహ్మ కడిగిన పాదము బ్రహ్మము తానె నీ పాదము ||',
               'చెలగి వసుధ గొలిచిన నీ పాదము బలి తల మోపిన పాదము | తలకగ గగనము తన్నిన పాదము బలరిపు గాచిన పాదము ||',
-              'తందనాన ఆహి తందనాన పురె తందనాన భళా తందనాన | బ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే ||'
+              'పొడగంటిమయ్యా మిమ్ము పురుషోత్తమా | కడు నిండు వేడుకతోడ కడలేని మహిమతో ||'
             ]
           },
           {
             cat: 'STORY',
-            titleEn: 'Story of Tirumala — Srinivasa & Padmavathi Kalyanam',
-            titleTe: 'తిరుమల శ్రీనివాసుని లీల & పద్మావతి కల్యాణం',
+            titleEn: 'Venkatachala Mahatmyam & Srinivasa-Padmavathi Kalyanam',
+            titleTe: 'వేంకటాచల మహాత్మ్యం & శ్రీనివాస-పద్మావతి కల్యాణం',
             lines: [
-              'వైకుంఠంలోని శ్రీమహావిష్ణువు భూలోకంలో శేషాద్రి కొండపై శ్రీనివాసునిగా వెలసి, ఆకాశరాజు కుమార్తె పద్మావతి దేవిని వివాహమాడిన దివ్య గాథ తిరుమల క్షేత్ర మహత్మ్యాన్ని వివరిస్తుంది.',
-              'భక్తుల పాపాలను హరించే పుణ్యతీర్థంగా, కలియుగ ప్రత్యక్ష దైవంగా వేంకటేశ్వరుడు భక్తులకు వరాలిస్తాడు.'
+              'భవిష్యోత్తర పురాణంలోని వేంకటాచల మహాత్మ్యం ప్రకారం కలియుగ భక్తులను ఉద్ధరించడానికి శ్రీనివాసుడు శేషాద్రిపై వెలసి, ఆకాశరాజు కుమార్తె పద్మావతిని వివాహమాడి, కుబేరుని వద్ద అప్పు తీసుకుని భక్తులకు వరాలిచ్చే అద్భుత గాథ.'
             ]
           },
           {
             cat: 'HUMMING',
-            titleEn: 'Om Namo Narayanaya & Om Namo Venkatesaya Nama Japa',
+            titleEn: 'Om Namo Narayanaya • Om Namo Venkatesaya Nama Japa',
             titleTe: 'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ నామ జపం',
             lines: [
-              'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ • గోవిందా హరి గోవిందా ||',
-              'హరే రామ హరే రామ రామ రామ హరే హరే | హరే కృష్ణ హరే కృష్ణ కృష్ణ కృష్ణ హరే హరే ||'
+              'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ • గోవిందా హరి గోవిందా ||'
             ]
           },
           {
@@ -6640,8 +6674,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             titleEn: 'Sri Venkateswara Mangala Harathi',
             titleTe: 'శ్రీ వేంకటేశ్వర మంగళ హారతి',
             lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం ||',
-              'శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే | మంగళం దేవదేవాయ శ్రీమతే మంగళం నిధిః ||'
+              'జయ మంగళం నిత్య శుభ మంగళం || శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే ||'
             ]
           }
         ]
@@ -6654,8 +6687,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Lingashtakam (Complete 8 Verses + Phalashruti)',
-            titleTe: 'శ్రీ లింగాష్టకం (సంపూర్ణ అష్టకం)',
+            titleEn: 'Sri Lingashtakam (Skanda Purana / Adi Shankaracharya)',
+            titleTe: 'శ్రీ లింగాష్టకం (సంపూర్ణ 8 శ్లోకాలు)',
             lines: [
               '1. బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
               '2. దేవముని ప్రవరార్చిత లింగం కామదహం కరుణాకర లింగమ్ | రావణ దర్ప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
@@ -6664,14 +6697,13 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               '5. కుంకుమ చందన లేపిత లింగం పంకజహార సుశోభిత లింగమ్ | సంచిత పాప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
               '6. దేవగణార్చిత సేవిత లింగం భావైర్భక్తిభిరేవ చ లింగమ్ | దినకరకోటి ప్రభాకర లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
               '7. అష్టదళోపరి వేష్టిత లింగం సర్వసముద్భవ కారణ లింగమ్ | అష్టదరిద్ర వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '8. సురగురు సురవర పూజిత లింగం సురవన పుష్ప సదార్చిత లింగమ్ | పరాత్పరం పరమాత్మక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              'లింగాష్టకమిదం పుణ్యం యః పఠేత్ శివసన్నిధౌ | శివలోకమవాప్నోతి శివేన సహ మోదతే ||'
+              '8. సురగురు సురవర పూజిత లింగం సురవన పుష్ప సదార్చిత లింగమ్ | పరాత్పరం పరమాత్మక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||'
             ]
           },
           {
             cat: 'SLOKA',
-            titleEn: 'Bilvashtakam & Maha Mrityunjaya Mantra',
-            titleTe: 'బిల్వాష్టకం & మహా మృత్యుంజయ మంత్రం',
+            titleEn: 'Bilvashtakam & Maha Mrityunjaya Mantra (Rigveda)',
+            titleTe: 'బిల్వాష్టకం & మహా మృత్యుంజయ మంత్రం (ఋగ్వేదం)',
             lines: [
               'త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారం ఏకబిల్వం శివార్పణమ్ ||',
               'ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||'
@@ -6679,8 +6711,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Shiva Panchakshara Stotram (Nagendra Haraya) & Tandava Stotram',
-            titleTe: 'శివ పంచాక్షర స్తోత్రం & శివ తాండవ స్తోత్రం',
+            titleEn: 'Shiva Panchakshara Stotram & Shiva Tandava Stotram (Ravana Krutam)',
+            titleTe: 'శివ పంచాక్షర స్తోత్రం & శివ తాండవ స్తోత్రం (రావణ కృతం)',
             lines: [
               'నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ | నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై న కారాయ నమః శివాయ ||',
               'జటాటవీగలజ్జలప్రవాహపావితస్థలే గలేవలంబ్య లంబితాం భుజంగతుంగమాలికామ్ | డమడ్డమడ్డమడ్డమన్నినాదవడ్డమర్వయం చకార చండతాండవం తనోతు నః శివః శివమ్ ||'
@@ -6688,10 +6720,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'STORY',
-            titleEn: 'Lingodbhava & Neelakantha Puranic Story',
-            titleTe: 'లింగోద్భవం & నీలకంఠ పురాణ గాథ',
+            titleEn: 'Samudra Manthan Neelakantha & Lingodbhava (Shiva Purana)',
+            titleTe: 'క్షీరసాగర మథన నీలకంఠ & లింగోద్భవ కథ (శివపురాణం)',
             lines: [
-              'క్షీరసాగర మథనంలో వెలువడిన హాలాహల విషాన్ని లోక రక్షణార్థం శివుడు కంఠంలో దాచుకుని నీలకంఠుడైన కథ, అలాగే మాఘ బహుళ చతుర్దశి అర్ధరాత్రి జ్యోతిర్లింగ రూపంలో ఆవిర్భవించిన లింగోద్భవ గాథ.'
+              'శివపురాణం ప్రకారం అమృతం కోసం క్షీరసాగరాన్ని మథించినప్పుడు ఉద్భవించిన హాలాహల విషాన్ని లోక రక్షణార్థం శివుడు కంఠంలో దాచుకుని నీలకంఠుడయ్యాడు; అలాగే లింగోద్భవ కాలంలో జ్యోతిర్లింగంగా ఆవిర్భవించాడు.'
             ]
           },
           {
@@ -6720,30 +6752,28 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Hanuman Chalisa (Complete Doha & Chaupais)',
-            titleTe: 'శ్రీ హనుమాన్ చాలీసా (సంపూర్ణ పారాయణం)',
+            titleEn: 'Sri Hanuman Chalisa & Panchamukha Hanuman Dhyanam',
+            titleTe: 'శ్రీ హనుమాన్ చాలీసా & పంచముఖ హనుమత్ ధ్యానం',
             lines: [
               'దోహా: శ్రీగురు చరణ సరోజ రజ నిజమన ముకుర సుధారి | బరనఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||',
-              'బుద్ధిహీన తను జానికే సుమిరౌ పవన-కుమార్ | బల బుద్ధి బిద్యా దేహు మోహి హరహు కలేశ బికార్ ||',
               'జయ హనుమాన జ్ఞాన గున సాగర | జయ కపీస తిహు లోక ఉజాగర || రామదూత అతులిత బల ధామా | అంజని-పుత్ర పవనసుత నామా ||',
-              'మహాబీర బిక్రమ బజరంగీ | కుమతి నివార సుమతి కే సంగీ || కంచన బరన బిరాజ సుబేసా | కానన కుండల కుంచిత కేసా ||',
-              'సంకట కటే మిటే సబ పీరా | జో సుమిరై హనుమత బలబీరా || జై జై జై హనుమాన గోసాఈం | కృపా కరహు గురుదేవ కీ నాఈం ||'
+              'సంకట కటే మిటే సబ పీరా | జో సుమిరై హనుమత బలబీరా ||'
             ]
           },
           {
             cat: 'POEM',
-            titleEn: 'Sri Anjaneya Dandakam (Opening Hymn)',
+            titleEn: 'Sri Anjaneya Dandakam (Gogulamothu / Traditional Hymn)',
             titleTe: 'శ్రీ ఆంజనేయ దండకం',
             lines: [
-              'శ్రీ ఆంజనేయం ప్రసన్నాంజనేయం ప్రభాదివ్యకాయం ప్రకీర్తి ప్రదాయం భజే వాయుపుత్రం భజే వాలగాత్రం భజేహం పవిత్రం భజే సూర్యమిత్రం భజే రుద్రరూపం భజే బ్రహ్మతేజం బటంచున్ ప్రభాతంబు సాయంత్రమున్ నీనామసంకీర్తనల్ జేసి...'
+              'శ్రీ ఆంజనేయం ప్రసన్నాంజనేయం ప్రభాదివ్యకాయం ప్రకీర్తి ప్రదాయం భజే వాయుపుత్రం భజే వాలగాత్రం భజేహం పవిత్రం భజే సూర్యమిత్రం భజే రుద్రరూపం భజే బ్రహ్మతేజం...'
             ]
           },
           {
             cat: 'STORY',
-            titleEn: 'Sanjeevani Parvata & Sundarakanda Story',
-            titleTe: 'సంజీవని పర్వత గాథ & సుందరకాండ విశేషం',
+            titleEn: 'Sundarakanda Lanka Pravesha & Sanjeevani Parvata Story (Valmiki Ramayana)',
+            titleTe: 'సుందరకాండ లంకా ప్రవేశం & సంజీవని పర్వత గాథ (వాల్మీకి రామాయణం)',
             lines: [
-              'సముద్రాన్ని లంఘించి లంకలో సీతమ్మకు శ్రీరాముని అంగుళీయకాన్ని అందించిన సుందరకాండ లీల, మరియు లక్ష్మణుని ప్రాణరక్షణకై సంజీవని పర్వతాన్ని తెచ్చిన హనుమంతుని అపార భక్తి కథ.'
+              'వాల్మీకి రామాయణంలోని సుందరకాండలో సీతమ్మను దర్శించి రామనామ ధైర్యాన్ని అందించిన హనుమంతుడు, యుద్ధభూమిలో సంజీవని పర్వతాన్ని తెచ్చి లక్ష్మణుని ప్రాణాలు కాపాడిన భక్తి గాథ.'
             ]
           },
           {
@@ -6782,7 +6812,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Bathukamma & Kanakadurga Bhakthi Songs',
+            titleEn: 'Bathukamma & Kanakadurga Devotional Songs',
             titleTe: 'బతుకమ్మ & కనకదుర్గమ్మ భక్తి గీతాలు',
             lines: [
               'బతుకమ్మా బతుకమ్మా ఉయ్యాలో... తంగేడు పూలతో బతుకమ్మా ఉయ్యాలో ||',
@@ -6791,10 +6821,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'STORY',
-            titleEn: 'Devi Navaratri & Charumathi Varalakshmi Vratam Story',
-            titleTe: 'దేవీ నవరాత్రులు & చారుమతి వరలక్ష్మీ వ్రత కథ',
+            titleEn: 'Devi Mahatmyam (Markandeya Purana) & Charumathi Varalakshmi Vratam',
+            titleTe: 'దేవీ మహాత్మ్యం (మార్కండేయ పురాణం) & చారుమతి వరలక్ష్మీ వ్రత కథ',
             lines: [
-              'మహిషాసుర సంహారంతో లోకాలకు శాంతిని ప్రసాదించిన దుర్గాదేవి నవరాత్రి వైభవం, మరియు కుండినపురంలో చారుమతికి వరలక్ష్మీ దేవి కలలో కనిపించి వ్రత విధానాన్ని ఉపదేశించిన పవిత్ర కథ.'
+              'మార్కండేయ పురాణంలోని దుర్గా సప్తశతి ప్రకారం మహిషాసురుని సంహరించి లోకాలను కాపాడిన ఆదిపరాశక్తి గాథ, మరియు భవిష్యోత్తర పురాణంలోని చారుమతి వరలక్ష్మీ వ్రత కథ.'
             ]
           },
           {
@@ -6823,8 +6853,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sankata Nashana Ganesha Stotram & Vakratunda Sloka',
-            titleTe: 'సంకట నాశన గణేశ స్తోత్రం & వక్రతుండ శ్లోకం',
+            titleEn: 'Sankata Nashana Ganesha Stotram (Narada Purana) & Vakratunda',
+            titleTe: 'సంకట నాశన గణేశ స్తోత్రం (నారద పురాణం) & వక్రతుండ శ్లోకం',
             lines: [
               'వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||',
               'ప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ | భక్తావాసం స్మరేన్నిత్యం ఆయుష్కామార్థ సిద్ధయే ||',
@@ -6833,18 +6863,18 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Vinayaka Chavithi Melukolupu & Prardhana Geetam',
-            titleTe: 'శ్రీ వినాయక ప్రార్థన గీతం',
+            titleEn: 'Ganesha Prardhana Padyam & Vinayaka Bhakthi Geetam',
+            titleTe: 'శ్రీ వినాయక ప్రార్థన పద్యం & గీతం',
             lines: [
               'తొండము నేకదంతమును తోరపు బొజ్జయు వామహస్తమున్ మెండుగ మ్రోయు గజ్జెలును మెల్లని చూపులు మందహాసమున్...'
             ]
           },
           {
             cat: 'STORY',
-            titleEn: 'Ganesha Circumambulating Shiva-Parvati Story',
-            titleTe: 'తల్లిదండ్రులే లోకమని నిరూపించిన గణపతి కథ',
+            titleEn: 'Ganesha Jnana Pradakshina & Syamantaka Mani Story (Bhagavatam)',
+            titleTe: 'గణపతి జ్ఞాన ప్రదక్షిణ & శమంతక మణి కథ (భాగవతం)',
             lines: [
-              'ముల్లోకాలను చుట్టి రావాలని శివుడు పరీక్ష పెట్టినప్పుడు, తల్లిదండ్రులైన పార్వతీ పరమేశ్వరులే తనకు సమస్త లోకమని వారికి ప్రదక్షిణ చేసి గణాధిపత్యం పొందిన జ్ఞాన గాథ.'
+              'తల్లిదండ్రులైన పార్వతీ పరమేశ్వరులే సమస్త విశ్వమని వారికి ప్రదక్షిణ చేసి గణాధిపత్యం పొందిన కథ, అలాగే భాగవతంలోని శమంతక మణి కథ.'
             ]
           },
           {
@@ -6865,7 +6895,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Sri Rama Raksha Stotram & Nama Ramayanam',
+            titleEn: 'Sri Rama Raksha Stotram (Budha Kaushika) & Nama Ramayanam',
             titleTe: 'శ్రీరామ రక్షా స్తోత్రం & నామ రామాయణం',
             lines: [
               'శ్రీరామ రామ రామేతి రమే రామే మనోరమే | సహస్రనామ తత్తుల్యం రామనామ వరాననే ||',
@@ -6874,18 +6904,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Bhadrachala Ramadasu Keertana — Ikshvaku Kula Tilaka',
-            titleTe: 'భద్రాచల రామదాసు కీర్తన — ఇక్ష్వాకు కుల తిలక',
+            titleEn: 'Bhadrachala Ramadasu Keertanalu (Ikshvaku Kula Tilaka & Paluke Bangaramayena)',
+            titleTe: 'భద్రాచల రామదాసు కీర్తనలు (ఇక్ష్వాకు కుల తిలక & పలుకే బంగారమాయెనా)',
             lines: [
-              'ఇక్ష్వాకు కుల తిలక ఇకనైన పలుకవె రామచంద్రా | నన్ను రక్షింపకున్నను రక్షకులెవరింక రామచంద్రా ||'
+              'ఇక్ష్వాకు కుల తిలక ఇకనైన పలుకవె రామచంద్రా | నన్ను రక్షింపకున్నను రక్షకులెవరింక రామచంద్రా ||',
+              'పలుకే బంగారమాయెనా కోదండపాణి పలుకే బంగారమాయెనా ||'
             ]
           },
           {
             cat: 'STORY',
-            titleEn: 'Bhadrachalam Sita Rama Kalyanam & Ramadasu Story',
-            titleTe: 'భద్రాచల సీతారామ కల్యాణం & భక్త రామదాసు కథ',
+            titleEn: 'Sita Rama Pattabhishekam & Bhadrachala Ramadasu Bhakti Story',
+            titleTe: 'శ్రీరామ పట్టాభిషేకం & భద్రాచల రామదాసు భక్తి గాథ',
             lines: [
-              'భద్రాద్రిపై వెలసిన సీతారాములకు ఆలయం నిర్మించిన కంచర్ల గోపన్న (రామదాసు) భక్తికి మెచ్చి స్వయంగా రామలక్ష్మణులు మారువేషంలో వచ్చి బంగారు మాడలు చెల్లించిన అద్భుత గాథ.'
+              'ధర్మం, సత్యం, పితృవాక్య పరిపాలనకు నిలువెత్తు రూపమైన శ్రీరాముని పట్టాభిషేక గాథ, మరియు భద్రాద్రిపై ఆలయం నిర్మించిన భక్త రామదాసు కోసం రామలక్ష్మణులు వచ్చి బంగారు మాడలు చెల్లించిన కథ.'
             ]
           },
           {
@@ -6906,7 +6937,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Bhagavad Gita Dhyana Slokas & Madhurashtakam',
+            titleEn: 'Bhagavad Gita Dhyanam & Madhurashtakam (Vallabhacharya)',
             titleTe: 'భగవద్గీత ధ్యాన శ్లోకాలు & మధురాష్టకం',
             lines: [
               'వసుదేవసుతం దేవం కంసచాణూరమర్దనమ్ | దేవకీపరమానందం కృష్ణం వందే జగద్గురుమ్ ||',
@@ -6915,18 +6946,18 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Pothana Bhagavatam Padyam — Rukmini Kalyanam',
-            titleTe: 'పోతన భాగవత పద్యం — రుక్మిణీ కల్యాణం',
+            titleEn: 'Pothana Andhra Maha Bhagavatam Padyalu (Gajendra Moksham)',
+            titleTe: 'పోతన ఆంధ్ర మహా భాగవత పద్యాలు (గజేంద్ర మోక్షం)',
             lines: [
               'ఎవ్వనిచే జనించు జగమెవ్వని లోపలనుండు లీనమై ఎవ్వనియందు డిందు పరమేశ్వరుడెవ్వడు మూలకారణం...'
             ]
           },
           {
             cat: 'STORY',
-            titleEn: 'Govardhana Giri & Kuchela Friendship Story',
-            titleTe: 'గోవర్ధన గిరిధారి & కుచేలోపాఖ్యానం',
+            titleEn: 'Govardhana Giri Dharana & Kuchela Story (Srimad Bhagavatam)',
+            titleTe: 'గోవర్ధన గిరిధారి & కుచేలోపాఖ్యానం (శ్రీమద్భాగవతం)',
             lines: [
-              'పిడికెడు అటుకులతో వచ్చిన బాల్యమిత్రుడు కుచేలునికి అఖండ ఐశ్వర్యాన్ని ప్రసాదించిన శ్రీకృష్ణుని కరుణామయ కథ.'
+              'గోకులవాసులను, గోవులను కాపాడటానికి గోవర్ధన గిరిని ఎత్తిన శ్రీకృష్ణుని లీల, మరియు పిడికెడు అటుకులతో వచ్చిన కుచేలునికి అఖండ సంపదను ప్రసాదించిన భాగవత కథ.'
             ]
           },
           {
@@ -6947,7 +6978,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         items: [
           {
             cat: 'SLOKA',
-            titleEn: 'Subrahmanya Bhujangam & Ayyappa Sharanu Ghosha',
+            titleEn: 'Subrahmanya Bhujangam (Adi Shankaracharya) & Ayyappa Sharanu',
             titleTe: 'సుబ్రహ్మణ్య భుజంగం & అయ్యప్ప శరణు ఘోష',
             lines: [
               'సదా బాలరూపాపి విఘ్నాద్రిహంత్రీ మహాదంతివక్త్రాపి పంచాస్యమాన్యా | విధిశ్రీష విజ్ఞానదా శారదాంబో మహాం పాతు కామాదిదోషాదశేషాత్ ||',
@@ -6956,10 +6987,18 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           },
           {
             cat: 'POEM',
-            titleEn: 'Harivarasanam (Ayyappa Swamy Lullaby)',
+            titleEn: 'Harivarasanam (Sabarimala Night Lullaby)',
             titleTe: 'హరివరాసనం విశ్వమోహనం',
             lines: [
               'హరివరాసనం విశ్వమోహనం హరిదధీశ్వరం ఆరాధ్యపాదుకమ్ | అరివిమర్దనం నిత్యనర్తనం హరిహరాత్మజం దేవమాశ్రయే ||'
+            ]
+          },
+          {
+            cat: 'STORY',
+            titleEn: 'Tarakasura Samharam & Sabarimala Dharmashasta Story',
+            titleTe: 'తారకాసుర సంహారం & శబరిమల ధర్మశాస్త కథ',
+            lines: [
+              'దేవసేనానిగా తారకాసురుని సంహరించిన సుబ్రహ్మణ్య స్వామి గాథ, మరియు హరిహరుల తేజస్సుతో ఆవిర్భవించి భక్తులను రక్షించే మణికంఠ / అయ్యప్ప స్వామి పురాణ కథ.'
             ]
           },
           {
@@ -6968,6 +7007,39 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             titleTe: 'సుబ్రహ్మణ్య & అయ్యప్ప మంగళ హారతి',
             lines: [
               'జయ మంగళం నిత్య శుభ మంగళం — వల్లీ దేవసేనా సమేత సుబ్రహ్మణ్య స్వామికి, హరిహర సుతునకు మంగళం ||'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'raghavendra_datta',
+        nameEn: 'Raghavendra & Dattatreya',
+        nameTe: 'రాఘవేంద్ర & దత్తాత్రేయ',
+        emoji: '🙏',
+        items: [
+          {
+            cat: 'SLOKA',
+            titleEn: 'Sri Raghavendra Guru Stotram & Dattatreya Vajra Kavacham',
+            titleTe: 'శ్రీ రాఘవేంద్ర గురు స్తోత్రం & దత్తాత్రేయ మంత్రం',
+            lines: [
+              'పూజ్యాయ రాఘవేంద్రాయ సత్యధర్మ రతాయ చ | భజతాం కల్పవృక్షాయ నమతాం కామధేనవే ||',
+              'దిగంబరా దిగంబరా శ్రీపాద వల్లభ దిగంబరా ||'
+            ]
+          },
+          {
+            cat: 'STORY',
+            titleEn: 'Mantralayam Brindavana & Sri Guru Charitra Story',
+            titleTe: 'మంత్రాలయ బృందావనం & శ్రీ గురు చరిత్ర కథ',
+            lines: [
+              'తుంగభద్రా తీరంలోని మంత్రాలయంలో సజీవ బృందావనంలో ఉండి భక్తుల కోర్కెలు తీర్చే శ్రీ రాఘవేంద్ర స్వామి మహిమ, మరియు అత్రి-అనసూయా తనయుడైన శ్రీ దత్తాత్రేయ స్వామి అవతార కథ.'
+            ]
+          },
+          {
+            cat: 'HARATHI',
+            titleEn: 'Guru Raghavendra & Datta Mangala Harathi',
+            titleTe: 'గురు రాఘవేంద్ర & దత్త మంగళ హారతి',
+            lines: [
+              'జయ మంగళం నిత్య శుభ మంగళం — శ్రీ రాఘవేంద్ర గురురాయులకు, శ్రీ దత్తాత్రేయులకు మంగళం ||'
             ]
           }
         ]
@@ -7317,4 +7389,59 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       });
 
       return { detailedDashas, liveGrahas };
+    }
+
+
+    function renderVedaPurohithAssistant(dateObj, panchang, sun) {
+      const isTe = currentLang === 'te';
+      const activeCity = cities[selectedCityIndex] || cities[0];
+      const dtInfo = formatDateWithDay(datePicker.value);
+      const dow = dateObj.getDay();
+      const tNum = (panchang.tithiIdx % 15) + 1;
+      const isEkadashi = (tNum === 11);
+      const isPradosha = (tNum === 13);
+      const isPournami = (panchang.tithiIdx === 14);
+      const isAmavasya = (panchang.tithiIdx === 29);
+
+      const vratVidhi = isAmavasya
+        ? (isTe ? 'అమావాస్య పితృ తర్పణం • తిల తర్పణం • అన్నదానం ప్రాధాన్యం' : 'Amavasya Pitru Tarpanam, Sesha/Til Tarpanam & Annadanam')
+        : isPournami
+          ? (isTe ? 'పౌర్ణమి సత్యనారాయణ వ్రతం • లక్ష్మీ నారాయణ పూజ & దీపారాధన' : 'Pournami Satyanarayana Vratam, Lakshmi-Narayana Puja & Deeparadhana')
+          : isEkadashi
+            ? (isTe ? 'ఏకాదశి ఉపవాసం • విష్ణు సహస్రనామ పారాయణం & తులసీ పూజ' : 'Ekadashi Vratam, Vishnu Sahasranama Parayanam & Tulasi Puja')
+            : isPradosha
+              ? (isTe ? 'ప్రదోష కాల శివాభిషేకం • బిల్వార్చన & రుద్ర పారాయణం' : 'Pradosha Kala Shiva Abhishekam, Bilva Archana & Rudram')
+              : (isTe ? 'నిత్య సంధ్యావందనం • గణపతి పూజ • నవగ్రహ & ఇష్టదేవతార్చన' : 'Nitya Sandhyavandanam, Ganapati Puja, Navagraha & Ishta Devatarchana');
+
+      const samagriList = isTe
+        ? 'పసుపు, కుంకుమ, అక్షతలు, గంధం, తమలపాకులు, వక్కలు, అరటిపండ్లు, కొబ్బరికాయ, కర్పూరం, అగరుబత్తులు, నెయ్యి, దీపపు ప్రమిదలు, దర్భ/తులసి/బిల్వ పత్రాలు, కలశ వస్త్రాలు & దక్షిణ తాంబూలం.'
+        : 'Turmeric, Kumkum, Akshata (rice), Chandanam, Betel leaves & nuts, Bananas, Coconut, Camphor, Agarbatti, Cow Ghee, Deepam wicks, Darbha/Tulasi/Bilva leaves, Kalasha cloth & Dakshina.';
+
+      const sankalpamLine = isTe
+        ? `మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం • ${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha} • ${panchang.tithi} • ${panchang.nakshatra} • ${panchang.yoga} • ${panchang.karana} • ${localizePlaceName(activeCity.name)} (${dtInfo.dayName}).`
+        : `Mama upatta samasta duritakshaya dvara Sri Parameshwara prityartham • ${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha} • ${panchang.tithi} • ${panchang.nakshatra} • ${panchang.yoga} • ${panchang.karana} • ${activeCity.name} (${dtInfo.dayName}).`;
+
+      return `
+        <div class="glass gold-border rounded-2xl p-4 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🕉️ VEDA PUROHITH DAILY DESK (వేద పురోహిత నిత్య సహాయకారి)</span>
+              <h3 class="text-sm font-telugu font-bold text-white mt-0.5">${isTe ? 'సంకల్పం, వ్రత విధానం & పూజా సామాగ్రి' : 'Sankalpam Reference, Vratam Vidhi & Pooja Samagri'}</h3>
+            </div>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">${sun.sr.str12}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-950/35 border border-amber-400/25 space-y-1">
+            <div class="text-[10px] font-bold text-amber-300 uppercase">${isTe ? '📜 సంకల్ప వివరములు' : '📜 Sankalpam Anga Summary'}</div>
+            <p class="text-[11px] font-telugu text-slate-100 leading-relaxed">${sankalpamLine}</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 space-y-1">
+            <div class="text-[10px] font-bold text-emerald-300 uppercase">${isTe ? '🪔 విశేష వ్రత / పూజా విధానం' : '🪔 Daily / Special Vratam & Archana Focus'}</div>
+            <p class="text-[11px] font-telugu text-slate-200 leading-relaxed">${vratVidhi}</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 space-y-1">
+            <div class="text-[10px] font-bold text-sky-300 uppercase">${isTe ? '🧺 పూజా & హోమ సామాగ్రి జాబితా' : '🧺 Essential Pooja & Homam Samagri'}</div>
+            <p class="text-[11px] font-telugu text-slate-300 leading-relaxed">${samagriList}</p>
+          </div>
+        </div>
+      `;
     }
