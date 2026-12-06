@@ -1151,7 +1151,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       const dest = stops[stops.length - 1];
       const waypts = stops.slice(0, -1).map(s => `${s.lat},${s.lon}`).join('|');
-      const multiMapUrl = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${dest.lat},${dest.lon}${waypts ? '&waypoints=' + encodeURIComponent(waypts) : ''}&travelmode=driving`;
+      const destParam = encodeURIComponent(dest.googlePlaceName || `${dest.name}, ${dest.district || ''}, ${dest.state || 'India'}`);
+      const destPidParam = dest.googlePlaceId ? `&destination_place_id=${encodeURIComponent(dest.googlePlaceId)}` : '';
+      const wpNames = stops.slice(0, -1).map(s => s.googlePlaceName || `${s.name}, ${s.state || 'India'}`).join('|');
+      const wpPidList = stops.slice(0, -1).map(s => s.googlePlaceId || '').filter(Boolean);
+      const wpPidParam = (wpPidList.length === stops.length - 1 && wpPidList.length > 0) ? `&waypoint_place_ids=${encodeURIComponent(wpPidList.join('|'))}` : '';
+      const multiMapUrl = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${destParam}${destPidParam}${wpNames ? '&waypoints=' + encodeURIComponent(wpNames) : ''}${wpPidParam}&travelmode=driving`;
 
       body.innerHTML = `
         <div class="space-y-1.5">
@@ -5271,6 +5276,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       };
 
     window.openTempleModal = (id, focus = 'details') => {
+      const _tProbe = (BASE_TEMPLES || []).find(x => x.id === id);
+      if (_tProbe && !_tProbe.googlePlaceId && window.PT?.TempleGeoMod?.resolveTemplePlaceId) {
+        window.PT.TempleGeoMod.resolveTemplePlaceId(_tProbe).then((pid) => {
+          if (pid) {
+            const modalOpen = document.getElementById('templeModal');
+            if (modalOpen && !modalOpen.classList.contains('hidden') && modalOpen.dataset.activeTempleId === id) {
+              window.openTempleModal(id, focus);
+            }
+          }
+        }).catch(() => {});
+      }
       const t = BASE_TEMPLES.find(x => x.id === id);
       if (!t) return;
       const modalEl = document.getElementById("templeModal");
@@ -5940,7 +5956,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             : '⚠️ Rikta Tithi / Amavasya: Postpone major new launches; ideal for japa, charity, and spiritual observances.');
 
         kalaBox.innerHTML = `
-          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : 'Today’s Vratams & Small Auspicious Starts'}</div>
+          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : "Today's Vratams & Small Auspicious Starts"}</div>
           <div class="text-white font-semibold">${vratTags.join(' • ')}</div>
           <div class="text-slate-200 text-[11px] leading-relaxed">${smallGoodFit}</div>
         `;
@@ -7459,14 +7475,51 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     // ELDER MODE & OPT-IN 6:30 AM FESTIVAL DIGEST
     // =========================================================================
     function buildTempleGateMapsUrl(t) {
-      const targetLat = Number(t?.gateLat ?? t?.lat);
-      const targetLon = Number(t?.gateLon ?? t?.lon);
-      if (!Number.isFinite(targetLat) || !Number.isFinite(targetLon)) return '#';
-      const base = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${targetLat.toFixed(6)},${targetLon.toFixed(6)}&travelmode=driving`;
-      return t?.googlePlaceId
-        ? `${base}&destination_place_id=${encodeURIComponent(t.googlePlaceId)}`
-        : base;
+      const geoMod = window.PT && window.PT.TempleGeoMod;
+      if (geoMod && typeof geoMod.buildPlaceIdMapsUrl === 'function') {
+        return geoMod.buildPlaceIdMapsUrl(t, userOrigin?.lat, userOrigin?.lon);
+      }
+      const placeId = (t?.googlePlaceId || '').trim();
+      const originPart = (userOrigin && Number.isFinite(Number(userOrigin.lat)) && Number.isFinite(Number(userOrigin.lon)))
+        ? `&origin=${Number(userOrigin.lat).toFixed(6)},${Number(userOrigin.lon).toFixed(6)}`
+        : '';
+      if (placeId) {
+        const label = encodeURIComponent(t?.googlePlaceName || t?.name || 'Temple');
+        return `https://www.google.com/maps/dir/?api=1${originPart}&destination=${label}&destination_place_id=${encodeURIComponent(placeId)}&travelmode=driving`;
+      }
+      const fallbackQuery = encodeURIComponent(`${t?.name || ''}, ${t?.district || ''}, ${t?.state || 'India'}`.replace(/^,\s*|,\s*$/g, '').trim());
+      return `https://www.google.com/maps/dir/?api=1${originPart}&destination=${fallbackQuery}&travelmode=driving`;
     }
+
+    window.openTempleRouteByPlaceId = async (templeId) => {
+      const temple = (BASE_TEMPLES || []).find((x) => x.id === templeId);
+      if (!temple) return;
+      const geoMod = window.PT && window.PT.TempleGeoMod;
+      if (geoMod && typeof geoMod.resolveTemplePlaceId === 'function') {
+        await geoMod.resolveTemplePlaceId(temple);
+      }
+      const url = buildTempleGateMapsUrl(temple);
+      window.open(url, '_blank', 'noopener');
+    };
+
+    window.promptSetLocalPlacesKey = () => {
+      const geoMod = window.PT && window.PT.TempleGeoMod;
+      const existing = geoMod && typeof geoMod.getLocalPlacesApiKey === 'function' ? geoMod.getLocalPlacesApiKey() : '';
+      const entered = window.prompt(
+        'Enter your Google Places API (New) key (stored ONLY in this browser localStorage, never uploaded to GitHub). Leave blank to clear:',
+        existing
+      );
+      if (entered === null) return;
+      if (geoMod && typeof geoMod.setLocalPlacesApiKey === 'function') {
+        geoMod.setLocalPlacesApiKey(entered);
+      }
+      const badge = document.getElementById('localPlacesKeyBadge');
+      if (badge) {
+        const hasKey = Boolean(entered.trim());
+        badge.textContent = hasKey ? 'SET' : 'NONE';
+        badge.className = `text-[10px] font-mono px-1.5 py-0.5 rounded ${hasKey ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-300'}`;
+      }
+    };
 
     window.reportTempleGatePin = (templeId) => {
       const t = BASE_TEMPLES.find(x => x.id === templeId);
@@ -7631,6 +7684,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       festivalDigestOptIn = !festivalDigestOptIn;
       try { localStorage.setItem('panchtattva_digest_optin', festivalDigestOptIn ? '1' : '0'); } catch (e) {}
       applyFestivalDigestBadge();
+        const lpBadge = document.getElementById('localPlacesKeyBadge');
+        if (lpBadge && window.PT?.TempleGeoMod?.getLocalPlacesApiKey) {
+          const hasK = Boolean(window.PT.TempleGeoMod.getLocalPlacesApiKey());
+          lpBadge.textContent = hasK ? 'SET' : 'NONE';
+          lpBadge.className = `text-[10px] font-mono px-1.5 py-0.5 rounded ${hasK ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-300'}`;
+        }
     };
 
     // Geofenced Temple Darshan Mode Banner (triggers when GPS is within 500m of a shrine)
