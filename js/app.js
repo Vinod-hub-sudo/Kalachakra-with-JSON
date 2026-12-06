@@ -7385,3 +7385,35 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       return { detailedDashas, liveGrahas };
     }
+
+
+    window.toggleNavDrawer = (forceState) => {
+      const dr = document.getElementById('ptNavDrawer');
+      const bd = document.getElementById('ptNavDrawerBackdrop');
+      if (!dr || !bd) return;
+      const isClosed = dr.classList.contains('-translate-x-full');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : isClosed;
+      if (shouldOpen) {
+        bd.classList.remove('hidden');
+        dr.classList.remove('-translate-x-full');
+      } else {
+        dr.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    };
+
+    window.openDrawerFeature = (targetId) => {
+      window.toggleNavDrawer(false);
+      if (targetId === 'mantras') {
+        try { history.replaceState(null, '', '#mantras'); } catch (e) {}
+        VALID_TABS.forEach(t => {
+          const el = document.getElementById('tab-' + t);
+          if (el) el.classList.toggle('hidden', t !== 'mantras');
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-amber-400'));
+        if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      window.switchTab(targetId);
+    };
