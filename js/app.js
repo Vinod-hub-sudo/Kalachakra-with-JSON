@@ -502,28 +502,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           ? 'मंदिर, शहर, देवता, पास का स्थान खोजें...'
           : 'Search temple, city, deity...');
 
-      // Menu Drawer labels & buttons
-      const drawerTitle = document.querySelector('#ptNavDrawer .text-sm.font-bold.text-white');
-      if (drawerTitle) drawerTitle.textContent = isTe ? 'పంచతత్వ మెనూ' : 'PanchTattva Menu';
-      const drawerSub = document.querySelector('#ptNavDrawer .text-\[10px\].text-amber-300');
-      if (drawerSub) drawerSub.textContent = isTe ? 'మంత్రాలు & తక్షణ సాధనాలు' : 'Mantras & Quick Tools';
-      const drawerSecs = document.querySelectorAll('#ptNavDrawer .text-\[10px\].uppercase.tracking-wider.text-slate-400.font-bold');
-      if (drawerSecs[0]) drawerSecs[0].textContent = isTe ? 'భక్తి & పవిత్ర స్తోత్రాలు' : 'Devotional & Sacred Texts';
-      if (drawerSecs[1]) drawerSecs[1].textContent = isTe ? 'తక్షణ శీఘ్ర మార్గాలు' : 'Quick Shortcuts';
-      if (drawerSecs[2]) drawerSecs[2].textContent = isTe ? 'సౌలభ్యం & హెచ్చరికలు' : 'Accessibility & Alerts';
-      const mantraDrawerBtn = document.querySelector('#ptNavDrawer button[onclick*="mantras"] span:first-child');
-      if (mantraDrawerBtn) mantraDrawerBtn.textContent = isTe ? '📿 మంత్రాలు, స్తోత్రాలు & హారతి' : '📿 Mantras, Slokas & Harathi';
-      const elderSpan = document.querySelector('#elderModeBtn span:first-child');
-      if (elderSpan) elderSpan.textContent = isTe ? '👓 పెద్ద అక్షరాలు (Elder Mode)' : '👓 Elder Mode (Large Text)';
-      const digestSpan = document.querySelector('#festivalDigestBtn span:first-child');
-      if (digestSpan) digestSpan.textContent = isTe ? '🔔 ఉదయం 6:30 పండుగ సమాచారం' : '🔔 6:30 AM Festival Digest';
-      const drawerFooter = document.querySelector('#ptNavDrawer .pt-3.border-t');
-      if (drawerFooter) {
-        drawerFooter.innerHTML = isTe
-          ? 'మంత్రాలు & ఇతర సాధనాల కోసం ఎప్పుడైనా <strong class="text-amber-300">☰</strong> తాకండి.'
-          : 'Tap <strong class="text-amber-300">☰</strong> anytime for Mantras &amp; extra tools.';
-      }
-
       // Calendar weekday headers
       const calDaysGrid = document.querySelector('#tab-festivals .grid-cols-7.text-center');
       if (calDaysGrid) {
@@ -575,17 +553,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('calHintText', d.calHint);
       setTxt('lblFestivalList', d.festListTitle);
 
-      translateUiChromeForLanguage();
       renderSavedJyProfiles();
       renderJathakam();
       renderRashiPhalalu();
-      if (typeof renderCalendar === "function") renderCalendar();
-      if (typeof renderFestivals === "function") renderFestivals();
-      if (typeof renderTemples === "function" && BASE_TEMPLES.length) renderTemples();
-      if (typeof renderDeityMantrasTab === "function") renderDeityMantrasTab();
-      if (typeof tickClocks === "function") tickClocks();
-      renderAll();
       if (currentLang === "te") enforcePureTeluguDom();
+      renderAll();
     };
 
     
@@ -1179,11 +1151,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       const dest = stops[stops.length - 1];
       const waypts = stops.slice(0, -1).map(s => `${s.lat},${s.lon}`).join('|');
-      const destParam = dest.googlePlaceId ? encodeURIComponent(dest.googlePlaceName || dest.name) : `${dest.lat},${dest.lon}`;
-      const destPidParam = dest.googlePlaceId ? `&destination_place_id=${encodeURIComponent(dest.googlePlaceId)}` : '';
-      const wpPidList = stops.slice(0, -1).map(s => s.googlePlaceId || '').filter(Boolean);
-      const wpPidParam = (wpPidList.length === stops.length - 1 && wpPidList.length > 0) ? `&waypoint_place_ids=${encodeURIComponent(wpPidList.join('|'))}` : '';
-      const multiMapUrl = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${destParam}${destPidParam}${waypts ? '&waypoints=' + encodeURIComponent(waypts) : ''}${wpPidParam}&travelmode=driving`;
+      const multiMapUrl = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${dest.lat},${dest.lon}${waypts ? '&waypoints=' + encodeURIComponent(waypts) : ''}&travelmode=driving`;
 
       body.innerHTML = `
         <div class="space-y-1.5">
@@ -1401,9 +1369,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
       fetchCityTemperatures();
       if (typeof fetchOriginLiveTemp === 'function') fetchOriginLiveTemp();
-      if (typeof syncGooglePlacesAndNearbyTemples === 'function') {
-        syncGooglePlacesAndNearbyTemples().catch(() => {});
-      }
       tickClocks();
       renderAll();
     }
@@ -5927,7 +5892,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const smLbl = currentSampradayaMode === 'vaishnava' ? 'Sri Vaishnava' : 'Smarta';
         pillEl.textContent = `🧭 ${ayLbl} • ${msLbl} • ${smLbl}`;
       }
-      
+      if (typeof renderDeshaKalaSankalpam === 'function') {
+        renderDeshaKalaSankalpam(selectedDate, panchang, city);
+      }
       updateMoonPhaseFromTithi(panchang.tithiIdx, ((panchang.moonSid - panchang.sunSid) % 360 + 360) % 360);
       updateCelestialTelemetry(new Date(), city, panchang);
       renderTeluguRitualSuitability(selectedDate, panchang);
@@ -5973,7 +5940,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             : '⚠️ Rikta Tithi / Amavasya: Postpone major new launches; ideal for japa, charity, and spiritual observances.');
 
         kalaBox.innerHTML = `
-          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : "Today's Vratams & Small Auspicious Starts"}</div>
+          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : 'Today’s Vratams & Small Auspicious Starts'}</div>
           <div class="text-white font-semibold">${vratTags.join(' • ')}</div>
           <div class="text-slate-200 text-[11px] leading-relaxed">${smallGoodFit}</div>
         `;
@@ -7164,9 +7131,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           </div>
         `;
       }).join('');
-      if (typeof enhanceMantraVoiceControls === 'function') {
-        try { enhanceMantraVoiceControls(); } catch (e) {}
-      }
     }
 
     setTimeout(() => {
@@ -7498,12 +7462,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const targetLat = Number(t?.gateLat ?? t?.lat);
       const targetLon = Number(t?.gateLon ?? t?.lon);
       if (!Number.isFinite(targetLat) || !Number.isFinite(targetLon)) return '#';
-      const destCoord = `${targetLat.toFixed(6)},${targetLon.toFixed(6)}`;
-      if (t?.googlePlaceId) {
-        const destLabel = encodeURIComponent(t.googlePlaceName || t.name || destCoord);
-        return `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${destLabel}&destination_place_id=${encodeURIComponent(t.googlePlaceId)}&travelmode=driving`;
-      }
-      return `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${destCoord}&travelmode=driving`;
+      const base = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${targetLat.toFixed(6)},${targetLon.toFixed(6)}&travelmode=driving`;
+      return t?.googlePlaceId
+        ? `${base}&destination_place_id=${encodeURIComponent(t.googlePlaceId)}`
+        : base;
     }
 
     window.reportTempleGatePin = (templeId) => {
@@ -7573,7 +7535,63 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderAll();
     };
 
-    
+    function renderDeshaKalaSankalpam(dateObj, panchang, city) {
+      const box = document.getElementById('deshaKalaSankalpamBox');
+      if (!box || !panchang) return;
+      const isTe = currentLang === 'te';
+      const dtInfo = formatDateWithDay(datePicker.value);
+      const lat = Number(city?.lat ?? userOrigin?.lat ?? 17.4344);
+      const lon = Number(city?.lon ?? userOrigin?.lon ?? 78.5013);
+      const place = city?.name || userOrigin?.name || 'Secunderabad';
+
+      const geoPhrase = (lat >= 6.0 && lat <= 37.5 && lon >= 68.0 && lon <= 97.5)
+        ? (isTe
+            ? `జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోః దక్షిణ దిగ్భాగే, శ్రీశైలస్య ప్రదేశే, కృష్ణా-గోదావరీ మధ్యదేశే (${localizePlaceName(place)})`
+            : `Jambudvipe, Bharata Varshe, Bharata Khande, Meroh Dakshina Digbhage, Srisailasya Pradeshe (${place})`)
+        : (isTe
+            ? `క్రౌంచ/పుష్కర ద్వీపే, పుణ్యప్రదేశే (${localizePlaceName(place)})`
+            : `Krauncha/Pushkara Dvipe, Punya Pradeshe (${place})`);
+
+      const samvatsara = isTe ? 'శ్రీ పరాభవ నామ సంవత్సరే' : 'Sri Parabhava Nama Samvatsare';
+      const sankalpamFull = isTe
+        ? `మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం — ${samvatsara}, ${panchang.ayana}, ${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi} తిథౌ, ${dtInfo.dayName}, ${panchang.nakshatra} నక్షత్రే, ${panchang.yoga} యోగే, ${panchang.karana} కరణే, ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ — ${geoPhrase} — శ్రీ మహాగణపతి / ఇష్టదేవతా పూజాం కరిష్యే.`
+        : `Mama upatta samasta duritakshaya dvara Sri Parameshwara prityartham — ${samvatsara}, ${panchang.ayana}, ${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi}, ${dtInfo.dayName}, ${panchang.nakshatra}, ${panchang.yoga} Yoga, ${panchang.karana} Karana — ${geoPhrase} — Sri Mahaganapati & Ishta Devata Pujam Karishye.`;
+
+      const vrataRuleNote = currentSampradayaMode === 'vaishnava'
+        ? (isTe ? '📜 శ్రీ వైష్ణవ సంప్రదాయం: అరుణోదయ విద్ధ ఏకాదశి / ద్వాదశి పారణ నియమం వర్తిస్తుంది.' : '📜 Sri Vaishnava Rule: Arunodaya-viddha Ekadashi & Dwadashi Parana observance applies.')
+        : (isTe ? '📜 స్మార్త సంప్రదాయం: సూర్యోదయ తిథి ఆధారంగా వ్రత నిర్ణయం వర్తిస్తుంది.' : '📜 Smarta Rule: Sunrise-Tithi (Suryodaya Viddha) observance applies.');
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🕉️ ${isTe ? 'దేశ-కాల సంకల్పం (GPS ఆధారిత)' : 'GPS DESHA-KALA SANKALPAM'}</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="copySankalpamText()" class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">📋 Copy</button>
+            <button type="button" onclick="speakSankalpamText()" class="px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold">🔊 Read</button>
+          </div>
+        </div>
+        <p id="sankalpamGeneratedText" class="text-[11px] font-telugu text-slate-100 leading-relaxed">${sankalpamFull}</p>
+        <div class="text-[10px] text-emerald-300">${vrataRuleNote}</div>
+      `;
+    }
+
+    window.copySankalpamText = () => {
+      const txt = document.getElementById('sankalpamGeneratedText')?.textContent || '';
+      if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    };
+
+    window.speakSankalpamText = () => {
+      const txt = document.getElementById('sankalpamGeneratedText')?.textContent || '';
+      if (!txt || typeof window.speechSynthesis === 'undefined') return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(txt);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const targetLang = currentLang === 'te' ? 'te-IN' : 'en-IN';
+      const matchedVoice = voices.find(v => (v.lang || '').toLowerCase().includes(targetLang.toLowerCase()));
+      if (matchedVoice) utter.voice = matchedVoice;
+      utter.lang = matchedVoice ? matchedVoice.lang : 'en-IN';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    };
 
     // Elder Mode (Large Text & High-Contrast Touch Targets)
     let isElderMode = false;
@@ -7653,205 +7671,3 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         renderAll();
       } catch (e) {}
     }, 120);
-
-
-    // =========================================================================
-    // V81: GOOGLE PLACES API (NEW) LOCAL STORAGE CACHE + 30 KM LOCAL TEMPLES +
-    // NEARBY RAIL STATION & ROAD GUIDANCE + MULTI-VOICE MANTRAS PLAYER
-    // =========================================================================
-    let selectedMantraVoiceProfile = 'calm';
-    try {
-      selectedMantraVoiceProfile = localStorage.getItem('panchtattva_mantra_voice_profile') || 'calm';
-    } catch (e) {}
-
-    window.setMantraVoiceProfile = (profileId) => {
-      selectedMantraVoiceProfile = ['calm', 'guru', 'harathi'].includes(profileId) ? profileId : 'calm';
-      try { localStorage.setItem('panchtattva_mantra_voice_profile', selectedMantraVoiceProfile); } catch (e) {}
-      if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
-    };
-
-    window.speakMantraText = (textToSpeak, langCode = null, profileOverride = null) => {
-      const clean = String(textToSpeak || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (!clean || typeof window.speechSynthesis === 'undefined') return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(clean);
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const activeProfile = profileOverride || selectedMantraVoiceProfile;
-      const targetLang = langCode || (currentLang === 'te' ? 'te-IN' : 'en-IN');
-
-      // Prefer natural/neural/Google/Indic voices over robotic default voices
-      const langMatches = voices.filter(v => (v.lang || '').toLowerCase().startsWith(targetLang.slice(0, 2).toLowerCase()));
-      const preferred = langMatches.find(v => /google|natural|neural|ravi|heera|shruti|neerja|te-in|hi-in|en-in/i.test(`${v.name} ${v.lang}`)) || langMatches[0] || voices[0];
-      if (preferred) {
-        utter.voice = preferred;
-        utter.lang = preferred.lang || targetLang;
-      } else {
-        utter.lang = targetLang;
-      }
-
-      if (activeProfile === 'guru') {
-        utter.rate = 0.82;
-        utter.pitch = 0.88;
-      } else if (activeProfile === 'harathi') {
-        utter.rate = 1.02;
-        utter.pitch = 1.08;
-      } else {
-        // 'calm' devotional chant cadence
-        utter.rate = 0.88;
-        utter.pitch = 0.98;
-      }
-      window.speechSynthesis.speak(utter);
-    };
-
-    window.stopMantraSpeech = () => {
-      if (typeof window.speechSynthesis !== 'undefined') {
-        window.speechSynthesis.cancel();
-      }
-    };
-
-    // Inject Voice Profile Selector & Listen buttons into Mantra cards automatically
-    const _origRenderDeityMantrasTab = typeof renderDeityMantrasTab === 'function' ? renderDeityMantrasTab : null;
-    function enhanceMantraVoiceControls() {
-      const box = document.getElementById('fullMantraContentBox');
-      const bar = document.getElementById('deitySelectorBar');
-      if (!box || !bar) return;
-      const isTe = currentLang === 'te';
-
-      let vBar = document.getElementById('mantraVoiceToolbar');
-      if (!vBar) {
-        vBar = document.createElement('div');
-        vBar.id = 'mantraVoiceToolbar';
-        vBar.className = 'p-2.5 rounded-2xl bg-slate-950/70 border border-amber-400/30 flex items-center justify-between gap-2 flex-wrap text-xs mb-2';
-        bar.parentElement.insertBefore(vBar, box);
-      }
-
-      const profiles = [
-        { id: 'calm', label: isTe ? '🧘 ప్రశాంత భక్తి స్వరం' : '🧘 Shanta (Calm Devotional)' },
-        { id: 'guru', label: isTe ? '📿 గురు పారాయణ స్వరం' : '📿 Guru (Deep Recitation)' },
-        { id: 'harathi', label: isTe ? '🪔 హారతి ఉత్సాహ స్వరం' : '🪔 Harathi (Lively Aarti)' }
-      ];
-
-      vBar.innerHTML = `
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🎙️ ${isTe ? 'స్వర శైలి:' : 'Voice Style:'}</span>
-          ${profiles.map(pr => {
-            const act = selectedMantraVoiceProfile === pr.id;
-            return `<button type="button" onclick="setMantraVoiceProfile('${pr.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold ${act ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-slate-200'}">${pr.label}</button>`;
-          }).join('')}
-        </div>
-        <button type="button" onclick="stopMantraSpeech()" class="px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-400/35 text-rose-200 text-[10px] font-bold">⏹ ${isTe ? 'ఆపు' : 'Stop'}</button>
-      `;
-
-      // Add a Listen button to each rendered mantra card block if not already present
-      box.querySelectorAll(':scope > div').forEach((card, idx) => {
-        if (card.querySelector('.pt-mantra-listen-btn')) return;
-        const headingEl = card.querySelector('h4, h3, .font-bold');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pt-mantra-listen-btn mt-2 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold';
-        btn.textContent = isTe ? '🔊 స్వరంలో వినండి' : '🔊 Listen in Selected Voice';
-        btn.onclick = () => {
-          const fullText = card.innerText.replace(/🔊 Listen in Selected Voice|🔊 స్వరంలో వినండి/g, '');
-          window.speakMantraText(fullText);
-        };
-        card.appendChild(btn);
-      });
-    }
-
-    // Hook Google Places API (New) dynamic lookup + 30 km local temple discovery + train/station guide
-    async function syncGooglePlacesAndNearbyTemples() {
-      const mod = window.PT && window.PT.TempleGeoMod;
-      if (!mod || !userOrigin) return;
-
-      // 1. Pull local temples within 30 km via Google Places API (New) and cache in localStorage
-      if (typeof mod.fetchGoogleLocalTemplesWithin30Km === 'function') {
-        const gTemples = await mod.fetchGoogleLocalTemplesWithin30Km(userOrigin.lat, userOrigin.lon, userOrigin.name);
-        if (Array.isArray(gTemples) && gTemples.length && Array.isArray(BASE_TEMPLES)) {
-          let added = 0;
-          gTemples.forEach((gt) => {
-            const exists = BASE_TEMPLES.some(
-              (bt) => bt.googlePlaceId === gt.googlePlaceId || haversineKm(bt.lat, bt.lon, gt.lat, gt.lon) < 0.08
-            );
-            if (!exists) {
-              BASE_TEMPLES.push({
-                ...gt,
-                state: 'Telangana / Local',
-                district: userOrigin.name,
-                mandal: userOrigin.name,
-                tier: 'TIER3',
-                deity: 'Local Temple (Google Places)',
-                timings: '06:00 AM – 12:00 PM, 05:00 PM – 08:30 PM',
-                corridor: userOrigin.cityCode || 'HYD',
-                lastMile: `Local shrine within 30 km of ${userOrigin.name}`,
-                nearby: [userOrigin.name],
-                travelGuide: {
-                  directStatus: `Local City Shrine (${userOrigin.name})`,
-                  isDirect: true,
-                  alightStation: 'Nearest City Railway / MMTS Station',
-                  onwardDistance: 'Within 30 km local radius',
-                  localTransportOptions: ['Cab / Auto / Rapido / City Bus via Google Maps exact gate route']
-                },
-                historyParagraphs: [
-                  `${gt.name} is located within 30 km of ${userOrigin.name} with pinpoint Google Places coordinates (${gt.lat}, ${gt.lon}).`
-                ]
-              });
-              added++;
-            }
-          });
-          if (added > 0 && typeof renderTemples === 'function') {
-            renderTemples();
-          }
-        }
-      }
-
-      // 2. Enrich top nearest temples with dynamic Google Place ID & pinpoint coordinates cached in localStorage
-      if (Array.isArray(BASE_TEMPLES) && typeof mod.resolveDynamicPlaceAndPinpoint === 'function') {
-        const nearest = BASE_TEMPLES
-          .map((t) => ({ t, d: haversineKm(userOrigin.lat, userOrigin.lon, Number(t.lat), Number(t.lon)) }))
-          .sort((a, b) => a.d - b.d)
-          .slice(0, 8)
-          .map((x) => x.t);
-        for (const t of nearest) {
-          await mod.resolveDynamicPlaceAndPinpoint(t);
-        }
-      }
-    }
-
-    setTimeout(() => {
-      try {
-        enhanceMantraVoiceControls();
-        syncGooglePlacesAndNearbyTemples();
-      } catch (e) {}
-    }, 350);
-
-
-// --- V81.1 RUNTIME RECOVERY & SPLASH SAFETY GUARD ---
-window.dismissWelcomeSplash = function() {
-  try {
-    var sp = document.getElementById('ptWelcomeSplash');
-    if (!sp) return;
-    sp.style.opacity = '0';
-    sp.style.pointerEvents = 'none';
-    setTimeout(function() { if (sp) sp.style.display = 'none'; }, 250);
-  } catch (e) {}
-};
-
-window.skipWelcomeSplashAlways = function() {
-  try { localStorage.setItem('panchtattva_skip_splash', '1'); } catch (e) {}
-  window.dismissWelcomeSplash();
-};
-
-(function ptEnsureInteractiveBoot() {
-  try {
-    if (typeof tickClocks === 'function') tickClocks();
-    if (typeof renderAll === 'function') renderAll();
-  } catch (e) {
-    console.warn('Initial render guard caught:', e);
-  }
-  setTimeout(function() {
-    try {
-      if (typeof tickClocks === 'function') tickClocks();
-      if (typeof renderAll === 'function') renderAll();
-    } catch (e) {}
-  }, 300);
-})();
