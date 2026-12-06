@@ -35,21 +35,6 @@
   <link rel="stylesheet" href="./css/styles.css" />
   </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;">
-  <script>
-    window.dismissWelcomeSplash = window.dismissWelcomeSplash || function() {
-      try {
-        var sp = document.getElementById('ptWelcomeSplash');
-        if (!sp) return;
-        sp.style.opacity = '0';
-        sp.style.pointerEvents = 'none';
-        setTimeout(function() { if (sp) sp.style.display = 'none'; }, 200);
-      } catch (e) {}
-    };
-    window.skipWelcomeSplashAlways = window.skipWelcomeSplashAlways || function() {
-      try { localStorage.setItem('panchtattva_skip_splash', '1'); } catch (e) {}
-      window.dismissWelcomeSplash();
-    };
-  </script>
   <!-- NON-BLOCKING 1.5s SACRED WELCOME SPLASH OVERLAY -->
   <div id="ptWelcomeSplash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-b from-[#070b1a] via-[#111936] to-[#080c1e] text-center px-6 transition-opacity duration-300" style="backdrop-filter: blur(12px);">
     <div class="relative w-36 h-36 flex items-center justify-center">
@@ -678,7 +663,8 @@
           </div>
         </div>
         <div class="grid grid-cols-1 gap-2 mt-3" id="panchaAngasGrid"></div>
-        
+        <!-- GPS DESHA-KALA SANKALPAM GENERATOR -->
+        <div id="deshaKalaSankalpamBox" class="mt-3 p-3 rounded-xl bg-amber-950/30 border border-amber-400/30 space-y-2 text-xs"></div>
         <div id="krishnaTithiExplainBox" class="mt-3"></div>
         <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
           <span id="shareCardHint" class="text-[10px] text-slate-400">Share daily Panchangam & Rahu Kalam as image</span>
