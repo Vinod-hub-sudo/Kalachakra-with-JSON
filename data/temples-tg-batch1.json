@@ -1,0 +1,614 @@
+{
+  "batch": 1,
+  "stateFocus": "Telangana",
+  "radiusKm": 20,
+  "requirePlaceId": true,
+  "cities": {
+    "Hyderabad": {
+      "state": "Telangana",
+      "district": "Hyderabad",
+      "center": {
+        "lat": 17.385,
+        "lng": 78.4867
+      },
+      "temples": [
+        {
+          "id": "birla-mandir-hyd",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Birla Mandir",
+            "te": "బిర్లా మందిర్",
+            "hi": "बिड़ला मंदिर"
+          },
+          "deity": {
+            "en": "Lord Venkateswara",
+            "te": "శ్రీ వేంకటేశ్వర స్వామి",
+            "hi": "भगवान वेंकटेश्वर"
+          },
+          "locality": {
+            "en": "Naubat Pahad, Hyderabad",
+            "te": "నౌబత్ పహాడ్, హైదరాబాద్",
+            "hi": "नौबत पहाड़, हैदराबाद"
+          },
+          "lat": 17.4062,
+          "lng": 78.4691,
+          "about": {
+            "en": "White marble shrine atop Naubat Pahad near Hussain Sagar, inaugurated in 1976.",
+            "te": "హుస్సేన్ సాగర్ సమీపంలోని నౌబత్ పహాడ్‌పై 1976లో నిర్మితమైన శ్వేత పాలరాతి ఆలయం.",
+            "hi": "हुसैन सागर के पास नौबत पहाड़ पर स्थित 1976 में निर्मित सफेद संगमरमर मंदिर।"
+          }
+        },
+        {
+          "id": "karmanghat-hanuman-hyd",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Karmanghat Hanuman Temple",
+            "te": "కర్మన్‌ఘాట్ హనుమాన్ ఆలయం",
+            "hi": "करमनघाट हनुमान मंदिर"
+          },
+          "deity": {
+            "en": "Lord Hanuman",
+            "te": "శ్రీ ఆంజనేయ స్వామి",
+            "hi": "भगवान हनुमान"
+          },
+          "locality": {
+            "en": "Karmanghat, Hyderabad",
+            "te": "కర్మన్‌ఘాట్, హైదరాబాద్",
+            "hi": "करमनघाट, हैदराबाद"
+          },
+          "lat": 17.3539,
+          "lng": 78.5326,
+          "about": {
+            "en": "Historic Hanuman temple in southeast Hyderabad with traditions linked to the Kakatiya era.",
+            "te": "కాకతీయుల కాలం నాటి చరిత్ర కలిగిన తూర్పు హైదరాబాద్ ప్రముఖ ఆంజనేయ స్వామి ఆలయం.",
+            "hi": "काकतीय काल से जुड़ी मान्यता वाला हैदराबाद का प्रसिद्ध हनुमान मंदिर।"
+          }
+        },
+        {
+          "id": "balkampet-yellamma-hyd",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Yellamma Pochamma Temple",
+            "te": "శ్రీ ఎల్లమ్మ పోచమ్మ ఆలయం",
+            "hi": "श्री येल्लम्मा पोचम्मा मंदिर"
+          },
+          "deity": {
+            "en": "Goddess Yellamma",
+            "te": "శ్రీ ఎల్లమ్మ తల్లి",
+            "hi": "माँ येल्लम्मा"
+          },
+          "locality": {
+            "en": "Balkampet, Hyderabad",
+            "te": "బల్కంపేట, హైదరాబాద్",
+            "hi": "बलकमपेट, हैदराबाद"
+          },
+          "lat": 17.4475,
+          "lng": 78.4497,
+          "about": {
+            "en": "Revered shrine in Balkampet prominent during Bonalu and Yellamma Kalyanam.",
+            "te": "బోనాలు మరియు ఎల్లమ్మ కల్యాణాలకు ప్రసిద్ధి చెందిన బల్కంపేట ఆలయం.",
+            "hi": "बोनालू और येल्लम्मा कल्याणम के लिए प्रसिद्ध बलकमपेट का मंदिर।"
+          }
+        },
+        {
+          "id": "peddamma-thalli-hyd",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Peddamma Thalli Temple",
+            "te": "శ్రీ పెద్దమ్మ తల్లి ఆలయం",
+            "hi": "श्री पेद्दम्मा तल्ली मंदिर"
+          },
+          "deity": {
+            "en": "Goddess Peddamma",
+            "te": "శ్రీ పెద్దమ్మ తల్లి",
+            "hi": "माँ पेद्दम्मा"
+          },
+          "locality": {
+            "en": "Jubilee Hills, Hyderabad",
+            "te": "జూబ్లీ హిల్స్, హైదరాబాద్",
+            "hi": "जुबली हिल्स, हैदराबाद"
+          },
+          "lat": 17.4301,
+          "lng": 78.4042,
+          "about": {
+            "en": "Popular Shakti temple in Jubilee Hills celebrated during Bonalu and Navaratri.",
+            "te": "బోనాలు మరియు నవరాత్రులలో విశేషంగా పూజలందుకునే జూబ్లీ హిల్స్ ఆలయం.",
+            "hi": "बोनालू और नवरात्रि में विशेष रूप से पूजित जुबली हिल्स का मंदिर।"
+          }
+        },
+        {
+          "id": "jagannath-temple-hyd",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Jagannath Swamy Temple",
+            "te": "శ్రీ జగన్నాథ స్వామి ఆలయం",
+            "hi": "श्री जगन्नाथ स्वामी मंदिर"
+          },
+          "deity": {
+            "en": "Lord Jagannath, Balabhadra & Subhadra",
+            "te": "శ్రీ జగన్నాథ, బలభద్ర, సుభద్ర దేవతలు",
+            "hi": "भगवान जगन्नाथ, बलभद्र और सुभद्रा"
+          },
+          "locality": {
+            "en": "Banjara Hills, Hyderabad",
+            "te": "బంజారా హిల్స్, హైదరాబాద్",
+            "hi": "बंजारा हिल्स, हैदराबाद"
+          },
+          "lat": 17.4136,
+          "lng": 78.4264,
+          "about": {
+            "en": "Kalinga-style temple in Banjara Hills known for its annual Rath Yatra.",
+            "te": "ప్రతి ఏటా రథయాత్రకు ప్రసిద్ధి చెందిన బంజారా హిల్స్‌లోని జగన్నాథ ఆలయం.",
+            "hi": "वार्षिक रथ यात्रा के लिए प्रसिद्ध बंजारा हिल्स स्थित जगन्नाथ मंदिर।"
+          }
+        }
+      ]
+    },
+    "Secunderabad": {
+      "state": "Telangana",
+      "district": "Hyderabad / Medchal-Malkajgiri",
+      "center": {
+        "lat": 17.4399,
+        "lng": 78.4983
+      },
+      "temples": [
+        {
+          "id": "ujjaini-mahakali-sec",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Ujjaini Mahakali Temple",
+            "te": "శ్రీ ఉజ్జయిని మహంకాళి ఆలయం",
+            "hi": "श्री उज्जैनी महाकाली मंदिर"
+          },
+          "deity": {
+            "en": "Goddess Mahakali",
+            "te": "శ్రీ మహంకాళి అమ్మవారు",
+            "hi": "माँ महाकाली"
+          },
+          "locality": {
+            "en": "Secunderabad",
+            "te": "సికింద్రాబాద్",
+            "hi": "सिकंदराबाद"
+          },
+          "lat": 17.4416,
+          "lng": 78.5016,
+          "about": {
+            "en": "Historic Secunderabad shrine central to the annual Bonalu festival.",
+            "te": "సికింద్రాబాద్ బోనాల ఉత్సవాలకు కేంద్రమైన చారిత్రక ఆలయం.",
+            "hi": "सिकंदराबाद के बोनालू उत्सव का प्रमुख ऐतिहासिक मंदिर।"
+          }
+        },
+        {
+          "id": "ganesh-temple-sec",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Ganesh Temple (Monda Market)",
+            "te": "శ్రీ గణేష్ ఆలయం (మొండా మార్కెట్)",
+            "hi": "श्री गणेश मंदिर (मोंडा मार्केट)"
+          },
+          "deity": {
+            "en": "Lord Ganesha",
+            "te": "శ్రీ వినాయక స్వామి",
+            "hi": "भगवान गणेश"
+          },
+          "locality": {
+            "en": "Monda Market, Secunderabad",
+            "te": "మొండా మార్కెట్, సికింద్రాబాద్",
+            "hi": "मोंडा मार्केट, सिकंदराबाद"
+          },
+          "lat": 17.4437,
+          "lng": 78.4963,
+          "about": {
+            "en": "Well-known Ganesha temple in the Monda Market area of Secunderabad.",
+            "te": "సికింద్రాబాద్ మొండా మార్కెట్ ప్రాంతంలోని ప్రసిద్ధ వినాయక ఆలయం.",
+            "hi": "सिकंदराबाद के मोंडा मार्केट क्षेत्र का प्रसिद्ध गणेश मंदिर।"
+          }
+        }
+      ]
+    },
+    "Keesaragutta": {
+      "state": "Telangana",
+      "district": "Medchal-Malkajgiri",
+      "center": {
+        "lat": 17.5236,
+        "lng": 78.6656
+      },
+      "temples": [
+        {
+          "id": "ramalingeswara-keesaragutta",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Ramalingeswara Swamy Temple",
+            "te": "శ్రీ రామలింగేశ్వర స్వామి ఆలయం",
+            "hi": "श्री रामलिंगेश्वर स्वामी मंदिर"
+          },
+          "deity": {
+            "en": "Lord Shiva (Ramalingeswara)",
+            "te": "శ్రీ రామలింగేశ్వర స్వామి",
+            "hi": "भगवान शिव (रामलिंगेश्वर)"
+          },
+          "locality": {
+            "en": "Keesaragutta, Medchal-Malkajgiri",
+            "te": "కీసరగుట్ట, మేడ్చల్-మల్కాజ్‌గిరి",
+            "hi": "कीसरगुट्टा, मेडचल-मल्काजगिरि"
+          },
+          "lat": 17.5236,
+          "lng": 78.6656,
+          "about": {
+            "en": "Hilltop Shiva shrine associated with Lord Rama installing Shivalingas after the war.",
+            "te": "శ్రీరాముడు శివలింగాలను ప్రతిష్ఠించిన పుణ్యక్షేత్రంగా ప్రసిద్ధి చెందిన కీసరగుట్ట శివాలయం.",
+            "hi": "भगवान राम द्वारा शिवलिंग प्रतिष्ठापना से जुड़ी कीसरगुट्टा पहाड़ी का शिव मंदिर।"
+          }
+        }
+      ]
+    },
+    "Chilkur": {
+      "state": "Telangana",
+      "district": "Ranga Reddy",
+      "center": {
+        "lat": 17.3583,
+        "lng": 78.2986
+      },
+      "temples": [
+        {
+          "id": "chilkur-balaji-rr",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Chilkur Balaji Temple",
+            "te": "చిలుకూరు బాలాజీ ఆలయం",
+            "hi": "चिलकुर बालाजी मंदिर"
+          },
+          "deity": {
+            "en": "Lord Venkateswara",
+            "te": "శ్రీ వేంకటేశ్వర స్వామి",
+            "hi": "भगवान वेंकटेश्वर"
+          },
+          "locality": {
+            "en": "Chilkur, Ranga Reddy",
+            "te": "చిలుకూరు, రంగారెడ్డి",
+            "hi": "चिलकुर, रंगारेड्डी"
+          },
+          "lat": 17.3583,
+          "lng": 78.2986,
+          "about": {
+            "en": "Ancient shrine near Osman Sagar known for 108 pradakshinas and no hundi tradition.",
+            "te": "ఉస్మాన్ సాగర్ సమీపంలో 108 ప్రదక్షిణలు మరియు హుండీ లేని సంప్రదాయానికి ప్రసిద్ధి.",
+            "hi": "उस्मान सागर के पास 108 परिक्रमा और बिना हुंडी परंपरा के लिए प्रसिद्ध मंदिर।"
+          }
+        }
+      ]
+    },
+    "Yadagirigutta": {
+      "state": "Telangana",
+      "district": "Yadadri Bhuvanagiri",
+      "center": {
+        "lat": 17.5865,
+        "lng": 78.9436
+      },
+      "temples": [
+        {
+          "id": "yadadri-lakshmi-narasimha",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Lakshmi Narasimha Swamy Temple (Yadadri)",
+            "te": "శ్రీ లక్ష్మీనరసింహ స్వామి ఆలయం (యాదాద్రి)",
+            "hi": "श्री लक्ष्मी नरसिंह स्वामी मंदिर (यादाद्रि)"
+          },
+          "deity": {
+            "en": "Lord Lakshmi Narasimha",
+            "te": "శ్రీ లక్ష్మీనరసింహ స్వామి",
+            "hi": "भगवान लक्ष्मी नरसिंह"
+          },
+          "locality": {
+            "en": "Yadagirigutta, Yadadri Bhuvanagiri",
+            "te": "యాదగిరిగుట్ట, యాదాద్రి భువనగిరి",
+            "hi": "यादगिरिगुट्टा, यादाद्रि भुवनगिरी"
+          },
+          "lat": 17.5865,
+          "lng": 78.9436,
+          "about": {
+            "en": "Renowned hilltop Pancha Narasimha Kshetram rebuilt in grand stone architecture.",
+            "te": "పంచ నరసింహ క్షేత్రంగా ప్రసిద్ధి చెందిన యాదాద్రి కొండపై ఉన్న లక్ష్మీనరసింహ ఆలయం.",
+            "hi": "पंच नरसिंह क्षेत्र के रूप में प्रसिद्ध यादगिरिगुट्टा पहाड़ी पर स्थित मंदिर।"
+          }
+        }
+      ]
+    },
+    "Warangal": {
+      "state": "Telangana",
+      "district": "Warangal / Hanumakonda",
+      "center": {
+        "lat": 17.9689,
+        "lng": 79.5941
+      },
+      "temples": [
+        {
+          "id": "thousand-pillar-wgl",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Thousand Pillar Temple (Rudreswara)",
+            "te": "వేయి స్తంభాల గుడి (రుద్రేశ్వర ఆలయం)",
+            "hi": "हजार स्तंभ मंदिर (रुद्रेश्वर)"
+          },
+          "deity": {
+            "en": "Lord Shiva, Vishnu & Surya",
+            "te": "శ్రీ రుద్రేశ్వర, విష్ణు, సూర్య దేవతలు",
+            "hi": "भगवान शिव, विष्णु और सूर्य"
+          },
+          "locality": {
+            "en": "Hanamkonda, Warangal",
+            "te": "హన్మకొండ, వరంగల్",
+            "hi": "हनमकोंडा, वारंगल"
+          },
+          "lat": 18.0037,
+          "lng": 79.5747,
+          "about": {
+            "en": "12th-century Kakatiya star-shaped Trikutalayam built in 1163 CE.",
+            "te": "సా.శ. 1163లో కాకతీయుల కాలంలో నిర్మితమైన ప్రసిద్ధ త్రికూటాలయం.",
+            "hi": "1163 ईस्वी में काकतीय काल में निर्मित प्रसिद्ध त्रिकूटालय मंदिर।"
+          }
+        },
+        {
+          "id": "bhadrakali-wgl",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Bhadrakali Temple",
+            "te": "శ్రీ భద్రకాళి ఆలయం",
+            "hi": "श्री भद्रकाली मंदिर"
+          },
+          "deity": {
+            "en": "Goddess Bhadrakali",
+            "te": "శ్రీ భద్రకాళి అమ్మవారు",
+            "hi": "माँ भद्रकाली"
+          },
+          "locality": {
+            "en": "Warangal",
+            "te": "వరంగల్",
+            "hi": "वारंगल"
+          },
+          "lat": 17.9949,
+          "lng": 79.5828,
+          "about": {
+            "en": "Ancient hilltop shrine in Warangal overlooking Bhadrakali Lake.",
+            "te": "వరంగల్‌లో భద్రకాళి చెరువు సమీపంలోని ప్రాచీన అమ్మవారి ఆలయం.",
+            "hi": "वारंगल में भद्रकाली झील के पास स्थित प्राचीन मंदिर।"
+          }
+        }
+      ]
+    },
+    "Vemulawada": {
+      "state": "Telangana",
+      "district": "Rajanna Sircilla",
+      "center": {
+        "lat": 18.4667,
+        "lng": 78.8833
+      },
+      "temples": [
+        {
+          "id": "rajarajeswara-vemulawada",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Raja Rajeshwara Swamy Temple",
+            "te": "శ్రీ రాజరాజేశ్వర స్వామి ఆలయం",
+            "hi": "श्री राजराजेश्वर स्वामी मंदिर"
+          },
+          "deity": {
+            "en": "Lord Shiva (Raja Rajeshwara)",
+            "te": "శ్రీ రాజరాజేశ్వర స్వామి",
+            "hi": "भगवान शिव (राजराजेश्वर)"
+          },
+          "locality": {
+            "en": "Vemulawada, Rajanna Sircilla",
+            "te": "వేములవాడ, రాజన్న సిరిసిల్ల",
+            "hi": "वेमुलावाडा, राजन्ना सिरसिल्ला"
+          },
+          "lat": 18.4667,
+          "lng": 78.8833,
+          "about": {
+            "en": "Prominent Vemulawada Chalukya-era Shiva temple known for Kode Mokku rituals and Maha Shivaratri.",
+            "te": "కోడె మొక్కు మరియు మహాశివరాత్రి ఉత్సవాలకు ప్రసిద్ధి చెందిన వేములవాడ ఆలయం.",
+            "hi": "कोडे मोक्कू और महाशिवरात्रि के लिए प्रसिद्ध वेमुलावाडा का शिव मंदिर।"
+          }
+        }
+      ]
+    },
+    "Basar": {
+      "state": "Telangana",
+      "district": "Nirmal",
+      "center": {
+        "lat": 18.8778,
+        "lng": 77.9564
+      },
+      "temples": [
+        {
+          "id": "gnana-saraswati-basar",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Gnana Saraswati Temple",
+            "te": "శ్రీ జ్ఞాన సరస్వతి దేవాలయం",
+            "hi": "श्री ज्ञान सरस्वती मंदिर"
+          },
+          "deity": {
+            "en": "Goddess Saraswati",
+            "te": "శ్రీ జ్ఞాన సరస్వతి అమ్మవారు",
+            "hi": "माँ सरस्वती"
+          },
+          "locality": {
+            "en": "Basar, Nirmal",
+            "te": "బాసర, నిర్మల్",
+            "hi": "बासर, निर्मल"
+          },
+          "lat": 18.8778,
+          "lng": 77.9564,
+          "about": {
+            "en": "Famous Saraswati shrine on the banks of the Godavari widely visited for Aksharabhyasam.",
+            "te": "గోదావరి తీరాన అక్షరాభ్యాసాలకు ప్రసిద్ధి చెందిన బాసర సరస్వతీ ఆలయం.",
+            "hi": "गोदावरी तट पर अक्षराभ्यास के लिए प्रसिद्ध बासर सरस्वती मंदिर।"
+          }
+        }
+      ]
+    },
+    "Kaleshwaram": {
+      "state": "Telangana",
+      "district": "Jayashankar Bhupalpally",
+      "center": {
+        "lat": 18.8118,
+        "lng": 79.904
+      },
+      "temples": [
+        {
+          "id": "kaleshwara-mukteswara-swamy",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Kaleshwara Mukteswara Swamy Temple",
+            "te": "శ్రీ కాళేశ్వర ముక్తేశ్వర స్వామి ఆలయం",
+            "hi": "श्री कालेश्वर मुक्तेश्वर स्वामी मंदिर"
+          },
+          "deity": {
+            "en": "Lord Shiva & Lord Yama",
+            "te": "శ్రీ కాళేశ్వర ముక్తేశ్వర స్వామి",
+            "hi": "भगवान शिव और यम"
+          },
+          "locality": {
+            "en": "Kaleshwaram, Jayashankar Bhupalpally",
+            "te": "కాళేశ్వరం, జయశంకర్ భూపాలపల్లి",
+            "hi": "कालेस्वरम, जयशंकर भूपालपल्ली"
+          },
+          "lat": 18.8118,
+          "lng": 79.904,
+          "about": {
+            "en": "Temple at the Godavari-Pranahita confluence featuring two Lingas on a single pedestal.",
+            "te": "గోదావరి-ప్రాణహిత సంగమ వద్ద ఒకే పీఠంపై రెండు లింగాలతో ఉండే ప్రసిద్ధ శివాలయం.",
+            "hi": "गोदावरी-प्राणहिता संगम पर एक ही पीठ पर दो लिंगों वाला प्रसिद्ध शिव मंदिर।"
+          }
+        }
+      ]
+    },
+    "Bhadrachalam": {
+      "state": "Telangana",
+      "district": "Bhadradri Kothagudem",
+      "center": {
+        "lat": 17.6668,
+        "lng": 80.8826
+      },
+      "temples": [
+        {
+          "id": "sita-ramachandra-bhadrachalam",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Sita Ramachandra Swamy Temple",
+            "te": "శ్రీ సీతారామచంద్ర స్వామి ఆలయం",
+            "hi": "श्री सीता रामचंद्र स्वामी मंदिर"
+          },
+          "deity": {
+            "en": "Lord Rama & Goddess Sita",
+            "te": "శ్రీ సీతారామచంద్ర స్వామి",
+            "hi": "भगवान राम और माता सीता"
+          },
+          "locality": {
+            "en": "Bhadrachalam, Bhadradri Kothagudem",
+            "te": "భద్రాచలం, భద్రాద్రి కొత్తగూడెం",
+            "hi": "भद्राचलम, भद्राद्रि कोठागुडेम"
+          },
+          "lat": 17.6668,
+          "lng": 80.8826,
+          "about": {
+            "en": "Renowned Rama temple on the banks of the Godavari associated with Bhakta Ramadasu and Sri Rama Navami.",
+            "te": "భక్త రామదాసు మరియు శ్రీరామ నవమి ఉత్సవాలకు ప్రసిద్ధి చెందిన గోదావరి తీర రామాలయం.",
+            "hi": "भक्त रामदास और श्री राम नवमी के लिए प्रसिद्ध गोदावरी तट का राम मंदिर।"
+          }
+        }
+      ]
+    },
+    "Alampur": {
+      "state": "Telangana",
+      "district": "Jogulamba Gadwal",
+      "center": {
+        "lat": 15.877,
+        "lng": 78.132
+      },
+      "temples": [
+        {
+          "id": "jogulamba-alampur",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Jogulamba Shakti Peetham",
+            "te": "శ్రీ జోగుళాంబ శక్తి పీఠం",
+            "hi": "श्री जोगुलांबा शक्ति पीठ"
+          },
+          "deity": {
+            "en": "Goddess Jogulamba",
+            "te": "శ్రీ జోగుళాంబ అమ్మవారు",
+            "hi": "माँ जोगुलांबा"
+          },
+          "locality": {
+            "en": "Alampur, Jogulamba Gadwal",
+            "te": "అలంపూర్, జోగుళాంబ గద్వాల",
+            "hi": "आलमपुर, जोगुलांबा गडवाल"
+          },
+          "lat": 15.877,
+          "lng": 78.132,
+          "about": {
+            "en": "Fifth Shakti Peetham located on the Tungabhadra banks alongside the Navabrahma temples.",
+            "te": "తుంగభద్రా తీరాన నవబ్రహ్మ ఆలయాల ప్రాంగణంలో ఉన్న ఐదవ శక్తి పీఠం.",
+            "hi": "तुंगभद्रा तट पर नवब्रह्म मंदिर परिसर में स्थित शक्ति पीठ।"
+          }
+        }
+      ]
+    },
+    "Nalgonda": {
+      "state": "Telangana",
+      "district": "Nalgonda",
+      "center": {
+        "lat": 17.0544,
+        "lng": 79.2674
+      },
+      "temples": [
+        {
+          "id": "chaya-someswara-nalgonda",
+          "placeId": null,
+          "placeIdStatus": "pending_places_lookup",
+          "name": {
+            "en": "Sri Chaya Someswara Swamy Temple",
+            "te": "శ్రీ ఛాయా సోమేశ్వర స్వామి ఆలయం",
+            "hi": "श्री छाया सोमेश्वर स्वामी मंदिर"
+          },
+          "deity": {
+            "en": "Lord Shiva (Someswara)",
+            "te": "శ్రీ సోమేశ్వర స్వామి",
+            "hi": "भगवान शिव (सोमेश्वर)"
+          },
+          "locality": {
+            "en": "Panagal, Nalgonda",
+            "te": "పానగల్, నల్గొండ",
+            "hi": "पानगल, नलगोंडा"
+          },
+          "lat": 17.0378,
+          "lng": 79.2347,
+          "about": {
+            "en": "11th-century temple in Panagal near Nalgonda noted for its architectural shadow alignment.",
+            "te": "నల్గొండ సమీప పానగల్‌లో నీడ ప్రత్యేకతకు ప్రసిద్ధి చెందిన 11వ శతాబ్దపు శివాలయం.",
+            "hi": "नलगोंडा के पास पानगल में स्थित 11वीं शताब्दी का प्रसिद्ध शिव मंदिर।"
+          }
+        }
+      ]
+    }
+  }
+}
