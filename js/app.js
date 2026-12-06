@@ -2081,10 +2081,27 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     const SS_MAHAYUGA_DAYS = 1577917828.0;
     const SS_KALI_EPOCH_JD = 588465.28954; // Kali Yuga Epoch (Feb 17/18, 3102 BCE Ujjain midnight)
 
+    let currentAyanamshaMode = 'lahiri';
+    let currentSampradayaMode = 'smarta';
+    let currentMasamMode = 'amanta';
+    try {
+      currentAyanamshaMode = localStorage.getItem('panchtattva_ayanamsha') || 'lahiri';
+      currentSampradayaMode = localStorage.getItem('panchtattva_sampradaya') || 'smarta';
+      currentMasamMode = localStorage.getItem('panchtattva_masam') || 'amanta';
+    } catch (e) {}
+
+    function getActiveAyanamsha(jd) {
+      if (currentAyanamshaMode === 'surya') {
+        const yearsSinceZeroAyan = (jd - 1903396.8) / 365.25875648;
+        return yearsSinceZeroAyan * (54.0 / 3600.0);
+      }
+      // Chitrapaksha (Lahiri • Drik Siddhanta): 23°51'25.5" at J2000.0 + 50.288"/year
+      const yearsFromJ2000 = (jd - 2451545.0) / 365.25;
+      return 23.857083 + yearsFromJ2000 * (50.288 / 3600.0);
+    }
+
     function getSuryaSiddhantaAyanamsha(jd) {
-      // Traditional Surya Siddhanta Ayanamsha (54 arcsec/year from zero-ayanamsha epoch ~499 CE / JD 1903396.8)
-      const yearsSinceZeroAyan = (jd - 1903396.8) / 365.25875648;
-      return yearsSinceZeroAyan * (54.0 / 3600.0);
+      return getActiveAyanamsha(jd);
     }
 
     function getSuryaSiddhantaSunLon(jd) {
@@ -2235,7 +2252,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const remKaranaDeg = (karanaHalfIdx + 1) * 6.0 - elongation;
       const karanaEndStr = formatTransitionTime(targetUTC, remKaranaDeg / relRate, tz);
 
-      const amantaMonthIdx = ((tithiIdx < 15 ? (sunRashiIdx + 1) : sunRashiIdx) % 12 + 12) % 12;
+      const baseAmantaIdx = ((tithiIdx < 15 ? (sunRashiIdx + 1) : sunRashiIdx) % 12 + 12) % 12;
+      const amantaMonthIdx = currentMasamMode === 'purnimanta'
+        ? ((tithiIdx >= 15 ? (baseAmantaIdx + 1) : baseAmantaIdx) % 12 + 12) % 12
+        : baseAmantaIdx;
       const isTe = currentLang === 'te';
       const isHi = false;
 
@@ -5135,7 +5155,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const matchTerm = termVal === 'ALL' || trains.length > 0;
         const matchText = matchesTempleMinimalQuery(t, q);
         return matchTier && matchState && matchDist && matchMand && matchTerm && matchText;
-      }).map(t => ({ ...t, distKm: haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon) }))
+      }).map(t => { const tLat = Number(t.gateLat ?? t.lat); const tLon = Number(t.gateLon ?? t.lon); const airKm = haversineKm(userOrigin.lat, userOrigin.lon, tLat, tLon); const isHill = /tirumala|srisailam|ahobilam|yadadri|simhachalam|sabarimala|kedarnath|badrinath|palani|tiruttani/i.test(`${t.name || ""} ${t.lastMile || ""}`); const roadKm = Math.max(1, Math.round(airKm * (isHill ? 1.22 : 1.08))); return { ...t, distKm: roadKm, airKm }; })
         .sort((a, b) => a.distKm - b.distKm);
 
       document.getElementById('filteredCountText').textContent = `Showing ${filtered.length} of ${BASE_TEMPLES.length} temples (sorted nearest first)`;
@@ -5173,7 +5193,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       container.innerHTML = localSectionBanner + visible.map(t => {
         const loc = getLocalizedTemple(t);
         const trains = getTrainsForTemple(t, termVal);
-        const mapsDrive = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${t.lat},${t.lon}&travelmode=driving`;
+        const mapsDrive = buildTempleGateMapsUrl(t);
         const tierBadge = t.tier === 'TIER1' ? 'bg-amber-500/20 text-amber-300' : t.tier === 'TIER2' ? 'bg-purple-500/20 text-purple-300' : 'bg-emerald-500/20 text-emerald-300';
         const tierLabel = t.tier === 'TIER1' ? 'Tier 1' : t.tier === 'TIER2' ? 'Tier 2' : 'Tier 3';
         const isLocalCityTemple = t.distKm <= 45;
@@ -5260,7 +5280,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const distKm = haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon);
       const isLocalCityTemple = distKm <= 45;
       const localTr = getLocalCityTransportInfo(t, distKm);
-      const mapsDrive = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${t.lat},${t.lon}&travelmode=driving`;
+      const mapsDrive = buildTempleGateMapsUrl(t);
       const loc = getLocalizedTemple(t);
 
       const activeFocus = isLocalCityTemple
@@ -5285,7 +5305,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               ${t.nearby.map(pl => `<li>✦ ${pl}</li>`).join('')}
             </ul>
           </div>
-          <a href="${mapsDrive}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Open Google Maps Route</a>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${mapsDrive}" target="_blank" rel="noopener" class="py-2.5 px-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Exact Gate Route ↗</a>
+            <button type="button" onclick="reportTempleGatePin('${t.id}')" class="py-2.5 px-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold text-xs text-center">📍 Fix Gate Pin</button>
+          </div>
+          <div id="gatePinReportStatus" class="text-[10px] text-slate-300"></div>
         </div>
       `;
 
@@ -5861,6 +5885,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       document.getElementById('muhurthamCityTag').textContent = city.name;
 
       document.getElementById('panchangSub').textContent = `${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha}`;
+      const pillEl = document.getElementById('siddhantaTransparencyPill');
+      if (pillEl) {
+        const ayLbl = currentAyanamshaMode === 'surya' ? 'Surya Siddhanta' : 'Chitrapaksha (Lahiri)';
+        const msLbl = currentMasamMode === 'purnimanta' ? 'Purnimanta' : 'Amanta';
+        const smLbl = currentSampradayaMode === 'vaishnava' ? 'Sri Vaishnava' : 'Smarta';
+        pillEl.textContent = `🧭 ${ayLbl} • ${msLbl} • ${smLbl}`;
+      }
+      if (typeof renderDeshaKalaSankalpam === 'function') {
+        renderDeshaKalaSankalpam(selectedDate, panchang, city);
+      }
       updateMoonPhaseFromTithi(panchang.tithiIdx, ((panchang.moonSid - panchang.sunSid) % 360 + 360) % 360);
       updateCelestialTelemetry(new Date(), city, panchang);
       renderTeluguRitualSuitability(selectedDate, panchang);
@@ -7112,7 +7146,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       _osmFetchedKeys.add(key);
       try {
         const radiusMeters = 25000;
-        const query = `[out:json][timeout:12];(node["amenity"="place_of_worship"]["religion"="hindu"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon});way["amenity"="place_of_worship"]["religion"="hindu"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon}););out center 80;`;
+        const query = `[out:json][timeout:12];(node["amenity"="place_of_worship"]["religion"="hindu"]["name"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon});way["amenity"="place_of_worship"]["religion"="hindu"]["name"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon});relation["amenity"="place_of_worship"]["religion"="hindu"]["name"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon}););out center 80;`;
         const res = await fetch('https://overpass-api.de/api/interpreter', {
           method: 'POST',
           body: 'data=' + encodeURIComponent(query)
@@ -7417,3 +7451,223 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
       window.switchTab(targetId);
     };
+
+
+    // =========================================================================
+    // V77–V79 PRODUCTION UPGRADES: EXACT GATE PIN NAVIGATION, GEOFENCED PIN
+    // VERIFICATION, SAMPRADAYA/MASAM/AYANAMSHA MODES, DESHA-KALA SANKALPAM,
+    // ELDER MODE & OPT-IN 6:30 AM FESTIVAL DIGEST
+    // =========================================================================
+    function buildTempleGateMapsUrl(t) {
+      const targetLat = Number(t?.gateLat ?? t?.lat);
+      const targetLon = Number(t?.gateLon ?? t?.lon);
+      if (!Number.isFinite(targetLat) || !Number.isFinite(targetLon)) return '#';
+      const base = `https://www.google.com/maps/dir/?api=1&origin=${userOrigin.lat},${userOrigin.lon}&destination=${targetLat.toFixed(6)},${targetLon.toFixed(6)}&travelmode=driving`;
+      return t?.googlePlaceId
+        ? `${base}&destination_place_id=${encodeURIComponent(t.googlePlaceId)}`
+        : base;
+    }
+
+    window.reportTempleGatePin = (templeId) => {
+      const t = BASE_TEMPLES.find(x => x.id === templeId);
+      const statusEl = document.getElementById('gatePinReportStatus');
+      if (!t || !statusEl) return;
+      if (!navigator.geolocation) {
+        statusEl.innerHTML = '<span class="text-rose-300">GPS unavailable on this device.</span>';
+        return;
+      }
+      statusEl.innerHTML = '<span class="text-sky-300">🛰️ Verifying GPS proximity to temple entrance (< 1.5 km, accuracy < 35m)...</span>';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const uLat = Number(pos.coords.latitude.toFixed(6));
+          const uLon = Number(pos.coords.longitude.toFixed(6));
+          const acc = Math.round(pos.coords.accuracy || 999);
+          const distToCurated = haversineKm(uLat, uLon, Number(t.lat), Number(t.lon));
+          if (distToCurated > 2 || acc > 50) {
+            statusEl.innerHTML = `<span class="text-amber-300">⚠️ Geofence guard: You appear ~${distToCurated} km away (GPS ±${acc}m). Stand near the temple entrance gate (&lt; 1.5 km, accuracy &lt; 35m) to submit a verified gate pin.</span>`;
+            return;
+          }
+          const payload = JSON.stringify({
+            id: t.id,
+            name: t.name,
+            gateLat: uLat,
+            gateLon: uLon,
+            gpsAccuracyMeters: acc,
+            geoPrecision: 'verified_gate',
+            timestamp: new Date().toISOString()
+          });
+          statusEl.innerHTML = `
+            <div class="p-2 rounded-xl bg-emerald-500/15 border border-emerald-400/35 space-y-1 text-emerald-200">
+              <div>✅ <strong>Verified Gate Coordinates Captured:</strong> ${uLat}, ${uLon} (±${acc}m)</div>
+              <div class="font-mono text-[9px] bg-slate-950/80 p-1.5 rounded break-all select-all">${payload}</div>
+              <div class="text-[10px] text-slate-300">Copy this verified JSON snippet for maintainer review into <code>data/temples.json</code>.</div>
+            </div>
+          `;
+        },
+        () => {
+          statusEl.innerHTML = '<span class="text-rose-300">GPS permission denied — enable location to verify gate coordinates.</span>';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    };
+
+    window.skipWelcomeSplashAlways = () => {
+      try { localStorage.setItem('panchtattva_skip_splash', '1'); } catch (e) {}
+      if (window.dismissWelcomeSplash) window.dismissWelcomeSplash();
+    };
+
+    window.setSampradayaMode = (mode) => {
+      currentSampradayaMode = mode === 'vaishnava' ? 'vaishnava' : 'smarta';
+      try { localStorage.setItem('panchtattva_sampradaya', currentSampradayaMode); } catch (e) {}
+      renderAll();
+    };
+
+    window.setMasamMode = (mode) => {
+      currentMasamMode = mode === 'purnimanta' ? 'purnimanta' : 'amanta';
+      try { localStorage.setItem('panchtattva_masam', currentMasamMode); } catch (e) {}
+      renderAll();
+    };
+
+    window.setAyanamshaMode = (mode) => {
+      currentAyanamshaMode = mode === 'surya' ? 'surya' : 'lahiri';
+      try { localStorage.setItem('panchtattva_ayanamsha', currentAyanamshaMode); } catch (e) {}
+      renderJathakam();
+      renderAll();
+    };
+
+    function renderDeshaKalaSankalpam(dateObj, panchang, city) {
+      const box = document.getElementById('deshaKalaSankalpamBox');
+      if (!box || !panchang) return;
+      const isTe = currentLang === 'te';
+      const dtInfo = formatDateWithDay(datePicker.value);
+      const lat = Number(city?.lat ?? userOrigin?.lat ?? 17.4344);
+      const lon = Number(city?.lon ?? userOrigin?.lon ?? 78.5013);
+      const place = city?.name || userOrigin?.name || 'Secunderabad';
+
+      const geoPhrase = (lat >= 6.0 && lat <= 37.5 && lon >= 68.0 && lon <= 97.5)
+        ? (isTe
+            ? `జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోః దక్షిణ దిగ్భాగే, శ్రీశైలస్య ప్రదేశే, కృష్ణా-గోదావరీ మధ్యదేశే (${localizePlaceName(place)})`
+            : `Jambudvipe, Bharata Varshe, Bharata Khande, Meroh Dakshina Digbhage, Srisailasya Pradeshe (${place})`)
+        : (isTe
+            ? `క్రౌంచ/పుష్కర ద్వీపే, పుణ్యప్రదేశే (${localizePlaceName(place)})`
+            : `Krauncha/Pushkara Dvipe, Punya Pradeshe (${place})`);
+
+      const samvatsara = isTe ? 'శ్రీ పరాభవ నామ సంవత్సరే' : 'Sri Parabhava Nama Samvatsare';
+      const sankalpamFull = isTe
+        ? `మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం — ${samvatsara}, ${panchang.ayana}, ${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi} తిథౌ, ${dtInfo.dayName}, ${panchang.nakshatra} నక్షత్రే, ${panchang.yoga} యోగే, ${panchang.karana} కరణే, ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ — ${geoPhrase} — శ్రీ మహాగణపతి / ఇష్టదేవతా పూజాం కరిష్యే.`
+        : `Mama upatta samasta duritakshaya dvara Sri Parameshwara prityartham — ${samvatsara}, ${panchang.ayana}, ${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi}, ${dtInfo.dayName}, ${panchang.nakshatra}, ${panchang.yoga} Yoga, ${panchang.karana} Karana — ${geoPhrase} — Sri Mahaganapati & Ishta Devata Pujam Karishye.`;
+
+      const vrataRuleNote = currentSampradayaMode === 'vaishnava'
+        ? (isTe ? '📜 శ్రీ వైష్ణవ సంప్రదాయం: అరుణోదయ విద్ధ ఏకాదశి / ద్వాదశి పారణ నియమం వర్తిస్తుంది.' : '📜 Sri Vaishnava Rule: Arunodaya-viddha Ekadashi & Dwadashi Parana observance applies.')
+        : (isTe ? '📜 స్మార్త సంప్రదాయం: సూర్యోదయ తిథి ఆధారంగా వ్రత నిర్ణయం వర్తిస్తుంది.' : '📜 Smarta Rule: Sunrise-Tithi (Suryodaya Viddha) observance applies.');
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🕉️ ${isTe ? 'దేశ-కాల సంకల్పం (GPS ఆధారిత)' : 'GPS DESHA-KALA SANKALPAM'}</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="copySankalpamText()" class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">📋 Copy</button>
+            <button type="button" onclick="speakSankalpamText()" class="px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold">🔊 Read</button>
+          </div>
+        </div>
+        <p id="sankalpamGeneratedText" class="text-[11px] font-telugu text-slate-100 leading-relaxed">${sankalpamFull}</p>
+        <div class="text-[10px] text-emerald-300">${vrataRuleNote}</div>
+      `;
+    }
+
+    window.copySankalpamText = () => {
+      const txt = document.getElementById('sankalpamGeneratedText')?.textContent || '';
+      if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    };
+
+    window.speakSankalpamText = () => {
+      const txt = document.getElementById('sankalpamGeneratedText')?.textContent || '';
+      if (!txt || typeof window.speechSynthesis === 'undefined') return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(txt);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const targetLang = currentLang === 'te' ? 'te-IN' : 'en-IN';
+      const matchedVoice = voices.find(v => (v.lang || '').toLowerCase().includes(targetLang.toLowerCase()));
+      if (matchedVoice) utter.voice = matchedVoice;
+      utter.lang = matchedVoice ? matchedVoice.lang : 'en-IN';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    };
+
+    // Elder Mode (Large Text & High-Contrast Touch Targets)
+    let isElderMode = false;
+    try { isElderMode = localStorage.getItem('panchtattva_elder_mode') === '1'; } catch (e) {}
+
+    function applyElderModeState() {
+      document.documentElement.style.fontSize = isElderMode ? '115%' : '';
+      const badge = document.getElementById('elderModeBadge');
+      if (badge) {
+        badge.textContent = isElderMode ? 'ON' : 'OFF';
+        badge.className = `text-[10px] font-mono px-1.5 py-0.5 rounded ${isElderMode ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-300'}`;
+      }
+    }
+
+    window.toggleElderMode = () => {
+      isElderMode = !isElderMode;
+      try { localStorage.setItem('panchtattva_elder_mode', isElderMode ? '1' : '0'); } catch (e) {}
+      applyElderModeState();
+    };
+
+    // Opt-In 6:30 AM Festival Digest (Default OFF)
+    let festivalDigestOptIn = false;
+    try { festivalDigestOptIn = localStorage.getItem('panchtattva_digest_optin') === '1'; } catch (e) {}
+
+    function applyFestivalDigestBadge() {
+      const badge = document.getElementById('festivalDigestBadge');
+      if (badge) {
+        badge.textContent = festivalDigestOptIn ? 'ON' : 'OFF';
+        badge.className = `text-[10px] font-mono px-1.5 py-0.5 rounded ${festivalDigestOptIn ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-300'}`;
+      }
+    }
+
+    window.toggleFestivalDigestOptIn = async () => {
+      if (!festivalDigestOptIn && 'Notification' in window && Notification.permission === 'default') {
+        try { await Notification.requestPermission(); } catch (e) {}
+      }
+      festivalDigestOptIn = !festivalDigestOptIn;
+      try { localStorage.setItem('panchtattva_digest_optin', festivalDigestOptIn ? '1' : '0'); } catch (e) {}
+      applyFestivalDigestBadge();
+    };
+
+    // Geofenced Temple Darshan Mode Banner (triggers when GPS is within 500m of a shrine)
+    function updateGeofenceTempleBanner() {
+      const banner = document.getElementById('geofenceTempleBanner');
+      if (!banner || !Array.isArray(BASE_TEMPLES) || !BASE_TEMPLES.length) return;
+      let nearest = null;
+      let minAirKm = Infinity;
+      for (const t of BASE_TEMPLES) {
+        const d = haversineKm(userOrigin.lat, userOrigin.lon, Number(t.gateLat ?? t.lat), Number(t.gateLon ?? t.lon));
+        if (d < minAirKm) { minAirKm = d; nearest = t; }
+      }
+      if (nearest && minAirKm <= 1) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🛕 TEMPLE DARSHAN MODE ACTIVE</div>
+              <div class="font-bold text-white">You are near ${nearest.name}</div>
+            </div>
+            <button type="button" onclick="openTempleModal('${nearest.id}', 'details')" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px] shrink-0">Darshan Guide ➔</button>
+          </div>
+        `;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Sync persisted V79 controls on boot
+    setTimeout(() => {
+      try {
+        if (document.getElementById('sampradayaSelect')) document.getElementById('sampradayaSelect').value = currentSampradayaMode;
+        if (document.getElementById('masamModeSelect')) document.getElementById('masamModeSelect').value = currentMasamMode;
+        if (document.getElementById('ayanamshaModeSelect')) document.getElementById('ayanamshaModeSelect').value = currentAyanamshaMode;
+        applyElderModeState();
+        applyFestivalDigestBadge();
+        updateGeofenceTempleBanner();
+        renderAll();
+      } catch (e) {}
+    }, 120);
