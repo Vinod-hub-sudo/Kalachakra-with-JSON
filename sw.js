@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v79-placeid';
+const CACHE_NAME = 'panchtattva-v79-tg-b1';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
