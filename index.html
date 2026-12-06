@@ -35,6 +35,21 @@
   <link rel="stylesheet" href="./css/styles.css" />
   </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;">
+  <script>
+    window.dismissWelcomeSplash = window.dismissWelcomeSplash || function() {
+      try {
+        var sp = document.getElementById('ptWelcomeSplash');
+        if (!sp) return;
+        sp.style.opacity = '0';
+        sp.style.pointerEvents = 'none';
+        setTimeout(function() { if (sp) sp.style.display = 'none'; }, 200);
+      } catch (e) {}
+    };
+    window.skipWelcomeSplashAlways = window.skipWelcomeSplashAlways || function() {
+      try { localStorage.setItem('panchtattva_skip_splash', '1'); } catch (e) {}
+      window.dismissWelcomeSplash();
+    };
+  </script>
   <!-- NON-BLOCKING 1.5s SACRED WELCOME SPLASH OVERLAY -->
   <div id="ptWelcomeSplash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-b from-[#070b1a] via-[#111936] to-[#080c1e] text-center px-6 transition-opacity duration-300" style="backdrop-filter: blur(12px);">
     <div class="relative w-36 h-36 flex items-center justify-center">
