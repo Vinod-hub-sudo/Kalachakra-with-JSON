@@ -1401,6 +1401,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
       fetchCityTemperatures();
       if (typeof fetchOriginLiveTemp === 'function') fetchOriginLiveTemp();
+      if (typeof syncGooglePlacesAndNearbyTemples === 'function') {
+        syncGooglePlacesAndNearbyTemples().catch(() => {});
+      }
       tickClocks();
       renderAll();
     }
@@ -5970,7 +5973,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             : '⚠️ Rikta Tithi / Amavasya: Postpone major new launches; ideal for japa, charity, and spiritual observances.');
 
         kalaBox.innerHTML = `
-          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : 'Today’s Vratams & Small Auspicious Starts'}</div>
+          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : "Today's Vratams & Small Auspicious Starts"}</div>
           <div class="text-white font-semibold">${vratTags.join(' • ')}</div>
           <div class="text-slate-200 text-[11px] leading-relaxed">${smallGoodFit}</div>
         `;
@@ -7161,6 +7164,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           </div>
         `;
       }).join('');
+      if (typeof enhanceMantraVoiceControls === 'function') {
+        try { enhanceMantraVoiceControls(); } catch (e) {}
+      }
     }
 
     setTimeout(() => {
@@ -7817,3 +7823,35 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         syncGooglePlacesAndNearbyTemples();
       } catch (e) {}
     }, 350);
+
+
+// --- V81.1 RUNTIME RECOVERY & SPLASH SAFETY GUARD ---
+window.dismissWelcomeSplash = function() {
+  try {
+    var sp = document.getElementById('ptWelcomeSplash');
+    if (!sp) return;
+    sp.style.opacity = '0';
+    sp.style.pointerEvents = 'none';
+    setTimeout(function() { if (sp) sp.style.display = 'none'; }, 250);
+  } catch (e) {}
+};
+
+window.skipWelcomeSplashAlways = function() {
+  try { localStorage.setItem('panchtattva_skip_splash', '1'); } catch (e) {}
+  window.dismissWelcomeSplash();
+};
+
+(function ptEnsureInteractiveBoot() {
+  try {
+    if (typeof tickClocks === 'function') tickClocks();
+    if (typeof renderAll === 'function') renderAll();
+  } catch (e) {
+    console.warn('Initial render guard caught:', e);
+  }
+  setTimeout(function() {
+    try {
+      if (typeof tickClocks === 'function') tickClocks();
+      if (typeof renderAll === 'function') renderAll();
+    } catch (e) {}
+  }, 300);
+})();
