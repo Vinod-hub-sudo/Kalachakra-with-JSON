@@ -5169,32 +5169,77 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         return;
       }
 
-      const localCityTemples = filtered.filter(t => t.distKm <= 35);
+      const within20KmTemples = filtered.filter(t => t.distKm <= 20);
+      const isGpsActive = Boolean(document.getElementById('gpsStatusMsg')?.textContent?.includes('GPS locked'));
+      const originBadgeText = isGpsActive
+        ? (currentLang === 'te' ? `లైవ్ GPS (${userOrigin.name})` : `Live GPS (${userOrigin.name})`)
+        : localizePlaceName(userOrigin.name);
+
       const localSectionBanner = `
-        <div class="glass gold-border rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="glass gold-border rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2 flex-wrap">
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">📍 ${currentLang === 'te' ? 'స్థానిక నగర & పరిసర ఆలయాలు' : 'ALL LOCAL CITY & NEIGHBORHOOD TEMPLES'} (≤ 35 km)</span>
-              <h3 class="text-sm font-bold text-white">${currentLang === 'te' ? `${localizePlaceName(userOrigin.name)} పరిసర ఆలయాలు` : `Temples in & around ${userOrigin.name}`} (${localCityTemples.length})</h3>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold">
+                  📍 ${currentLang === 'te' ? '20 కి.మీ లోపు ప్రముఖ ఆలయాలు' : 'FAMOUS TEMPLES WITHIN 20 KM'}
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">
+                  ${within20KmTemples.length} ${currentLang === 'te' ? 'ఆలయాలు' : 'found'}
+                </span>
+              </div>
+              <h3 class="text-sm font-bold text-white mt-1.5">
+                ${currentLang === 'te'
+                  ? `${originBadgeText} నుండి 20 కి.మీ పరిధిలోని ప్రసిద్ధ ఆలయాలు`
+                  : `Famous Temples within 20 km of ${originBadgeText}`}
+              </h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                ${currentLang === 'te'
+                  ? 'ఎంచుకున్న నగరం లేదా లైవ్ GPS ఆధారంగా సమీప దూరం క్రమంలో చూపబడుతున్నాయి'
+                  : 'Sorted nearest-first from your selected city or live GPS location'}
+              </p>
             </div>
-            <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/40">
-              🔄 Load More Local Shrines
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/35 hover:bg-sky-500/35">
+                🔄 ${currentLang === 'te' ? 'మరిన్ని లోడ్ చేయండి' : 'Discover Nearby'}
+              </button>
+            </div>
           </div>
-          ${localCityTemples.length ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-64 overflow-y-auto pr-1">
-              ${localCityTemples.map(lt => `
-                <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 text-[11px] text-amber-200 flex items-center justify-between gap-2">
-                  <span class="truncate">🛕 ${lt.name}</span>
-                  <span class="text-slate-400 font-mono text-[10px] shrink-0">${lt.distKm} km</span>
-                </button>
-              `).join('')}
+
+          ${within20KmTemples.length ? `
+            <div class="grid grid-cols-1 gap-2 max-h-80 overflow-y-auto pr-1">
+              ${within20KmTemples.map(lt => {
+                const ltLoc = getLocalizedTemple(lt);
+                const ltRouteUrl = buildTempleGateMapsUrl(lt);
+                const hasPid = Boolean(lt.googlePlaceId || lt.placeId);
+                return `
+                  <div class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/10 border border-white/10 flex items-center justify-between gap-2.5">
+                    <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left min-w-0 flex-1 space-y-0.5">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-xs text-amber-200 truncate">🛕 ${ltLoc.name}</span>
+                        ${hasPid ? '<span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 shrink-0">Place ID</span>' : ''}
+                      </div>
+                      <div class="text-[10px] text-slate-300 truncate">${ltLoc.deity} • ${ltLoc.district || lt.state || ''}</div>
+                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">${lt.distKm} km</span>
+                      <a href="${ltRouteUrl}" target="_blank" rel="noopener" title="Navigate via Google Maps" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
+                        🗺️ Go
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
-          ` : `<div class="text-xs text-slate-300">Fetching neighborhood temples within 35 km of ${userOrigin.name}...</div>`}
+          ` : `
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center justify-between gap-2">
+              <span>${currentLang === 'te' ? `${originBadgeText} నుండి 20 కి.మీ లోపు ఆలయాలు కనుగొనబడలేదు.` : `No indexed temples under 20 km of ${originBadgeText} yet.`}</span>
+              <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold text-[10px] shrink-0">Scan Area</button>
+            </div>
+          `}
         </div>
       `;
 
-      const visible = filtered.slice(0, Math.max(120, localCityTemples.length + 60));
+      const visible = filtered.slice(0, Math.max(120, within20KmTemples.length + 60));
       container.innerHTML = localSectionBanner + visible.map(t => {
         const loc = getLocalizedTemple(t);
         const trains = getTrainsForTemple(t, termVal);
@@ -7161,7 +7206,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (_osmFetchedKeys.has(key)) return;
       _osmFetchedKeys.add(key);
       try {
-        const radiusMeters = 25000;
+        const radiusMeters = 20000;
         const query = `[out:json][timeout:12];(node["amenity"="place_of_worship"]["religion"="hindu"]["name"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon});way["amenity"="place_of_worship"]["religion"="hindu"]["name"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon});relation["amenity"="place_of_worship"]["religion"="hindu"]["name"](around:${radiusMeters},${userOrigin.lat},${userOrigin.lon}););out center 80;`;
         const res = await fetch('https://overpass-api.de/api/interpreter', {
           method: 'POST',
