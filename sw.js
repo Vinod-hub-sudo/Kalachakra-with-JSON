@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-transit';
+const CACHE_NAME = 'panchtattva-v80-local-trains-cache';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
