@@ -5463,7 +5463,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   <div class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/10 border border-white/10 flex items-center justify-between gap-2.5">
                     <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left min-w-0 flex-1 space-y-0.5">
                       <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-xs text-amber-200 truncate">🛕 ${ltLoc.name}</span>
+                        <span class="font-bold text-xs text-amber-200 truncate">🛕 ${ltLoc.displayName}</span>
                         ${hasPid ? '<span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 shrink-0">Place ID</span>' : ''}
                       </div>
                       <div class="text-[10px] text-slate-300 truncate">${ltLoc.deity} • ${ltLoc.district || lt.state || ''}</div>
@@ -5584,17 +5584,82 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!t) return;
       const modalEl = document.getElementById("templeModal");
       if (modalEl) { modalEl.dataset.activeTempleId = id; modalEl.dataset.activeFocus = focus; }
+
       const trains = getTrainsForTemple(t, 'ALL');
-      const buses = CORRIDOR_BUSES[t.corridor] || CORRIDOR_BUSES["BZA"];
       const distKm = haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon);
       const isLocalCityTemple = distKm <= 45;
       const localTr = getLocalCityTransportInfo(t, distKm);
       const mapsDrive = buildTempleGateMapsUrl(t);
       const loc = getLocalizedTemple(t);
 
-      const activeFocus = isLocalCityTemple
-        ? (focus === 'citytransit' ? 'citytransit' : 'details')
-        : ((focus === 'trains' || focus === 'buses') ? focus : 'details');
+      const activeFocus = (focus === 'trains' || focus === 'buses' || focus === 'citytransit') ? focus : 'details';
+
+      const hubInfo = getActiveOriginStationHub();
+      const stationNamesStr = hubInfo.stations.map(s => s.name).join(', ');
+      const tGuide = t.travelGuide || {};
+      const alightStn = tGuide.alightStation || (t.corridor + ' Station');
+      const localOptsArr = Array.isArray(tGuide.localTransportOptions) && tGuide.localTransportOptions.length
+        ? tGuide.localTransportOptions
+        : [t.lastMile || 'Local bus / auto / cab'];
+      const onwardDistStr = tGuide.onwardDistance || (t.lastMile || `~${distKm} km`);
+      const reachStationsGuide = `From ${userOrigin.name}, reach ${stationNamesStr} via local city buses, metro/MMTS (where available), auto-rickshaw, or cab/app-ride (${distKm > 45 ? 'allow 30–60 mins buffer before train departure' : 'local city transfer'}).`;
+      const onwardToTempleGuide = `From ${alightStn}, reach ${loc.displayName} via ${localOptsArr.join(' • ')} (${onwardDistStr}; ${t.lastMile || ''}).`;
+
+      const isLiveTrains = trains.some(tr => tr._source === 'live');
+      const curTrainDateIso = getJourneyDateIsoForTrains();
+      const curDayLabel = new Date(curTrainDateIso + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const showAllDays = Boolean(window._panchtattvaShowAllTrainDays);
+      const trainModeBadge = isLiveTrains
+        ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold" title="Fetched live from configured railway API">⚡ Live API</span>'
+        : '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-semibold" title="Status indicator: Using built-in offline corridor timetable">📋 Offline Timetable</span>';
+      const ctCtx = buildConfirmTktSearchContext(t);
+      const boardingOptionsHtml = ctCtx.points.map(bp =>
+        `<option value="${bp.code}" ${bp.code === ctCtx.fromCode ? 'selected' : ''}>${bp.name}</option>`
+      ).join('');
+      const allDayTrains = getTrainsForTempleIgnoreDate(t, 'ALL');
+      const rankedTrains = filterAndRankPilgrimTrains(allDayTrains, {
+        dateIso: ctCtx.dateIso,
+        showAllDays,
+        boardingCode: ctCtx.fromCode,
+        serviceFilter: window._ptTrainServiceFilter || 'ALL',
+        timeWindow: window._ptTrainTimeWindow || 'ALL',
+        sortBy: window._ptTrainSortBy || 'dep'
+      });
+
+      const rawBuses = buildPilgrimBusServices(t, distKm);
+      const busCat = window._ptBusCategoryFilter || 'ALL';
+      const busComf = window._ptBusComfortFilter || 'ALL';
+      const filteredBuses = rawBuses.filter(b => {
+        if (busCat !== 'ALL' && b._category !== busCat) return false;
+        if (busComf !== 'ALL' && b._comfort !== busComf) return false;
+        return true;
+      });
+
+      const transportModes = buildPilgrimTransportModes(t, distKm, userOrigin?.lat, userOrigin?.lon);
+      const modesGridHtml = `
+        <div class="p-3 rounded-2xl bg-emerald-950/30 border border-emerald-400/30 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🧭 PILGRIM MODES OF TRANSPORT TO TEMPLE</span>
+            <span class="text-[10px] font-mono text-slate-300">~${distKm} km • ${t.lastMile || t.district || ''}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${transportModes.map(m => `
+              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-between gap-1.5">
+                <div>
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-white text-[11px]">${m.icon} ${m.title}</span>
+                    <span class="text-[10px] font-mono text-amber-300">${m.eta}</span>
+                  </div>
+                  <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">${m.tip}</p>
+                </div>
+                <a href="${m.url}" target="_blank" rel="noopener" class="inline-block text-center py-1.5 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
+                  ${m.cta}
+                </a>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
 
       const detailsHtml = `
         <div class="space-y-3">
@@ -5611,11 +5676,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           <div class="p-3 rounded-2xl bg-emerald-950/35 border border-emerald-500/30 space-y-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">🧭 Nearby Places</h3>
             <ul class="space-y-1.5 text-xs text-slate-200">
-              ${t.nearby.map(pl => `<li>✦ ${pl}</li>`).join('')}
+              ${(t.nearby || []).map(pl => `<li>✦ ${pl}</li>`).join('')}
             </ul>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div class="p-3 rounded-2xl bg-sky-950/35 border border-sky-400/30 space-y-2">
+          <div class="p-3 rounded-2xl bg-sky-950/35 border border-sky-400/30 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300">🛤️ Pilgrim How-To-Reach Guide</h3>
               <span class="text-[10px] font-mono text-amber-200">From ${localizePlaceName((userOrigin?.name || 'Origin').split('/')[0].trim())} (~${distKm} km)</span>
@@ -5626,7 +5690,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <button type="button" onclick="openTempleModal('${t.id}', 'buses')" class="py-1.5 px-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 font-bold text-[11px] text-center">🚌 RTC & Coach Buses (${rawBuses.length})</button>
             </div>
           </div>
-          <a href="${mapsDrive}" target="_blank" rel="noopener" class="py-2.5 px-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Exact Gate Route ↗</a>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${mapsDrive}" target="_blank" rel="noopener" class="py-2.5 px-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Exact Gate Route ↗</a>
             <button type="button" onclick="reportTempleGatePin('${t.id}')" class="py-2.5 px-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold text-xs text-center">📍 Fix Gate Pin</button>
           </div>
           <div id="gatePinReportStatus" class="text-[10px] text-slate-300"></div>
@@ -5658,60 +5723,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="text-slate-200 leading-relaxed">${localTr.autoCab}</div>
             </div>
           </div>
-          <a href="${mapsDrive}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs text-center">🚗 Open Live City Route in Google Maps</a>
-        </div>
-      `;
-
-      const hubInfo = getActiveOriginStationHub();
-      const stationNamesStr = hubInfo.stations.map(s => s.name).join(', ');
-      const reachStationsGuide = `From ${userOrigin.name}, reach ${stationNamesStr} via local city buses, metro/MMTS (where available), auto-rickshaw, or cab/app-ride (${distKm > 45 ? 'allow 30–60 mins buffer before train departure' : 'local city transfer'}).`;
-      const onwardToTempleGuide = `From ${t.travelGuide.alightStation}, reach ${loc.displayName} via ${t.travelGuide.localTransportOptions && t.travelGuide.localTransportOptions.length ? t.travelGuide.localTransportOptions.join(' • ') : t.lastMile} (${t.travelGuide.onwardDistance}; ${t.lastMile}).`;
-
-      const isLiveTrains = trains.some(tr => tr._source === 'live');
-      const curTrainDateIso = getJourneyDateIsoForTrains();
-      const curDayLabel = new Date(curTrainDateIso + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-      const showAllDays = Boolean(window._panchtattvaShowAllTrainDays);
-      const displayTrains = showAllDays ? getTrainsForTempleIgnoreDate(t, 'ALL') : trains;
-      const trainModeBadge = isLiveTrains
-        ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold" title="Fetched live from configured railway API">⚡ Live API</span>'
-        : '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-semibold" title="Status indicator: Using built-in offline corridor timetable">📋 Offline Timetable</span>';
-      const ctCtx = buildConfirmTktSearchContext(t);
-      const boardingOptionsHtml = ctCtx.points.map(bp =>
-        `<option value="${bp.code}" ${bp.code === ctCtx.fromCode ? 'selected' : ''}>${bp.name}</option>`
-      ).join('');
-      const allDayTrains = getTrainsForTempleIgnoreDate(t, 'ALL');
-      const rankedTrains = filterAndRankPilgrimTrains(allDayTrains, {
-        dateIso: ctCtx.dateIso,
-        showAllDays,
-        boardingCode: ctCtx.fromCode,
-        serviceFilter: window._ptTrainServiceFilter || 'ALL',
-        timeWindow: window._ptTrainTimeWindow || 'ALL',
-        sortBy: window._ptTrainSortBy || 'dep'
-      });
-
-      const transportModes = buildPilgrimTransportModes(t, distKm, userOrigin?.lat, userOrigin?.lon);
-      const modesGridHtml = `
-        <div class="p-3 rounded-2xl bg-emerald-950/30 border border-emerald-400/30 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🧭 PILGRIM MODES OF TRANSPORT TO TEMPLE</span>
-            <span class="text-[10px] font-mono text-slate-300">~${distKm} km • ${t.lastMile || t.district || ''}</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${transportModes.map(m => `
-              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-between gap-1.5">
-                <div>
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="font-bold text-white text-[11px]">${m.icon} ${m.title}</span>
-                    <span class="text-[10px] font-mono text-amber-300">${m.eta}</span>
-                  </div>
-                  <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">${m.tip}</p>
-                </div>
-                <a href="${m.url}" target="_blank" rel="noopener" class="inline-block text-center py-1.5 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
-                  ${m.cta}
-                </a>
-              </div>
-            `).join('')}
-          </div>
+          ${modesGridHtml}
         </div>
       `;
 
@@ -5810,7 +5822,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             </div>
             <div class="pt-1.5 border-t border-white/10">
               <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Step 2 • Boarding & Alighting Hub</div>
-              <div class="text-slate-200 mt-0.5 leading-relaxed">Board at <strong>${stationNamesStr}</strong> (${t.travelGuide.directStatus}) and alight at <strong>${t.travelGuide.alightStation}</strong>.</div>
+              <div class="text-slate-200 mt-0.5 leading-relaxed">Board at <strong>${stationNamesStr}</strong> (${tGuide.directStatus || 'Corridor Hub'}) and alight at <strong>${alightStn}</strong>.</div>
             </div>
             <div class="pt-1.5 border-t border-white/10">
               <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Step 3 • Last-Mile Transfer to ${loc.displayName}</div>
@@ -5820,15 +5832,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           ${modesGridHtml}
         </div>
       `;
-
-      const rawBuses = buildPilgrimBusServices(t, distKm);
-      const busCat = window._ptBusCategoryFilter || 'ALL';
-      const busComf = window._ptBusComfortFilter || 'ALL';
-      const filteredBuses = rawBuses.filter(b => {
-        if (busCat !== 'ALL' && b._category !== busCat) return false;
-        if (busComf !== 'ALL' && b._comfort !== busComf) return false;
-        return true;
-      });
 
       const busesHtml = `
         <div class="space-y-2.5 text-xs">
@@ -5870,6 +5873,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           ${modesGridHtml}
         </div>
       `;
+
       const modalTabs = `
         <div class="grid grid-cols-3 gap-1.5 my-2.5 text-[11px] font-bold">
           <button type="button" onclick="openTempleModal('${t.id}', 'details')" class="py-2 px-2 rounded-xl border ${activeFocus === 'details' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-white/5 text-amber-200 border-white/10'}">📜 History & Info</button>
@@ -5877,16 +5881,24 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           <button type="button" onclick="openTempleModal('${t.id}', 'buses')" class="py-2 px-2 rounded-xl border ${activeFocus === 'buses' ? 'bg-purple-500 text-white border-purple-400' : 'bg-white/5 text-purple-200 border-white/10'}">🚌 Buses</button>
         </div>
       `;
+
+      const tabBodyHtml = activeFocus === 'trains'
+        ? trainsHtml
+        : activeFocus === 'buses'
+          ? busesHtml
+          : (activeFocus === 'citytransit' && isLocalCityTemple ? cityTransitHtml : detailsHtml);
+
       document.getElementById('templeModalBody').innerHTML = `
         <div class="pr-8">
-          <div class="flex items-center gap-1.5 flex-wrap"><span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">${t.state} • ~${distKm} km</span><span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span></div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">${t.state} • ~${distKm} km</span>
+            <span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span>
+          </div>
           <h2 class="text-lg font-bold text-white mt-1.5">${loc.displayName}</h2>
           <p class="text-xs text-slate-400">📍 ${t.district}, ${t.state}</p>
         </div>
         ${modalTabs}
-        ${isLocalCityTemple
-          ? (activeFocus === 'citytransit' ? cityTransitHtml : detailsHtml)
-          : (activeFocus === 'trains' ? trainsHtml : activeFocus === 'buses' ? busesHtml : detailsHtml)}
+        ${tabBodyHtml}
       `;
       fetchTempsForVisibleTemples([t]);
       document.getElementById('templeModal').classList.remove('hidden');
