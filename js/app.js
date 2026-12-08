@@ -2085,7 +2085,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           <div onclick="jumpToFestivalDate('${item.date}')" class="cursor-pointer flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-white/5 to-orange-500/10 hover:from-amber-500/20 hover:to-orange-500/20 border border-amber-400/20 text-xs">
             <div class="min-w-0 truncate flex items-center gap-1.5">
               <span class="text-base shrink-0">${fEmoji}</span>
-              <span class="font-telugu font-bold text-white truncate">${label}</span>
+              <span class="font-sans font-bold text-white truncate">${label}</span>
             </div>
             <div class="text-right font-mono shrink-0">
               <span class="text-amber-300 font-bold">${item.date}</span>
@@ -4627,74 +4627,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return sorted;
     };
 
-    window.parseAndSaveConfirmTktText = (fromCode, toCode, dateIso, rawText, templeId = '') => {
-      const txt = String(rawText || '').trim();
-      if (!txt) return [];
-      const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      let curTrain = null;
-      for (const line of lines) {
-        // Match lines like "12110 Panchavati Exp" or "20705 Csmt Vandebharat"
-        const numNameMatch = line.match(/^(\d{4,5})\s+(.+)$/);
-        if (numNameMatch) {
-          if (curTrain) parsed.push(curTrain);
-          curTrain = {
-            no: numNameMatch[1],
-            name: numNameMatch[2].replace(/\s*★.*$/, '').trim(),
-            origin: String(fromCode || 'MMR').toUpperCase(),
-            dest: String(toCode || 'NK').toUpperCase(),
-            dep: '--:--',
-            arr: '--:--',
-            dur: '',
-            days: 'Daily',
-            classes: '2S SL 3A 2A CC',
-            _source: 'local'
-          };
-          continue;
-        }
-        // Match departure / duration / arrival like "06:02 MMR 0h 58m 07:00 NK"
-        const timeMatch = line.match(/(\d{1,2}:\d{2})\s+[A-Z]{2,5}.*?(\d{1,2}:\d{2})\s+[A-Z]{2,5}/);
-        if (timeMatch && curTrain) {
-          curTrain.dep = timeMatch[1].padStart(5, '0');
-          curTrain.arr = timeMatch[2].padStart(5, '0');
-          const durMatch = line.match(/(\d+h\s*\d+m)/i);
-          if (durMatch) curTrain.dur = durMatch[1];
-        }
-      }
-      if (curTrain) parsed.push(curTrain);
-      if (!parsed.length) return [];
-      const saved = window.saveConfirmTktTrainsToLocal(fromCode, toCode, dateIso, parsed);
-      if (typeof renderAll === 'function') renderAll();
-      if (typeof renderTemples === 'function') renderTemples();
-      if (templeId && typeof window.openTempleModal === 'function') {
-        window.openTempleModal(templeId, 'trains');
-      }
-      return saved;
-    };
-
-    window.handleModalConfirmTktImport = (templeId) => {
-      const fromVal = (document.getElementById('ctImportFrom')?.value || 'MMR').trim().toUpperCase();
-      const toVal = (document.getElementById('ctImportTo')?.value || 'NK').trim().toUpperCase();
-      const dateVal = (document.getElementById('ctImportDate')?.value || getJourneyDateIsoForTrains()).trim();
-      const rawTxt = document.getElementById('ctImportTextarea')?.value || '';
-      const statusEl = document.getElementById('ctImportStatus');
-      const saved = window.parseAndSaveConfirmTktText(fromVal, toVal, dateVal, rawTxt, '');
-      if (!saved || !saved.length) {
-        if (statusEl) {
-          statusEl.textContent = 'No train numbers/lines detected — include train number & name.';
-          statusEl.className = 'text-[10px] text-rose-300';
-        }
-        return;
-      }
-      window._panchtattvaSelectedBoarding = window._panchtattvaSelectedBoarding || {};
-      if (templeId) window._panchtattvaSelectedBoarding[templeId] = fromVal;
-      if (typeof renderAll === 'function') renderAll();
-      if (typeof renderTemples === 'function') renderTemples();
-      if (templeId && typeof window.openTempleModal === 'function') {
-        window.openTempleModal(templeId, 'trains');
-      }
-    };
-
     hydrateDynamicTrainsFromLocal();
 
     // --- DYNAMIC TRAINS BETWEEN STATIONS ENGINE (WITH AUTOMATIC FALLBACK TO CORRIDOR_TRAINS) ---
@@ -5325,7 +5257,104 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       ]
     };
 
-    function getBoardingPointsForOrigin() {
+    
+    const NEARBY_RAIL_STATIONS = [
+      { code: 'BMO', name: 'Bolarum (BMO)', lat: 17.5378, lon: 78.5162 },
+      { code: 'ALW', name: 'Alwal (ALW)', lat: 17.5015, lon: 78.5048 },
+      { code: 'SC',  name: 'Secunderabad Jn (SC)', lat: 17.4344, lon: 78.5013 },
+      { code: 'HYB', name: 'Hyderabad Deccan (HYB)', lat: 17.3924, lon: 78.4682 },
+      { code: 'KCG', name: 'Kacheguda (KCG)', lat: 17.3886, lon: 78.4969 },
+      { code: 'CHZ', name: 'Charlapalli Terminal (CHZ)', lat: 17.4565, lon: 78.6020 },
+      { code: 'LPI', name: 'Lingampalli (LPI)', lat: 17.4820, lon: 78.3204 },
+      { code: 'BZA', name: 'Vijayawada Jn (BZA)', lat: 16.5186, lon: 80.6199 },
+      { code: 'KZJ', name: 'Kazipet Jn (KZJ)', lat: 17.9682, lon: 79.5245 },
+      { code: 'TPTY', name: 'Tirupati (TPTY)', lat: 13.6288, lon: 79.4192 },
+      { code: 'VSKP', name: 'Visakhapatnam (VSKP)', lat: 17.7210, lon: 83.2905 }
+    ];
+
+    function getNearestRailwayStationInfo(lat, lon) {
+      if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) {
+        return { code: 'SC', name: 'Secunderabad Jn (SC)', distKm: 0 };
+      }
+      let best = NEARBY_RAIL_STATIONS[2]; // SC
+      let bestDist = Infinity;
+      for (const st of NEARBY_RAIL_STATIONS) {
+        const d = (typeof haversineKm === 'function')
+          ? haversineKm(lat, lon, st.lat, st.lon)
+          : Math.hypot((lat - st.lat) * 111, (lon - st.lon) * 105);
+        if (d < bestDist) {
+          bestDist = d;
+          best = st;
+        }
+      }
+      return { ...best, distKm: Math.round(bestDist * 10) / 10 };
+    }
+
+    function getAvailableTrainStationsForTemple(t) {
+      const codes = new Set();
+      const corrList = (typeof CORRIDOR_TRAINS !== 'undefined' && t?.corridor && CORRIDOR_TRAINS[t.corridor]) ? CORRIDOR_TRAINS[t.corridor] : [];
+      corrList.forEach(tr => {
+        String(tr.origin || '').split(/[\/,]/).forEach(part => {
+          const m = part.trim().match(/\b([A-Z]{2,5})\b/);
+          if (m) codes.add(m[1]);
+        });
+      });
+      return Array.from(codes);
+    }
+
+    function getBoardingPointsForOrigin(templeObj = null) {
+      const originName = (userOrigin?.name || '').trim();
+      const lower = originName.toLowerCase();
+      const hasCoords = typeof userOrigin?.lat === 'number' && typeof userOrigin?.lon === 'number';
+      const nearestSt = hasCoords ? getNearestRailwayStationInfo(userOrigin.lat, userOrigin.lon) : null;
+      const availStations = templeObj ? getAvailableTrainStationsForTemple(templeObj) : [];
+
+      let baseList = null;
+      for (const [k, stList] of Object.entries(EXTRA_CITY_STATIONS)) {
+        if (lower.includes(k)) {
+          baseList = [...stList];
+          break;
+        }
+      }
+
+      if (!baseList && typeof CITY_STATION_HUBS !== 'undefined' && Array.isArray(CITY_STATION_HUBS)) {
+        for (const hub of CITY_STATION_HUBS) {
+          const keys = (hub.key || '').split('|').map(s => s.trim().toLowerCase()).filter(Boolean);
+          if (keys.some(k => lower.includes(k)) && Array.isArray(hub.stations) && hub.stations.length) {
+            baseList = hub.stations.map(s => ({ code: s.code, name: `${s.name} (${s.code})` }));
+            break;
+          }
+        }
+      }
+
+      if (!baseList) {
+        const words = originName.replace(/[^A-Za-z\s]/g, '').trim().split(/\s+/).filter(Boolean);
+        const dynCode = words.length > 1
+          ? (words[0][0] + words[1][0] + (words[1][1] || 'X')).toUpperCase()
+          : ((originName.replace(/[^A-Za-z]/g, '').slice(0, 3) || 'SRC').toUpperCase());
+        baseList = [
+          { code: dynCode, name: `${originName || 'Selected City'} Jn (${dynCode})` },
+          { code: 'SC', name: 'Secunderabad Jn (SC — Connecting)' }
+        ];
+      }
+
+      if (nearestSt && nearestSt.code) {
+        const hasDirectFromNearest = !availStations.length || availStations.includes(nearestSt.code);
+        const noteSuffix = hasDirectFromNearest
+          ? `Nearest • ~${nearestSt.distKm} km`
+          : `Nearest • ~${nearestSt.distKm} km (Trains via ${availStations.slice(0, 3).join(' / ') || 'SC'})`;
+        const nearestEntry = { code: nearestSt.code, name: `${nearestSt.name} (${noteSuffix})` };
+        const idx = baseList.findIndex(item => item.code === nearestSt.code);
+        if (idx >= 0) {
+          baseList.splice(idx, 1);
+        }
+        baseList.unshift(nearestEntry);
+      }
+
+      return baseList;
+    }
+
+    if (false) function _unusedLegacyBoarding() {
       const originName = (userOrigin?.name || '').trim();
       const lower = originName.toLowerCase();
 
@@ -5365,7 +5394,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     function buildConfirmTktSearchContext(t, overrideFrom = '') {
-      const points = getBoardingPointsForOrigin();
+      const points = getBoardingPointsForOrigin(t);
       const preferredDefault = points[0]?.code || 'KRMR';
       const fromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || preferredDefault;
       const toCode = (typeof resolveDestStationCodeForApi === 'function' ? resolveDestStationCodeForApi(t) : (t?.corridor || 'TPTY')) || 'TPTY';
@@ -6084,30 +6113,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                 🎫 Book on ConfirmTkt ↗
               </a>
             </div>
-            <details class="mt-2 rounded-xl bg-slate-950/70 border border-white/10 p-2.5 text-xs">
-              <summary class="cursor-pointer font-semibold text-amber-200 select-none">📥 Import / Paste ConfirmTkt Trains into Local Cache</summary>
-              <div class="mt-2 space-y-2">
-                <div class="grid grid-cols-3 gap-1.5 text-[10px]">
-                  <div>
-                    <label class="text-slate-400 block mb-0.5">From Station</label>
-                    <input id="ctImportFrom" type="text" value="${ctCtx.fromCode}" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2 py-1 font-mono text-white uppercase" />
-                  </div>
-                  <div>
-                    <label class="text-slate-400 block mb-0.5">To Station</label>
-                    <input id="ctImportTo" type="text" value="${ctCtx.toCode}" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2 py-1 font-mono text-white uppercase" />
-                  </div>
-                  <div>
-                    <label class="text-slate-400 block mb-0.5">Date</label>
-                    <input id="ctImportDate" type="date" value="${ctCtx.dateIso}" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2 py-1 font-mono text-amber-200" />
-                  </div>
-                </div>
-                <textarea id="ctImportTextarea" rows="4" placeholder="Paste train lines from ConfirmTkt, e.g.:&#10;12110 Panchavati Exp&#10;06:02 MMR 0h 58m 07:00 NK&#10;12187 Garibrath Exp&#10;06:40 MMR 1h 02m 07:42 NK" class="w-full bg-slate-900 border border-white/15 rounded-xl p-2 text-[11px] font-mono text-slate-100"></textarea>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="ctImportStatus" class="text-[10px] text-slate-400">Saved locally in browser storage</span>
-                  <button type="button" onclick="handleModalConfirmTktImport('${t.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px] shrink-0">💾 Save &amp; Show Trains</button>
-                </div>
-              </div>
-            </details>
             <div class="pt-1 space-y-1.5 border-t border-white/10">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex gap-1 overflow-x-auto no-scrollbar">${svcChips}</div>
@@ -6626,7 +6631,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   </span>
                   <span class="text-[11px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
                 </div>
-                <div class="text-sm font-telugu font-bold text-amber-100 leading-snug mt-1">${f.emoji || "🪔"} ${pureScriptText(f.te, f.hi, f.en)}</div>
+                <div class="text-sm font-sans font-bold text-amber-100 leading-snug mt-1">${f.emoji || "🪔"} ${pureScriptText(f.te, f.hi, f.en)}</div>
                 ${currentLang === 'en' ? `<div class="text-xs text-slate-400">${f.te}</div>` : ''}
               </div>
               <div class="text-right shrink-0">
