@@ -681,7 +681,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         btn.classList.toggle('text-amber-400', active);
         btn.classList.toggle('text-slate-400', !active);
       });
-      if (tabId === 'temples') renderTemples();
+      if (tabId === 'temples' && typeof renderTemples === 'function') renderTemples();
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -7034,36 +7034,6 @@ setAppLanguage(currentLang);
   const obs = new MutationObserver(applyBg);
   if (document.body) obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
-
-
-    // --- HIGH-RES WELCOME SPLASH + SW UPDATE TOAST ---
-        window.dismissWelcomeSplash = () => {
-      const sp = document.getElementById('ptWelcomeSplash');
-      if (!sp) return;
-      sp.style.opacity = '0';
-      sp.style.pointerEvents = 'none';
-      setTimeout(() => { sp.style.display = 'none'; }, 400);
-    };
-
-    (function initWelcomeSplash() {
-      const sp = document.getElementById('ptWelcomeSplash');
-      const bar = document.getElementById('ptSplashBar');
-      if (!sp) return;
-      let isReload = false;
-      try {
-        const navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
-        isReload = (navEntries.length && navEntries[0].type === 'reload') || (window.performance && performance.navigation && performance.navigation.type === 1);
-      } catch (e) {}
-      if (isReload) {
-        sp.style.display = 'none';
-        return;
-      }
-      sp.style.display = 'flex';
-      sp.style.opacity = '1';
-      if (bar) setTimeout(() => { bar.style.width = '100%'; }, 60);
-      setTimeout(() => { window.dismissWelcomeSplash(); }, 600);
-    })();
-
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         const b = document.getElementById('swUpdateBanner');
@@ -8188,11 +8158,6 @@ setAppLanguage(currentLang);
       );
     };
 
-    window.skipWelcomeSplashAlways = () => {
-      try { localStorage.setItem('panchtattva_skip_splash', '1'); } catch (e) {}
-      if (window.dismissWelcomeSplash) window.dismissWelcomeSplash();
-    };
-
     window.setSampradayaMode = (mode) => {
       currentSampradayaMode = mode === 'vaishnava' ? 'vaishnava' : 'smarta';
       try { localStorage.setItem('panchtattva_sampradaya', currentSampradayaMode); } catch (e) {}
@@ -8248,10 +8213,10 @@ setAppLanguage(currentLang);
     try { festivalDigestOptIn = localStorage.getItem('panchtattva_digest_optin') === '1'; } catch (e) {}
 
     function applyFestivalDigestBadge() {
-      const badge = document.getElementById('festivalDigestBadge');
-      if (badge) {
-        badge.textContent = festivalDigestOptIn ? 'ON' : 'OFF';
-        badge.className = `text-[10px] font-mono px-1.5 py-0.5 rounded ${festivalDigestOptIn ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-300'}`;
+      const digestBadge = document.getElementById('festivalDigestBadge');
+      if (digestBadge) {
+        digestBadge.textContent = festivalDigestOptIn ? 'ON' : 'OFF';
+        digestBadge.className = `text-[10px] font-mono px-1.5 py-0.5 rounded ${festivalDigestOptIn ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-300'}`;
       }
     }
 
