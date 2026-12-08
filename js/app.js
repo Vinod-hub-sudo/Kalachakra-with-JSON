@@ -370,8 +370,48 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     let teObserverStarted = false;
+    function snapshotEnglishDom() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE' || tag === 'SELECT' || tag === 'OPTION') continue;
+        if (parent.closest('#langSwitcher') || parent.closest('select')) continue;
+        if (!parent.dataset.ptEnText && node.nodeValue && node.nodeValue.trim()) {
+          parent.dataset.ptEnText = node.nodeValue;
+        }
+      }
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
+        if (!inp.dataset.ptEnPlaceholder) {
+          inp.dataset.ptEnPlaceholder = inp.getAttribute('placeholder') || '';
+        }
+      });
+    }
+
+    function restoreEnglishDomImmediate() {
+      document.querySelectorAll('[data-pt-en-text]').forEach(el => {
+        const origEn = el.dataset.ptEnText;
+        if (!origEn) return;
+        for (const child of el.childNodes) {
+          if (child.nodeType === Node.TEXT_NODE && child.nodeValue && child.nodeValue.trim()) {
+            child.nodeValue = origEn;
+            break;
+          }
+        }
+      });
+      document.querySelectorAll('[data-pt-en-placeholder]').forEach(inp => {
+        inp.setAttribute('placeholder', inp.dataset.ptEnPlaceholder);
+      });
+    }
+
     function enforcePureTeluguDom() {
-      if (currentLang !== 'te') return;
+      if (currentLang !== 'te') {
+        restoreEnglishDomImmediate();
+        return;
+      }
+      snapshotEnglishDom();
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
@@ -507,6 +547,28 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           ? 'मंदिर, शहर, देवता, पास का स्थान खोजें...'
           : 'Search temple, city, deity...');
 
+      // Drawer accessibility & alerts section labels
+      const drawerEl = document.getElementById('ptNavDrawer');
+      if (drawerEl) {
+        drawerEl.querySelectorAll('div, span, button, p').forEach(el => {
+          if (el.children.length > 0) return;
+          const raw = (el.textContent || '').trim();
+          if (!raw) return;
+          if (!el.dataset.ptDrawerEn) el.dataset.ptDrawerEn = raw;
+          if (!isTe) {
+            el.textContent = el.dataset.ptDrawerEn;
+          } else {
+            const dMap = {
+              'ACCESSIBILITY & ALERTS': 'సౌలభ్యాలు & హెచ్చరికలు',
+              'Elder Mode': 'పెద్దవారి మోడ్ (Elder Mode)',
+              '6:30 AM Festival Digest': 'ఉదయం 6:30 పండుగ సమాచారం',
+              'Local Google Places Key': 'లోకల్ గూగుల్ ప్లేసెస్ కీ'
+            };
+            if (dMap[raw]) el.textContent = dMap[raw];
+          }
+        });
+      }
+
       // Calendar weekday headers
       const calDaysGrid = document.querySelector('#tab-festivals .grid-cols-7.text-center');
       if (calDaysGrid) {
@@ -518,6 +580,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const cls = ['text-rose-400', '', '', '', '', '', 'text-amber-300'];
         calDaysGrid.innerHTML = dNames.map((n, i) => `<div class="${cls[i]}">${n}</div>`).join('');
       }
+      if (!isTe) restoreEnglishDomImmediate();
     }
 
     window.setAppLanguage = (lang) => {
@@ -579,7 +642,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderJathakam();
       renderRashiPhalalu();
       if (currentLang === "te") enforcePureTeluguDom();
+      else restoreEnglishDomImmediate();
       renderAll();
+      if (currentLang !== "te") setTimeout(restoreEnglishDomImmediate, 60);
     };
 
     
@@ -5264,7 +5329,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (currentLang === 'te') {
         const cleanTeName = pureScriptText(t.teluguName || t.name, '', '');
         return {
-          displayName: cleanTeName || t.teluguName || t.name,
+          displayName: cleanTeName || t.teluguName || t.name || 'Sacred Temple',
+          deity: t.deity || 'Sacred Shrine',
+          district: distLoc || t.district || '',
           subName: '',
           stateBadge: stLoc,
           locLine,
@@ -5521,7 +5588,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         return;
       }
 
-      const within20KmTemples = filtered.filter(t => t.distKm <= 20);
+      const within20KmTemples = filtered
+        .filter(t => t.distKm <= 25 && Number(t.rating || 4.6) >= 4.6)
+        .sort((a, b) => (Number(b.rating || 4.6) - Number(a.rating || 4.6)) || (a.distKm - b.distKm));
       const isGpsActive = Boolean(document.getElementById('gpsStatusMsg')?.textContent?.includes('GPS locked'));
       const originBadgeText = isGpsActive
         ? (currentLang === 'te' ? `లైవ్ GPS (${userOrigin.name})` : `Live GPS (${userOrigin.name})`)
@@ -5533,7 +5602,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold">
-                  📍 ${currentLang === 'te' ? '20 కి.మీ లోపు ప్రముఖ ఆలయాలు' : 'FAMOUS TEMPLES WITHIN 20 KM'}
+                  📍 ${currentLang === 'te' ? 'మీ నగరంలోని ప్రసిద్ధ ఆలయాలు (25 కి.మీ)' : 'TOP-RATED FAMOUS TEMPLES IN YOUR CITY (25 KM)'}
                 </span>
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">
                   ${within20KmTemples.length} ${currentLang === 'te' ? 'ఆలయాలు' : 'found'}
@@ -5541,8 +5610,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               </div>
               <h3 class="text-sm font-bold text-white mt-1.5">
                 ${currentLang === 'te'
-                  ? `${originBadgeText} నుండి 20 కి.మీ పరిధిలోని ప్రసిద్ధ ఆలయాలు`
-                  : `Famous Temples within 20 km of ${originBadgeText}`}
+                  ? `${originBadgeText} నుండి 25 కి.మీ పరిధిలోని ప్రసిద్ధ దర్శనీయ ఆలయాలు`
+                  : `Famous Temples within 25 km of ${originBadgeText}`}
               </h3>
               <p class="text-[11px] text-slate-400 mt-0.5">
                 ${currentLang === 'te'
@@ -5567,10 +5636,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   <div class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/10 border border-white/10 flex items-center justify-between gap-2.5">
                     <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left min-w-0 flex-1 space-y-0.5">
                       <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-xs text-amber-200 truncate">🛕 ${ltLoc.displayName}</span>
+                        <span class="font-bold text-xs text-amber-200 truncate">🛕 ${ltLoc.displayName || lt.name || 'Sacred Temple'}</span>
                         ${hasPid ? '<span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 shrink-0">Place ID</span>' : ''}
                       </div>
-                      <div class="text-[10px] text-slate-300 truncate">${ltLoc.deity} • ${ltLoc.district || lt.state || ''}</div>
+                      <div class="text-[10px] text-slate-300 truncate">${ltLoc.deity || lt.deity || 'Sacred Shrine'} • ${ltLoc.district || lt.district || lt.state || ''}</div>
                     </button>
                     <div class="flex items-center gap-1.5 shrink-0">
                       <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">${lt.distKm} km</span>
@@ -6454,9 +6523,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const msLbl = currentMasamMode === 'purnimanta' ? 'Purnimanta' : 'Amanta';
         const smLbl = currentSampradayaMode === 'vaishnava' ? 'Sri Vaishnava' : 'Smarta';
         pillEl.textContent = `🧭 ${ayLbl} • ${msLbl} • ${smLbl}`;
-      }
-      if (typeof renderDeshaKalaSankalpam === 'function') {
-        renderDeshaKalaSankalpam(selectedDate, panchang, city);
       }
       updateMoonPhaseFromTithi(panchang.tithiIdx, ((panchang.moonSid - panchang.sunSid) % 360 + 360) % 360);
       updateCelestialTelemetry(new Date(), city, panchang);
@@ -7730,6 +7796,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           const tags = el.tags || {};
           const rawName = tags['name:en'] || tags.name || tags['name:te'];
           if (!rawName) return;
+          const isNotableOsm = Boolean(tags.wikidata || tags.wikipedia || tags.heritage || tags.website || /temple|mandir|devasthanam|kshetram|peetham|math|ashram|swamy|amma|durga|venkateswara|shiva|hanuman|ganesh|krishna|rama|narasimha|subrahmanya|lakshmi|kali|jagannath|ayyappa/i.test(rawName));
+          if (!isNotableOsm) return;
           const lat = el.lat || el.center?.lat;
           const lon = el.lon || el.center?.lon;
           if (!lat || !lon) return;
@@ -8142,53 +8210,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderAll();
     };
 
-    function renderDeshaKalaSankalpam(dateObj, panchang, city) {
-      const box = document.getElementById('deshaKalaSankalpamBox');
-      if (!box || !panchang) return;
-      const isTe = currentLang === 'te';
-      const dtInfo = formatDateWithDay(datePicker.value);
-      const lat = Number(city?.lat ?? userOrigin?.lat ?? 17.4344);
-      const lon = Number(city?.lon ?? userOrigin?.lon ?? 78.5013);
-      const place = city?.name || userOrigin?.name || 'Secunderabad';
-
-      const geoPhrase = (lat >= 6.0 && lat <= 37.5 && lon >= 68.0 && lon <= 97.5)
-        ? (isTe
-            ? `జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోః దక్షిణ దిగ్భాగే, శ్రీశైలస్య ప్రదేశే, కృష్ణా-గోదావరీ మధ్యదేశే (${localizePlaceName(place)})`
-            : `Jambudvipe, Bharata Varshe, Bharata Khande, Meroh Dakshina Digbhage, Srisailasya Pradeshe (${place})`)
-        : (isTe
-            ? `క్రౌంచ/పుష్కర ద్వీపే, పుణ్యప్రదేశే (${localizePlaceName(place)})`
-            : `Krauncha/Pushkara Dvipe, Punya Pradeshe (${place})`);
-
-      const samvatsara = isTe ? 'శ్రీ పరాభవ నామ సంవత్సరే' : 'Sri Parabhava Nama Samvatsare';
-      const sankalpamFull = isTe
-        ? `మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం — ${samvatsara}, ${panchang.ayana}, ${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi} తిథౌ, ${dtInfo.dayName}, ${panchang.nakshatra} నక్షత్రే, ${panchang.yoga} యోగే, ${panchang.karana} కరణే, ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ — ${geoPhrase} — శ్రీ మహాగణపతి / ఇష్టదేవతా పూజాం కరిష్యే.`
-        : `Mama upatta samasta duritakshaya dvara Sri Parameshwara prityartham — ${samvatsara}, ${panchang.ayana}, ${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi}, ${dtInfo.dayName}, ${panchang.nakshatra}, ${panchang.yoga} Yoga, ${panchang.karana} Karana — ${geoPhrase} — Sri Mahaganapati & Ishta Devata Pujam Karishye.`;
-
-      const vrataRuleNote = currentSampradayaMode === 'vaishnava'
-        ? (isTe ? '📜 శ్రీ వైష్ణవ సంప్రదాయం: అరుణోదయ విద్ధ ఏకాదశి / ద్వాదశి పారణ నియమం వర్తిస్తుంది.' : '📜 Sri Vaishnava Rule: Arunodaya-viddha Ekadashi & Dwadashi Parana observance applies.')
-        : (isTe ? '📜 స్మార్త సంప్రదాయం: సూర్యోదయ తిథి ఆధారంగా వ్రత నిర్ణయం వర్తిస్తుంది.' : '📜 Smarta Rule: Sunrise-Tithi (Suryodaya Viddha) observance applies.');
-
-      box.innerHTML = `
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🕉️ ${isTe ? 'దేశ-కాల సంకల్పం (GPS ఆధారిత)' : 'GPS DESHA-KALA SANKALPAM'}</span>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="copySankalpamText()" class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">📋 Copy</button>
-            <button type="button" onclick="speakSankalpamText()" class="px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold">🔊 Read</button>
-          </div>
-        </div>
-        <p id="sankalpamGeneratedText" class="text-[11px] font-telugu text-slate-100 leading-relaxed">${sankalpamFull}</p>
-        <div class="text-[10px] text-emerald-300">${vrataRuleNote}</div>
-      `;
-    }
-
-    window.copySankalpamText = () => {
-      const txt = document.getElementById('sankalpamGeneratedText')?.textContent || '';
-      if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-    };
-
-    window.speakSankalpamText = () => {
-      const txt = document.getElementById('sankalpamGeneratedText')?.textContent || '';
-      if (!txt || typeof window.speechSynthesis === 'undefined') return;
+          if (!txt || typeof window.speechSynthesis === 'undefined') return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(txt);
       const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
