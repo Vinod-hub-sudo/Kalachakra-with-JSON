@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-phase1-ct-import';
+const CACHE_NAME = 'panchtattva-v80-surya-venkatrama-fix';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
