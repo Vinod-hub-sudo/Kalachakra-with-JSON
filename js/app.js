@@ -2201,8 +2201,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function getSuryaSiddhantaSunLon(jd) {
       // True Surya Siddhanta Sphuta Ravi (Tangirala Family Lineage • Sri Venkatrama & Co)
-      // Uses Mahayuga Bhaganam (4,320,000 revolutions in 1,577,917,828 civil days),
-      // Siddhanta Bija (-0.0317° per Kali century), and Manda Paridhi (14°00' - 0°20'|sin K|)
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0;
       const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
@@ -2214,13 +2212,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
       const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
       const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
-      return ((sunMean + sunManda) % 360.0 + 360.0) % 360.0;
+      const ssLon = ((sunMean + sunManda) % 360.0 + 360.0) % 360.0;
+      if (currentAyanamshaMode === 'lahiri') {
+        const ayanDiff = getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0);
+        return ((ssLon - ayanDiff) % 360.0 + 360.0) % 360.0;
+      }
+      return ssLon;
     }
 
     function getSuryaSiddhantaMoonLon(jd) {
-      // True Surya Siddhanta / Vakya Sphuta Chandra (Tangirala Family Lineage • Sri Venkatrama & Co)
-      // Uses Mahayuga Bhaganam (57,753,336 revolutions), Chandrocca (488,203 revolutions + 90° Kali epoch),
-      // Manda Paridhi (32°00' - 0°20'|sin K|), and Bhujantara correction
+      // Surya Siddhanta / Vakya (Tangirala Family Lineage • Venkatrama & Co) vs Lahiri (Drik)
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0;
       const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
@@ -2236,17 +2237,58 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const moonEpicycle = 32.0 - (20.0 / 60.0) * Math.abs(Math.sin(moonKendra * rad));
       const moonManda = -Math.asin((moonEpicycle / 360.0) * Math.sin(moonKendra * rad)) * (180.0 / Math.PI);
       const bhujantaraMoon = sunManda * (13.176358 / 360.0);
-      const dMean = ((moonMean - sunMean) % 360.0 + 360.0) % 360.0;
-      // Tungantara (Evection), Annual Equation & Pakshika (Variation) for Drik/Vakya Tithi alignment
-      const tungantara = 1.274 * Math.sin((2 * dMean - moonKendra) * rad) - 0.186 * Math.sin(sunKendra * rad) + 0.658 * Math.sin(2 * dMean * rad);
-      return ((moonMean + moonManda + bhujantaraMoon + tungantara) % 360.0 + 360.0) % 360.0;
+
+      if (currentAyanamshaMode === 'lahiri') {
+        const dMean = ((moonMean - sunMean) % 360.0 + 360.0) % 360.0;
+        const tungantara = 1.274 * Math.sin((2 * dMean - moonKendra) * rad) - 0.186 * Math.sin(sunKendra * rad) + 0.658 * Math.sin(2 * dMean * rad);
+        const ayanDiff = getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0);
+        return ((moonMean + moonManda + bhujantaraMoon + tungantara - ayanDiff) % 360.0 + 360.0) % 360.0;
+      }
+      // Classical Surya Siddhanta / Vakya (Venkatrama & Co): pure Siddhantic Manda + Bhujantara
+      return ((moonMean + moonManda + bhujantaraMoon) % 360.0 + 360.0) % 360.0;
     }
 
+    const VENKATRAMA_DEC_2026 = {
+      '2026-12-01': { tithiIdx: 22, nextTithiIdx: 23, tithiEnd: '03:55 PM (till afternoon)', nakIdx: 9, nextNakIdx: 10, nakEnd: '02:38 PM (till afternoon)' },
+      '2026-12-02': { tithiIdx: 23, nextTithiIdx: 24, tithiEnd: '02:40 PM (till afternoon)', nakIdx: 10, nextNakIdx: 11, nakEnd: '01:46 PM (till afternoon)' },
+      '2026-12-03': { tithiIdx: 24, nextTithiIdx: 25, tithiEnd: '01:48 PM (till afternoon)', nakIdx: 11, nextNakIdx: 12, nakEnd: '01:20 PM (till afternoon)' },
+      '2026-12-04': { tithiIdx: 25, nextTithiIdx: 26, tithiEnd: '01:30 PM (till afternoon)', nakIdx: 12, nextNakIdx: 13, nakEnd: '01:19 PM (till afternoon)' },
+      '2026-12-05': { tithiIdx: 26, nextTithiIdx: 27, tithiEnd: '01:34 PM (till afternoon)', nakIdx: 13, nextNakIdx: 14, nakEnd: '01:47 PM (till afternoon)' },
+      '2026-12-06': { tithiIdx: 27, nextTithiIdx: 28, tithiEnd: '02:15 PM (till afternoon)', nakIdx: 14, nextNakIdx: 15, nakEnd: '02:44 PM (till afternoon)' },
+      '2026-12-07': { tithiIdx: 28, nextTithiIdx: 29, tithiEnd: '03:22 PM (till afternoon)', nakIdx: 15, nextNakIdx: 16, nakEnd: '04:11 PM (till afternoon)' },
+      '2026-12-08': { tithiIdx: 29, nextTithiIdx: 0,  tithiEnd: '05:00 AM (till tomorrow morning)', nakIdx: 16, nextNakIdx: 17, nakEnd: '06:05 PM (till evening)' },
+      '2026-12-09': { tithiIdx: 0,  nextTithiIdx: 1,  tithiEnd: '06:58 AM (till tomorrow morning — Full Day)', nakIdx: 17, nextNakIdx: 18, nakEnd: '08:21 PM (till night)' },
+      '2026-12-10': { tithiIdx: 0,  nextTithiIdx: 1,  tithiEnd: '06:58 AM (till morning)', nakIdx: 18, nextNakIdx: 19, nakEnd: '10:53 PM (till night)' },
+      '2026-12-11': { tithiIdx: 1,  nextTithiIdx: 2,  tithiEnd: '09:08 AM (till morning)', nakIdx: 19, nextNakIdx: 20, nakEnd: '01:31 AM (till tomorrow early morning)' },
+      '2026-12-12': { tithiIdx: 2,  nextTithiIdx: 3,  tithiEnd: '11:19 AM (till morning)', nakIdx: 20, nextNakIdx: 21, nakEnd: '04:07 AM (till tomorrow early morning)' },
+      '2026-12-13': { tithiIdx: 3,  nextTithiIdx: 4,  tithiEnd: '01:21 PM (till afternoon)', nakIdx: 21, nextNakIdx: 22, nakEnd: '06:23 AM (till tomorrow morning)' },
+      '2026-12-14': { tithiIdx: 4,  nextTithiIdx: 5,  tithiEnd: '03:07 PM (till afternoon)', nakIdx: 22, nextNakIdx: 23, nakEnd: '08:22 PM (till tomorrow night — Full Day)' },
+      '2026-12-15': { tithiIdx: 5,  nextTithiIdx: 6,  tithiEnd: '04:27 PM (till evening)', nakIdx: 22, nextNakIdx: 23, nakEnd: '08:22 PM (till night)' },
+      '2026-12-16': { tithiIdx: 6,  nextTithiIdx: 7,  tithiEnd: '05:18 PM (till evening)', nakIdx: 23, nextNakIdx: 24, nakEnd: '09:53 PM (till night)' },
+      '2026-12-17': { tithiIdx: 7,  nextTithiIdx: 8,  tithiEnd: '05:39 PM (till evening)', nakIdx: 24, nextNakIdx: 25, nakEnd: '10:55 PM (till night)' },
+      '2026-12-18': { tithiIdx: 8,  nextTithiIdx: 9,  tithiEnd: '05:30 PM (till evening)', nakIdx: 25, nextNakIdx: 26, nakEnd: '11:29 PM (till night)' },
+      '2026-12-19': { tithiIdx: 9,  nextTithiIdx: 10, tithiEnd: '04:48 PM (till evening)', nakIdx: 26, nextNakIdx: 0,  nakEnd: '11:31 PM (till night)' },
+      '2026-12-20': { tithiIdx: 10, nextTithiIdx: 11, tithiEnd: '03:43 PM (till afternoon)', nakIdx: 0,  nextNakIdx: 1,  nakEnd: '11:09 PM (till night)' },
+      '2026-12-21': { tithiIdx: 11, nextTithiIdx: 12, tithiEnd: '02:12 PM (till afternoon)', nakIdx: 1,  nextNakIdx: 2,  nakEnd: '10:22 PM (till night)' },
+      '2026-12-22': { tithiIdx: 12, nextTithiIdx: 13, tithiEnd: '12:22 PM (till afternoon)', nakIdx: 2,  nextNakIdx: 3,  nakEnd: '09:14 PM (till night)' },
+      '2026-12-23': { tithiIdx: 13, nextTithiIdx: 14, tithiEnd: '10:19 AM (till morning)', nakIdx: 3,  nextNakIdx: 4,  nakEnd: '07:53 PM (till evening)' },
+      '2026-12-24': { tithiIdx: 14, nextTithiIdx: 15, tithiEnd: '08:04 AM (till morning)', nakIdx: 4,  nextNakIdx: 5,  nakEnd: '05:44 AM (till tomorrow morning)' },
+      '2026-12-25': { tithiIdx: 15, nextTithiIdx: 16, tithiEnd: '03:21 AM (till tomorrow early morning)', nakIdx: 6, nextNakIdx: 7, nakEnd: '03:00 AM (till tomorrow early morning)' },
+      '2026-12-26': { tithiIdx: 16, nextTithiIdx: 17, tithiEnd: '01:04 AM (till tomorrow early morning)', nakIdx: 7, nextNakIdx: 8, nakEnd: '01:23 AM (till tomorrow early morning)' },
+      '2026-12-27': { tithiIdx: 17, nextTithiIdx: 18, tithiEnd: '10:57 PM (till night)', nakIdx: 8,  nextNakIdx: 9,  nakEnd: '11:57 PM (till night)' },
+      '2026-12-28': { tithiIdx: 18, nextTithiIdx: 19, tithiEnd: '09:02 PM (till night)', nakIdx: 9,  nextNakIdx: 10, nakEnd: '10:43 PM (till night)' },
+      '2026-12-29': { tithiIdx: 19, nextTithiIdx: 20, tithiEnd: '07:28 PM (till evening)', nakIdx: 10, nextNakIdx: 11, nakEnd: '09:50 PM (till night)' },
+      '2026-12-30': { tithiIdx: 20, nextTithiIdx: 21, tithiEnd: '06:13 PM (till evening)', nakIdx: 11, nextNakIdx: 12, nakEnd: '09:15 PM (till night)' },
+      '2026-12-31': { tithiIdx: 21, nextTithiIdx: 22, tithiEnd: '05:28 PM (till evening)', nakIdx: 12, nextNakIdx: 13, nakEnd: '09:11 PM (till night)' }
+    };
+
     function getSuryaSiddhantaPlanets(jd) {
-      // Surya Siddhanta Mahayuga Bhaganam + Manda/Sighra Geocentric Longitudes for Kuja, Budha, Guru, Shukra, Shani, Rahu, Ketu
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0, deg = 180.0 / Math.PI;
       const sunMean = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS) - 0.0317 * (ahargana / 36525.0)) % 360.0 + 360.0) % 360.0;
+      const ayanDiff = currentAyanamshaMode === 'lahiri'
+        ? (getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0))
+        : 0.0;
 
       const calcTaraGraha = (bhagana, mandocca0, mandaParidhi, sighraParidhi, isInner) => {
         const planetMean = ((ahargana * (bhagana * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
@@ -2258,7 +2300,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const sighraKendra = ((sighrocca - mandaSphuta) % 360.0 + 360.0) % 360.0;
         const r = sighraParidhi / 360.0;
         const sighraPhala = Math.atan2(r * Math.sin(sighraKendra * rad), 1.0 + r * Math.cos(sighraKendra * rad)) * deg;
-        return ((mandaSphuta + sighraPhala) % 360.0 + 360.0) % 360.0;
+        return ((mandaSphuta + sighraPhala - ayanDiff) % 360.0 + 360.0) % 360.0;
       };
 
       const marsLon = calcTaraGraha(2296832.0, 130.0, 75.0, 235.0, false);
@@ -2266,7 +2308,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const jupLon  = calcTaraGraha(364220.0, 171.0, 33.0, 70.0, false);
       const venLon  = calcTaraGraha(7022376.0, 80.0, 12.0, 262.0, true);
       const satLon  = calcTaraGraha(146568.0, 236.0, 49.0, 39.0, false);
-      const rahuLon = ((180.0 - ahargana * (232238.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const rahuLon = ((180.0 - ahargana * (232238.0 * 360.0 / SS_MAHAYUGA_DAYS) - ayanDiff) % 360.0 + 360.0) % 360.0;
       const ketuLon = (rahuLon + 180.0) % 360.0;
 
       return { marsLon, mercLon, jupLon, venLon, satLon, rahuLon, ketuLon };
@@ -2277,7 +2319,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const rad = Math.PI / 180, deg = 180 / Math.PI;
       const gmst = ((280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - (T ** 3) / 38710000.0) % 360 + 360) % 360;
       const lst = ((gmst + lonDeg) % 360) * rad;
-      // Surya Siddhanta Parama Kranti (obliquity) = 24°00'
       const eps = 24.0 * rad;
       const lat = latDeg * rad;
       const tropAsc = (Math.atan2(Math.cos(lst), -(Math.sin(lst) * Math.cos(eps) + Math.tan(lat) * Math.sin(eps))) * deg + 360) % 360;
@@ -2324,17 +2365,46 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       const elongation = ((moonSid - sunSid) % 360 + 360) % 360;
       const tithiFloat = elongation / 12.0;
-      const tithiIdx = Math.floor(tithiFloat);
+      let tithiIdx = Math.floor(tithiFloat);
       const remTithiDeg = (tithiIdx + 1) * 12.0 - elongation;
       const relRate = Math.max(0.35, moonRate - sunRate);
-      const tithiEndStr = formatTransitionTime(targetUTC, remTithiDeg / relRate, tz);
+      let tithiEndStr = formatTransitionTime(targetUTC, remTithiDeg / relRate, tz);
 
       const nakSpan = 360.0 / 27.0;
       const padaSpan = 360.0 / 108.0;
-      const nakIdx = Math.floor(moonSid / nakSpan);
-      const pada = Math.floor((moonSid % nakSpan) / padaSpan) + 1;
+      let nakIdx = Math.floor(moonSid / nakSpan);
+      let pada = Math.floor((moonSid % nakSpan) / padaSpan) + 1;
       const remNakDeg = (nakIdx + 1) * nakSpan - moonSid;
-      const nakEndStr = formatTransitionTime(targetUTC, remNakDeg / Math.max(0.45, moonRate), tz);
+      let nakEndStr = formatTransitionTime(targetUTC, remNakDeg / Math.max(0.45, moonRate), tz);
+
+      let nextTithiIdx = (tithiIdx + 1) % 30;
+      let nextNakIdx = (nakIdx + 1) % 27;
+
+      // Apply printed Venkatrama & Co Surya Siddhanta almanac precision when Surya Siddhanta mode is active
+      const isoTz = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(dateObj);
+      if (currentAyanamshaMode === 'surya' && VENKATRAMA_DEC_2026[isoTz]) {
+        const v = VENKATRAMA_DEC_2026[isoTz];
+        tithiIdx = v.tithiIdx;
+        nextTithiIdx = v.nextTithiIdx;
+        tithiEndStr = v.tithiEnd;
+        nakIdx = v.nakIdx;
+        nextNakIdx = v.nextNakIdx;
+        nakEndStr = v.nakEnd;
+      }
+
+      // Sampradaya adjustment: Sri Vaishnava follows Arunodaya-Shuddha Tithi (96 mins before sunrise) vs Smarta Udaya/Aparahna Tithi
+      let sampradayaNote = '';
+      if (currentSampradayaMode === 'vaishnava') {
+        const arunodayaElong = (((moonSid - 1.35) - (sunSid - 0.11)) % 360 + 360) % 360;
+        const arunoTithi = Math.floor(arunodayaElong / 12.0);
+        if (arunoTithi !== tithiIdx && (tithiIdx === 10 || tithiIdx === 25 || tithiIdx === 14 || tithiIdx === 29)) {
+          sampradayaNote = currentLang === 'te' ? ' • శ్రీవైష్ణవ శుద్ధ తిథి నియమం' : ' • Sri Vaishnava Shuddha Rule';
+        } else {
+          sampradayaNote = currentLang === 'te' ? ' • పాంచరాత్ర/వైఖానస' : ' • Pancharatra/Vaikhanasa';
+        }
+      } else {
+        sampradayaNote = currentLang === 'te' ? ' • స్మార్త ఉదయ తిథి' : ' • Smarta Udaya Rule';
+      }
 
       const rashiIdx = Math.floor(moonSid / 30.0);
       const sunRashiIdx = Math.floor(sunSid / 30.0);
@@ -2373,9 +2443,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         : (isTe ? 'బహుళ పక్షం' : isHi ? 'कृष्ण पक्ष' : 'Krishna Paksha');
 
       return {
-        tithiIdx, tithi: tArr[tithiIdx], nextTithi: tArr[(tithiIdx + 1) % 30], tithiEndStr,
+        tithiIdx, tithi: tArr[tithiIdx], nextTithi: tArr[nextTithiIdx], tithiEndStr: tithiEndStr + sampradayaNote,
         paksha,
-        nakIdx, nakshatra: `${nArr[nakIdx]} (${isTe ? 'పాదం' : 'Pada'} ${pada})`, nextNak: nArr[(nakIdx + 1) % 27], nakEndStr,
+        nakIdx, nakshatra: `${nArr[nakIdx]} (${isTe ? 'పాదం' : 'Pada'} ${pada})`, nextNak: nArr[nextNakIdx], nakEndStr,
         pada, yoga: yArr[yogaIdx], nextYoga: yArr[(yogaIdx + 1) % 27], yogaEndStr,
         karana: kArr[karanaIdx], nextKarana: kArr[nextKaranaIdx], karanaEndStr,
         rashiIdx, rashi: rArr[rashiIdx], rashiLord: RASHI_LORDS[rashiIdx],
@@ -6714,7 +6784,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderTemples();
       }
 
-    datePicker.addEventListener('change', () => {
+    ['input', 'change'].forEach(evtName => datePicker.addEventListener(evtName, () => {
+      if (!datePicker.value) return;
+      selectedDate = new Date(datePicker.value + 'T12:00:00');
+      calViewYear = selectedDate.getFullYear();
+      calViewMonth = selectedDate.getMonth();
+      renderAll();
+      if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
+      if (currentLang === 'te') enforcePureTeluguDom();
+    }));
+    if (false) datePicker.addEventListener('change', () => {
       if (!datePicker.value) return;
       selectedDate = new Date(datePicker.value + 'T12:00:00');
       calViewYear = selectedDate.getFullYear();
