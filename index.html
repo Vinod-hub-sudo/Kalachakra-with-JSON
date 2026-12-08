@@ -35,68 +35,6 @@
   <link rel="stylesheet" href="./css/styles.css" />
   </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;">
-  <!-- NON-BLOCKING 1.5s SACRED WELCOME SPLASH OVERLAY -->
-  <div id="ptWelcomeSplash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-b from-[#070b1a] via-[#111936] to-[#080c1e] text-center px-6 transition-opacity duration-300" style="backdrop-filter: blur(12px);">
-    <div class="relative w-36 h-36 flex items-center justify-center">
-      <svg viewBox="0 0 240 240" class="w-36 h-36 drop-shadow-[0_0_28px_rgba(245,158,11,0.55)]">
-        <defs>
-          <radialGradient id="ptHaloGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/>
-            <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="ptGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="50%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#ea580c"/>
-          </linearGradient>
-        </defs>
-        <circle cx="120" cy="120" r="112" fill="url(#ptHaloGrad)"/>
-        <circle cx="120" cy="120" r="96" fill="none" stroke="url(#ptGoldGrad)" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <circle cx="120" cy="120" r="46" fill="#0b1126" stroke="url(#ptGoldGrad)" stroke-width="2.5"/>
-        <text x="120" y="135" text-anchor="middle" fill="url(#ptGoldGrad)" font-size="44" font-weight="bold" font-family="serif">ఓం</text>
-      </svg>
-    </div>
-    <div class="mt-2.5 space-y-1">
-      <div class="text-[11px] uppercase tracking-[0.25em] text-amber-300/90 font-semibold">స్వాగతం • శుభమస్తు • WELCOME</div>
-      <h1 class="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-400 to-orange-400 bg-clip-text text-transparent">PanchTattva</h1>
-      <p class="text-xs text-slate-300 max-w-xs mx-auto">World Clock • Panchangam • Janma Kundali • Temples &amp; Festivals</p>
-    </div>
-    <div class="mt-4 w-44 h-1.5 rounded-full bg-white/10 overflow-hidden">
-      <div id="ptSplashBar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-300" style="width: 45%;"></div>
-    </div>
-    <div class="mt-3.5 flex items-center gap-3">
-      <button type="button" onclick="dismissWelcomeSplash()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shadow">Enter App ➔</button>
-      <button type="button" onclick="skipWelcomeSplashAlways()" class="text-[11px] text-slate-300 hover:text-amber-200 underline">Skip Intro Always</button>
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      try {
-        var sp = document.getElementById('ptWelcomeSplash');
-        var bar = document.getElementById('ptSplashBar');
-        if (!sp) return;
-        var skipAlways = localStorage.getItem('panchtattva_skip_splash') === '1';
-        var navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
-        var isReload = (navEntries.length && navEntries[0].type === 'reload') || (window.performance && performance.navigation && performance.navigation.type === 1);
-        if (skipAlways || isReload) {
-          sp.style.display = 'none';
-        } else {
-          sp.style.display = 'flex';
-          sp.style.opacity = '1';
-          if (bar) {
-            bar.style.transition = 'width 1.4s linear';
-            setTimeout(function() { bar.style.width = '100%'; }, 30);
-          }
-          setTimeout(function() {
-            if (window.dismissWelcomeSplash) window.dismissWelcomeSplash();
-          }, 1500);
-        }
-      } catch (e) {}
-    })();
-  </script>
-
 
   <!-- SERVICE WORKER INSTANT UPDATE BANNER -->
   <div id="swUpdateBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[900] w-[92%] max-w-sm px-3.5 py-2.5 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-emerald-400/50 text-white shadow-[0_10px_30px_rgba(0,0,0,0.65)] flex items-center justify-between gap-2.5">

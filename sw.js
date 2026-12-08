@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-boot-safe-tabs';
+const CACHE_NAME = 'panchtattva-v80-instant-open-tabs';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
