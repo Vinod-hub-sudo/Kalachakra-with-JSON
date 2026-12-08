@@ -638,12 +638,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('calHintText', d.calHint);
       setTxt('lblFestivalList', d.festListTitle);
 
-      renderSavedJyProfiles();
-      renderJathakam();
-      renderRashiPhalalu();
+      if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
+      if (typeof renderJathakam === 'function') renderJathakam();
+      if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
       if (currentLang === "te") enforcePureTeluguDom();
       else restoreEnglishDomImmediate();
-      renderAll();
+      if (typeof renderAll === 'function') renderAll();
       if (currentLang !== "te") setTimeout(restoreEnglishDomImmediate, 60);
     };
 
@@ -6628,7 +6628,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (currentLang === "te") enforcePureTeluguDom();
     });
 
-    setAppLanguage(currentLang);
+        try {
+setAppLanguage(currentLang);
     (function restoreLastActiveTabAndScroll() {
       let targetTab = 'clock';
       let isReload = false;
@@ -6654,6 +6655,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
 
+    } catch (e) { console.warn('Boot init warning:', e); }
     (function setupBackgroundStatePersistence() {
       const saveScrollPos = () => {
         try {
