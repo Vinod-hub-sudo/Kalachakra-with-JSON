@@ -8177,17 +8177,7 @@ setAppLanguage(currentLang);
       renderAll();
     };
 
-          if (!txt || typeof window.speechSynthesis === 'undefined') return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(txt);
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const targetLang = currentLang === 'te' ? 'te-IN' : 'en-IN';
-      const matchedVoice = voices.find(v => (v.lang || '').toLowerCase().includes(targetLang.toLowerCase()));
-      if (matchedVoice) utter.voice = matchedVoice;
-      utter.lang = matchedVoice ? matchedVoice.lang : 'en-IN';
-      utter.rate = 0.9;
-      window.speechSynthesis.speak(utter);
-    };
+
 
     // Elder Mode (Large Text & High-Contrast Touch Targets)
     let isElderMode = false;
