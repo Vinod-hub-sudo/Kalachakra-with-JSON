@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-clean-syntax-v2';
+const CACHE_NAME = 'panchtattva-v80-tungantara-tithi-fix';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
