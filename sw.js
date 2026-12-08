@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-top-scroll-fix';
+const CACHE_NAME = 'panchtattva-v80-verified-complete';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

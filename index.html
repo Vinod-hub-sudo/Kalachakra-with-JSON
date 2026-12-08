@@ -152,19 +152,20 @@
       </div>
 
       <div class="space-y-1.5">
-        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-1">Devotional &amp; Sacred Texts</div>
+        <div id="drawer-sec-sacred" class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-1">Devotional &amp; Sacred Texts</div>
         <button type="button" onclick="openDrawerFeature('mantras')" class="w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs font-bold flex items-center justify-between">
-          <span>📿 Mantras, Slokas &amp; Harathi</span>
-          <span class="text-[10px] text-amber-300">Open ➔</span>
+          <span id="drawer-lbl-mantras">📿 Mantras, Slokas &amp; Harathi</span>
+          <span class="text-[10px] text-amber-300">➔</span>
         </button>
       </div>
 
       <div class="space-y-1.5">
-        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-1">Quick Shortcuts</div>
-        <button type="button" onclick="openDrawerFeature('panchangam')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🪔 Today's Panchangam &amp; Rahu Kalam</button>
-        <button type="button" onclick="openDrawerFeature('temples')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🛕 Sacred Temples &amp; Yatra Planner</button>
-        <button type="button" onclick="openDrawerFeature('festivals')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">📅 50-Year Festivals &amp; Moon Phase</button>
-        <button type="button" onclick="openDrawerFeature('jyothishyam')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🔮 Janma Kundali &amp; Dasha</button>
+        <div id="drawer-sec-shortcuts" class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-1">Quick Shortcuts</div>
+        <button id="drawer-lbl-clock" type="button" onclick="openDrawerFeature('clock')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🌐 World Clock &amp; Sun/Moon Arc</button>
+        <button id="drawer-lbl-panchangam" type="button" onclick="openDrawerFeature('panchangam')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🪔 Today's Panchangam &amp; Rahu Kalam</button>
+        <button id="drawer-lbl-temples" type="button" onclick="openDrawerFeature('temples')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🛕 Sacred Temples &amp; Yatra Planner</button>
+        <button id="drawer-lbl-festivals" type="button" onclick="openDrawerFeature('festivals')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">📅 50-Year Festivals &amp; Moon Phase</button>
+        <button id="drawer-lbl-jyothishyam" type="button" onclick="openDrawerFeature('jyothishyam')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🔮 Janma Kundali &amp; Dasha</button>
       </div>
 
       <div class="space-y-1.5">
@@ -1102,6 +1103,9 @@
     </button>
     <button type="button" data-tab="festivals" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
       <span class="text-base">📅</span><span id="nav-lbl-festivals" class="text-[9px] font-semibold mt-0.5">Festivals</span>
+    </button>
+    <button type="button" data-tab="mantras" onclick="switchTab('mantras')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
+      <span class="text-base">📿</span><span id="nav-lbl-mantras" class="text-[9px] font-semibold mt-0.5">Mantras</span>
     </button>
   </nav>
 
