@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-verified-complete';
+const CACHE_NAME = 'panchtattva-v80-nav-lang-sankalpam-fix';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
