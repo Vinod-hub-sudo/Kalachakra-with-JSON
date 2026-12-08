@@ -328,7 +328,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         return '';
       });
       // Replace standalone English words/labels
+      // Clean up any mixed English fragments around already-Telugu text
       out = out
+        .replace(/నేడు's/g, 'నేటి')
+        .replace(/50-Year/g, '50-సంవత్సరాల')
+        .replace(/Tap\s*=\s*anytime/g, 'తట్టండి')
         .replace(/\bTrains\s*\((\d+)\)/g, 'రైళ్లు ($1)')
         .replace(/\bShowing\s+(\d+)\s+of\s+(\d+)\s+temples.*/gi, 'మొత్తం $2 ఆలయాలలో $1 చూపబడుతున్నాయి')
         .replace(/\bfrom railhead\b/gi, 'రైల్వే స్టేషన్ నుండి')
@@ -545,6 +549,14 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('drawer-lbl-temples', isTe ? '🛕 పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక' : '🛕 Sacred Temples & Yatra Planner');
       setTxt('drawer-lbl-festivals', isTe ? '📅 పండుగలు, వ్రతాలు & చంద్ర దశ' : '📅 50-Year Festivals & Moon Phase');
       setTxt('drawer-lbl-jyothishyam', isTe ? '🔮 జన్మ కుండలి & మహాదశ' : '🔮 Janma Kundali & Dasha');
+      const drTitle = document.querySelector('#ptNavDrawer .text-sm.font-bold');
+      if (drTitle) drTitle.textContent = isTe ? 'పంచతత్వ మెనూ' : 'PanchTattva Menu';
+      const drSub = document.querySelector('#ptNavDrawer .text-\\[10px\\].text-amber-300');
+      if (drSub) drSub.textContent = isTe ? 'మంత్రాలు & త్వరిత సాధనాలు' : 'Mantras & Quick Tools';
+      const drFoot = document.querySelector('#ptNavDrawer > div.pt-3');
+      if (drFoot) drFoot.innerHTML = isTe
+        ? 'మంత్రాలు & ఇతర విభాగాల కోసం ఎప్పుడైనా <strong class="text-amber-300">☰</strong> తట్టండి.'
+        : 'Tap <strong class="text-amber-300">☰</strong> anytime for Mantras &amp; extra tools.';
       setTxt('panchangTitle', d.panchangTitle);
       setTxt('lblKalaVibhagam', d.kalaVibhagam);
       setTxt('lblTarabalam', d.tarabalam);
