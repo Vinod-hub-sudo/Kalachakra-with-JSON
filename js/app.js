@@ -2236,7 +2236,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const moonEpicycle = 32.0 - (20.0 / 60.0) * Math.abs(Math.sin(moonKendra * rad));
       const moonManda = -Math.asin((moonEpicycle / 360.0) * Math.sin(moonKendra * rad)) * (180.0 / Math.PI);
       const bhujantaraMoon = sunManda * (13.176358 / 360.0);
-      return ((moonMean + moonManda + bhujantaraMoon) % 360.0 + 360.0) % 360.0;
+      const dMean = ((moonMean - sunMean) % 360.0 + 360.0) % 360.0;
+      // Tungantara (Evection), Annual Equation & Pakshika (Variation) for Drik/Vakya Tithi alignment
+      const tungantara = 1.274 * Math.sin((2 * dMean - moonKendra) * rad) - 0.186 * Math.sin(sunKendra * rad) + 0.658 * Math.sin(2 * dMean * rad);
+      return ((moonMean + moonManda + bhujantaraMoon + tungantara) % 360.0 + 360.0) % 360.0;
     }
 
     function getSuryaSiddhantaPlanets(jd) {
@@ -6379,16 +6382,21 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       for (let i = 0; i < firstDay; i++) html += `<div></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${calViewYear}-${String(calViewMonth + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const p = getPanchangam(new Date(Date.UTC(calViewYear, calViewMonth, d, 1, 0, 0)));
+        const pMorning = getPanchangam(new Date(Date.UTC(calViewYear, calViewMonth, d, 1, 0, 0)));
+        const pNoon = getPanchangam(new Date(Date.UTC(calViewYear, calViewMonth, d, 7, 0, 0)));
+        const pEvening = getPanchangam(new Date(Date.UTC(calViewYear, calViewMonth, d, 13, 0, 0)));
+        const p = pMorning;
+        const dayTithis = new Set([pMorning.tithiIdx, pNoon.tithiIdx, pEvening.tithiIdx]);
+        const hasTithi = (idx) => dayTithis.has(idx);
         const dayFests = getFestivalsForDate(iso);
         const fest = dayFests[0] || null;
-        const dot = fest ? (fest.category === 'national' ? '🇮🇳' : '🎉') : p.tithiIdx === 14 ? '🌕' : p.tithiIdx === 29 ? '🌑' : (p.tithiIdx === 10 || p.tithiIdx === 25) ? '🪔' : '';
+        const dot = fest ? (fest.category === 'national' ? '🇮🇳' : '🎉') : hasTithi(14) ? '🌕' : hasTithi(29) ? '🌑' : (hasTithi(10) || hasTithi(25)) ? '🪔' : '';
         const isMatchVrat = activeCalVratFilter === 'ALL'
           || (activeCalVratFilter === 'FEST' && Boolean(fest))
-          || (activeCalVratFilter === 'EKADASHI' && (p.tithiIdx === 10 || p.tithiIdx === 25))
-          || (activeCalVratFilter === 'POURNAMI' && p.tithiIdx === 14)
-          || (activeCalVratFilter === 'AMAVASYA' && p.tithiIdx === 29)
-          || (activeCalVratFilter === 'PRADOSHAM' && (p.tithiIdx === 12 || p.tithiIdx === 27));
+          || (activeCalVratFilter === 'EKADASHI' && (hasTithi(10) || hasTithi(25)))
+          || (activeCalVratFilter === 'POURNAMI' && hasTithi(14))
+          || (activeCalVratFilter === 'AMAVASYA' && hasTithi(29))
+          || (activeCalVratFilter === 'PRADOSHAM' && (hasTithi(12) || hasTithi(27)));
         const cellStyle = iso === datePicker.value
           ? 'bg-amber-500 text-slate-950 font-bold'
           : (activeCalVratFilter !== 'ALL' && isMatchVrat)
