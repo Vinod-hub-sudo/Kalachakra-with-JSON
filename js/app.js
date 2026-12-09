@@ -612,14 +612,38 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('drawer-lbl-temples', isTe ? '🛕 పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక' : '🛕 Sacred Temples & Yatra Planner');
       setTxt('drawer-lbl-festivals', isTe ? '📅 పండుగలు, వ్రతాలు & చంద్ర దశ' : '📅 50-Year Festivals & Moon Phase');
       setTxt('drawer-lbl-jyothishyam', isTe ? '🔮 జన్మ కుండలి & మహాదశ' : '🔮 Janma Kundali & Dasha');
-      const drTitle = document.querySelector('#ptNavDrawer .text-sm.font-bold');
-      if (drTitle) drTitle.textContent = isTe ? 'పంచతత్వ మెనూ' : 'PanchTattva Menu';
-      const drSub = document.querySelector('#ptNavDrawer .text-\\[10px\\].text-amber-300');
-      if (drSub) drSub.textContent = isTe ? 'మంత్రాలు & త్వరిత సాధనాలు' : 'Mantras & Quick Tools';
-      const drFoot = document.querySelector('#ptNavDrawer > div.pt-3');
-      if (drFoot) drFoot.innerHTML = isTe
-        ? 'మంత్రాలు & ఇతర విభాగాల కోసం ఎప్పుడైనా <strong class="text-amber-300">☰</strong> తట్టండి.'
+      const fontBtnEl = document.getElementById('fontScaleBtn');
+      if (fontBtnEl) fontBtnEl.textContent = isTe ? 'అ+' : 'A+';
+      const homeCitySel = document.getElementById('homeIndiaCitySelect');
+      if (homeCitySel && homeCitySel.options.length > 0) {
+        homeCitySel.options[0].text = isTe ? '🇮🇳 నగరాన్ని ఎంచుకోండి...' : '🇮🇳 Select Indian City...';
+      }
+      setTxt('drawer-brand-title', isTe ? 'పంచతత్వ మెనూ' : 'PanchTattva Menu');
+      setTxt('drawer-brand-sub', isTe ? 'మంత్రాలు & త్వరిత సాధనాలు' : 'Mantras & Quick Tools');
+      setTxt('drawer-sec-access', isTe ? 'సౌలభ్యాలు & హెచ్చరికలు' : 'Accessibility & Alerts');
+      setTxt('drawer-lbl-elder', isTe ? '👓 పెద్దవారి మోడ్ (పెద్ద అక్షరాలు)' : '👓 Elder Mode (Large Text)');
+      setTxt('drawer-lbl-digest', isTe ? '🔔 ఉదయం 6:30 పండుగ సమాచారం' : '🔔 6:30 AM Festival Digest');
+      setTxt('drawer-lbl-places', isTe ? '🔑 లోకల్ గూగుల్ ప్లేసెస్ కీ' : '🔑 Local Google Places Key');
+      setTxt('drawer-sec-modules', isTe ? 'యాప్ విభాగాలు & పనిచేసే విధానం' : 'App Modules & How It Works');
+      setTxt('mod-clock-t', isTe ? 'ప్రపంచ గడియారం & సూర్య/చంద్ర గమనం' : 'World Clock & Solar/Lunar Arc');
+      setTxt('mod-clock-d', isTe ? 'భారత & ప్రపంచ సమయ మండలాలు, సూర్య/చంద్ర గమన పథం, గోల్డెన్/బ్లూ అవర్స్ మరియు వాతావరణ వివరాలను చూపుతుంది.' : 'Tracks live IST & global timezones, solar/lunar arc progress, golden/blue hours, and local weather.');
+      setTxt('mod-panch-t', isTe ? 'పంచాంగం & ముహూర్త నిర్ణయం' : 'Panchangam & Muhurtham');
+      setTxt('mod-panch-d', isTe ? 'సూర్య సిద్ధాంత & దృక్ గణిత ప్రకారం తిథి, నక్షత్రం, యోగం, కరణం, రాహుకాలం మరియు శుభకార్య అనుకూలతను అందిస్తుంది.' : 'Computes Tithi, Nakshatram, Yogam, Karanam, Rahu Kalam, and ritual suitability across Surya Siddhanta & Lahiri modes.');
+      setTxt('mod-jy-t', isTe ? 'జ్యోతిష్యం & జన్మ కుండలి' : 'Jyothishyam & Kundali');
+      setTxt('mod-jy-d', isTe ? 'దక్షిణ భారత రాశి చక్రం, నవగ్రహ గోచార స్థితి, వింశోత్తరి మహాదశ మరియు రాశి ఫలాలను వివరిస్తుంది.' : 'Generates South Indian Rashi charts, planetary Gochara transits, Vimshottari Dasha, and Rashi Phalalu.');
+      setTxt('mod-temp-t', isTe ? 'పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక' : 'Sacred Temples & Yatra');
+      setTxt('mod-temp-d', isTe ? 'రాష్ట్రం, జిల్లా, మండలం వారీగా ఆలయాలు, సమీప రైల్వే స్టేషన్లు మరియు బహుళ ఆలయ యాత్ర మార్గాన్ని చూపుతుంది.' : 'Filters shrines by state, district, and mandal, finds nearest rail stations, and builds multi-stop Yatra routes.');
+      setTxt('mod-fest-t', isTe ? '50-సంవత్సరాల పండుగలు & చంద్ర దశ' : '50-Year Festivals & Moon');
+      setTxt('mod-fest-d', isTe ? '2026–2075 పండుగలు, పురాణ కథలు, చంద్ర కళలు మరియు వ్రతాల తేదీలను ఒకే ట్యాప్‌తో చూపుతుంది.' : 'Explores 2026–2075 festivals, Puranic stories, moon phases, and Vratam days with one-tap date inspection.');
+      const modHowEl = document.getElementById('mod-how-box');
+      if (modHowEl) modHowEl.innerHTML = isTe
+        ? '<strong class="text-amber-300">యాప్ పనిచేసే విధానం:</strong> ఒకసారి తేదీ లేదా ప్రదేశాన్ని ఎంచుకుంటే గడియారం, పంచాంగం, ఆలయాలు మరియు పండుగలు ఆఫ్‌లైన్ క్యాష్‌తో సమన్వయం అవుతాయి.'
+        : '<strong class="text-amber-300">How the App Works:</strong> Pick a date or location once—Clock, Panchangam, Temples, and Festivals stay synchronized locally in your browser with offline caching via Service Worker.';
+      const drFootNew = document.getElementById('drawer-footer-hint');
+      if (drFootNew) drFootNew.innerHTML = isTe
+        ? 'మంత్రాలు & ఇతర సాధనాల కోసం ఎప్పుడైనా <strong class="text-amber-300">☰</strong> తట్టండి.'
         : 'Tap <strong class="text-amber-300">☰</strong> anytime for Mantras &amp; extra tools.';
+      setTxt('drawer-copyright', isTe ? '© పంచతత్వ • రూపకల్పన: వినోద్' : '© PanchTattva • Created by Vinod');
       setTxt('panchangTitle', d.panchangTitle);
       setTxt('lblKalaVibhagam', d.kalaVibhagam);
       setTxt('lblTarabalam', d.tarabalam);
@@ -1032,9 +1056,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const progress = Math.max(0.02, Math.min(0.98, (adjCurMin - nightStartMin) / totalNightMins));
 
       if (elStatusPill) {
+        const isTeLoc = currentLang === 'te';
         elStatusPill.textContent = isNight
-          ? `Lunar Active • ${Math.round(progress * 100)}%`
-          : 'Daylight (Sun Arc)';
+          ? (isTeLoc ? `చంద్ర గమనం • ${Math.round(progress * 100)}%` : `Lunar Active • ${Math.round(progress * 100)}%`)
+          : (isTeLoc ? 'పగటి వెలుగు (సూర్య గమనం)' : 'Daylight (Sun Arc)');
       }
 
       if (lunarDot && lunarHalo) {
@@ -1104,7 +1129,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     // Saved Family Kundali Profiles
     const DEFAULT_JY_PROFILES = [
-      { id: 'prof_vinod', name: 'Vinod', dob: '1995-10-15', tob: '08:30', place: '17.3850|78.4867|Hyderabad / Secunderabad' },
+      { id: 'prof_vinod', name: 'Vinod', dob: '1995-10-15', tob: '09:30', place: '17.3850|78.4867|Hyderabad / Secunderabad' },
       { id: 'prof_thulja', name: 'Thulja', dob: '1997-05-12', tob: '09:15', place: '17.3850|78.4867|Hyderabad / Secunderabad' },
       { id: 'prof_rudransh', name: 'Rudransh', dob: '2025-11-15', tob: '10:30', place: '17.3850|78.4867|Hyderabad / Secunderabad' }
     ];
@@ -1157,36 +1182,267 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       renderSavedJyProfiles();
     };
 
-    // Gochara Transit House from Selected Rashi on Selected Date
-    function buildGocharaTransitHtml(rashiIdx) {
-      const isTe = currentLang === 'te';
+
+    const GOCHARA_SHANI_PHASE_DETAILS = {
+      8: {
+        tagEn: '⚠️ Ashtama Shani (8th House Transit)',
+        tagTe: '⚠️ అష్టమ శని (8వ స్థాన సంచారం)',
+        eventEn: 'Unexpected delays, sudden workload shifts, heightened scrutiny, and the need for disciplined health, financial, and travel pacing.',
+        eventTe: 'అనూహ్య ఆటంకాలు, పని ఒత్తిడి, ఆరోగ్య మరియు ఆర్థిక విషయాలలో జాగ్రత్త, ఓర్పు అవసరమయ్యే కాలం.',
+        mindEn: 'Personality becomes more guarded, introspective, and serious. You may feel tested by delays or misunderstandings, pushing you to drop superficial habits and rely on patience, humility, and steady routine.',
+        mindTe: 'మనస్తత్వం గంభీరంగా, లోతుగా ఆలోచించే విధంగా మారుతుంది. ఆలస్యాల వల్ల సహన పరీక్ష ఎదురైనా, క్రమశిక్షణ మరియు ఆధ్యాత్మిక నిబ్బరం పెరుగుతాయి.'
+      },
+      4: {
+        tagEn: '⚠️ Ardhashtama Shani (4th House Transit)',
+        tagTe: '⚠️ అర్ధాష్టమ శని (4వ స్థాన సంచారం)',
+        eventEn: 'Changes around home, family responsibilities, property/vehicle maintenance, or workplace restructuring.',
+        eventTe: 'గృహ, కుటుంబ బాధ్యతలు, వాహన/ఆస్తి విషయాలు లేదా ఉద్యోగ మార్పులపై దృష్టి పెరిగే కాలం.',
+        mindEn: 'Personality turns inward toward emotional security and domestic duty. You may feel heavier mental responsibility at home and seek quiet stability over social excitement.',
+        mindTe: 'కుటుంబ భద్రత, ఇంటి బాధ్యతలపై మనస్సు ఎక్కువగా కేంద్రీకృతమవుతుంది; ప్రశాంతత కోసం ప్రయత్నిస్తారు.'
+      },
+      12: {
+        tagEn: '🌙 Elinaati Shani — Phase 1 (12th House Rising)',
+        tagTe: '🌙 ఏలినాటి శని — మొదటి దశ (12వ స్థానం)',
+        eventEn: 'Rising expenses, sleep/routine adjustments, distant travel or relocation planning, and pruning non-essential commitments.',
+        eventTe: 'ఖర్చుల పెరుగుదల, దూర ప్రయాణాలు, నిద్ర/దినచర్యలో మార్పులు మరియు అనవసర విషయాలను వదిలించుకునే దశ.',
+        mindEn: 'Personality becomes reflective and slightly detached from noisy distractions, encouraging behind-the-scenes preparation and spiritual grounding.',
+        mindTe: 'అంతర్ముఖ ఆలోచనలు పెరిగి, భవిష్యత్తు కోసం నిశ్శబ్దంగా ప్రణాళికలు వేసుకునే స్వభావం కనిపిస్తుంది.'
+      },
+      1: {
+        tagEn: '🔥 Elinaati Shani — Phase 2 Peak (Janma Shani • 1st House)',
+        tagTe: '🔥 ఏలినాటి శని — రెండవ దశ (జన్మ శని • 1వ స్థానం)',
+        eventEn: 'Direct personal accountability, identity reinvention, stamina management, and major life decisions.',
+        eventTe: 'వ్యక్తిగత బాధ్యతలు, ఆత్మపరిశీలన, ఆరోగ్య సంరక్షణ మరియు జీవితంలో కీలక నిర్ణయాలు తీసుకునే దశ.',
+        mindEn: 'Personality becomes highly pragmatic, resilient, and self-reliant. Ego softens into maturity as you learn to pace energy and take full ownership of your path.',
+        mindTe: 'వ్యక్తిత్వంలో పరిణతి, కఠిన శ్రమకు సిద్ధపడే తత్వం మరియు ఆత్మవిశ్వాసం బలపడతాయి.'
+      },
+      2: {
+        tagEn: '⚖️ Elinaati Shani — Phase 3 Setting (2nd House)',
+        tagTe: '⚖️ ఏలినాటి శని — మూడవ దశ (2వ స్థానం)',
+        eventEn: 'Focus on savings discipline, family finances, measured speech, and consolidating hard-earned gains.',
+        eventTe: 'పొదుపు, కుటుంబ ఆర్థిక క్రమశిక్షణ, ఆచితూచి మాట్లాడటం మరియు కష్టానికి ఫలితం అందుకునే దశ.',
+        mindEn: 'Personality becomes cautious with words and money, valuing practical security, truthfulness, and long-term family stability.',
+        mindTe: 'మాటలలో, ఆర్థిక వ్యవహారాలలో జాగ్రత్త మరియు కుటుంబ స్థిరత్వంపై దృష్టి పెరుగుతుంది.'
+      },
+      10: {
+        tagEn: '🏔️ Dashama / Kantaka Shani (10th House Karma Transit)',
+        tagTe: '🏔️ దశమ శని (10వ స్థాన కర్మ సంచారం)',
+        eventEn: 'Heavy professional responsibility, leadership accountability, and slow-but-durable career advancement (not Ashtama Shani).',
+        eventTe: 'వృత్తి, ఉద్యోగ బాధ్యతలు పెరిగి కఠోర శ్రమ ద్వారా స్థిరమైన పురోగతి లభించే దశ (ప్రస్తుతం అష్టమ శని కాదు).',
+        mindEn: 'Personality becomes duty-bound, methodical, and results-driven. You prefer structured execution over shortcuts and earn lasting respect through persistence.',
+        mindTe: 'కర్తవ్యనిష్ఠ, క్రమశిక్షణ మరియు పట్టుదలతో పనులు పూర్తి చేసే తత్వం పెరిగి ఉన్నత గుర్తింపు లభిస్తుంది.'
+      }
+    };
+
+    function getAllPlanetsGocharaDetails(rashiIdx, dateObj, isTe) {
       const city = cities[selectedCityIndex] || cities[0];
-      const pToday = getPanchangam(new Date(Date.UTC(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), 1, 0, 0)), city.tz);
-      const jd = getJulianDay(selectedDate);
+      const pRef = getPanchangam(dateObj, city.tz);
+      const jd = getJulianDay(dateObj);
       const ssP = getSuryaSiddhantaPlanets(jd);
-      const jupIdx = Math.floor(ssP.jupLon / 30);
-      const satIdx = Math.floor(ssP.satLon / 30);
-      const rahuIdx = Math.floor(ssP.rahuLon / 30);
+      const rArr = isTe ? RASHIS_TE : RASHIS_EN;
 
-      const hMoon = ((pToday.rashiIdx - rashiIdx + 12) % 12) + 1;
-      const hSun = ((pToday.sunRashiIdx - rashiIdx + 12) % 12) + 1;
-      const hJup = ((jupIdx - rashiIdx + 12) % 12) + 1;
-      const hSat = ((satIdx - rashiIdx + 12) % 12) + 1;
-      const hRahu = ((rahuIdx - rashiIdx + 12) % 12) + 1;
+      const planets = [
+        {
+          key: 'shani',
+          name: isTe ? 'శని (Saturn)' : 'Shani (Saturn)',
+          signIdx: Math.floor(ssP.satLon / 30),
+          goodHouses: [3, 6, 11]
+        },
+        {
+          key: 'guru',
+          name: isTe ? 'గురువు (Jupiter)' : 'Guru (Jupiter)',
+          signIdx: Math.floor(ssP.jupLon / 30),
+          goodHouses: [2, 5, 7, 9, 11]
+        },
+        {
+          key: 'rahu',
+          name: isTe ? 'రాహువు (Rahu)' : 'Rahu (North Node)',
+          signIdx: Math.floor(ssP.rahuLon / 30),
+          goodHouses: [3, 6, 10, 11]
+        },
+        {
+          key: 'ketu',
+          name: isTe ? 'కేతువు (Ketu)' : 'Ketu (South Node)',
+          signIdx: Math.floor(ssP.ketuLon / 30),
+          goodHouses: [3, 6, 9, 11]
+        },
+        {
+          key: 'surya',
+          name: isTe ? 'రవి (Sun)' : 'Surya (Sun)',
+          signIdx: pRef.sunRashiIdx,
+          goodHouses: [3, 6, 10, 11]
+        },
+        {
+          key: 'chandra',
+          name: isTe ? 'చంద్రుడు (Moon)' : 'Chandra (Moon)',
+          signIdx: pRef.rashiIdx,
+          goodHouses: [1, 3, 6, 7, 10, 11]
+        },
+        {
+          key: 'kuja',
+          name: isTe ? 'కుజుడు (Mars)' : 'Kuja (Mars)',
+          signIdx: Math.floor(ssP.marsLon / 30),
+          goodHouses: [3, 6, 11]
+        },
+        {
+          key: 'budha',
+          name: isTe ? 'బుధుడు (Mercury)' : 'Budha (Mercury)',
+          signIdx: Math.floor(ssP.mercLon / 30),
+          goodHouses: [2, 4, 6, 8, 10, 11]
+        },
+        {
+          key: 'shukra',
+          name: isTe ? 'శుక్రుడు (Venus)' : 'Shukra (Venus)',
+          signIdx: Math.floor(ssP.venLon / 30),
+          goodHouses: [1, 2, 3, 4, 5, 8, 9, 11, 12]
+        }
+      ];
 
-      const chandraNote = [1, 3, 6, 7, 10, 11].includes(hMoon)
-        ? (isTe ? 'చంద్రబలం అనుకూలం (శుభం)' : 'Chandra Balam Favorable')
-        : (hMoon === 8 ? (isTe ? 'అష్టమ చంద్రుడు (జాగ్రత్త)' : 'Ashtama Chandra (Caution)') : (isTe ? 'సాధారణ చంద్ర సంచారం' : 'Moderate Moon Transit'));
+      return planets.map(pl => {
+        const house = ((pl.signIdx - rashiIdx + 12) % 12) + 1;
+        const signName = rArr[pl.signIdx];
+        const isFavorable = pl.goodHouses.includes(house);
+
+        if (pl.key === 'shani' && GOCHARA_SHANI_PHASE_DETAILS[house]) {
+          const sp = GOCHARA_SHANI_PHASE_DETAILS[house];
+          return {
+            ...pl,
+            house,
+            signName,
+            isFavorable: false,
+            phaseBadge: isTe ? sp.tagTe : sp.tagEn,
+            whatHappens: isTe ? sp.eventTe : sp.eventEn,
+            personalityShift: isTe ? sp.mindTe : sp.mindEn
+          };
+        }
+
+        const houseThemes = {
+          1:  { en: 'Self-focus, vitality, personal image, and new initiatives.', te: 'ఆత్మవిశ్వాసం, ఆరోగ్యం, వ్యక్తిగత నిర్ణయాలు మరియు కొత్త ఆలోచనలు.' },
+          2:  { en: 'Finances, family conversations, savings, and speech impact.', te: 'ధన వ్యవహారాలు, కుటుంబ చర్చలు, పొదుపు మరియు వాక్ ప్రభావం.' },
+          3:  { en: 'Courage, short trips, sibling/peer support, and skill execution.', te: 'ధైర్యం, చిన్న ప్రయాణాలు, మిత్రుల సహకారం మరియు పనితనం.' },
+          4:  { en: 'Home comfort, motherly care, property/vehicle matters, and inner peace.', te: 'గృహ సౌఖ్యం, మాతృ ఆశీర్వాదం, ఆస్తి/వాహన విషయాలు మరియు మనశ్శాంతి.' },
+          5:  { en: 'Creativity, learning, children, romance, and strategic intellect.', te: 'సృజనాత్మకత, విద్య, సంతాన అభివృద్ధి మరియు విచక్షణా జ్ఞానం.' },
+          6:  { en: 'Overcoming rivals, daily work discipline, service, and health routines.', te: 'పోటీని జయించడం, వృత్తి క్రమశిక్షణ, సేవ మరియు ఆరోగ్య జాగ్రత్తలు.' },
+          7:  { en: 'Partnerships, marriage harmony, public dealings, and agreements.', te: 'వైవాహిక సామరస్యం, వ్యాపార భాగస్వామ్యాలు మరియు ప్రజా సంబంధాలు.' },
+          8:  { en: 'Sudden changes, deep research, hidden stress, and cautious pacing.', te: 'ఆకస్మిక మార్పులు, పరిశోధన, ఒత్తిడి నియంత్రణ మరియు జాగ్రత్త.' },
+          9:  { en: 'Fortune, higher wisdom, mentors/father, dharma, and pilgrimages.', te: 'అదృష్టం, ధర్మ చింతన, గురు/పితృ ఆశీర్వాదం మరియు తీర్థయాత్రలు.' },
+          10: { en: 'Career visibility, authority, professional duties, and achievements.', te: 'వృత్తి ఉన్నతి, బాధ్యతలు, అధికారం మరియు ఉద్యోగ/వ్యాపార విజయాలు.' },
+          11: { en: 'Income gains, fulfilled desires, social networks, and elder support.', te: 'ఆదాయ వృద్ధి, కోరికల సిద్ధి, మిత్రుల సహకారం మరియు లాభాలు.' },
+          12: { en: 'Expenses, spiritual retreat, foreign/distant links, and letting go.', te: 'ఖర్చులు, ఆధ్యాత్మిక చింతన, దూర ప్రాంత సంబంధాలు మరియు విశ్రాంతి.' }
+        };
+
+        const personalityByPlanet = {
+          shani: {
+            favEn: 'Steady, patient, realistic, and disciplined—builds lasting results step by step.',
+            favTe: 'సహనం, క్రమశిక్షణ మరియు వాస్తవిక దృక్పథంతో స్థిరమైన ఫలితాలు సాధిస్తారు.',
+            cautEn: 'More serious, cautious, and duty-focused; benefits from patience and structured routines.',
+            cautTe: 'గంభీరంగా, బాధ్యతాయుతంగా వ్యవహరిస్తారు; సహనం, క్రమశిక్షణతో ముందుకు సాగాలి.'
+          },
+          guru: {
+            favEn: 'Optimistic, generous, wise, and growth-minded—attracts guidance and ethical clarity.',
+            favTe: 'ఆశావాదం, జ్ఞాన తృష్ణ మరియు ఉదార స్వభావంతో పెద్దల మార్గదర్శకత్వం పొందుతారు.',
+            cautEn: 'Reflective and philosophical; watch over-optimism or unnecessary spending while focusing on learning.',
+            cautTe: 'ఆత్మపరిశీలన పెరుగుతుంది; అనవసర ఖర్చులు తగ్గించి జ్ఞాన సాధనపై దృష్టి పెడతారు.'
+          },
+          rahu: {
+            favEn: 'Ambitious, innovative, bold, and unconventional—quick to spot emerging opportunities.',
+            favTe: 'ఉన్నత ఆశయాలు, కొత్త ఆలోచనలు మరియు వినూత్న అవకాశాలను అందిపుచ్చుకునే తత్వం పెరుగుతుంది.',
+            cautEn: 'Restless, intensely driven, or experimental; stay grounded and verify details before big leaps.',
+            cautTe: 'మనస్సు వేగంగా, ఆత్రుతగా కదులుతుంది; తొందరపాటు నిర్ణయాలకు దూరంగా ఉండి విచక్షణతో వ్యవహరించాలి.'
+          },
+          ketu: {
+            favEn: 'Detached, analytical, intuitive, and spiritually focused—cuts through distractions cleanly.',
+            favTe: 'నిర్మలమైన ఆలోచన, లోతైన విశ్లేషణ మరియు ఆధ్యాత్మిక ఏకాగ్రత బలపడతాయి.',
+            cautEn: 'Introspective, minimalist, or aloof from routine chatter; favors quiet focus over social noise.',
+            cautTe: 'అంతర్ముఖులై నిశ్శబ్దంగా ఆలోచిస్తారు; అనవసర వివాదాలకు దూరంగా ఉంటారు.'
+          },
+          surya: {
+            favEn: 'Confident, decisive, dignified, and leadership-oriented.',
+            favTe: 'ఆత్మవిశ్వాసం, నాయకత్వ లక్షణాలు మరియు స్పష్టమైన నిర్ణయాధికారం కనిపిస్తాయి.',
+            cautEn: 'More self-protective or sensitive to authority; balance pride with calm diplomacy.',
+            cautTe: 'ఆత్మగౌరవం పట్ల సున్నితంగా ఉంటారు; సహనంతో వ్యవహరించడం మేలు.'
+          },
+          chandra: {
+            favEn: 'Emotionally balanced, adaptable, receptive, and socially harmonious.',
+            favTe: 'మనస్సు ప్రశాంతంగా, ఉత్సాహంగా ఉండి అందరితో కలుపుగోలుగా వ్యవహరిస్తారు.',
+            cautEn: 'More emotionally sensitive or reflective (especially in H8 Ashtama Chandra); avoid rushed reactions.',
+            cautTe: 'భావోద్వేగాలు ఎక్కువగా ఉంటాయి (ముఖ్యంగా అష్టమ చంద్రునిలో); ప్రశాంతంగా నిర్ణయాలు తీసుకోవాలి.'
+          },
+          kuja: {
+            favEn: 'Energetic, courageous, proactive, and quick to execute tasks.',
+            favTe: 'ఉత్సాహం, ధైర్యం మరియు పనులను వేగంగా పూర్తి చేసే చురుకుదనం పెరుగుతాయి.',
+            cautEn: 'Assertive or impatient; channel high energy into disciplined work and avoid heated arguments.',
+            cautTe: 'ఆవేశం, తొందరపాటు పెరిగే అవకాశం ఉంది; శక్తిని నిర్మాణాత్మక పనులపై పెట్టాలి.'
+          },
+          budha: {
+            favEn: 'Articulate, witty, analytical, and sharp in planning and communication.',
+            favTe: 'వాక్చాతుర్యం, విశ్లేషణాత్మక బుద్ధి మరియు ప్రణాళికా నైపుణ్యం మెరుగుపడతాయి.',
+            cautEn: 'Over-analytical or mentally busy; double-check messages, contracts, and financial details.',
+            cautTe: 'ఆలోచనలు ఎక్కువగా ఉంటాయి; ముఖ్యమైన పత్రాలు, ఆర్థిక విషయాలను ఒకటికి రెండుసార్లు సరిచూసుకోవాలి.'
+          },
+          shukra: {
+            favEn: 'Warm, appreciative, artistic, and harmony-seeking in relationships.',
+            favTe: 'మృదుస్వభావం, కళాభిరుచి మరియు కుటుంబ, మిత్రులతో ఆనందకర అనుబంధం పెరుగుతాయి.',
+            cautEn: 'Comfort-seeking or emotionally indulgent; keep discretionary spending and expectations balanced.',
+            cautTe: 'సౌకర్యాలపై ఆసక్తి పెరుగుతుంది; ఖర్చులు, అంచనాలను సమతుల్యంగా ఉంచుకోవాలి.'
+          }
+        };
+
+        const th = houseThemes[house];
+        const pb = personalityByPlanet[pl.key];
+        const phaseBadge = isFavorable
+          ? (isTe ? `✅ శుభ గోచారం (H${house})` : `✅ Supportive Transit (H${house})`)
+          : (isTe ? `⚖️ జాగ్రత్త / పరిశీలన (H${house})` : `⚖️ Mindful Transit (H${house})`);
+
+        return {
+          ...pl,
+          house,
+          signName,
+          isFavorable,
+          phaseBadge,
+          whatHappens: isTe ? th.te : th.en,
+          personalityShift: isFavorable ? (isTe ? pb.favTe : pb.favEn) : (isTe ? pb.cautTe : pb.cautEn)
+        };
+      });
+    }
+
+    function buildGocharaTransitHtml(rashiIdx, personLabel = '') {
+      const isTe = currentLang === 'te';
+      const rArr = isTe ? RASHIS_TE : RASHIS_EN;
+      const targetRashiName = rArr[rashiIdx] || '';
+      const allGochara = getAllPlanetsGocharaDetails(rashiIdx, selectedDate, isTe);
+      const shaniItem = allGochara.find(x => x.key === 'shani');
+      const headerTitle = personLabel
+        ? (isTe ? `${personLabel} (${targetRashiName}) — నవగ్రహ గోచార & స్వభావ విశ్లేషణ` : `${personLabel} (${targetRashiName}) — 9-Planet Gochara & Personality`)
+        : (isTe ? `${targetRashiName} — నవగ్రహ గోచార & స్వభావ విశ్లేషణ` : `${targetRashiName} — 9-Planet Gochara & Personality`);
+
+      const cardsHtml = allGochara.map(g => `
+        <div class="p-2.5 rounded-xl bg-black/35 border ${g.key === 'shani' ? 'border-amber-400/45' : (g.isFavorable ? 'border-emerald-400/25' : 'border-white/10')} space-y-1">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <span class="font-bold text-amber-200">${g.name}</span>
+              <span class="text-slate-400 text-[10px] ml-1">• ${g.signName} (H${g.house})</span>
+            </div>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${g.isFavorable ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">${g.phaseBadge}</span>
+          </div>
+          <div class="text-[11px] text-slate-200 leading-snug"><strong class="text-sky-300">${isTe ? 'ఈ దశలో జరిగే ఫలితాలు:' : 'What Happens in This Phase:'}</strong> ${g.whatHappens}</div>
+          <div class="text-[11px] text-slate-300 leading-snug"><strong class="text-purple-300">${isTe ? 'వ్యక్తిత్వం & ప్రవర్తన:' : 'Personality & Behavior:'}</strong> ${g.personalityShift}</div>
+        </div>
+      `).join('');
 
       return `
-        <div class="p-2.5 rounded-xl bg-indigo-950/35 border border-indigo-400/25 space-y-1 text-[11px]">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-indigo-300">🌌 ${isTe ? 'గోచార స్థితి' : 'Gochara Transit'} (${datePicker.value})</span>
-            <span class="text-[10px] font-mono text-emerald-300">${chandraNote}</span>
+        <div class="p-3 rounded-2xl bg-indigo-950/40 border border-indigo-400/30 space-y-2.5 text-[11px]">
+          <div class="flex items-center justify-between gap-2 flex-wrap border-b border-white/10 pb-2">
+            <span class="font-bold text-indigo-200">🌌 ${headerTitle} (${datePicker.value})</span>
           </div>
-          <div class="text-slate-300 font-mono text-[10px]">
-            Chandra: H${hMoon} • Surya: H${hSun} • Guru: H${hJup} • Shani: H${hSat} • Rahu: H${hRahu}
-          </div>
+          ${shaniItem ? `
+            <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 space-y-1">
+              <div class="font-bold text-amber-300 text-xs">${shaniItem.phaseBadge} — ${shaniItem.signName}</div>
+              <div class="text-slate-100 leading-snug">${shaniItem.whatHappens}</div>
+              <div class="text-amber-100/90 leading-snug"><strong>${isTe ? 'మానసిక స్థితి:' : 'Mindset:'}</strong> ${shaniItem.personalityShift}</div>
+            </div>
+          ` : ''}
+          <div class="space-y-2">${cardsHtml}</div>
         </div>
       `;
     }
@@ -6710,12 +6966,20 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       updateCelestialTelemetry(new Date(), city, panchang);
       renderTeluguRitualSuitability(selectedDate, panchang);
       const isTe = currentLang === 'te';
+      const tithiNumInPaksha = (panchang.tithiIdx % 15) + 1;
+      const NAK_LORDS_EN = ['Ketu','Shukra','Surya','Chandra','Kuja','Rahu','Guru','Shani','Budha'];
+      const NAK_LORDS_TE = ['కేతువు','శుక్రుడు','రవి','చంద్రుడు','కుజుడు','రాహువు','గురువు','శని','బుధుడు'];
+      const nakLord = (isTe ? NAK_LORDS_TE : NAK_LORDS_EN)[panchang.nakIdx % 9];
+      const nakGanaLbl = (isTe ? GANAS_TE : GANAS_EN)[NAK_GANA[panchang.nakIdx]];
+      const DISHA_SHOOLA_EN = ['West (Avoid West travel)', 'East (Avoid East travel)', 'North (Avoid North travel)', 'North (Avoid North travel)', 'South (Avoid South travel)', 'West (Avoid West travel)', 'East (Avoid East travel)'];
+      const DISHA_SHOOLA_TE = ['పడమర (పడమర ప్రయాణ శూల)', 'తూర్పు (తూర్పు ప్రయాణ శూల)', 'ఉత్తరం (ఉత్తర ప్రయాణ శూల)', 'ఉత్తరం (ఉత్తర ప్రయాణ శూల)', 'దక్షిణం (దక్షిణ ప్రయాణ శూల)', 'పడమర (పడమర ప్రయాణ శూల)', 'తూర్పు (తూర్పు ప్రయాణ శూల)'];
+      const dishaStr = (isTe ? DISHA_SHOOLA_TE : DISHA_SHOOLA_EN)[selectedDate.getDay()];
       const angas = [
-        { label: isTe ? 'తిథి' : 'Tithi', val: panchang.tithi, timing: `Up to ${panchang.tithiEndStr}, then ${panchang.nextTithi}` },
-        { label: isTe ? 'నక్షత్రం' : 'Nakshatram', val: panchang.nakshatra, timing: `Up to ${panchang.nakEndStr}, then ${panchang.nextNak}` },
-        { label: isTe ? 'యోగం' : 'Yogam', val: panchang.yoga, timing: `Up to ${panchang.yogaEndStr}, then ${panchang.nextYoga}` },
-        { label: isTe ? 'కరణం' : 'Karanam', val: panchang.karana, timing: `Up to ${panchang.karanaEndStr}, then ${panchang.nextKarana}` },
-        { label: isTe ? 'చంద్ర రాశి' : 'Chandra Rashi', val: panchang.rashi, timing: `Rashi Lord: ${panchang.rashiLord} (${panchang.moonDeg}°)` }
+        { label: isTe ? `తిథి (${tithiNumInPaksha}/15)` : `Tithi (${tithiNumInPaksha}/15)`, val: `${panchang.paksha.split(' ')[0]} ${panchang.tithi}`, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.tithiEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextTithi}` },
+        { label: isTe ? 'నక్షత్రం' : 'Nakshatram', val: `${panchang.nakshatra} • ${nakLord}`, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.nakEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextNak} (${nakGanaLbl})` },
+        { label: isTe ? 'యోగం' : 'Yogam', val: panchang.yoga, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.yogaEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextYoga}` },
+        { label: isTe ? 'కరణం' : 'Karanam', val: panchang.karana, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.karanaEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextKarana}` },
+        { label: isTe ? 'చంద్ర రాశి & దిశ శూల' : 'Chandra Rashi & Disha Shoola', val: panchang.rashi, timing: `${isTe ? 'అధిపతి:' : 'Lord:'} ${panchang.rashiLord} (${panchang.moonDeg}°) • 🧭 ${dishaStr}` }
       ];
       document.getElementById('panchaAngasGrid').innerHTML = angas.map(a => `
         <div class="bg-white/5 rounded-xl px-3 py-2 space-y-0.5">
