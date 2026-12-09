@@ -2057,6 +2057,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
     };
 
+    
+    function formatFestivalDisplayTitle(rawStr) {
+      if (!rawStr) return '';
+      const cleaned = String(rawStr)
+        .replace(/_/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return cleaned.replace(/(^|[\s(\u2014–-])([a-z])/g, (m, sep, ch) => sep + ch.toUpperCase());
+    }
+
     function renderFiftyYearArchive() {
       const btnGrid = document.getElementById('fiftyYearButtonsGrid');
       const panel = document.getElementById('fiftyYearFestivalsPanel');
@@ -2085,7 +2095,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           <div onclick="jumpToFestivalDate('${item.date}')" class="cursor-pointer flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-white/5 to-orange-500/10 hover:from-amber-500/20 hover:to-orange-500/20 border border-amber-400/20 text-xs">
             <div class="min-w-0 truncate flex items-center gap-1.5">
               <span class="text-base shrink-0">${fEmoji}</span>
-              <span class="font-sans font-bold text-white truncate">${label}</span>
+              <span class="font-sans font-bold text-white truncate">${formatFestivalDisplayTitle(label)}</span>
             </div>
             <div class="text-right font-mono shrink-0">
               <span class="text-amber-300 font-bold">${item.date}</span>
@@ -6631,7 +6641,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   </span>
                   <span class="text-[11px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
                 </div>
-                <div class="text-sm font-sans font-bold text-amber-100 leading-snug mt-1">${f.emoji || "🪔"} ${pureScriptText(f.te, f.hi, f.en)}</div>
+                <div class="text-sm font-sans font-bold text-amber-100 leading-snug mt-1">${f.emoji || "🪔"} ${formatFestivalDisplayTitle(pureScriptText(f.te, f.hi, f.en))}</div>
                 ${currentLang === 'en' ? `<div class="text-xs text-slate-400">${f.te}</div>` : ''}
               </div>
               <div class="text-right shrink-0">
