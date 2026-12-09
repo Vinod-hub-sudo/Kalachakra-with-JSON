@@ -1479,7 +1479,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
       let prevLat = userOrigin.lat, prevLon = userOrigin.lon, totalKm = 0;
       const legsHtml = stops.map((st, idx) => {
-        const legKm = haversineKm(prevLat, prevLon, st.lat, st.lon);
+        const legKm = estimateTempleRoadKm(prevLat, prevLon, st);
         totalKm += legKm;
         prevLat = st.lat; prevLon = st.lon;
         return `
@@ -1515,21 +1515,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     function getTempleFieldTips(t) {
+      const id = (t.id || '').toLowerCase();
       const name = (t.name || '').toLowerCase();
       const state = t.state || '';
-      if (name.includes('tirumala') || name.includes('venkateswara')) {
-        return 'Traditional attire mandatory (Dhoti/Kurta for men; Saree/Salwar with dupatta for women). Book ₹300 Special Entry Darshan & laddu tokens online in advance.';
+      if (id === 't_0_sri_venkateswara_swa' || (name.includes('tirumala') && !name.includes('dwaraka'))) {
+        return 'TTD Tirumala rules: Traditional attire mandatory (Dhoti/Kurta for men; Saree/Salwar with dupatta for women). Free Sarva Darshan tokens and ₹300 Special Entry Darshan tickets are issued via TTD.';
       }
-      if (state === 'Kerala') {
-        return 'Traditional Kerala temple dress code applies (Mundu/Dhoti for men; Saree/Long skirt & blouse for women). Remove shirts/vests before entering Nalambalam.';
-      }
-      if (state === 'Tamil Nadu') {
-        return 'Modest traditional attire recommended; mobile phones & cameras are restricted inside inner Prakarams. Morning Abhishekam hours offer calmer darshan.';
+      if (state === 'Kerala' && (t.tier === 'TIER1' || name.includes('padmanabhaswamy') || name.includes('guruvayur') || name.includes('vadakkunnathan'))) {
+        return 'Traditional Kerala temple dress code applies at major Kshetras (Mundu/Dhoti for men; Saree/Long skirt & blouse for women). General darshan is free.';
       }
       if (name.includes('srisailam') || name.includes('ahobilam') || name.includes('yadadri') || name.includes('simhachalam')) {
-        return 'Hill/ghat shrine: carry light footwear for outer steps, arrive early for Abhishekam/Archana, and check ghat road timings for evening return.';
+        return 'Hill/ghat shrine: General Sarva Darshan is available; optional Sparsha/Abhishekam seva tickets can be booked at the temple counter or official Devasthanam portal.';
       }
-      return 'Arrive during early morning Suprabhatam/Abhishekam or evening sandhya aarti for serene darshan; modest traditional dress recommended.';
+      return 'General Sarva Darshan is open to all devotees; modest attire is recommended. Check local temple counter timings for special Abhishekam or Archana sevas.';
     }
 
     // Calendar Vratam Filter
@@ -3447,7 +3445,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-      return Math.max(1, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.22));
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function estimateTempleRoadKm(lat1, lon1, t) {
+      const tLat = Number(t?.gateLat ?? t?.lat);
+      const tLon = Number(t?.gateLon ?? t?.lon);
+      if (Number.isNaN(lat1) || Number.isNaN(lon1) || Number.isNaN(tLat) || Number.isNaN(tLon)) return 1;
+      const straightKm = haversineKm(lat1, lon1, tLat, tLon);
+      if (straightKm < 0.8) return 1;
+      const isHill = /tirumala|srisailam|ahobilam|yadadri|simhachalam|sabarimala|kedarnath|badrinath|palani|tiruttani/i.test(`${t?.name || ''} ${t?.lastMile || ''}`);
+      // Realistic road factor: ~1.12x for city/highway, ~1.25x for ghat/hill roads (applied ONCE)
+      const factor = isHill ? 1.25 : 1.12;
+      return Math.max(1, Math.round(straightKm * factor));
     }
 
     function detectNearestHubCode(lat, lon) {
@@ -5524,17 +5534,22 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     
     const NEARBY_RAIL_STATIONS = [
-      { code: 'BMO', name: 'Bolarum (BMO)', lat: 17.5378, lon: 78.5162 },
-      { code: 'ALW', name: 'Alwal (ALW)', lat: 17.5015, lon: 78.5048 },
-      { code: 'SC',  name: 'Secunderabad Jn (SC)', lat: 17.4344, lon: 78.5013 },
-      { code: 'HYB', name: 'Hyderabad Deccan (HYB)', lat: 17.3924, lon: 78.4682 },
-      { code: 'KCG', name: 'Kacheguda (KCG)', lat: 17.3886, lon: 78.4969 },
-      { code: 'CHZ', name: 'Charlapalli Terminal (CHZ)', lat: 17.4565, lon: 78.6020 },
-      { code: 'LPI', name: 'Lingampalli (LPI)', lat: 17.4820, lon: 78.3204 },
-      { code: 'BZA', name: 'Vijayawada Jn (BZA)', lat: 16.5186, lon: 80.6199 },
-      { code: 'KZJ', name: 'Kazipet Jn (KZJ)', lat: 17.9682, lon: 79.5245 },
+      { code: 'SC',   name: 'Secunderabad Jn (SC)', lat: 17.4344, lon: 78.5013 },
+      { code: 'HYB',  name: 'Hyderabad Deccan (HYB)', lat: 17.3924, lon: 78.4682 },
+      { code: 'KCG',  name: 'Kacheguda (KCG)', lat: 17.3886, lon: 78.4969 },
+      { code: 'CHZ',  name: 'Charlapalli Terminal (CHZ)', lat: 17.4565, lon: 78.6020 },
+      { code: 'LPI',  name: 'Lingampalli (LPI)', lat: 17.4820, lon: 78.3204 },
+      { code: 'BZA',  name: 'Vijayawada Jn (BZA)', lat: 16.5186, lon: 80.6199 },
+      { code: 'KZJ',  name: 'Kazipet Jn (KZJ)', lat: 17.9682, lon: 79.5245 },
+      { code: 'WL',   name: 'Warangal (WL)', lat: 17.9689, lon: 79.5941 },
+      { code: 'KRMR', name: 'Karimnagar (KRMR)', lat: 18.4386, lon: 79.1288 },
+      { code: 'NZB',  name: 'Nizamabad Jn (NZB)', lat: 18.6725, lon: 78.0941 },
+      { code: 'KRNT', name: 'Kurnool City (KRNT)', lat: 15.8281, lon: 78.0373 },
       { code: 'TPTY', name: 'Tirupati (TPTY)', lat: 13.6288, lon: 79.4192 },
-      { code: 'VSKP', name: 'Visakhapatnam (VSKP)', lat: 17.7210, lon: 83.2905 }
+      { code: 'VSKP', name: 'Visakhapatnam (VSKP)', lat: 17.7210, lon: 83.2905 },
+      { code: 'MAS',  name: 'MGR Chennai Central (MAS)', lat: 13.0827, lon: 80.2707 },
+      { code: 'MDU',  name: 'Madurai Jn (MDU)', lat: 9.9252, lon: 78.1198 },
+      { code: 'SBC',  name: 'KSR Bengaluru (SBC)', lat: 12.9716, lon: 77.5946 }
     ];
 
     function getNearestRailwayStationInfo(lat, lon) {
@@ -5660,9 +5675,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function buildConfirmTktSearchContext(t, overrideFrom = '') {
       const points = getBoardingPointsForOrigin(t);
-      const preferredDefault = points[0]?.code || 'KRMR';
-      const fromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || preferredDefault;
       const toCode = (typeof resolveDestStationCodeForApi === 'function' ? resolveDestStationCodeForApi(t) : (t?.corridor || 'TPTY')) || 'TPTY';
+      const nonSamePoint = points.find(p => p.code !== toCode);
+      const preferredDefault = nonSamePoint?.code || points[0]?.code || 'SC';
+      const fromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || preferredDefault;
       const dateIso = (typeof getJourneyDateIsoForTrains === 'function' ? getJourneyDateIsoForTrains() : (document.getElementById('datePicker')?.value || '2026-12-05'));
       const url = buildConfirmTktUrl(fromCode, toCode, dateIso);
       const destStationName = (typeof getDestStationDisplayName === 'function' ? getDestStationDisplayName(t) : (t?.city || t?.name || toCode));
@@ -6011,7 +6027,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const matchTerm = termVal === 'ALL' || trains.length > 0;
         const matchText = matchesTempleMinimalQuery(t, q);
         return matchTier && matchState && matchDist && matchMand && matchTerm && matchText;
-      }).map(t => { const tLat = Number(t.gateLat ?? t.lat); const tLon = Number(t.gateLon ?? t.lon); const airKm = haversineKm(userOrigin.lat, userOrigin.lon, tLat, tLon); const isHill = /tirumala|srisailam|ahobilam|yadadri|simhachalam|sabarimala|kedarnath|badrinath|palani|tiruttani/i.test(`${t.name || ""} ${t.lastMile || ""}`); const roadKm = Math.max(1, Math.round(airKm * (isHill ? 1.22 : 1.08))); return { ...t, distKm: roadKm, airKm }; })
+      }).map(t => { const roadKm = estimateTempleRoadKm(userOrigin.lat, userOrigin.lon, t); return { ...t, distKm: roadKm }; })
         .sort((a, b) => a.distKm - b.distKm);
 
       document.getElementById('filteredCountText').textContent = `Showing ${filtered.length} of ${BASE_TEMPLES.length} temples (sorted nearest first)`;
@@ -6021,8 +6037,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
 
       const within20KmTemples = filtered
-        .filter(t => t.distKm <= 25 && Number(t.rating || 4.6) >= 4.6)
-        .sort((a, b) => (Number(b.rating || 4.6) - Number(a.rating || 4.6)) || (a.distKm - b.distKm));
+        .filter(t => t.distKm <= 25)
+        .sort((a, b) => a.distKm - b.distKm);
       const isGpsActive = Boolean(document.getElementById('gpsStatusMsg')?.textContent?.includes('GPS locked'));
       const originBadgeText = isGpsActive
         ? (currentLang === 'te' ? `లైవ్ GPS (${userOrigin.name})` : `Live GPS (${userOrigin.name})`)
@@ -6191,7 +6207,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (modalEl) { modalEl.dataset.activeTempleId = id; modalEl.dataset.activeFocus = focus; }
 
       const trains = getTrainsForTemple(t, 'ALL');
-      const distKm = haversineKm(userOrigin.lat, userOrigin.lon, t.lat, t.lon);
+      const distKm = estimateTempleRoadKm(userOrigin.lat, userOrigin.lon, t);
       const isLocalCityTemple = distKm <= 45;
       const localTr = getLocalCityTransportInfo(t, distKm);
       const mapsDrive = buildTempleGateMapsUrl(t);
@@ -6506,9 +6522,32 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ${tabBodyHtml}
       `;
       fetchTempsForVisibleTemples([t]);
+      const wasHidden = document.getElementById('templeModal').classList.contains('hidden');
       document.getElementById('templeModal').classList.remove('hidden');
+      if (wasHidden && window.history && window.history.pushState) {
+        try { window.history.pushState({ ptModal: id }, ''); } catch (e) {}
+      }
     };
-    window.closeTempleModal = () => document.getElementById('templeModal')?.classList.add('hidden');
+    window.closeTempleModal = (fromPopState = false) => {
+      const m = document.getElementById('templeModal');
+      if (!m || m.classList.contains('hidden')) return;
+      m.classList.add('hidden');
+      if (!fromPopState && window.history && window.history.state && window.history.state.ptModal) {
+        try { window.history.back(); } catch (e) {}
+      }
+    };
+
+    window.addEventListener('popstate', () => {
+      const modal = document.getElementById('templeModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+        return;
+      }
+      const drawer = document.getElementById('ptNavDrawer');
+      if (drawer && !drawer.classList.contains('-translate-x-full')) {
+        if (typeof toggleNavDrawer === 'function') toggleNavDrawer(false, true);
+      }
+    });
     // 8. Festivals & Detailed Multi-Paragraph Puranic Stories
     const userNakSelect = document.getElementById('userNakshatra');
     NAK_EN.forEach((n, idx) => {
@@ -8493,7 +8532,7 @@ setAppLanguage(currentLang);
     }
 
 
-    window.toggleNavDrawer = (forceState) => {
+    window.toggleNavDrawer = (forceState, fromPopState = false) => {
       const dr = document.getElementById('ptNavDrawer');
       const bd = document.getElementById('ptNavDrawerBackdrop');
       if (!dr || !bd) return;
@@ -8502,9 +8541,15 @@ setAppLanguage(currentLang);
       if (shouldOpen) {
         bd.classList.remove('hidden');
         dr.classList.remove('-translate-x-full');
+        if (isClosed && !fromPopState && window.history && window.history.pushState) {
+          try { window.history.pushState({ ptDrawer: true }, ''); } catch (e) {}
+        }
       } else {
         dr.classList.add('-translate-x-full');
         bd.classList.add('hidden');
+        if (!isClosed && !fromPopState && window.history && window.history.state && window.history.state.ptDrawer) {
+          try { window.history.back(); } catch (e) {}
+        }
       }
     };
 
