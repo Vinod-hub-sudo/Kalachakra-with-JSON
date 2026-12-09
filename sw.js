@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-festival-font-fix';
+const CACHE_NAME = 'panchtattva-v80-drawer-fest-titles';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
