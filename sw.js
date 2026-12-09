@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-distance-backnav-fix';
+const CACHE_NAME = 'panchtattva-v80-global-fix-v3';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

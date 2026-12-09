@@ -7,6 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preload" as="image" href="./bg-panchtattva.jpg" />
   <title>PanchTattva — World Clock, Panchangam, Jyothishyam & Temples</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +48,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased" style="background-color:#090d1e;">
+<body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
 
   <!-- SERVICE WORKER INSTANT UPDATE BANNER -->
   <div id="swUpdateBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[900] w-[92%] max-w-sm px-3.5 py-2.5 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-emerald-400/50 text-white shadow-[0_10px_30px_rgba(0,0,0,0.65)] flex items-center justify-between gap-2.5">
@@ -227,7 +228,8 @@
                             <select id="homeIndiaCitySelect" onchange="selectHomeIndiaCity(this.value)" class="bg-slate-900 border border-emerald-400/35 rounded-lg px-2 py-1 text-[11px] text-emerald-200 font-semibold max-w-[175px]">
                 <option value="">🇮🇳 Select Indian City...</option>
                 <optgroup label="Telangana (TS — 10+ Cities)">
-                  <option value="Secunderabad|Asia/Kolkata|17.4948|78.5011">Secunderabad</option>
+                  <option value="Macha Bolarum, Secunderabad|Asia/Kolkata|17.5318|78.5112">Macha Bolarum, Secunderabad</option>
+                  <option value="Secunderabad|Asia/Kolkata|17.4344|78.5013">Secunderabad</option>
                   <option value="Hyderabad|Asia/Kolkata|17.3850|78.4867">Hyderabad</option>
                   <option value="Warangal|Asia/Kolkata|17.9689|79.5941">Warangal</option>
                   <option value="Hanamkonda|Asia/Kolkata|18.0072|79.5584">Hanamkonda</option>
@@ -839,6 +841,7 @@
         <div class="grid grid-cols-12 gap-1.5">
                     <select id="userLocationPreset" onchange="changeUserOriginPreset(this.value)" class="col-span-7 bg-slate-900 border border-emerald-400/35 rounded-xl px-2 py-2 text-xs text-emerald-300 font-semibold">
             <optgroup label="Telangana — All 33 Districts & Temple Towns">
+              <option value="17.5318|78.5112|Macha Bolarum, Secunderabad|HYD">📍 Macha Bolarum, Secunderabad</option>
               <option value="17.4344|78.5013|Secunderabad / Hyderabad|HYD">📍 Secunderabad / Hyderabad</option>
               <option value="17.3850|78.4867|Hyderabad|HYD">📍 Hyderabad</option>
               <option value="17.5236|78.6656|Keesaragutta / Medchal|HYD">📍 Keesaragutta / Medchal-Malkajgiri</option>
