@@ -705,12 +705,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         btn.classList.toggle('text-slate-400', !active);
       });
       if (tabId === 'temples' && typeof renderTemples === 'function') renderTemples();
+      if (tabId === 'jyothishyam') {
+        if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
+        if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
+        if (typeof renderJathakam === 'function') renderJathakam();
+      }
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     // 3. World Clock & Accurate Sun Arc Engine
     let cities = [
-      { name: 'Secunderabad', tz: 'Asia/Kolkata', lat: 17.4948, lon: 78.5011, label: 'IST • Home' },
+      { name: 'Secunderabad', tz: 'Asia/Kolkata', lat: 17.4344, lon: 78.5013, label: 'IST • Home' },
       { name: 'New York', tz: 'America/New_York', lat: 40.7128, lon: -74.0060, label: 'EST/EDT' },
       { name: 'London', tz: 'Europe/London', lat: 51.5074, lon: -0.1278, label: 'GMT/BST' },
       { name: 'Dubai', tz: 'Asia/Dubai', lat: 25.2048, lon: 55.2708, label: 'GST • UTC+4' },
@@ -3084,6 +3089,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     
     window.renderJathakam = () => {
+      try {
       const name = (document.getElementById('jyName')?.value || '').trim() || 'Native';
       const dob = document.getElementById('jyDob')?.value || '1995-10-15';
       const tob = document.getElementById('jyTob')?.value || '08:30';
@@ -3093,8 +3099,14 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const userNak = document.getElementById('userNakshatra');
       if (userNak && userNak.options.length) userNak.value = chart.nakIdx;
       const rSel = document.getElementById('rashiPhalaluSelect');
-      if (rSel && rSel.options.length) { rSel.value = chart.rashiIdx; renderRashiPhalalu();
-      if (currentLang === "te") enforcePureTeluguDom(); }
+      if (rSel) {
+        if (!rSel.options.length && typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
+        if (rSel.options.length) {
+          rSel.value = chart.rashiIdx;
+          if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
+        }
+        if (currentLang === "te") enforcePureTeluguDom();
+      }
 
       const isTe = currentLang === 'te';
       const natTxt = isTe ? chart.personality.natureTe : chart.personality.natureEn;
@@ -3239,6 +3251,13 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           </div>
         </div>
       `;
+      } catch (err) {
+        console.warn('Jyothishyam render fallback:', err);
+        const outEl = document.getElementById('jathakamOutput');
+        if (outEl) {
+          outEl.innerHTML = `<div class="glass gold-border rounded-2xl p-4 text-xs text-amber-200">🔮 Janma Kundali ready — select your Date &amp; Time of Birth above and tap Generate.</div>`;
+        }
+      }
     };
 
 
@@ -8764,9 +8783,20 @@ setAppLanguage(currentLang);
         if (document.getElementById('sampradayaSelect')) document.getElementById('sampradayaSelect').value = currentSampradayaMode;
         if (document.getElementById('masamModeSelect')) document.getElementById('masamModeSelect').value = currentMasamMode;
         if (document.getElementById('ayanamshaModeSelect')) document.getElementById('ayanamshaModeSelect').value = currentAyanamshaMode;
+        try {
+          const savedShared = JSON.parse(localStorage.getItem('panchtattva_shared_loc_v1') || 'null');
+          if (savedShared && typeof savedShared.lat === 'number' && typeof savedShared.lon === 'number' && savedShared.name) {
+            userOrigin = { lat: savedShared.lat, lon: savedShared.lon, name: savedShared.name, cityCode: detectNearestHubCode(savedShared.lat, savedShared.lon) };
+            const o1 = document.getElementById('originLabel');
+            if (o1) o1.textContent = savedShared.name;
+          }
+        } catch (e) {}
         applyElderModeState();
         applyFestivalDigestBadge();
         updateGeofenceTempleBanner();
+        if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
+        if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
+        if (typeof renderJathakam === 'function') renderJathakam();
         renderAll();
       } catch (e) {}
     }, 120);
