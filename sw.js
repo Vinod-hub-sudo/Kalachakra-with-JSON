@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-1000temples-fontfix';
+const CACHE_NAME = 'panchtattva-v80-distance-backnav-fix';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
