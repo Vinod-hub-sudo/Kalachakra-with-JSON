@@ -8300,11 +8300,13 @@ setAppLanguage(currentLang);
           if (BASE_TEMPLES.some(x => x.id === id)) return;
           BASE_TEMPLES.push({
             id,
-            name: `${rawName} (${userOrigin.name})`,
+            name: (tags['addr:suburb'] || tags['addr:city']) && !rawName.toLowerCase().includes((tags['addr:suburb'] || tags['addr:city']).toLowerCase())
+              ? `${rawName} (${tags['addr:suburb'] || tags['addr:city']})`
+              : rawName,
             teluguName: tags['name:te'] || rawName,
-            state: tags['addr:state'] || 'India',
-            district: tags['addr:district'] || userOrigin.name,
-            mandal: tags['addr:suburb'] || tags['addr:city'] || userOrigin.name,
+            state: tags['addr:state'] || 'Telangana',
+            district: tags['addr:district'] || tags['addr:city'] || 'Hyderabad',
+            mandal: tags['addr:suburb'] || tags['addr:city'] || 'Local',
             tier: 'TIER3',
             lat: Number(lat),
             lon: Number(lon),
