@@ -612,8 +612,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('drawer-lbl-temples', isTe ? '🛕 పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక' : '🛕 Sacred Temples & Yatra Planner');
       setTxt('drawer-lbl-festivals', isTe ? '📅 పండుగలు, వ్రతాలు & చంద్ర దశ' : '📅 50-Year Festivals & Moon Phase');
       setTxt('drawer-lbl-jyothishyam', isTe ? '🔮 జన్మ కుండలి & మహాదశ' : '🔮 Janma Kundali & Dasha');
-      const fontBtnEl = document.getElementById('fontScaleBtn');
-      if (fontBtnEl) fontBtnEl.textContent = isTe ? 'అ+' : 'A+';
+      if (typeof updateFontScaleButtonLabel === 'function') updateFontScaleButtonLabel();
       const homeCitySel = document.getElementById('homeIndiaCitySelect');
       if (homeCitySel && homeCitySel.options.length > 0) {
         homeCitySel.options[0].text = isTe ? '🇮🇳 నగరాన్ని ఎంచుకోండి...' : '🇮🇳 Select Indian City...';
@@ -7170,11 +7169,20 @@ setAppLanguage(currentLang);
       if (btn) btn.textContent = isLight ? '🌙' : '☀️';
     };
 
+    function updateFontScaleButtonLabel() {
+      const isLg = document.body.classList.contains('te-font-lg');
+      const isTe = currentLang === 'te';
+      document.documentElement.style.fontSize = isLg ? '115%' : (typeof isElderMode !== 'undefined' && isElderMode ? '115%' : '');
+      const btn = document.getElementById('fontScaleBtn');
+      if (btn) {
+        btn.textContent = isTe ? (isLg ? 'అ-' : 'అ+') : (isLg ? 'A-' : 'A+');
+      }
+    }
+
     window.toggleTeluguFontScale = () => {
       const isLg = document.body.classList.toggle('te-font-lg');
       try { localStorage.setItem('panchtattva_te_font', isLg ? 'lg' : 'std'); } catch (e) {}
-      const btn = document.getElementById('fontScaleBtn');
-      if (btn) btn.textContent = isLg ? 'అ-' : 'అ+';
+      updateFontScaleButtonLabel();
     };
 
     // Restore saved theme, font scale & cached temperatures on startup
@@ -7187,9 +7195,8 @@ setAppLanguage(currentLang);
         }
         if (localStorage.getItem('panchtattva_te_font') === 'lg') {
           document.body.classList.add('te-font-lg');
-          const fBtn = document.getElementById('fontScaleBtn');
-          if (fBtn) fBtn.textContent = 'అ-';
         }
+        updateFontScaleButtonLabel();
         const cachedWeather = JSON.parse(localStorage.getItem('panchtattva_weather_cache_v1') || 'null');
         if (cachedWeather && cachedWeather.temps && (Date.now() - cachedWeather.ts) < 30 * 60 * 1000) {
           Object.assign(cityTempCache, cachedWeather.temps);
