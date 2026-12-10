@@ -685,7 +685,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'mantras'];
+    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'admin', 'mantras'];
     window.switchTab = (tabId, skipScroll = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
@@ -710,9 +710,15 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
         if (typeof renderJathakam === 'function') renderJathakam();
       }
+      if (typeof recordPtFeatureUsage === 'function') {
+        recordPtFeatureUsage('Tab: ' + tabId);
+      }
       if (tabId === 'events') {
         if (typeof renderPersonalCalendar === 'function') renderPersonalCalendar();
         if (typeof renderPersonalEventsList === 'function') renderPersonalEventsList();
+      }
+      if (tabId === 'admin') {
+        if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
       }
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1181,7 +1187,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     window.deleteJyProfile = (id) => {
       const list = getSavedJyProfiles().filter(x => x.id !== id);
-      persistSavedJyProfiles(list);
+      persistSavedJyProfiles(list); if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage('Kundali Profile Saved');
       renderSavedJyProfiles();
     };
 
@@ -1497,7 +1503,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const idx = yatraStopIds.indexOf(templeId);
       if (idx >= 0) yatraStopIds.splice(idx, 1);
       else if (yatraStopIds.length < 6) yatraStopIds.push(templeId);
-      persistScopedYatraStops();
+      persistScopedYatraStops(); if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage('Yatra Stop Toggled');
       renderYatraPlanner();
       renderTemples();
     };
@@ -9338,7 +9344,7 @@ ${msg.body}`);
         category
       });
       list.sort((a, b) => a.date.slice(5, 10).localeCompare(b.date.slice(5, 10)));
-      persistPersonalEvents(list);
+      persistPersonalEvents(list); if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage('Personal Event Saved');
       pcalSelectedIso = date;
       const dtObj = new Date(date + 'T12:00:00');
       if (!isNaN(dtObj.getTime())) {
@@ -9443,3 +9449,368 @@ ${msg.body}`);
         console.warn('Firebase init warning:', err);
       }
     })();
+
+
+    // =========================================================================
+    // ADMIN OBSERVABILITY (HOURLY/DAILY CALLS, LATENCY MS, TOP FEATURES) &
+    // 60-SECOND LIVE BROWSER REMINDER WATCHER
+    // =========================================================================
+    const PT_ADMIN_EMAIL = 'vinodsandiri@gmail.com';
+    const PT_TELEMETRY_KEY = 'pt_admin_telemetry_v1';
+
+    function isPtAdminUser() {
+      const u = window.PT_AUTH_USER;
+      return Boolean(u && u.email && u.email.trim().toLowerCase() === PT_ADMIN_EMAIL);
+    }
+
+    function getPtTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadPtTelemetry() {
+      const today = getPtTodayKey();
+      try {
+        const raw = localStorage.getItem(PT_TELEMETRY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (!parsed.daily) parsed.daily = {};
+            if (!parsed.daily[today]) parsed.daily[today] = { totalCalls: 0, hourly: {}, apis: {} };
+            if (!parsed.features) parsed.features = {};
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return {
+        daily: { [today]: { totalCalls: 0, hourly: {}, apis: {} } },
+        features: {}
+      };
+    }
+
+    function savePtTelemetry(state) {
+      try {
+        // Keep last 7 days only to stay lightweight
+        const keys = Object.keys(state.daily || {}).sort();
+        while (keys.length > 7) {
+          delete state.daily[keys.shift()];
+        }
+        localStorage.setItem(PT_TELEMETRY_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function classifyApiEndpoint(urlStr) {
+      const u = String(urlStr || '').toLowerCase();
+      if (u.includes('project-osrm.org') || u.includes('osrm')) return 'OSRM Road Routing API';
+      if (u.includes('open-meteo.com') || u.includes('wttr.in')) return 'Weather Telemetry API';
+      if (u.includes('nominatim.openstreetmap.org')) return 'Nominatim Reverse Geocode';
+      if (u.includes('overpass')) return 'Overpass Temple Discovery';
+      if (u.includes('temples.json') || u.includes('festivals.json')) return 'App Static Data (JSON)';
+      if (u.includes('firebase') || u.includes('googleapis.com')) return 'Firebase / Google Cloud';
+      return 'Other Network Call';
+    }
+
+    window.recordPtApiCallMetric = (apiLabel, durationMs, ok = true) => {
+      try {
+        const st = loadPtTelemetry();
+        const today = getPtTodayKey();
+        const hr = String(new Date().getHours()).padStart(2, '0');
+        const dayObj = st.daily[today];
+        dayObj.totalCalls = (dayObj.totalCalls || 0) + 1;
+        dayObj.hourly[hr] = (dayObj.hourly[hr] || 0) + 1;
+
+        if (!dayObj.apis[apiLabel]) {
+          dayObj.apis[apiLabel] = { count: 0, totalMs: 0, lastMs: 0, maxMs: 0, slowCount: 0, errors: 0 };
+        }
+        const a = dayObj.apis[apiLabel];
+        const ms = Math.max(1, Math.round(durationMs));
+        a.count += 1;
+        a.totalMs += ms;
+        a.lastMs = ms;
+        if (ms > a.maxMs) a.maxMs = ms;
+        if (ms > 1000) a.slowCount += 1;
+        if (!ok) a.errors += 1;
+        savePtTelemetry(st);
+      } catch (e) {}
+    };
+
+    window.recordPtFeatureUsage = (featureName) => {
+      if (!featureName) return;
+      try {
+        const st = loadPtTelemetry();
+        st.features[featureName] = (st.features[featureName] || 0) + 1;
+        savePtTelemetry(st);
+      } catch (e) {}
+    };
+
+    // Wrap global fetch once to capture exact call counts & response time (ms) across all services
+    (function installFetchLatencyProbe() {
+      if (window.__ptFetchProbeInstalled || typeof window.fetch !== 'function') return;
+      window.__ptFetchProbeInstalled = true;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = async function(input, init) {
+        const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+        const label = classifyApiEndpoint(url);
+        const t0 = performance.now();
+        try {
+          const res = await origFetch(input, init);
+          recordPtApiCallMetric(label, performance.now() - t0, res && res.ok);
+          return res;
+        } catch (err) {
+          recordPtApiCallMetric(label, performance.now() - t0, false);
+          throw err;
+        }
+      };
+    })();
+
+    // Wrap Firebase RTDB set/once writes to record Firebase call volume & round-trip latency
+    const origSyncUserNode = syncUserNodeToFirebase;
+    syncUserNodeToFirebase = function(nodeKey, value) {
+      if (!ptFirebaseDb || !window.PT_AUTH_USER || !window.PT_AUTH_USER.uid) return;
+      const t0 = performance.now();
+      try {
+        ptFirebaseDb.ref(`users/${window.PT_AUTH_USER.uid}/${nodeKey}`).set(value)
+          .then(() => recordPtApiCallMetric('Firebase RTDB Write', performance.now() - t0, true))
+          .catch(() => recordPtApiCallMetric('Firebase RTDB Write', performance.now() - t0, false));
+      } catch (e) {
+        recordPtApiCallMetric('Firebase RTDB Write', performance.now() - t0, false);
+      }
+    };
+
+    function syncAdminRoleVisibility() {
+      const btn = document.getElementById('drawerAdminShortcutBtn');
+      if (!btn) return;
+      if (isPtAdminUser()) {
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    window.resetAdminTelemetryStats = () => {
+      if (!isPtAdminUser()) return;
+      try { localStorage.removeItem(PT_TELEMETRY_KEY); } catch (e) {}
+      renderAdminDashboard();
+    };
+
+    window.renderAdminDashboard = () => {
+      if (!isPtAdminUser()) {
+        switchTab('clock');
+        return;
+      }
+      const st = loadPtTelemetry();
+      const today = getPtTodayKey();
+      const dayObj = st.daily[today] || { totalCalls: 0, hourly: {}, apis: {} };
+
+      const dateTag = document.getElementById('adminTodayDateTag');
+      if (dateTag) dateTag.textContent = today;
+
+      const apiEntries = Object.entries(dayObj.apis || {});
+      const totalCallsToday = dayObj.totalCalls || 0;
+      const totalMsAll = apiEntries.reduce((acc, [, v]) => acc + (v.totalMs || 0), 0);
+      const avgLatencyMs = totalCallsToday > 0 ? Math.round(totalMsAll / totalCallsToday) : 0;
+      const totalFeatureUses = Object.values(st.features || {}).reduce((a, b) => a + b, 0);
+
+      const kpiGrid = document.getElementById('adminKpiGrid');
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-sky-300 font-semibold">Calls Today</div>
+            <div class="text-base font-mono font-bold text-white mt-0.5">${totalCallsToday}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-emerald-300 font-semibold">Avg Response</div>
+            <div class="text-base font-mono font-bold text-emerald-300 mt-0.5">${avgLatencyMs} ms</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-amber-300 font-semibold">Feature Actions</div>
+            <div class="text-base font-mono font-bold text-amber-300 mt-0.5">${totalFeatureUses}</div>
+          </div>
+        `;
+      }
+
+      const hourlyBox = document.getElementById('adminHourlyBars');
+      if (hourlyBox) {
+        const hrs = Object.entries(dayObj.hourly || {}).sort((a, b) => a[0].localeCompare(b[0]));
+        if (!hrs.length) {
+          hourlyBox.innerHTML = `<div class="text-[11px] text-slate-400">No network or Firebase calls recorded yet today.</div>`;
+        } else {
+          const maxC = Math.max(...hrs.map(([, c]) => c), 1);
+          hourlyBox.innerHTML = hrs.map(([hr, cnt]) => {
+            const pct = Math.max(8, Math.round((cnt / maxC) * 100));
+            return `
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="font-mono text-slate-300 w-12 shrink-0">${hr}:00</span>
+                <div class="flex-1 h-2 rounded-full bg-slate-900 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-400 rounded-full" style="width:${pct}%"></div>
+                </div>
+                <span class="font-mono text-sky-200 font-bold w-8 text-right shrink-0">${cnt}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const apiTable = document.getElementById('adminApiLatencyTable');
+      if (apiTable) {
+        if (!apiEntries.length) {
+          apiTable.innerHTML = `<div class="text-[11px] text-slate-400">Waiting for API or Firebase calls...</div>`;
+        } else {
+          apiEntries.sort((a, b) => (b[1].count || 0) - (a[1].count || 0));
+          apiTable.innerHTML = apiEntries.map(([name, m]) => {
+            const avg = m.count > 0 ? Math.round(m.totalMs / m.count) : 0;
+            const speedColor = avg <= 300 ? 'text-emerald-300' : avg <= 900 ? 'text-amber-300' : 'text-rose-300';
+            return `
+              <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between gap-2 text-[11px]">
+                <div class="min-w-0">
+                  <div class="font-bold text-white truncate">${escapeHtml(name)}</div>
+                  <div class="text-[10px] text-slate-400">Max: ${m.maxMs} ms • Slow (&gt;1s): ${m.slowCount || 0}</div>
+                </div>
+                <div class="text-right font-mono shrink-0">
+                  <div class="text-white font-bold">${m.count} calls</div>
+                  <div class="text-[10px] ${speedColor}">Avg ${avg}ms • Last ${m.lastMs}ms</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const featBox = document.getElementById('adminTopFeaturesList');
+      if (featBox) {
+        const feats = Object.entries(st.features || {}).sort((a, b) => b[1] - a[1]);
+        if (!feats.length) {
+          featBox.innerHTML = `<div class="text-[11px] text-slate-400">Navigate tabs or save profiles/events to populate feature rankings.</div>`;
+        } else {
+          featBox.innerHTML = feats.slice(0, 10).map(([fname, cnt], idx) => `
+            <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-white font-semibold truncate"><span class="text-amber-300 font-mono mr-1.5">#${idx + 1}</span>${escapeHtml(fname)}</span>
+              <span class="font-mono font-bold text-amber-200 px-2 py-0.5 rounded bg-amber-500/15">${cnt}</span>
+            </div>
+          `).join('');
+        }
+      }
+    };
+
+    window.publishAdminAnnouncement = async () => {
+      if (!isPtAdminUser() || !ptFirebaseDb) return;
+      const inp = document.getElementById('adminAnnouncementInput');
+      const text = (inp?.value || '').trim();
+      if (!text) return;
+      const t0 = performance.now();
+      try {
+        await ptFirebaseDb.ref('config/announcement').set({
+          text,
+          updatedAt: Date.now(),
+          by: window.PT_AUTH_USER.email
+        });
+        recordPtApiCallMetric('Firebase RTDB Write', performance.now() - t0, true);
+        if (inp) inp.value = '';
+        alert('Announcement published to /config/announcement.');
+      } catch (e) {
+        recordPtApiCallMetric('Firebase RTDB Write', performance.now() - t0, false);
+        alert('Could not publish announcement (ensure /config/announcement write rule allows admin email): ' + (e.message || e));
+      }
+    };
+
+    window.clearAdminAnnouncement = async () => {
+      if (!isPtAdminUser() || !ptFirebaseDb) return;
+      try {
+        await ptFirebaseDb.ref('config/announcement').remove();
+        alert('Global announcement cleared.');
+      } catch (e) {
+        alert('Clear error: ' + (e.message || e));
+      }
+    };
+
+    function listenGlobalAnnouncement() {
+      if (!ptFirebaseDb) return;
+      try {
+        ptFirebaseDb.ref('config/announcement').on('value', (snap) => {
+          const val = snap.val();
+          const banner = document.getElementById('globalAnnouncementBanner');
+          const txtEl = document.getElementById('globalAnnouncementText');
+          if (!banner || !txtEl) return;
+          if (val && val.text) {
+            txtEl.textContent = val.text;
+            banner.classList.remove('hidden');
+          } else {
+            banner.classList.add('hidden');
+          }
+        }, () => {});
+      } catch (e) {}
+    }
+
+    // --- 60-SECOND LIVE BROWSER REMINDER WATCHER (BIRTHDAYS, RAHU KALAM & SUBHA) ---
+    function runLiveMinuteAlertWatcher() {
+      if (!signedInPushEnabled || !window.PT_AUTH_USER) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const now = new Date();
+      const ymd = getPtTodayKey();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      const activeCity = cities[selectedCityIndex] || cities[0];
+      const sun = calcSunTimes(now, activeCity.lat, activeCity.lon, activeCity.tz);
+      const span = (sun.ss.total - sun.sr.total + 1440) % 1440;
+      const part = span / 8;
+      const noon = sun.sr.total + span / 2;
+      const dow = now.getDay();
+
+      // 1) Personal Birthdays / Anniversaries / Events alert at 07:00 AM (420 mins)
+      if (curMin >= 420 && curMin <= 425) {
+        const peToday = getPersonalEventsForIsoDate(ymd);
+        if (peToday.length) {
+          const bKey = `pt_alert_pe_${ymd}`;
+          if (!localStorage.getItem(bKey)) {
+            localStorage.setItem(bKey, '1');
+            const names = peToday.map(e => e.title).join(', ');
+            triggerBrowserPushNotification(
+              `🎂 Personal Calendar Reminder (${ymd})`,
+              `Today's family event: ${names}`,
+              bKey
+            );
+          }
+        }
+      }
+
+      // 2) Rahu Kalam 10-minute advance warning
+      const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
+      const rahuStartMin = Math.round(sun.sr.total + (rahuSlot - 1) * part);
+      const rahuEndMin = Math.round(sun.sr.total + rahuSlot * part);
+      if (curMin >= rahuStartMin - 10 && curMin < rahuStartMin) {
+        const rKey = `pt_alert_rahu_${ymd}`;
+        if (!localStorage.getItem(rKey)) {
+          localStorage.setItem(rKey, '1');
+          triggerBrowserPushNotification(
+            `🚫 Rahu Kalam Starts in ~${rahuStartMin - curMin} mins`,
+            `${activeCity.name}: ${formatMin12(rahuStartMin)} – ${formatMin12(rahuEndMin)}`,
+            rKey
+          );
+        }
+      }
+
+      // 3) Abhijit Muhurtham start alert
+      const abhijitStartMin = Math.round(noon - 24);
+      if (curMin >= abhijitStartMin && curMin <= abhijitStartMin + 2) {
+        const aKey = `pt_alert_abhijit_${ymd}`;
+        if (!localStorage.getItem(aKey)) {
+          localStorage.setItem(aKey, '1');
+          triggerBrowserPushNotification(
+            `✨ Abhijit Muhurtham Active Now`,
+            `${activeCity.name}: ${formatMin12(noon - 24)} – ${formatMin12(noon + 24)}`,
+            aKey
+          );
+        }
+      }
+    }
+
+    syncAdminRoleVisibility();
+    listenGlobalAnnouncement();
+    if (ptFirebaseAuth) {
+      ptFirebaseAuth.onAuthStateChanged(() => {
+        syncAdminRoleVisibility();
+        if (isPtAdminUser()) renderAdminDashboard();
+      });
+    }
+    setInterval(runLiveMinuteAlertWatcher, 60000);
+    setTimeout(runLiveMinuteAlertWatcher, 4000);
