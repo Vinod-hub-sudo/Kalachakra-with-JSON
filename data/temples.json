@@ -23310,8 +23310,8 @@
     "district": "Medchal-Malkajgiri",
     "mandal": "Shamirpet",
     "village": "Aliabad / Shamirpet",
-    "lat": 17.5892,
-    "lon": 78.5714,
+    "lat": 17.6195,
+    "lon": 78.5735,
     "tier": "TIER2",
     "rating": 4.7,
     "deity": "Sri Lakshmi Venkateswara Swamy, Padmavathi & Andal",
@@ -23336,12 +23336,13 @@
         "Auto / Cab"
       ]
     },
-    "gateLat": 17.5892,
-    "gateLon": 78.5714,
+    "gateLat": 17.6195,
+    "gateLon": 78.5735,
     "geoPrecision": "curated_pin",
     "googlePlaceId": null,
     "placeId": null,
-    "teluguName": "శ్రీ రత్నాలయం వేంకటేశ్వర స్వామి (శామీర్‌పేట)"
+    "teluguName": "శ్రీ రత్నాలయం వేంకటేశ్వర స్వామి (శామీర్‌పేట)",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=17.6195,78.5735"
   },
   {
     "id": "t_hyd_ttd_jubilee_hills",
