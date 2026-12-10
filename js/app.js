@@ -1131,34 +1131,55 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
     }
 
-    // Saved Family Kundali Profiles
-    const DEFAULT_JY_PROFILES = [
-      { id: 'prof_vinod', name: 'Vinod', dob: '1995-10-15', tob: '09:30', place: '17.3850|78.4867|Hyderabad / Secunderabad' },
-      { id: 'prof_thulja', name: 'Thulja', dob: '1997-05-12', tob: '09:15', place: '17.3850|78.4867|Hyderabad / Secunderabad' },
-      { id: 'prof_rudransh', name: 'Rudransh', dob: '2025-11-15', tob: '10:30', place: '17.3850|78.4867|Hyderabad / Secunderabad' }
-    ];
+    // Per-User Saved Family Kundali Profiles (Clean empty state per user; synced with Firebase /users/{uid}/kundaliProfiles)
+    function getActiveUserScopeKey() {
+      return (window.PT_AUTH_USER && window.PT_AUTH_USER.uid) ? window.PT_AUTH_USER.uid : 'guest';
+    }
+
+    function getScopedStorageKey(base) {
+      return `${base}_${getActiveUserScopeKey()}`;
+    }
 
     function getSavedJyProfiles() {
       try {
-        const raw = localStorage.getItem('panchtattva_jy_profiles');
+        const raw = localStorage.getItem(getScopedStorageKey('panchtattva_jy_profiles_v2'));
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+          if (Array.isArray(parsed)) return parsed;
         }
       } catch (e) {}
-      return DEFAULT_JY_PROFILES;
+      return [];
+    }
+
+    function persistSavedJyProfiles(list) {
+      try { localStorage.setItem(getScopedStorageKey('panchtattva_jy_profiles_v2'), JSON.stringify(list)); } catch (e) {}
+      if (typeof syncUserNodeToFirebase === 'function') {
+        syncUserNodeToFirebase('kundaliProfiles', list);
+      }
     }
 
     function renderSavedJyProfiles() {
       const bar = document.getElementById('savedJyProfilesBar');
       if (!bar) return;
       const list = getSavedJyProfiles();
+      if (!list.length) {
+        const isSignedIn = Boolean(window.PT_AUTH_USER);
+        bar.innerHTML = `<span class="text-[10px] text-slate-400">${isSignedIn ? 'No saved profiles yet — enter details above and tap + Save Current.' : 'Sign in with Google or tap + Save Current to save private profiles.'}</span>`;
+        return;
+      }
       bar.innerHTML = list.map(p => `
-        <button type="button" onclick="loadJyProfile('${p.id}')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-amber-500/25 border border-white/15 text-[11px] text-amber-200 font-semibold">
-          👤 ${p.name}
-        </button>
+        <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-amber-500/25 border border-white/15 text-[11px] text-amber-200 font-semibold">
+          <button type="button" onclick="loadJyProfile('${p.id}')" class="truncate max-w-[120px]">👤 ${escapeHtml(p.name)}</button>
+          <button type="button" onclick="deleteJyProfile('${p.id}')" title="Delete profile" class="text-[10px] text-rose-300 hover:text-rose-200 ml-0.5">✕</button>
+        </div>
       `).join('');
     }
+
+    window.deleteJyProfile = (id) => {
+      const list = getSavedJyProfiles().filter(x => x.id !== id);
+      persistSavedJyProfiles(list);
+      renderSavedJyProfiles();
+    };
 
     window.loadJyProfile = (id) => {
       const p = getSavedJyProfiles().find(x => x.id === id);
@@ -1182,7 +1203,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const entry = { id: idx >= 0 ? list[idx].id : 'prof_' + Date.now(), name, dob, tob, place };
       if (idx >= 0) list[idx] = entry;
       else list.push(entry);
-      try { localStorage.setItem('panchtattva_jy_profiles', JSON.stringify(list)); } catch (e) {}
+      persistSavedJyProfiles(list);
       renderSavedJyProfiles();
     };
 
@@ -1451,25 +1472,35 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       `;
     }
 
-    // Multi-Temple Yatra Route Planner
+    // Multi-Temple Yatra Route Planner (Scoped per signed-in user)
     let yatraStopIds = [];
-    try {
-      const savedY = JSON.parse(localStorage.getItem('panchtattva_yatra_ids') || '[]');
-      if (Array.isArray(savedY)) yatraStopIds = savedY;
-    } catch (e) {}
+    function loadScopedYatraStops() {
+      try {
+        const savedY = JSON.parse(localStorage.getItem(getScopedStorageKey('panchtattva_yatra_ids_v2')) || '[]');
+        yatraStopIds = Array.isArray(savedY) ? savedY : [];
+      } catch (e) { yatraStopIds = []; }
+    }
+    loadScopedYatraStops();
+
+    function persistScopedYatraStops() {
+      try { localStorage.setItem(getScopedStorageKey('panchtattva_yatra_ids_v2'), JSON.stringify(yatraStopIds)); } catch (e) {}
+      if (typeof syncUserNodeToFirebase === 'function') {
+        syncUserNodeToFirebase('yatraStops', yatraStopIds);
+      }
+    }
 
     window.toggleYatraStop = (templeId) => {
       const idx = yatraStopIds.indexOf(templeId);
       if (idx >= 0) yatraStopIds.splice(idx, 1);
       else if (yatraStopIds.length < 6) yatraStopIds.push(templeId);
-      try { localStorage.setItem('panchtattva_yatra_ids', JSON.stringify(yatraStopIds)); } catch (e) {}
+      persistScopedYatraStops();
       renderYatraPlanner();
       renderTemples();
     };
 
     window.clearYatraStops = () => {
       yatraStopIds = [];
-      try { localStorage.setItem('panchtattva_yatra_ids', '[]'); } catch (e) {}
+      persistScopedYatraStops();
       renderYatraPlanner();
       renderTemples();
     };
@@ -3467,17 +3498,60 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    const LIVE_OSRM_ROAD_KM_CACHE = {};
+    const _osrmInFlightKeys = new Set();
+
+    function getOsrmOriginKey(lat, lon) {
+      return `${Number(lat).toFixed(4)},${Number(lon).toFixed(4)}`;
+    }
+
     function estimateTempleRoadKm(lat1, lon1, t) {
       const tLat = Number(t?.gateLat ?? t?.lat);
       const tLon = Number(t?.gateLon ?? t?.lon);
       if (Number.isNaN(lat1) || Number.isNaN(lon1) || Number.isNaN(tLat) || Number.isNaN(tLon)) return 1;
+      const oKey = getOsrmOriginKey(lat1, lon1);
+      if (t?.id && LIVE_OSRM_ROAD_KM_CACHE[oKey] && typeof LIVE_OSRM_ROAD_KM_CACHE[oKey][t.id] === 'number') {
+        return LIVE_OSRM_ROAD_KM_CACHE[oKey][t.id];
+      }
       const straightKm = haversineKm(lat1, lon1, tLat, tLon);
       if (straightKm < 0.8) return 1;
       const isHill = /tirumala|srisailam|ahobilam|yadadri|simhachalam|sabarimala|kedarnath|badrinath|palani|tiruttani/i.test(`${t?.name || ''} ${t?.lastMile || ''}`);
-      // Realistic road factor: ~1.12x for city/highway, ~1.25x for ghat/hill roads (applied ONCE)
-      const factor = isHill ? 1.25 : 1.12;
-      return Math.max(1, Math.round(straightKm * factor));
+      const factor = isHill ? 1.28 : 1.22;
+      return Math.max(1, Math.round(straightKm * factor * 10) / 10);
     }
+
+    window.syncRealTimeRoadDistances = async (lat1, lon1, candidateTemples) => {
+      if (!Number.isFinite(Number(lat1)) || !Number.isFinite(Number(lon1)) || !Array.isArray(candidateTemples) || !candidateTemples.length) return;
+      const oKey = getOsrmOriginKey(lat1, lon1);
+      if (LIVE_OSRM_ROAD_KM_CACHE[oKey] || _osrmInFlightKeys.has(oKey)) return;
+      _osrmInFlightKeys.add(oKey);
+      try {
+        const batch = candidateTemples.slice(0, 60);
+        const coords = [`${Number(lon1).toFixed(6)},${Number(lat1).toFixed(6)}`]
+          .concat(batch.map(t => `${Number(t.gateLon ?? t.lon).toFixed(6)},${Number(t.gateLat ?? t.lat).toFixed(6)}`));
+        const url = `https://router.project-osrm.org/table/v1/driving/${coords.join(';')}?sources=0&annotations=distance`;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const row = data?.distances?.[0];
+        if (!Array.isArray(row) || row.length < 2) return;
+        const map = {};
+        batch.forEach((t, idx) => {
+          const meters = row[idx + 1];
+          if (typeof meters === 'number' && Number.isFinite(meters) && meters > 0) {
+            map[t.id] = Math.max(0.5, Math.round((meters / 1000) * 10) / 10);
+          }
+        });
+        if (Object.keys(map).length > 0) {
+          LIVE_OSRM_ROAD_KM_CACHE[oKey] = map;
+          if (typeof renderTemples === 'function') renderTemples();
+          if (typeof renderYatraPlanner === 'function') renderYatraPlanner();
+        }
+      } catch (e) {
+      } finally {
+        _osrmInFlightKeys.delete(oKey);
+      }
+    };
 
     function detectNearestHubCode(lat, lon) {
       const hubs = [
@@ -6048,6 +6122,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         return matchTier && matchState && matchDist && matchMand && matchTerm && matchText;
       }).map(t => { const roadKm = estimateTempleRoadKm(userOrigin.lat, userOrigin.lon, t); return { ...t, distKm: roadKm }; })
         .sort((a, b) => a.distKm - b.distKm);
+      if (typeof syncRealTimeRoadDistances === 'function' && filtered.length) {
+        syncRealTimeRoadDistances(userOrigin.lat, userOrigin.lon, filtered);
+      }
 
       document.getElementById('filteredCountText').textContent = `Showing ${filtered.length} of ${BASE_TEMPLES.length} temples (sorted nearest first)`;
       if (!filtered.length) {
@@ -6835,6 +6912,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               </div>
             `;
           })()}
+          ${typeof buildPersonalEventsForDateHtml === 'function' ? buildPersonalEventsForDateHtml(iso) : ''}
           ${buildFestivalStoryHtml(festsOnDate, iso, p)}
         </div>
       `;
@@ -6877,7 +6955,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const hasTithi = (idx) => dayTithis.has(idx);
         const dayFests = getFestivalsForDate(iso);
         const fest = dayFests[0] || null;
-        const dot = fest ? (fest.category === 'national' ? '🇮🇳' : '🎉') : hasTithi(14) ? '🌕' : hasTithi(29) ? '🌑' : (hasTithi(10) || hasTithi(25)) ? '🪔' : '';
+        const dayPersonal = typeof getPersonalEventsForIsoDate === 'function' ? getPersonalEventsForIsoDate(iso) : [];
+        const pEvt = dayPersonal[0] || null;
+        const pIcon = pEvt ? (pEvt.category === 'birthday' ? '🎂' : pEvt.category === 'anniversary' ? '💍' : pEvt.category === 'vratam' ? '🪔' : '📌') : '';
+        const dot = pIcon ? pIcon : fest ? (fest.category === 'national' ? '🇮🇳' : '🎉') : hasTithi(14) ? '🌕' : hasTithi(29) ? '🌑' : (hasTithi(10) || hasTithi(25)) ? '🪔' : '';
         const isMatchVrat = activeCalVratFilter === 'ALL'
           || (activeCalVratFilter === 'FEST' && Boolean(fest))
           || (activeCalVratFilter === 'EKADASHI' && (hasTithi(10) || hasTithi(25)))
@@ -8802,3 +8883,300 @@ setAppLanguage(currentLang);
         renderAll();
       } catch (e) {}
     }, 120);
+
+
+    // =========================================================================
+    // FIREBASE GOOGLE SIGN-IN & PER-USER PRIVATE REALTIME DATABASE SYNC
+    // =========================================================================
+    const PT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAldpQyXqYC86z8fDvnaX-Jv-al-IvlIeo",
+      authDomain: "panchtattva1510.firebaseapp.com",
+      databaseURL: "https://panchtattva1510-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "panchtattva1510",
+      storageBucket: "panchtattva1510.firebasestorage.app",
+      messagingSenderId: "477727380017",
+      appId: "1:477727380017:web:b0747210b3f55e0d2cfb10",
+      measurementId: "G-7D5PN1G3RT"
+    };
+
+    window.PT_AUTH_USER = null;
+    let ptFirebaseApp = null;
+    let ptFirebaseAuth = null;
+    let ptFirebaseDb = null;
+    let ptUserDbRef = null;
+
+    function getSavedPersonalEvents() {
+      try {
+        const raw = localStorage.getItem(getScopedStorageKey('panchtattva_personal_events_v1'));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function persistPersonalEvents(list) {
+      try { localStorage.setItem(getScopedStorageKey('panchtattva_personal_events_v1'), JSON.stringify(list)); } catch (e) {}
+      syncUserNodeToFirebase('events', list);
+    }
+
+    function syncUserNodeToFirebase(nodeKey, value) {
+      if (!ptFirebaseDb || !window.PT_AUTH_USER || !window.PT_AUTH_USER.uid) return;
+      try {
+        ptFirebaseDb.ref(`users/${window.PT_AUTH_USER.uid}/${nodeKey}`).set(value);
+      } catch (e) {
+        console.warn('Firebase write warning:', e);
+      }
+    }
+
+    function updateAuthUiState(user) {
+      const hdrBtn = document.getElementById('headerAuthBtn');
+      const hdrLbl = document.getElementById('headerAuthLabel');
+      const dTitle = document.getElementById('drawerUserTitle');
+      const dSub = document.getElementById('drawerUserSub');
+      const dPill = document.getElementById('drawerSyncPill');
+      const dBtnTxt = document.getElementById('drawerGoogleAuthBtnTxt');
+      const peBadge = document.getElementById('personalEventsSyncBadge');
+
+      if (user) {
+        const firstName = (user.displayName || user.email || 'User').split(' ')[0];
+        if (hdrLbl) hdrLbl.textContent = firstName;
+        if (hdrBtn) {
+          hdrBtn.title = `Signed in as ${user.email || firstName} (Tap to Sign Out)`;
+          hdrBtn.className = 'px-1.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-none shrink-0 flex items-center gap-1';
+        }
+        if (dTitle) dTitle.textContent = user.displayName || firstName;
+        if (dSub) dSub.textContent = user.email || 'Synced with Firebase Cloud';
+        if (dPill) {
+          dPill.textContent = 'CLOUD SYNC';
+          dPill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300 font-bold shrink-0';
+        }
+        if (dBtnTxt) dBtnTxt.textContent = 'Sign Out';
+        if (peBadge) {
+          peBadge.textContent = '☁️ Cloud Synced';
+          peBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
+        }
+      } else {
+        if (hdrLbl) hdrLbl.textContent = 'Sign In';
+        if (hdrBtn) {
+          hdrBtn.title = 'Sign in with Google';
+          hdrBtn.className = 'px-1.5 py-1 rounded-lg bg-slate-900 border border-emerald-400/40 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-none shrink-0 flex items-center gap-1';
+        }
+        if (dTitle) dTitle.textContent = 'Guest Mode (Local Only)';
+        if (dSub) dSub.textContent = 'Sign in with Google to sync your private Kundali & Events';
+        if (dPill) {
+          dPill.textContent = 'LOCAL';
+          dPill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300 shrink-0';
+        }
+        if (dBtnTxt) dBtnTxt.textContent = 'Sign in with Google';
+        if (peBadge) {
+          peBadge.textContent = 'Local Only';
+          peBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-300';
+        }
+      }
+    }
+
+    function detachUserDbListener() {
+      if (ptUserDbRef) {
+        try { ptUserDbRef.off(); } catch (e) {}
+        ptUserDbRef = null;
+      }
+    }
+
+    function attachUserDbListener(uid) {
+      detachUserDbListener();
+      if (!ptFirebaseDb || !uid) return;
+      ptUserDbRef = ptFirebaseDb.ref(`users/${uid}`);
+      ptUserDbRef.on('value', (snapshot) => {
+        const val = snapshot.val() || {};
+        const profiles = Array.isArray(val.kundaliProfiles) ? val.kundaliProfiles : (val.kundaliProfiles ? Object.values(val.kundaliProfiles) : []);
+        const events = Array.isArray(val.events) ? val.events : (val.events ? Object.values(val.events) : []);
+        const yatra = Array.isArray(val.yatraStops) ? val.yatraStops : (val.yatraStops ? Object.values(val.yatraStops) : []);
+
+        try {
+          localStorage.setItem(`panchtattva_jy_profiles_v2_${uid}`, JSON.stringify(profiles));
+          localStorage.setItem(`panchtattva_personal_events_v1_${uid}`, JSON.stringify(events));
+          localStorage.setItem(`panchtattva_yatra_ids_v2_${uid}`, JSON.stringify(yatra));
+        } catch (e) {}
+
+        yatraStopIds = yatra;
+        renderSavedJyProfiles();
+        renderPersonalEventsList();
+        renderYatraPlanner();
+        renderCalendar();
+        renderSelectedDateInspector();
+        if (typeof renderTemples === 'function') renderTemples();
+      }, (err) => {
+        console.warn('Firebase read warning:', err);
+      });
+    }
+
+    window.handleHeaderAuthClick = async () => {
+      if (!ptFirebaseAuth) {
+        alert('Firebase SDK is still initializing. Please try again in a moment.');
+        return;
+      }
+      if (window.PT_AUTH_USER) {
+        const ok = confirm(`Signed in as ${window.PT_AUTH_USER.displayName || window.PT_AUTH_USER.email}. Do you want to sign out?`);
+        if (!ok) return;
+        try {
+          await ptFirebaseAuth.signOut();
+        } catch (e) {
+          alert('Sign out error: ' + (e.message || e));
+        }
+        return;
+      }
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await ptFirebaseAuth.signInWithPopup(provider);
+      } catch (e) {
+        if (e && e.code === 'auth/popup-blocked') {
+          try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            await ptFirebaseAuth.signInWithRedirect(provider);
+          } catch (reErr) {
+            alert('Google Sign-In failed: ' + (reErr.message || reErr));
+          }
+        } else if (e && e.code !== 'auth/popup-closed-by-user') {
+          alert('Google Sign-In error: ' + (e.message || e));
+        }
+      }
+    };
+
+    function getPersonalEventsForIsoDate(isoStr) {
+      if (!isoStr) return [];
+      const mmdd = isoStr.slice(5, 10);
+      const list = getSavedPersonalEvents();
+      return list.filter(ev => {
+        if (!ev || !ev.date) return false;
+        if (ev.category === 'birthday' || ev.category === 'anniversary') {
+          return ev.date.slice(5, 10) === mmdd;
+        }
+        return ev.date === isoStr;
+      });
+    }
+
+    function buildPersonalEventsForDateHtml(isoStr) {
+      const items = getPersonalEventsForIsoDate(isoStr);
+      if (!items.length) return '';
+      return `
+        <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/40 space-y-1.5 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🎂 PERSONAL BIRTHDAYS &amp; EVENTS ON THIS DATE</div>
+          ${items.map(ev => {
+            const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
+            const birthP = getPanchangam(new Date(ev.date + 'T08:30:00'), 'Asia/Kolkata');
+            const yrDiff = parseInt(isoStr.slice(0, 4), 10) - parseInt(ev.date.slice(0, 4), 10);
+            const milestoneTag = (ev.category === 'birthday' && yrDiff > 0) ? ` • Turning ${yrDiff}` : (ev.category === 'anniversary' && yrDiff > 0) ? ` • ${yrDiff} yrs` : '';
+            return `
+              <div class="p-2 rounded-lg bg-black/30 border border-white/10">
+                <div class="font-bold text-white">${icon} ${escapeHtml(ev.title)}${milestoneTag}</div>
+                <div class="text-[10px] text-amber-200 mt-0.5">Janma Nakshatra: ${birthP.nakshatra} • ${birthP.teluguMonth} ${birthP.paksha.split(' ')[0]} ${birthP.tithi}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.addPersonalUserEvent = () => {
+      const titleEl = document.getElementById('peTitleInput');
+      const dateEl = document.getElementById('peDateInput');
+      const catEl = document.getElementById('peCategoryInput');
+      const title = (titleEl?.value || '').trim();
+      const date = (dateEl?.value || '').trim();
+      const category = catEl?.value || 'birthday';
+      if (!title || !date) {
+        alert('Please enter a name/event title and select a date.');
+        return;
+      }
+      const list = getSavedPersonalEvents();
+      list.push({
+        id: 'pev_' + Date.now(),
+        title,
+        date,
+        category
+      });
+      list.sort((a, b) => a.date.slice(5, 10).localeCompare(b.date.slice(5, 10)));
+      persistPersonalEvents(list);
+      if (titleEl) titleEl.value = '';
+      renderPersonalEventsList();
+      renderCalendar();
+      renderSelectedDateInspector();
+    };
+
+    window.deletePersonalUserEvent = (id) => {
+      const list = getSavedPersonalEvents().filter(x => x.id !== id);
+      persistPersonalEvents(list);
+      renderPersonalEventsList();
+      renderCalendar();
+      renderSelectedDateInspector();
+    };
+
+    window.usePersonalEventForKundali = (id) => {
+      const ev = getSavedPersonalEvents().find(x => x.id === id);
+      if (!ev) return;
+      if (document.getElementById('jyName')) document.getElementById('jyName').value = ev.title;
+      if (document.getElementById('jyDob')) document.getElementById('jyDob').value = ev.date;
+      switchTab('jyothishyam');
+      if (typeof renderJathakam === 'function') renderJathakam();
+    };
+
+    function renderPersonalEventsList() {
+      const box = document.getElementById('personalEventsList');
+      if (!box) return;
+      const list = getSavedPersonalEvents();
+      if (!list.length) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-white/5 text-[11px] text-slate-400 text-center">No birthdays or personal events saved yet. Add your family birthdays above—they appear on the calendar with Janma Nakshatra &amp; Tithi automatically.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(ev => {
+        const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
+        const birthP = getPanchangam(new Date(ev.date + 'T08:30:00'), 'Asia/Kolkata');
+        const thisYrIso = `${calViewYear}-${ev.date.slice(5, 10)}`;
+        return `
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-xs">
+            <button type="button" onclick="jumpToFestivalDate('${thisYrIso}')" class="text-left min-w-0 flex-1">
+              <div class="font-bold text-white truncate">${icon} ${escapeHtml(ev.title)} <span class="text-[10px] font-mono text-amber-300 ml-1">(${ev.date})</span></div>
+              <div class="text-[10px] text-slate-300 truncate">${birthP.nakshatra} • ${birthP.teluguMonth} ${birthP.tithi}</div>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              ${ev.category === 'birthday' ? `<button type="button" onclick="usePersonalEventForKundali('${ev.id}')" title="Open Kundali" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-[10px] font-bold">🔮</button>` : ''}
+              <button type="button" onclick="deletePersonalUserEvent('${ev.id}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    (function initPanchTattvaFirebase() {
+      try {
+        if (typeof firebase !== 'undefined') {
+          ptFirebaseApp = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(PT_FIREBASE_CONFIG);
+          ptFirebaseAuth = firebase.auth();
+          ptFirebaseDb = firebase.database();
+
+          ptFirebaseAuth.onAuthStateChanged((user) => {
+            window.PT_AUTH_USER = user || null;
+            updateAuthUiState(user);
+            if (user && user.uid) {
+              attachUserDbListener(user.uid);
+            } else {
+              detachUserDbListener();
+              loadScopedYatraStops();
+              renderSavedJyProfiles();
+              renderPersonalEventsList();
+              renderYatraPlanner();
+              renderCalendar();
+              renderSelectedDateInspector();
+              if (typeof renderTemples === 'function') renderTemples();
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('Firebase init warning:', err);
+      }
+      renderSavedJyProfiles();
+      renderPersonalEventsList();
+    })();
