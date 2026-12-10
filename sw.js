@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-menu-events-push-v7';
+const CACHE_NAME = 'panchtattva-v80-admin-watcher-v8';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
