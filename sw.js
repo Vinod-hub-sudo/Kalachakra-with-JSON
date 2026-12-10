@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-clean-verified-v4';
+const CACHE_NAME = 'panchtattva-v80-firebase-auth-v6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
