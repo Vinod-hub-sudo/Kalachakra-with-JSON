@@ -175,34 +175,6 @@
         <button id="drawer-lbl-jyothishyam" type="button" onclick="openDrawerFeature('jyothishyam')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🔮 Janma Kundali &amp; Dasha</button>
       </div>
 
-      <div class="space-y-1.5">
-        <div id="drawer-sec-access" class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-1">Accessibility &amp; Alerts</div>
-        <button id="elderModeBtn" type="button" onclick="toggleElderMode()" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium flex items-center justify-between">
-          <span id="drawer-lbl-elder">👓 Elder Mode (Large Text)</span>
-          <span id="elderModeBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">OFF</span>
-        </button>
-        <button id="pushAlertsBtn" type="button" onclick="toggleSignedInPushAlerts()" class="w-full text-left px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 text-xs font-medium flex items-center justify-between">
-          <span id="drawer-lbl-push">📲 Panchangam &amp; Festival Push Alerts</span>
-          <span id="pushAlertsBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">OFF</span>
-        </button>
-        <button type="button" onclick="sendTestPushNotificationNow()" class="w-full text-left px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-amber-200 text-[11px] font-medium flex items-center justify-between">
-          <span>🔔 Send Panchangam / Timing Alert Now</span>
-          <span class="text-[10px] font-mono text-amber-300">NOTIFY</span>
-        </button>
-        <button id="festivalDigestBtn" type="button" onclick="toggleFestivalDigestOptIn()" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium flex items-center justify-between">
-          <span id="drawer-lbl-digest">🔔 6:30 AM Festival Digest</span>
-          <span id="festivalDigestBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">OFF</span>
-        </button>
-        <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-          <button id="themeToggleBtn" type="button" onclick="toggleAppTheme()" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-amber-200 text-xs font-semibold text-center">☀️ Theme</button>
-          <button id="fontScaleBtn" type="button" onclick="toggleTeluguFontScale()" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-amber-200 text-xs font-semibold text-center">A+ Font</button>
-        </div>
-        <button id="localPlacesKeyBtn" type="button" onclick="promptSetLocalPlacesKey()" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium flex items-center justify-between">
-          <span id="drawer-lbl-places">🔑 Local Google Places Key</span>
-          <span id="localPlacesKeyBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">NONE</span>
-        </button>
-      </div>
-
       <div class="space-y-1.5 pt-1">
         <button type="button" onclick="openDrawerFeature('settings')" class="w-full text-left px-3 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 text-xs font-bold flex items-center justify-between">
           <span id="drawer-lbl-settings">⚙️ App Settings &amp; Preferences</span>
@@ -215,9 +187,14 @@
       </div>
     </div>
 
-    <div class="p-3.5 pt-2.5 border-t border-white/15 bg-[#080c1c] shrink-0 space-y-0.5 text-[10px]">
-      <div id="drawer-footer-hint" class="text-slate-400">Tap <strong class="text-amber-300">☰</strong> anytime for Mantras &amp; extra tools.</div>
-      <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
+    <div class="p-3.5 pt-2.5 border-t border-white/15 bg-[#080c1c] shrink-0 space-y-2 text-[10px]">
+      <button id="drawerBottomSignOutBtn" type="button" onclick="handleHeaderAuthClick()" class="hidden w-full py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-xs flex items-center justify-center gap-1.5">
+        <span>🚪</span><span>Sign Out</span>
+      </button>
+      <div class="flex items-center justify-between gap-2">
+        <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1</span>
+      </div>
     </div>
   </aside>
 
