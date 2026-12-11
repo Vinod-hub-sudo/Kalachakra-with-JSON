@@ -610,7 +610,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('drawer-lbl-clock', isTe ? '🌐 ప్రపంచ గడియారం & సూర్యచంద్ర గమనం' : '🌐 World Clock & Sun/Moon Arc');
       setTxt('drawer-lbl-panchangam', isTe ? '🪔 నేటి పంచాంగం & రాహు కాలం' : "🪔 Today's Panchangam & Rahu Kalam");
       setTxt('drawer-lbl-temples', isTe ? '🛕 పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక' : '🛕 Sacred Temples & Yatra Planner');
-      setTxt('drawer-lbl-festivals', isTe ? '📅 పండుగలు, వ్రతాలు & చంద్ర దశ' : '📅 50-Year Festivals & Moon Phase');
+      setTxt('drawer-lbl-festivals', isTe ? '🗓️ పండుగలు, వ్రతాలు & చంద్ర దశ' : '🗓️ 50-Year Festivals & Moon Phase');
       setTxt('drawer-lbl-jyothishyam', isTe ? '🔮 జన్మ కుండలి & మహాదశ' : '🔮 Janma Kundali & Dasha');
       if (typeof updateFontScaleButtonLabel === 'function') updateFontScaleButtonLabel();
       const homeCitySel = document.getElementById('homeIndiaCitySelect');
@@ -642,7 +642,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (drFootNew) drFootNew.innerHTML = isTe
         ? 'మంత్రాలు & ఇతర సాధనాల కోసం ఎప్పుడైనా <strong class="text-amber-300">☰</strong> తట్టండి.'
         : 'Tap <strong class="text-amber-300">☰</strong> anytime for Mantras &amp; extra tools.';
-      setTxt('drawer-copyright', isTe ? '© పంచతత్వ • రూపకల్పన: వినోద్' : '© PanchTattva • Created by Vinod');
+      setTxt('drawer-copyright', isTe ? '© పంచతత్వ • వినోద్' : '© PanchTattva • By Vinod');
       setTxt('panchangTitle', d.panchangTitle);
       setTxt('lblKalaVibhagam', d.kalaVibhagam);
       setTxt('lblTarabalam', d.tarabalam);
@@ -698,7 +698,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'about', 'admin', 'mantras'];
+    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras'];
     window.switchTab = (tabId, skipScroll = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
@@ -730,6 +730,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (tabId === 'events') {
         if (typeof renderPersonalCalendar === 'function') renderPersonalCalendar();
         if (typeof renderPersonalEventsList === 'function') renderPersonalEventsList();
+      }
+      if (tabId === 'settings') {
+        if (typeof syncSettingsUi === 'function') syncSettingsUi();
       }
       if (tabId === 'admin') {
         if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
@@ -2717,7 +2720,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return `${timeStr} (${partPhrase})`;
     }
 
+    const __ptPanchMemo = new Map();
     function getPanchangam(dateObj, tz = 'Asia/Kolkata') {
+      const minuteBucket = Math.floor(dateObj.getTime() / 60000);
+      const memoKey = `${minuteBucket}|${tz}|${currentAyanamshaMode}|${currentSampradayaMode}|${currentMasamMode}|${currentLang}`;
+      if (__ptPanchMemo.has(memoKey)) return __ptPanchMemo.get(memoKey);
       const targetUTC = dateObj.getTime();
       const jd = getJulianDay(dateObj);
       const ayan = getSuryaSiddhantaAyanamsha(jd);
@@ -2785,7 +2792,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const remKaranaDeg = (karanaHalfIdx + 1) * 6.0 - elongation;
       const karanaEndStr = formatTransitionTime(targetUTC, remKaranaDeg / relRate, tz);
 
-      const baseAmantaIdx = ((tithiIdx < 15 ? (sunRashiIdx + 1) : sunRashiIdx) % 12 + 12) % 12;
+      // True Amanta lunar month rule: named after the solar Rashi (0=Mesha..11=Meena)
+      // in which the closing Amavasya of that lunar month occurs (with 2-step Newton refinement).
+      let jdClosingAma = jd + ((360.0 - elongation) / 12.19075);
+      for (let k = 0; k < 2; k++) {
+        const sAma = getSuryaSiddhantaSunLon(jdClosingAma);
+        const mAma = getSuryaSiddhantaMoonLon(jdClosingAma);
+        const diffAma = (((mAma - sAma + 180.0) % 360.0 + 360.0) % 360.0) - 180.0;
+        jdClosingAma -= diffAma / 12.19075;
+      }
+      const sunRashiAtClosingAma = Math.floor(getSuryaSiddhantaSunLon(jdClosingAma) / 30.0);
+      const baseAmantaIdx = ((sunRashiAtClosingAma % 12) + 12) % 12;
       const amantaMonthIdx = currentMasamMode === 'purnimanta'
         ? ((tithiIdx >= 15 ? (baseAmantaIdx + 1) : baseAmantaIdx) % 12 + 12) % 12
         : baseAmantaIdx;
@@ -2807,7 +2824,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ? (isTe ? 'శుక్ల పక్షం' : isHi ? 'शुक्ल पक्ष' : 'Shukla Paksha')
         : (isTe ? 'బహుళ పక్షం' : isHi ? 'कृष्ण पक्ष' : 'Krishna Paksha');
 
-      return {
+      const __pOut = {
         tithiIdx, tithi: tArr[tithiIdx], nextTithi: tArr[nextTithiIdx], tithiEndStr: tithiEndStr + sampradayaNote,
         paksha,
         nakIdx, nakshatra: `${nArr[nakIdx]} (${isTe ? 'పాదం' : 'Pada'} ${pada})`, nextNak: nArr[nextNakIdx], nakEndStr,
@@ -2818,6 +2835,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         moonDeg: moonSid.toFixed(2), sunDeg: sunSid.toFixed(2),
         teluguMonth: mArr[amantaMonthIdx], ayana
       };
+      if (__ptPanchMemo.size > 400) __ptPanchMemo.clear();
+      __ptPanchMemo.set(memoKey, __pOut);
+      return __pOut;
     }
 
         function calcAmruthaGadiyalu(dateObj, srMin, ssMin) {
@@ -6549,7 +6569,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <label for="modalTrainDateInput" class="text-[11px] font-bold text-amber-200">📅 Journey Date:</label>
+                <label for="modalTrainDateInput" class="text-[11px] font-bold text-amber-200">🗓️ Journey Date:</label>
                 <input id="modalTrainDateInput" type="date" value="${ctCtx.dateIso}" onchange="onModalTrainDateChange(this.value, '${t.id}')" class="bg-slate-950 border border-amber-400/40 rounded-lg px-2 py-1 text-[11px] text-amber-200 font-mono" />
               </div>
               <a id="confirmTktGoBtn" href="${ctCtx.url}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-xs shadow">
@@ -6568,7 +6588,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex gap-1 overflow-x-auto no-scrollbar">${winChips}</div>
                 <button type="button" onclick="window._panchtattvaShowAllTrainDays = !window._panchtattvaShowAllTrainDays; openTempleModal('${t.id}', 'trains');" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-mono text-amber-200">
-                  ${showAllDays ? '📅 Filter By Date (' + curDayLabel.split(',')[0] + ')' : '📆 Show All Days (' + allDayTrains.length + ')'}
+                  ${showAllDays ? '🗓️ Filter By Date (' + curDayLabel.split(',')[0] + ')' : '📆 Show All Days (' + allDayTrains.length + ')'}
                 </button>
               </div>
             </div>
@@ -6923,7 +6943,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         <div class="glass gold-border rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-white/10 pb-2">
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">📅 SELECTED DATE PANCHANGAM (${city.name})</span>
+              <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">🗓️ SELECTED DATE PANCHANGAM (${city.name})</span>
               <h3 class="text-sm font-bold text-white">${dtInfo.full}</h3>
               <p class="text-[11px] text-amber-200">${p.ayana} • ${p.teluguMonth} • ${p.paksha}</p>
             </div>
@@ -7346,7 +7366,7 @@ setAppLanguage(currentLang);
           renderAll();
         }
       }
-    }, 5000);
+    }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchCityTemperatures(); });
 
 // =========================================================================
@@ -9402,7 +9422,7 @@ setAppLanguage(currentLang);
               data: { tab: targetTab },
               actions: [
                 { action: 'open_panchangam', title: '🪔 Panchangam' },
-                { action: 'open_festivals', title: '📅 Festivals' }
+                { action: 'open_festivals', title: '🗓️ Festivals' }
               ]
             };
             if (bannerImage) opts.image = bannerImage;
@@ -9537,6 +9557,53 @@ setAppLanguage(currentLang);
       renderPersonalCalendar();
     };
 
+    function computeEventCountdownAndAge(ev, refIso = null) {
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      const [by, bm, bd] = (ev.date || '').split('-').map(Number);
+      if (!by || !bm || !bd) return { daysText: '', ageText: '', turningText: '' };
+
+      const isAnnual = (ev.category === 'birthday' || ev.category === 'anniversary');
+      let targetDate;
+      if (isAnnual) {
+        targetDate = new Date(todayMid.getFullYear(), bm - 1, bd, 12, 0, 0);
+        if (targetDate.getTime() < todayMid.getTime()) {
+          targetDate = new Date(todayMid.getFullYear() + 1, bm - 1, bd, 12, 0, 0);
+        }
+      } else {
+        targetDate = new Date(by, bm - 1, bd, 12, 0, 0);
+      }
+
+      const diffDays = Math.round((targetDate.getTime() - todayMid.getTime()) / 86400000);
+      let daysText = '';
+      if (diffDays === 0) daysText = '🎉 Today!';
+      else if (diffDays === 1) daysText = '⏳ Tomorrow (in 1 day)';
+      else if (diffDays > 1) daysText = `⏳ In ${diffDays} days`;
+      else daysText = `📅 ${Math.abs(diffDays)} days ago`;
+
+      let ageText = '';
+      let turningText = '';
+      if (ev.category === 'birthday' || ev.category === 'anniversary') {
+        const birthDate = new Date(by, bm - 1, bd, 12, 0, 0);
+        if (todayMid.getTime() >= birthDate.getTime()) {
+          let yrs = todayMid.getFullYear() - by;
+          let mos = todayMid.getMonth() - (bm - 1);
+          if (todayMid.getDate() < bd) mos -= 1;
+          if (mos < 0) { yrs -= 1; mos += 12; }
+          if (ev.category === 'birthday') {
+            ageText = yrs > 0 ? `Age: ${yrs} yr${yrs === 1 ? '' : 's'}${mos > 0 ? `, ${mos} mo` : ''}` : `Age: ${mos} mo`;
+            const nextAge = targetDate.getFullYear() - by;
+            if (nextAge > 0) turningText = `Turning ${nextAge}`;
+          } else {
+            ageText = `${yrs} yr${yrs === 1 ? '' : 's'} completed`;
+            const nextYr = targetDate.getFullYear() - by;
+            if (nextYr > 0) turningText = `${nextYr}th Anniversary`;
+          }
+        }
+      }
+      return { daysText, ageText, turningText };
+    }
+
     function renderPersonalCalDayDetail(isoStr) {
       const detailBox = document.getElementById('personalCalDayDetail');
       if (!detailBox) return;
@@ -9548,12 +9615,18 @@ setAppLanguage(currentLang);
       }
       detailBox.innerHTML = `
         <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 space-y-1.5">
-          <div class="text-[10px] font-mono text-emerald-300 font-bold">📅 ${isoStr} • ${p.nakshatra} • ${p.tithi}</div>
+          <div class="text-[10px] font-mono text-emerald-300 font-bold">🗓️ ${isoStr} • ${p.nakshatra} • ${p.tithi}</div>
           ${items.map(ev => {
             const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
-            const yrDiff = parseInt(isoStr.slice(0, 4), 10) - parseInt(ev.date.slice(0, 4), 10);
-            const milestoneTag = (ev.category === 'birthday' && yrDiff > 0) ? ` • Turning ${yrDiff}` : (ev.category === 'anniversary' && yrDiff > 0) ? ` • ${yrDiff} yrs` : '';
-            return `<div class="font-bold text-white">${icon} ${escapeHtml(ev.title)}${milestoneTag}</div>`;
+            const stats = computeEventCountdownAndAge(ev, isoStr);
+            const timeBadge = ev.time ? ` • 🕒 ${ev.time}` : '';
+            const metaLine = [stats.daysText, stats.ageText, stats.turningText].filter(Boolean).join(' • ');
+            return `
+              <div class="space-y-0.5">
+                <div class="font-bold text-white">${icon} ${escapeHtml(ev.title)}${timeBadge}</div>
+                ${metaLine ? `<div class="text-[10px] font-mono text-amber-200">${metaLine}</div>` : ''}
+              </div>
+            `;
           }).join('')}
         </div>
       `;
@@ -9599,33 +9672,82 @@ setAppLanguage(currentLang);
       renderPersonalCalDayDetail(pcalSelectedIso);
     }
 
-    window.addPersonalUserEvent = () => {
+    window.editPersonalUserEvent = (id) => {
+      const ev = getSavedPersonalEvents().find(x => x.id === id);
+      if (!ev) return;
+      const editIdEl = document.getElementById('peEditIdInput');
       const titleEl = document.getElementById('peTitleInput');
       const dateEl = document.getElementById('peDateInput');
+      const timeEl = document.getElementById('peTimeInput');
       const catEl = document.getElementById('peCategoryInput');
+      const saveBtn = document.getElementById('peSaveBtn');
+      const cancelBtn = document.getElementById('peCancelEditBtn');
+
+      if (editIdEl) editIdEl.value = ev.id;
+      if (titleEl) titleEl.value = ev.title || '';
+      if (dateEl) dateEl.value = ev.date || '';
+      if (timeEl) timeEl.value = ev.time || '';
+      if (catEl) catEl.value = ev.category || 'birthday';
+      if (saveBtn) saveBtn.textContent = '💾 Update Event';
+      if (cancelBtn) cancelBtn.classList.remove('hidden');
+      if (titleEl) titleEl.focus();
+    };
+
+    window.cancelEditPersonalEvent = () => {
+      const editIdEl = document.getElementById('peEditIdInput');
+      const titleEl = document.getElementById('peTitleInput');
+      const timeEl = document.getElementById('peTimeInput');
+      const saveBtn = document.getElementById('peSaveBtn');
+      const cancelBtn = document.getElementById('peCancelEditBtn');
+      if (editIdEl) editIdEl.value = '';
+      if (titleEl) titleEl.value = '';
+      if (timeEl) timeEl.value = '';
+      if (saveBtn) saveBtn.textContent = '+ Save to My Personal Calendar';
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+    };
+
+    window.addPersonalUserEvent = () => {
+      const editIdEl = document.getElementById('peEditIdInput');
+      const titleEl = document.getElementById('peTitleInput');
+      const dateEl = document.getElementById('peDateInput');
+      const timeEl = document.getElementById('peTimeInput');
+      const catEl = document.getElementById('peCategoryInput');
+      const editId = (editIdEl?.value || '').trim();
       const title = (titleEl?.value || '').trim();
       const date = (dateEl?.value || '').trim();
+      const time = (timeEl?.value || '').trim();
       const category = catEl?.value || 'birthday';
       if (!title || !date) {
         alert('Please enter a name/event title and select a date.');
         return;
       }
       const list = getSavedPersonalEvents();
-      list.push({
-        id: 'pev_' + Date.now(),
-        title,
-        date,
-        category
-      });
+      if (editId) {
+        const idx = list.findIndex(x => x.id === editId);
+        if (idx >= 0) {
+          list[idx] = { ...list[idx], title, date, time, category };
+        } else {
+          list.push({ id: editId, title, date, time, category });
+        }
+      } else {
+        list.push({
+          id: 'pev_' + Date.now(),
+          title,
+          date,
+          time,
+          category
+        });
+      }
       list.sort((a, b) => a.date.slice(5, 10).localeCompare(b.date.slice(5, 10)));
-      persistPersonalEvents(list); if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage('Personal Event Saved');
+      persistPersonalEvents(list);
+      if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage(editId ? 'Personal Event Updated' : 'Personal Event Saved');
       pcalSelectedIso = date;
       const dtObj = new Date(date + 'T12:00:00');
       if (!isNaN(dtObj.getTime())) {
         pcalYear = dtObj.getFullYear();
         pcalMonth = dtObj.getMonth();
       }
-      if (titleEl) titleEl.value = '';
+      cancelEditPersonalEvent();
       renderPersonalCalendar();
       renderPersonalEventsList();
     };
@@ -9633,6 +9755,7 @@ setAppLanguage(currentLang);
     window.deletePersonalUserEvent = (id) => {
       const list = getSavedPersonalEvents().filter(x => x.id !== id);
       persistPersonalEvents(list);
+      if ((document.getElementById('peEditIdInput')?.value || '') === id) cancelEditPersonalEvent();
       renderPersonalCalendar();
       renderPersonalEventsList();
     };
@@ -9642,6 +9765,7 @@ setAppLanguage(currentLang);
       if (!ev) return;
       if (document.getElementById('jyName')) document.getElementById('jyName').value = ev.title;
       if (document.getElementById('jyDob')) document.getElementById('jyDob').value = ev.date;
+      if (ev.time && document.getElementById('jyTob')) document.getElementById('jyTob').value = ev.time;
       switchTab('jyothishyam');
       if (typeof renderJathakam === 'function') renderJathakam();
     };
@@ -9656,74 +9780,27 @@ setAppLanguage(currentLang);
       }
       box.innerHTML = list.map(ev => {
         const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
-        const birthP = getPanchangam(new Date(ev.date + 'T08:30:00'), 'Asia/Kolkata');
+        const timeStr = ev.time || '08:30';
+        const birthP = getPanchangam(new Date(`${ev.date}T${timeStr}:00`), 'Asia/Kolkata');
         const thisYrIso = `${pcalYear}-${ev.date.slice(5, 10)}`;
+        const stats = computeEventCountdownAndAge(ev);
+        const badges = [stats.daysText, stats.ageText, stats.turningText].filter(Boolean);
         return `
           <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-xs">
-            <button type="button" onclick="selectPersonalCalDate('${thisYrIso}')" class="text-left min-w-0 flex-1">
-              <div class="font-bold text-white truncate">${icon} ${escapeHtml(ev.title)} <span class="text-[10px] font-mono text-amber-300 ml-1">(${ev.date})</span></div>
+            <button type="button" onclick="selectPersonalCalDate('${thisYrIso}')" class="text-left min-w-0 flex-1 space-y-0.5">
+              <div class="font-bold text-white truncate">${icon} ${escapeHtml(ev.title)} <span class="text-[10px] font-mono text-amber-300 ml-1">(${ev.date}${ev.time ? ' • ' + ev.time : ''})</span></div>
               <div class="text-[10px] text-slate-300 truncate">${birthP.nakshatra} • ${birthP.teluguMonth} ${birthP.tithi}</div>
+              ${badges.length ? `<div class="text-[10px] font-mono text-emerald-300 truncate">${badges.join(' • ')}</div>` : ''}
             </button>
             <div class="flex items-center gap-1 shrink-0">
               ${ev.category === 'birthday' ? `<button type="button" onclick="usePersonalEventForKundali('${ev.id}')" title="Open Kundali" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-[10px] font-bold">🔮</button>` : ''}
+              <button type="button" onclick="editPersonalUserEvent('${ev.id}')" title="Edit Event" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-200 text-[10px] font-bold">✏️</button>
               <button type="button" onclick="deletePersonalUserEvent('${ev.id}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold">✕</button>
             </div>
           </div>
         `;
       }).join('');
     }
-
-    (function initPanchTattvaFirebase() {
-      // Immediately render cached user badge on startup so there is no 8s delay
-      updateAuthUiState(window.PT_AUTH_USER);
-      renderSavedJyProfiles();
-      renderPersonalCalendar();
-      renderPersonalEventsList();
-      maybeShowWelcomeGateModal();
-
-      try {
-        if (typeof firebase !== 'undefined') {
-          ptFirebaseApp = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(PT_FIREBASE_CONFIG);
-          ptFirebaseAuth = firebase.auth();
-          ptFirebaseDb = firebase.database();
-
-          ptFirebaseAuth.onAuthStateChanged((user) => {
-            window.PT_AUTH_USER = user || null;
-            if (user && user.uid) {
-              try {
-                localStorage.setItem('pt_last_auth_hint_v1', JSON.stringify({
-                  uid: user.uid,
-                  displayName: user.displayName || '',
-                  email: user.email || ''
-                }));
-              } catch (e) {}
-              guestDismissedWelcomeModal = true;
-              const modal = document.getElementById('welcomeGateModal');
-              if (modal) modal.classList.add('hidden');
-              updateAuthUiState(user);
-              attachUserDbListener(user.uid);
-              runScheduledSignedInPushCheck();
-            } else {
-              try { localStorage.removeItem('pt_last_auth_hint_v1'); } catch (e) {}
-              detachUserDbListener();
-              updateAuthUiState(null);
-              loadScopedYatraStops();
-              renderSavedJyProfiles();
-              renderPersonalCalendar();
-              renderPersonalEventsList();
-              renderYatraPlanner();
-              renderCalendar();
-              renderSelectedDateInspector();
-              if (typeof renderTemples === 'function') renderTemples();
-              maybeShowWelcomeGateModal();
-            }
-          });
-        }
-      } catch (err) {
-        console.warn('Firebase init warning:', err);
-      }
-    })();
-
 
     // =========================================================================
     // ADMIN OBSERVABILITY (HOURLY/DAILY CALLS, LATENCY MS, TOP FEATURES) &
@@ -9901,6 +9978,76 @@ setAppLanguage(currentLang);
             <div class="text-base font-mono font-bold text-amber-300 mt-0.5">${totalFeatureUses}</div>
           </div>
         `;
+      }
+
+      const freeTierBox = document.getElementById('adminFreeTierBars');
+      if (freeTierBox) {
+        const fbWritesToday = (dayObj.apis?.['Firebase RTDB Write']?.count || 0);
+        const fbReadsToday = (dayObj.apis?.['Firebase RTDB Read']?.count || 0);
+        const fbOpsUsed = fbWritesToday + fbReadsToday;
+        const googleApiCalls = (dayObj.apis?.['Google Places / Cloud']?.count || 0) + (dayObj.apis?.['Firebase / Google Cloud']?.count || 0);
+        const extMapWeatherCalls = (dayObj.apis?.['OSRM Road Routing API']?.count || 0) + (dayObj.apis?.['Weather Telemetry API']?.count || 0) + (dayObj.apis?.['Nominatim Reverse Geocode']?.count || 0);
+        const ghStaticLoads = (dayObj.apis?.['App Static Data (JSON)']?.count || 0);
+
+        const quotas = [
+          {
+            provider: '🔥 Firebase Spark Plan (Free Tier)',
+            detail: '100 Simultaneous Connections • 1 GB Storage • 10 GB/mo Download',
+            used: fbOpsUsed,
+            limit: 50000,
+            unit: 'daily RTDB ops est.',
+            color: 'from-amber-400 to-orange-500',
+            textCol: 'text-amber-300'
+          },
+          {
+            provider: '☁️ Google Cloud / Maps Places ($200/mo Free Credit)',
+            detail: 'Auth Free Tier (50K MAU) • Places API (~28,500 req/mo free credit)',
+            used: googleApiCalls,
+            limit: 950,
+            unit: 'daily safe budget',
+            color: 'from-sky-400 to-indigo-500',
+            textCol: 'text-sky-300'
+          },
+          {
+            provider: '🐙 GitHub Pages (Public Repo Free Hosting)',
+            detail: '100 GB/mo Soft Bandwidth • 10 Builds/hr • Unlimited Static Reads',
+            used: ghStaticLoads,
+            limit: 10000,
+            unit: 'daily asset loads',
+            color: 'from-emerald-400 to-teal-500',
+            textCol: 'text-emerald-300'
+          },
+          {
+            provider: '🌐 Open-Meteo / OSRM / OSM (Free Community APIs)',
+            detail: 'Open-Meteo 10,000 calls/day free • OSRM & Nominatim public endpoints',
+            used: extMapWeatherCalls,
+            limit: 10000,
+            unit: 'daily free calls',
+            color: 'from-purple-400 to-pink-500',
+            textCol: 'text-purple-300'
+          }
+        ];
+
+        freeTierBox.innerHTML = quotas.map(q => {
+          const remaining = Math.max(0, q.limit - q.used);
+          const remPct = Math.max(0, Math.min(100, Math.round((remaining / q.limit) * 100)));
+          const usedPct = Math.min(100, Math.max(2, Math.round((q.used / q.limit) * 100)));
+          return `
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5 text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white">${q.provider}</span>
+                <span class="font-mono font-bold ${q.textCol} shrink-0">${remaining.toLocaleString()} left (${remPct}%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-900 overflow-hidden">
+                <div class="h-full bg-gradient-to-r ${q.color} rounded-full" style="width:${usedPct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400">
+                <span class="truncate">${q.detail}</span>
+                <span class="font-mono shrink-0 ml-2">Used: ${q.used} / ${q.limit.toLocaleString()} ${q.unit}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
       const hourlyBox = document.getElementById('adminHourlyBars');
@@ -10096,3 +10243,80 @@ setAppLanguage(currentLang);
         }
       });
     }
+
+
+    // =========================================================================
+    // APP SETTINGS & PREFERENCES CONTROLLER (#tab-settings)
+    // =========================================================================
+    const PT_SETTINGS_KEY = 'pt_user_settings_v1';
+    function getPtSettings() {
+      try {
+        const raw = localStorage.getItem(PT_SETTINGS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { rahuAlert: true, abhijitAlert: true, quietHours: true, liteMode: false };
+    }
+
+    function savePtSettings(obj) {
+      try { localStorage.setItem(PT_SETTINGS_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    window.togglePtSettingFlag = (flagKey, defaultVal = true) => {
+      const s = getPtSettings();
+      const cur = typeof s[flagKey] === 'boolean' ? s[flagKey] : defaultVal;
+      s[flagKey] = !cur;
+      savePtSettings(s);
+    };
+
+    window.syncSettingsUi = () => {
+      const s = getPtSettings();
+      const ayEl = document.getElementById('settingsAyanamsha');
+      const msEl = document.getElementById('settingsMasam');
+      const smEl = document.getElementById('settingsSampradaya');
+      if (ayEl) ayEl.value = currentAyanamshaMode;
+      if (msEl) msEl.value = currentMasamMode;
+      if (smEl) smEl.value = currentSampradayaMode;
+
+      const b24 = document.getElementById('settings24hBtn');
+      if (b24) b24.textContent = use24HourClock ? '24h' : '12h';
+      const bEld = document.getElementById('settingsElderBtn');
+      if (bEld) bEld.textContent = isElderMode ? 'ON' : 'OFF';
+      const bPush = document.getElementById('settingsPushBtn');
+      if (bPush) bPush.textContent = signedInPushEnabled ? 'ON' : 'OFF';
+      const bRahu = document.getElementById('settingsRahuAlertBtn');
+      if (bRahu) bRahu.textContent = (s.rahuAlert !== false) ? 'ON' : 'OFF';
+      const bAbh = document.getElementById('settingsAbhijitAlertBtn');
+      if (bAbh) bAbh.textContent = (s.abhijitAlert !== false) ? 'ON' : 'OFF';
+      const bQuiet = document.getElementById('settingsQuietHoursBtn');
+      if (bQuiet) bQuiet.textContent = (s.quietHours !== false) ? 'ON' : 'OFF';
+      const bLite = document.getElementById('settingsLiteModeBtn');
+      if (bLite) bLite.textContent = s.liteMode ? 'ON' : 'OFF';
+    };
+
+    window.exportPersonalBackupJson = () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        account: window.PT_AUTH_USER ? window.PT_AUTH_USER.email : 'guest',
+        kundaliProfiles: getSavedJyProfiles(),
+        personalEvents: getSavedPersonalEvents(),
+        yatraStops: yatraStopIds
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `panchtattva-backup-${getPtTodayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    };
+
+    window.clearCachedApiData = () => {
+      try {
+        Object.keys(cityTempCache).forEach(k => delete cityTempCache[k]);
+        __ptPanchMemo.clear();
+        localStorage.removeItem('panchtattva_temples_meta_v1');
+      } catch (e) {}
+      alert('Weather, Panchangam memo & route caches cleared.');
+    };
