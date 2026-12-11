@@ -685,7 +685,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'admin', 'mantras'];
+    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'about', 'admin', 'mantras'];
     window.switchTab = (tabId, skipScroll = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
@@ -704,6 +704,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         btn.classList.toggle('text-amber-400', active);
         btn.classList.toggle('text-slate-400', !active);
       });
+      if (tabId === 'panchangam' && typeof renderAll === 'function') renderAll();
       if (tabId === 'temples' && typeof renderTemples === 'function') renderTemples();
       if (tabId === 'jyothishyam') {
         if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
@@ -7282,7 +7283,15 @@ setAppLanguage(currentLang);
     tickClocks();
     setInterval(tickClocks, 1000);
     setInterval(fetchCityTemperatures, 600000);
-    setInterval(() => { if (datePicker.value === todayStr) renderAll(); }, 60000);
+    setInterval(() => {
+      if (datePicker.value === todayStr) {
+        const pTab = document.getElementById('tab-panchangam');
+        const cTab = document.getElementById('tab-clock');
+        if ((pTab && !pTab.classList.contains('hidden')) || (cTab && !cTab.classList.contains('hidden'))) {
+          renderAll();
+        }
+      }
+    }, 5000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchCityTemperatures(); });
 
 // =========================================================================
@@ -9104,42 +9113,120 @@ setAppLanguage(currentLang);
       }
     };
 
-    // --- PUSH NOTIFICATIONS FOR SIGNED-IN USERS (PANCHANGAM, FESTIVALS & TIMINGS) ---
+    // --- RICH MULTI-LINE PUSH NOTIFICATIONS FOR SIGNED-IN USERS ---
+    let cachedNotifIconDataUrl = null;
+    let cachedNotifBadgeDataUrl = null;
+
+    function getCustomOmNotificationAssets() {
+      if (cachedNotifIconDataUrl && cachedNotifBadgeDataUrl) {
+        return { icon: cachedNotifIconDataUrl, badge: cachedNotifBadgeDataUrl };
+      }
+      try {
+        // 192x192 rounded gold-orange icon for Android expanded notification
+        const c1 = document.createElement('canvas');
+        c1.width = 192; c1.height = 192;
+        const g1 = c1.getContext('2d');
+        const grad = g1.createLinearGradient(0, 0, 192, 192);
+        grad.addColorStop(0, '#fbbf24');
+        grad.addColorStop(1, '#ea580c');
+        g1.fillStyle = grad;
+        g1.beginPath();
+        g1.roundRect(12, 12, 168, 168, 38);
+        g1.fill();
+        g1.fillStyle = '#090d1e';
+        g1.font = 'bold 84px "Noto Sans Telugu", sans-serif';
+        g1.textAlign = 'center';
+        g1.textBaseline = 'middle';
+        g1.fillText('ఓం', 96, 102);
+        cachedNotifIconDataUrl = c1.toDataURL('image/png');
+
+        // 72x72 monochrome alpha mask badge for Android status bar
+        const c2 = document.createElement('canvas');
+        c2.width = 72; c2.height = 72;
+        const g2 = c2.getContext('2d');
+        g2.clearRect(0, 0, 72, 72);
+        g2.fillStyle = '#ffffff';
+        g2.font = 'bold 46px "Noto Sans Telugu", sans-serif';
+        g2.textAlign = 'center';
+        g2.textBaseline = 'middle';
+        g2.fillText('ఓం', 36, 40);
+        cachedNotifBadgeDataUrl = c2.toDataURL('image/png');
+      } catch (e) {}
+      return {
+        icon: cachedNotifIconDataUrl || './icon.svg',
+        badge: cachedNotifBadgeDataUrl || './icon.svg'
+      };
+    }
+
     function buildDailyPanchangamPushSummary() {
       const activeCity = cities[selectedCityIndex] || cities[0];
       const now = new Date();
       const p = getPanchangam(now, activeCity.tz);
       const sun = calcSunTimes(now, activeCity.lat, activeCity.lon, activeCity.tz);
       const win = getRecommendedTimeWindows(now, activeCity);
+      const amrutha = calcAmruthaGadiyalu(now, sun.sr.total, sun.ss.total);
+      const mList = calcMuhurthams(now, sun.sr.total, sun.ss.total);
+      const durm = mList[3] ? mList[3].time : '--';
+      const yama = mList[4] ? mList[4].time : '--';
+      const moonInfo = getMoonPhaseInfoFromTithi(p.tithiIdx, ((p.moonSid - p.sunSid) % 360 + 360) % 360);
       const isoToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
       const fests = getFestivalsForDate(isoToday);
-      const festLine = fests.length ? ` • Festival: ${pureScriptText(fests[0].te, fests[0].hi, fests[0].en)}` : '';
+      const personalEvs = typeof getPersonalEventsForIsoDate === 'function' ? getPersonalEventsForIsoDate(isoToday) : [];
+
+      const lines = [
+        `📍 ${activeCity.name} • ${p.ayana}`,
+        `📅 ${p.teluguMonth} • ${p.paksha} ${p.tithi} (till ${p.tithiEndStr.split('(')[0].trim()})`,
+        `⭐ ${p.nakshatra} (till ${p.nakEndStr.split('(')[0].trim()}) • ${p.yoga} Yogam`,
+        `🌅 Sunrise ${sun.sr.str12} • 🌇 Sunset ${sun.ss.str12} • ${moonInfo.emoji} ${moonInfo.stage}`,
+        `✨ Subha: ${win.primaryWindow} • Abhijit: ${win.abhijitStr}`,
+        `🍯 Amrutha Gadiyalu: ${amrutha}`,
+        `🚫 Rahu Kalam: ${win.rahuStr} • ⏳ Yama: ${yama} • ⚠️ Durm: ${durm}`
+      ];
+
+      if (fests.length) {
+        const fNames = fests.map(f => pureScriptText(f.te, f.hi, f.en)).join(', ');
+        lines.push(`🪔 Today's Festival: ${fNames}`);
+      }
+      if (personalEvs.length) {
+        const pNames = personalEvs.map(e => e.title).join(', ');
+        lines.push(`🎂 Personal Event: ${pNames}`);
+      }
+
       return {
-        title: `PanchTattva • ${p.tithi} & ${p.nakshatra}`,
-        body: `${activeCity.name}: Sunrise ${sun.sr.str12} • Subha: ${win.primaryWindow} • Rahu Kalam: ${win.rahuStr}${festLine}`
+        title: `🪔 PanchTattva • ${p.teluguMonth} ${p.tithi} (${p.nakshatra.split('(')[0].trim()})`,
+        body: lines.join('\n')
       };
     }
 
-    async function triggerBrowserPushNotification(title, body, tag = 'pt-panchangam') {
+    async function triggerBrowserPushNotification(title, body, tag = 'pt-panchangam', targetTab = 'panchangam') {
       if (!('Notification' in window)) return false;
       if (Notification.permission !== 'granted') return false;
+      const assets = getCustomOmNotificationAssets();
       try {
         if ('serviceWorker' in navigator) {
           const reg = await navigator.serviceWorker.ready;
           if (reg && reg.showNotification) {
             await reg.showNotification(title, {
               body,
-              icon: './icon.svg',
-              badge: './icon.svg',
+              icon: assets.icon,
+              badge: assets.badge,
               tag,
-              renotify: true
+              renotify: true,
+              requireInteraction: false,
+              data: { tab: targetTab },
+              actions: [
+                { action: 'open_panchangam', title: '🪔 Open Panchangam' },
+                { action: 'open_festivals', title: '📅 Festivals & Events' }
+              ]
             });
             return true;
           }
         }
       } catch (e) {}
       try {
-        new Notification(title, { body, icon: './icon.svg', tag });
+        const n = new Notification(title, { body, icon: assets.icon, tag });
+        n.onclick = () => { window.focus(); switchTab(targetTab); };
         return true;
       } catch (e) {
         return false;
@@ -9169,7 +9256,7 @@ setAppLanguage(currentLang);
         syncUserNodeToFirebase('pushAlertsEnabled', true);
         updatePushAlertsBadge();
         const msg = buildDailyPanchangamPushSummary();
-        await triggerBrowserPushNotification(msg.title, msg.body, 'pt-enabled');
+        await triggerBrowserPushNotification(msg.title, msg.body, 'pt-enabled', 'panchangam');
       } else {
         signedInPushEnabled = false;
         try { localStorage.setItem('pt_signed_in_push_v1', '0'); } catch (e) {}
@@ -9195,11 +9282,9 @@ setAppLanguage(currentLang);
         }
       }
       const msg = buildDailyPanchangamPushSummary();
-      const sent = await triggerBrowserPushNotification(msg.title, msg.body, 'pt-manual-alert');
+      const sent = await triggerBrowserPushNotification(msg.title, msg.body, 'pt-manual-alert', 'panchangam');
       if (!sent) {
-        alert(`${msg.title}
-
-${msg.body}`);
+        alert(`${msg.title}\n\n${msg.body}`);
       }
     };
 
@@ -9209,14 +9294,16 @@ ${msg.body}`);
       const now = new Date();
       const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const hr = now.getHours();
-      // Send morning Panchangam/festival/timing push once per day after 06:30 AM
-      const slotKey = hr >= 6 ? `${ymd}-morning` : '';
-      if (!slotKey) return;
+      const mins = now.getMinutes();
+      // Exact 06:30 AM morning gate
+      const isAfter630 = hr > 6 || (hr === 6 && mins >= 30);
+      if (!isAfter630) return;
+      const slotKey = `${ymd}-morning-0630`;
       const lastKey = localStorage.getItem('pt_last_push_slot_v1') || '';
       if (lastKey === slotKey) return;
       localStorage.setItem('pt_last_push_slot_v1', slotKey);
       const msg = buildDailyPanchangamPushSummary();
-      triggerBrowserPushNotification(msg.title, msg.body, `pt-${slotKey}`);
+      triggerBrowserPushNotification(msg.title, msg.body, `pt-${slotKey}`, 'panchangam');
     }
 
     // --- DEDICATED PERSONAL EVENTS CALENDAR (#tab-events) ---
@@ -9814,3 +9901,11 @@ ${msg.body}`);
     }
     setInterval(runLiveMinuteAlertWatcher, 60000);
     setTimeout(runLiveMinuteAlertWatcher, 4000);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (ev) => {
+        if (ev.data && ev.data.type === 'OPEN_TAB' && ev.data.tab) {
+          switchTab(ev.data.tab);
+        }
+      });
+    }
