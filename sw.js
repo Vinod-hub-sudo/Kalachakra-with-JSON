@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-live-panchang-v10';
+const CACHE_NAME = 'panchtattva-v80-2027fest-visualnotif-v11';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -53,20 +53,22 @@ self.addEventListener('message', (event) => {
   }
 });
 
-
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const action = event.action || '';
   const targetTab = action === 'open_festivals'
     ? 'festivals'
-    : (event.notification.data && event.notification.data.tab) || 'panchangam';
-  const targetUrl = './index.html#' + targetTab;
+    : action === 'open_panchangam'
+      ? 'panchangam'
+      : (event.notification.data && event.notification.data.tab) || 'panchangam';
+
+  const targetUrl = new URL(`index.html?tab=${encodeURIComponent(targetTab)}#${encodeURIComponent(targetTab)}`, self.registration.scope).href;
 
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (clientList) => {
       for (const client of clientList) {
         if ('focus' in client) {
-          client.focus();
+          await client.focus();
           client.postMessage({ type: 'OPEN_TAB', tab: targetTab });
           return;
         }
