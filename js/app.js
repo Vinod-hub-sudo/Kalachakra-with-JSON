@@ -9003,6 +9003,46 @@ setAppLanguage(currentLang);
     let ptUserDbRef = null;
     let guestDismissedWelcomeModal = false;
 
+    try {
+      if (typeof firebase !== 'undefined') {
+        ptFirebaseApp = (firebase.apps && firebase.apps.length)
+          ? firebase.app()
+          : firebase.initializeApp(PT_FIREBASE_CONFIG);
+        ptFirebaseAuth = firebase.auth();
+        ptFirebaseDb = firebase.database();
+
+        ptFirebaseAuth.getRedirectResult().catch(() => {});
+        ptFirebaseAuth.onAuthStateChanged((user) => {
+          if (user) {
+            const authInfo = {
+              uid: user.uid,
+              email: user.email || '',
+              displayName: user.displayName || (user.email ? user.email.split('@')[0] : 'User'),
+              photoURL: user.photoURL || ''
+            };
+            window.PT_AUTH_USER = authInfo;
+            try { localStorage.setItem('pt_last_auth_hint_v1', JSON.stringify(authInfo)); } catch (e) {}
+            updateAuthUiState(authInfo);
+            syncAdminRoleVisibility();
+            attachUserDbListener(user.uid);
+          } else {
+            window.PT_AUTH_USER = null;
+            try { localStorage.removeItem('pt_last_auth_hint_v1'); } catch (e) {}
+            detachUserDbListener();
+            updateAuthUiState(null);
+            syncAdminRoleVisibility();
+          }
+          if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
+          if (typeof renderPersonalCalendar === 'function') renderPersonalCalendar();
+          if (typeof renderPersonalEventsList === 'function') renderPersonalEventsList();
+          if (typeof syncSettingsUi === 'function') syncSettingsUi();
+        });
+      }
+    } catch (e) {
+      console.warn('Firebase init error:', e);
+    }
+    updateAuthUiState(window.PT_AUTH_USER);
+
     let pcalYear = selectedDate.getFullYear();
     let pcalMonth = selectedDate.getMonth();
     let pcalSelectedIso = datePicker.value || todayStr;
@@ -9070,6 +9110,10 @@ setAppLanguage(currentLang);
           dPill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300 font-bold shrink-0';
         }
         if (dBtnTxt) dBtnTxt.textContent = 'Sign Out';
+        const dAuthBtn = document.getElementById('drawerGoogleAuthBtn');
+        if (dAuthBtn) dAuthBtn.classList.add('hidden');
+        const bSignOut = document.getElementById('drawerBottomSignOutBtn');
+        if (bSignOut) bSignOut.classList.remove('hidden');
         if (peBadge) {
           peBadge.textContent = '☁️ Cloud Synced';
           peBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
@@ -9087,6 +9131,10 @@ setAppLanguage(currentLang);
           dPill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300 shrink-0';
         }
         if (dBtnTxt) dBtnTxt.textContent = 'Sign in with Gmail';
+        const dAuthBtn = document.getElementById('drawerGoogleAuthBtn');
+        if (dAuthBtn) dAuthBtn.classList.remove('hidden');
+        const bSignOut = document.getElementById('drawerBottomSignOutBtn');
+        if (bSignOut) bSignOut.classList.add('hidden');
         if (peBadge) {
           peBadge.textContent = 'Local Only';
           peBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-300';
@@ -9770,36 +9818,89 @@ setAppLanguage(currentLang);
       if (typeof renderJathakam === 'function') renderJathakam();
     };
 
+    let activePeGroupFilter = 'ALL';
+    window.setPeGroupFilter = (cat) => {
+      activePeGroupFilter = cat;
+      renderPersonalEventsList();
+    };
+
     function renderPersonalEventsList() {
       const box = document.getElementById('personalEventsList');
       if (!box) return;
-      const list = getSavedPersonalEvents();
-      if (!list.length) {
-        box.innerHTML = `<div class="p-3 rounded-xl bg-white/5 text-[11px] text-slate-400 text-center">No birthdays or personal events saved yet. Add your family birthdays above—they appear on your Personal Calendar with Janma Nakshatra &amp; Tithi automatically.</div>`;
+      const all = getSavedPersonalEvents();
+      if (!all.length) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-white/5 text-[11px] text-slate-400 text-center">No birthdays or personal events saved yet. Add your family events above to track age, countdowns, and Janma Nakshatra.</div>`;
         return;
       }
-      box.innerHTML = list.map(ev => {
+
+      const bdays = all.filter(e => e.category === 'birthday');
+      const annivs = all.filter(e => e.category === 'anniversary');
+      const others = all.filter(e => e.category !== 'birthday' && e.category !== 'anniversary');
+
+      const chips = [
+        { id: 'ALL', label: `All (${all.length})` },
+        { id: 'birthday', label: `🎂 Birthdays (${bdays.length})` },
+        { id: 'anniversary', label: `💍 Anniversaries (${annivs.length})` },
+        { id: 'other', label: `🪔 Other Events (${others.length})` }
+      ];
+
+      const filterBar = `
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${chips.map(c => `
+            <button type="button" onclick="setPeGroupFilter('${c.id}')" class="px-2.5 py-1 rounded-full text-[11px] shrink-0 ${activePeGroupFilter === c.id ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-200'}">
+              ${c.label}
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      const renderCard = (ev) => {
         const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
         const timeStr = ev.time || '08:30';
         const birthP = getPanchangam(new Date(`${ev.date}T${timeStr}:00`), 'Asia/Kolkata');
         const thisYrIso = `${pcalYear}-${ev.date.slice(5, 10)}`;
         const stats = computeEventCountdownAndAge(ev);
-        const badges = [stats.daysText, stats.ageText, stats.turningText].filter(Boolean);
         return `
-          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-xs">
-            <button type="button" onclick="selectPersonalCalDate('${thisYrIso}')" class="text-left min-w-0 flex-1 space-y-0.5">
-              <div class="font-bold text-white truncate">${icon} ${escapeHtml(ev.title)} <span class="text-[10px] font-mono text-amber-300 ml-1">(${ev.date}${ev.time ? ' • ' + ev.time : ''})</span></div>
-              <div class="text-[10px] text-slate-300 truncate">${birthP.nakshatra} • ${birthP.teluguMonth} ${birthP.tithi}</div>
-              ${badges.length ? `<div class="text-[10px] font-mono text-emerald-300 truncate">${badges.join(' • ')}</div>` : ''}
-            </button>
-            <div class="flex items-center gap-1 shrink-0">
-              ${ev.category === 'birthday' ? `<button type="button" onclick="usePersonalEventForKundali('${ev.id}')" title="Open Kundali" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-[10px] font-bold">🔮</button>` : ''}
-              <button type="button" onclick="editPersonalUserEvent('${ev.id}')" title="Edit Event" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-200 text-[10px] font-bold">✏️</button>
-              <button type="button" onclick="deletePersonalUserEvent('${ev.id}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold">✕</button>
+          <div class="p-3 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <button type="button" onclick="selectPersonalCalDate('${thisYrIso}')" class="text-left min-w-0 flex-1">
+                <div class="font-bold text-white text-sm truncate">${icon} ${escapeHtml(ev.title)}</div>
+                <div class="text-[11px] font-mono text-amber-300 mt-0.5">${ev.date}${ev.time ? ` • 🕒 ${ev.time}` : ''}</div>
+              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                ${ev.category === 'birthday' ? `<button type="button" onclick="usePersonalEventForKundali('${ev.id}')" title="Open Kundali" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-[11px] font-bold">🔮</button>` : ''}
+                <button type="button" onclick="editPersonalUserEvent('${ev.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-200 text-[11px] font-bold">✏️</button>
+                <button type="button" onclick="deletePersonalUserEvent('${ev.id}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[11px] font-bold">✕</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+              ${stats.daysText ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-mono font-bold">${stats.daysText}</span>` : ''}
+              ${stats.ageText ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono">${stats.ageText}</span>` : ''}
+              ${stats.turningText ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono">${stats.turningText}</span>` : ''}
+            </div>
+            <div class="text-[11px] text-slate-300 border-t border-white/10 pt-1.5">
+              🪔 ${birthP.nakshatra} • ${birthP.teluguMonth} ${birthP.tithi}
             </div>
           </div>
         `;
-      }).join('');
+      };
+
+      const renderSection = (title, items) => {
+        if (!items.length) return '';
+        return `
+          <div class="space-y-2 pt-1">
+            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold px-1">${title} (${items.length})</div>
+            ${items.map(renderCard).join('')}
+          </div>
+        `;
+      };
+
+      let sectionsHtml = '';
+      if (activePeGroupFilter === 'ALL' || activePeGroupFilter === 'birthday') sectionsHtml += renderSection('🎂 Birthdays', bdays);
+      if (activePeGroupFilter === 'ALL' || activePeGroupFilter === 'anniversary') sectionsHtml += renderSection('💍 Anniversaries', annivs);
+      if (activePeGroupFilter === 'ALL' || activePeGroupFilter === 'other') sectionsHtml += renderSection('🪔 Personal Vratams & Custom Events', others);
+
+      box.innerHTML = filterBar + sectionsHtml;
     }
 
     // =========================================================================
