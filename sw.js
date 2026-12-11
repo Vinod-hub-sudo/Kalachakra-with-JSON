@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-admin-watcher-v8';
+const CACHE_NAME = 'panchtattva-v80-live-panchang-v10';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -51,4 +51,29 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
+});
+
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const action = event.action || '';
+  const targetTab = action === 'open_festivals'
+    ? 'festivals'
+    : (event.notification.data && event.notification.data.tab) || 'panchangam';
+  const targetUrl = './index.html#' + targetTab;
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          client.focus();
+          client.postMessage({ type: 'OPEN_TAB', tab: targetTab });
+          return;
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+    })
+  );
 });
