@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v80-2027fest-visualnotif-v11';
+const CACHE_NAME = 'panchtattva-v80-settings-quotas-age-v13';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
