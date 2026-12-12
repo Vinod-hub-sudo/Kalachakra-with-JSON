@@ -699,32 +699,25 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     })();
     
     const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras'];
-    const ptTabHistory = ['clock'];
-    let isHandlingPopState = false;
-    let isClosingDrawerViaBack = false;
-
-    try {
-      history.replaceState({ ptTab: 'clock' }, '', '#clock');
-    } catch (e) {}
-
     window.addEventListener('popstate', (event) => {
-      if (isClosingDrawerViaBack) {
-        isClosingDrawerViaBack = false;
-        return;
-      }
       const dr = document.getElementById('ptNavDrawer');
       if (dr && !dr.classList.contains('-translate-x-full')) {
-        if (typeof toggleNavDrawer === 'function') toggleNavDrawer(false, true);
+        closeDrawerUiSilently();
         return;
       }
-      const target = (event.state && event.state.ptTab)
-        || (ptTabHistory.length > 1 ? ptTabHistory[ptTabHistory.length - 2] : 'clock');
-      if (ptTabHistory.length > 1) ptTabHistory.pop();
-      isHandlingPopState = true;
-      if (typeof switchTab === 'function') switchTab(target);
-      isHandlingPopState = false;
+      if (event.state && event.state.ptTab && VALID_TABS.includes(event.state.ptTab)) {
+        const target = event.state.ptTab;
+        VALID_TABS.forEach(t => {
+          const el = document.getElementById('tab-' + t);
+          if (el) el.classList.toggle('hidden', t !== target);
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === target;
+          btn.classList.toggle('text-amber-400', active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+      }
     });
-
     window.switchTab = (tabId, skipScroll = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
@@ -733,11 +726,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
       if (!VALID_TABS.includes(tabId)) tabId = 'clock';
       try { localStorage.setItem('panchtattva_active_tab', tabId); } catch (e) {}
-      document.body.classList.toggle('pt-cosmic-active', tabId === 'panchangam' || tabId === 'jyothishyam');
-      if (!isHandlingPopState && ptTabHistory[ptTabHistory.length - 1] !== tabId) {
-        ptTabHistory.push(tabId);
-        try { history.pushState({ ptTab: tabId }, '', '#' + tabId); } catch (e) {}
-      }
+      try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
       VALID_TABS.forEach(t => {
         const el = document.getElementById('tab-' + t);
         if (el) el.classList.toggle('hidden', t !== tabId);
@@ -8760,6 +8749,13 @@ setAppLanguage(currentLang);
     }
 
 
+    function closeDrawerUiSilently() {
+      const dr = document.getElementById('ptNavDrawer');
+      const bd = document.getElementById('ptNavDrawerBackdrop');
+      if (dr) dr.classList.add('-translate-x-full');
+      if (bd) bd.classList.add('hidden');
+    }
+
     window.toggleNavDrawer = (forceState, fromPopState = false) => {
       const dr = document.getElementById('ptNavDrawer');
       const bd = document.getElementById('ptNavDrawerBackdrop');
@@ -8773,30 +8769,30 @@ setAppLanguage(currentLang);
           try { window.history.pushState({ ptDrawer: true }, ''); } catch (e) {}
         }
       } else {
-        dr.classList.add('-translate-x-full');
-        bd.classList.add('hidden');
+        closeDrawerUiSilently();
         if (!isClosed && !fromPopState && window.history && window.history.state && window.history.state.ptDrawer) {
-          try { window.history.back(); } catch (e) {}
+          try { history.replaceState(null, '', window.location.hash || '#clock'); } catch (e) {}
         }
       }
     };
 
     window.openDrawerFeature = (targetId) => {
-      window.toggleNavDrawer(false);
+      closeDrawerUiSilently();
       if (targetId === 'mantras') {
-        document.body.classList.remove('pt-cosmic-active');
         try { history.pushState({ ptTab: 'mantras' }, '', '#mantras'); } catch (e) {}
-        if (ptTabHistory[ptTabHistory.length - 1] !== 'mantras') ptTabHistory.push('mantras');
         VALID_TABS.forEach(t => {
           const el = document.getElementById('tab-' + t);
           if (el) el.classList.toggle('hidden', t !== 'mantras');
         });
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-amber-400'));
         if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
+        if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage('Tab: mantras');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-      window.switchTab(targetId);
+      if (typeof window.switchTab === 'function') {
+        window.switchTab(targetId);
+      }
     };
 
 
