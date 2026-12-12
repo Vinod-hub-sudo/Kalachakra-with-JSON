@@ -1,0 +1,77 @@
+{
+  "id": "sacred_rivers_tulasi",
+  "nameEn": "Sacred Rivers, Tulasi & Govu",
+  "nameTe": "పుణ్యనదులు, తులసీమాత & గోమాత",
+  "emoji": "🌊",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Sapta Nadi Snana Sloka & Tulasi-Gomata Prarthana",
+      "titleTe": "సప్త నదీ స్నాన శ్లోకం & తులసీ-గోమాత ప్రార్థన",
+      "meaningEn": "Invocations to Ganga, Yamuna, Godavari, Saraswati, Narmada, Sindhu, Kaveri, Krishna, and Tulasi Devi.",
+      "meaningTe": "గంగ, యమున, గోదావరి, కృష్ణ, కావేరి నదులను మరియు తులసీమాత, గోమాతలను స్మరించే శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "గంగే చ యమునే చైవ గోదావరి సరస్వతి | నర్మదే సింధు కావేరి జలేఽస్మిన్ సన్నిధిం కురు ||",
+          "en": "Gange Cha Yamune Chaiva Godavari Sarasvati | Narmade Sindhu Kaveri Jalesmin Sannidhim Kuru ||"
+        },
+        {
+          "te": "యా దృష్టా నిఖిలాఘసంఘశమనీ స్పృష్టా వపుష్పావనీ | రోగాణామభివందితా నిరసనీ సిక్తాంతకత్రాసినీ || తులస్యై నమః ||",
+          "en": "Salutation to sacred Tulasi Devi, purifier of home, health, and devotion."
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Godavari & Krishna Pushkara Stuti Verses",
+      "titleTe": "గోదావరి & కృష్ణా పుష్కర స్తుతి పంక్తులు",
+      "meaningEn": "Hymns celebrating the life-giving rivers of Dakshinapatha.",
+      "meaningTe": "దక్షిణ గంగ గోదావరి మరియు కృష్ణవేణి నదుల వైభవాన్ని కీర్తించే స్తుతి పంక్తులు.",
+      "entries": [
+        {
+          "te": "జయ జయ గౌతమి గోదావరి • జయ జయ కృష్ణవేణి జీవనది ||",
+          "en": "Victory and gratitude to sacred Gautami Godavari and Krishnaveni."
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Pushkaralu, Kartika Tulasi Kalyanam & Nature Reverence",
+      "titleTe": "పుష్కరాలు, కార్తీక తులసీ కల్యాణం & ప్రకృతి ఆరాధన",
+      "meaningEn": "Why Indian tradition reveres rivers, Tulasi plants, and cows as sacred sustainers of life.",
+      "meaningTe": "జీవనదులకు పుష్కరాలు నిర్వహించడం, ప్రతి ఇంటా తులసి కోట వద్ద దీపం వెలిగించడం వెనుక ఉన్న ఆధ్యాత్మిక పరమార్థం.",
+      "entries": [
+        {
+          "te": "బృహస్పతి ఒక్కో రాశిలో ప్రవేశించినప్పుడు ఆయా నదులకు పుష్కరాలు జరుపుకోవడం, క్షీరాబ్ది ద్వాదశి నాడు తులసీ కల్యాణం నిర్వహించడం ప్రకృతి కృతజ్ఞతకు ప్రతీకలు.",
+          "en": "Pushkaralu river festivals and Tulasi Kalyanam celebrate reverence for water, ecology, and life-sustaining nature."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Sri Tulasyai & Sapta Nadi Smarana",
+      "titleTe": "ఓం శ్రీ తులస్యై నమః & సప్త నదీ స్మరణ",
+      "meaningEn": "Morning gratitude chant.",
+      "meaningTe": "ఉదయ స్నాన, దీపారాధన వేళ స్మరించే పంక్తులు.",
+      "entries": [
+        {
+          "te": "ఓం శ్రీ తులస్యై నమః • హర హర గంగే • జై గోదావరి మాతా ||",
+          "en": "Om Sri Tulasyai Namah • Hara Hara Gange • Jai Godavari Mata ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Tulasi & Sacred Rivers Mangala Harathi",
+      "titleTe": "తులసీ & పుణ్యనదుల మంగళ హారతి",
+      "meaningEn": "Auspicious lamp offering at the Tulasi Brindavanam.",
+      "meaningTe": "తులసి కోట వద్ద సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — తులసీమాతకు, సప్త పుణ్యనదులకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Tulasi Devi and the sacred rivers ||"
+        }
+      ]
+    }
+  ]
+}

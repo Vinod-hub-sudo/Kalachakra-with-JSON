@@ -1,0 +1,73 @@
+{
+  "id": "sai_baba",
+  "nameEn": "Shirdi Sai Baba",
+  "nameTe": "శిరిడీ సాయిబాబా",
+  "emoji": "🪔",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Shirdi Sai Baba Dhyana Sloka & Guru Prayer",
+      "titleTe": "శిరిడీ సాయిబాబా ధ్యాన శ్లోకం & గురు ప్రార్థన",
+      "meaningEn": "Devotional meditation verse invoking Sai Baba of Shirdi as a compassionate guide.",
+      "meaningTe": "భక్తులను కరుణతో కాపాడే శిరిడీ సాయిబాబాను సద్గురువుగా స్మరించే ధ్యాన శ్లోకం.",
+      "entries": [
+        {
+          "te": "అనంత కోటి బ్రహ్మాండ నాయక రాజాధిరాజ యోగిరాజ పరబ్రహ్మ శ్రీ సచ్చిదానంద సద్గురు సాయినాథ మహారాజ్ కీ జై ||",
+          "en": "Ananta Koti Brahmanda Nayaka Rajadhiraja Yogiraja Parabrahma Sri Satchidananda Sadguru Sainatha Maharaj Ki Jai ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Shraddha-Saburi & Sai Baba Aarti Verses",
+      "titleTe": "శ్రద్ధ-సబూరి & సాయిబాబా హారతి పంక్తులు",
+      "meaningEn": "Traditional verses celebrating Baba's teachings of faith (Shraddha) and patience (Saburi).",
+      "meaningTe": "శ్రద్ధ, సబూరి తత్వాన్ని, బాబా కరుణను చాటే భక్తి పంక్తులు.",
+      "entries": [
+        {
+          "te": "శ్రద్ధా సబూరి — విశ్వాసం, ఓర్పు సద్గురు సాయి బోధనలు • సబ్కా మాలిక్ ఏక్ ||",
+          "en": "Shraddha and Saburi (Faith and Patience) • Sabka Malik Ek (One Supreme Light dwells in all)."
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Shirdi Dwarkamai, Sacred Dhuni & Udi Blessings",
+      "titleTe": "శిరిడీ ద్వారకామాయి, ధుని & విభూతి (ఉది) మహిమ",
+      "meaningEn": "How Sai Baba tended the sacred Dhuni fire at Dwarkamai and blessed devotees with Udi.",
+      "meaningTe": "శిరిడీ ద్వారకామాయిలో నిరంతరం ధుని వెలిగిస్తూ, ఉది ప్రసాదంతో భక్తుల కష్టాలను తీర్చిన సాయిబాబా మహిమ.",
+      "entries": [
+        {
+          "te": "శిరిడీలోని ద్వారకామాయిలో నిరంతరం ధుని వెలిగిస్తూ, నిస్వార్థ సేవ, ప్రేమ, సహనమే నిజమైన భక్తి అని బోధించిన సద్గురువు శిరిడీ సాయిబాబా.",
+          "en": "At Shirdi's Dwarkamai, Sai Baba tended the sacred Dhuni and taught that selfless service, truth, and patience lead to peace."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Sai Ram & Sri Sainathaya Namah Japa",
+      "titleTe": "ఓం సాయి రామ్ & ఓం శ్రీ సాయినాథాయ నమః జపం",
+      "meaningEn": "Peaceful repetitive chant for calm mind and inner strength.",
+      "meaningTe": "మనశ్శాంతి కోసం జపించే ఓం సాయి రామ్ జపం.",
+      "entries": [
+        {
+          "te": "ఓం సాయి రామ్ • ఓం శ్రీ సాయినాథాయ నమః • జై జై సాయి రామ్ ||",
+          "en": "Om Sai Ram • Om Sri Sainathaya Namah • Jai Jai Sai Ram ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Shirdi Sai Baba Mangala Harathi",
+      "titleTe": "శిరిడీ సాయిబాబా మంగళ హారతి",
+      "meaningEn": "Auspicious lamp offering sung in devotion to Sadguru Sai Baba.",
+      "meaningTe": "సద్గురు సాయిబాబాకు సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — శిరిడీ సాయిబాబాకు శుభ మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Shirdi Sai Baba ||"
+        }
+      ]
+    }
+  ]
+}

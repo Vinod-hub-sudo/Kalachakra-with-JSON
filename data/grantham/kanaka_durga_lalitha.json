@@ -1,0 +1,77 @@
+{
+  "id": "kanaka_durga_lalitha",
+  "nameEn": "Kanaka Durga & Lalitha",
+  "nameTe": "శ్రీ కనకదుర్గ & లలితా దేవి",
+  "emoji": "🌺",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Sarva Mangala Mangalye & Sri Lalitha Dhyana Slokas",
+      "titleTe": "సర్వ మంగళ మాంగళ్యే & శ్రీ లలితా ధ్యాన శ్లోకాలు",
+      "meaningEn": "Invocations to Vijayawada Kanaka Durga, Srisailam Bhramaramba, and Sri Lalitha Tripurasundari.",
+      "meaningTe": "ఇంద్రకీలాద్రి కనకదుర్గమ్మ, భ్రమరాంబికా మరియు శ్రీ లలితా త్రిపురసుందరీ అమ్మవారి ధ్యాన శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "సర్వ మంగళ మాంగళ్యే శివే సర్వార్థ సాధికే | శరణ్యే త్ర్యంబకే గౌరి నారాయణి నమోఽస్తు తే ||",
+          "en": "Sarva Mangala Mangalye Shive Sarvartha Sadhike | Sharanye Tryambake Gauri Narayani Namostu Te ||"
+        },
+        {
+          "te": "యా దేవీ సర్వభూతేషు శక్తిరూపేణ సంస్థితా | నమస్తస్యై నమస్తస్యై నమస్తస్యై నమో నమః ||",
+          "en": "Ya Devi Sarva-Bhuteshu Shakti-Rupena Samsthita | Namastasyai Namastasyai Namastasyai Namo Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Aigiri Nandini (Mahishasura Mardini Stotram)",
+      "titleTe": "అయిగిరి నందిని (మహిషాసుర మర్దిని స్తోత్రం)",
+      "meaningEn": "Classical stotram celebrating Mother Adi Shakti vanquishing Mahishasura.",
+      "meaningTe": "మహిషాసురుని సంహరించిన ఆదిశక్తి వైభవాన్ని కీర్తించే స్తోత్రం.",
+      "entries": [
+        {
+          "te": "అయి గిరినందిని నందితమేదిని విశ్వవినోదిని నందినుతే | గిరివరవింధ్యశిరోధినివాసిని విష్ణువిలాసిని జిష్ణునుతే ||",
+          "en": "Ayi Giri-Nandini Nandita-Medini Vishva-Vinodini Nandinute | Giri-Vara-Vindhya-Shirodhi-Nivasini Vishnu-Vilasini Jishnunute ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Indrakeeladri Kanaka Durga & Dasara Navaratri Alankarams",
+      "titleTe": "ఇంద్రకీలాద్రి కనకదుర్గమ్మ & దసరా నవరాత్రి అలంకారాలు",
+      "meaningEn": "How Goddess Durga blessed Arjuna and Sage Indrakeela on the banks of River Krishna at Vijayawada.",
+      "meaningTe": "కృష్ణా నది తీరంలో ఇంద్రకీలుని తపస్సుకు మెచ్చి వెలసిన కనకదుర్గమ్మ మహిమ మరియు దసరా నవరాత్రి వైభవం.",
+      "entries": [
+        {
+          "te": "కృష్ణా నదీ తీరాన ఇంద్రకీలాద్రిపై స్వయంభువుగా వెలసిన శ్రీ కనకదుర్గా దేవి శరన్నవరాత్రులలో తొమ్మిది అలంకారాలలో భక్తులకు దర్శనమిస్తూ సర్వశుభాలను ప్రసాదిస్తారు.",
+          "en": "Self-manifested on Indrakeeladri beside the Krishna river, Sri Kanaka Durga blesses devotees in nine sacred alankarams during Sharad Navaratri."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Dum Durgayai & Sri Matre Namah Japa",
+      "titleTe": "ఓం దుం దుర్గాయై నమః & శ్రీ మాత్రే నమః జపం",
+      "meaningEn": "Devotional chanting of Mother's auspicious names.",
+      "meaningTe": "అమ్మవారి మంగళ నామాలను స్మరించే జపం.",
+      "entries": [
+        {
+          "te": "ఓం దుం దుర్గాయై నమః • శ్రీ మాత్రే నమః • జై కనకదుర్గా ||",
+          "en": "Om Dum Durgayai Namah • Sri Matre Namah • Jai Kanaka Durga ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Kanaka Durga & Lalitha Mangala Harathi",
+      "titleTe": "శ్రీ కనకదుర్గ & లలితా మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi offered to Devi.",
+      "meaningTe": "అమ్మవారికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — ఇంద్రకీలాద్రి కనకదుర్గమ్మకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Kanaka Durga ||"
+        }
+      ]
+    }
+  ]
+}

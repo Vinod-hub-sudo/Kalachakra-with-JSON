@@ -1,0 +1,81 @@
+{
+  "id": "shiva",
+  "nameEn": "Lord Shiva & Mallikarjuna",
+  "nameTe": "శ్రీ పరమశివుడు & మల్లికార్జున స్వామి",
+  "emoji": "🔱",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Mahamrityunjaya Mantra & Shiva Panchakshari Stotram",
+      "titleTe": "మహామృత్యుంజయ మంత్రం & శివ పంచాక్షరి స్తోత్రం",
+      "meaningEn": "Vedic Tryambakam invocation for vitality and fearlessness alongside Adi Shankara's Panchakshari Stotram.",
+      "meaningTe": "ఆరోగ్యం, అభయం కోసం పఠించే త్రయంబక మంత్రం మరియు ఆదిశంకరుల శివ పంచాక్షరి స్తోత్రం.",
+      "entries": [
+        {
+          "te": "ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||",
+          "en": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam | Urvarukamiva Bandhanan Mrityor-Mukshiya Ma-Amritat ||"
+        },
+        {
+          "te": "నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ | నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై 'న' కారాయ నమః శివాయ ||",
+          "en": "Nagendraharaya Trilochanaya Bhasmangaragaya Maheshvaraya | Nityaya Shuddhaya Digambaraya Tasmai 'Na' Karaya Namah Shivaya ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Lingashtakam, Bilvashtakam & Srisailam Mallikarjuna Stuti",
+      "titleTe": "లింగాష్టకం, బిల్వాష్టకం & శ్రీశైల మల్లికార్జున స్తుతి",
+      "meaningEn": "Hymns honoring Jyotirlinga worship and Srisailam Mallikarjuna Swamy.",
+      "meaningTe": "జ్యోతిర్లింగ ఆరాధనను, శ్రీశైల మల్లికార్జున స్వామి మహిమను కొనియాడే స్తోత్ర పంక్తులు.",
+      "entries": [
+        {
+          "te": "బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||",
+          "en": "Brahma-Murari Surarchita Lingam Nirmala-Bhasita Shobhita Lingam | Janmaja Duhkha Vinashaka Lingam Tat-Pranamami Sadashiva Lingam ||"
+        },
+        {
+          "te": "త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారకం ఏకబిల్వం శివార్పణమ్ ||",
+          "en": "Tridalam Trigunakaram Trinetram Cha Triyayudham | Trijanma Papa-Samharakam Eka-Bilvam Shivarpannam ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Samudra Manthanam (Neelakantha) & Jyotirlinga Mahatmyam",
+      "titleTe": "క్షీరసాగర మథనం (నీలకంఠుడు) & ద్వాదశ జ్యోతిర్లింగ మహాత్మ్యం",
+      "meaningEn": "Why Lord Shiva held Halahala in his throat to save creation and manifested across the twelve Jyotirlingas including Srisailam.",
+      "meaningTe": "లోకరక్షణార్థం హాలాహలాన్ని కంఠంలో దాచుకున్న నీలకంఠుని త్యాగం మరియు శ్రీశైల మల్లికార్జున జ్యోతిర్లింగ విశేషం.",
+      "entries": [
+        {
+          "te": "క్షీరసాగర మథనంలో ఉద్భవించిన హాలాహల విషాన్ని లోకకళ్యాణం కోసం కంఠంలో నిలిపిన పరమశివుడు, ద్వాదశ జ్యోతిర్లింగాలలో ఒకటైన శ్రీశైలంలో భ్రమరాంబికా సమేత మల్లికార్జునునిగా కొలువై ఉన్నారు.",
+          "en": "Holding Halahala in his throat for universal welfare, Lord Shiva presides as Sri Mallikarjuna alongside Goddess Bhramaramba at Srisailam."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Namah Shivaya & Shambho Sadashiva Chanting",
+      "titleTe": "ఓం నమః శివాయ & శంభో సదాశివ నామ జపం",
+      "meaningEn": "Steady Panchakshari chant for inner stillness.",
+      "meaningTe": "మనశ్శాంతి, అంతర్ముఖ ధ్యానం కోసం జపించే పంచాక్షరి మంత్రం.",
+      "entries": [
+        {
+          "te": "ఓం నమః శివాయ • శివాయ నమః ఓం • హర హర మహాదేవ ||",
+          "en": "Om Namah Shivaya • Shivaya Namah Om • Hara Hara Mahadeva ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Karpura Gauram & Shiva Mangala Harathi",
+      "titleTe": "కర్పూర గౌరం & శివ మంగళ హారతి",
+      "meaningEn": "Traditional camphor lamp invocation uniting Shiva and Parvati.",
+      "meaningTe": "పార్వతీ పరమేశ్వరులకు సమర్పించే కర్పూర మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "కర్పూర గౌరం కరుణావతారం సంసారసారం భుజగేంద్రహారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీసహితం నమామి ||",
+          "en": "Karpura Gauram Karunavataram Samsara-Saram Bhujagendraharm | Sada Vasantam Hridayaravinde Bhavam Bhavani-Sahitam Namami ||"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "rama",
+  "nameEn": "Sri Kodanda Rama",
+  "nameTe": "శ్రీ సీతారామచంద్ర స్వామి",
+  "emoji": "🏹",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Sri Rama Raksha Stotram & Nama Ramayanam",
+      "titleTe": "శ్రీ రామ రక్షా స్తోత్రం & నామ రామాయణం",
+      "meaningEn": "Protective verses invoking Sri Kodanda Rama, Sita Devi, and Lakshmana.",
+      "meaningTe": "శ్రీరామ రక్షా కవచ శ్లోకాలు మరియు నామ రామాయణ పంక్తులు.",
+      "entries": [
+        {
+          "te": "శ్రీరామ రామ రామేతి రమే రామే మనోరమే | సహస్రనామ తత్తుల్యం రామనామ వరాననే ||",
+          "en": "Sri Rama Rama Rameti Rame Rame Manorame | Sahasranama Tattulyam Rama-Nama Varanane ||"
+        },
+        {
+          "te": "అపదామపహర్తారం దాతారం సర్వసంపదామ్ | లోకాభిరామం శ్రీరామం భూయో భూయో నమామ్యహమ్ ||",
+          "en": "Apadam-Apahartaram Dataram Sarva-Sampadam | Lokabhiramam Sri-Ramam Bhuyo Bhuyo Namamyaham ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Bhadrachala Ramadasu & Tyagaraja Keertanalu",
+      "titleTe": "భద్రాచల రామదాసు & త్యాగరాజ కీర్తనలు",
+      "meaningEn": "Classic Telugu compositions of Kancherla Gopanna (Ramadasu) and Saint Tyagaraja.",
+      "meaningTe": "భక్త రామదాసు, త్యాగయ్య స్వామి వారి ప్రసిద్ధ రామభక్తి కీర్తనలు.",
+      "entries": [
+        {
+          "te": "ఇక్ష్వాకు కుల తిలకా ఇకనైన పలుకరాదా | ఎక్కడి కరుణ నీకు ఎందులకు దాచితివో ||",
+          "en": "Ikshvaku Kula Tilaka Ikanaina Palukarada — O jewel of the Ikshvaku dynasty, will You not answer now?"
+        },
+        {
+          "te": "పలుకే బంగారమాయెనా కోదండపాణి | పలుకే బంగారమాయెనా ||",
+          "en": "Paluke Bangaramayena Kodandapani — Has Your speech become as precious as gold, O Kodandapani?"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Ramayana Dharma & Bhadrachalam Sita Rama Kalyanam",
+      "titleTe": "రామాయణ ధర్మ సారం & భద్రాద్రి సీతారామ కల్యాణం",
+      "meaningEn": "The ideals of truth, duty, and devotion exemplified in Srimad Ramayana and celebrated at Bhadrachalam.",
+      "meaningTe": "సత్యనిష్ఠ, పితృవాక్య పరిపాలన, ధర్మరక్షణకు ప్రతీక అయిన శ్రీరామాయణం మరియు భద్రాచల క్షేత్ర విశేషం.",
+      "entries": [
+        {
+          "te": "పునర్వసు నక్షత్రంలో చైత్ర శుద్ధ నవమి నాడు జన్మించిన శ్రీరాముడు ధర్మమార్గానికి ఆదర్శంగా నిలిచి, భద్రాద్రిపై సీతాలక్ష్మణ సమేతంగా కొలువై భక్తులను అనుగ్రహిస్తున్నారు.",
+          "en": "Born on Chaitra Shukla Navami in Punarvasu Nakshatra, Sri Rama embodied dharma and blesses devotees at Bhadrachalam alongside Sita and Lakshmana."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Sri Rama Jayam Taraka Nama Japa",
+      "titleTe": "శ్రీ రామ జయం తారక నామ జపం",
+      "meaningEn": "Uplifting Taraka mantra chanting.",
+      "meaningTe": "తారక మంత్రమైన శ్రీరామ నామ జపం.",
+      "entries": [
+        {
+          "te": "శ్రీ రామ జయం • జై జై రామ • శ్రీ సీతారామచంద్రాయ నమః ||",
+          "en": "Sri Rama Jayam • Jai Jai Rama • Sri Sita Ramachandraya Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sita Ramachandra Mangala Harathi",
+      "titleTe": "సీతారామచంద్ర మంగళ హారతి",
+      "meaningEn": "Auspicious mangalam verses to Sita Rama.",
+      "meaningTe": "సీతారామచంద్ర స్వామికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — భద్రాద్రి సీతారామచంద్రునకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Bhadradri Sita Ramachandra ||"
+        }
+      ]
+    }
+  ]
+}

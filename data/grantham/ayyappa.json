@@ -1,0 +1,77 @@
+{
+  "id": "ayyappa",
+  "nameEn": "Sri Ayyappa Swamy",
+  "nameTe": "శ్రీ అయ్యప్ప స్వామి (ధర్మశాస్తా)",
+  "emoji": "🏔️",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Bhutanatha Sadananda & Hariharatmaja Ashtakam",
+      "titleTe": "భూతనాథ సదానంద & హరిహరాత్మజాష్టకం (హరివరాసనం)",
+      "meaningEn": "Sacred Sabarimala invocations to Dharma Sastha, born of Hari and Hara.",
+      "meaningTe": "శబరిమల శ్రీ ధర్మశాస్తా అయ్యప్ప స్వామిని స్మరించే ధ్యాన శ్లోకం మరియు హరివరాసనం.",
+      "entries": [
+        {
+          "te": "భూతనాథ సదానంద సర్వభూత దయాపర | రక్ష రక్ష మహాబాహో శాస్త్రే తుభ్యం నమో నమః ||",
+          "en": "Bhutanatha Sadananda Sarvabhuta Dayapara | Raksha Raksha Mahabaho Shastre Tubhyam Namo Namah ||"
+        },
+        {
+          "te": "హరివరాసనం విశ్వమోహనం హరిదధీశ్వరం ఆరాధ్యపాదుకమ్ | అరివిమర్దనం నిత్యనర్తనం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "Harivarasanam Vishvamohanam Haridadhishvaram Aradhyapadukam | Arivimardanam Nityanartanam Hariharatmajam Devamashraye ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Pallikattu Sabarimalaikku & Swamy Sharanam Verses",
+      "titleTe": "పల్లికట్టు శబరిమలకు & అయ్యప్ప శరణు ఘోష పంక్తులు",
+      "meaningEn": "Devotional verses sung during Mandala-Makaravilakku vratham and Irumudi pilgrimage.",
+      "meaningTe": "మండల దీక్ష, ఇరుముడి యాత్ర మరియు మకరజ్యోతి దర్శన వేళల్లో ఆలపించే భక్తి పంక్తులు.",
+      "entries": [
+        {
+          "te": "స్వామియే శరణం అయ్యప్ప • హరిహర సుతనే శరణం అయ్యప్ప • పందళ రాజా శరణం అయ్యప్ప ||",
+          "en": "Swamiye Sharanam Ayyappa • Harihara Sutane Sharanam Ayyappa • Pandala Raja Sharanam Ayyappa ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Manikanta of Pandalam, Puli Paal & Sabarimala Tatvamasi",
+      "titleTe": "పందళ మణికంఠుని కథ & శబరిమల 'తత్త్వమసి' సందేశం",
+      "meaningEn": "How young Manikanta fulfilled the quest for tigress milk and established Sabarimala's 18 sacred steps.",
+      "meaningTe": "పందళ రాజుకు లభించిన మణికంఠుడు పులిపాలు తెచ్చి, శబరిమల పదునెట్టాంబడిపై కొలువై 'తత్త్వమసి' అనే అద్వైత సత్యాన్ని బోధించిన కథ.",
+      "entries": [
+        {
+          "te": "హరిహర పుత్రుడైన మణికంఠుడు శబరిమలలో పదునెట్టాంబడి (18 మెట్లు) పై కొలువై, 'తత్త్వమసి' (నీవే అది) అనే మహావాక్యంతో సమస్త భక్తులలో దైవత్వాన్ని దర్శించే మార్గాన్ని చూపారు.",
+          "en": "Enthroned above the 18 sacred steps at Sabarimala, Lord Ayyappa embodies 'Tat Tvam Asi'—seeing the divine in every fellow pilgrim."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Swamiye Sharanam Ayyappa Sharanu Ghosha",
+      "titleTe": "స్వామియే శరణం అయ్యప్ప శరణు ఘోష",
+      "meaningEn": "Rhythmic Sabarimala sharanu chant.",
+      "meaningTe": "అయ్యప్ప శరణు ఘోష జపం.",
+      "entries": [
+        {
+          "te": "స్వామియే శరణం అయ్యప్ప • శరణం అయ్యప్ప స్వామి శరణం అయ్యప్ప ||",
+          "en": "Swamiye Sharanam Ayyappa • Sharanam Ayyappa Swami Sharanam Ayyappa ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Dharma Sastha Ayyappa Mangala Harathi",
+      "titleTe": "శ్రీ ధర్మశాస్తా అయ్యప్ప మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Lord Ayyappa.",
+      "meaningTe": "శబరిమల శ్రీ అయ్యప్ప స్వామికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — శబరిగిరి వాసుడు అయ్యప్ప స్వామికి మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Lord Ayyappa ||"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "krishna",
+  "nameEn": "Sri Krishna & Guruvayurappan",
+  "nameTe": "శ్రీ కృష్ణుడు & గురువాయూరప్పన్",
+  "emoji": "🦚",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Vasudeva Sutam Devam & Bhagavad Gita Dhyana Slokas",
+      "titleTe": "వసుదేవ సుతం దేవం & భగవద్గీత ధ్యాన శ్లోకాలు",
+      "meaningEn": "Classical invocations to Jagadguru Sri Krishna and the essence of Srimad Bhagavad Gita.",
+      "meaningTe": "జగద్గురువు శ్రీకృష్ణ పరమాత్మను, భగవద్గీతా సారాన్ని స్మరించే ధ్యాన శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "వసుదేవ సుతం దేవం కంసచాణూరమర్దనమ్ | దేవకీ పరమానందం కృష్ణం వందే జగద్గురుమ్ ||",
+          "en": "Vasudeva-Sutam Devam Kamsa-Chanura-Mardanam | Devaki-Paramanandam Krishnam Vande Jagadgurum ||"
+        },
+        {
+          "te": "కర్మణ్యేవాధికారస్తే మా ఫలేషు కదాచన | మా కర్మఫలహేతుర్భూర్మా తే సంగోఽస్త్వకర్మణి ||",
+          "en": "Karmanyevadhikaraste Ma Phaleshu Kadachana | Ma Karma-Phala-Hetur-Bhur-Ma Te Sangostvakarmani ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Madhurashtakam & Bammera Potana Bhagavatam Padyalu",
+      "titleTe": "మధురాష్టకం & బమ్మెర పోతన భాగవత పద్యాలు",
+      "meaningEn": "Vallabhacharya's Madhurashtakam and Potana's classic Telugu Bhagavatam verses.",
+      "meaningTe": "వల్లభాచార్యుల మధురాష్టకం మరియు బమ్మెర పోతన మహాకవి భాగవత పద్య రత్నాలు.",
+      "entries": [
+        {
+          "te": "అధరం మధురం వదనం మధురం నయనం మధురం హసితం మధురమ్ | హృదయం మధురం గమనం మధురం మధురాధిపతేరఖిలం మధురమ్ ||",
+          "en": "Adharam Madhuram Vadanam Madhuram Nayanam Madhuram Hasitam Madhuram | Hridayam Madhuram Gamanam Madhuram Madhuradhipater-Akhilam Madhuram ||"
+        },
+        {
+          "te": "కలడందురు దీనులయెడ కలడందురు పరమయోగి గణముల పాలన్ ||",
+          "en": "He dwells wherever the humble call in sincere devotion — Bammera Potana's Srimad Bhagavatam."
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Gokula Leelas, Govardhana & Kurukshetra Geetopadesam",
+      "titleTe": "గోకుల లీలలు, గోవర్ధనోద్ధరణ & కురుక్షేత్ర గీతోపదేశం",
+      "meaningEn": "Sri Krishna's childhood leelas in Brindavan, lifting Mount Govardhana, and delivering the Bhagavad Gita.",
+      "meaningTe": "బృందావన లీలలు, గోవర్ధన గిరి ధారణ, కురుక్షేత్ర సంగ్రామంలో అర్జునునికి చేసిన భగవద్గీతోపదేశ విశేషం.",
+      "entries": [
+        {
+          "te": "శ్రావణ బహుళ అష్టమి రోహిణి నక్షత్రంలో అవతరించిన శ్రీకృష్ణుడు బాలలీలలతో ఆనందాన్ని పంచి, భగవద్గీత ద్వారా నిష్కామ కర్మయోగ సందేశాన్ని లోకానికి అందించారు.",
+          "en": "Born on Shravana Bahula Ashtami in Rohini Nakshatra, Sri Krishna shared joy in Brindavan and imparted the timeless wisdom of the Bhagavad Gita."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Namo Bhagavate Vasudevaya & Hare Krishna Japa",
+      "titleTe": "ఓం నమో భగవతే వాసుదేవాయ & హరే కృష్ణ జపం",
+      "meaningEn": "Dwadashakshari mantra and joyful Krishna sankirtan.",
+      "meaningTe": "ద్వాదశాక్షరి మంత్రం మరియు కృష్ణ సంకీర్తన.",
+      "entries": [
+        {
+          "te": "ఓం నమో భగవతే వాసుదేవాయ • హరే కృష్ణ హరే కృష్ణ కృష్ణ కృష్ణ హరే హరే ||",
+          "en": "Om Namo Bhagavate Vasudevaya • Hare Krishna Hare Krishna Krishna Krishna Hare Hare ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Krishna & Rukmini-Satyabhama Mangala Harathi",
+      "titleTe": "శ్రీ కృష్ణ మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Lord Sri Krishna.",
+      "meaningTe": "శ్రీకృష్ణ పరమాత్మకు సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — బృందావన కృష్ణునకు, గురువాయూరప్పకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Krishna ||"
+        }
+      ]
+    }
+  ]
+}

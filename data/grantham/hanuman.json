@@ -1,0 +1,81 @@
+{
+  "id": "hanuman",
+  "nameEn": "Sri Anjaneya (Hanuman)",
+  "nameTe": "శ్రీ ఆంజనేయ స్వామి (హనుమంతుడు)",
+  "emoji": "🐒",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Manojavam Marutatulyavegam & Panchamukha Hanuman Slokas",
+      "titleTe": "మనోజవం మారుతతుల్యవేగం & పంచముఖ ఆంజనేయ శ్లోకాలు",
+      "meaningEn": "Invocations to Sri Anjaneya of Kondagattu, Karmanghat, and Kasapuram for strength and intellect.",
+      "meaningTe": "కొండగట్టు, కర్మన్‌ఘాట్, కసాపురం ఆంజనేయ స్వామి అనుగ్రహం కోసం పఠించే ధ్యాన శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "మనోజవం మారుతతుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ | వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ||",
+          "en": "Manojavam Marutatulyavegam Jitendriyam Buddhimatam Varishtham | Vatatmajam Vanarayutha-Mukhyam Sri-Ramadutam Sharanam Prapadye ||"
+        },
+        {
+          "te": "బుద్ధిర్బలం యశో ధైర్యం నిర్భయత్వమరోగతా | అజాడ్యం వాక్పటుత్వం చ హనుమత్స్మరణాద్భవేత్ ||",
+          "en": "Buddhir-Balam Yasho Dhairyam Nirbhayatvam-Arogata | Ajadyam Vak-Patutvam Cha Hanumat-Smaranad-Bhavet ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Sri Hanuman Chalisa (Opening & Closing Doha-Chaupai)",
+      "titleTe": "శ్రీ హనుమాన్ చాలీసా (ప్రారంభ & ముగింపు పంక్తులు)",
+      "meaningEn": "Goswami Tulsidas's beloved devotional hymn to Bajrangbali.",
+      "meaningTe": "గోస్వామి తులసీదాసు రచించిన శ్రీ హనుమాన్ చాలీసా పవిత్ర పంక్తులు.",
+      "entries": [
+        {
+          "te": "జయ హనుమాన్ జ్ఞాన గుణ సాగర్ | జయ కపీశ తిహు లోక ఉజాగర్ || రామదూత అతులిత బలధామా | అంజని పుత్ర పవనసుత నామా ||",
+          "en": "Jaya Hanuman Jnana Guna Sagar | Jaya Kapisha Tihu Loka Ujagar || Ramaduta Atulita Baladhama | Anjani Putra Pavanasuta Nama ||"
+        },
+        {
+          "te": "పవన తనయ సంకట హరణ మంగళ మూరతి రూప్ | రామ లఖన సీతా సహిత హృదయ బసహు సుర భూప్ ||",
+          "en": "Pavana Tanaya Sankata Harana Mangala Murati Rup | Rama Lakhana Sita Sahita Hridaya Basahu Sura Bhup ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Sundarakanda Leap Across the Ocean & Sanjeevani Mountain",
+      "titleTe": "సుందరకాండ సముద్ర లంఘనం & సంజీవని పర్వత గాథ",
+      "meaningEn": "Hanuman's selfless devotion in finding Sita Devi in Lanka and bringing the Sanjeevani herb to save Lakshmana.",
+      "meaningTe": "లంకలో సీతమ్మను దర్శించి రాముని ముద్రిక అందించిన సుందరకాండ ఘట్టం మరియు సంజీవని పర్వతాన్ని తెచ్చిన వీరగాథ.",
+      "entries": [
+        {
+          "te": "శ్రీరామ నామ స్మరణతో నూరు యోజనాల సముద్రాన్ని దాటి సీతమ్మకు అభయమిచ్చి, యుద్ధంలో సంజీవని పర్వతాన్ని తీసుకువచ్చి లక్ష్మణుని ప్రాణాలు కాపాడిన చిరంజీవి శ్రీ ఆంజనేయుడు.",
+          "en": "Crossing the ocean with Rama's name on his lips and bringing the Sanjeevani mountain, Chiranjeevi Hanuman remains the eternal symbol of devotion."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Sri Hanumate Namah & Jai Bajrangbali Japa",
+      "titleTe": "ఓం శ్రీ హనుమతే నమః & జై వీర హనుమాన్ జపం",
+      "meaningEn": "Courage and focus chant.",
+      "meaningTe": "ధైర్యం, రక్షణ కోసం జపించే హనుమత్ మంత్రం.",
+      "entries": [
+        {
+          "te": "ఓం శ్రీ హనుమతే నమః • జై శ్రీరామ్ • జై వీర హనుమాన్ ||",
+          "en": "Om Sri Hanumate Namah • Jai Sri Ram • Jai Veera Hanuman ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Anjaneya Swamy Mangala Harathi",
+      "titleTe": "శ్రీ ఆంజనేయ స్వామి మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Lord Hanuman.",
+      "meaningTe": "శ్రీ ఆంజనేయ స్వామికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — అంజనీపుత్రుడైన ఆంజనేయ స్వామికి మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Anjaneya Swamy ||"
+        }
+      ]
+    }
+  ]
+}

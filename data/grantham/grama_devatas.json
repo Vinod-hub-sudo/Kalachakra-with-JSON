@@ -1,0 +1,81 @@
+{
+  "id": "grama_devatas",
+  "nameEn": "Grama Devatas & Sammakka",
+  "nameTe": "తెలంగాణ-ఆంధ్ర గ్రామదేవతలు & సమ్మక్క-సారక్క",
+  "emoji": "🪘",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Mahankali, Maisamma, Pochamma, Yellamma & Peddamma Invocations",
+      "titleTe": "మహంకాళి, మైసమ్మ, పోచమ్మ, ఎల్లమ్మ & పెద్దమ్మ ప్రార్థనలు",
+      "meaningEn": "Protective invocations to the guardian mother deities of Telangana and Andhra Pradesh.",
+      "meaningTe": "తెలంగాణ, ఆంధ్రప్రదేశ్ గ్రామాలను, కుటుంబాలను చల్లగా కాపాడే గ్రామదేవతల ప్రార్థన శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "ఓం శ్రీ ఉజ్జయినీ మహంకాళి దేవ్యై నమః • మైసమ్మ, పోచమ్మ, ఎల్లమ్మ, పెద్దమ్మ, ముత్యాలమ్మ తల్లులకు వందనం ||",
+          "en": "Om Sri Ujjaini Mahankali Devyai Namah • Salutations to Maisamma, Pochamma, Yellamma, Peddamma, and Muthyalamma ||"
+        },
+        {
+          "te": "సర్వబాధా ప్రశమనం త్రైలోక్యస్యాఖిలేశ్వరి | ఏవమేవ త్వయా కార్యమస్మద్వైరి వినాశనమ్ ||",
+          "en": "Sarva-Badha Prashamanam Trailokyasyakhileshvari | Evameva Tvaya Karyam-Asmad-Vairi Vinashanam ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Bonalu & Medaram Sammakka-Sarakka Folk Devotional Verses",
+      "titleTe": "బోనాలు & మేడారం సమ్మక్క-సారక్క జానపద భక్తి గీత పంక్తులు",
+      "meaningEn": "Traditional Telangana devotional verses sung during Ashada Bonalu and Medaram Sammakka-Sarakka Jatara.",
+      "meaningTe": "ఆషాఢ బోనాల జాతర మరియు మేడారం సమ్మక్క-సారక్క మహాజాతరలో భక్తులు ఆలపించే భక్తి పంక్తులు.",
+      "entries": [
+        {
+          "te": "బంగారు బోనమెత్తి బారులు తీరినారు • ఉజ్జయినీ మహంకాళి తల్లి నీకు మొక్కులమ్మా ||",
+          "en": "Carrying golden Bonam pots in devotion, devotees offer heartfelt prayers to Mother Ujjaini Mahankali."
+        },
+        {
+          "te": "మేడారం వనదేవతలు సమ్మక్క సారలమ్మ • భక్తుల పాలిట కల్పవల్లులు ||",
+          "en": "Forest goddesses Sammakka and Saralamma of Medaram — eternal protectors of devotees."
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Secunderabad Bonalu (1813) & Medaram Sammakka-Sarakka Heritage",
+      "titleTe": "సికింద్రాబాద్ బోనాల చరిత్ర (1813) & మేడారం సమ్మక్క-సారక్క గాథ",
+      "meaningEn": "The heritage of Telangana Bonalu in Hyderabad-Secunderabad and the tribal valor of Sammakka-Sarakka at Medaram.",
+      "meaningTe": "హైదరాబాద్-సికింద్రాబాద్ బోనాల పండుగ చారిత్రక నేపథ్యం మరియు మేడారం సమ్మక్క-సారక్క వీరగాథ.",
+      "entries": [
+        {
+          "te": "1813లో జంటనగరాలలో ప్రబలిన వ్యాధుల నివారణకు అమ్మవారికి మొక్కుకుని బోనాలు సమర్పించడంతో ప్రారంభమైన ఉజ్జయినీ మహంకాళి బోనాలు, మరియు మేడారం అడవులలో ధర్మం కోసం పోరాడిన సమ్మక్క-సారక్కల మహాజాతర తెలుగు సంస్కృతిలో అపూర్వమైనవి.",
+          "en": "Ujjaini Mahankali Bonalu in Secunderabad-Hyderabad and the biennial Medaram Sammakka-Sarakka Jatara stand as pillars of Telangana folk devotion."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Jai Mahankali & Jai Sammakka-Sarakka Chanting",
+      "titleTe": "జై మహంకాళి & జై సమ్మక్క-సారక్క నామ జపం",
+      "meaningEn": "Devotional invocation of Grama Devatas.",
+      "meaningTe": "గ్రామదేవతలను స్మరించే జప పంక్తులు.",
+      "entries": [
+        {
+          "te": "జై ఉజ్జయినీ మహంకాళి • జై సమ్మక్క సారలమ్మ • జై పోచమ్మ తల్లి ||",
+          "en": "Jai Ujjaini Mahankali • Jai Sammakka Saralamma • Jai Pochamma Talli ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Grama Devata & Sammakka-Sarakka Mangala Harathi",
+      "titleTe": "గ్రామదేవతల & సమ్మక్క-సారక్క మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi for village and family well-being.",
+      "meaningTe": "గ్రామ క్షేమం, కుటుంబ రక్షణ కోసం సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — మహంకాళి, సమ్మక్క-సారక్క తల్లులకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Mahankali and Sammakka-Sarakka ||"
+        }
+      ]
+    }
+  ]
+}

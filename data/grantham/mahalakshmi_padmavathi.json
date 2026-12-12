@@ -1,0 +1,77 @@
+{
+  "id": "mahalakshmi_padmavathi",
+  "nameEn": "Mahalakshmi & Padmavathi",
+  "nameTe": "శ్రీ మహాలక్ష్మి & పద్మావతి అమ్మవారు",
+  "emoji": "🪙",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Mahalakshmi Ashtakam & Padmavathi Dhyana Slokas",
+      "titleTe": "మహాలక్ష్మీ అష్టకం & శ్రీ పద్మావతి ధ్యాన శ్లోకాలు",
+      "meaningEn": "Invocations to Ashtalakshmi and Tiruchanur Sri Padmavathi Devi for prosperity, peace, and grace.",
+      "meaningTe": "అష్టలక్ష్ములను, తిరుచానూరు శ్రీ పద్మావతి అమ్మవారిని స్మరించే స్తోత్ర శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "నమస్తేఽస్తు మహామాయే శ్రీపీఠే సురపూజితే | శంఖచక్ర గదాహస్తే మహాలక్ష్మి నమోఽస్తు తే ||",
+          "en": "Namastestu Mahamaye Sripithe Surapujite | Shankha-Chakra Gada-Haste Mahalakshmi Namostu Te ||"
+        },
+        {
+          "te": "పద్మాననే పద్మ ఊరు పద్మాక్షీ పద్మసంభవే | తన్మే భజసి పద్మాక్షీ యేన సౌఖ్యం లభామ్యహమ్ ||",
+          "en": "Padmanane Padma-Uru Padmakshi Padmasambhave | Tanme Bhajasi Padmakshi Yena Saukhyam Labhamyaham ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Kanakadhara Stotram & Ashtalakshmi Stotram",
+      "titleTe": "కనకధారా స్తోత్రం & అష్టలక్ష్మీ స్తోత్రం",
+      "meaningEn": "Adi Shankaracharya's Kanakadhara verses and Ashtalakshmi praise.",
+      "meaningTe": "ఆదిశంకరుల కనకధారా స్తోత్రం మరియు అష్టలక్ష్మీ వైభవ పంక్తులు.",
+      "entries": [
+        {
+          "te": "అంగనం హరేః పులకభూషణమాశ్రయంతీ భృంగాంగనా ముకుళతాం బ్రజతం తమాలమ్ | అంగీకృతాఖిల విభూతిరపాంగలీలా మాంగళ్యదాస్తు మమ మంగళదేవతాయాః ||",
+          "en": "Anganam Hareh Pulaka-Bhushanam-Ashrayanti Bhringangana Mukulatam Brajatam Tamalam | Angikritakhila Vibhutir-Apanga-Lila Mangalyadastu Mama Mangala-Devatayah ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Padma Sarovaram Manifestation & Varalakshmi Vratam",
+      "titleTe": "పద్మ సరోవర ఆవిర్భావం & వరలక్ష్మీ వ్రత కథ",
+      "meaningEn": "How Sri Padmavathi emerged on a golden lotus in Tiruchanur and the grace of Shravana Friday worship.",
+      "meaningTe": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై అవతరించిన పద్మావతి అమ్మవారి కథ మరియు వరలక్ష్మీ వ్రత విశిష్టత.",
+      "entries": [
+        {
+          "te": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై అవతరించిన శ్రీ పద్మావతి అమ్మవారు భక్తుల కోర్కెలను తీరుస్తూ కరుణామూర్తిగా విరాజిల్లుతున్నారు.",
+          "en": "Emerging on a golden lotus in Tiruchanur's Padma Sarovaram, Sri Padmavathi Devi blesses devotees with harmony and abundance."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Shreem Mahalakshmyai Namah Japa",
+      "titleTe": "ఓం శ్రీం మహాలక్ష్మ్యై నమః జపం",
+      "meaningEn": "Sacred Mahalakshmi mantra japa.",
+      "meaningTe": "శ్రీ మహాలక్ష్మీ మంత్ర జపం.",
+      "entries": [
+        {
+          "te": "ఓం శ్రీం హ్రీం శ్రీం కమలే కమలాలయే ప్రసీద ప్రసీద శ్రీం హ్రీం శ్రీం ఓం మహాలక్ష్మ్యై నమః ||",
+          "en": "Om Shreem Hreem Shreem Kamale Kamalalaye Prasida Prasida Shreem Hreem Shreem Om Mahalakshmyai Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Mahalakshmi & Alamelumanga Mangala Harathi",
+      "titleTe": "శ్రీ మహాలక్ష్మి & అలమేలుమంగ మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Goddess Mahalakshmi.",
+      "meaningTe": "శ్రీ మహాలక్ష్మీ, అలమేలుమంగ అమ్మవారికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — అలమేలుమంగ పద్మావతి అమ్మవారికి మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Padmavathi Mahalakshmi ||"
+        }
+      ]
+    }
+  ]
+}

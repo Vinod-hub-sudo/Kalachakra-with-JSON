@@ -1,1 +1,77 @@
-
+{
+  "id": "narasimha",
+  "nameEn": "Sri Lakshmi Narasimha",
+  "nameTe": "శ్రీ లక్ష్మీ నృసింహ స్వామి",
+  "emoji": "🦁",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Ugram Veeram Maha Vishnum & Lakshmi Narasimha Karavalamba Stotram",
+      "titleTe": "ఉగ్రం వీరం మహావిష్ణుం & లక్ష్మీ నృసింహ కరావలంబ స్తోత్రం",
+      "meaningEn": "Invocations to Lord Narasimha of Yadadri, Ahobilam, Simhachalam, and Mangalagiri for fearless protection.",
+      "meaningTe": "యాదాద్రి, అహోబిలం, సింహాచలం, మంగళగిరి క్షేత్రాలలో కొలువైన శ్రీ నృసింహ స్వామి రక్షణ కోసం పఠించే శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "ఉగ్రం వీరం మహావిష్ణుం జ్వలంతం సర్వతోముఖమ్ | నృసింహం భీషణం భద్రం మృత్యుమృత్యుం నమామ్యహమ్ ||",
+          "en": "Ugram Veeram Maha-Vishnum Jvalantam Sarvatomukham | Nrisimham Bhishanam Bhadram Mrityu-Mrityum Namamyaham ||"
+        },
+        {
+          "te": "శ్రీమత్పయోనిధి నికేతన చక్రపాణే భోగీంద్రభోగ మణిరాజిత పుణ్యమూర్తే | యోగీశ శాశ్వత శరణ్య భవాబ్ధిపోత లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ||",
+          "en": "Srimat-Payonidhi Niketana Chakrapane Bhogindra-Bhoga Manirajita Punyamurte | Yogisha Shashvata Sharanya Bhavabdhi-Pota Lakshmi-Nrisimha Mama Dehi Karavalambam ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Narasimha Kavacham & Prahlada Stuti Verses",
+      "titleTe": "నృసింహ కవచం & ప్రహ్లాద స్తుతి పంక్తులు",
+      "meaningEn": "Devotional verses honoring Prahlada's unwavering faith and Lord Narasimha's grace.",
+      "meaningTe": "భక్త ప్రహ్లాదుని అచంచల భక్తిని, నృసింహ స్వామి కరుణను కీర్తించే స్తుతి పంక్తులు.",
+      "entries": [
+        {
+          "te": "నృసింహ కవచం వక్ష్యే ప్రహ్లాదేనోదితం పురా | సర్వరక్షాకరం పుణ్యం సర్వోపద్రవ నాశనమ్ ||",
+          "en": "Nrisimha Kavacham Vakshye Prahladenoditam Pura | Sarva-Rakshakaram Punyam Sarvopadrava Nashanam ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Stambhodbhava Avatar & Pancha Narasimha Kshetras",
+      "titleTe": "స్తంభోద్భవ అవతారం & పంచ నృసింహ క్షేత్రాల మహిమ",
+      "meaningEn": "How Lord Narasimha emerged from the palace pillar at dusk to protect Prahlada and sanctified Ahobilam and Yadadri.",
+      "meaningTe": "సంధ్యా సమయంలో స్తంభం నుండి ఆవిర్భవించి ప్రహ్లాదుని రక్షించిన పురాణ గాథ మరియు అహోబిలం, యాదాద్రి క్షేత్ర విశేషాలు.",
+      "entries": [
+        {
+          "te": "భక్త ప్రహ్లాదుని రక్షించడానికి వైశాఖ శుద్ధ చతుర్దశి సంధ్యా వేళ హిరణ్యకశిపుని సభలోని స్తంభం నుండి శ్రీమహావిష్ణువు నరసింహ రూపంలో ఆవిర్భవించి అభయమిచ్చారు.",
+          "en": "At twilight on Vaishakha Shukla Chaturdashi, Lord Vishnu emerged from the pillar as Narasimha to protect Prahlada and restore dharma."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Namo Bhagavate Narasimhaya Japa",
+      "titleTe": "ఓం నమో భగవతే నారసింహాయ జపం",
+      "meaningEn": "Courage-giving Narasimha mantra japa.",
+      "meaningTe": "భయనివారణ, ఆత్మధైర్యం కోసం జపించే నృసింహ మంత్రం.",
+      "entries": [
+        {
+          "te": "ఓం నమో భగవతే నారసింహాయ • జై లక్ష్మీ నృసింహ ||",
+          "en": "Om Namo Bhagavate Narasimhaya • Jai Lakshmi Nrisimha ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Lakshmi Narasimha Mangala Harathi",
+      "titleTe": "శ్రీ లక్ష్మీ నృసింహ మంగళ హారతి",
+      "meaningEn": "Auspicious mangalam hymn to Lord Lakshmi Narasimha.",
+      "meaningTe": "శ్రీ లక్ష్మీ నృసింహ స్వామికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — యాదాద్రి, అహోబిల లక్ష్మీ నృసింహునకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Lakshmi Narasimha ||"
+        }
+      ]
+    }
+  ]
+}

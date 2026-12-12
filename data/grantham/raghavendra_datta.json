@@ -1,0 +1,77 @@
+{
+  "id": "raghavendra_datta",
+  "nameEn": "Raghavendra & Dattatreya",
+  "nameTe": "శ్రీ రాఘవేంద్ర & దత్తాత్రేయ స్వామి",
+  "emoji": "🙏",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Guru Raghavendra Stotram & Sri Guru Dattatreya Slokas",
+      "titleTe": "శ్రీ రాఘవేంద్ర స్తోత్రం & శ్రీ గురు దత్తాత్రేయ శ్లోకాలు",
+      "meaningEn": "Invocations to Rayaru of Mantralayam and Lord Dattatreya (Pithapuram / Ganagapur).",
+      "meaningTe": "మంత్రాలయ శ్రీ రాఘవేంద్ర స్వామిని మరియు పీఠికాపురం శ్రీపాద శ్రీవల్లభ దత్తాత్రేయ స్వామిని స్మరించే శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "పూజ్యాయ రాఘవేంద్రాయ సత్యధర్మరతాయ చ | భజతాం కల్పవృక్షాయ నమతాం కామధేనవే ||",
+          "en": "Pujyaya Raghavendraya Satya-Dharma-Rataya Cha | Bhajatam Kalpa-Vrikshaya Namatam Kama-Dhenave ||"
+        },
+        {
+          "te": "గురుర్బ్రహ్మ గురుర్విష్ణుః గురుర్దేవో మహేశ్వరః | గురుస్సాక్షాత్ పరబ్రహ్మ తస్మై శ్రీగురవే నమః ||",
+          "en": "Gurur-Brahma Gurur-Vishnuh Gurur-Devo Maheshvarah | Guruh-Sakshat Parabrahma Tasmai Sri-Gurave Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Mantralaya Rayaru & Sripada Srivallabha Stuti",
+      "titleTe": "మంత్రాలయ రాయరు & శ్రీపాద శ్రీవల్లభ స్తుతి",
+      "meaningEn": "Devotional praise of Rayaru and Sri Dattatreya's first Kali Yuga incarnation at Pithapuram.",
+      "meaningTe": "మంత్రాలయ రాయరు మరియు పీఠికాపురం శ్రీపాద శ్రీవల్లభ స్వామి కరుణను కీర్తించే స్తుతి.",
+      "entries": [
+        {
+          "te": "దిగంబరా దిగంబరా శ్రీపాద వల్లభ దిగంబరా || నమ్మితిమి రాఘవేంద్ర గురురాయుని ||",
+          "en": "Digambara Digambara Sripada Vallabha Digambara || We take refuge in Guru Raghavendra Rayaru."
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Mantralaya Brindavanam & Pithapuram Sripada Srivallabha",
+      "titleTe": "మంత్రాలయ బృందావనం & పీఠికాపురం శ్రీపాద శ్రీవల్లభ చరిత్ర",
+      "meaningEn": "The sacred grace of Mantralayam on the Tungabhadra and Pithapuram, birthplace of Sripada Srivallabha.",
+      "meaningTe": "తుంగభద్రా తీరంలోని మంత్రాలయ బృందావన మహిమ మరియు పీఠికాపురంలో అవతరించిన శ్రీపాద శ్రీవల్లభ స్వామి చరిత్ర.",
+      "entries": [
+        {
+          "te": "మంత్రాలయంలో సజీవ బృందావనంలో కొలువైన శ్రీ రాఘవేంద్ర స్వామి, మరియు పీఠికాపురంలో దత్తావతారంగా జన్మించిన శ్రీపాద శ్రీవల్లభ స్వామి భక్తులకు నిత్యం అభయమిస్తున్నారు.",
+          "en": "Sri Raghavendra Swami at Mantralayam and Sri Dattatreya avatar Sripada Srivallabha at Pithapuram continue to bless seekers with wisdom and grace."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Sri Raghavendraya & Om Sri Gurudattaya Japa",
+      "titleTe": "ఓం శ్రీ రాఘవేంద్రాయ & ఓం శ్రీ గురుదత్తాయ జపం",
+      "meaningEn": "Thursday Guru smarana japa.",
+      "meaningTe": "గురువారాలలో జపించే గురు మంత్రం.",
+      "entries": [
+        {
+          "te": "ఓం శ్రీ రాఘవేంద్రాయ నమః • ఓం శ్రీ గురు దత్తాత్రేయాయ నమః ||",
+          "en": "Om Sri Raghavendraya Namah • Om Sri Guru Dattatreyaya Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Guru Raghavendra & Sripada Datta Mangala Harathi",
+      "titleTe": "గురు రాఘవేంద్ర & శ్రీపాద దత్త మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Sadguru.",
+      "meaningTe": "సద్గురువులకు సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — మంత్రాలయ రాఘవేంద్రునకు, శ్రీపాద వల్లభునకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Guru Raghavendra and Sri Dattatreya ||"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "saraswati",
+  "nameEn": "Sri Gnana Saraswati",
+  "nameTe": "శ్రీ జ్ఞాన సరస్వతి దేవి",
+  "emoji": "📖",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Ya Kundendu Tushara Hara Dhavala & Vidyarambha Slokas",
+      "titleTe": "యా కుందేందు తుషారహారధవళా & విద్యారంభ శ్లోకాలు",
+      "meaningEn": "Invocations to Basara Gnana Saraswati and Sringeri Sharadamba for learning, speech, and wisdom.",
+      "meaningTe": "బాసర జ్ఞాన సరస్వతి, శృంగేరి శారదాంబ అమ్మవారి అనుగ్రహం కోసం పఠించే విద్యా శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "యా కుందేందు తుషారహారధవళా యా శుభ్రవస్త్రాన్వితా యా వీణావరదండమండితకరా యా శ్వేతపద్మాసనా ||",
+          "en": "Ya Kundendu Tushara-Hara-Dhavala Ya Shubhra-Vastranvita Ya Vina-Vara-Danda-Mandita-Kara Ya Shveta-Padmasana ||"
+        },
+        {
+          "te": "సరస్వతి నమస్తుభ్యం వరదే కామరూపిణి | విద్యారంభం కరిష్యామి సిద్ధిర్భవతు మే సదా ||",
+          "en": "Sarasvati Namastubhyam Varade Kamarupini | Vidyarambham Karishyami Siddhir-Bhavatu Me Sada ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Saraswati Stotram & Vak-Shuddhi Verses",
+      "titleTe": "సరస్వతీ స్తోత్రం & వాక్శుద్ధి పంక్తులు",
+      "meaningEn": "Verses seeking clarity of intellect, music, and knowledge.",
+      "meaningTe": "సంగీత, సాహిత్య, విద్యా వైదుష్యం కోసం ప్రార్థించే సరస్వతీ స్తుతి.",
+      "entries": [
+        {
+          "te": "వీణాపుస్తక ధారిణీమభయదాం జాడ్యాంధకారాపహామ్ | హస్తే స్ఫాటికమాలికాం విదధతీం పద్మాసనే సంస్థితామ్ ||",
+          "en": "Vina-Pustaka Dharinim-Abhayadam Jadyandhakarapaham | Haste Sphatika-Malikam Vidadhatim Padmasane Samsthitam ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Basara Godavari Kshetram & Aksharabhyasam Tradition",
+      "titleTe": "బాసర గోదావరి క్షేత్రం & అక్షరాభ్యాస సంప్రదాయం",
+      "meaningEn": "How Sage Vyasa consecrated Sri Gnana Saraswati on the banks of the Godavari at Basara.",
+      "meaningTe": "వేదవ్యాస మహర్షి గోదావరి తీరంలోని బాసరలో ప్రతిష్ఠించిన జ్ఞాన సరస్వతి క్షేత్ర విశేషం మరియు అక్షరాభ్యాస సంప్రదాయం.",
+      "entries": [
+        {
+          "te": "గోదావరి నదీ తీరాన బాసరలో వేదవ్యాస మహర్షి ప్రతిష్ఠించిన శ్రీ జ్ఞాన సరస్వతీ దేవి సన్నిధిలో చిన్నారులకు అక్షరాభ్యాసం నిర్వహించడం తెలుగు రాష్ట్రాలలో విశేష సంప్రదాయం.",
+          "en": "Consecrated by Sage Vyasa at Basara on the Godavari banks, Sri Gnana Saraswati is revered across Telangana and Andhra for Aksharabhyasam."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Aim Saraswatyai Namah Japa",
+      "titleTe": "ఓం ఐం సరస్వత్యై నమః జపం",
+      "meaningEn": "Chant before study, exams, or creative work.",
+      "meaningTe": "అధ్యయనం, పరీక్షల ముందు జపించే సరస్వతీ మంత్రం.",
+      "entries": [
+        {
+          "te": "ఓం ఐం మహాసరస్వత్యై నమః • ఓం వాగ్దేవ్యై నమః ||",
+          "en": "Om Aim Mahasaraswatyai Namah • Om Vagdevyai Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Saraswati & Sharadamba Mangala Harathi",
+      "titleTe": "శ్రీ సరస్వతి & శారదాంబ మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Goddess Saraswati.",
+      "meaningTe": "జ్ఞాన సరస్వతీ దేవికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — బాసర జ్ఞాన సరస్వతీ అమ్మవారికి మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Gnana Saraswati ||"
+        }
+      ]
+    }
+  ]
+}

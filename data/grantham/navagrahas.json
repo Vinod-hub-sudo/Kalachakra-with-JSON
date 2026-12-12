@@ -1,0 +1,77 @@
+{
+  "id": "navagrahas",
+  "nameEn": "Surya & Navagrahas",
+  "nameTe": "శ్రీ సూర్య & నవగ్రహ దేవతలు",
+  "emoji": "☀️",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Aditya Hridayam & Navagraha Peedahara Stotram",
+      "titleTe": "ఆదిత్య హృదయం & నవగ్రహ పీడాహర స్తోత్రం",
+      "meaningEn": "Vedic and Puranic invocations to Surya (Arasavalli) and all nine planetary deities for balance and vitality.",
+      "meaningTe": "అరసవల్లి సూర్యనారాయణ స్వామిని మరియు నవగ్రహ దేవతలను శాంతింపజేసే స్తోత్ర శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "ఆదిత్య హృదయం పుణ్యం సర్వశత్రు వినాశనమ్ | జయావహం జపేన్నిత్యం అక్షయ్యం పరమం శివమ్ ||",
+          "en": "Aditya Hridayam Punyam Sarva-Shatru Vinashanam | Jayavaham Japen-Nityam Akshayyam Paramam Shivam ||"
+        },
+        {
+          "te": "ఆదిత్యాయ చ సోమాయ మంగళాయ బుధాయ చ | గురు శుక్ర శనిభ్యశ్చ రాహవే కేతవే నమః ||",
+          "en": "Adityaya Cha Somaya Mangalaya Budhaya Cha | Guru Shukra Shanibhyashcha Rahave Ketave Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Surya Namaskara Twelve Names",
+      "titleTe": "సూర్య నమస్కార ద్వాదశ నామాలు",
+      "meaningEn": "The twelve sacred solar names chanted at sunrise.",
+      "meaningTe": "ఉదయ సూర్య నమస్కార వేళ జపించే 12 సూర్య నామాలు.",
+      "entries": [
+        {
+          "te": "ఓం మిత్రాయ నమః • రవయే నమః • సూర్యాయ నమః • భాస్కరాయ నమః • అర్కాయ నమః • భాస్కరాయ నమో నమః ||",
+          "en": "Om Mitraya Namah • Ravaye Namah • Suryaya Namah • Bhanave Namah • Khagaya Namah • Pushne Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Ratha Saptami, Arasavalli Surya & Navagraha Harmony",
+      "titleTe": "రథసప్తమి, అరసవల్లి సూర్య క్షేత్రం & నవగ్రహ అనుగ్రహం",
+      "meaningEn": "How Sage Kashyapa consecrated Arasavalli Suryanarayana Swamy and how planetary alignment guides human dharma.",
+      "meaningTe": "కశ్యప మహర్షి ప్రతిష్ఠించిన అరసవల్లి సూర్యనారాయణ స్వామి క్షేత్ర విశేషం మరియు నవగ్రహ ఆరాధన ప్రాధాన్యత.",
+      "entries": [
+        {
+          "te": "ప్రత్యక్ష దైవమైన సూర్యభగవానుడు ఏడు గుర్రాల రథంపై ఉత్తరాయణ పథంలో పయనించే రథసప్తమి నాడు సూర్యారాధన చేయడం వల్ల ఆయురారోగ్యాలు కలుగుతాయి.",
+          "en": "Worshipping Surya on Ratha Saptami and honoring the Navagrahas brings vitality, clarity, and balance."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Hreem Suryaya & Navagraha Shanti Japa",
+      "titleTe": "ఓం హ్రీం సూర్యాయ & నవగ్రహ శాంతి జపం",
+      "meaningEn": "Morning solar and Navagraha peace chant.",
+      "meaningTe": "ఉదయ సూర్య మరియు నవగ్రహ శాంతి మంత్రం.",
+      "entries": [
+        {
+          "te": "ఓం ఘృణిః సూర్య ఆదిత్యః • ఓం నవగ్రహ దేవతాభ్యో నమః ||",
+          "en": "Om Ghrinih Surya Adityah • Om Navagraha Devatabhyo Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Suryanarayana & Navagraha Mangala Harathi",
+      "titleTe": "సూర్యనారాయణ & నవగ్రహ మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Surya and the Navagrahas.",
+      "meaningTe": "శ్రీ సూర్యనారాయణ స్వామికి, నవగ్రహాలకు మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — అరసవల్లి సూర్యనారాయణునకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Suryanarayana Swamy ||"
+        }
+      ]
+    }
+  ]
+}

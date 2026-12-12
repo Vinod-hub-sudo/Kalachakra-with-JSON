@@ -1,0 +1,77 @@
+{
+  "id": "subramanya",
+  "nameEn": "Subramanya / Murugan",
+  "nameTe": "శ్రీ సుబ్రహ్మణ్య స్వామి (మురుగన్)",
+  "emoji": "🦚",
+  "items": [
+    {
+      "cat": "SLOKA",
+      "titleEn": "Shadananam Kumkuma Rakta Varnam & Subramanya Bhujangam",
+      "titleTe": "షడాననం కుంకుమరక్తవర్ణం & సుబ్రహ్మణ్య భుజంగం",
+      "meaningEn": "Invocations to Lord Subramanya of Mopidevi, Kukke Subramanya, Palani, Tiruchendur, and Tiruttani.",
+      "meaningTe": "మోపిదేవి, కుక్కె సుబ్రహ్మణ్యం, పళని, తిరుచెందూర్, తిరుత్తణి క్షేత్రాల శ్రీ సుబ్రహ్మణ్య స్వామి శ్లోకాలు.",
+      "entries": [
+        {
+          "te": "షడాననం కుంకుమరక్తవర్ణం మహామతిం దివ్యమయూరవాహనమ్ | రుద్రస్య సూనుం సురసైన్యనాథం గుహం సదా శరణమహం ప్రపద్యే ||",
+          "en": "Shadananam Kumkuma-Rakta-Varnam Mahamatim Divya-Mayura-Vahanam | Rudrasya Sunum Sura-Sainya-Natham Guham Sada Sharanam-Aham Prapadye ||"
+        },
+        {
+          "te": "సదా బాలరూపాపి విఘ్నాద్రిహంత్రీ మహాదంతివక్త్రాపి పంచాస్యమాన్యా | విధీంద్రాదిమృగ్యా గణేశాభిధా మే విధత్తాం శ్రియం కాపి కల్యాణమూర్తిః ||",
+          "en": "Subramanya Bhujangam invocation by Adi Shankaracharya seeking wisdom, courage, and protection."
+        }
+      ]
+    },
+    {
+      "cat": "POEM",
+      "titleEn": "Skanda Shashti Kavacham & Vel Muruga Verses",
+      "titleTe": "స్కంద షష్ఠి కవచం & వేల్ మురుగ భక్తి పంక్తులు",
+      "meaningEn": "Devotional praise of Lord Murugan's sacred Vel (lance) and six abodes (Arupadaiveedu).",
+      "meaningTe": "షణ్ముఖుని శక్తి ఆయుధమైన వేల్ మహిమను, ఆరుపడైవీడు క్షేత్రాలను స్మరించే భక్తి పంక్తులు.",
+      "entries": [
+        {
+          "te": "వల్లి దేవసేనా సమేత శ్రీ సుబ్రహ్మణ్య స్వామినే నమో నమః • వేల్ వేల్ మురుగా ||",
+          "en": "Salutations to Sri Subramanya Swamy with Valli and Devasena • Vel Vel Muruga ||"
+        }
+      ]
+    },
+    {
+      "cat": "STORY",
+      "titleEn": "Birth in Saravana Poigai & Skanda Shashti Victory",
+      "titleTe": "శరవణ భవ ఆవిర్భావం & స్కంద షష్ఠి విజయం",
+      "meaningEn": "How Lord Karthikeya was nurtured by the six Krittika maidens and vanquished Tarakasura and Surapadma.",
+      "meaningTe": "కృత్తికా నక్షత్ర దేవతల వద్ద పెరిగి, షణ్ముఖుడిగా అవతరించి తారకాసురుని సంహరించిన సుబ్రహ్మణ్య స్వామి కథ.",
+      "entries": [
+        {
+          "te": "మార్గశిర శుద్ధ షష్ఠి (సుబ్రహ్మణ్య షష్ఠి) నాడు దేవసేనాధిపతిగా అసురులను సంహరించి ధర్మాన్ని నిలబెట్టిన శ్రీ సుబ్రహ్మణ్య స్వామి కుజదోష నివారణకు, సంతాన-విద్యా ప్రాప్తికి ఆరాధ్యదైవం.",
+          "en": "Observed on Margashira Shukla Shashti (Subramanya Shashti), Lord Subramanya is worshipped for courage, wisdom, and family well-being."
+        }
+      ]
+    },
+    {
+      "cat": "HUMMING",
+      "titleEn": "Om Saravanabhavaya Namah Japa",
+      "titleTe": "ఓం శరవణభవాయ నమః జపం",
+      "meaningEn": "Six-syllable Shadakshari mantra of Lord Subramanya.",
+      "meaningTe": "సుబ్రహ్మణ్య షడక్షరీ మంత్ర జపం.",
+      "entries": [
+        {
+          "te": "ఓం శరవణభవాయ నమః • ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః ||",
+          "en": "Om Saravanabhavaya Namah • Om Sri Subrahmanyaya Namah ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Sri Valli Devasena Subramanya Mangala Harathi",
+      "titleTe": "శ్రీ వల్లి దేవసేనా సుబ్రహ్మణ్య మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi to Lord Subramanya.",
+      "meaningTe": "శ్రీ సుబ్రహ్మణ్య స్వామికి సమర్పించే మంగళ హారతి.",
+      "entries": [
+        {
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — వల్లి దేవసేనా సమేత సుబ్రహ్మణ్యునకు మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Lord Subramanya ||"
+        }
+      ]
+    }
+  ]
+}
