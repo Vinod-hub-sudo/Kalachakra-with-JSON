@@ -47,6 +47,22 @@
       height: 12px !important;
     }
   </style>
+  <style id="pt-cosmic-tab-bg">
+    #tab-panchangam,
+    #tab-jyothishyam {
+      background-image:
+        linear-gradient(180deg, rgba(6, 10, 24, 0.72) 0%, rgba(6, 10, 24, 0.84) 65%, rgba(6, 10, 24, 0.92) 100%),
+        url('./1797038376412.png');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      border-radius: 1.25rem;
+    }
+    body.pt-low-data #tab-panchangam,
+    body.pt-low-data #tab-jyothishyam {
+      background-image: none;
+    }
+  </style>
 </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
 
@@ -193,7 +209,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.0.2</span>
       </div>
     </div>
   </aside>
