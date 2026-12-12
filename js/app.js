@@ -1240,12 +1240,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const k = `${Number(userOrigin.lat).toFixed(2)},${Number(userOrigin.lon).toFixed(2)}`;
         if (!seen.has(k)) { seen.add(k); uniquePts.push({ lat: userOrigin.lat, lon: userOrigin.lon }); }
       }
-      if (typeof BASE_TEMPLES !== 'undefined' && Array.isArray(BASE_TEMPLES)) {
-        BASE_TEMPLES.slice(0, 40).forEach(t => {
-          const k = `${Number(t.lat).toFixed(2)},${Number(t.lon).toFixed(2)}`;
-          if (!seen.has(k)) { seen.add(k); uniquePts.push({ lat: t.lat, lon: t.lon }); }
-        });
-      }
+
       if (!uniquePts.length) return;
       let gotLive = await fetchBatchTemperatures(uniquePts);
       if (!gotLive && uniquePts.length) {
@@ -9408,8 +9403,20 @@ setAppLanguage(currentLang);
       const dBtnTxt = document.getElementById('drawerGoogleAuthBtnTxt');
       const peBadge = document.getElementById('personalEventsSyncBadge');
 
+      const hAv = document.getElementById('headerAuthAvatar');
+      const hDot = document.getElementById('headerAuthDot');
+      const dAv = document.getElementById('drawerUserAvatar');
       if (user) {
         const firstName = (user.displayName || user.email || 'User').split(' ')[0];
+        if (user.photoURL) {
+          if (hAv) { hAv.src = user.photoURL; hAv.classList.remove('hidden'); }
+          if (hDot) hDot.classList.add('hidden');
+          if (dAv) { dAv.src = user.photoURL; dAv.classList.remove('hidden'); }
+        } else {
+          if (hAv) hAv.classList.add('hidden');
+          if (hDot) hDot.classList.remove('hidden');
+          if (dAv) dAv.classList.add('hidden');
+        }
         if (hdrLbl) hdrLbl.textContent = firstName;
         if (hdrBtn) {
           hdrBtn.title = `Signed in as ${user.email || firstName}`;
@@ -9431,6 +9438,9 @@ setAppLanguage(currentLang);
           peBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
         }
       } else {
+        if (hAv) hAv.classList.add('hidden');
+        if (hDot) hDot.classList.remove('hidden');
+        if (dAv) dAv.classList.add('hidden');
         if (hdrLbl) hdrLbl.textContent = 'Sign In';
         if (hdrBtn) {
           hdrBtn.title = 'Sign in with Google';
@@ -10298,12 +10308,83 @@ setAppLanguage(currentLang);
       } catch (e) {}
     };
 
+    function getPtDeviceSummary() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIos = /iPhone|iPad|iPod/i.test(ua);
+      const osLbl = isAndroid ? 'Android' : isIos ? 'iOS' : (/Windows/i.test(ua) ? 'Windows' : 'Web');
+      const m = ua.match(/Android\s+[\d.]+;\s*([^;)]+)/i);
+      const model = m && m[1] ? m[1].trim() : (navigator.platform || 'Browser');
+      return `${osLbl} • ${model}`;
+    }
+
+    function getOrCreatePtGuestId() {
+      try {
+        let gid = localStorage.getItem('pt_guest_tracker_id_v1');
+        if (!gid) {
+          gid = 'guest_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem('pt_guest_tracker_id_v1', gid);
+        }
+        return gid;
+      } catch (e) {
+        return 'guest_local';
+      }
+    }
+
+    function recordPtVisitorSession(detailLabel = '') {
+      try {
+        const st = loadPtTelemetry();
+        if (!st.users) st.users = {};
+        if (!st.guests) st.guests = {};
+        const nowIso = new Date().toLocaleString('en-IN');
+        const dev = getPtDeviceSummary();
+        const curTab = localStorage.getItem('panchtattva_active_tab') || 'clock';
+        if (window.PT_AUTH_USER && window.PT_AUTH_USER.uid) {
+          const u = window.PT_AUTH_USER;
+          const prev = st.users[u.uid] || { actions: 0 };
+          const rec = {
+            uid: u.uid,
+            name: u.displayName || (u.email || 'User').split('@')[0],
+            email: u.email || '',
+            photoURL: u.photoURL || '',
+            device: dev,
+            lastSeen: nowIso,
+            lastTab: curTab,
+            lastAction: detailLabel || prev.lastAction || 'Active',
+            actions: (prev.actions || 0) + 1
+          };
+          st.users[u.uid] = rec;
+          savePtTelemetry(st);
+          if (ptFirebaseDb) {
+            try { ptFirebaseDb.ref(`telemetry/users/${u.uid}`).set(rec); } catch (e) {}
+          }
+        } else {
+          const gid = getOrCreatePtGuestId();
+          const prevG = st.guests[gid] || { actions: 0 };
+          const grec = {
+            guestId: gid,
+            device: dev,
+            lastSeen: nowIso,
+            lastTab: curTab,
+            lastAction: detailLabel || prevG.lastAction || 'Browsing',
+            actions: (prevG.actions || 0) + 1
+          };
+          st.guests[gid] = grec;
+          savePtTelemetry(st);
+          if (ptFirebaseDb) {
+            try { ptFirebaseDb.ref(`telemetry/guests/${gid}`).set(grec); } catch (e) {}
+          }
+        }
+      } catch (e) {}
+    }
+
     window.recordPtFeatureUsage = (featureName) => {
       if (!featureName) return;
       try {
         const st = loadPtTelemetry();
         st.features[featureName] = (st.features[featureName] || 0) + 1;
         savePtTelemetry(st);
+        recordPtVisitorSession(featureName);
       } catch (e) {}
     };
 
@@ -10547,6 +10628,106 @@ setAppLanguage(currentLang);
       }
     };
 
+    window.importAdminTelemetryJson = async (file) => {
+      if (!isPtAdminUser() || !file) return;
+      try {
+        const txt = await file.text();
+        const parsed = JSON.parse(txt);
+        const st = loadPtTelemetry();
+        if (!st.users) st.users = {};
+        if (!st.guests) st.guests = {};
+        if (parsed.users && typeof parsed.users === 'object') {
+          Object.assign(st.users, parsed.users);
+        }
+        if (parsed.guests && typeof parsed.guests === 'object') {
+          Object.assign(st.guests, parsed.guests);
+        }
+        if (Array.isArray(parsed.records)) {
+          parsed.records.forEach((r, i) => {
+            if (r.email || r.uid) {
+              const k = r.uid || r.email || ('imp_u_' + i);
+              st.users[k] = { ...r, lastSeen: r.lastSeen || new Date().toLocaleString('en-IN') };
+            } else {
+              const gk = r.guestId || ('imp_g_' + i);
+              st.guests[gk] = { guestId: gk, ...r, lastSeen: r.lastSeen || new Date().toLocaleString('en-IN') };
+            }
+          });
+        }
+        savePtTelemetry(st);
+        renderAdminDashboard();
+        alert('User & guest details imported into Admin telemetry.');
+      } catch (e) {
+        alert('Could not import JSON: ' + (e.message || e));
+      }
+    };
+
+    (function attachAdminUsersGuestsRender() {
+      const origRender = window.renderAdminDashboard;
+      window.renderAdminDashboard = function() {
+        if (typeof origRender === 'function') origRender();
+        if (!isPtAdminUser()) return;
+        const st = loadPtTelemetry();
+        const usersList = Object.values(st.users || {});
+        const guestsList = Object.values(st.guests || {});
+
+        if (ptFirebaseDb && !window.__ptAdminTelemetrySynced) {
+          window.__ptAdminTelemetrySynced = true;
+          try {
+            ptFirebaseDb.ref('telemetry').once('value', (snap) => {
+              const remote = snap.val() || {};
+              const curSt = loadPtTelemetry();
+              curSt.users = { ...(remote.users || {}), ...(curSt.users || {}) };
+              curSt.guests = { ...(remote.guests || {}), ...(curSt.guests || {}) };
+              savePtTelemetry(curSt);
+              window.__ptAdminTelemetrySynced = 'done';
+              if (!document.getElementById('tab-admin')?.classList.contains('hidden')) {
+                window.renderAdminDashboard();
+              }
+            }).catch(() => {});
+          } catch (e) {}
+        }
+
+        const uBox = document.getElementById('adminSignedInUsersList');
+        if (uBox) {
+          uBox.innerHTML = `<div class="text-[10px] font-bold text-emerald-300">Signed-In Users (${usersList.length})</div>` + (
+            usersList.length
+              ? usersList.map(u => `
+                <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between gap-2 text-[11px]">
+                  <div class="flex items-center gap-2 min-w-0">
+                    ${u.photoURL ? `<img src="${escapeHtml(u.photoURL)}" alt="" class="w-6 h-6 rounded-full object-cover shrink-0" />` : `<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-200 flex items-center justify-center text-[10px] font-bold shrink-0">U</span>`}
+                    <div class="min-w-0">
+                      <div class="font-bold text-white truncate">${escapeHtml(u.name || u.email || 'User')}</div>
+                      <div class="text-[10px] text-slate-400 truncate">${escapeHtml(u.email || '')} • ${escapeHtml(u.device || '')}</div>
+                      <div class="text-[10px] text-amber-200 truncate">Used: ${escapeHtml(u.lastAction || u.lastTab || '')} • ${escapeHtml(u.lastSeen || '')}</div>
+                    </div>
+                  </div>
+                  <span class="font-mono text-[10px] text-emerald-300 shrink-0">${u.actions || 1}x</span>
+                </div>
+              `).join('')
+              : `<div class="text-[10px] text-slate-400">No signed-in user sessions logged yet.</div>`
+          );
+        }
+
+        const gBox = document.getElementById('adminGuestUsersList');
+        if (gBox) {
+          const totalGuestActions = guestsList.reduce((acc, g) => acc + (g.actions || 1), 0);
+          gBox.innerHTML = `<div class="text-[10px] font-bold text-sky-300">Guests Used: ${guestsList.length} (${totalGuestActions} actions)</div>` + (
+            guestsList.length
+              ? guestsList.map(g => `
+                <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between gap-2 text-[11px]">
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-200 truncate">👤 ${escapeHtml(g.guestId || 'Guest')} • ${escapeHtml(g.device || '')}</div>
+                    <div class="text-[10px] text-slate-400 truncate">Used: ${escapeHtml(g.lastAction || g.lastTab || '')} • ${escapeHtml(g.lastSeen || '')}</div>
+                  </div>
+                  <span class="font-mono text-[10px] text-sky-300 shrink-0">${g.actions || 1}x</span>
+                </div>
+              `).join('')
+              : `<div class="text-[10px] text-slate-400">No guest sessions recorded yet.</div>`
+          );
+        }
+      };
+    })();
+
     window.clearAdminAnnouncement = async () => {
       if (!isPtAdminUser() || !ptFirebaseDb) return;
       try {
@@ -10626,17 +10807,53 @@ setAppLanguage(currentLang);
         }
       }
 
-      // 3) Abhijit Muhurtham start alert
-      const abhijitStartMin = Math.round(noon - 24);
-      if (curMin >= abhijitStartMin && curMin <= abhijitStartMin + 2) {
-        const aKey = `pt_alert_abhijit_${ymd}`;
-        if (!localStorage.getItem(aKey)) {
-          localStorage.setItem(aKey, '1');
-          triggerBrowserPushNotification(
-            `✨ Abhijit Muhurtham Active Now`,
-            `${activeCity.name}: ${formatMin12(noon - 24)} – ${formatMin12(noon + 24)}`,
-            aKey
-          );
+      // 2b) Rahu Kalam active window alert
+      if (s.rahuAlert !== false) {
+        const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
+        const rahuStartMin = Math.round(sun.sr.total + (rahuSlot - 1) * part);
+        const rahuEndMin = Math.round(sun.sr.total + rahuSlot * part);
+        if (curMin >= rahuStartMin && curMin <= rahuEndMin) {
+          const rActKey = `pt_alert_rahu_act_${ymd}`;
+          if (!localStorage.getItem(rActKey)) {
+            localStorage.setItem(rActKey, '1');
+            triggerBrowserPushNotification(
+              `🚫 Rahu Kalam In Progress`,
+              `${activeCity.name}: ${formatMin12(rahuStartMin)} – ${formatMin12(rahuEndMin)}`,
+              rActKey,
+              'panchangam'
+            );
+          }
+        }
+      }
+
+      // 3) Subha / Abhijit Muhurtham alert (fires during Abhijit or morning Subha window)
+      if (s.abhijitAlert !== false) {
+        const abhijitStartMin = Math.round(noon - 24);
+        const abhijitEndMin = Math.round(noon + 24);
+        const subhaStartMin = Math.round(sun.sr.total + part);
+        const subhaEndMin = Math.round(sun.sr.total + part * 2);
+        if (curMin >= abhijitStartMin && curMin <= abhijitEndMin) {
+          const aKey = `pt_alert_abhijit_${ymd}`;
+          if (!localStorage.getItem(aKey)) {
+            localStorage.setItem(aKey, '1');
+            triggerBrowserPushNotification(
+              `✨ Abhijit / Subha Muhurtham Active`,
+              `${activeCity.name}: ${formatMin12(abhijitStartMin)} – ${formatMin12(abhijitEndMin)}`,
+              aKey,
+              'panchangam'
+            );
+          }
+        } else if (curMin >= subhaStartMin && curMin <= subhaEndMin) {
+          const sKey = `pt_alert_subha_${ymd}`;
+          if (!localStorage.getItem(sKey)) {
+            localStorage.setItem(sKey, '1');
+            triggerBrowserPushNotification(
+              `🌸 Subha Kalam Window Active`,
+              `${activeCity.name}: ${formatMin12(subhaStartMin)} – ${formatMin12(subhaEndMin)}`,
+              sKey,
+              'panchangam'
+            );
+          }
         }
       }
     }
