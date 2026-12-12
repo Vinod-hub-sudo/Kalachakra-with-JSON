@@ -200,7 +200,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.1.2</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.2.0</span>
       </div>
     </div>
   </aside>
@@ -1204,10 +1204,12 @@
         <!-- Admin Push Notification Broadcaster (All Signed-In Devices) -->
         <div class="p-3 rounded-2xl bg-emerald-950/25 border border-emerald-400/35 space-y-2">
           <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 PUSH NOTIFICATION TO ALL DEVICES</span>
-          <div class="flex gap-1.5">
-            <input id="adminPushBroadcastInput" type="text" placeholder="Type Panchangam / Festival / Muhurtham alert for all devices..." class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
-            <button type="button" onclick="sendTestPushNotificationNow()" class="px-2.5 py-2 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs shrink-0">Test Self</button>
-            <button type="button" onclick="sendAdminBroadcastNotification()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Send Push</button>
+          <div class="space-y-2">
+            <input id="adminPushBroadcastInput" type="text" placeholder="Type Panchangam / Festival / Muhurtham alert for all devices..." class="w-full min-w-0 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            <div class="flex items-center justify-end gap-2 flex-wrap">
+              <button type="button" onclick="sendTestPushNotificationNow()" class="px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs shrink-0">Test Self</button>
+              <button type="button" onclick="sendAdminBroadcastNotification()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Send Push</button>
+            </div>
           </div>
           <div class="text-[10px] text-slate-400">Delivers a system notification to all signed-in devices when active or resumed.</div>
         </div>
@@ -1413,6 +1415,14 @@
           <button type="button" data-mcat="STORY" onclick="setMantraSubCategory('STORY')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-orange-200 text-[11px] shrink-0">📖 Sacred Stories</button>
           <button type="button" data-mcat="HUMMING" onclick="setMantraSubCategory('HUMMING')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-purple-200 text-[11px] shrink-0">🧘 Nama Japa / Hummings</button>
           <button type="button" data-mcat="HARATHI" onclick="setMantraSubCategory('HARATHI')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-[11px] shrink-0">🪔 Harathis</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="mantraSearchInput" type="search" oninput="if(typeof renderDeityMantrasTab==='function') renderDeityMantrasTab();" placeholder="Search across all deities: sloka, keertana, story, harathi..." class="flex-1 min-w-0 bg-slate-950/75 border border-amber-400/30 rounded-2xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="adjustMantraFontSize(-1)" title="Smaller text" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A-</button>
+            <button type="button" onclick="adjustMantraFontSize(1)" title="Larger text" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A+</button>
+          </div>
         </div>
 
         <div id="fullMantraContentBox" class="space-y-3 max-h-[68vh] overflow-y-auto pr-1"></div>
