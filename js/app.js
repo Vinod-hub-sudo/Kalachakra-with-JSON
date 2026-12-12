@@ -119,6 +119,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     
     const PLACE_NAMES_I18N = {
       'Secunderabad': { te: 'సికింద్రాబాద్', hi: 'सिकंदराबाद' },
+      'Macha Bolarum': { te: 'మచ్చ బొల్లారం', hi: 'मच्छा बोलारम' },
+      'Macha Bolarum, Secunderabad': { te: 'మచ్చ బొల్లారం, సికింద్రాబాద్', hi: 'मच्छा बोलारम, सिकंदराबाद' },
       'Bolarum, Secunderabad': { te: 'బొల్లారం, సికింద్రాబాద్', hi: 'बोलारम, सिकंदराबाद' },
       'Macha Bolarum, Hyderabad': { te: 'మచ్చ బొల్లారం, హైదరాబాద్', hi: 'मच्छा बोलारम, हैदराबाद' },
       'Hyderabad': { te: 'హైదరాబాద్', hi: 'हैदराबाद' },
@@ -665,6 +667,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       'Kashmir': 'కశ్మీర్',
       'Hyderabad': 'హైదరాబాద్',
       'Secunderabad': 'సికింద్రాబాద్',
+      'Macha': 'మచ్చ',
+      'Bolarum': 'బొల్లారం',
       'Vijayawada': 'విజయవాడ',
       'Visakhapatnam': 'విశాఖపట్నం',
       'Tirupati': 'తిరుపతి',
@@ -827,20 +831,25 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             }
           }
         }
-        document.querySelectorAll('option').forEach(opt => {
-          if (opt.closest('#langSwitcher')) return;
-          const orig = opt.dataset.ptEnOpt || opt.text || '';
-          if (/[A-Za-z]/.test(orig)) {
-            opt.text = translateTextToTelugu(orig);
-          }
-        });
-        document.querySelectorAll('optgroup').forEach(og => {
-          if (og.closest('#langSwitcher')) return;
-          const orig = og.dataset.ptEnOg || og.label || '';
-          if (/[A-Za-z]/.test(orig)) {
-            og.label = translateTextToTelugu(orig);
-          }
-        });
+        if (window.__ptTranslateSelectOptionsOnce) {
+          window.__ptTranslateSelectOptionsOnce = false;
+          document.querySelectorAll('option').forEach(opt => {
+            if (opt.closest('#langSwitcher')) return;
+            const orig = opt.dataset.ptEnOpt || opt.text || '';
+            const nextVal = translateTextToTelugu(orig);
+            if (nextVal && opt.text !== nextVal) {
+              opt.text = nextVal;
+            }
+          });
+          document.querySelectorAll('optgroup').forEach(og => {
+            if (og.closest('#langSwitcher')) return;
+            const orig = og.dataset.ptEnOg || og.label || '';
+            const nextLbl = translateTextToTelugu(orig);
+            if (nextLbl && og.label !== nextLbl) {
+              og.label = nextLbl;
+            }
+          });
+        }
         document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
           const ph = inp.dataset.ptEnPlaceholder || inp.getAttribute('placeholder') || '';
           if (/[A-Za-z]/.test(ph)) {
@@ -931,6 +940,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (typeof renderAll === 'function') renderAll();
 
       if (currentLang === 'te') {
+        window.__ptTranslateSelectOptionsOnce = true;
         ensureTeluguMutationObserver();
         enforcePureTeluguDom();
         setTimeout(enforcePureTeluguDom, 60);
@@ -7626,6 +7636,7 @@ setAppLanguage(currentLang);
       window.addEventListener('scroll', saveScrollPos, { passive: true });
       window.addEventListener('pagehide', saveScrollPos);
       if (currentLang === 'te') {
+      window.__ptTranslateSelectOptionsOnce = true;
       setTimeout(() => setAppLanguage('te'), 80);
     }
     document.addEventListener('visibilitychange', () => {
