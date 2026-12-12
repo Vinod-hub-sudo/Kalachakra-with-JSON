@@ -215,105 +215,504 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     
     
     const TE_PHRASE_MAP = [
+      // App Brand & Top Bar
+      ['World Clock • Panchangam • Jyothishyam • Sacred Temples', 'ప్రపంచ గడియారం • పంచాంగం • జ్యోతిష్యం • క్షేత్ర దర్శిని'],
+      ['PanchTattva — World Clock, Panchangam, Jyothishyam & Temples', 'పంచతత్వ — ప్రపంచ గడియారం, పంచాంగం, జ్యోతిష్యం & ఆలయాలు'],
+      ['PanchTattva Menu', 'పంచతత్వ మెనూ'],
+      ['PanchTattva', 'పంచతత్వ'],
+      ['Mantras & Quick Tools', 'మంత్రాలు & త్వరిత సాధనాలు'],
+      ['New Update Available', 'కొత్త అప్‌డేట్ అందుబాటులో ఉంది'],
+      ['Refresh', 'రిఫ్రెష్'],
+      ['Sign In', 'సైన్ ఇన్'],
+      ['Sign Out', 'సైన్ అవుట్'],
+      ['Install', 'ఇన్‌స్టాల్'],
+
+      // Welcome Gate Modal
+      ['WELCOME TO PANCHTATTVA', 'పంచతత్వకు స్వాగతం'],
+      ['Sign in with Gmail for Full Experience', 'పూర్తి అనుభవం కోసం జీమెయిల్‌తో సైన్ ఇన్ చేయండి'],
+      ['Unlock the real usage of PanchTattva with your Gmail account—sync your private', 'మీ జీమెయిల్ ఖాతాతో సైన్ ఇన్ చేసి మీ వ్యక్తిగత'],
+      ['Kundali profiles', 'కుండలి ప్రొఫైల్స్'],
+      ['Birthdays & Personal Events calendar', 'పుట్టినరోజులు & వ్యక్తిగత కార్యక్రమాల క్యాలెండర్'],
+      [', and receive', ', మరియు'],
+      ['push notifications', 'నోటిఫికేషన్లు'],
+      ['for daily Panchangam, festivals, Rahu Kalam & Muhurtham timings.', 'రోజువారీ పంచాంగం, పండుగలు, రాహుకాలం & ముహూర్త సమయాలను పొందండి.'],
+      ['Private cloud backup per user across phone & desktop', 'ఫోన్ & డెస్క్‌టాప్‌లలో ప్రతి వినియోగదారుకు సురక్షిత క్లౌడ్ బ్యాకప్'],
+      ['Dedicated Birthdays & Personal Events calendar in Menu', 'మెనూలో ప్రత్యేక పుట్టినరోజులు & వ్యక్తిగత కార్యక్రమాల క్యాలెండర్'],
+      ['Push alerts for Panchangam, festivals & auspicious timings', 'పంచాంగం, పండుగలు & శుభ సమయాల హెచ్చరికలు'],
+      ['Sign in with Gmail (Recommended)', 'జీమెయిల్‌తో సైన్ ఇన్ చేయండి (సిఫార్సు)'],
+      ['Continue with Guest (Local Only)', 'అతిథిగా కొనసాగండి (లోకల్ మాత్రమే)'],
+
+      // Navigation Drawer & Menu Headers
+      ['Guest Mode (Local Only)', 'అతిథి మోడ్ (లోకల్ మాత్రమే)'],
+      ['Sign in with Google to sync your private Kundali & Events', 'మీ వ్యక్తిగత కుండలి & కార్యక్రమాలను సింక్ చేయడానికి గూగుల్‌తో సైన్ ఇన్ చేయండి'],
+      ['Sign in with Gmail for cloud sync & push alerts', 'క్లౌడ్ సింక్ & అలర్ట్‌ల కోసం జీమెయిల్‌తో సైన్ ఇన్ చేయండి'],
+      ['Synced with Firebase Cloud', 'ఫైర్‌బేస్ క్లౌడ్‌తో సింక్ చేయబడింది'],
+      ['Sign in with Google', 'గూగుల్‌తో సైన్ ఇన్ చేయండి'],
+      ['Sign in with Gmail', 'జీమెయిల్‌తో సైన్ ఇన్ చేయండి'],
+      ['CLOUD SYNC', 'క్లౌడ్ సింక్'],
+      ['LOCAL', 'లోకల్'],
+      ['DEVOTIONAL & SACRED TEXTS', 'భక్తి & స్తోత్ర గ్రంథాలు'],
+      ['Devotional & Sacred Texts', 'భక్తి & స్తోత్ర గ్రంథాలు'],
+      ['Admin Telemetry & Ops', 'అడ్మిన్ టెలిమెట్రీ & నిర్వహణ'],
+      ['ADMIN', 'అడ్మిన్'],
+      ['My Birthdays & Personal Events', 'నా పుట్టినరోజులు & వ్యక్తిగత కార్యక్రమాలు'],
+      ['CALENDAR', 'క్యాలెండర్'],
+      ['Mantras, Slokas & Harathi', 'మంత్రాలు, శ్లోకాలు & హారతి'],
+      ['QUICK SHORTCUTS', 'త్వరిత విభాగాలు'],
+      ['Quick Shortcuts', 'త్వరిత విభాగాలు'],
+      ['World Clock & Sun/Moon Arc', 'ప్రపంచ గడియారం & సూర్యచంద్ర గమనం'],
+      ["Today's Panchangam & Rahu Kalam", 'నేటి పంచాంగం & రాహు కాలం'],
+      ['Sacred Temples & Yatra Planner', 'పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక'],
+      ['50-Year Festivals & Moon Phase', '50-సంవత్సరాల పండుగలు & చంద్ర దశ'],
+      ['Janma Kundali & Dasha', 'జన్మ కుండలి & మహాదశ'],
+      ['App Settings & Preferences', 'యాప్ సెట్టింగ్స్ & ప్రాధాన్యతలు'],
+      ['About App & How It Works', 'యాప్ గురించి & పనిచేసే విధానం'],
+      ['© PanchTattva • By Vinod', '© పంచతత్వ • వినోద్'],
+
+      // Clock Tab (#tab-clock)
+      ['SOLAR & LUNAR OBSERVATORY', 'సూర్య చంద్ర వేధశాల'],
       ['NIGHT & LUNAR ARC TRACKER', 'రాత్రి & చంద్ర గమన పథం'],
       ['Nightfall', 'సూర్యాస్తమయం / రాత్రి'],
       ['Night Span', 'రాత్రి వ్యవధి'],
       ['Next Dawn', 'తదుపరి ఉదయం'],
+      ['Night Window', 'రాత్రి సమయం'],
+      ['Daylight (Sun Arc)', 'పగటి వెలుగు (సూర్య గమనం)'],
       ['GOLDEN HOUR & TWILIGHT WINDOWS', 'గోల్డెన్ అవర్ & సంధ్యా సమయాలు'],
       ['Morning Golden Hour', 'ఉదయ గోల్డెన్ అవర్'],
       ['Evening Golden Hour', 'సాయంత్ర గోల్డెన్ అవర్'],
       ['Dawn Blue Hour', 'ఉషః బ్లూ అవర్'],
       ['Dusk Blue Hour', 'సంధ్యా బ్లూ అవర్'],
+      ['Syncing telemetry...', 'సమాచారం సింక్ అవుతోంది...'],
+      ['Online • Ready', 'ఆన్‌లైన్ • సిద్ధంగా ఉంది'],
+      ['Offline • Local Ephemeris', 'ఆఫ్‌లైన్ • స్థానిక గణితం'],
+      ['Offline/Blocked • Diurnal Est.', 'ఆఫ్‌లైన్ • అంచనా ఉష్ణోగ్రత'],
       ['SUN & MOON CELESTIAL TELEMETRY', 'సూర్య & చంద్ర ఖగోళ వివరాలు'],
+      ['Panchangam Milestones', 'పంచాంగ విశేషాలు'],
+      ['Upcoming Milestones', 'రాబోయే విశేషాలు'],
       ['Upcoming Festival', 'రాబోయే పండుగ'],
       ['Next Pournami (Full Moon)', 'తదుపరి పౌర్ణమి'],
       ['Next Amavasya (New Moon)', 'తదుపరి అమావాస్య'],
       ['LIVE WORLD TIMEZONE OVERLAP', 'ప్రపంచ సమయ మండలాల సమన్వయం'],
       ['Day / Night Call Window', 'పగలు / రాత్రి సమయం'],
       ['Day/Call Window', 'పగటి సమయం'],
-      ['TODAY AT A GLANCE • PANCHANGAM & YATRA', 'నేటి విశేషాలు • పంచాంగం & యాత్ర'],
-      ['Tithi & Nakshatra', 'తిథి & నక్షత్రం'],
-      ['Rahu Kalam', 'రాహు కాలం'],
-      ['Amrutha Gadiyalu', 'అమృత ఘడియలు'],
-      ['VAKYA / SURYA SIDDHANTA (TANGIRALA LINEAGE • VENKATRAMA & CO) • AMANTA', 'వాక్య / సూర్య సిద్ధాంతం (తంగిరాల పంచాంగం • వెంకట్రామ & కో) • అమాంతం'],
+      ['Global Timezones', 'ప్రపంచ సమయ మండలాలు'],
+      ['Select Indian City...', 'భారతీయ నగరాన్ని ఎంచుకోండి...'],
+      ['+ Add World City (All Zones)', '+ ప్రపంచ నగరాన్ని చేర్చండి'],
+
+      // Panchangam Tab (#tab-panchangam)
+      ['Sri Parabhava Nama Samvatsaram', 'శ్రీ పరాభవ నామ సంవత్సరం'],
+      ['Chitrapaksha (Lahiri) • Amanta', 'చిత్రపక్ష (లహిరి) • అమాంతం'],
+      ['Sampradaya', 'సంప్రదాయం'],
+      ['Lunar Month', 'చాంద్రమాసం'],
+      ['Ayanamsha', 'అయనాంశం'],
+      ['Smarta (Advaita)', 'స్మార్త (అద్వైత)'],
+      ['Sri Vaishnava', 'శ్రీ వైష్ణవ'],
+      ['Amanta (TS/AP)', 'అమాంతం (తెలుగు)'],
+      ['Purnimanta (North)', 'పూర్ణిమాంతం (ఉత్తర)'],
+      ['Lahiri (Drik)', 'లహిరి (దృక్)'],
+      ['Surya Siddhanta', 'సూర్య సిద్ధాంతం'],
       ['Share daily Panchangam & Rahu Kalam as image', 'నేటి పంచాంగం & రాహుకాలం చిత్రాన్ని షేర్ చేయండి'],
       ['Share Panchangam Card', 'పంచాంగం కార్డు షేర్ చేయండి'],
-      ['TRADITIONAL VAKYA / SURYA SIDDHANTA • TANGIRALA LINEAGE', 'సాంప్రదాయ వాక్య / సూర్య సిద్ధాంతం • తంగిరాల పంచాంగం'],
-      ['SURYA SIDDHANTA & VAKYA GANITA (TANGIRALA LINEAGE) • JANMA KUNDALI', 'బృహత్ పరాశర హోరా శాస్త్రం • సంపూర్ణ జన్మ కుండలి'],
+      ['Kala Vibhagam (Auspicious & Rahu Kalam)', 'కాల విభాగం (శుభ & రాహు కాలం)'],
+      ['TELUGU SHASTRA MUHURTHA NIRNAYAM', 'తెలుగు శాస్త్ర ముహూర్త నిర్ణయం'],
+      ['Ritual & Event Suitability & Time Windows', 'ముహూర్త & శుభకార్య అనుకూలత & సమయాలు'],
+      ['Ritual & Event Suitability', 'ముహూర్త & శుభకార్య అనుకూలత'],
+      ['Quick Tarabalam (Janma Nakshatra)', 'జన్మ తారాబలం'],
+      ['Checking...', 'పరిశీలిస్తోంది...'],
+
+      // Jyothishyam Tab (#tab-jyothishyam)
+      ['BRIHAT PARASHARA HORA SHASTRA • JANMA KUNDALI', 'బృహత్ పరాశర హోరా శాస్త్రం • జన్మ కుండలి'],
+      ['Janma Kundali, Rashi Chart & Personality', 'జన్మ కుండలి, రాశి చక్రం & స్వభావ విశ్లేషణ'],
+      ['Enter Date, Time & Place of Birth for Lagna Kundali Chart, Navagraha Sthiti, Janma Rashi, Nakshatra Pada, Gana, Yoni, Nadi & Detailed Nature Analysis.', 'జన్మ తేదీ, సమయం మరియు స్థలం నమోదు చేసి లగ్న కుండలి, గ్రహ స్థితి, రాశి, నక్షత్ర పాదం, గణం, యోని, నాడి మరియు వ్యక్తిత్వ వివరాలను తెలుసుకోండి.'],
+      ['Full Name', 'పూర్తి పేరు'],
+      ['Birth Place', 'జన్మ స్థలం'],
+      ['Date of Birth', 'జన్మ తేదీ'],
+      ['Time of Birth', 'జన్మ సమయం'],
+      ['SAVED FAMILY PROFILES', 'సేవ్ చేసిన కుటుంబ ప్రొఫైల్స్'],
+      ['+ Save Current', '+ ప్రస్తుత వివరాలు సేవ్ చేయండి'],
+      ['No saved profiles yet — enter details above and tap + Save Current.', 'ఇంకా ప్రొఫైల్స్ సేవ్ చేయలేదు — పైన వివరాలు నమోదు చేసి + సేవ్ నొక్కండి.'],
+      ['Sign in with Google or tap + Save Current to save private profiles.', 'వ్యక్తిగత ప్రొఫైల్స్ సేవ్ చేయడానికి గూగుల్‌తో సైన్ ఇన్ చేయండి లేదా + సేవ్ నొక్కండి.'],
+      ['Generate Full Janma Kundali, Chart & Personality', 'పూర్తి జన్మ కుండలి, చార్ట్ & వ్యక్తిత్వ ఫలాలు చూడండి'],
+      ['GOCHARA PHALITALU • RASHI PHALALU', 'గోచార ఫలితాలు • రాశి ఫలాలు'],
+      ['Rashi Phalalu (Daily • Monthly • Quarterly • Yearly)', 'రాశి ఫలాలు (రోజువారీ • మాస • త్రైమాసిక • వార్షిక)'],
+      ['Vivaha Pontana (36 Gunas Ashtakoota)', 'వివాహ పొంతన (36 గుణాల అష్టకూటమి)'],
+      ['Partner Date of Birth', 'భాగస్వామి జన్మ తేదీ'],
+      ['Check Compatibility', 'పొంతన పరిశీలించండి'],
       ['RASHI KUNDALI', 'రాశి కుండలి'],
       ['Surya Siddhanta Ayanamsha', 'సూర్య సిద్ధాంత అయనాంశం'],
-      ['GOCHARA PHALITALU • RASHI PHALALU', 'గోచార ఫలితాలు • రాశి ఫలాలు'],
+
+      // Temples Tab & Modal (#tab-temples, #templeModal)
       ['KSHETRA DARSHINI • TEMPLE DIRECTORY', 'క్షేత్ర దర్శిని • దేవాలయాల సూచిక'],
-      ['MULTI-TEMPLE YATRA PLANNER', 'బహుళ ఆలయ యాత్ర ప్రణాళిక'],
-      ['Build Your Pilgrimage Route & Darshan Checklist', 'మీ తీర్థయాత్ర మార్గం & దర్శన జాబితాను రూపొందించండి'],
-      ['SELECTED DATE PANCHANGAM', 'ఎంచుకున్న తేదీ పంచాంగం'],
-      ['Darshan Timings:', 'దర్శన సమయాలు:'],
-      ['Best Time:', 'ఉత్తమ సమయం:'],
-      ['Alight at Nearby Station:', 'సమీప రైల్వే స్టేషన్:'],
-      ['Direct Railhead Town', 'నేరుగా రైలు సౌకర్యం ఉన్న క్షేత్రం'],
-      ['Nearby:', 'సమీప ప్రదేశాలు:'],
-      ['History & Info', 'ఆలయ చరిత్ర & వివరాలు'],
-      ['State RTC / AbhiBus', 'ఆర్టీసీ / అభిబస్ వివరాలు'],
-      ['Road Map', 'రోడ్డు మార్గం'],
+      ['Sacred Temples of India', 'భారతీయ పవిత్ర ఆలయాలు'],
+      ['Live GPS', 'లైవ్ జీపీఎస్'],
+      ['Use GPS', 'జీపీఎస్ వాడండి'],
+      ['All 4 Hyd Terminals', 'అన్ని 4 హైదరాబాద్ టెర్మినల్స్'],
+      ['Secunderabad Jn (SC)', 'సికింద్రాబాద్ జంక్షన్ (SC)'],
+      ['Hyderabad Deccan (HYB)', 'హైదరాబాద్ దక్కన్ (HYB)'],
+      ['Kacheguda (KCG)', 'కాచిగూడ (KCG)'],
+      ['Charlapalli Terminal (CHZ)', 'చర్లపల్లి టెర్మినల్ (CHZ)'],
+      ['All States', 'అన్ని రాష్ట్రాలు'],
+      ['All Districts', 'అన్ని జిల్లాలు'],
+      ['All Mandals', 'అన్ని మండలాలు'],
       ['All Tiers', 'అన్ని ఆలయాలు'],
       ['Tier 1 (National)', 'స్థాయి 1 (ప్రముఖ క్షేత్రాలు)'],
       ['Tier 2 (Regional)', 'స్థాయి 2 (ప్రాంతీయ క్షేత్రాలు)'],
+      ['Tier 3 (Heritage Gems)', 'స్థాయి 3 (చారిత్రక ఆలయాలు)'],
       ['Tier 3 (Local)', 'స్థాయి 3 (స్థానిక ఆలయాలు)'],
+      ['Showing temples', 'ఆలయాలు చూపబడుతున్నాయి'],
+      ['MULTI-TEMPLE YATRA PLANNER', 'బహుళ ఆలయ యాత్ర ప్రణాళిక'],
+      ['Build Your Pilgrimage Route & Darshan Checklist', 'మీ తీర్థయాత్ర మార్గం & దర్శన జాబితాను రూపొందించండి'],
+      ['Tap "+ Add to Yatra" on any temple card below to compute multi-stop route distance and Google Maps multi-stop navigation.', 'బహుళ ఆలయ యాత్ర మార్గం మరియు గూగుల్ మ్యాప్స్ నావిగేషన్ కోసం కింది ఆలయ కార్డులపై "+ యాత్ర" నొక్కండి.'],
+      ['Open Multi-Stop Route ↗', 'బహుళ ఆలయ మార్గం తెరవండి ↗'],
+      ['TEMPLE SUB-TAB • TRANSPARENT VIEW', 'ఆలయ పూర్తి వివరాలు'],
+      ['Back to List', 'జాబితాకు తిరిగి వెళ్ళండి'],
+      ['Darshan Guide ➔', 'దర్శన మార్గదర్శి ➔'],
+      ['Darshan Timings:', 'దర్శన సమయాలు:'],
+      ['Best Time to Visit:', 'దర్శనానికి ఉత్తమ సమయం:'],
+      ['Best Time:', 'ఉత్తమ సమయం:'],
+      ['Darshan & Dress-Code Tip:', 'దర్శనం & వస్త్రధారణ సూచన:'],
+      ['Presiding Deity:', 'మూలవిరాట్ / దైవం:'],
+      ['Temple History & Sthala Puranam', 'ఆలయ చరిత్ర & స్థల పురాణం'],
+      ['History & Info', 'ఆలయ చరిత్ర & వివరాలు'],
+      ['State RTC / AbhiBus', 'ఆర్టీసీ / అభిబస్ వివరాలు'],
+      ['Road Map', 'రోడ్డు మార్గం'],
+      ['Exact Gate Route ↗', 'ఆలయ ద్వారం మార్గం ↗'],
+      ['Fix Gate Pin', 'ద్వారం పిన్ సరిచేయండి'],
+      ['PILGRIM MODES OF TRANSPORT TO TEMPLE', 'ఆలయానికి చేరుకునే రవాణా మార్గాలు'],
+      ['Pilgrim How-To-Reach Guide', 'యాత్రికుల ప్రయాణ మార్గదర్శి'],
+      ['Suburban / MMTS Local Train', 'సబర్బన్ / MMTS లోకల్ రైలు'],
+      ['Metro Rail / Rapid Transit', 'మెట్రో రైలు'],
+      ['City Bus Services', 'సిటీ బస్సు సేవలు'],
+      ['Auto / Ola / Uber / Rapido', 'ఆటో / ఓలా / ఉబర్ / రాపిడో'],
+      ['Nearby Places', 'సమీప దర్శనీయ స్థలాలు'],
+      ['Nearby:', 'సమీప ప్రదేశాలు:'],
+      ['PRECISION TRAIN & CONFIRMTKT SEARCH', 'రైళ్లు & కన్ఫర్మ్‌టికెట్ శోధన'],
+      ['Book on ConfirmTkt', 'కన్ఫర్మ్‌టికెట్‌లో బుక్ చేయండి'],
+      ['Offline Timetable', 'ఆఫ్‌లైన్ రైలు సమయాలు'],
+      ['Live API', 'లైవ్ సమాచారం'],
+      ['All Operators', 'అన్ని బస్సు సర్వీసులు'],
+      ['Any Time', 'ఏ సమయమైనా'],
+      ['Show All Days', 'అన్ని రోజులు చూపండి'],
+      ['Sort: Arrival', 'క్రమం: చేరుకునే సమయం'],
+      ['Sort: Departure', 'క్రమం: బయలుదేరే సమయం'],
+      ['Sort: Fastest', 'క్రమం: తక్కువ సమయం'],
+
+      // Festivals Tab (#tab-festivals)
+      ['Tap any date below to inspect its complete Panchangam, Festivals & Puranic Story', 'ఏదైనా తేదీని తాకి ఆ రోజు పూర్తి పంచాంగం, పండుగ & పురాణ కథను చదవండి'],
       ['All Days', 'అన్ని రోజులు'],
       ['Festivals', 'పండుగలు'],
       ['Ekadashi', 'ఏకాదశి'],
       ['Pournami', 'పౌర్ణమి'],
       ['Amavasya', 'అమావాస్య'],
       ['Pradosham', 'ప్రదోషం'],
-      ['Today', 'నేడు'],
-      ['Clear', 'తొలగించు'],
-      ['Use GPS', 'జీపీఎస్ వాడండి'],
-      ['Live GPS', 'లైవ్ జీపీఎస్'],
+      ['Complete Pandugalu & Vratams (Full Puranic Stories)', 'సంపూర్ణ తెలుగు పండుగలు & వ్రతాలు (పూర్తి పురాణ కథలతో)'],
+      ['LUNAR PHASE & 2026–2075 FESTIVAL SEARCH', 'చంద్ర దశ & 2026–2075 పండుగల శోధన'],
+      ['Loading lunar phase...', 'చంద్ర దశ వివరాలు లోడ్ అవుతున్నాయి...'],
+      ['50-YEAR PANCHANGAM FESTIVAL ARCHIVE (2026–2075)', '50-సంవత్సరాల పంచాంగ పండుగల పట్టిక (2026–2075)'],
+      ['Tap a Year Below to View Accurate Festival Dates', 'ఖచ్చితమైన పండుగ తేదీల కోసం కింది సంవత్సరాన్ని ఎంచుకోండి'],
+      ['National Festivals', 'జాతీయ పండుగలు'],
+      ['Religious & Vratams', 'ఆధ్యాత్మిక పండుగలు & వ్రతాలు'],
+      ['SELECTED DATE PANCHANGAM', 'ఎంచుకున్న తేదీ పంచాంగం'],
+
+      // Personal Events Sub-Tab (#tab-events)
+      ['PERSONAL CALENDAR & EVENTS', 'వ్యక్తిగత క్యాలెండర్ & కార్యక్రమాలు'],
+      ['My Birthdays & Personal Events Calendar', 'నా పుట్టినరోజులు & వ్యక్తిగత కార్యక్రమాల క్యాలెండర్'],
+      ['Cloud Synced', 'క్లౌడ్ సింక్'],
+      ['Local Only', 'లోకల్ మాత్రమే'],
+      ['Private', 'వ్యక్తిగతం'],
+      ['Time (Optional)', 'సమయం (ఐచ్ఛికం)'],
+      ['Birthday (Annual)', 'పుట్టినరోజు (వార్షికం)'],
+      ['Anniversary (Annual)', 'వివాహ వార్షికోత్సవం (వార్షికం)'],
+      ['Personal Vratam / Puja', 'వ్యక్తిగత వ్రతం / పూజ'],
+      ['Custom Event', 'ఇతర కార్యక్రమం'],
+      ['+ Save to My Personal Calendar', '+ నా వ్యక్తిగత క్యాలెండర్‌లో సేవ్ చేయండి'],
+      ['Update Event', 'కార్యక్రమాన్ని అప్‌డేట్ చేయండి'],
+      ['Cancel', 'రద్దు చేయండి'],
+      ['Personal Vratams & Custom Events', 'వ్యక్తిగత వ్రతాలు & ఇతర కార్యక్రమాలు'],
+      ['Birthdays', 'పుట్టినరోజులు'],
+      ['Anniversaries', 'వివాహ వార్షికోత్సవాలు'],
+      ['Other Events', 'ఇతర కార్యక్రమాలు'],
+      ['No birthdays or personal events saved yet. Add your family events above to track age, countdowns, and Janma Nakshatra.', 'ఇంకా పుట్టినరోజులు లేదా వ్యక్తిగత కార్యక్రమాలు సేవ్ చేయలేదు. వయస్సు, కౌంట్‌డౌన్ మరియు జన్మ నక్షత్రం తెలుసుకోవడానికి పైన జోడించండి.'],
+
+      // Settings Sub-Tab (#tab-settings)
+      ['APP SETTINGS & PREFERENCES', 'యాప్ సెట్టింగ్స్ & ప్రాధాన్యతలు'],
+      ['Customize PanchTattva', 'పంచతత్వ యాప్ అనుకూలీకరణ'],
+      ['Home', 'హోమ్'],
+      ['Panchangam & Calculation Defaults', 'పంచాంగం & గణిత ప్రాధాన్యతలు'],
+      ['Display, Clock & Accessibility', 'డిస్‌ప్లే, గడియారం & సౌలభ్యాలు'],
+      ['24-Hour Time Format', '24-గంటల సమయ విధానం'],
+      ['Elder Mode (Large Text)', 'పెద్దవారి మోడ్ (పెద్ద అక్షరాలు)'],
+      ['Theme & Font Scale', 'థీమ్ & అక్షరాల పరిమాణం'],
+      ['Theme', 'థీమ్'],
+      ['A+ Font', 'అ+ అక్షరాలు'],
+      ['Notifications & Alert Preferences', 'నోటిఫికేషన్లు & హెచ్చరిక ప్రాధాన్యతలు'],
+      ['Daily Panchangam & Birthday Alerts', 'రోజువారీ పంచాంగం & పుట్టినరోజు అలర్ట్‌లు'],
+      ['Rahu Kalam 10-Min Warning', 'రాహు కాలం 10 నిమిషాల ముందు హెచ్చరిక'],
+      ['Abhijit Muhurtham Start Alert', 'అభిజిత్ ముహూర్తం ప్రారంభ హెచ్చరిక'],
+      ['Quiet Hours (10:00 PM – 06:00 AM)', 'నిశ్శబ్ద సమయం (రాత్రి 10:00 – ఉదయం 06:00)'],
+      ['Performance, Backup & Storage', 'వేగం, బ్యాకప్ & స్టోరేజ్'],
+      ['Low-Data / Fast Mode (Skip Live Weather/OSRM)', 'తక్కువ డేటా / వేగవంతమైన మోడ్'],
+      ['Export JSON Backup', 'JSON బ్యాకప్ డౌన్‌లోడ్'],
+      ['Clear Weather/Route Cache', 'వాతావరణం / మార్గ క్యాష్ తొలగించు'],
+
+      // About Sub-Tab (#tab-about)
+      ['APP OVERVIEW & GUIDE', 'యాప్ పరిచయం & మార్గదర్శి'],
+      ['About PanchTattva & How It Works', 'పంచతత్వ యాప్ గురించి & పనిచేసే విధానం'],
+      ['How the App Works:', 'యాప్ పనిచేసే విధానం:'],
+      ['Pick a date or location once—Clock, Panchangam, Temples, and Festivals stay synchronized locally in your browser with offline caching via Service Worker. Sign in with Gmail to sync your private Kundali profiles, Birthdays & Personal Events calendar, and Yatra routes to your private Firebase account.', 'ఒకసారి తేదీ లేదా ప్రదేశాన్ని ఎంచుకుంటే గడియారం, పంచాంగం, ఆలయాలు మరియు పండుగలు ఆఫ్‌లైన్ క్యాష్‌తో సమన్వయం అవుతాయి. జీమెయిల్‌తో సైన్ ఇన్ చేసి మీ వ్యక్తిగత కుండలి ప్రొఫైల్స్, పుట్టినరోజుల క్యాలెండర్ మరియు యాత్ర మార్గాలను క్లౌడ్‌లో భద్రపరుచుకోండి.'],
+      ['World Clock & Solar/Lunar Arc', 'ప్రపంచ గడియారం & సూర్య/చంద్ర గమనం'],
+      ['Tracks live IST & global timezones, solar/lunar arc progress, golden/blue hours, moon phase illumination, and local weather.', 'భారత & ప్రపంచ సమయ మండలాలు, సూర్య/చంద్ర గమన పథం, గోల్డెన్/బ్లూ అవర్స్, చంద్ర కళలు మరియు స్థానిక వాతావరణ వివరాలను చూపుతుంది.'],
+      ['Panchangam & Muhurtham', 'పంచాంగం & ముహూర్త నిర్ణయం'],
+      ['Computes Tithi, Nakshatram, Yogam, Karanam, Rahu Kalam, Amrutha Gadiyalu, and ritual suitability across Surya Siddhanta & Lahiri modes.', 'సూర్య సిద్ధాంత & దృక్ గణిత ప్రకారం తిథి, నక్షత్రం, యోగం, కరణం, రాహుకాలం, అమృత ఘడియలు మరియు శుభకార్య అనుకూలతను అందిస్తుంది.'],
+      ['Jyothishyam & Kundali', 'జ్యోతిష్యం & జన్మ కుండలి'],
+      ['Generates South Indian Rashi charts, 9-planet Gochara transits, Vimshottari Dasha, and Rashi Phalalu with private per-user saved profiles.', 'దక్షిణ భారత రాశి చక్రం, నవగ్రహ గోచార స్థితి, వింశోత్తరి మహాదశ మరియు రాశి ఫలాలను వ్యక్తిగత ప్రొఫైల్స్‌తో అందిస్తుంది.'],
+      ['Sacred Temples & Yatra', 'పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక'],
+      ['Filters shrines by state, district, and mandal, computes live OSRM road distances, finds nearest rail stations, and builds multi-stop Yatra routes.', 'రాష్ట్రం, జిల్లా, మండలం వారీగా ఆలయాలు, రోడ్డు దూరాలు, సమీప రైల్వే స్టేషన్లు మరియు బహుళ ఆలయ యాత్ర మార్గాన్ని చూపుతుంది.'],
+      ['50-Year Festivals & Personal Calendar', '50-సంవత్సరాల పండుగలు & వ్యక్తిగత క్యాలెండర్'],
+      ['Explores 2026–2075 festivals with Puranic stories, plus a separate private Birthdays & Personal Events calendar in the Menu.', '2026–2075 పండుగలు, పురాణ కథలు మరియు మెనూలో ప్రత్యేక పుట్టినరోజులు & వ్యక్తిగత కార్యక్రమాల క్యాలెండర్‌ను అందిస్తుంది.'],
+
+      // Admin Sub-Tab (#tab-admin)
+      ['ADMIN OBSERVABILITY & OPS', 'అడ్మిన్ పర్యవేక్షణ & నిర్వహణ'],
+      ['App Usage, API Calls & Response Latency', 'యాప్ వినియోగం, API కాల్స్ & ప్రతిస్పందన సమయం'],
+      ['Verified Admin:', 'ధృవీకరించబడిన అడ్మిన్:'],
+      ['Calls Today', 'నేటి కాల్స్'],
+      ['Avg Response', 'సగటు సమయం'],
+      ['Feature Actions', 'వినియోగ చర్యలు'],
+      ['FREE TIER QUOTA & REMAINING CALLS', 'ఉచిత కోటా & మిగిలిన కాల్స్'],
+      ['Spark / Free Plans', 'ఉచిత ప్లాన్‌లు'],
+      ["TODAY'S CALLS BY HOUR (LOCAL)", 'నేటి గంటవారీ కాల్స్'],
+      ['FIREBASE & CLOUD API LATENCY', 'ఫైర్‌బేస్ & క్లౌడ్ API వేగం'],
+      ['Calls • Avg ms • Last ms', 'కాల్స్ • సగటు ms • చివరి ms'],
+      ['MOST-USED APP FEATURES', 'ఎక్కువగా ఉపయోగించిన విభాగాలు'],
+      ['Reset Counters', 'కౌంటర్లు రీసెట్ చేయండి'],
+      ['GLOBAL APP ANNOUNCEMENT (FIREBASE)', 'గ్లోబల్ యాప్ ప్రకటన (ఫైర్‌బేస్)'],
+      ['Publish', 'ప్రచురించు'],
+      ['Stored at', 'నిల్వ స్థానం'],
+      ['Clear Banner', 'ప్రకటన తొలగించు'],
+      ['RTDB Usage ↗', 'RTDB వినియోగం ↗'],
+      ['Auth Users ↗', 'వినియోగదారులు ↗'],
+      ['Cloud APIs ↗', 'క్లౌడ్ APIలు ↗'],
+
+      // Mantras Grantham Sub-Tab (#tab-mantras)
+      ['SACRED DEVOTIONAL GRANTHAM', 'పవిత్ర భక్తి స్తోత్ర గ్రంథం'],
+      ['Deity Slokas, Keertanas, Stories, Hummings & Harathis', 'దేవతా శ్లోకాలు, కీర్తనలు, పురాణ కథలు, నామ జపం & హారతులు'],
+      ['Browse complete devotional texts segregated by Deity and category.', 'దేవతలు మరియు విభాగాల వారీగా సంపూర్ణ భక్తి గ్రంథాలను చదవండి.'],
+      ['Slokas & Stotrams', 'శ్లోకాలు & స్తోత్రాలు'],
+      ['Songs & Keertanas', 'పాటలు & కీర్తనలు'],
+      ['Sacred Stories', 'పవిత్ర కథలు'],
+      ['Nama Japa / Hummings', 'నామ జపం / స్మరణ'],
+      ['Harathis', 'హారతులు'],
+
+      // Common UI Words & Dates
       ['Selected Location', 'ఎంచుకున్న ప్రదేశం'],
+      ['Selected date:', 'ఎంచుకున్న తేదీ:'],
+      ['No personal events on this day.', 'ఈ రోజున వ్యక్తిగత కార్యక్రమాలు లేవు.'],
+      ['Rashi Lord:', 'రాశ్యాధిపతి:'],
+      ['Up to ', 'వరకు: '],
+      ['(till morning)', '(ఉదయం వరకు)'],
+      ['(till tomorrow morning)', '(రేపు ఉదయం వరకు)'],
+      ['(till afternoon)', '(మధ్యాహ్నం వరకు)'],
+      ['(till evening)', '(సాయంత్రం వరకు)'],
+      ['(till night)', '(రాత్రి వరకు)'],
+      ['then ', ' • తదుపరి: '],
+      ['Today', 'నేడు'],
+      ['Tomorrow', 'రేపు'],
+      ['Yesterday', 'నిన్న'],
+      ['Clear', 'తొలగించు'],
+      ['All', 'అన్నీ'],
       ['Daily', 'రోజువారీ'],
       ['Monthly', 'మాస'],
       ['Quarterly', 'త్రైమాసిక'],
       ['Yearly', 'వార్షిక'],
-      ['Rashi Lord:', 'రాశ్యాధిపతి:'],
-      ['Up to ', 'వరకు: '],
-      [', then ', ' • తదుపరి: '],
-      ['Andhra Pradesh', 'ఆంధ్రప్రదేశ్'],
-      ['Telangana', 'తెలంగాణ'],
-      ['Tamil Nadu', 'తమిళనాడు'],
-      ['Karnataka', 'కర్ణాటక'],
-      ['Kerala', 'కేరళ'],
-      ['Nandyal', 'నంద్యాల'],
-      ['Tirupati', 'తిరుపతి'],
-      ['Vijayawada', 'విజయవాడ'],
-      ['Visakhapatnam', 'విశాఖపట్నం'],
-      ['Hyderabad', 'హైదరాబాద్'],
-      ['Secunderabad', 'సికింద్రాబాద్'],
-      ['Macha Bolarum', 'మచ్చ బొల్లారం'],
-      ['New York', 'న్యూయార్క్'],
-      ['London', 'లండన్'],
-      ['Dubai', 'దుబాయ్'],
-      ['Tokyo', 'టోక్యో'],
-      ['Sydney', 'సిడ్నీ'],
-      ['Day/Call Window', 'పగలు / రాత్రి సమయం'],
-      ['KARTHIKA MASAM', 'కార్తీక మాసం'],
-      ['MARGASIRA MASAM', 'మార్గశిర మాసం'],
-      ['Margasira Masam', 'మార్గశిర మాసం'],
-      ['Kartika Masam', 'కార్తీక మాసం'],
-      ['Shukla Paksha', 'శుక్ల పక్షం'],
-      ['Krishna Paksha', 'బహుళ పక్షం'],
-      ['Vidiya', 'విదియ'],
-      ['Dashami', 'దశమి'],
-      ['Ekadashi', 'ఏకాదశి'],
-      ['Purvashadha', 'పూర్వాషాఢ'],
-      ['Uttarashadha', 'ఉత్తరాషాఢ'],
-      ['Dhanus (Sagittarius)', 'ధనుస్సు రాశి'],
-      ['Rashi Lord:', 'రాశ్యాధిపతి:'],
-      ['Guru (Jupiter)', 'గురువు'],
-      ['Up to ', 'వరకు: '],
-      ['(till morning)', '(ఉదయం వరకు)'],
-      ['(till tomorrow morning)', '(రేపు ఉదయం వరకు)'],
-      ['then ', ' • తదుపరి: ']
+      ['Date', 'తేదీ']
     ];
+
+    const TE_WORD_MAP = {
+      'PanchTattva': 'పంచతత్వ',
+      'Menu': 'మెనూ',
+      'Clock': 'గడియారం',
+      'Panchangam': 'పంచాంగం',
+      'Jyothishyam': 'జ్యోతిష్యం',
+      'Temples': 'ఆలయాలు',
+      'Festivals': 'పండుగలు',
+      'Settings': 'సెట్టింగ్స్',
+      'About': 'గురించి',
+      'Admin': 'అడ్మిన్',
+      'Events': 'కార్యక్రమాలు',
+      'Birthdays': 'పుట్టినరోజులు',
+      'Anniversaries': 'వార్షికోత్సవాలు',
+      'Mantras': 'మంత్రాలు',
+      'Slokas': 'శ్లోకాలు',
+      'Harathi': 'హారతి',
+      'Harathis': 'హారతులు',
+      'Sunrise': 'సూర్యోదయం',
+      'Sunset': 'సూర్యాస్తమయం',
+      'Noon': 'మధ్యాహ్నం',
+      'Midnight': 'అర్ధరాత్రి',
+      'Daylight': 'పగటి సమయం',
+      'Nightfall': 'రాత్రి సమయం',
+      'Tithi': 'తిథి',
+      'Nakshatram': 'నక్షత్రం',
+      'Nakshatra': 'నక్షత్రం',
+      'Yogam': 'యోగం',
+      'Karanam': 'కరణం',
+      'Rashi': 'రాశి',
+      'Lagna': 'లగ్నం',
+      'Paksha': 'పక్షం',
+      'Masam': 'మాసం',
+      'Amanta': 'అమాంతం',
+      'Purnimanta': 'పూర్ణిమాంతం',
+      'Smarta': 'స్మార్త',
+      'Vaishnava': 'వైష్ణవ',
+      'Lahiri': 'లహిరి',
+      'Surya': 'సూర్య',
+      'Siddhanta': 'సిద్ధాంతం',
+      'Ekadashi': 'ఏకాదశి',
+      'Pournami': 'పౌర్ణమి',
+      'Amavasya': 'అమావాస్య',
+      'Pradosham': 'ప్రదోషం',
+      'Chavithi': 'చవితి',
+      'Ashtami': 'అష్టమి',
+      'Navami': 'నవమి',
+      'Dashami': 'దశమి',
+      'Dwadashi': 'ద్వాదశి',
+      'Trayodashi': 'త్రయోదశి',
+      'Chaturdashi': 'చతుర్దశి',
+      'Padyami': 'పాడ్యమి',
+      'Vidiya': 'విదియ',
+      'Tadiya': 'తదియ',
+      'Panchami': 'పంచమి',
+      'Shashthi': 'షష్ఠి',
+      'Saptami': 'సప్తమి',
+      'Shukla': 'శుక్ల',
+      'Krishna': 'బహుళ',
+      'January': 'జనవరి',
+      'February': 'ఫిబ్రవరి',
+      'March': 'మార్చి',
+      'April': 'ఏప్రిల్',
+      'May': 'మే',
+      'June': 'జూన్',
+      'July': 'జూలై',
+      'August': 'ఆగస్టు',
+      'September': 'సెప్టెంబర్',
+      'October': 'అక్టోబర్',
+      'November': 'నవంబర్',
+      'December': 'డిసెంబర్',
+      'Sunday': 'ఆదివారం',
+      'Monday': 'సోమవారం',
+      'Tuesday': 'మంగళవారం',
+      'Wednesday': 'బుధవారం',
+      'Thursday': 'గురువారం',
+      'Friday': 'శుక్రవారం',
+      'Saturday': 'శనివారం',
+      'Sun': 'ఆది',
+      'Mon': 'సోమ',
+      'Tue': 'మంగళ',
+      'Wed': 'బుధ',
+      'Thu': 'గురు',
+      'Fri': 'శుక్ర',
+      'Sat': 'శని',
+      'Age': 'వయస్సు',
+      'Turning': 'రాబోయే వయస్సు',
+      'days': 'రోజులు',
+      'day': 'రోజు',
+      'yrs': 'సం.',
+      'yr': 'సం.',
+      'mo': 'నెలలు',
+      'Home': 'హోమ్',
+      'Guest': 'అతిథి',
+      'Local': 'లోకల్',
+      'Cloud': 'క్లౌడ్',
+      'Synced': 'సింక్ అయింది',
+      'Private': 'వ్యక్తిగతం',
+      'Save': 'సేవ్',
+      'Edit': 'సవరించు',
+      'Delete': 'తొలగించు',
+      'Cancel': 'రద్దు',
+      'Close': 'మూసివేయి',
+      'Refresh': 'రిఫ్రెష్',
+      'Clear': 'తొలగించు',
+      'Search': 'వెతకండి',
+      'All': 'అన్నీ',
+      'Today': 'నేడు',
+      'Tomorrow': 'రేపు',
+      'Yesterday': 'నిన్న',
+      'Districts': 'జిల్లాలు',
+      'Mandals': 'మండలాలు',
+      'States': 'రాష్ట్రాలు',
+      'Telangana': 'తెలంగాణ',
+      'Andhra': 'ఆంధ్ర',
+      'Pradesh': 'ప్రదేశ్',
+      'Tamil': 'తమిళ',
+      'Nadu': 'నాడు',
+      'Karnataka': 'కర్ణాటక',
+      'Kerala': 'కేరళ',
+      'Maharashtra': 'మహారాష్ట్ర',
+      'Odisha': 'ఒడిశా',
+      'Gujarat': 'గుజరాత్',
+      'Rajasthan': 'రాజస్థాన్',
+      'Uttar': 'ఉత్తర',
+      'Uttarakhand': 'ఉత్తరాఖండ్',
+      'Madhya': 'మధ్య',
+      'West': 'పశ్చిమ',
+      'Bengal': 'బెంగాల్',
+      'Assam': 'అస్సాం',
+      'Bihar': 'బీహార్',
+      'Jharkhand': 'జార్ఖండ్',
+      'Punjab': 'పంజాబ్',
+      'Himachal': 'హిమాచల్',
+      'Chhattisgarh': 'ఛత్తీస్‌గఢ్',
+      'Kashmir': 'కశ్మీర్',
+      'Hyderabad': 'హైదరాబాద్',
+      'Secunderabad': 'సికింద్రాబాద్',
+      'Vijayawada': 'విజయవాడ',
+      'Visakhapatnam': 'విశాఖపట్నం',
+      'Tirupati': 'తిరుపతి',
+      'Tirumala': 'తిరుమల',
+      'Warangal': 'వరంగల్',
+      'Karimnagar': 'కరీంనగర్',
+      'Nizamabad': 'నిజామాబాద్',
+      'Khammam': 'ఖమ్మం',
+      'Yadagirigutta': 'యాదగిరిగుట్ట',
+      'Bhadrachalam': 'భద్రాచలం',
+      'Bengaluru': 'బెంగళూరు',
+      'Chennai': 'చెన్నై',
+      'Mumbai': 'ముంబై',
+      'Delhi': 'ఢిల్లీ',
+      'Kolkata': 'కోల్‌కతా',
+      'Varanasi': 'వారణాసి',
+      'Ayodhya': 'అయోధ్య',
+      'Puri': 'పూరి',
+      'Shirdi': 'షిర్డీ',
+      'Srisailam': 'శ్రీశైలం',
+      'Nandyal': 'నంద్యాల',
+      'Kurnool': 'కర్నూలు',
+      'Guntur': 'గుంటూరు',
+      'Nellore': 'నెల్లూరు',
+      'Anantapur': 'అనంతపురం',
+      'Kadapa': 'కడప',
+      'Rajahmundry': 'రాజమండ్రి',
+      'Kakinada': 'కాకినాడ',
+      'Eluru': 'ఏలూరు',
+      'Bhimavaram': 'భీమవరం',
+      'Srikakulam': 'శ్రీకాకుళం',
+      'Vizianagaram': 'విజయనగరం',
+      'Ongole': 'ఒంగోలు',
+      'Chittoor': 'చిత్తూరు',
+      'Srikalahasti': 'శ్రీకాళహస్తి',
+      'Basar': 'బాసర',
+      'Vemulawada': 'వేములవాడ',
+      'Alampur': 'ఆలంపూర్',
+      'Native': 'జాతకుడు',
+      'Guru': 'గురువు',
+      'Shani': 'శని',
+      'Rahu': 'రాహువు',
+      'Ketu': 'కేతువు',
+      'Chandra': 'చంద్రుడు',
+      'Kuja': 'కుజుడు',
+      'Budha': 'బుధుడు',
+      'Shukra': 'శుక్రుడు'
+    };
 
     function translateTextToTelugu(str) {
       if (!str || currentLang !== 'te') return str;
@@ -321,55 +720,32 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       for (const [en, te] of TE_PHRASE_MAP) {
         if (out.includes(en)) out = out.split(en).join(te);
       }
-      // Remove English parentheticals like "(Moon Sign)" or "(Subha Samayam)" when Telugu is already outside
+      // Strip English parenthetical glosses while preserving numeric values (time, degrees, km, counts)
       out = out.replace(/\s*\([A-Za-z0-9\s\-–—/&.,']+\)/g, (m) => {
-        // Keep numeric time/degree/km parentheticals like (10.5°) or (2 km)
         if (/^\s*\([0-9.:°%+\-–\s]+(?:AM|PM|km|కి\.మీ)?\)\s*$/i.test(m)) return m;
         return '';
       });
-      // Replace standalone English words/labels
-      // Clean up any mixed English fragments around already-Telugu text
+      // Translate remaining standalone English words via TE_WORD_MAP (skip emails/URLs)
+      out = out.replace(/(?:https?:\/\/\S+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})|\b([A-Za-z][A-Za-z']*)\b/g, (match, word) => {
+        if (!word) return match;
+        if (TE_WORD_MAP[word]) return TE_WORD_MAP[word];
+        const cap = word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        if (TE_WORD_MAP[cap]) return TE_WORD_MAP[cap];
+        return word;
+      });
       out = out
-        .replace(/నేడు's/g, 'నేటి')
-        .replace(/50-Year/g, '50-సంవత్సరాల')
-        .replace(/Tap\s*=\s*anytime/g, 'తట్టండి')
         .replace(/\bTrains\s*\((\d+)\)/g, 'రైళ్లు ($1)')
         .replace(/\bShowing\s+(\d+)\s+of\s+(\d+)\s+temples.*/gi, 'మొత్తం $2 ఆలయాలలో $1 చూపబడుతున్నాయి')
         .replace(/\bfrom railhead\b/gi, 'రైల్వే స్టేషన్ నుండి')
         .replace(/\bkm away\b/gi, 'కి.మీ దూరం')
-        .replace(/\bLive\b/g, 'ప్రత్యక్ష')
-        .replace(/\bLunar Active\b/g, 'చంద్ర గమనం')
-        .replace(/\bMidnight\b/g, 'అర్ధరాత్రి')
-        .replace(/\bReminders:\s*On\b/gi, 'రిమైండర్లు: ఆన్')
-        .replace(/\bReminders:\s*Off\b/gi, 'రిమైండర్లు: ఆఫ్')
-        .replace(/\bTithi\b/g, 'తిథి')
-        .replace(/\bNakshatram\b/g, 'నక్షత్రం')
-        .replace(/\bLagna\b/g, 'లగ్నం')
-        .replace(/\bRashi\b/g, 'రాశి')
-        .replace(/\bNative\b/g, 'జాతకుడు')
-        .replace(/\bTula\b/g, 'తుల')
-        .replace(/\bKanya\b/g, 'కన్య')
-        .replace(/\bSimha\b/g, 'సింహం')
-        .replace(/\bKarka\b/g, 'కర్కాటకం')
-        .replace(/\bMithu\b/g, 'మిథునం')
-        .replace(/\bVrish\b/g, 'వృషభం')
-        .replace(/\bMesha\b/g, 'మేషం')
-        .replace(/\bMeena\b/g, 'మీనం')
-        .replace(/\bKumbh\b/g, 'కుంభం')
-        .replace(/\bMakar\b/g, 'మకరం')
-        .replace(/\bDhanu\b/g, 'ధనుస్సు')
-        .replace(/\bVrisch\b/g, 'వృశ్చికం')
-        .replace(/\bSun\b/g, 'ఆది')
-        .replace(/\bMon\b/g, 'సోమ')
-        .replace(/\bTue\b/g, 'మంగళ')
-        .replace(/\bWed\b/g, 'బుధ')
-        .replace(/\bThu\b/g, 'గురు')
-        .replace(/\bFri\b/g, 'శుక్ర')
-        .replace(/\bSat\b/g, 'శని');
+        .replace(/\bIn\s+(\d+)\s+రోజులు\b/g, '$1 రోజుల్లో')
+        .replace(/\bIn\s+(\d+)\s+రోజు\b/g, '$1 రోజులో');
       return out.replace(/\s{2,}/g, ' ').trim();
     }
 
-    let teObserverStarted = false;
+    let isApplyingTeluguDom = false;
+    let ptTeluguObserver = null;
+
     function snapshotEnglishDom() {
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
@@ -377,12 +753,21 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const parent = node.parentElement;
         if (!parent) continue;
         const tag = parent.tagName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE' || tag === 'SELECT' || tag === 'OPTION') continue;
-        if (parent.closest('#langSwitcher') || parent.closest('select')) continue;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
+        if (parent.closest('#langSwitcher')) continue;
         if (!parent.dataset.ptEnText && node.nodeValue && node.nodeValue.trim()) {
           parent.dataset.ptEnText = node.nodeValue;
         }
       }
+      document.querySelectorAll('option, optgroup').forEach(el => {
+        if (el.closest('#langSwitcher')) return;
+        if (el.tagName === 'OPTION' && !el.dataset.ptEnOpt) {
+          el.dataset.ptEnOpt = el.text;
+        }
+        if (el.tagName === 'OPTGROUP' && !el.dataset.ptEnOg) {
+          el.dataset.ptEnOg = el.label || '';
+        }
+      });
       document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
         if (!inp.dataset.ptEnPlaceholder) {
           inp.dataset.ptEnPlaceholder = inp.getAttribute('placeholder') || '';
@@ -391,196 +776,106 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     function restoreEnglishDomImmediate() {
-      document.querySelectorAll('[data-pt-en-text]').forEach(el => {
-        const origEn = el.dataset.ptEnText;
-        if (!origEn) return;
-        for (const child of el.childNodes) {
-          if (child.nodeType === Node.TEXT_NODE && child.nodeValue && child.nodeValue.trim()) {
-            child.nodeValue = origEn;
-            break;
+      isApplyingTeluguDom = true;
+      try {
+        document.querySelectorAll('[data-pt-en-text]').forEach(el => {
+          const origEn = el.dataset.ptEnText;
+          if (!origEn) return;
+          for (const child of el.childNodes) {
+            if (child.nodeType === Node.TEXT_NODE && child.nodeValue && child.nodeValue.trim()) {
+              child.nodeValue = origEn;
+              break;
+            }
           }
-        }
-      });
-      document.querySelectorAll('[data-pt-en-placeholder]').forEach(inp => {
-        inp.setAttribute('placeholder', inp.dataset.ptEnPlaceholder);
-      });
+        });
+        document.querySelectorAll('option[data-pt-en-opt]').forEach(opt => {
+          opt.text = opt.dataset.ptEnOpt;
+        });
+        document.querySelectorAll('optgroup[data-pt-en-og]').forEach(og => {
+          og.label = og.dataset.ptEnOg;
+        });
+        document.querySelectorAll('[data-pt-en-placeholder]').forEach(inp => {
+          inp.setAttribute('placeholder', inp.dataset.ptEnPlaceholder);
+        });
+      } finally {
+        isApplyingTeluguDom = false;
+      }
     }
 
     function enforcePureTeluguDom() {
+      if (isApplyingTeluguDom) return;
       if (currentLang !== 'te') {
         restoreEnglishDomImmediate();
         return;
       }
-      snapshotEnglishDom();
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const parent = node.parentElement;
-        if (!parent) continue;
-        const tag = parent.tagName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE' || tag === 'SELECT' || tag === 'OPTION') continue;
-        if (parent.closest('#langSwitcher') || parent.closest('select')) continue;
-        const orig = node.nodeValue || '';
-        if (/[A-Za-z]/.test(orig)) {
-          const translated = translateTextToTelugu(orig);
-          if (translated && translated !== orig) {
-            node.nodeValue = translated;
+      isApplyingTeluguDom = true;
+      try {
+        snapshotEnglishDom();
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent) continue;
+          const tag = parent.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
+          if (parent.closest('#langSwitcher')) continue;
+          const orig = node.nodeValue || '';
+          if (/[A-Za-z]/.test(orig)) {
+            const translated = translateTextToTelugu(orig);
+            if (translated && translated !== orig) {
+              node.nodeValue = translated;
+            }
           }
         }
+        document.querySelectorAll('option').forEach(opt => {
+          if (opt.closest('#langSwitcher')) return;
+          const orig = opt.dataset.ptEnOpt || opt.text || '';
+          if (/[A-Za-z]/.test(orig)) {
+            opt.text = translateTextToTelugu(orig);
+          }
+        });
+        document.querySelectorAll('optgroup').forEach(og => {
+          if (og.closest('#langSwitcher')) return;
+          const orig = og.dataset.ptEnOg || og.label || '';
+          if (/[A-Za-z]/.test(orig)) {
+            og.label = translateTextToTelugu(orig);
+          }
+        });
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
+          const ph = inp.dataset.ptEnPlaceholder || inp.getAttribute('placeholder') || '';
+          if (/[A-Za-z]/.test(ph)) {
+            inp.setAttribute('placeholder', translateTextToTelugu(ph));
+          }
+        });
+      } finally {
+        isApplyingTeluguDom = false;
       }
-      document.querySelectorAll('input[placeholder]').forEach(inp => {
-        const ph = inp.getAttribute('placeholder') || '';
-        if (/[A-Za-z]/.test(ph)) {
-          inp.setAttribute('placeholder', translateTextToTelugu(ph));
-        }
+    }
+
+    function ensureTeluguMutationObserver() {
+      if (ptTeluguObserver || typeof MutationObserver === 'undefined') return;
+      let timer = null;
+      ptTeluguObserver = new MutationObserver(() => {
+        if (currentLang !== 'te' || isApplyingTeluguDom) return;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          enforcePureTeluguDom();
+        }, 40);
       });
+      if (document.body) {
+        ptTeluguObserver.observe(document.body, { childList: true, subtree: true });
+      }
     }
 
     function translateUiChromeForLanguage() {
-      if (currentLang === "te") setTimeout(enforcePureTeluguDom, 30);
       const isTe = currentLang === 'te';
-      const isHi = false;
-
-      const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-      const setAttr = (id, attr, val) => { const el = document.getElementById(id); if (el) el.setAttribute(attr, val); };
-
-      // Header & Controls
-      setText('installBtn', isTe ? 'ఇన్‌స్టాల్' : isHi ? 'इंस्टॉल करें' : 'Install');
-      const gpsBtns = document.querySelectorAll('button[onclick*="Gps"], button[onclick*="gps"]');
-      gpsBtns.forEach(b => {
-        b.textContent = isTe ? '🛰️ జీపీఎస్' : isHi ? '🛰️ जीपीएस' : '🛰️ Use GPS';
-      });
-
-      // Home India city dropdown placeholder
-      const homeSel = document.getElementById('homeIndiaCitySelect');
-      if (homeSel && homeSel.options.length > 0) {
-        homeSel.options[0].text = isTe ? '🇮🇳 నగరాన్ని ఎంచుకోండి...' : isHi ? '🇮🇳 शहर चुनें...' : '🇮🇳 Select Indian City...';
+      if (isTe) {
+        ensureTeluguMutationObserver();
+        enforcePureTeluguDom();
+        setTimeout(enforcePureTeluguDom, 50);
+      } else {
+        restoreEnglishDomImmediate();
       }
-
-      // Add World City dropdown placeholder & localized city option labels
-      const addSel = document.getElementById('addCitySelect');
-      if (addSel && addSel.options.length > 0) {
-        addSel.options[0].text = isTe ? '+ ప్రపంచ నగరాన్ని చేర్చండి' : isHi ? '+ विश्व शहर जोड़ें' : '+ Add World City (All Zones)';
-        Array.from(addSel.querySelectorAll('optgroup')).forEach(og => {
-          if (!og.dataset.origLabel) og.dataset.origLabel = og.label;
-          if (isTe) {
-            og.label = og.dataset.origLabel
-              .replace('India', 'భారతదేశం')
-              .replace('Middle East', 'మధ్యప్రాచ్యం')
-              .replace('Asia-Pacific', 'ఆసియా-పసిఫిక్')
-              .replace('Europe & UK', 'యూరప్ & యూకే')
-              .replace('North America', 'ఉత్తర అమెరికా')
-              .replace('Australia & NZ', 'ఆస్ట్రేలియా & న్యూజిలాండ్');
-          } else {
-            og.label = og.dataset.origLabel;
-          }
-        });
-        Array.from(addSel.options).slice(1).forEach(opt => {
-          if (!opt.dataset.origText) opt.dataset.origText = opt.text;
-          if (isTe) {
-            const pipeParts = (opt.value || '').split('|');
-            const cityEn = pipeParts[0] || '';
-            const teCity = localizePlaceName(cityEn);
-            opt.text = opt.dataset.origText.replace(cityEn, teCity);
-          } else {
-            opt.text = opt.dataset.origText;
-          }
-        });
-      }
-
-      // Panchangam suitability card & OnlineJyotish card
-      setText('muhurthamOverallBadge', isTe ? 'పరిశీలిస్తోంది...' : isHi ? 'जाँच जारी...' : 'Checking...');
-      setText('ojCityRef', localizePlaceName((cities[selectedCityIndex] || cities[0]).name));
-
-      const ghLabels = [
-        ['cardMorningGolden', isTe ? '🌅 ఉదయ గోల్డెన్ అవర్' : isHi ? '🌅 प्रातः गोल्डन आवर' : '🌅 Morning Golden Hour'],
-        ['cardEveningGolden', isTe ? '🌇 సాయంత్ర గోల్డెన్ అవర్' : isHi ? '🌇 सायं गोल्डन आवर' : '🌇 Evening Golden Hour'],
-        ['cardDawnBlue', isTe ? '🌌 ఉషః బ్లూ అవర్' : isHi ? '🌌 प्रभात ब्लू आवर' : '🌌 Dawn Blue Hour'],
-        ['cardDuskBlue', isTe ? '🌃 సంధ్యా బ్లూ అవర్' : isHi ? '🌃 संध्या ब्लू आवर' : '🌃 Dusk Blue Hour']
-      ];
-      ghLabels.forEach(([id, txt]) => {
-        const el = document.getElementById(id)?.previousElementSibling;
-        if (el) el.textContent = txt;
-      });
-      const subEl = document.getElementById('heroCitySub');
-      if (subEl && isTe) {
-        subEl.textContent = subEl.textContent.replace('IST • Home', 'భారత సమయం • స్వస్థానం');
-      } else if (subEl && isHi) {
-        subEl.textContent = subEl.textContent.replace('IST • Home', 'भारतीय समय • गृह स्थान');
-      }
-
-
-      // Tab 1 Night / Golden / Celestial labels
-      const nightCards = document.querySelectorAll('#lunarTrackerWrap ~ .grid.grid-cols-3 > div');
-      if (nightCards.length >= 3) {
-        const nLbls = isTe ? ['రాత్రి సమయం', 'రాత్రి వ్యవధి', 'తదుపరి ఉదయం'] : isHi ? ['रात्रि समय', 'रात्रि अवधि', 'अगली सुबह'] : ['Nightfall', 'Night Span', 'Next Dawn'];
-        nightCards[0].firstElementChild.textContent = nLbls[0];
-        nightCards[1].firstElementChild.textContent = nLbls[1];
-        nightCards[2].firstElementChild.textContent = nLbls[2];
-      }
-      const ghHeader = document.querySelector('#cardMorningGolden')?.closest('.space-y-2')?.firstElementChild?.firstElementChild;
-      if (ghHeader) {
-        ghHeader.textContent = isTe ? '📸 గోల్డెన్ అవర్ & సంధ్యా సమయాలు' : isHi ? '📸 गोल्डन आवर एवं संध्या समय' : '📸 GOLDEN HOUR & TWILIGHT WINDOWS';
-      }
-      const celHeader = document.getElementById('celestialNextFestName')?.closest('.space-y-2')?.firstElementChild?.firstElementChild;
-      if (celHeader) {
-        celHeader.textContent = isTe ? '🔭 సూర్య & చంద్ర ఖగోళ వివరాలు' : isHi ? '🔭 सूर्य एवं चंद्र खगोलीय विवरण' : '🔭 SUN & MOON CELESTIAL TELEMETRY';
-      }
-      const festLblEl = document.getElementById('celestialNextFestName')?.previousElementSibling;
-      if (festLblEl) festLblEl.textContent = isTe ? '🪔 రాబోయే పండుగ' : isHi ? '🪔 आगामी पर्व' : '🪔 Upcoming Festival';
-      const fullLblEl = document.getElementById('celestialNextFull')?.previousElementSibling;
-      if (fullLblEl) fullLblEl.textContent = isTe ? '🌕 తదుపరి పౌర్ణమి' : isHi ? '🌕 अगली पूर्णिमा' : '🌕 Next Pournami (Full Moon)';
-      const amaLblEl = document.getElementById('celestialNextAmavasya')?.previousElementSibling;
-      if (amaLblEl) amaLblEl.textContent = isTe ? '🌑 తదుపరి అమావాస్య' : isHi ? '🌑 अगली अमावस्या' : '🌑 Next Amavasya (New Moon)';
-      const overlapHdr = document.getElementById('worldOverlapStrip')?.previousElementSibling;
-      if (overlapHdr) {
-        overlapHdr.children[0].textContent = isTe ? '🕒 ప్రపంచ సమయ మండలాల సమన్వయం' : isHi ? '🕒 विश्व समय क्षेत्र समन्वय' : '🕒 LIVE WORLD TIMEZONE OVERLAP';
-        overlapHdr.children[1].textContent = isTe ? 'పగలు / రాత్రి సమయం' : isHi ? 'दिन / रात्रि समय' : 'Day / Night Call Window';
-      }
-
-
-      // Temple search placeholder & Yatra planner
-      setAttr('templeSearch', 'placeholder', isTe
-        ? 'ఆలయం, నగరం, దైవం, సమీప ప్రాంతం వెతకండి...'
-        : isHi
-          ? 'मंदिर, शहर, देवता, पास का स्थान खोजें...'
-          : 'Search temple, city, deity...');
-
-      // Drawer accessibility & alerts section labels
-      const drawerEl = document.getElementById('ptNavDrawer');
-      if (drawerEl) {
-        drawerEl.querySelectorAll('div, span, button, p').forEach(el => {
-          if (el.children.length > 0) return;
-          const raw = (el.textContent || '').trim();
-          if (!raw) return;
-          if (!el.dataset.ptDrawerEn) el.dataset.ptDrawerEn = raw;
-          if (!isTe) {
-            el.textContent = el.dataset.ptDrawerEn;
-          } else {
-            const dMap = {
-              'ACCESSIBILITY & ALERTS': 'సౌలభ్యాలు & హెచ్చరికలు',
-              'Elder Mode': 'పెద్దవారి మోడ్ (Elder Mode)',
-              '6:30 AM Festival Digest': 'ఉదయం 6:30 పండుగ సమాచారం',
-              'Local Google Places Key': 'లోకల్ గూగుల్ ప్లేసెస్ కీ'
-            };
-            if (dMap[raw]) el.textContent = dMap[raw];
-          }
-        });
-      }
-
-      // Calendar weekday headers
-      const calDaysGrid = document.querySelector('#tab-festivals .grid-cols-7.text-center');
-      if (calDaysGrid) {
-        const dNames = isTe
-          ? ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని']
-          : isHi
-            ? ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि']
-            : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        const cls = ['text-rose-400', '', '', '', '', '', 'text-amber-300'];
-        calDaysGrid.innerHTML = dNames.map((n, i) => `<div class="${cls[i]}">${n}</div>`).join('');
-      }
-      if (!isTe) restoreEnglishDomImmediate();
     }
 
     window.setAppLanguage = (lang) => {
@@ -588,6 +883,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       try { localStorage.setItem('kalachakra_lang_v15', currentLang); } catch (e) {}
       const sw = document.getElementById('langSwitcher');
       if (sw) sw.value = currentLang;
+
+      if (currentLang === 'en') {
+        restoreEnglishDomImmediate();
+      }
+
       const d = UI_STR[currentLang];
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setTxt('appSubtitle', d.sub);
@@ -597,52 +897,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('lblSunset', d.sunset);
       setTxt('svgNoonLbl', d.noon);
       setTxt('lblGlobalTz', d.globalTz);
-      const isTe = currentLang === 'te';
       setTxt('nav-lbl-clock', d.clock);
       setTxt('nav-lbl-panchangam', d.panchangam);
       setTxt('nav-lbl-jyothishyam', d.jyothishyam);
       setTxt('nav-lbl-temples', d.temples);
       setTxt('nav-lbl-festivals', d.festivals);
-      setTxt('nav-lbl-mantras', d.mantras);
-      setTxt('drawer-sec-sacred', isTe ? 'భక్తి & స్తోత్ర గ్రంథాలు' : 'Devotional & Sacred Texts');
-      setTxt('drawer-sec-shortcuts', isTe ? 'త్వరిత విభాగాలు' : 'Quick Shortcuts');
-      setTxt('drawer-lbl-mantras', isTe ? '📿 మంత్రాలు, శ్లోకాలు & హారతి' : '📿 Mantras, Slokas & Harathi');
-      setTxt('drawer-lbl-clock', isTe ? '🌐 ప్రపంచ గడియారం & సూర్యచంద్ర గమనం' : '🌐 World Clock & Sun/Moon Arc');
-      setTxt('drawer-lbl-panchangam', isTe ? '🪔 నేటి పంచాంగం & రాహు కాలం' : "🪔 Today's Panchangam & Rahu Kalam");
-      setTxt('drawer-lbl-temples', isTe ? '🛕 పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక' : '🛕 Sacred Temples & Yatra Planner');
-      setTxt('drawer-lbl-festivals', isTe ? '🗓️ పండుగలు, వ్రతాలు & చంద్ర దశ' : '🗓️ 50-Year Festivals & Moon Phase');
-      setTxt('drawer-lbl-jyothishyam', isTe ? '🔮 జన్మ కుండలి & మహాదశ' : '🔮 Janma Kundali & Dasha');
-      if (typeof updateFontScaleButtonLabel === 'function') updateFontScaleButtonLabel();
-      const homeCitySel = document.getElementById('homeIndiaCitySelect');
-      if (homeCitySel && homeCitySel.options.length > 0) {
-        homeCitySel.options[0].text = isTe ? '🇮🇳 నగరాన్ని ఎంచుకోండి...' : '🇮🇳 Select Indian City...';
-      }
-      setTxt('drawer-brand-title', isTe ? 'పంచతత్వ మెనూ' : 'PanchTattva Menu');
-      setTxt('drawer-brand-sub', isTe ? 'మంత్రాలు & త్వరిత సాధనాలు' : 'Mantras & Quick Tools');
-      setTxt('drawer-sec-access', isTe ? 'సౌలభ్యాలు & హెచ్చరికలు' : 'Accessibility & Alerts');
-      setTxt('drawer-lbl-elder', isTe ? '👓 పెద్దవారి మోడ్ (పెద్ద అక్షరాలు)' : '👓 Elder Mode (Large Text)');
-      setTxt('drawer-lbl-digest', isTe ? '🔔 ఉదయం 6:30 పండుగ సమాచారం' : '🔔 6:30 AM Festival Digest');
-      setTxt('drawer-lbl-places', isTe ? '🔑 లోకల్ గూగుల్ ప్లేసెస్ కీ' : '🔑 Local Google Places Key');
-      setTxt('drawer-sec-modules', isTe ? 'యాప్ విభాగాలు & పనిచేసే విధానం' : 'App Modules & How It Works');
-      setTxt('mod-clock-t', isTe ? 'ప్రపంచ గడియారం & సూర్య/చంద్ర గమనం' : 'World Clock & Solar/Lunar Arc');
-      setTxt('mod-clock-d', isTe ? 'భారత & ప్రపంచ సమయ మండలాలు, సూర్య/చంద్ర గమన పథం, గోల్డెన్/బ్లూ అవర్స్ మరియు వాతావరణ వివరాలను చూపుతుంది.' : 'Tracks live IST & global timezones, solar/lunar arc progress, golden/blue hours, and local weather.');
-      setTxt('mod-panch-t', isTe ? 'పంచాంగం & ముహూర్త నిర్ణయం' : 'Panchangam & Muhurtham');
-      setTxt('mod-panch-d', isTe ? 'సూర్య సిద్ధాంత & దృక్ గణిత ప్రకారం తిథి, నక్షత్రం, యోగం, కరణం, రాహుకాలం మరియు శుభకార్య అనుకూలతను అందిస్తుంది.' : 'Computes Tithi, Nakshatram, Yogam, Karanam, Rahu Kalam, and ritual suitability across Surya Siddhanta & Lahiri modes.');
-      setTxt('mod-jy-t', isTe ? 'జ్యోతిష్యం & జన్మ కుండలి' : 'Jyothishyam & Kundali');
-      setTxt('mod-jy-d', isTe ? 'దక్షిణ భారత రాశి చక్రం, నవగ్రహ గోచార స్థితి, వింశోత్తరి మహాదశ మరియు రాశి ఫలాలను వివరిస్తుంది.' : 'Generates South Indian Rashi charts, planetary Gochara transits, Vimshottari Dasha, and Rashi Phalalu.');
-      setTxt('mod-temp-t', isTe ? 'పవిత్ర ఆలయాలు & యాత్ర ప్రణాళిక' : 'Sacred Temples & Yatra');
-      setTxt('mod-temp-d', isTe ? 'రాష్ట్రం, జిల్లా, మండలం వారీగా ఆలయాలు, సమీప రైల్వే స్టేషన్లు మరియు బహుళ ఆలయ యాత్ర మార్గాన్ని చూపుతుంది.' : 'Filters shrines by state, district, and mandal, finds nearest rail stations, and builds multi-stop Yatra routes.');
-      setTxt('mod-fest-t', isTe ? '50-సంవత్సరాల పండుగలు & చంద్ర దశ' : '50-Year Festivals & Moon');
-      setTxt('mod-fest-d', isTe ? '2026–2075 పండుగలు, పురాణ కథలు, చంద్ర కళలు మరియు వ్రతాల తేదీలను ఒకే ట్యాప్‌తో చూపుతుంది.' : 'Explores 2026–2075 festivals, Puranic stories, moon phases, and Vratam days with one-tap date inspection.');
-      const modHowEl = document.getElementById('mod-how-box');
-      if (modHowEl) modHowEl.innerHTML = isTe
-        ? '<strong class="text-amber-300">యాప్ పనిచేసే విధానం:</strong> ఒకసారి తేదీ లేదా ప్రదేశాన్ని ఎంచుకుంటే గడియారం, పంచాంగం, ఆలయాలు మరియు పండుగలు ఆఫ్‌లైన్ క్యాష్‌తో సమన్వయం అవుతాయి.'
-        : '<strong class="text-amber-300">How the App Works:</strong> Pick a date or location once—Clock, Panchangam, Temples, and Festivals stay synchronized locally in your browser with offline caching via Service Worker.';
-      const drFootNew = document.getElementById('drawer-footer-hint');
-      if (drFootNew) drFootNew.innerHTML = isTe
-        ? 'మంత్రాలు & ఇతర సాధనాల కోసం ఎప్పుడైనా <strong class="text-amber-300">☰</strong> తట్టండి.'
-        : 'Tap <strong class="text-amber-300">☰</strong> anytime for Mantras &amp; extra tools.';
-      setTxt('drawer-copyright', isTe ? '© పంచతత్వ • వినోద్' : '© PanchTattva • By Vinod');
       setTxt('panchangTitle', d.panchangTitle);
       setTxt('lblKalaVibhagam', d.kalaVibhagam);
       setTxt('lblTarabalam', d.tarabalam);
@@ -661,16 +920,27 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('calHintText', d.calHint);
       setTxt('lblFestivalList', d.festListTitle);
 
+      if (typeof updateAuthUiState === 'function') updateAuthUiState(window.PT_AUTH_USER);
       if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
       if (typeof renderJathakam === 'function') renderJathakam();
       if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
-      if (currentLang === "te") enforcePureTeluguDom();
-      else restoreEnglishDomImmediate();
+      if (typeof renderPersonalCalendar === 'function') renderPersonalCalendar();
+      if (typeof renderPersonalEventsList === 'function') renderPersonalEventsList();
+      if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
+      if (typeof syncSettingsUi === 'function') syncSettingsUi();
       if (typeof renderAll === 'function') renderAll();
-      if (currentLang !== "te") setTimeout(restoreEnglishDomImmediate, 60);
+
+      if (currentLang === 'te') {
+        ensureTeluguMutationObserver();
+        enforcePureTeluguDom();
+        setTimeout(enforcePureTeluguDom, 60);
+        setTimeout(enforcePureTeluguDom, 250);
+      } else {
+        restoreEnglishDomImmediate();
+        setTimeout(restoreEnglishDomImmediate, 60);
+      }
     };
 
-    
     (function ensureFreshStartOnClockTab() {
       try {
         const params = new URLSearchParams(window.location.search || '');
@@ -706,19 +976,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         return;
       }
       if (event.state && event.state.ptTab && VALID_TABS.includes(event.state.ptTab)) {
-        const target = event.state.ptTab;
-        VALID_TABS.forEach(t => {
-          const el = document.getElementById('tab-' + t);
-          if (el) el.classList.toggle('hidden', t !== target);
-        });
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          const active = btn.dataset.tab === target;
-          btn.classList.toggle('text-amber-400', active);
-          btn.classList.toggle('text-slate-400', !active);
-        });
+        window.switchTab(event.state.ptTab, false, true);
       }
     });
-    window.switchTab = (tabId, skipScroll = false) => {
+    window.switchTab = (tabId, skipScroll = false, fromPopState = false) => {
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
         if (cont) cont.innerHTML = '<div class="glass rounded-2xl p-5 text-center text-xs text-amber-200">🛕 Loading Sacred Temples Directory...</div>';
@@ -727,7 +988,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!VALID_TABS.includes(tabId)) tabId = 'clock';
       document.body.classList.toggle('pt-bg-planets', tabId === 'panchangam' || tabId === 'jyothishyam');
       try { localStorage.setItem('panchtattva_active_tab', tabId); } catch (e) {}
-      try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
+      if (!fromPopState) {
+        try { history.pushState({ ptTab: tabId }, '', '#' + tabId); } catch (e) {}
+      }
       VALID_TABS.forEach(t => {
         const el = document.getElementById('tab-' + t);
         if (el) el.classList.toggle('hidden', t !== tabId);
@@ -7362,7 +7625,10 @@ setAppLanguage(currentLang);
       };
       window.addEventListener('scroll', saveScrollPos, { passive: true });
       window.addEventListener('pagehide', saveScrollPos);
-      document.addEventListener('visibilitychange', () => {
+      if (currentLang === 'te') {
+      setTimeout(() => setAppLanguage('te'), 80);
+    }
+    document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           saveScrollPos();
         } else {
