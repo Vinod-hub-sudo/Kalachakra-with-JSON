@@ -8278,443 +8278,73 @@ setAppLanguage(currentLang);
     }, 120);
 
 
-    const DEITY_MANTRAS_LIBRARY = [
-      {
-        id: 'venkateswara',
-        nameEn: 'Venkateswara & Vishnu',
-        nameTe: 'శ్రీ వేంకటేశ్వర & విష్ణువు',
-        emoji: '🪷',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sri Venkatesa Suprabhatam (Tirumala Dawn Slokas)',
-            titleTe: 'శ్రీ వేంకటేశ సుప్రభాతం (తిరుమల ప్రాతః శ్లోకాలు)',
-            lines: [
-              'కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||',
-              'ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||',
-              'మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||',
-              'తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||'
-            ]
-          },
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sri Vishnu Sahasranamam (Mahabharata Anushasana Parva)',
-            titleTe: 'శ్రీ విష్ణు సహస్రనామ స్తోత్రం (మహాభారత అనుశాసన పర్వం)',
-            lines: [
-              'శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ||',
-              'శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||',
-              'విశ్వం విష్ణుర్వషట్కారో భూతభవ్యభవత్ప్రభుః | భూతకృద్భూతభృద్భావో భూతాత్మా భూతభావనః ||',
-              'యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః | తత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Annamacharya Keertanalu (Brahma Kadigina Padamu & Podagantimayya)',
-            titleTe: 'అన్నమాచార్య కీర్తనలు (బ్రహ్మ కడిగిన పాదము & పొడగంటిమయ్యా)',
-            lines: [
-              'బ్రహ్మ కడిగిన పాదము బ్రహ్మము తానె నీ పాదము ||',
-              'చెలగి వసుధ గొలిచిన నీ పాదము బలి తల మోపిన పాదము | తలకగ గగనము తన్నిన పాదము బలరిపు గాచిన పాదము ||',
-              'పొడగంటిమయ్యా మిమ్ము పురుషోత్తమా | కడు నిండు వేడుకతోడ కడలేని మహిమతో ||'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Venkatachala Mahatmyam & Srinivasa-Padmavathi Kalyanam',
-            titleTe: 'వేంకటాచల మహాత్మ్యం & శ్రీనివాస-పద్మావతి కల్యాణం',
-            lines: [
-              'భవిష్యోత్తర పురాణంలోని వేంకటాచల మహాత్మ్యం ప్రకారం కలియుగ భక్తులను ఉద్ధరించడానికి శ్రీనివాసుడు శేషాద్రిపై వెలసి, ఆకాశరాజు కుమార్తె పద్మావతిని వివాహమాడి, కుబేరుని వద్ద అప్పు తీసుకుని భక్తులకు వరాలిచ్చే అద్భుత గాథ.'
-            ]
-          },
-          {
-            cat: 'HUMMING',
-            titleEn: 'Om Namo Narayanaya • Om Namo Venkatesaya Nama Japa',
-            titleTe: 'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ నామ జపం',
-            lines: [
-              'ఓం నమో నారాయణాయ • ఓం నమో వేంకటేశాయ • గోవిందా హరి గోవిందా ||'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Sri Venkateswara Mangala Harathi',
-            titleTe: 'శ్రీ వేంకటేశ్వర మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం || శ్రీ వేంకటాద్రి శృంగాగ్ర మంగళాభరణాంఘ్రయే ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'shiva',
-        nameEn: 'Lord Shiva',
-        nameTe: 'పరమశివుడు',
-        emoji: '🔱',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sri Lingashtakam (Skanda Purana / Adi Shankaracharya)',
-            titleTe: 'శ్రీ లింగాష్టకం (సంపూర్ణ 8 శ్లోకాలు)',
-            lines: [
-              '1. బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '2. దేవముని ప్రవరార్చిత లింగం కామదహం కరుణాకర లింగమ్ | రావణ దర్ప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '3. సర్వసుగంధ సులేపిత లింగం బుద్ధివివర్ధన కారణ లింగమ్ | సిద్ధసురాసుర వందిత లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '4. కనక మహామణి భూషిత లింగం ఫణిపతి వేష్టిత శోభిత లింగమ్ | దక్షసుయజ్ఞ వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '5. కుంకుమ చందన లేపిత లింగం పంకజహార సుశోభిత లింగమ్ | సంచిత పాప వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '6. దేవగణార్చిత సేవిత లింగం భావైర్భక్తిభిరేవ చ లింగమ్ | దినకరకోటి ప్రభాకర లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '7. అష్టదళోపరి వేష్టిత లింగం సర్వసముద్భవ కారణ లింగమ్ | అష్టదరిద్ర వినాశన లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||',
-              '8. సురగురు సురవర పూజిత లింగం సురవన పుష్ప సదార్చిత లింగమ్ | పరాత్పరం పరమాత్మక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||'
-            ]
-          },
-          {
-            cat: 'SLOKA',
-            titleEn: 'Bilvashtakam & Maha Mrityunjaya Mantra (Rigveda)',
-            titleTe: 'బిల్వాష్టకం & మహా మృత్యుంజయ మంత్రం (ఋగ్వేదం)',
-            lines: [
-              'త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారం ఏకబిల్వం శివార్పణమ్ ||',
-              'ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Shiva Panchakshara Stotram & Shiva Tandava Stotram (Ravana Krutam)',
-            titleTe: 'శివ పంచాక్షర స్తోత్రం & శివ తాండవ స్తోత్రం (రావణ కృతం)',
-            lines: [
-              'నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ | నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై న కారాయ నమః శివాయ ||',
-              'జటాటవీగలజ్జలప్రవాహపావితస్థలే గలేవలంబ్య లంబితాం భుజంగతుంగమాలికామ్ | డమడ్డమడ్డమడ్డమన్నినాదవడ్డమర్వయం చకార చండతాండవం తనోతు నః శివః శివమ్ ||'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Samudra Manthan Neelakantha & Lingodbhava (Shiva Purana)',
-            titleTe: 'క్షీరసాగర మథన నీలకంఠ & లింగోద్భవ కథ (శివపురాణం)',
-            lines: [
-              'శివపురాణం ప్రకారం అమృతం కోసం క్షీరసాగరాన్ని మథించినప్పుడు ఉద్భవించిన హాలాహల విషాన్ని లోక రక్షణార్థం శివుడు కంఠంలో దాచుకుని నీలకంఠుడయ్యాడు; అలాగే లింగోద్భవ కాలంలో జ్యోతిర్లింగంగా ఆవిర్భవించాడు.'
-            ]
-          },
-          {
-            cat: 'HUMMING',
-            titleEn: 'Om Namah Shivaya • Shivoham Nama Japa',
-            titleTe: 'ఓం నమః శివాయ • శివోహం నామ జపం',
-            lines: [
-              'ఓం నమః శివాయ • హర హర మహాదేవ శంభో శంకర • శివోహం శివోహమ్ ||'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Karpoora Gauram & Shiva Mangala Harathi',
-            titleTe: 'కర్పూర గౌరం & శివ మంగళ హారతి',
-            lines: [
-              'కర్పూర గౌరం కరుణావతారం సంసార సారం భుజగేంద్ర హారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీ సహితం నమామి ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'hanuman',
-        nameEn: 'Sri Hanuman',
-        nameTe: 'శ్రీ ఆంజనేయ',
-        emoji: '🐒',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sri Hanuman Chalisa & Panchamukha Hanuman Dhyanam',
-            titleTe: 'శ్రీ హనుమాన్ చాలీసా & పంచముఖ హనుమత్ ధ్యానం',
-            lines: [
-              'దోహా: శ్రీగురు చరణ సరోజ రజ నిజమన ముకుర సుధారి | బరనఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||',
-              'జయ హనుమాన జ్ఞాన గున సాగర | జయ కపీస తిహు లోక ఉజాగర || రామదూత అతులిత బల ధామా | అంజని-పుత్ర పవనసుత నామా ||',
-              'సంకట కటే మిటే సబ పీరా | జో సుమిరై హనుమత బలబీరా ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Sri Anjaneya Dandakam (Gogulamothu / Traditional Hymn)',
-            titleTe: 'శ్రీ ఆంజనేయ దండకం',
-            lines: [
-              'శ్రీ ఆంజనేయం ప్రసన్నాంజనేయం ప్రభాదివ్యకాయం ప్రకీర్తి ప్రదాయం భజే వాయుపుత్రం భజే వాలగాత్రం భజేహం పవిత్రం భజే సూర్యమిత్రం భజే రుద్రరూపం భజే బ్రహ్మతేజం...'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Sundarakanda Lanka Pravesha & Sanjeevani Parvata Story (Valmiki Ramayana)',
-            titleTe: 'సుందరకాండ లంకా ప్రవేశం & సంజీవని పర్వత గాథ (వాల్మీకి రామాయణం)',
-            lines: [
-              'వాల్మీకి రామాయణంలోని సుందరకాండలో సీతమ్మను దర్శించి రామనామ ధైర్యాన్ని అందించిన హనుమంతుడు, యుద్ధభూమిలో సంజీవని పర్వతాన్ని తెచ్చి లక్ష్మణుని ప్రాణాలు కాపాడిన భక్తి గాథ.'
-            ]
-          },
-          {
-            cat: 'HUMMING',
-            titleEn: 'Sri Ram Jai Ram Jai Jai Ram Nama Japa',
-            titleTe: 'శ్రీరామ జయరామ జయజయ రామ నామ జపం',
-            lines: [
-              'శ్రీరామ జయరామ జయజయ రామ • ఓం హం హనుమతే రుద్రాత్మకాయ హుం ఫట్ స్వాహా ||'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Sri Anjaneya Mangala Harathi',
-            titleTe: 'శ్రీ ఆంజనేయ మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — అంజనా సుతునకు ఆనంద మంగళం ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'devi',
-        nameEn: 'Durga, Lakshmi & Saraswati',
-        nameTe: 'దుర్గా, లక్ష్మీ & సరస్వతి',
-        emoji: '🌺',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Mahishasura Mardini Stotram & Mahalakshmi Ashtakam',
-            titleTe: 'మహిషాసుర మర్దిని స్తోత్రం & మహాలక్ష్మి అష్టకం',
-            lines: [
-              'అయిగిరి నందిని నందిత మేదిని విశ్వవినోదిని నందనుతే | గిరివర వింధ్య శిరోధి నివాసిని విష్ణువిలాసిని జిష్ణునుతే ||',
-              'నమస్తేస్తు మహామాయే శ్రీపీఠే సురపూజితే | శంఖచక్ర గదాహస్తే మహాలక్ష్మి నమోస్తుతే ||',
-              'యా కుందేందు తుషారహార ధవళా యా శుభ్రవస్త్రావృతా | యా వీణావరదండ మండితకరా యా శ్వేతపద్మాసనా ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Bathukamma & Kanakadurga Devotional Songs',
-            titleTe: 'బతుకమ్మ & కనకదుర్గమ్మ భక్తి గీతాలు',
-            lines: [
-              'బతుకమ్మా బతుకమ్మా ఉయ్యాలో... తంగేడు పూలతో బతుకమ్మా ఉయ్యాలో ||',
-              'ఇంద్రకీలాద్రిపై వెలసిన తల్లి కనకదుర్గమ్మా | మమ్ము కరుణించి కాపాడు తల్లీ బంగారు దుర్గమ్మా ||'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Devi Mahatmyam (Markandeya Purana) & Charumathi Varalakshmi Vratam',
-            titleTe: 'దేవీ మహాత్మ్యం (మార్కండేయ పురాణం) & చారుమతి వరలక్ష్మీ వ్రత కథ',
-            lines: [
-              'మార్కండేయ పురాణంలోని దుర్గా సప్తశతి ప్రకారం మహిషాసురుని సంహరించి లోకాలను కాపాడిన ఆదిపరాశక్తి గాథ, మరియు భవిష్యోత్తర పురాణంలోని చారుమతి వరలక్ష్మీ వ్రత కథ.'
-            ]
-          },
-          {
-            cat: 'HUMMING',
-            titleEn: 'Om Sri Matre Namah & Navakshari Mantra Japa',
-            titleTe: 'ఓం శ్రీ మాత్రే నమః • నవాక్షరీ మంత్ర జపం',
-            lines: [
-              'ఓం ఐం హ్రీం క్లీం చాముండాయై విచ్చే • ఓం శ్రీ మాత్రే నమః • ఓం మహాలక్ష్మ్యై నమః ||'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Amma Mangala Harathi',
-            titleTe: 'అమ్మవారి మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — శ్రీ దుర్గా మహాలక్ష్మి సరస్వతీ దేవికి మంగళం ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'ganesha',
-        nameEn: 'Lord Ganesha',
-        nameTe: 'శ్రీ మహాగణపతి',
-        emoji: '🐘',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sankata Nashana Ganesha Stotram (Narada Purana) & Vakratunda',
-            titleTe: 'సంకట నాశన గణేశ స్తోత్రం (నారద పురాణం) & వక్రతుండ శ్లోకం',
-            lines: [
-              'వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||',
-              'ప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ | భక్తావాసం స్మరేన్నిత్యం ఆయుష్కామార్థ సిద్ధయే ||',
-              'ప్రథమం వక్రతుండం చ ఏకదంతం ద్వితీయకమ్ | తృతీయం కృష్ణపింగాక్షం గజవక్త్రం చతుర్థకమ్ ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Ganesha Prardhana Padyam & Vinayaka Bhakthi Geetam',
-            titleTe: 'శ్రీ వినాయక ప్రార్థన పద్యం & గీతం',
-            lines: [
-              'తొండము నేకదంతమును తోరపు బొజ్జయు వామహస్తమున్ మెండుగ మ్రోయు గజ్జెలును మెల్లని చూపులు మందహాసమున్...'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Ganesha Jnana Pradakshina & Syamantaka Mani Story (Bhagavatam)',
-            titleTe: 'గణపతి జ్ఞాన ప్రదక్షిణ & శమంతక మణి కథ (భాగవతం)',
-            lines: [
-              'తల్లిదండ్రులైన పార్వతీ పరమేశ్వరులే సమస్త విశ్వమని వారికి ప్రదక్షిణ చేసి గణాధిపత్యం పొందిన కథ, అలాగే భాగవతంలోని శమంతక మణి కథ.'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Sri Ganesha Mangala Harathi',
-            titleTe: 'శ్రీ వినాయక మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — పార్వతీ తనయునకు పరమ మంగళం ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'rama',
-        nameEn: 'Lord Sri Rama',
-        nameTe: 'శ్రీ సీతారామ',
-        emoji: '🏹',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sri Rama Raksha Stotram (Budha Kaushika) & Nama Ramayanam',
-            titleTe: 'శ్రీరామ రక్షా స్తోత్రం & నామ రామాయణం',
-            lines: [
-              'శ్రీరామ రామ రామేతి రమే రామే మనోరమే | సహస్రనామ తత్తుల్యం రామనామ వరాననే ||',
-              'శుద్ధబ్రహ్మపరాత్పర రామ కాలాత్మకపరమేశ్వర రామ | శేషతల్పసుఖనిద్రిత రామ బ్రహ్మాద్యమరప్రార్థిత రామ ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Bhadrachala Ramadasu Keertanalu (Ikshvaku Kula Tilaka & Paluke Bangaramayena)',
-            titleTe: 'భద్రాచల రామదాసు కీర్తనలు (ఇక్ష్వాకు కుల తిలక & పలుకే బంగారమాయెనా)',
-            lines: [
-              'ఇక్ష్వాకు కుల తిలక ఇకనైన పలుకవె రామచంద్రా | నన్ను రక్షింపకున్నను రక్షకులెవరింక రామచంద్రా ||',
-              'పలుకే బంగారమాయెనా కోదండపాణి పలుకే బంగారమాయెనా ||'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Sita Rama Pattabhishekam & Bhadrachala Ramadasu Bhakti Story',
-            titleTe: 'శ్రీరామ పట్టాభిషేకం & భద్రాచల రామదాసు భక్తి గాథ',
-            lines: [
-              'ధర్మం, సత్యం, పితృవాక్య పరిపాలనకు నిలువెత్తు రూపమైన శ్రీరాముని పట్టాభిషేక గాథ, మరియు భద్రాద్రిపై ఆలయం నిర్మించిన భక్త రామదాసు కోసం రామలక్ష్మణులు వచ్చి బంగారు మాడలు చెల్లించిన కథ.'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Sri Rama Mangala Harathi',
-            titleTe: 'శ్రీరామ మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — సీతారాములకు శుభ మంగళం ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'krishna',
-        nameEn: 'Lord Sri Krishna',
-        nameTe: 'శ్రీకృష్ణ పరమాత్మ',
-        emoji: '🦚',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Bhagavad Gita Dhyanam & Madhurashtakam (Vallabhacharya)',
-            titleTe: 'భగవద్గీత ధ్యాన శ్లోకాలు & మధురాష్టకం',
-            lines: [
-              'వసుదేవసుతం దేవం కంసచాణూరమర్దనమ్ | దేవకీపరమానందం కృష్ణం వందే జగద్గురుమ్ ||',
-              'అధరం మధురం వదనం మధురం నయనం మధురం హసితం మధురమ్ | హృదయం మధురం గమనం మధురం మధురాధిపతేరఖిలం మధురమ్ ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Pothana Andhra Maha Bhagavatam Padyalu (Gajendra Moksham)',
-            titleTe: 'పోతన ఆంధ్ర మహా భాగవత పద్యాలు (గజేంద్ర మోక్షం)',
-            lines: [
-              'ఎవ్వనిచే జనించు జగమెవ్వని లోపలనుండు లీనమై ఎవ్వనియందు డిందు పరమేశ్వరుడెవ్వడు మూలకారణం...'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Govardhana Giri Dharana & Kuchela Story (Srimad Bhagavatam)',
-            titleTe: 'గోవర్ధన గిరిధారి & కుచేలోపాఖ్యానం (శ్రీమద్భాగవతం)',
-            lines: [
-              'గోకులవాసులను, గోవులను కాపాడటానికి గోవర్ధన గిరిని ఎత్తిన శ్రీకృష్ణుని లీల, మరియు పిడికెడు అటుకులతో వచ్చిన కుచేలునికి అఖండ సంపదను ప్రసాదించిన భాగవత కథ.'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Sri Krishna Mangala Harathi',
-            titleTe: 'శ్రీకృష్ణ మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — యశోదా నందనునకు దివ్య మంగళం ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'subrahmanya',
-        nameEn: 'Subrahmanya & Ayyappa',
-        nameTe: 'సుబ్రహ్మణ్య & అయ్యప్ప',
-        emoji: '🗡️',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Subrahmanya Bhujangam (Adi Shankaracharya) & Ayyappa Sharanu',
-            titleTe: 'సుబ్రహ్మణ్య భుజంగం & అయ్యప్ప శరణు ఘోష',
-            lines: [
-              'సదా బాలరూపాపి విఘ్నాద్రిహంత్రీ మహాదంతివక్త్రాపి పంచాస్యమాన్యా | విధిశ్రీష విజ్ఞానదా శారదాంబో మహాం పాతు కామాదిదోషాదశేషాత్ ||',
-              'స్వామియే శరణం అయ్యప్ప • హరిహర సుతనే శరణం అయ్యప్ప ||'
-            ]
-          },
-          {
-            cat: 'POEM',
-            titleEn: 'Harivarasanam (Sabarimala Night Lullaby)',
-            titleTe: 'హరివరాసనం విశ్వమోహనం',
-            lines: [
-              'హరివరాసనం విశ్వమోహనం హరిదధీశ్వరం ఆరాధ్యపాదుకమ్ | అరివిమర్దనం నిత్యనర్తనం హరిహరాత్మజం దేవమాశ్రయే ||'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Tarakasura Samharam & Sabarimala Dharmashasta Story',
-            titleTe: 'తారకాసుర సంహారం & శబరిమల ధర్మశాస్త కథ',
-            lines: [
-              'దేవసేనానిగా తారకాసురుని సంహరించిన సుబ్రహ్మణ్య స్వామి గాథ, మరియు హరిహరుల తేజస్సుతో ఆవిర్భవించి భక్తులను రక్షించే మణికంఠ / అయ్యప్ప స్వామి పురాణ కథ.'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Subrahmanya & Ayyappa Mangala Harathi',
-            titleTe: 'సుబ్రహ్మణ్య & అయ్యప్ప మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — వల్లీ దేవసేనా సమేత సుబ్రహ్మణ్య స్వామికి, హరిహర సుతునకు మంగళం ||'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'raghavendra_datta',
-        nameEn: 'Raghavendra & Dattatreya',
-        nameTe: 'రాఘవేంద్ర & దత్తాత్రేయ',
-        emoji: '🙏',
-        items: [
-          {
-            cat: 'SLOKA',
-            titleEn: 'Sri Raghavendra Guru Stotram & Dattatreya Vajra Kavacham',
-            titleTe: 'శ్రీ రాఘవేంద్ర గురు స్తోత్రం & దత్తాత్రేయ మంత్రం',
-            lines: [
-              'పూజ్యాయ రాఘవేంద్రాయ సత్యధర్మ రతాయ చ | భజతాం కల్పవృక్షాయ నమతాం కామధేనవే ||',
-              'దిగంబరా దిగంబరా శ్రీపాద వల్లభ దిగంబరా ||'
-            ]
-          },
-          {
-            cat: 'STORY',
-            titleEn: 'Mantralayam Brindavana & Sri Guru Charitra Story',
-            titleTe: 'మంత్రాలయ బృందావనం & శ్రీ గురు చరిత్ర కథ',
-            lines: [
-              'తుంగభద్రా తీరంలోని మంత్రాలయంలో సజీవ బృందావనంలో ఉండి భక్తుల కోర్కెలు తీర్చే శ్రీ రాఘవేంద్ర స్వామి మహిమ, మరియు అత్రి-అనసూయా తనయుడైన శ్రీ దత్తాత్రేయ స్వామి అవతార కథ.'
-            ]
-          },
-          {
-            cat: 'HARATHI',
-            titleEn: 'Guru Raghavendra & Datta Mangala Harathi',
-            titleTe: 'గురు రాఘవేంద్ర & దత్త మంగళ హారతి',
-            lines: [
-              'జయ మంగళం నిత్య శుభ మంగళం — శ్రీ రాఘవేంద్ర గురురాయులకు, శ్రీ దత్తాత్రేయులకు మంగళం ||'
-            ]
-          }
-        ]
-      }
-    ];
+    const DEITY_MANTRAS_LIBRARY = [{"id": "venkateswara", "nameEn": "Venkateswara & Vishnu", "nameTe": "శ్రీ వేంకటేశ్వర & విష్ణువు", "emoji": "🪷", "items": [{"cat": "SLOKA", "titleEn": "Sri Venkatesa Suprabhatam (Tirumala Dawn Slokas)", "titleTe": "శ్రీ వేంకటేశ సుప్రభాతం (తిరుమల ప్రాతః శ్లోకాలు)", "meaningEn": "Sacred dawn verses invoking Lord Srinivasa, Goddess Padmavathi, Garuda, and the celestial assembly at Tirumala.", "meaningTe": "తిరుమల కొండపై శ్రీనివాసుడు, పద్మావతి అమ్మవారు, గరుత్మంతుడు మరియు దేవగణాలను మేల్కొలిపే పవిత్ర ప్రాతః శ్లోకాలు.", "entries": [{"te": "కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||", "en": "Kausalya Supraja Rama Purva Sandhya Pravartate | Uttishtha Narashardula Kartavyam Daivamahnikam ||"}, {"te": "ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||", "en": "Uttishthotthishtha Govinda Uttishtha Garudadhvaja | Uttishtha Kamalakanta Trailokyam Mangalam Kuru ||"}, {"te": "మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||", "en": "Mata Samasta Jagatam Madhu-Kaitabhareh Vakshoviharini Manohara Divya-Murte | Sri-Svamini Shrita-Jana-Priya Dana-Shile Sri-Venkatesha Dayite Tava Suprabhatam ||"}, {"te": "సుప్రభాతం సుప్రభాతం ఇతి వాక్యం సముచ్చరన్ | శేషాద్రి శిఖరాగ్రాత్ త్వం ఉత్తిష్ఠ శ్రీపతే విభో ||", "en": "Suprabhatam Suprabhatam Iti Vakyam Samuchcharan | Sheshadri Shikharagrat Tvam Uttishtha Sripate Vibho ||"}]}, {"cat": "SLOKA", "titleEn": "Sri Vishnu Sahasranamam & Shantakaram Dhyanam", "titleTe": "శ్రీ విష్ణు సహస్రనామ స్తోత్రం & శాంతాకారం ధ్యానం", "meaningEn": "Meditation verses on cosmic harmony, Kshirasagara abode, and the supreme protective presence of Lord Narayana.", "meaningTe": "క్షీరసాగర శయనుడైన శ్రీమహావిష్ణువు శాంతస్వరూపాన్ని, సర్వజగత్తుకు ఆధారమైన తత్వాన్ని స్మరించే ధ్యాన శ్లోకాలు.", "entries": [{"te": "శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||", "en": "Shantakaram Bhujagashayanam Padmanabham Suresham | Vishvadharam Gagana-Sadrisham Megha-Varnam Shubhangam ||"}, {"te": "యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః | తత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ||", "en": "Yatra Yogeshvarah Krishno Yatra Partho Dhanurdharah | Tatra Shrir-Vijayo Bhutir-Dhruva Nitir-Matir-Mama ||"}]}, {"cat": "POEM", "titleEn": "Annamacharya Keertanalu — Brahma Kadigina Padamu & Podagantimayya", "titleTe": "అన్నమాచార్య కీర్తనలు — బ్రహ్మ కడిగిన పాదము & పొడగంటిమయ్యా", "meaningEn": "Telugu sankirtanas of Tallapaka Annamacharya celebrating the sacred feet of Narayana and the vision of Lord Venkateswara.", "meaningTe": "శ్రీమహావిష్ణువు దివ్య పాదమహిమను, తిరుమల శ్రీనివాసుని దర్శన మాధుర్యాన్ని వర్ణించే అన్నమయ్య సంకీర్తనలు.", "entries": [{"te": "బ్రహ్మ కడిగిన పాదము బ్రహ్మము తానె నీ పాదము || చెలగి వసుధ గొలిచిన నీ పాదము బలి తల మోపిన పాదము ||", "en": "Brahma kadigina padamu brahmamu taane nee padamu — Your sacred foot washed by Brahma is Brahman itself."}, {"te": "పొడగంటిమయ్యా మిమ్ము పురుషోత్తమా | కడు నిండు వేడుకతోడ కడలేని మహిమతో ||", "en": "Podagantimayya mimmu Purushottama — We behold You, O Supreme Purushottama, in full joy and boundless grace."}]}, {"cat": "STORY", "titleEn": "Venkatachala Mahatmyam & Srinivasa-Padmavathi Kalyanam", "titleTe": "వేంకటాచల మహాత్మ్యం & శ్రీనివాస-పద్మావతి కల్యాణం", "meaningEn": "How Vaikuntha's glory manifested on the seven hills of Seshachalam and how Srinivasa wed Padmavathi to bless devotees in Kali Yuga.", "meaningTe": "వైకుంఠంలోని శ్వేతవరాహ కల్ప విశేషాలు శేషాచలంలో ఎలా ఆవిర్భవించాయో, శ్రీనివాసుడు పద్మావతిని పరిణయమాడి కలియుగ భక్తులను ఎలా అనుగ్రహిస్తున్నాడో తెలిపే కథ.", "entries": [{"te": "భవిష్యోత్తర పురాణంలోని వేంకటాచల మహాత్మ్యం ప్రకారం కలియుగ భక్తులను ఉద్ధరించడానికి శ్రీనివాసుడు శేషాద్రిపై వెలసి, ఆకాశరాజు కుమార్తె పద్మావతిని వివాహమాడి, కుబేరుని వద్ద అప్పు తీసుకుని భక్తులకు వరాలు ప్రసాదిస్తున్నారు.", "en": "According to Venkatachala Mahatmyam, Lord Srinivasa manifested on Seshachalam, wed Padmavathi, and took a loan from Kubera to bless devotees across Kali Yuga."}]}, {"cat": "HUMMING", "titleEn": "Om Namo Venkatesaya & Govinda Nama Japa", "titleTe": "ఓం నమో వేంకటేశాయ & గోవింద నామ జపం", "meaningEn": "Rhythmic Ashtakshari and Govinda name chanting suited for calm mental focus.", "meaningTe": "ప్రశాంతమైన ధ్యానం, మనోనిగ్రహం కోసం జపించే ఓం నమో వేంకటేశాయ మరియు గోవింద నామ జపం.", "entries": [{"te": "ఓం నమో వేంకటేశాయ • ఓం నమో నారాయణాయ • గోవిందా హరి గోవిందా ||", "en": "Om Namo Venkatesaya • Om Namo Narayanaya • Govinda Hari Govinda ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Venkateswara Mangala Harathi", "titleTe": "శ్రీ వేంకటేశ్వర మంగళ హారతి", "meaningEn": "Auspicious lamp-offering hymn sung at the conclusion of puja.", "meaningTe": "పూజ, సేవ ముగింపులో ఆలపించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — శ్రీ వేంకటేశునకు శుభ మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings forever to Lord Venkateswara ||"}]}]}, {"id": "narasimha", "nameEn": "Sri Lakshmi Narasimha", "nameTe": "శ్రీ లక్ష్మీ నృసింహ స్వామి", "emoji": "🦁", "items": [{"cat": "SLOKA", "titleEn": "Ugram Veeram Maha Vishnum & Lakshmi Narasimha Karavalamba Stotram", "titleTe": "ఉగ్రం వీరం మహావిష్ణుం & లక్ష్మీ నృసింహ కరావలంబ స్తోత్రం", "meaningEn": "Invocations to Lord Narasimha of Yadadri, Ahobilam, Simhachalam, and Mangalagiri for fearless protection.", "meaningTe": "యాదాద్రి, అహోబిలం, సింహాచలం, మంగళగిరి క్షేత్రాలలో కొలువైన శ్రీ నృసింహ స్వామి రక్షణ కోసం పఠించే శ్లోకాలు.", "entries": [{"te": "ఉగ్రం వీరం మహావిష్ణుం జ్వలంతం సర్వతోముఖమ్ | నృసింహం భీషణం భద్రం మృత్యుమృత్యుం నమామ్యహమ్ ||", "en": "Ugram Veeram Maha-Vishnum Jvalantam Sarvatomukham | Nrisimham Bhishanam Bhadram Mrityu-Mrityum Namamyaham ||"}, {"te": "శ్రీమత్పయోనిధి నికేతన చక్రపాణే భోగీంద్రభోగ మణిరాజిత పుణ్యమూర్తే | యోగీశ శాశ్వత శరణ్య భవాబ్ధిపోత లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ||", "en": "Srimat-Payonidhi Niketana Chakrapane Bhogindra-Bhoga Manirajita Punyamurte | Yogisha Shashvata Sharanya Bhavabdhi-Pota Lakshmi-Nrisimha Mama Dehi Karavalambam ||"}]}, {"cat": "POEM", "titleEn": "Narasimha Kavacham & Prahlada Stuti Verses", "titleTe": "నృసింహ కవచం & ప్రహ్లాద స్తుతి పంక్తులు", "meaningEn": "Devotional verses honoring Prahlada's unwavering faith and Lord Narasimha's grace.", "meaningTe": "భక్త ప్రహ్లాదుని అచంచల భక్తిని, నృసింహ స్వామి కరుణను కీర్తించే స్తుతి పంక్తులు.", "entries": [{"te": "నృసింహ కవచం వక్ష్యే ప్రహ్లాదేనోదితం పురా | సర్వరక్షాకరం పుణ్యం సర్వోపద్రవ నాశనమ్ ||", "en": "Nrisimha Kavacham Vakshye Prahladenoditam Pura | Sarva-Rakshakaram Punyam Sarvopadrava Nashanam ||"}]}, {"cat": "STORY", "titleEn": "Stambhodbhava Avatar & Pancha Narasimha Kshetras", "titleTe": "స్తంభోద్భవ అవతారం & పంచ నృసింహ క్షేత్రాల మహిమ", "meaningEn": "How Lord Narasimha emerged from the palace pillar at dusk to protect Prahlada and sanctified Ahobilam and Yadadri.", "meaningTe": "సంధ్యా సమయంలో స్తంభం నుండి ఆవిర్భవించి ప్రహ్లాదుని రక్షించిన పురాణ గాథ మరియు అహోబిలం, యాదాద్రి క్షేత్ర విశేషాలు.", "entries": [{"te": "భక్త ప్రహ్లాదుని రక్షించడానికి వైశాఖ శుద్ధ చతుర్దశి సంధ్యా వేళ హిరణ్యకశిపుని సభలోని స్తంభం నుండి శ్రీమహావిష్ణువు నరసింహ రూపంలో ఆవిర్భవించి అభయమిచ్చారు.", "en": "At twilight on Vaishakha Shukla Chaturdashi, Lord Vishnu emerged from the pillar as Narasimha to protect Prahlada and restore dharma."}]}, {"cat": "HUMMING", "titleEn": "Om Namo Bhagavate Narasimhaya Japa", "titleTe": "ఓం నమో భగవతే నారసింహాయ జపం", "meaningEn": "Courage-giving Narasimha mantra japa.", "meaningTe": "భయనివారణ, ఆత్మధైర్యం కోసం జపించే నృసింహ మంత్రం.", "entries": [{"te": "ఓం నమో భగవతే నారసింహాయ • జై లక్ష్మీ నృసింహ ||", "en": "Om Namo Bhagavate Narasimhaya • Jai Lakshmi Nrisimha ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Lakshmi Narasimha Mangala Harathi", "titleTe": "శ్రీ లక్ష్మీ నృసింహ మంగళ హారతి", "meaningEn": "Auspicious mangalam hymn to Lord Lakshmi Narasimha.", "meaningTe": "శ్రీ లక్ష్మీ నృసింహ స్వామికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — యాదాద్రి, అహోబిల లక్ష్మీ నృసింహునకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Lakshmi Narasimha ||"}]}]}, {"id": "rama", "nameEn": "Sri Kodanda Rama", "nameTe": "శ్రీ సీతారామచంద్ర స్వామి", "emoji": "🏹", "items": [{"cat": "SLOKA", "titleEn": "Sri Rama Raksha Stotram & Nama Ramayanam", "titleTe": "శ్రీ రామ రక్షా స్తోత్రం & నామ రామాయణం", "meaningEn": "Protective verses invoking Sri Kodanda Rama, Sita Devi, and Lakshmana.", "meaningTe": "శ్రీరామ రక్షా కవచ శ్లోకాలు మరియు నామ రామాయణ పంక్తులు.", "entries": [{"te": "శ్రీరామ రామ రామేతి రమే రామే మనోరమే | సహస్రనామ తత్తుల్యం రామనామ వరాననే ||", "en": "Sri Rama Rama Rameti Rame Rame Manorame | Sahasranama Tattulyam Rama-Nama Varanane ||"}, {"te": "అపదామపహర్తారం దాతారం సర్వసంపదామ్ | లోకాభిరామం శ్రీరామం భూయో భూయో నమామ్యహమ్ ||", "en": "Apadam-Apahartaram Dataram Sarva-Sampadam | Lokabhiramam Sri-Ramam Bhuyo Bhuyo Namamyaham ||"}]}, {"cat": "POEM", "titleEn": "Bhadrachala Ramadasu & Tyagaraja Keertanalu", "titleTe": "భద్రాచల రామదాసు & త్యాగరాజ కీర్తనలు", "meaningEn": "Classic Telugu compositions of Kancherla Gopanna (Ramadasu) and Saint Tyagaraja.", "meaningTe": "భక్త రామదాసు, త్యాగయ్య స్వామి వారి ప్రసిద్ధ రామభక్తి కీర్తనలు.", "entries": [{"te": "ఇక్ష్వాకు కుల తిలకా ఇకనైన పలుకరాదా | ఎక్కడి కరుణ నీకు ఎందులకు దాచితివో ||", "en": "Ikshvaku Kula Tilaka Ikanaina Palukarada — O jewel of the Ikshvaku dynasty, will You not answer now?"}, {"te": "పలుకే బంగారమాయెనా కోదండపాణి | పలుకే బంగారమాయెనా ||", "en": "Paluke Bangaramayena Kodandapani — Has Your speech become as precious as gold, O Kodandapani?"}]}, {"cat": "STORY", "titleEn": "Ramayana Dharma & Bhadrachalam Sita Rama Kalyanam", "titleTe": "రామాయణ ధర్మ సారం & భద్రాద్రి సీతారామ కల్యాణం", "meaningEn": "The ideals of truth, duty, and devotion exemplified in Srimad Ramayana and celebrated at Bhadrachalam.", "meaningTe": "సత్యనిష్ఠ, పితృవాక్య పరిపాలన, ధర్మరక్షణకు ప్రతీక అయిన శ్రీరామాయణం మరియు భద్రాచల క్షేత్ర విశేషం.", "entries": [{"te": "పునర్వసు నక్షత్రంలో చైత్ర శుద్ధ నవమి నాడు జన్మించిన శ్రీరాముడు ధర్మమార్గానికి ఆదర్శంగా నిలిచి, భద్రాద్రిపై సీతాలక్ష్మణ సమేతంగా కొలువై భక్తులను అనుగ్రహిస్తున్నారు.", "en": "Born on Chaitra Shukla Navami in Punarvasu Nakshatra, Sri Rama embodied dharma and blesses devotees at Bhadrachalam alongside Sita and Lakshmana."}]}, {"cat": "HUMMING", "titleEn": "Sri Rama Jayam Taraka Nama Japa", "titleTe": "శ్రీ రామ జయం తారక నామ జపం", "meaningEn": "Uplifting Taraka mantra chanting.", "meaningTe": "తారక మంత్రమైన శ్రీరామ నామ జపం.", "entries": [{"te": "శ్రీ రామ జయం • జై జై రామ • శ్రీ సీతారామచంద్రాయ నమః ||", "en": "Sri Rama Jayam • Jai Jai Rama • Sri Sita Ramachandraya Namah ||"}]}, {"cat": "HARATHI", "titleEn": "Sita Ramachandra Mangala Harathi", "titleTe": "సీతారామచంద్ర మంగళ హారతి", "meaningEn": "Auspicious mangalam verses to Sita Rama.", "meaningTe": "సీతారామచంద్ర స్వామికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — భద్రాద్రి సీతారామచంద్రునకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Bhadradri Sita Ramachandra ||"}]}]}, {"id": "krishna", "nameEn": "Sri Krishna & Guruvayurappan", "nameTe": "శ్రీ కృష్ణుడు & గురువాయూరప్పన్", "emoji": "🦚", "items": [{"cat": "SLOKA", "titleEn": "Vasudeva Sutam Devam & Bhagavad Gita Dhyana Slokas", "titleTe": "వసుదేవ సుతం దేవం & భగవద్గీత ధ్యాన శ్లోకాలు", "meaningEn": "Classical invocations to Jagadguru Sri Krishna and the essence of Srimad Bhagavad Gita.", "meaningTe": "జగద్గురువు శ్రీకృష్ణ పరమాత్మను, భగవద్గీతా సారాన్ని స్మరించే ధ్యాన శ్లోకాలు.", "entries": [{"te": "వసుదేవ సుతం దేవం కంసచాణూరమర్దనమ్ | దేవకీ పరమానందం కృష్ణం వందే జగద్గురుమ్ ||", "en": "Vasudeva-Sutam Devam Kamsa-Chanura-Mardanam | Devaki-Paramanandam Krishnam Vande Jagadgurum ||"}, {"te": "కర్మణ్యేవాధికారస్తే మా ఫలేషు కదాచన | మా కర్మఫలహేతుర్భూర్మా తే సంగోఽస్త్వకర్మణి ||", "en": "Karmanyevadhikaraste Ma Phaleshu Kadachana | Ma Karma-Phala-Hetur-Bhur-Ma Te Sangostvakarmani ||"}]}, {"cat": "POEM", "titleEn": "Madhurashtakam & Bammera Potana Bhagavatam Padyalu", "titleTe": "మధురాష్టకం & బమ్మెర పోతన భాగవత పద్యాలు", "meaningEn": "Vallabhacharya's Madhurashtakam and Potana's classic Telugu Bhagavatam verses.", "meaningTe": "వల్లభాచార్యుల మధురాష్టకం మరియు బమ్మెర పోతన మహాకవి భాగవత పద్య రత్నాలు.", "entries": [{"te": "అధరం మధురం వదనం మధురం నయనం మధురం హసితం మధురమ్ | హృదయం మధురం గమనం మధురం మధురాధిపతేరఖిలం మధురమ్ ||", "en": "Adharam Madhuram Vadanam Madhuram Nayanam Madhuram Hasitam Madhuram | Hridayam Madhuram Gamanam Madhuram Madhuradhipater-Akhilam Madhuram ||"}, {"te": "కలడందురు దీనులయెడ కలడందురు పరమయోగి గణముల పాలన్ ||", "en": "He dwells wherever the humble call in sincere devotion — Bammera Potana's Srimad Bhagavatam."}]}, {"cat": "STORY", "titleEn": "Gokula Leelas, Govardhana & Kurukshetra Geetopadesam", "titleTe": "గోకుల లీలలు, గోవర్ధనోద్ధరణ & కురుక్షేత్ర గీతోపదేశం", "meaningEn": "Sri Krishna's childhood leelas in Brindavan, lifting Mount Govardhana, and delivering the Bhagavad Gita.", "meaningTe": "బృందావన లీలలు, గోవర్ధన గిరి ధారణ, కురుక్షేత్ర సంగ్రామంలో అర్జునునికి చేసిన భగవద్గీతోపదేశ విశేషం.", "entries": [{"te": "శ్రావణ బహుళ అష్టమి రోహిణి నక్షత్రంలో అవతరించిన శ్రీకృష్ణుడు బాలలీలలతో ఆనందాన్ని పంచి, భగవద్గీత ద్వారా నిష్కామ కర్మయోగ సందేశాన్ని లోకానికి అందించారు.", "en": "Born on Shravana Bahula Ashtami in Rohini Nakshatra, Sri Krishna shared joy in Brindavan and imparted the timeless wisdom of the Bhagavad Gita."}]}, {"cat": "HUMMING", "titleEn": "Om Namo Bhagavate Vasudevaya & Hare Krishna Japa", "titleTe": "ఓం నమో భగవతే వాసుదేవాయ & హరే కృష్ణ జపం", "meaningEn": "Dwadashakshari mantra and joyful Krishna sankirtan.", "meaningTe": "ద్వాదశాక్షరి మంత్రం మరియు కృష్ణ సంకీర్తన.", "entries": [{"te": "ఓం నమో భగవతే వాసుదేవాయ • హరే కృష్ణ హరే కృష్ణ కృష్ణ కృష్ణ హరే హరే ||", "en": "Om Namo Bhagavate Vasudevaya • Hare Krishna Hare Krishna Krishna Krishna Hare Hare ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Krishna & Rukmini-Satyabhama Mangala Harathi", "titleTe": "శ్రీ కృష్ణ మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Lord Sri Krishna.", "meaningTe": "శ్రీకృష్ణ పరమాత్మకు సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — బృందావన కృష్ణునకు, గురువాయూరప్పకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Krishna ||"}]}]}, {"id": "shiva", "nameEn": "Lord Shiva & Mallikarjuna", "nameTe": "శ్రీ పరమశివుడు & మల్లికార్జున స్వామి", "emoji": "🔱", "items": [{"cat": "SLOKA", "titleEn": "Mahamrityunjaya Mantra & Shiva Panchakshari Stotram", "titleTe": "మహామృత్యుంజయ మంత్రం & శివ పంచాక్షరి స్తోత్రం", "meaningEn": "Vedic Tryambakam invocation for vitality and fearlessness alongside Adi Shankara's Panchakshari Stotram.", "meaningTe": "ఆరోగ్యం, అభయం కోసం పఠించే త్రయంబక మంత్రం మరియు ఆదిశంకరుల శివ పంచాక్షరి స్తోత్రం.", "entries": [{"te": "ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||", "en": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam | Urvarukamiva Bandhanan Mrityor-Mukshiya Ma-Amritat ||"}, {"te": "నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ | నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై 'న' కారాయ నమః శివాయ ||", "en": "Nagendraharaya Trilochanaya Bhasmangaragaya Maheshvaraya | Nityaya Shuddhaya Digambaraya Tasmai 'Na' Karaya Namah Shivaya ||"}]}, {"cat": "POEM", "titleEn": "Lingashtakam, Bilvashtakam & Srisailam Mallikarjuna Stuti", "titleTe": "లింగాష్టకం, బిల్వాష్టకం & శ్రీశైల మల్లికార్జున స్తుతి", "meaningEn": "Hymns honoring Jyotirlinga worship and Srisailam Mallikarjuna Swamy.", "meaningTe": "జ్యోతిర్లింగ ఆరాధనను, శ్రీశైల మల్లికార్జున స్వామి మహిమను కొనియాడే స్తోత్ర పంక్తులు.", "entries": [{"te": "బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||", "en": "Brahma-Murari Surarchita Lingam Nirmala-Bhasita Shobhita Lingam | Janmaja Duhkha Vinashaka Lingam Tat-Pranamami Sadashiva Lingam ||"}, {"te": "త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారకం ఏకబిల్వం శివార్పణమ్ ||", "en": "Tridalam Trigunakaram Trinetram Cha Triyayudham | Trijanma Papa-Samharakam Eka-Bilvam Shivarpannam ||"}]}, {"cat": "STORY", "titleEn": "Samudra Manthanam (Neelakantha) & Jyotirlinga Mahatmyam", "titleTe": "క్షీరసాగర మథనం (నీలకంఠుడు) & ద్వాదశ జ్యోతిర్లింగ మహాత్మ్యం", "meaningEn": "Why Lord Shiva held Halahala in his throat to save creation and manifested across the twelve Jyotirlingas including Srisailam.", "meaningTe": "లోకరక్షణార్థం హాలాహలాన్ని కంఠంలో దాచుకున్న నీలకంఠుని త్యాగం మరియు శ్రీశైల మల్లికార్జున జ్యోతిర్లింగ విశేషం.", "entries": [{"te": "క్షీరసాగర మథనంలో ఉద్భవించిన హాలాహల విషాన్ని లోకకళ్యాణం కోసం కంఠంలో నిలిపిన పరమశివుడు, ద్వాదశ జ్యోతిర్లింగాలలో ఒకటైన శ్రీశైలంలో భ్రమరాంబికా సమేత మల్లికార్జునునిగా కొలువై ఉన్నారు.", "en": "Holding Halahala in his throat for universal welfare, Lord Shiva presides as Sri Mallikarjuna alongside Goddess Bhramaramba at Srisailam."}]}, {"cat": "HUMMING", "titleEn": "Om Namah Shivaya & Shambho Sadashiva Chanting", "titleTe": "ఓం నమః శివాయ & శంభో సదాశివ నామ జపం", "meaningEn": "Steady Panchakshari chant for inner stillness.", "meaningTe": "మనశ్శాంతి, అంతర్ముఖ ధ్యానం కోసం జపించే పంచాక్షరి మంత్రం.", "entries": [{"te": "ఓం నమః శివాయ • శివాయ నమః ఓం • హర హర మహాదేవ ||", "en": "Om Namah Shivaya • Shivaya Namah Om • Hara Hara Mahadeva ||"}]}, {"cat": "HARATHI", "titleEn": "Karpura Gauram & Shiva Mangala Harathi", "titleTe": "కర్పూర గౌరం & శివ మంగళ హారతి", "meaningEn": "Traditional camphor lamp invocation uniting Shiva and Parvati.", "meaningTe": "పార్వతీ పరమేశ్వరులకు సమర్పించే కర్పూర మంగళ హారతి.", "entries": [{"te": "కర్పూర గౌరం కరుణావతారం సంసారసారం భుజగేంద్రహారమ్ | సదా వసంతం హృదయారవిందే భవం భవానీసహితం నమామి ||", "en": "Karpura Gauram Karunavataram Samsara-Saram Bhujagendraharm | Sada Vasantam Hridayaravinde Bhavam Bhavani-Sahitam Namami ||"}]}]}, {"id": "kanaka_durga_lalitha", "nameEn": "Kanaka Durga & Lalitha", "nameTe": "శ్రీ కనకదుర్గ & లలితా దేవి", "emoji": "🌺", "items": [{"cat": "SLOKA", "titleEn": "Sarva Mangala Mangalye & Sri Lalitha Dhyana Slokas", "titleTe": "సర్వ మంగళ మాంగళ్యే & శ్రీ లలితా ధ్యాన శ్లోకాలు", "meaningEn": "Invocations to Vijayawada Kanaka Durga, Srisailam Bhramaramba, and Sri Lalitha Tripurasundari.", "meaningTe": "ఇంద్రకీలాద్రి కనకదుర్గమ్మ, భ్రమరాంబికా మరియు శ్రీ లలితా త్రిపురసుందరీ అమ్మవారి ధ్యాన శ్లోకాలు.", "entries": [{"te": "సర్వ మంగళ మాంగళ్యే శివే సర్వార్థ సాధికే | శరణ్యే త్ర్యంబకే గౌరి నారాయణి నమోఽస్తు తే ||", "en": "Sarva Mangala Mangalye Shive Sarvartha Sadhike | Sharanye Tryambake Gauri Narayani Namostu Te ||"}, {"te": "యా దేవీ సర్వభూతేషు శక్తిరూపేణ సంస్థితా | నమస్తస్యై నమస్తస్యై నమస్తస్యై నమో నమః ||", "en": "Ya Devi Sarva-Bhuteshu Shakti-Rupena Samsthita | Namastasyai Namastasyai Namastasyai Namo Namah ||"}]}, {"cat": "POEM", "titleEn": "Aigiri Nandini (Mahishasura Mardini Stotram)", "titleTe": "అయిగిరి నందిని (మహిషాసుర మర్దిని స్తోత్రం)", "meaningEn": "Classical stotram celebrating Mother Adi Shakti vanquishing Mahishasura.", "meaningTe": "మహిషాసురుని సంహరించిన ఆదిశక్తి వైభవాన్ని కీర్తించే స్తోత్రం.", "entries": [{"te": "అయి గిరినందిని నందితమేదిని విశ్వవినోదిని నందినుతే | గిరివరవింధ్యశిరోధినివాసిని విష్ణువిలాసిని జిష్ణునుతే ||", "en": "Ayi Giri-Nandini Nandita-Medini Vishva-Vinodini Nandinute | Giri-Vara-Vindhya-Shirodhi-Nivasini Vishnu-Vilasini Jishnunute ||"}]}, {"cat": "STORY", "titleEn": "Indrakeeladri Kanaka Durga & Dasara Navaratri Alankarams", "titleTe": "ఇంద్రకీలాద్రి కనకదుర్గమ్మ & దసరా నవరాత్రి అలంకారాలు", "meaningEn": "How Goddess Durga blessed Arjuna and Sage Indrakeela on the banks of River Krishna at Vijayawada.", "meaningTe": "కృష్ణా నది తీరంలో ఇంద్రకీలుని తపస్సుకు మెచ్చి వెలసిన కనకదుర్గమ్మ మహిమ మరియు దసరా నవరాత్రి వైభవం.", "entries": [{"te": "కృష్ణా నదీ తీరాన ఇంద్రకీలాద్రిపై స్వయంభువుగా వెలసిన శ్రీ కనకదుర్గా దేవి శరన్నవరాత్రులలో తొమ్మిది అలంకారాలలో భక్తులకు దర్శనమిస్తూ సర్వశుభాలను ప్రసాదిస్తారు.", "en": "Self-manifested on Indrakeeladri beside the Krishna river, Sri Kanaka Durga blesses devotees in nine sacred alankarams during Sharad Navaratri."}]}, {"cat": "HUMMING", "titleEn": "Om Dum Durgayai & Sri Matre Namah Japa", "titleTe": "ఓం దుం దుర్గాయై నమః & శ్రీ మాత్రే నమః జపం", "meaningEn": "Devotional chanting of Mother's auspicious names.", "meaningTe": "అమ్మవారి మంగళ నామాలను స్మరించే జపం.", "entries": [{"te": "ఓం దుం దుర్గాయై నమః • శ్రీ మాత్రే నమః • జై కనకదుర్గా ||", "en": "Om Dum Durgayai Namah • Sri Matre Namah • Jai Kanaka Durga ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Kanaka Durga & Lalitha Mangala Harathi", "titleTe": "శ్రీ కనకదుర్గ & లలితా మంగళ హారతి", "meaningEn": "Auspicious mangala harathi offered to Devi.", "meaningTe": "అమ్మవారికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — ఇంద్రకీలాద్రి కనకదుర్గమ్మకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Kanaka Durga ||"}]}]}, {"id": "mahalakshmi_padmavathi", "nameEn": "Mahalakshmi & Padmavathi", "nameTe": "శ్రీ మహాలక్ష్మి & పద్మావతి అమ్మవారు", "emoji": "🪙", "items": [{"cat": "SLOKA", "titleEn": "Mahalakshmi Ashtakam & Padmavathi Dhyana Slokas", "titleTe": "మహాలక్ష్మీ అష్టకం & శ్రీ పద్మావతి ధ్యాన శ్లోకాలు", "meaningEn": "Invocations to Ashtalakshmi and Tiruchanur Sri Padmavathi Devi for prosperity, peace, and grace.", "meaningTe": "అష్టలక్ష్ములను, తిరుచానూరు శ్రీ పద్మావతి అమ్మవారిని స్మరించే స్తోత్ర శ్లోకాలు.", "entries": [{"te": "నమస్తేఽస్తు మహామాయే శ్రీపీఠే సురపూజితే | శంఖచక్ర గదాహస్తే మహాలక్ష్మి నమోఽస్తు తే ||", "en": "Namastestu Mahamaye Sripithe Surapujite | Shankha-Chakra Gada-Haste Mahalakshmi Namostu Te ||"}, {"te": "పద్మాననే పద్మ ఊరు పద్మాక్షీ పద్మసంభవే | తన్మే భజసి పద్మాక్షీ యేన సౌఖ్యం లభామ్యహమ్ ||", "en": "Padmanane Padma-Uru Padmakshi Padmasambhave | Tanme Bhajasi Padmakshi Yena Saukhyam Labhamyaham ||"}]}, {"cat": "POEM", "titleEn": "Kanakadhara Stotram & Ashtalakshmi Stotram", "titleTe": "కనకధారా స్తోత్రం & అష్టలక్ష్మీ స్తోత్రం", "meaningEn": "Adi Shankaracharya's Kanakadhara verses and Ashtalakshmi praise.", "meaningTe": "ఆదిశంకరుల కనకధారా స్తోత్రం మరియు అష్టలక్ష్మీ వైభవ పంక్తులు.", "entries": [{"te": "అంగనం హరేః పులకభూషణమాశ్రయంతీ భృంగాంగనా ముకుళతాం బ్రజతం తమాలమ్ | అంగీకృతాఖిల విభూతిరపాంగలీలా మాంగళ్యదాస్తు మమ మంగళదేవతాయాః ||", "en": "Anganam Hareh Pulaka-Bhushanam-Ashrayanti Bhringangana Mukulatam Brajatam Tamalam | Angikritakhila Vibhutir-Apanga-Lila Mangalyadastu Mama Mangala-Devatayah ||"}]}, {"cat": "STORY", "titleEn": "Padma Sarovaram Manifestation & Varalakshmi Vratam", "titleTe": "పద్మ సరోవర ఆవిర్భావం & వరలక్ష్మీ వ్రత కథ", "meaningEn": "How Sri Padmavathi emerged on a golden lotus in Tiruchanur and the grace of Shravana Friday worship.", "meaningTe": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై అవతరించిన పద్మావతి అమ్మవారి కథ మరియు వరలక్ష్మీ వ్రత విశిష్టత.", "entries": [{"te": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై అవతరించిన శ్రీ పద్మావతి అమ్మవారు భక్తుల కోర్కెలను తీరుస్తూ కరుణామూర్తిగా విరాజిల్లుతున్నారు.", "en": "Emerging on a golden lotus in Tiruchanur's Padma Sarovaram, Sri Padmavathi Devi blesses devotees with harmony and abundance."}]}, {"cat": "HUMMING", "titleEn": "Om Shreem Mahalakshmyai Namah Japa", "titleTe": "ఓం శ్రీం మహాలక్ష్మ్యై నమః జపం", "meaningEn": "Sacred Mahalakshmi mantra japa.", "meaningTe": "శ్రీ మహాలక్ష్మీ మంత్ర జపం.", "entries": [{"te": "ఓం శ్రీం హ్రీం శ్రీం కమలే కమలాలయే ప్రసీద ప్రసీద శ్రీం హ్రీం శ్రీం ఓం మహాలక్ష్మ్యై నమః ||", "en": "Om Shreem Hreem Shreem Kamale Kamalalaye Prasida Prasida Shreem Hreem Shreem Om Mahalakshmyai Namah ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Mahalakshmi & Alamelumanga Mangala Harathi", "titleTe": "శ్రీ మహాలక్ష్మి & అలమేలుమంగ మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Goddess Mahalakshmi.", "meaningTe": "శ్రీ మహాలక్ష్మీ, అలమేలుమంగ అమ్మవారికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — అలమేలుమంగ పద్మావతి అమ్మవారికి మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Padmavathi Mahalakshmi ||"}]}]}, {"id": "saraswati", "nameEn": "Sri Gnana Saraswati", "nameTe": "శ్రీ జ్ఞాన సరస్వతి దేవి", "emoji": "📖", "items": [{"cat": "SLOKA", "titleEn": "Ya Kundendu Tushara Hara Dhavala & Vidyarambha Slokas", "titleTe": "యా కుందేందు తుషారహారధవళా & విద్యారంభ శ్లోకాలు", "meaningEn": "Invocations to Basara Gnana Saraswati and Sringeri Sharadamba for learning, speech, and wisdom.", "meaningTe": "బాసర జ్ఞాన సరస్వతి, శృంగేరి శారదాంబ అమ్మవారి అనుగ్రహం కోసం పఠించే విద్యా శ్లోకాలు.", "entries": [{"te": "యా కుందేందు తుషారహారధవళా యా శుభ్రవస్త్రాన్వితా యా వీణావరదండమండితకరా యా శ్వేతపద్మాసనా ||", "en": "Ya Kundendu Tushara-Hara-Dhavala Ya Shubhra-Vastranvita Ya Vina-Vara-Danda-Mandita-Kara Ya Shveta-Padmasana ||"}, {"te": "సరస్వతి నమస్తుభ్యం వరదే కామరూపిణి | విద్యారంభం కరిష్యామి సిద్ధిర్భవతు మే సదా ||", "en": "Sarasvati Namastubhyam Varade Kamarupini | Vidyarambham Karishyami Siddhir-Bhavatu Me Sada ||"}]}, {"cat": "POEM", "titleEn": "Saraswati Stotram & Vak-Shuddhi Verses", "titleTe": "సరస్వతీ స్తోత్రం & వాక్శుద్ధి పంక్తులు", "meaningEn": "Verses seeking clarity of intellect, music, and knowledge.", "meaningTe": "సంగీత, సాహిత్య, విద్యా వైదుష్యం కోసం ప్రార్థించే సరస్వతీ స్తుతి.", "entries": [{"te": "వీణాపుస్తక ధారిణీమభయదాం జాడ్యాంధకారాపహామ్ | హస్తే స్ఫాటికమాలికాం విదధతీం పద్మాసనే సంస్థితామ్ ||", "en": "Vina-Pustaka Dharinim-Abhayadam Jadyandhakarapaham | Haste Sphatika-Malikam Vidadhatim Padmasane Samsthitam ||"}]}, {"cat": "STORY", "titleEn": "Basara Godavari Kshetram & Aksharabhyasam Tradition", "titleTe": "బాసర గోదావరి క్షేత్రం & అక్షరాభ్యాస సంప్రదాయం", "meaningEn": "How Sage Vyasa consecrated Sri Gnana Saraswati on the banks of the Godavari at Basara.", "meaningTe": "వేదవ్యాస మహర్షి గోదావరి తీరంలోని బాసరలో ప్రతిష్ఠించిన జ్ఞాన సరస్వతి క్షేత్ర విశేషం మరియు అక్షరాభ్యాస సంప్రదాయం.", "entries": [{"te": "గోదావరి నదీ తీరాన బాసరలో వేదవ్యాస మహర్షి ప్రతిష్ఠించిన శ్రీ జ్ఞాన సరస్వతీ దేవి సన్నిధిలో చిన్నారులకు అక్షరాభ్యాసం నిర్వహించడం తెలుగు రాష్ట్రాలలో విశేష సంప్రదాయం.", "en": "Consecrated by Sage Vyasa at Basara on the Godavari banks, Sri Gnana Saraswati is revered across Telangana and Andhra for Aksharabhyasam."}]}, {"cat": "HUMMING", "titleEn": "Om Aim Saraswatyai Namah Japa", "titleTe": "ఓం ఐం సరస్వత్యై నమః జపం", "meaningEn": "Chant before study, exams, or creative work.", "meaningTe": "అధ్యయనం, పరీక్షల ముందు జపించే సరస్వతీ మంత్రం.", "entries": [{"te": "ఓం ఐం మహాసరస్వత్యై నమః • ఓం వాగ్దేవ్యై నమః ||", "en": "Om Aim Mahasaraswatyai Namah • Om Vagdevyai Namah ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Saraswati & Sharadamba Mangala Harathi", "titleTe": "శ్రీ సరస్వతి & శారదాంబ మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Goddess Saraswati.", "meaningTe": "జ్ఞాన సరస్వతీ దేవికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — బాసర జ్ఞాన సరస్వతీ అమ్మవారికి మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Gnana Saraswati ||"}]}]}, {"id": "grama_devatas", "nameEn": "Grama Devatas & Sammakka", "nameTe": "తెలంగాణ-ఆంధ్ర గ్రామదేవతలు & సమ్మక్క-సారక్క", "emoji": "🪘", "items": [{"cat": "SLOKA", "titleEn": "Mahankali, Maisamma, Pochamma, Yellamma & Peddamma Invocations", "titleTe": "మహంకాళి, మైసమ్మ, పోచమ్మ, ఎల్లమ్మ & పెద్దమ్మ ప్రార్థనలు", "meaningEn": "Protective invocations to the guardian mother deities of Telangana and Andhra Pradesh.", "meaningTe": "తెలంగాణ, ఆంధ్రప్రదేశ్ గ్రామాలను, కుటుంబాలను చల్లగా కాపాడే గ్రామదేవతల ప్రార్థన శ్లోకాలు.", "entries": [{"te": "ఓం శ్రీ ఉజ్జయినీ మహంకాళి దేవ్యై నమః • మైసమ్మ, పోచమ్మ, ఎల్లమ్మ, పెద్దమ్మ, ముత్యాలమ్మ తల్లులకు వందనం ||", "en": "Om Sri Ujjaini Mahankali Devyai Namah • Salutations to Maisamma, Pochamma, Yellamma, Peddamma, and Muthyalamma ||"}, {"te": "సర్వబాధా ప్రశమనం త్రైలోక్యస్యాఖిలేశ్వరి | ఏవమేవ త్వయా కార్యమస్మద్వైరి వినాశనమ్ ||", "en": "Sarva-Badha Prashamanam Trailokyasyakhileshvari | Evameva Tvaya Karyam-Asmad-Vairi Vinashanam ||"}]}, {"cat": "POEM", "titleEn": "Bonalu & Medaram Sammakka-Sarakka Folk Devotional Verses", "titleTe": "బోనాలు & మేడారం సమ్మక్క-సారక్క జానపద భక్తి గీత పంక్తులు", "meaningEn": "Traditional Telangana devotional verses sung during Ashada Bonalu and Medaram Sammakka-Sarakka Jatara.", "meaningTe": "ఆషాఢ బోనాల జాతర మరియు మేడారం సమ్మక్క-సారక్క మహాజాతరలో భక్తులు ఆలపించే భక్తి పంక్తులు.", "entries": [{"te": "బంగారు బోనమెత్తి బారులు తీరినారు • ఉజ్జయినీ మహంకాళి తల్లి నీకు మొక్కులమ్మా ||", "en": "Carrying golden Bonam pots in devotion, devotees offer heartfelt prayers to Mother Ujjaini Mahankali."}, {"te": "మేడారం వనదేవతలు సమ్మక్క సారలమ్మ • భక్తుల పాలిట కల్పవల్లులు ||", "en": "Forest goddesses Sammakka and Saralamma of Medaram — eternal protectors of devotees."}]}, {"cat": "STORY", "titleEn": "Secunderabad Bonalu (1813) & Medaram Sammakka-Sarakka Heritage", "titleTe": "సికింద్రాబాద్ బోనాల చరిత్ర (1813) & మేడారం సమ్మక్క-సారక్క గాథ", "meaningEn": "The heritage of Telangana Bonalu in Hyderabad-Secunderabad and the tribal valor of Sammakka-Sarakka at Medaram.", "meaningTe": "హైదరాబాద్-సికింద్రాబాద్ బోనాల పండుగ చారిత్రక నేపథ్యం మరియు మేడారం సమ్మక్క-సారక్క వీరగాథ.", "entries": [{"te": "1813లో జంటనగరాలలో ప్రబలిన వ్యాధుల నివారణకు అమ్మవారికి మొక్కుకుని బోనాలు సమర్పించడంతో ప్రారంభమైన ఉజ్జయినీ మహంకాళి బోనాలు, మరియు మేడారం అడవులలో ధర్మం కోసం పోరాడిన సమ్మక్క-సారక్కల మహాజాతర తెలుగు సంస్కృతిలో అపూర్వమైనవి.", "en": "Ujjaini Mahankali Bonalu in Secunderabad-Hyderabad and the biennial Medaram Sammakka-Sarakka Jatara stand as pillars of Telangana folk devotion."}]}, {"cat": "HUMMING", "titleEn": "Jai Mahankali & Jai Sammakka-Sarakka Chanting", "titleTe": "జై మహంకాళి & జై సమ్మక్క-సారక్క నామ జపం", "meaningEn": "Devotional invocation of Grama Devatas.", "meaningTe": "గ్రామదేవతలను స్మరించే జప పంక్తులు.", "entries": [{"te": "జై ఉజ్జయినీ మహంకాళి • జై సమ్మక్క సారలమ్మ • జై పోచమ్మ తల్లి ||", "en": "Jai Ujjaini Mahankali • Jai Sammakka Saralamma • Jai Pochamma Talli ||"}]}, {"cat": "HARATHI", "titleEn": "Grama Devata & Sammakka-Sarakka Mangala Harathi", "titleTe": "గ్రామదేవతల & సమ్మక్క-సారక్క మంగళ హారతి", "meaningEn": "Auspicious mangala harathi for village and family well-being.", "meaningTe": "గ్రామ క్షేమం, కుటుంబ రక్షణ కోసం సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — మహంకాళి, సమ్మక్క-సారక్క తల్లులకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Mahankali and Sammakka-Sarakka ||"}]}]}, {"id": "ganesha", "nameEn": "Lord Ganesha (Vinayaka)", "nameTe": "శ్రీ మహాగణపతి (వినాయకుడు)", "emoji": "🐘", "items": [{"cat": "SLOKA", "titleEn": "Vakratunda Mahakaya & Sankata Nashana Ganesha Stotram", "titleTe": "వక్రతుండ మహాకాయ & సంకట నాశన గణేశ స్తోత్రం", "meaningEn": "Obstacle-removing invocations to Kanipakam Varasiddhi Vinayaka and Ashtavinayaka.", "meaningTe": "కాణిపాకం వరసిద్ధి వినాయకుని, అష్టవినాయకులను స్మరిస్తూ విఘ్న నివారణ కోసం పఠించే శ్లోకాలు.", "entries": [{"te": "వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||", "en": "Vakratunda Mahakaya Surya-Koti Samaprabha | Nirvighnam Kuru Me Deva Sarva-Karyeshu Sarvada ||"}, {"te": "ప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ | భక్తావాసం స్మరేన్నిత్యం ఆయుష్కామార్థ సిద్ధయే ||", "en": "Pranamya Shirasa Devam Gauriputram Vinayakam | Bhaktavasam Smaren-Nityam Ayuh-Kamartha Siddhaye ||"}]}, {"cat": "POEM", "titleEn": "Ganesha Pancharatnam (Mudakaratta Modakam)", "titleTe": "గణేశ పంచరత్నం (ముదాకరాత్త మోదకం)", "meaningEn": "Adi Shankaracharya's joyful five-verse hymn to Lord Ganesha.", "meaningTe": "ఆదిశంకరులు రచించిన శ్రీ గణేశ పంచరత్న స్తోత్ర పంక్తులు.", "entries": [{"te": "ముదాకరాత్త మోదకం సదా విముక్తి సాధకమ్ | కలాధరావతంసకం విలాసిలోక రక్షకమ్ ||", "en": "Mudakaratta Modakam Sada Vimukti Sadhakam | Kaladharavatamsakam Vilasiloka Rakshakam ||"}]}, {"cat": "STORY", "titleEn": "Prathama Pujya Boon & Kanipakam Swayambhu Vinayaka", "titleTe": "ప్రథమ పూజ్య వరం & కాణిపాకం స్వయంభువు వినాయకుడు", "meaningEn": "How Lord Ganesha earned first worship in all rituals and the legend of Kanipakam Varasiddhi Vinayaka.", "meaningTe": "సమస్త శుభకార్యాలలో తొలి పూజ అందుకునే వరం పొందిన కథ మరియు చిత్తూరు జిల్లా కాణిపాకం స్వయంభువు వినాయకుని విశేషం.", "entries": [{"te": "తల్లిదండ్రులైన శివపార్వతులనే సమస్త విశ్వంగా భావించి ప్రదక్షిణ చేసిన వినాయకుడు గణాధిపత్యం, ప్రథమ పూజ్య వరం పొందారు; కాణిపాకంలో బావిలో స్వయంభువుగా వెలసి భక్తుల సత్యప్రమాణాలకు సాక్షిగా నిలుస్తున్నారు.", "en": "Honoring Shiva and Parvati as the universe, Ganesha earned first worship in all rites and manifests as Swayambhu Varasiddhi Vinayaka at Kanipakam."}]}, {"cat": "HUMMING", "titleEn": "Om Gam Ganapataye Namah Japa", "titleTe": "ఓం గం గణపతయే నమః జపం", "meaningEn": "Focused mantra japa before starting any new task.", "meaningTe": "నూతన కార్యాలు ప్రారంభించే ముందు జపించే గణపతి మంత్రం.", "entries": [{"te": "ఓం గం గణపతయే నమః • శ్రీ మహాగణాధిపతయే నమః ||", "en": "Om Gam Ganapataye Namah • Sri Mahaganadhipataye Namah ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Siddhi Vinayaka Mangala Harathi", "titleTe": "శ్రీ సిద్ధి వినాయక మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Lord Ganesha.", "meaningTe": "శ్రీ మహాగణపతికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — కాణిపాకం వరసిద్ధి వినాయకునకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Lord Ganesha ||"}]}]}, {"id": "subramanya", "nameEn": "Subramanya / Murugan", "nameTe": "శ్రీ సుబ్రహ్మణ్య స్వామి (మురుగన్)", "emoji": "🦚", "items": [{"cat": "SLOKA", "titleEn": "Shadananam Kumkuma Rakta Varnam & Subramanya Bhujangam", "titleTe": "షడాననం కుంకుమరక్తవర్ణం & సుబ్రహ్మణ్య భుజంగం", "meaningEn": "Invocations to Lord Subramanya of Mopidevi, Kukke Subramanya, Palani, Tiruchendur, and Tiruttani.", "meaningTe": "మోపిదేవి, కుక్కె సుబ్రహ్మణ్యం, పళని, తిరుచెందూర్, తిరుత్తణి క్షేత్రాల శ్రీ సుబ్రహ్మణ్య స్వామి శ్లోకాలు.", "entries": [{"te": "షడాననం కుంకుమరక్తవర్ణం మహామతిం దివ్యమయూరవాహనమ్ | రుద్రస్య సూనుం సురసైన్యనాథం గుహం సదా శరణమహం ప్రపద్యే ||", "en": "Shadananam Kumkuma-Rakta-Varnam Mahamatim Divya-Mayura-Vahanam | Rudrasya Sunum Sura-Sainya-Natham Guham Sada Sharanam-Aham Prapadye ||"}, {"te": "సదా బాలరూపాపి విఘ్నాద్రిహంత్రీ మహాదంతివక్త్రాపి పంచాస్యమాన్యా | విధీంద్రాదిమృగ్యా గణేశాభిధా మే విధత్తాం శ్రియం కాపి కల్యాణమూర్తిః ||", "en": "Subramanya Bhujangam invocation by Adi Shankaracharya seeking wisdom, courage, and protection."}]}, {"cat": "POEM", "titleEn": "Skanda Shashti Kavacham & Vel Muruga Verses", "titleTe": "స్కంద షష్ఠి కవచం & వేల్ మురుగ భక్తి పంక్తులు", "meaningEn": "Devotional praise of Lord Murugan's sacred Vel (lance) and six abodes (Arupadaiveedu).", "meaningTe": "షణ్ముఖుని శక్తి ఆయుధమైన వేల్ మహిమను, ఆరుపడైవీడు క్షేత్రాలను స్మరించే భక్తి పంక్తులు.", "entries": [{"te": "వల్లి దేవసేనా సమేత శ్రీ సుబ్రహ్మణ్య స్వామినే నమో నమః • వేల్ వేల్ మురుగా ||", "en": "Salutations to Sri Subramanya Swamy with Valli and Devasena • Vel Vel Muruga ||"}]}, {"cat": "STORY", "titleEn": "Birth in Saravana Poigai & Skanda Shashti Victory", "titleTe": "శరవణ భవ ఆవిర్భావం & స్కంద షష్ఠి విజయం", "meaningEn": "How Lord Karthikeya was nurtured by the six Krittika maidens and vanquished Tarakasura and Surapadma.", "meaningTe": "కృత్తికా నక్షత్ర దేవతల వద్ద పెరిగి, షణ్ముఖుడిగా అవతరించి తారకాసురుని సంహరించిన సుబ్రహ్మణ్య స్వామి కథ.", "entries": [{"te": "మార్గశిర శుద్ధ షష్ఠి (సుబ్రహ్మణ్య షష్ఠి) నాడు దేవసేనాధిపతిగా అసురులను సంహరించి ధర్మాన్ని నిలబెట్టిన శ్రీ సుబ్రహ్మణ్య స్వామి కుజదోష నివారణకు, సంతాన-విద్యా ప్రాప్తికి ఆరాధ్యదైవం.", "en": "Observed on Margashira Shukla Shashti (Subramanya Shashti), Lord Subramanya is worshipped for courage, wisdom, and family well-being."}]}, {"cat": "HUMMING", "titleEn": "Om Saravanabhavaya Namah Japa", "titleTe": "ఓం శరవణభవాయ నమః జపం", "meaningEn": "Six-syllable Shadakshari mantra of Lord Subramanya.", "meaningTe": "సుబ్రహ్మణ్య షడక్షరీ మంత్ర జపం.", "entries": [{"te": "ఓం శరవణభవాయ నమః • ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః ||", "en": "Om Saravanabhavaya Namah • Om Sri Subrahmanyaya Namah ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Valli Devasena Subramanya Mangala Harathi", "titleTe": "శ్రీ వల్లి దేవసేనా సుబ్రహ్మణ్య మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Lord Subramanya.", "meaningTe": "శ్రీ సుబ్రహ్మణ్య స్వామికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — వల్లి దేవసేనా సమేత సుబ్రహ్మణ్యునకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Lord Subramanya ||"}]}]}, {"id": "ayyappa", "nameEn": "Sri Ayyappa Swamy", "nameTe": "శ్రీ అయ్యప్ప స్వామి (ధర్మశాస్తా)", "emoji": "🏔️", "items": [{"cat": "SLOKA", "titleEn": "Bhutanatha Sadananda & Hariharatmaja Ashtakam", "titleTe": "భూతనాథ సదానంద & హరిహరాత్మజాష్టకం (హరివరాసనం)", "meaningEn": "Sacred Sabarimala invocations to Dharma Sastha, born of Hari and Hara.", "meaningTe": "శబరిమల శ్రీ ధర్మశాస్తా అయ్యప్ప స్వామిని స్మరించే ధ్యాన శ్లోకం మరియు హరివరాసనం.", "entries": [{"te": "భూతనాథ సదానంద సర్వభూత దయాపర | రక్ష రక్ష మహాబాహో శాస్త్రే తుభ్యం నమో నమః ||", "en": "Bhutanatha Sadananda Sarvabhuta Dayapara | Raksha Raksha Mahabaho Shastre Tubhyam Namo Namah ||"}, {"te": "హరివరాసనం విశ్వమోహనం హరిదధీశ్వరం ఆరాధ్యపాదుకమ్ | అరివిమర్దనం నిత్యనర్తనం హరిహరాత్మజం దేవమాశ్రయే ||", "en": "Harivarasanam Vishvamohanam Haridadhishvaram Aradhyapadukam | Arivimardanam Nityanartanam Hariharatmajam Devamashraye ||"}]}, {"cat": "POEM", "titleEn": "Pallikattu Sabarimalaikku & Swamy Sharanam Verses", "titleTe": "పల్లికట్టు శబరిమలకు & అయ్యప్ప శరణు ఘోష పంక్తులు", "meaningEn": "Devotional verses sung during Mandala-Makaravilakku vratham and Irumudi pilgrimage.", "meaningTe": "మండల దీక్ష, ఇరుముడి యాత్ర మరియు మకరజ్యోతి దర్శన వేళల్లో ఆలపించే భక్తి పంక్తులు.", "entries": [{"te": "స్వామియే శరణం అయ్యప్ప • హరిహర సుతనే శరణం అయ్యప్ప • పందళ రాజా శరణం అయ్యప్ప ||", "en": "Swamiye Sharanam Ayyappa • Harihara Sutane Sharanam Ayyappa • Pandala Raja Sharanam Ayyappa ||"}]}, {"cat": "STORY", "titleEn": "Manikanta of Pandalam, Puli Paal & Sabarimala Tatvamasi", "titleTe": "పందళ మణికంఠుని కథ & శబరిమల 'తత్త్వమసి' సందేశం", "meaningEn": "How young Manikanta fulfilled the quest for tigress milk and established Sabarimala's 18 sacred steps.", "meaningTe": "పందళ రాజుకు లభించిన మణికంఠుడు పులిపాలు తెచ్చి, శబరిమల పదునెట్టాంబడిపై కొలువై 'తత్త్వమసి' అనే అద్వైత సత్యాన్ని బోధించిన కథ.", "entries": [{"te": "హరిహర పుత్రుడైన మణికంఠుడు శబరిమలలో పదునెట్టాంబడి (18 మెట్లు) పై కొలువై, 'తత్త్వమసి' (నీవే అది) అనే మహావాక్యంతో సమస్త భక్తులలో దైవత్వాన్ని దర్శించే మార్గాన్ని చూపారు.", "en": "Enthroned above the 18 sacred steps at Sabarimala, Lord Ayyappa embodies 'Tat Tvam Asi'—seeing the divine in every fellow pilgrim."}]}, {"cat": "HUMMING", "titleEn": "Swamiye Sharanam Ayyappa Sharanu Ghosha", "titleTe": "స్వామియే శరణం అయ్యప్ప శరణు ఘోష", "meaningEn": "Rhythmic Sabarimala sharanu chant.", "meaningTe": "అయ్యప్ప శరణు ఘోష జపం.", "entries": [{"te": "స్వామియే శరణం అయ్యప్ప • శరణం అయ్యప్ప స్వామి శరణం అయ్యప్ప ||", "en": "Swamiye Sharanam Ayyappa • Sharanam Ayyappa Swami Sharanam Ayyappa ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Dharma Sastha Ayyappa Mangala Harathi", "titleTe": "శ్రీ ధర్మశాస్తా అయ్యప్ప మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Lord Ayyappa.", "meaningTe": "శబరిమల శ్రీ అయ్యప్ప స్వామికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — శబరిగిరి వాసుడు అయ్యప్ప స్వామికి మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Lord Ayyappa ||"}]}]}, {"id": "hanuman", "nameEn": "Sri Anjaneya (Hanuman)", "nameTe": "శ్రీ ఆంజనేయ స్వామి (హనుమంతుడు)", "emoji": "🐒", "items": [{"cat": "SLOKA", "titleEn": "Manojavam Marutatulyavegam & Panchamukha Hanuman Slokas", "titleTe": "మనోజవం మారుతతుల్యవేగం & పంచముఖ ఆంజనేయ శ్లోకాలు", "meaningEn": "Invocations to Sri Anjaneya of Kondagattu, Karmanghat, and Kasapuram for strength and intellect.", "meaningTe": "కొండగట్టు, కర్మన్‌ఘాట్, కసాపురం ఆంజనేయ స్వామి అనుగ్రహం కోసం పఠించే ధ్యాన శ్లోకాలు.", "entries": [{"te": "మనోజవం మారుతతుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ | వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే ||", "en": "Manojavam Marutatulyavegam Jitendriyam Buddhimatam Varishtham | Vatatmajam Vanarayutha-Mukhyam Sri-Ramadutam Sharanam Prapadye ||"}, {"te": "బుద్ధిర్బలం యశో ధైర్యం నిర్భయత్వమరోగతా | అజాడ్యం వాక్పటుత్వం చ హనుమత్స్మరణాద్భవేత్ ||", "en": "Buddhir-Balam Yasho Dhairyam Nirbhayatvam-Arogata | Ajadyam Vak-Patutvam Cha Hanumat-Smaranad-Bhavet ||"}]}, {"cat": "POEM", "titleEn": "Sri Hanuman Chalisa (Opening & Closing Doha-Chaupai)", "titleTe": "శ్రీ హనుమాన్ చాలీసా (ప్రారంభ & ముగింపు పంక్తులు)", "meaningEn": "Goswami Tulsidas's beloved devotional hymn to Bajrangbali.", "meaningTe": "గోస్వామి తులసీదాసు రచించిన శ్రీ హనుమాన్ చాలీసా పవిత్ర పంక్తులు.", "entries": [{"te": "జయ హనుమాన్ జ్ఞాన గుణ సాగర్ | జయ కపీశ తిహు లోక ఉజాగర్ || రామదూత అతులిత బలధామా | అంజని పుత్ర పవనసుత నామా ||", "en": "Jaya Hanuman Jnana Guna Sagar | Jaya Kapisha Tihu Loka Ujagar || Ramaduta Atulita Baladhama | Anjani Putra Pavanasuta Nama ||"}, {"te": "పవన తనయ సంకట హరణ మంగళ మూరతి రూప్ | రామ లఖన సీతా సహిత హృదయ బసహు సుర భూప్ ||", "en": "Pavana Tanaya Sankata Harana Mangala Murati Rup | Rama Lakhana Sita Sahita Hridaya Basahu Sura Bhup ||"}]}, {"cat": "STORY", "titleEn": "Sundarakanda Leap Across the Ocean & Sanjeevani Mountain", "titleTe": "సుందరకాండ సముద్ర లంఘనం & సంజీవని పర్వత గాథ", "meaningEn": "Hanuman's selfless devotion in finding Sita Devi in Lanka and bringing the Sanjeevani herb to save Lakshmana.", "meaningTe": "లంకలో సీతమ్మను దర్శించి రాముని ముద్రిక అందించిన సుందరకాండ ఘట్టం మరియు సంజీవని పర్వతాన్ని తెచ్చిన వీరగాథ.", "entries": [{"te": "శ్రీరామ నామ స్మరణతో నూరు యోజనాల సముద్రాన్ని దాటి సీతమ్మకు అభయమిచ్చి, యుద్ధంలో సంజీవని పర్వతాన్ని తీసుకువచ్చి లక్ష్మణుని ప్రాణాలు కాపాడిన చిరంజీవి శ్రీ ఆంజనేయుడు.", "en": "Crossing the ocean with Rama's name on his lips and bringing the Sanjeevani mountain, Chiranjeevi Hanuman remains the eternal symbol of devotion."}]}, {"cat": "HUMMING", "titleEn": "Om Sri Hanumate Namah & Jai Bajrangbali Japa", "titleTe": "ఓం శ్రీ హనుమతే నమః & జై వీర హనుమాన్ జపం", "meaningEn": "Courage and focus chant.", "meaningTe": "ధైర్యం, రక్షణ కోసం జపించే హనుమత్ మంత్రం.", "entries": [{"te": "ఓం శ్రీ హనుమతే నమః • జై శ్రీరామ్ • జై వీర హనుమాన్ ||", "en": "Om Sri Hanumate Namah • Jai Sri Ram • Jai Veera Hanuman ||"}]}, {"cat": "HARATHI", "titleEn": "Sri Anjaneya Swamy Mangala Harathi", "titleTe": "శ్రీ ఆంజనేయ స్వామి మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Lord Hanuman.", "meaningTe": "శ్రీ ఆంజనేయ స్వామికి సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — అంజనీపుత్రుడైన ఆంజనేయ స్వామికి మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Anjaneya Swamy ||"}]}]}, {"id": "navagrahas", "nameEn": "Surya & Navagrahas", "nameTe": "శ్రీ సూర్య & నవగ్రహ దేవతలు", "emoji": "☀️", "items": [{"cat": "SLOKA", "titleEn": "Aditya Hridayam & Navagraha Peedahara Stotram", "titleTe": "ఆదిత్య హృదయం & నవగ్రహ పీడాహర స్తోత్రం", "meaningEn": "Vedic and Puranic invocations to Surya (Arasavalli) and all nine planetary deities for balance and vitality.", "meaningTe": "అరసవల్లి సూర్యనారాయణ స్వామిని మరియు నవగ్రహ దేవతలను శాంతింపజేసే స్తోత్ర శ్లోకాలు.", "entries": [{"te": "ఆదిత్య హృదయం పుణ్యం సర్వశత్రు వినాశనమ్ | జయావహం జపేన్నిత్యం అక్షయ్యం పరమం శివమ్ ||", "en": "Aditya Hridayam Punyam Sarva-Shatru Vinashanam | Jayavaham Japen-Nityam Akshayyam Paramam Shivam ||"}, {"te": "ఆదిత్యాయ చ సోమాయ మంగళాయ బుధాయ చ | గురు శుక్ర శనిభ్యశ్చ రాహవే కేతవే నమః ||", "en": "Adityaya Cha Somaya Mangalaya Budhaya Cha | Guru Shukra Shanibhyashcha Rahave Ketave Namah ||"}]}, {"cat": "POEM", "titleEn": "Surya Namaskara Twelve Names", "titleTe": "సూర్య నమస్కార ద్వాదశ నామాలు", "meaningEn": "The twelve sacred solar names chanted at sunrise.", "meaningTe": "ఉదయ సూర్య నమస్కార వేళ జపించే 12 సూర్య నామాలు.", "entries": [{"te": "ఓం మిత్రాయ నమః • రవయే నమః • సూర్యాయ నమః • భాస్కరాయ నమః • అర్కాయ నమః • భాస్కరాయ నమో నమః ||", "en": "Om Mitraya Namah • Ravaye Namah • Suryaya Namah • Bhanave Namah • Khagaya Namah • Pushne Namah ||"}]}, {"cat": "STORY", "titleEn": "Ratha Saptami, Arasavalli Surya & Navagraha Harmony", "titleTe": "రథసప్తమి, అరసవల్లి సూర్య క్షేత్రం & నవగ్రహ అనుగ్రహం", "meaningEn": "How Sage Kashyapa consecrated Arasavalli Suryanarayana Swamy and how planetary alignment guides human dharma.", "meaningTe": "కశ్యప మహర్షి ప్రతిష్ఠించిన అరసవల్లి సూర్యనారాయణ స్వామి క్షేత్ర విశేషం మరియు నవగ్రహ ఆరాధన ప్రాధాన్యత.", "entries": [{"te": "ప్రత్యక్ష దైవమైన సూర్యభగవానుడు ఏడు గుర్రాల రథంపై ఉత్తరాయణ పథంలో పయనించే రథసప్తమి నాడు సూర్యారాధన చేయడం వల్ల ఆయురారోగ్యాలు కలుగుతాయి.", "en": "Worshipping Surya on Ratha Saptami and honoring the Navagrahas brings vitality, clarity, and balance."}]}, {"cat": "HUMMING", "titleEn": "Om Hreem Suryaya & Navagraha Shanti Japa", "titleTe": "ఓం హ్రీం సూర్యాయ & నవగ్రహ శాంతి జపం", "meaningEn": "Morning solar and Navagraha peace chant.", "meaningTe": "ఉదయ సూర్య మరియు నవగ్రహ శాంతి మంత్రం.", "entries": [{"te": "ఓం ఘృణిః సూర్య ఆదిత్యః • ఓం నవగ్రహ దేవతాభ్యో నమః ||", "en": "Om Ghrinih Surya Adityah • Om Navagraha Devatabhyo Namah ||"}]}, {"cat": "HARATHI", "titleEn": "Suryanarayana & Navagraha Mangala Harathi", "titleTe": "సూర్యనారాయణ & నవగ్రహ మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Surya and the Navagrahas.", "meaningTe": "శ్రీ సూర్యనారాయణ స్వామికి, నవగ్రహాలకు మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — అరసవల్లి సూర్యనారాయణునకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Suryanarayana Swamy ||"}]}]}, {"id": "raghavendra_datta", "nameEn": "Raghavendra & Dattatreya", "nameTe": "శ్రీ రాఘవేంద్ర & దత్తాత్రేయ స్వామి", "emoji": "🙏", "items": [{"cat": "SLOKA", "titleEn": "Guru Raghavendra Stotram & Sri Guru Dattatreya Slokas", "titleTe": "శ్రీ రాఘవేంద్ర స్తోత్రం & శ్రీ గురు దత్తాత్రేయ శ్లోకాలు", "meaningEn": "Invocations to Rayaru of Mantralayam and Lord Dattatreya (Pithapuram / Ganagapur).", "meaningTe": "మంత్రాలయ శ్రీ రాఘవేంద్ర స్వామిని మరియు పీఠికాపురం శ్రీపాద శ్రీవల్లభ దత్తాత్రేయ స్వామిని స్మరించే శ్లోకాలు.", "entries": [{"te": "పూజ్యాయ రాఘవేంద్రాయ సత్యధర్మరతాయ చ | భజతాం కల్పవృక్షాయ నమతాం కామధేనవే ||", "en": "Pujyaya Raghavendraya Satya-Dharma-Rataya Cha | Bhajatam Kalpa-Vrikshaya Namatam Kama-Dhenave ||"}, {"te": "గురుర్బ్రహ్మ గురుర్విష్ణుః గురుర్దేవో మహేశ్వరః | గురుస్సాక్షాత్ పరబ్రహ్మ తస్మై శ్రీగురవే నమః ||", "en": "Gurur-Brahma Gurur-Vishnuh Gurur-Devo Maheshvarah | Guruh-Sakshat Parabrahma Tasmai Sri-Gurave Namah ||"}]}, {"cat": "POEM", "titleEn": "Mantralaya Rayaru & Sripada Srivallabha Stuti", "titleTe": "మంత్రాలయ రాయరు & శ్రీపాద శ్రీవల్లభ స్తుతి", "meaningEn": "Devotional praise of Rayaru and Sri Dattatreya's first Kali Yuga incarnation at Pithapuram.", "meaningTe": "మంత్రాలయ రాయరు మరియు పీఠికాపురం శ్రీపాద శ్రీవల్లభ స్వామి కరుణను కీర్తించే స్తుతి.", "entries": [{"te": "దిగంబరా దిగంబరా శ్రీపాద వల్లభ దిగంబరా || నమ్మితిమి రాఘవేంద్ర గురురాయుని ||", "en": "Digambara Digambara Sripada Vallabha Digambara || We take refuge in Guru Raghavendra Rayaru."}]}, {"cat": "STORY", "titleEn": "Mantralaya Brindavanam & Pithapuram Sripada Srivallabha", "titleTe": "మంత్రాలయ బృందావనం & పీఠికాపురం శ్రీపాద శ్రీవల్లభ చరిత్ర", "meaningEn": "The sacred grace of Mantralayam on the Tungabhadra and Pithapuram, birthplace of Sripada Srivallabha.", "meaningTe": "తుంగభద్రా తీరంలోని మంత్రాలయ బృందావన మహిమ మరియు పీఠికాపురంలో అవతరించిన శ్రీపాద శ్రీవల్లభ స్వామి చరిత్ర.", "entries": [{"te": "మంత్రాలయంలో సజీవ బృందావనంలో కొలువైన శ్రీ రాఘవేంద్ర స్వామి, మరియు పీఠికాపురంలో దత్తావతారంగా జన్మించిన శ్రీపాద శ్రీవల్లభ స్వామి భక్తులకు నిత్యం అభయమిస్తున్నారు.", "en": "Sri Raghavendra Swami at Mantralayam and Sri Dattatreya avatar Sripada Srivallabha at Pithapuram continue to bless seekers with wisdom and grace."}]}, {"cat": "HUMMING", "titleEn": "Om Sri Raghavendraya & Om Sri Gurudattaya Japa", "titleTe": "ఓం శ్రీ రాఘవేంద్రాయ & ఓం శ్రీ గురుదత్తాయ జపం", "meaningEn": "Thursday Guru smarana japa.", "meaningTe": "గురువారాలలో జపించే గురు మంత్రం.", "entries": [{"te": "ఓం శ్రీ రాఘవేంద్రాయ నమః • ఓం శ్రీ గురు దత్తాత్రేయాయ నమః ||", "en": "Om Sri Raghavendraya Namah • Om Sri Guru Dattatreyaya Namah ||"}]}, {"cat": "HARATHI", "titleEn": "Guru Raghavendra & Sripada Datta Mangala Harathi", "titleTe": "గురు రాఘవేంద్ర & శ్రీపాద దత్త మంగళ హారతి", "meaningEn": "Auspicious mangala harathi to Sadguru.", "meaningTe": "సద్గురువులకు సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — మంత్రాలయ రాఘవేంద్రునకు, శ్రీపాద వల్లభునకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Guru Raghavendra and Sri Dattatreya ||"}]}]}, {"id": "sai_baba", "nameEn": "Shirdi Sai Baba", "nameTe": "శిరిడీ సాయిబాబా", "emoji": "🪔", "items": [{"cat": "SLOKA", "titleEn": "Shirdi Sai Baba Dhyana Sloka & Guru Prayer", "titleTe": "శిరిడీ సాయిబాబా ధ్యాన శ్లోకం & గురు ప్రార్థన", "meaningEn": "Devotional meditation verse invoking Sai Baba of Shirdi as a compassionate guide.", "meaningTe": "భక్తులను కరుణతో కాపాడే శిరిడీ సాయిబాబాను సద్గురువుగా స్మరించే ధ్యాన శ్లోకం.", "entries": [{"te": "అనంత కోటి బ్రహ్మాండ నాయక రాజాధిరాజ యోగిరాజ పరబ్రహ్మ శ్రీ సచ్చిదానంద సద్గురు సాయినాథ మహారాజ్ కీ జై ||", "en": "Ananta Koti Brahmanda Nayaka Rajadhiraja Yogiraja Parabrahma Sri Satchidananda Sadguru Sainatha Maharaj Ki Jai ||"}]}, {"cat": "POEM", "titleEn": "Shraddha-Saburi & Sai Baba Aarti Verses", "titleTe": "శ్రద్ధ-సబూరి & సాయిబాబా హారతి పంక్తులు", "meaningEn": "Traditional verses celebrating Baba's teachings of faith (Shraddha) and patience (Saburi).", "meaningTe": "శ్రద్ధ, సబూరి తత్వాన్ని, బాబా కరుణను చాటే భక్తి పంక్తులు.", "entries": [{"te": "శ్రద్ధా సబూరి — విశ్వాసం, ఓర్పు సద్గురు సాయి బోధనలు • సబ్కా మాలిక్ ఏక్ ||", "en": "Shraddha and Saburi (Faith and Patience) • Sabka Malik Ek (One Supreme Light dwells in all)."}]}, {"cat": "STORY", "titleEn": "Shirdi Dwarkamai, Sacred Dhuni & Udi Blessings", "titleTe": "శిరిడీ ద్వారకామాయి, ధుని & విభూతి (ఉది) మహిమ", "meaningEn": "How Sai Baba tended the sacred Dhuni fire at Dwarkamai and blessed devotees with Udi.", "meaningTe": "శిరిడీ ద్వారకామాయిలో నిరంతరం ధుని వెలిగిస్తూ, ఉది ప్రసాదంతో భక్తుల కష్టాలను తీర్చిన సాయిబాబా మహిమ.", "entries": [{"te": "శిరిడీలోని ద్వారకామాయిలో నిరంతరం ధుని వెలిగిస్తూ, నిస్వార్థ సేవ, ప్రేమ, సహనమే నిజమైన భక్తి అని బోధించిన సద్గురువు శిరిడీ సాయిబాబా.", "en": "At Shirdi's Dwarkamai, Sai Baba tended the sacred Dhuni and taught that selfless service, truth, and patience lead to peace."}]}, {"cat": "HUMMING", "titleEn": "Om Sai Ram & Sri Sainathaya Namah Japa", "titleTe": "ఓం సాయి రామ్ & ఓం శ్రీ సాయినాథాయ నమః జపం", "meaningEn": "Peaceful repetitive chant for calm mind and inner strength.", "meaningTe": "మనశ్శాంతి కోసం జపించే ఓం సాయి రామ్ జపం.", "entries": [{"te": "ఓం సాయి రామ్ • ఓం శ్రీ సాయినాథాయ నమః • జై జై సాయి రామ్ ||", "en": "Om Sai Ram • Om Sri Sainathaya Namah • Jai Jai Sai Ram ||"}]}, {"cat": "HARATHI", "titleEn": "Shirdi Sai Baba Mangala Harathi", "titleTe": "శిరిడీ సాయిబాబా మంగళ హారతి", "meaningEn": "Auspicious lamp offering sung in devotion to Sadguru Sai Baba.", "meaningTe": "సద్గురు సాయిబాబాకు సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — శిరిడీ సాయిబాబాకు శుభ మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Shirdi Sai Baba ||"}]}]}, {"id": "sacred_rivers_tulasi", "nameEn": "Sacred Rivers, Tulasi & Govu", "nameTe": "పుణ్యనదులు, తులసీమాత & గోమాత", "emoji": "🌊", "items": [{"cat": "SLOKA", "titleEn": "Sapta Nadi Snana Sloka & Tulasi-Gomata Prarthana", "titleTe": "సప్త నదీ స్నాన శ్లోకం & తులసీ-గోమాత ప్రార్థన", "meaningEn": "Invocations to Ganga, Yamuna, Godavari, Saraswati, Narmada, Sindhu, Kaveri, Krishna, and Tulasi Devi.", "meaningTe": "గంగ, యమున, గోదావరి, కృష్ణ, కావేరి నదులను మరియు తులసీమాత, గోమాతలను స్మరించే శ్లోకాలు.", "entries": [{"te": "గంగే చ యమునే చైవ గోదావరి సరస్వతి | నర్మదే సింధు కావేరి జలేఽస్మిన్ సన్నిధిం కురు ||", "en": "Gange Cha Yamune Chaiva Godavari Sarasvati | Narmade Sindhu Kaveri Jalesmin Sannidhim Kuru ||"}, {"te": "యా దృష్టా నిఖిలాఘసంఘశమనీ స్పృష్టా వపుష్పావనీ | రోగాణామభివందితా నిరసనీ సిక్తాంతకత్రాసినీ || తులస్యై నమః ||", "en": "Salutation to sacred Tulasi Devi, purifier of home, health, and devotion."}]}, {"cat": "POEM", "titleEn": "Godavari & Krishna Pushkara Stuti Verses", "titleTe": "గోదావరి & కృష్ణా పుష్కర స్తుతి పంక్తులు", "meaningEn": "Hymns celebrating the life-giving rivers of Dakshinapatha.", "meaningTe": "దక్షిణ గంగ గోదావరి మరియు కృష్ణవేణి నదుల వైభవాన్ని కీర్తించే స్తుతి పంక్తులు.", "entries": [{"te": "జయ జయ గౌతమి గోదావరి • జయ జయ కృష్ణవేణి జీవనది ||", "en": "Victory and gratitude to sacred Gautami Godavari and Krishnaveni."}]}, {"cat": "STORY", "titleEn": "Pushkaralu, Kartika Tulasi Kalyanam & Nature Reverence", "titleTe": "పుష్కరాలు, కార్తీక తులసీ కల్యాణం & ప్రకృతి ఆరాధన", "meaningEn": "Why Indian tradition reveres rivers, Tulasi plants, and cows as sacred sustainers of life.", "meaningTe": "జీవనదులకు పుష్కరాలు నిర్వహించడం, ప్రతి ఇంటా తులసి కోట వద్ద దీపం వెలిగించడం వెనుక ఉన్న ఆధ్యాత్మిక పరమార్థం.", "entries": [{"te": "బృహస్పతి ఒక్కో రాశిలో ప్రవేశించినప్పుడు ఆయా నదులకు పుష్కరాలు జరుపుకోవడం, క్షీరాబ్ది ద్వాదశి నాడు తులసీ కల్యాణం నిర్వహించడం ప్రకృతి కృతజ్ఞతకు ప్రతీకలు.", "en": "Pushkaralu river festivals and Tulasi Kalyanam celebrate reverence for water, ecology, and life-sustaining nature."}]}, {"cat": "HUMMING", "titleEn": "Om Sri Tulasyai & Sapta Nadi Smarana", "titleTe": "ఓం శ్రీ తులస్యై నమః & సప్త నదీ స్మరణ", "meaningEn": "Morning gratitude chant.", "meaningTe": "ఉదయ స్నాన, దీపారాధన వేళ స్మరించే పంక్తులు.", "entries": [{"te": "ఓం శ్రీ తులస్యై నమః • హర హర గంగే • జై గోదావరి మాతా ||", "en": "Om Sri Tulasyai Namah • Hara Hara Gange • Jai Godavari Mata ||"}]}, {"cat": "HARATHI", "titleEn": "Tulasi & Sacred Rivers Mangala Harathi", "titleTe": "తులసీ & పుణ్యనదుల మంగళ హారతి", "meaningEn": "Auspicious lamp offering at the Tulasi Brindavanam.", "meaningTe": "తులసి కోట వద్ద సమర్పించే మంగళ హారతి.", "entries": [{"te": "జయ మంగళం నిత్య శుభ మంగళం — తులసీమాతకు, సప్త పుణ్యనదులకు మంగళం ||", "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Tulasi Devi and the sacred rivers ||"}]}]}];
 
     let _selectedDeityId = 'venkateswara';
     let _selectedMantraSubCat = 'ALL';
+    let _mantraFontScale = 0;
+    const _loadedDeityJsonSet = new Set();
+
+    window.adjustMantraFontSize = (delta) => {
+      _mantraFontScale = Math.max(-1, Math.min(2, _mantraFontScale + delta));
+      renderDeityMantrasTab();
+    };
+
+    function syncDeityGranthamToFirebase() {
+      try {
+        if (typeof ptFirebaseDb !== 'undefined' && ptFirebaseDb && window.PT_AUTH_USER && isPtAdminUser()) {
+          const mapObj = {};
+          DEITY_MANTRAS_LIBRARY.forEach(d => { mapObj[d.id] = d; });
+          ptFirebaseDb.ref('config/deityGrantham').set({
+            updatedAt: Date.now(),
+            count: DEITY_MANTRAS_LIBRARY.length,
+            deities: mapObj
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    (function loadDeityGranthamFromFirebase() {
+      setTimeout(() => {
+        try {
+          if (typeof ptFirebaseDb !== 'undefined' && ptFirebaseDb) {
+            ptFirebaseDb.ref('config/deityGrantham/deities').once('value', (snap) => {
+              const remote = snap.val();
+              if (remote && typeof remote === 'object') {
+                Object.values(remote).forEach(rd => {
+                  if (!rd || !rd.id) return;
+                  const idxD = DEITY_MANTRAS_LIBRARY.findIndex(x => x.id === rd.id);
+                  if (idxD >= 0) DEITY_MANTRAS_LIBRARY[idxD] = rd;
+                  else DEITY_MANTRAS_LIBRARY.push(rd);
+                });
+                if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
+              }
+              syncDeityGranthamToFirebase();
+            }).catch(() => {});
+          }
+        } catch (e) {}
+      }, 1500);
+    })();
+
+    async function tryLoadModularDeityJson(deityId) {
+      if (_loadedDeityJsonSet.has(deityId)) return;
+      _loadedDeityJsonSet.add(deityId);
+      try {
+        const res = await fetch(`./data/grantham/${deityId}.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.id && Array.isArray(data.items)) {
+          const idxD = DEITY_MANTRAS_LIBRARY.findIndex(x => x.id === data.id);
+          if (idxD >= 0) DEITY_MANTRAS_LIBRARY[idxD] = data;
+          else DEITY_MANTRAS_LIBRARY.push(data);
+          renderDeityMantrasTab();
+        }
+      } catch (e) {}
+    }
 
     window.selectDeityGroup = (deityId) => {
       _selectedDeityId = deityId;
+      tryLoadModularDeityJson(deityId);
       renderDeityMantrasTab();
     };
 
@@ -8727,6 +8357,28 @@ setAppLanguage(currentLang);
       renderDeityMantrasTab();
     };
 
+    window.copyMantraText = async (encodedText) => {
+      try {
+        const txt = decodeURIComponent(encodedText);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+          alert('Copied devotional text (English & Telugu) to clipboard.');
+        }
+      } catch (e) {}
+    };
+
+    window.shareMantraText = async (title, encodedText) => {
+      try {
+        const txt = decodeURIComponent(encodedText);
+        if (navigator.share) {
+          await navigator.share({ title, text: txt });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(`${title}\n\n${txt}`);
+          alert('Copied devotional text to clipboard.');
+        }
+      } catch (e) {}
+    };
+
     function renderDeityMantrasTab() {
       const deityBar = document.getElementById('deitySelectorBar');
       const box = document.getElementById('fullMantraContentBox');
@@ -8734,7 +8386,7 @@ setAppLanguage(currentLang);
 
       deityBar.innerHTML = DEITY_MANTRAS_LIBRARY.map(d => {
         const active = d.id === _selectedDeityId;
-        const lbl = currentLang === 'te' ? d.nameTe : d.nameEn;
+        const lbl = currentLang === 'te' ? `${d.nameTe} (${d.nameEn})` : `${d.nameEn} (${d.nameTe})`;
         return `
           <button type="button" onclick="selectDeityGroup('${d.id}')" class="p-2 rounded-2xl text-left border transition flex items-center gap-1.5 ${active ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border-amber-200 font-bold shadow' : 'bg-white/5 text-amber-100 border-white/10 hover:bg-white/10'}">
             <span class="text-base shrink-0">${d.emoji}</span>
@@ -8743,31 +8395,82 @@ setAppLanguage(currentLang);
         `;
       }).join('');
 
-      const deity = DEITY_MANTRAS_LIBRARY.find(d => d.id === _selectedDeityId) || DEITY_MANTRAS_LIBRARY[0];
-      const filteredItems = deity.items.filter(it => _selectedMantraSubCat === 'ALL' || it.cat === _selectedMantraSubCat);
+      const q = (document.getElementById('mantraSearchInput')?.value || '').trim().toLowerCase();
+      let candidateItems = [];
+      if (q) {
+        DEITY_MANTRAS_LIBRARY.forEach(d => {
+          (d.items || []).forEach(it => {
+            candidateItems.push({ ...it, _deityLabel: `${d.emoji} ${d.nameEn} / ${d.nameTe}` });
+          });
+        });
+      } else {
+        const deity = DEITY_MANTRAS_LIBRARY.find(d => d.id === _selectedDeityId) || DEITY_MANTRAS_LIBRARY[0];
+        candidateItems = (deity.items || []).map(it => ({ ...it, _deityLabel: '' }));
+      }
+
+      const filteredItems = candidateItems.filter(it => {
+        const catOk = _selectedMantraSubCat === 'ALL' || it.cat === _selectedMantraSubCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        const entryTexts = (it.entries || []).flatMap(e => [e.te || '', e.en || '']);
+        const hay = [it._deityLabel, it.titleEn, it.titleTe, it.meaningEn, it.meaningTe, ...entryTexts].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
 
       if (!filteredItems.length) {
-        box.innerHTML = `<div class="p-4 rounded-2xl bg-white/5 text-xs text-slate-300 text-center">No items in this category for ${currentLang === 'te' ? deity.nameTe : deity.nameEn}. Tap <strong>All</strong> above.</div>`;
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-white/5 text-xs text-slate-300 text-center">No matching entries found. Tap <strong>All</strong> or clear search.</div>`;
         return;
       }
 
+      const teSizeCls = _mantraFontScale <= -1 ? 'text-[11px]' : _mantraFontScale === 0 ? 'text-xs' : _mantraFontScale === 1 ? 'text-sm' : 'text-base';
+      const enSizeCls = _mantraFontScale <= -1 ? 'text-[10px]' : _mantraFontScale === 0 ? 'text-[11px]' : _mantraFontScale === 1 ? 'text-xs' : 'text-sm';
+
       box.innerHTML = filteredItems.map(it => {
-        const title = currentLang === 'te' ? it.titleTe : it.titleEn;
+        const primaryTitle = currentLang === 'te' ? it.titleTe : it.titleEn;
+        const secondaryTitle = currentLang === 'te' ? it.titleEn : it.titleTe;
         const catBadge = it.cat === 'SLOKA' ? '📜 Sloka / Stotram' : it.cat === 'POEM' ? '🎶 Song / Keertana' : it.cat === 'STORY' ? '📖 Sacred Story' : it.cat === 'HUMMING' ? '🧘 Nama Japa' : '🪔 Mangala Harathi';
+        const entries = it.entries || [];
+        const plainLines = [
+          `${it.titleEn} / ${it.titleTe}`,
+          it.meaningEn || '',
+          it.meaningTe || '',
+          ...entries.flatMap(e => [e.te || '', e.en || ''])
+        ].filter(Boolean).join('\n');
+        const enc = encodeURIComponent(plainLines);
+        const safeTitleAttr = (primaryTitle || '').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+
         return `
-          <div class="p-4 rounded-2xl bg-black/35 border border-amber-400/25 space-y-2">
-            <div class="pb-1.5 border-b border-white/10">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">${catBadge}</span>
-              <h3 class="text-sm font-telugu font-bold text-white mt-1.5">${title}</h3>
+          <div class="p-4 rounded-2xl bg-black/35 border border-amber-400/25 space-y-2.5">
+            <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-white/10">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">${catBadge}</span>
+                  ${it._deityLabel ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200">${it._deityLabel}</span>` : ''}
+                </div>
+                <h3 class="text-sm font-telugu font-bold text-white mt-1.5">${primaryTitle}</h3>
+                ${secondaryTitle ? `<div class="text-[11px] text-amber-200/85">${secondaryTitle}</div>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="copyMantraText('${enc}')" title="Copy" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] text-amber-200 font-semibold">📋 Copy</button>
+                <button type="button" onclick="shareMantraText('${safeTitleAttr}', '${enc}')" title="Share" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-[10px] text-amber-300 font-semibold">📤 Share</button>
+              </div>
             </div>
-            <div class="space-y-2">
-              ${it.lines.map(line => `<p class="text-xs font-telugu text-slate-100 leading-relaxed">${line}</p>`).join('')}
+            <div class="space-y-1 text-[11px] text-amber-100/90 italic leading-relaxed">
+              ${it.meaningTe ? `<p class="font-telugu">తెలుగు: ${it.meaningTe}</p>` : ''}
+              ${it.meaningEn ? `<p>English: ${it.meaningEn}</p>` : ''}
+            </div>
+            <div class="space-y-2.5 pt-1">
+              ${entries.map(e => `
+                <div class="p-2.5 rounded-xl bg-white/5 space-y-1">
+                  ${e.te ? `<p class="${teSizeCls} font-telugu text-white leading-relaxed">${e.te}</p>` : ''}
+                  ${e.en ? `<p class="${enSizeCls} text-sky-200 leading-relaxed">${e.en}</p>` : ''}
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
       }).join('');
     }
-
     setTimeout(() => {
       try { renderDeityMantrasTab(); } catch (e) {}
     }, 80);
