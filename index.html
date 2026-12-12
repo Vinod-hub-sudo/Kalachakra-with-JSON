@@ -47,19 +47,7 @@
       height: 12px !important;
     }
   </style>
-  <style id="pt-transparent-tabs">
-    html, body {
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    #tab-panchangam,
-    #tab-jyothishyam {
-      background: transparent !important;
-      background-image: none !important;
-      border-radius: 0;
-      padding: 0;
-    }
-  </style>
+
 </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
 
@@ -89,9 +77,9 @@
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <button id="headerAuthBtn" type="button" onclick="handleHeaderAuthClick()" title="Google Account" class="px-2 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-[11px] text-emerald-200 font-bold leading-none shrink-0 flex items-center gap-1">
+      <button id="headerAuthBtn" type="button" onclick="handleHeaderAuthClick()" title="Google Account" class="px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[96px] sm:max-w-[145px] overflow-hidden">
         <img id="headerAuthAvatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover border border-emerald-300/60 shrink-0" />
-        <span id="headerAuthDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="headerAuthLabel">Sign In</span>
+        <span id="headerAuthDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span id="headerAuthLabel" class="truncate min-w-0 block">Sign In</span>
       </button>
       <select id="langSwitcher" aria-label="Select Language" onchange="setAppLanguage(this.value)" class="bg-slate-900 border border-amber-400/40 rounded-xl px-2 py-1.5 text-[11px] text-amber-300 font-bold shrink-0">
         <option value="en">EN</option>
@@ -210,7 +198,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.1.0</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.1.1</span>
       </div>
     </div>
   </aside>
@@ -1209,6 +1197,16 @@
           </div>
           <div id="adminSignedInUsersList" class="space-y-1.5"></div>
           <div id="adminGuestUsersList" class="space-y-1.5 pt-1 border-t border-white/10"></div>
+        </div>
+
+        <!-- Admin Push Notification Broadcaster (All Signed-In Devices) -->
+        <div class="p-3 rounded-2xl bg-emerald-950/25 border border-emerald-400/35 space-y-2">
+          <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 PUSH NOTIFICATION TO ALL DEVICES</span>
+          <div class="flex gap-1.5">
+            <input id="adminPushBroadcastInput" type="text" placeholder="Type Panchangam / Festival / Muhurtham alert for all devices..." class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            <button type="button" onclick="sendAdminBroadcastNotification()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Send Push</button>
+          </div>
+          <div class="text-[10px] text-slate-400">Delivers a system notification to all signed-in devices when active or resumed.</div>
         </div>
 
         <!-- Global Announcement Banner Publisher -->
