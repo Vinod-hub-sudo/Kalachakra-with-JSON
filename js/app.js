@@ -725,6 +725,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ensureTemplesLoaded().then(() => renderTemples());
       }
       if (!VALID_TABS.includes(tabId)) tabId = 'clock';
+      document.body.classList.toggle('pt-bg-planets', tabId === 'panchangam' || tabId === 'jyothishyam');
       try { localStorage.setItem('panchtattva_active_tab', tabId); } catch (e) {}
       try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
       VALID_TABS.forEach(t => {
