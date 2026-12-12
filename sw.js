@@ -8,9 +8,9 @@ const PRECACHE_ASSETS = [
   './js/temples-geo.js',
   './data/temples.json',
   './data/festivals.json',
-  './1797038376412.png',
   './manifest.json',
   './icon.svg',
+  './1797038376412.png',
   './bg-panchtattva.jpg'
 ];
 
