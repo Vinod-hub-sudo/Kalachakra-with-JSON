@@ -47,29 +47,21 @@
       height: 12px !important;
     }
   </style>
-  <style id="pt-cosmic-tab-bg">
-    body.pt-cosmic-active {
-      background-image: none !important;
-      background-color: #060a18 !important;
+  <style id="pt-transparent-tabs">
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
     }
     #tab-panchangam,
     #tab-jyothishyam {
-      background-image:
-        linear-gradient(180deg, rgba(6, 10, 24, 0.65) 0%, rgba(6, 10, 24, 0.78) 65%, rgba(6, 10, 24, 0.88) 100%),
-        url('./1797038376412.png');
-      background-size: cover;
-      background-position: center top;
-      background-attachment: scroll;
-      border-radius: 1.25rem;
-      padding: 0.5rem;
-    }
-    body.pt-low-data #tab-panchangam,
-    body.pt-low-data #tab-jyothishyam {
-      background-image: none;
+      background: transparent !important;
+      background-image: none !important;
+      border-radius: 0;
       padding: 0;
     }
-    body.pt-low-data.pt-cosmic-active {
-      background-image: linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg') !important;
+    #tab-panchangam .glass,
+    #tab-jyothishyam .glass {
+      background-color: rgba(9, 13, 30, 0.45) !important;
     }
   </style>
 </head>
@@ -218,12 +210,12 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.0.4</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.0.5</span>
       </div>
     </div>
   </aside>
 
-  <main class="max-w-lg mx-auto px-3 pt-1.5 space-y-3">
+  <main class="max-w-lg mx-auto px-3 pt-1 pb-24 space-y-2.5">
     <div id="globalAnnouncementBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-rose-500/20 border border-amber-400/45 px-3.5 py-2.5 text-xs text-amber-100 flex items-center justify-between gap-2 shadow">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-base shrink-0">📢</span>
@@ -233,7 +225,7 @@
     </div>
 
     <!-- TAB 1: WORLD CLOCK & SOLAR ARC -->
-    <section id="tab-clock" class="space-y-4">
+    <section id="tab-clock" class="space-y-2.5 mt-0">
       <div class="glass gold-border rounded-2xl p-4">
         <div class="grid grid-cols-[1fr_auto] items-start gap-2.5 overflow-hidden">
           <div class="min-w-0">

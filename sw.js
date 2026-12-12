@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v1.0.4';
+const CACHE_NAME = 'panchtattva-v1.0.5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,6 @@ const PRECACHE_ASSETS = [
   './data/festivals.json',
   './manifest.json',
   './icon.svg',
-  './1797038376412.png',
   './bg-panchtattva.jpg'
 ];
 
