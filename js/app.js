@@ -979,14 +979,45 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     })();
     
     const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras'];
-    window.addEventListener('popstate', (event) => {
-      const dr = document.getElementById('ptNavDrawer');
-      if (dr && !dr.classList.contains('-translate-x-full')) {
-        closeDrawerUiSilently();
-        return;
-      }
-      if (event.state && event.state.ptTab && VALID_TABS.includes(event.state.ptTab)) {
-        window.switchTab(event.state.ptTab, false, true);
+    const ptTabStack = ['clock'];
+    let ptHandlingPop = false;
+
+    function pushPtTabHistory(tabId) {
+      if (!window.history || !window.history.pushState) return;
+      try {
+        window.history.pushState({ ptTab: tabId, ptGuard: true }, '', '#' + tabId);
+      } catch (e) {}
+    }
+
+    (function initPtBackGuard() {
+      if (!window.history || !window.history.pushState) return;
+      try {
+        window.history.replaceState({ ptTab: 'clock', ptGuard: true }, '', window.location.hash || '#clock');
+        window.history.pushState({ ptTab: 'clock', ptGuard: true }, '', window.location.hash || '#clock');
+      } catch (e) {}
+    })();
+
+    window.addEventListener('popstate', () => {
+      if (ptHandlingPop) return;
+      ptHandlingPop = true;
+      try {
+        const dr = document.getElementById('ptNavDrawer');
+        if (dr && !dr.classList.contains('-translate-x-full')) {
+          closeDrawerUiSilently();
+          pushPtTabHistory(ptTabStack[ptTabStack.length - 1] || 'clock');
+          return;
+        }
+        if (ptTabStack.length > 1) {
+          ptTabStack.pop();
+          const prevTab = ptTabStack[ptTabStack.length - 1] || 'clock';
+          window.switchTab(prevTab, false, true);
+          pushPtTabHistory(prevTab);
+        } else {
+          window.switchTab('clock', false, true);
+          pushPtTabHistory('clock');
+        }
+      } finally {
+        setTimeout(() => { ptHandlingPop = false; }, 30);
       }
     });
     window.switchTab = (tabId, skipScroll = false, fromPopState = false) => {
@@ -998,7 +1029,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!VALID_TABS.includes(tabId)) tabId = 'clock';
       try { localStorage.setItem('panchtattva_active_tab', tabId); } catch (e) {}
       if (!fromPopState) {
-        try { history.pushState({ ptTab: tabId }, '', '#' + tabId); } catch (e) {}
+        if (ptTabStack[ptTabStack.length - 1] !== tabId) {
+          ptTabStack.push(tabId);
+          if (ptTabStack.length > 30) ptTabStack.shift();
+        }
+        pushPtTabHistory(tabId);
       }
       VALID_TABS.forEach(t => {
         const el = document.getElementById('tab-' + t);
@@ -9055,7 +9090,11 @@ setAppLanguage(currentLang);
     window.openDrawerFeature = (targetId) => {
       closeDrawerUiSilently();
       if (targetId === 'mantras') {
-        try { history.pushState({ ptTab: 'mantras' }, '', '#mantras'); } catch (e) {}
+        if (ptTabStack[ptTabStack.length - 1] !== 'mantras') {
+          ptTabStack.push('mantras');
+          if (ptTabStack.length > 30) ptTabStack.shift();
+        }
+        pushPtTabHistory('mantras');
         VALID_TABS.forEach(t => {
           const el = document.getElementById('tab-' + t);
           if (el) el.classList.toggle('hidden', t !== 'mantras');
@@ -9441,7 +9480,7 @@ setAppLanguage(currentLang);
         if (hdrLbl) hdrLbl.textContent = firstName;
         if (hdrBtn) {
           hdrBtn.title = `Signed in as ${user.email || firstName}`;
-          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[96px] sm:max-w-[145px] overflow-hidden';
+          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[76px] sm:max-w-[130px] overflow-hidden';
         }
         if (dTitle) dTitle.textContent = user.displayName || firstName;
         if (dSub) dSub.textContent = user.email || 'Synced with Firebase Cloud';
@@ -9465,7 +9504,7 @@ setAppLanguage(currentLang);
         if (hdrLbl) hdrLbl.textContent = 'Sign In';
         if (hdrBtn) {
           hdrBtn.title = 'Sign in with Google';
-          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[96px] sm:max-w-[145px] overflow-hidden';
+          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[76px] sm:max-w-[130px] overflow-hidden';
         }
         if (dTitle) dTitle.textContent = 'Guest Mode (Local Only)';
         if (dSub) dSub.textContent = 'Sign in with Gmail for cloud sync & push alerts';
@@ -10361,12 +10400,19 @@ setAppLanguage(currentLang);
         const dev = getPtDeviceSummary();
         const curTab = localStorage.getItem('panchtattva_active_tab') || 'clock';
         const cleanSearch = String(searchTerm || '').trim();
+        const shortTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const actLabel = detailLabel || curTab;
         if (window.PT_AUTH_USER && window.PT_AUTH_USER.uid) {
           const u = window.PT_AUTH_USER;
-          const prev = st.users[u.uid] || { actions: 0, searches: [] };
+          const prev = st.users[u.uid] || { actions: 0, searches: [], tabHistory: [] };
           const searches = Array.isArray(prev.searches) ? prev.searches.slice(-9) : [];
           if (cleanSearch && searches[searches.length - 1] !== cleanSearch) {
             searches.push(cleanSearch);
+          }
+          const tabHistory = Array.isArray(prev.tabHistory) ? prev.tabHistory.slice(-14) : [];
+          const lastEntry = tabHistory[tabHistory.length - 1];
+          if (!lastEntry || lastEntry.action !== actLabel || lastEntry.tab !== curTab) {
+            tabHistory.push({ tab: curTab, action: actLabel, time: shortTime });
           }
           const rec = {
             uid: u.uid,
@@ -10377,7 +10423,7 @@ setAppLanguage(currentLang);
             lastSeen: nowIso,
             lastSeenTs: Date.now(),
             lastTab: curTab,
-            lastAction: detailLabel || prev.lastAction || 'Active',
+            tabHistory: tabHistory.slice(-15),
             searches,
             actions: (prev.actions || 0) + 1
           };
@@ -10389,10 +10435,15 @@ setAppLanguage(currentLang);
           }
         } else {
           const gid = getOrCreatePtGuestId();
-          const prevG = st.guests[gid] || { actions: 0, searches: [] };
+          const prevG = st.guests[gid] || { actions: 0, searches: [], tabHistory: [] };
           const searches = Array.isArray(prevG.searches) ? prevG.searches.slice(-9) : [];
           if (cleanSearch && searches[searches.length - 1] !== cleanSearch) {
             searches.push(cleanSearch);
+          }
+          const tabHistory = Array.isArray(prevG.tabHistory) ? prevG.tabHistory.slice(-14) : [];
+          const lastEntryG = tabHistory[tabHistory.length - 1];
+          if (!lastEntryG || lastEntryG.action !== actLabel || lastEntryG.tab !== curTab) {
+            tabHistory.push({ tab: curTab, action: actLabel, time: shortTime });
           }
           const grec = {
             guestId: gid,
@@ -10400,7 +10451,7 @@ setAppLanguage(currentLang);
             lastSeen: nowIso,
             lastSeenTs: Date.now(),
             lastTab: curTab,
-            lastAction: detailLabel || prevG.lastAction || 'Browsing',
+            tabHistory: tabHistory.slice(-15),
             searches,
             actions: (prevG.actions || 0) + 1
           };
@@ -10801,20 +10852,27 @@ setAppLanguage(currentLang);
         if (uBox) {
           uBox.innerHTML = `<div class="text-[10px] font-bold text-emerald-300">Signed-In Users (${usersList.length})</div>` + (
             usersList.length
-              ? usersList.map(u => `
-                <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between gap-2 text-[11px]">
-                  <div class="flex items-center gap-2 min-w-0">
-                    ${u.photoURL ? `<img src="${escapeHtml(u.photoURL)}" alt="" class="w-6 h-6 rounded-full object-cover shrink-0" />` : `<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-200 flex items-center justify-center text-[10px] font-bold shrink-0">U</span>`}
-                    <div class="min-w-0">
-                      <div class="font-bold text-white truncate">${escapeHtml(u.name || u.email || 'User')}</div>
-                      <div class="text-[10px] text-slate-400 truncate">${escapeHtml(u.email || '')} • ${escapeHtml(u.device || '')}</div>
-                      <div class="text-[10px] text-amber-200 truncate">Used: ${escapeHtml(u.lastAction || u.lastTab || '')} • ${escapeHtml(u.lastSeen || '')}</div>
-                      ${Array.isArray(u.searches) && u.searches.length ? `<div class="text-[10px] text-sky-300 truncate">🔍 Searches: ${escapeHtml(u.searches.slice(-4).join(' • '))}</div>` : ''}
+              ? usersList.map((u, idxU) => {
+                const hist = Array.isArray(u.tabHistory) ? u.tabHistory.slice(-15).reverse() : [];
+                return `
+                <div onclick="const d=document.getElementById('adminUserHist_${idxU}'); if(d) d.classList.toggle('hidden');" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer space-y-1.5 text-[11px]">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      ${u.photoURL ? `<img src="${escapeHtml(u.photoURL)}" alt="" class="w-6 h-6 rounded-full object-cover shrink-0" />` : `<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-200 flex items-center justify-center text-[10px] font-bold shrink-0">U</span>`}
+                      <div class="min-w-0">
+                        <div class="font-bold text-white truncate">${escapeHtml(u.name || u.email || 'User')} <span class="text-[9px] text-sky-300">(Last ${hist.length} tabs)</span></div>
+                        <div class="text-[10px] text-slate-400 truncate">${escapeHtml(u.email || '')} • ${escapeHtml(u.device || '')}</div>
+                        <div class="text-[10px] text-amber-200 truncate">${escapeHtml(u.lastSeen || '')}</div>
+                        ${Array.isArray(u.searches) && u.searches.length ? `<div class="text-[10px] text-sky-300 truncate">🔍 Searches: ${escapeHtml(u.searches.slice(-4).join(' • '))}</div>` : ''}
+                      </div>
                     </div>
+                    <span class="font-mono text-[10px] text-emerald-300 shrink-0">${u.actions || 1}x</span>
                   </div>
-                  <span class="font-mono text-[10px] text-emerald-300 shrink-0">${u.actions || 1}x</span>
-                </div>
-              `).join('')
+                  <div id="adminUserHist_${idxU}" class="hidden pl-2 border-l border-emerald-400/35 space-y-0.5 text-[10px] text-slate-200">
+                    ${hist.length ? hist.map(h => `<div class="flex items-center justify-between gap-2"><span class="truncate">• ${escapeHtml(h.action || h.tab || '')}</span><span class="font-mono text-slate-400 shrink-0">${escapeHtml(h.time || '')}</span></div>`).join('') : '<div class="text-slate-400">No tab history yet.</div>'}
+                  </div>
+                </div>`;
+              }).join('')
               : `<div class="text-[10px] text-slate-400">No signed-in user sessions logged yet.</div>`
           );
         }
@@ -10824,16 +10882,23 @@ setAppLanguage(currentLang);
           const totalGuestActions = guestsList.reduce((acc, g) => acc + (g.actions || 1), 0);
           gBox.innerHTML = `<div class="text-[10px] font-bold text-sky-300">Guests Used: ${guestsList.length} (${totalGuestActions} actions)</div>` + (
             guestsList.length
-              ? guestsList.map(g => `
-                <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between gap-2 text-[11px]">
-                  <div class="min-w-0">
-                    <div class="font-bold text-slate-200 truncate">👤 ${escapeHtml(g.guestId || 'Guest')} • ${escapeHtml(g.device || '')}</div>
-                    <div class="text-[10px] text-slate-400 truncate">Used: ${escapeHtml(g.lastAction || g.lastTab || '')} • ${escapeHtml(g.lastSeen || '')}</div>
-                    ${Array.isArray(g.searches) && g.searches.length ? `<div class="text-[10px] text-sky-300 truncate">🔍 Searches: ${escapeHtml(g.searches.slice(-4).join(' • '))}</div>` : ''}
+              ? guestsList.map((g, idxG) => {
+                const gHist = Array.isArray(g.tabHistory) ? g.tabHistory.slice(-15).reverse() : [];
+                return `
+                <div onclick="const d=document.getElementById('adminGuestHist_${idxG}'); if(d) d.classList.toggle('hidden');" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer space-y-1.5 text-[11px]">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-200 truncate">👤 ${escapeHtml(g.guestId || 'Guest')} • ${escapeHtml(g.device || '')} <span class="text-[9px] text-sky-300">(${gHist.length} tabs)</span></div>
+                      <div class="text-[10px] text-slate-400 truncate">${escapeHtml(g.lastSeen || '')}</div>
+                      ${Array.isArray(g.searches) && g.searches.length ? `<div class="text-[10px] text-sky-300 truncate">🔍 Searches: ${escapeHtml(g.searches.slice(-4).join(' • '))}</div>` : ''}
+                    </div>
+                    <span class="font-mono text-[10px] text-sky-300 shrink-0">${g.actions || 1}x</span>
                   </div>
-                  <span class="font-mono text-[10px] text-sky-300 shrink-0">${g.actions || 1}x</span>
-                </div>
-              `).join('')
+                  <div id="adminGuestHist_${idxG}" class="hidden pl-2 border-l border-sky-400/35 space-y-0.5 text-[10px] text-slate-200">
+                    ${gHist.length ? gHist.map(h => `<div class="flex items-center justify-between gap-2"><span class="truncate">• ${escapeHtml(h.action || h.tab || '')}</span><span class="font-mono text-slate-400 shrink-0">${escapeHtml(h.time || '')}</span></div>`).join('') : '<div class="text-slate-400">No tab history yet.</div>'}
+                  </div>
+                </div>`;
+              }).join('')
               : `<div class="text-[10px] text-slate-400">No guest sessions recorded yet.</div>`
           );
         }
@@ -11013,6 +11078,21 @@ setAppLanguage(currentLang);
       savePtSettings(s);
     };
 
+    window.setDailyNotificationsChoice = async (choice) => {
+      const wantYes = choice === 'yes';
+      try {
+        localStorage.setItem('pt_daily_notif_choice_v1', wantYes ? 'yes' : 'no');
+        localStorage.setItem('pt_signed_in_push_v1', wantYes ? '1' : '0');
+      } catch (e) {}
+      signedInPushEnabled = wantYes;
+      if (wantYes && 'Notification' in window && Notification.permission === 'default') {
+        try { await Notification.requestPermission(); } catch (e) {}
+      }
+      syncUserNodeToFirebase('pushAlertsEnabled', wantYes);
+      updatePushAlertsBadge();
+      if (typeof syncSettingsUi === 'function') syncSettingsUi();
+    };
+
     window.syncSettingsUi = () => {
       const s = getPtSettings();
       const ayEl = document.getElementById('settingsAyanamsha');
@@ -11026,6 +11106,19 @@ setAppLanguage(currentLang);
       if (b24) b24.textContent = use24HourClock ? '24h' : '12h';
       const bEld = document.getElementById('settingsElderBtn');
       if (bEld) bEld.textContent = isElderMode ? 'ON' : 'OFF';
+      const dailyChoice = localStorage.getItem('pt_daily_notif_choice_v1') || (signedInPushEnabled ? 'yes' : 'no');
+      const yesBtn = document.getElementById('dailyNotifYesBtn');
+      const noBtn = document.getElementById('dailyNotifNoBtn');
+      if (yesBtn) {
+        yesBtn.className = dailyChoice === 'yes'
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-bold'
+          : 'px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-bold text-slate-300';
+      }
+      if (noBtn) {
+        noBtn.className = dailyChoice === 'no'
+          ? 'px-2.5 py-1 rounded-lg bg-rose-500 text-white text-[11px] font-bold'
+          : 'px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-bold text-slate-300';
+      }
       const bPush = document.getElementById('settingsPushBtn');
       if (bPush) bPush.textContent = signedInPushEnabled ? 'ON' : 'OFF';
       const bRahu = document.getElementById('settingsRahuAlertBtn');
