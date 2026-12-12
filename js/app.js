@@ -701,12 +701,22 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras'];
     const ptTabHistory = ['clock'];
     let isHandlingPopState = false;
+    let isClosingDrawerViaBack = false;
 
     try {
       history.replaceState({ ptTab: 'clock' }, '', '#clock');
     } catch (e) {}
 
     window.addEventListener('popstate', (event) => {
+      if (isClosingDrawerViaBack) {
+        isClosingDrawerViaBack = false;
+        return;
+      }
+      const dr = document.getElementById('ptNavDrawer');
+      if (dr && !dr.classList.contains('-translate-x-full')) {
+        if (typeof toggleNavDrawer === 'function') toggleNavDrawer(false, true);
+        return;
+      }
       const target = (event.state && event.state.ptTab)
         || (ptTabHistory.length > 1 ? ptTabHistory[ptTabHistory.length - 2] : 'clock');
       if (ptTabHistory.length > 1) ptTabHistory.pop();
@@ -723,6 +733,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
       if (!VALID_TABS.includes(tabId)) tabId = 'clock';
       try { localStorage.setItem('panchtattva_active_tab', tabId); } catch (e) {}
+      document.body.classList.toggle('pt-cosmic-active', tabId === 'panchangam' || tabId === 'jyothishyam');
       if (!isHandlingPopState && ptTabHistory[ptTabHistory.length - 1] !== tabId) {
         ptTabHistory.push(tabId);
         try { history.pushState({ ptTab: tabId }, '', '#' + tabId); } catch (e) {}
@@ -8773,7 +8784,9 @@ setAppLanguage(currentLang);
     window.openDrawerFeature = (targetId) => {
       window.toggleNavDrawer(false);
       if (targetId === 'mantras') {
-        try { history.replaceState(null, '', '#mantras'); } catch (e) {}
+        document.body.classList.remove('pt-cosmic-active');
+        try { history.pushState({ ptTab: 'mantras' }, '', '#mantras'); } catch (e) {}
+        if (ptTabHistory[ptTabHistory.length - 1] !== 'mantras') ptTabHistory.push('mantras');
         VALID_TABS.forEach(t => {
           const el = document.getElementById('tab-' + t);
           if (el) el.classList.toggle('hidden', t !== 'mantras');
