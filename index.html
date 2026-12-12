@@ -66,15 +66,17 @@
 
   <!-- Top Native App Bar (Clean, Spacious & Uncongested) -->
   <header class="sticky top-0 z-30 glass border-b border-white/10 px-2.5 py-2 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2 min-w-0">
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
       <button id="menuDrawerBtn" type="button" onclick="toggleNavDrawer()" aria-label="Open Menu" title="Menu, Account & Tools" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-amber-400/40 text-amber-300 text-base font-bold flex items-center justify-center shrink-0">☰</button>
-      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-base shrink-0 shadow">
-        ఓం
-      </div>
-      <div class="min-w-0">
-        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight whitespace-nowrap">PanchTattva</h1>
-        <p id="appSubtitle" class="hidden sm:block text-[10px] text-slate-400 truncate">World Clock • Panchangam • Jyothishyam • Sacred Temples</p>
-      </div>
+      <button type="button" onclick="switchTab('clock')" title="Go to Home" class="flex items-center gap-1.5 sm:gap-2 min-w-0 text-left shrink-0">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-sm sm:text-base shrink-0 shadow">
+          ఓం
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-base font-bold text-white tracking-tight whitespace-nowrap">PanchTattva</h1>
+          <p id="appSubtitle" class="hidden md:block text-[10px] text-slate-400 truncate">World Clock • Panchangam • Jyothishyam • Sacred Temples</p>
+        </div>
+      </button>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <button id="headerAuthBtn" type="button" onclick="handleHeaderAuthClick()" title="Google Account" class="px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[96px] sm:max-w-[145px] overflow-hidden">
@@ -198,7 +200,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.1.1</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.1.2</span>
       </div>
     </div>
   </aside>
@@ -1204,6 +1206,7 @@
           <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 PUSH NOTIFICATION TO ALL DEVICES</span>
           <div class="flex gap-1.5">
             <input id="adminPushBroadcastInput" type="text" placeholder="Type Panchangam / Festival / Muhurtham alert for all devices..." class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            <button type="button" onclick="sendTestPushNotificationNow()" class="px-2.5 py-2 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs shrink-0">Test Self</button>
             <button type="button" onclick="sendAdminBroadcastNotification()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Send Push</button>
           </div>
           <div class="text-[10px] text-slate-400">Delivers a system notification to all signed-in devices when active or resumed.</div>
@@ -1290,10 +1293,16 @@
 
         <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
           <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 Notifications &amp; Alert Preferences</div>
+          <div class="flex items-center justify-between py-1 gap-2 flex-wrap">
+            <span>Daily Notifications</span>
+            <div class="flex items-center gap-1">
+              <button id="dailyNotifYesBtn" type="button" onclick="setDailyNotificationsChoice('yes')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-bold text-emerald-200">Yes</button>
+              <button id="dailyNotifNoBtn" type="button" onclick="setDailyNotificationsChoice('no')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-bold text-slate-300">No</button>
+            </div>
+          </div>
           <div class="flex items-center justify-between py-1 gap-2">
             <span>Daily Panchangam &amp; Birthday Alerts</span>
             <div class="flex items-center gap-1.5">
-              <button id="settingsSendNowBtn" type="button" onclick="sendTestPushNotificationNow()" class="px-2.5 py-1 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px] shrink-0">Send Now</button>
               <button id="settingsPushBtn" type="button" onclick="toggleSignedInPushAlerts(); setTimeout(syncSettingsUi, 300);" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-emerald-200">OFF</button>
             </div>
           </div>
