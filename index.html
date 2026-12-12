@@ -52,23 +52,12 @@
       margin: 0 !important;
       padding: 0 !important;
     }
-    body.pt-bg-planets {
-      background-image: linear-gradient(rgba(6, 10, 24, 0.16), rgba(6, 10, 24, 0.28)), url('./1797038376412.png') !important;
-      background-size: cover !important;
-      background-position: center !important;
-      background-attachment: fixed !important;
-    }
     #tab-panchangam,
     #tab-jyothishyam {
       background: transparent !important;
       background-image: none !important;
       border-radius: 0;
       padding: 0;
-    }
-    #tab-panchangam .glass,
-    #tab-jyothishyam .glass {
-      background-color: rgba(9, 13, 30, 0.22) !important;
-      backdrop-filter: blur(4px);
     }
   </style>
 </head>
@@ -101,7 +90,8 @@
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <button id="headerAuthBtn" type="button" onclick="handleHeaderAuthClick()" title="Google Account" class="px-2 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-[11px] text-emerald-200 font-bold leading-none shrink-0 flex items-center gap-1">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="headerAuthLabel">Sign In</span>
+        <img id="headerAuthAvatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover border border-emerald-300/60 shrink-0" />
+        <span id="headerAuthDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="headerAuthLabel">Sign In</span>
       </button>
       <select id="langSwitcher" aria-label="Select Language" onchange="setAppLanguage(this.value)" class="bg-slate-900 border border-amber-400/40 rounded-xl px-2 py-1.5 text-[11px] text-amber-300 font-bold shrink-0">
         <option value="en">EN</option>
@@ -164,9 +154,12 @@
     <div class="p-4 pt-3 space-y-4 overflow-y-auto flex-1">
       <div id="drawerAccountBox" class="p-3 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-slate-900 to-indigo-950/60 border border-emerald-400/35 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div id="drawerUserTitle" class="text-xs font-bold text-white truncate">Guest Mode (Local Only)</div>
-            <div id="drawerUserSub" class="text-[10px] text-slate-300 truncate">Sign in with Google to sync your private Kundali &amp; Events</div>
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="drawerUserAvatar" src="" alt="" class="hidden w-8 h-8 rounded-full object-cover border border-emerald-300/60 shrink-0" />
+            <div class="min-w-0">
+              <div id="drawerUserTitle" class="text-xs font-bold text-white truncate">Guest Mode (Local Only)</div>
+              <div id="drawerUserSub" class="text-[10px] text-slate-300 truncate">Sign in with Google to sync your private Kundali &amp; Events</div>
+            </div>
           </div>
           <span id="drawerSyncPill" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300 shrink-0">LOCAL</span>
         </div>
@@ -217,7 +210,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.0.9</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.1.0</span>
       </div>
     </div>
   </aside>
@@ -1203,6 +1196,21 @@
           <div id="adminTopFeaturesList" class="space-y-1.5"></div>
         </div>
 
+        <!-- Signed-In Users & Guest Activity + JSON Import -->
+        <div class="p-3 rounded-2xl bg-slate-950/65 border border-sky-400/30 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">👥 USERS &amp; GUESTS ACTIVITY</span>
+            <div class="flex items-center gap-1.5">
+              <label class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[10px] font-bold cursor-pointer">
+                📥 Import JSON
+                <input id="adminImportJsonInput" type="file" accept=".json,application/json" onchange="importAdminTelemetryJson(this.files && this.files[0])" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div id="adminSignedInUsersList" class="space-y-1.5"></div>
+          <div id="adminGuestUsersList" class="space-y-1.5 pt-1 border-t border-white/10"></div>
+        </div>
+
         <!-- Global Announcement Banner Publisher -->
         <div class="p-3 rounded-2xl bg-amber-950/25 border border-amber-400/30 space-y-2">
           <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">📢 GLOBAL APP ANNOUNCEMENT (FIREBASE)</span>
@@ -1284,9 +1292,12 @@
 
         <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
           <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 Notifications &amp; Alert Preferences</div>
-          <div class="flex items-center justify-between py-1">
+          <div class="flex items-center justify-between py-1 gap-2">
             <span>Daily Panchangam &amp; Birthday Alerts</span>
-            <button id="settingsPushBtn" type="button" onclick="toggleSignedInPushAlerts(); setTimeout(syncSettingsUi, 300);" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-emerald-200">OFF</button>
+            <div class="flex items-center gap-1.5">
+              <button id="settingsSendNowBtn" type="button" onclick="sendTestPushNotificationNow()" class="px-2.5 py-1 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px] shrink-0">Send Now</button>
+              <button id="settingsPushBtn" type="button" onclick="toggleSignedInPushAlerts(); setTimeout(syncSettingsUi, 300);" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-emerald-200">OFF</button>
+            </div>
           </div>
           <div class="flex items-center justify-between py-1">
             <span>Rahu Kalam 10-Min Warning</span>
