@@ -23,10 +23,10 @@
     },
     {
       "cat": "POEM",
-      "titleEn": "Kanakadhara Stotram & Ashtalakshmi Stotram",
-      "titleTe": "కనకధారా స్తోత్రం & అష్టలక్ష్మీ స్తోత్రం",
-      "meaningEn": "Adi Shankaracharya's Kanakadhara verses and Ashtalakshmi praise.",
-      "meaningTe": "ఆదిశంకరుల కనకధారా స్తోత్రం మరియు అష్టలక్ష్మీ వైభవ పంక్తులు.",
+      "titleEn": "Kanakadhara Stotram (Adi Shankaracharya)",
+      "titleTe": "కనకధారా స్తోత్రం (ఆది శంకరాచార్యులు)",
+      "meaningEn": "Hymn composed by Adi Shankaracharya invoking Goddess Mahalakshmi's grace.",
+      "meaningTe": "ఆదిశంకరాచార్యుల కనకధారా స్తోత్ర పంక్తులు.",
       "entries": [
         {
           "te": "అంగనం హరేః పులకభూషణమాశ్రయంతీ భృంగాంగనా ముకుళతాం బ్రజతం తమాలమ్ | అంగీకృతాఖిల విభూతిరపాంగలీలా మాంగళ్యదాస్తు మమ మంగళదేవతాయాః ||",
@@ -36,14 +36,14 @@
     },
     {
       "cat": "STORY",
-      "titleEn": "Padma Sarovaram Manifestation & Varalakshmi Vratam",
-      "titleTe": "పద్మ సరోవర ఆవిర్భావం & వరలక్ష్మీ వ్రత కథ",
-      "meaningEn": "How Sri Padmavathi emerged on a golden lotus in Tiruchanur and the grace of Shravana Friday worship.",
-      "meaningTe": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై అవతరించిన పద్మావతి అమ్మవారి కథ మరియు వరలక్ష్మీ వ్రత విశిష్టత.",
+      "titleEn": "Origin & History: Padma Sarovaram, Tiruchanur & Varalakshmi Vratam",
+      "titleTe": "మూలం & చరిత్ర: పద్మ సరోవరం, తిరుచానూరు & వరలక్ష్మీ వ్రతం",
+      "meaningEn": "Origin of Sri Padmavathi on a golden lotus in Tiruchanur and the sacred tradition of Varalakshmi Vratam.",
+      "meaningTe": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై అవతరించిన పద్మావతి అమ్మవారి చరిత్ర మరియు వరలక్ష్మీ వ్రత విశిష్టత.",
       "entries": [
         {
-          "te": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై అవతరించిన శ్రీ పద్మావతి అమ్మవారు భక్తుల కోర్కెలను తీరుస్తూ కరుణామూర్తిగా విరాజిల్లుతున్నారు.",
-          "en": "Emerging on a golden lotus in Tiruchanur's Padma Sarovaram, Sri Padmavathi Devi blesses devotees with harmony and abundance."
+          "te": "తిరుచానూరు పద్మ సరోవరంలో బంగారు కమలంపై ఆవిర్భవించిన శ్రీ పద్మావతి అమ్మవారు భక్తుల కోర్కెలను తీరుస్తూ, శ్రావణ శుక్రవార వరలక్ష్మీ వ్రతంతో కుటుంబ సౌభాగ్యాన్ని ప్రసాదిస్తారు.",
+          "en": "Emerging on a golden lotus in Tiruchanur's Padma Sarovaram, Sri Padmavathi Devi blesses devotees with harmony and grace."
         }
       ]
     },

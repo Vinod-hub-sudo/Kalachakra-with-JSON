@@ -6,18 +6,46 @@
   "items": [
     {
       "cat": "SLOKA",
-      "titleEn": "Bhutanatha Sadananda & Hariharatmaja Ashtakam",
-      "titleTe": "భూతనాథ సదానంద & హరిహరాత్మజాష్టకం (హరివరాసనం)",
-      "meaningEn": "Sacred Sabarimala invocations to Dharma Sastha, born of Hari and Hara.",
-      "meaningTe": "శబరిమల శ్రీ ధర్మశాస్తా అయ్యప్ప స్వామిని స్మరించే ధ్యాన శ్లోకం మరియు హరివరాసనం.",
+      "titleEn": "Bhutanatha Sadananda & Harivarasanam (Full 8 Verses)",
+      "titleTe": "భూతనాథ సదానంద & హరివరాసనం (సంపూర్ణ 8 శ్లోకాలు)",
+      "meaningEn": "Sacred Sabarimala invocation and the full 8-stanza Harivarasanam closing hymn to Lord Ayyappa.",
+      "meaningTe": "శబరిమల శ్రీ ధర్మశాస్తా అయ్యప్ప స్వామి ధ్యాన శ్లోకం మరియు సంపూర్ణ 8 హరివరాసన శ్లోకాలు.",
       "entries": [
         {
           "te": "భూతనాథ సదానంద సర్వభూత దయాపర | రక్ష రక్ష మహాబాహో శాస్త్రే తుభ్యం నమో నమః ||",
           "en": "Bhutanatha Sadananda Sarvabhuta Dayapara | Raksha Raksha Mahabaho Shastre Tubhyam Namo Namah ||"
         },
         {
-          "te": "హరివరాసనం విశ్వమోహనం హరిదధీశ్వరం ఆరాధ్యపాదుకమ్ | అరివిమర్దనం నిత్యనర్తనం హరిహరాత్మజం దేవమాశ్రయే ||",
-          "en": "Harivarasanam Vishvamohanam Haridadhishvaram Aradhyapadukam | Arivimardanam Nityanartanam Hariharatmajam Devamashraye ||"
+          "te": "1. హరివరాసనం విశ్వమోహనం హరిదధీశ్వరం ఆరాధ్యపాదుకమ్ |\nఅరివిమర్దనం నిత్యనర్తనం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "1. Harivarasanam Vishvamohanam Haridadhishvaram Aradhyapadukam | Arivimardanam Nityanartanam Hariharatmajam Devamashraye ||"
+        },
+        {
+          "te": "2. శరణ కీర్తన భక్త మానసం భరణ లోలుపం నర్తనాలసమ్ |\nఅరుణ భాసురం భూత నాయకం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "2. Sharana Kirtana Bhakta Manasam Bharana Lolupam Nartanalasam | Aruna Bhasuram Bhuta Nayakam Hariharatmajam Devamashraye ||"
+        },
+        {
+          "te": "3. ప్రణయ సత్యకం ప్రాణనాయకం ప్రణత కల్పకం సుప్రభాంచితమ్ |\nప్రణవ భాసురం శోభనాననం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "3. Pranaya Satyakam Prananayakam Pranata Kalpakam Suprabhanchitam | Pranava Bhasuram Shobhananam Hariharatmajam Devamashraye ||"
+        },
+        {
+          "te": "4. తురగ వాహనం సుందరాననం వరగదాయుధం వేదవర్ణితమ్ |\nగురుకృపాకరం కీర్తనప్రియం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "4. Turaga Vahanam Sundarananam Varagadayudham Vedavarnitam | Gurukripakaram Kirtanapriyam Hariharatmajam Devamashraye ||"
+        },
+        {
+          "te": "5. త్రిభువనార్చితం దేవతాత్మకం త్రినయనం ప్రభుం దివ్యదేశికమ్ |\nత్రిదశ పూజితం చింతకాంతకం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "5. Tribhuvanarchitam Devatatmakam Trinetram Prabhum Divyadeshikam | Tridasha Pujitam Chintakantakam Hariharatmajam Devamashraye ||"
+        },
+        {
+          "te": "6. భవభయాపహం భావుకావహం భువన మోహనం భూతిభూషణమ్ |\nధవళ వాహనం దివ్యవారణమ్ హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "6. Bhavabhayahapaham Bhavukavaham Bhuvana Mohanam Bhutibhushanam | Dhavala Vahanam Divyavaranam Hariharatmajam Devamashraye ||"
+        },
+        {
+          "te": "7. కళమృదుస్మితం సుందరాననం కళభ కోమలం గాత్రమోహనమ్ |\nకళభకేసరి వాజివాహనం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "7. Kalamridusmitam Sundarananam Kalabha Komalam Gatramohanam | Kalabhakesari Vajivahanam Hariharatmajam Devamashraye ||"
+        },
+        {
+          "te": "8. శ్రితజనప్రియం చింతకాంతకం శ్రుతివిభూషణం సాధుజీవనమ్ |\nశ్రుతిమనోహరం గీతలాలసం హరిహరాత్మజం దేవమాశ్రయే ||",
+          "en": "8. Shritajanapriyam Chintakantakam Shrutivibhushanam Sadhujivanam | Shrutimanoharam Gitalalasam Hariharatmajam Devamashraye ||"
         }
       ]
     },
@@ -36,9 +64,9 @@
     },
     {
       "cat": "STORY",
-      "titleEn": "Manikanta of Pandalam, Puli Paal & Sabarimala Tatvamasi",
-      "titleTe": "పందళ మణికంఠుని కథ & శబరిమల 'తత్త్వమసి' సందేశం",
-      "meaningEn": "How young Manikanta fulfilled the quest for tigress milk and established Sabarimala's 18 sacred steps.",
+      "titleEn": "Origin & History: Manikanta of Pandalam, Puli Paal & Sabarimala Tatvamasi",
+      "titleTe": "మూలం & చరిత్ర: పందళ మణికంఠుని కథ & శబరిమల 'తత్త్వమసి' సందేశం",
+      "meaningEn": "How Manikanta fulfilled the quest for tigress milk and established Sabarimala's 18 sacred steps.",
       "meaningTe": "పందళ రాజుకు లభించిన మణికంఠుడు పులిపాలు తెచ్చి, శబరిమల పదునెట్టాంబడిపై కొలువై 'తత్త్వమసి' అనే అద్వైత సత్యాన్ని బోధించిన కథ.",
       "entries": [
         {

@@ -6,39 +6,51 @@
   "items": [
     {
       "cat": "SLOKA",
-      "titleEn": "Sri Venkatesa Suprabhatam (Tirumala Dawn Slokas)",
+      "titleEn": "Sri Venkatesa Suprabhatam (Tirumala Dawn Slokas — Complete Core Verses)",
       "titleTe": "శ్రీ వేంకటేశ సుప్రభాతం (తిరుమల ప్రాతః శ్లోకాలు)",
-      "meaningEn": "Sacred dawn verses invoking Lord Srinivasa, Goddess Padmavathi, Garuda, and the celestial assembly at Tirumala.",
-      "meaningTe": "తిరుమల కొండపై శ్రీనివాసుడు, పద్మావతి అమ్మవారు, గరుత్మంతుడు మరియు దేవగణాలను మేల్కొలిపే పవిత్ర ప్రాతః శ్లోకాలు.",
+      "meaningEn": "Sacred dawn awakening verses invoking Lord Srinivasa, Goddess Padmavathi, Garuda, and the celestial assembly on Seshachalam.",
+      "meaningTe": "తిరుమల శేషాద్రిపై శ్రీనివాసుడు, పద్మావతి అమ్మవారు, గరుత్మంతుడు మరియు దేవగణాలను మేల్కొలిపే ప్రాతః సుప్రభాత శ్లోకాలు.",
       "entries": [
         {
           "te": "కౌసల్యా సుప్రజా రామా పూర్వా సంధ్యా ప్రవర్తతే | ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్ ||",
-          "en": "Kausalya Supraja Rama Purva Sandhya Pravartate | Uttishtha Narashardula Kartavyam Daivamahnikam ||"
-        },
-        {
-          "te": "ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||",
-          "en": "Uttishthotthishtha Govinda Uttishtha Garudadhvaja | Uttishtha Kamalakanta Trailokyam Mangalam Kuru ||"
+          "en": "Kausalya Supraja Rama Purva Sandhya Pravartate | Uttishtha Narashardula Kartavyam Daivamahnikam || (O Rama, noble son of Kausalya, early dawn has arrived; arise, O lion among men, and perform sacred morning duties.)"
         },
         {
           "te": "మాతా సమస్త జగతాం మధుకైటభారేః వక్షోవిహారిణి మనోహర దివ్యమూర్తే | శ్రీస్వామిని శ్రితజనప్రియ దానశీలే శ్రీవేంకటేశ దయితే తవ సుప్రభాతమ్ ||",
           "en": "Mata Samasta Jagatam Madhu-Kaitabhareh Vakshoviharini Manohara Divya-Murte | Sri-Svamini Shrita-Jana-Priya Dana-Shile Sri-Venkatesha Dayite Tava Suprabhatam ||"
         },
         {
-          "te": "సుప్రభాతం సుప్రభాతం ఇతి వాక్యం సముచ్చరన్ | శేషాద్రి శిఖరాగ్రాత్ త్వం ఉత్తిష్ఠ శ్రీపతే విభో ||",
-          "en": "Suprabhatam Suprabhatam Iti Vakyam Samuchcharan | Sheshadri Shikharagrat Tvam Uttishtha Sripate Vibho ||"
+          "te": "తవ సుప్రభాతమరవింద విలోచనే భవతు ప్రసన్నముఖచంద్ర విలోకనే | విధౌ గజానన మహేశ్వర సిద్ధకామాః బాహంతరే మధుకరాః కలగాననాదాః ||",
+          "en": "Tava Suprabhatam-Aravinda-Vilochane Bhavatu Prasanna-Mukha-Chandra-Vilokane | Vidhau Gajananah Maheshvara Siddhakamah Bahantare Madhukarah Kala-Gananadah ||"
+        },
+        {
+          "te": "ఓం శ్రీ వేంకటేశాయ నమః • ఓం నమో నారాయణాయ • ఓం నమో భగవతే వాసుదేవాయ ||",
+          "en": "Om Sri Venkateshaya Namah • Om Namo Narayanaya • Om Namo Bhagavate Vasudevaya ||"
+        },
+        {
+          "te": "ఉత్తిష్ఠోత్తిష్ఠ గోవింద ఉత్తిష్ఠ గరుడధ్వజ | ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు ||",
+          "en": "Uttishthotthishtha Govinda Uttishtha Garudadhvaja | Uttishtha Kamalakanta Trailokyam Mangalam Kuru || (Arise Govinda, O banner of Garuda, consort of Kamala, and bring auspiciousness to all three worlds.)"
         }
       ]
     },
     {
       "cat": "SLOKA",
-      "titleEn": "Sri Vishnu Sahasranamam & Shantakaram Dhyanam",
-      "titleTe": "శ్రీ విష్ణు సహస్రనామ స్తోత్రం & శాంతాకారం ధ్యానం",
-      "meaningEn": "Meditation verses on cosmic harmony, Kshirasagara abode, and the supreme protective presence of Lord Narayana.",
+      "titleEn": "Sri Vishnu Sahasranamam Dhyanam & Narayana Suktam Essence",
+      "titleTe": "శ్రీ విష్ణు సహస్రనామ ధ్యాన శ్లోకాలు & నారాయణ సూక్త సారం",
+      "meaningEn": "Meditation verses on Lord Vishnu's serene form, cosmic foundation, and victory of dharma.",
       "meaningTe": "క్షీరసాగర శయనుడైన శ్రీమహావిష్ణువు శాంతస్వరూపాన్ని, సర్వజగత్తుకు ఆధారమైన తత్వాన్ని స్మరించే ధ్యాన శ్లోకాలు.",
       "entries": [
         {
+          "te": "శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ||",
+          "en": "Shuklambharadharam Vishnum Shashivarnam Chaturbhujam | Prasanna-Vadanam Dhyayet Sarva-Vighnopashantaye ||"
+        },
+        {
           "te": "శాంతాకారం భుజగశయనం పద్మనాభం సురేశమ్ | విశ్వాధారంగగనసదృశం మేఘవర్ణం శుభాంగమ్ ||",
           "en": "Shantakaram Bhujagashayanam Padmanabham Suresham | Vishvadharam Gagana-Sadrisham Megha-Varnam Shubhangam ||"
+        },
+        {
+          "te": "లక్ష్మీకాంతం కమలనయనం యోగిహృద్ధ్యానగమ్యమ్ | వందే విష్ణుం భవభయహరం సర్వలోకైకనాథమ్ ||",
+          "en": "Lakshmikantam Kamalanayanam Yogi-Hrid-Dhyana-Gamyam | Vande Vishnum Bhava-Bhaya-Haram Sarva-Lokaika-Natham ||"
         },
         {
           "te": "యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః | తత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ||",
@@ -48,57 +60,69 @@
     },
     {
       "cat": "POEM",
-      "titleEn": "Annamacharya Keertanalu — Brahma Kadigina Padamu & Podagantimayya",
-      "titleTe": "అన్నమాచార్య కీర్తనలు — బ్రహ్మ కడిగిన పాదము & పొడగంటిమయ్యా",
-      "meaningEn": "Telugu sankirtanas of Tallapaka Annamacharya celebrating the sacred feet of Narayana and the vision of Lord Venkateswara.",
-      "meaningTe": "శ్రీమహావిష్ణువు దివ్య పాదమహిమను, తిరుమల శ్రీనివాసుని దర్శన మాధుర్యాన్ని వర్ణించే అన్నమయ్య సంకీర్తనలు.",
+      "titleEn": "Annamacharya Keertanalu — Brahma Kadigina Padamu, Podagantimayya & Jo Achyutananda",
+      "titleTe": "అన్నమాచార్య కీర్తనలు — బ్రహ్మ కడిగిన పాదము, పొడగంటిమయ్యా & జో అచ్యుతానంద",
+      "meaningEn": "Full-stanza Telugu sankirtanas of Tallapaka Annamacharya celebrating Narayana's feet, Tirumala darshan, and child Krishna.",
+      "meaningTe": "శ్రీమహావిష్ణువు దివ్య పాదమహిమను, తిరుమల శ్రీనివాసుని దర్శనాన్ని, బాలకృష్ణుని లీలను కొనియాడే అన్నమయ్య కీర్తనలు.",
       "entries": [
         {
-          "te": "బ్రహ్మ కడిగిన పాదము బ్రహ్మము తానె నీ పాదము || చెలగి వసుధ గొలిచిన నీ పాదము బలి తల మోపిన పాదము ||",
-          "en": "Brahma kadigina padamu brahmamu taane nee padamu — Your sacred foot washed by Brahma is Brahman itself."
+          "te": "బ్రహ్మ కడిగిన పాదము బ్రహ్మము తానె నీ పాదము ||\nచెలగి వసుధ గొలిచిన నీ పాదము బలి తల మోపిన పాదము |\nతలకగ గగనము తన్నిన పాదము బలరిపు గాచిన పాదము ||",
+          "en": "Brahma kadigina padamu brahmamu taane nee padamu — Your sacred foot washed by Brahma is Brahman itself; it measured the earth, rested atop Bali, touched the heavens, and protected Indra."
         },
         {
-          "te": "పొడగంటిమయ్యా మిమ్ము పురుషోత్తమా | కడు నిండు వేడుకతోడ కడలేని మహిమతో ||",
-          "en": "Podagantimayya mimmu Purushottama — We behold You, O Supreme Purushottama, in full joy and boundless grace."
+          "te": "పొడగంటిమయ్యా మిమ్ము పురుషోత్తమా | కడు నిండు వేడుకతోడ కడలేని మహిమతో ||\nకమలాక్షు నీదు పాదకమలములే గొలువ | అమరకోటులు గూడి అపుడు వేడుకతో ||",
+          "en": "Podagantimayya mimmu Purushottama — We behold You, O Supreme Purushottama, in full joy and boundless glory as crores of celestials adore Your lotus feet."
+        },
+        {
+          "te": "జో అచ్యుతానంద జోజో ముకుంద | రావె పరమానంద రామ గోవింద ||\nఅంగనల చెంతను ఆడుచునుండు | సంగతిగ మా యింట చక్కగనుండు ||",
+          "en": "Jo Achyutananda Jojo Mukunda | Rave Paramananda Rama Govinda — Gentle lullaby to Achyuta, Mukunda, Rama, and Govinda."
         }
       ]
     },
     {
       "cat": "STORY",
-      "titleEn": "Venkatachala Mahatmyam & Srinivasa-Padmavathi Kalyanam",
-      "titleTe": "వేంకటాచల మహాత్మ్యం & శ్రీనివాస-పద్మావతి కల్యాణం",
-      "meaningEn": "How Vaikuntha's glory manifested on the seven hills of Seshachalam and how Srinivasa wed Padmavathi to bless devotees in Kali Yuga.",
-      "meaningTe": "వైకుంఠంలోని శ్వేతవరాహ కల్ప విశేషాలు శేషాచలంలో ఎలా ఆవిర్భవించాయో, శ్రీనివాసుడు పద్మావతిని పరిణయమాడి కలియుగ భక్తులను ఎలా అనుగ్రహిస్తున్నాడో తెలిపే కథ.",
+      "titleEn": "Origin & History: Venkatachala Mahatmyam, Seshachalam & Srinivasa Kalyanam",
+      "titleTe": "మూలం & చరిత్ర: వేంకటాచల మహాత్మ్యం, శేషాచలం & శ్రీనివాస కల్యాణం",
+      "meaningEn": "Origin and Purana history of Tirumala Venkatachalam, Adisesha's penance, Lord Adi Varaha's grove, and Srinivasa-Padmavathi marriage.",
+      "meaningTe": "ఆదిశేషుని తపస్సు, ఆదివరాహ క్షేత్ర చరిత్ర, శేషాచలంపై శ్రీనివాసుని ఆవిర్భావం, పద్మావతీ కల్యాణం మరియు కుబేర రుణ మహత్యం.",
       "entries": [
         {
-          "te": "భవిష్యోత్తర పురాణంలోని వేంకటాచల మహాత్మ్యం ప్రకారం కలియుగ భక్తులను ఉద్ధరించడానికి శ్రీనివాసుడు శేషాద్రిపై వెలసి, ఆకాశరాజు కుమార్తె పద్మావతిని వివాహమాడి, కుబేరుని వద్ద అప్పు తీసుకుని భక్తులకు వరాలు ప్రసాదిస్తున్నారు.",
-          "en": "According to Venkatachala Mahatmyam, Lord Srinivasa manifested on Seshachalam, wed Padmavathi, and took a loan from Kubera to bless devotees across Kali Yuga."
+          "te": "పురాణాల ప్రకారం వాయుదేవునికి, ఆదిశేషునికి మధ్య జరిగిన బలపరీక్షలో శేషాద్రి పర్వత భాగం వైకుంఠంలోని క్రీడాద్రిగా నిలిచింది. ఆదివరాహ స్వామి అనుమతితో శ్రీనివాసుడు ఇక్కడ వేంచేసి భక్తులకు వరాలిస్తున్నారు.",
+          "en": "In Purana tradition, Seshachalam represents the sacred abode where Adisesha served as hill and Lord Adi Varaha granted Sri Srinivasa his shrine on the seven hills."
+        },
+        {
+          "te": "నారాయణవనంలో ఆకాశరాజు కుమార్తె పద్మావతీ దేవిని పరిణయమాడిన అనంతరం శ్రీనివాసుడు సప్తగిరులపై అర్చామూర్తిగా నిలిచారు; భక్తులు సమర్పించే కానుకలు ఆ దివ్య కల్యాణ సంప్రదాయానికి కొనసాగింపు.",
+          "en": "After wedding Padmavathi Devi in Narayanavanam, Lord Srinivasa established his eternal presence on Tirumala hills to bless devotees in Kali Yuga."
         }
       ]
     },
     {
       "cat": "HUMMING",
-      "titleEn": "Om Namo Venkatesaya & Govinda Nama Japa",
-      "titleTe": "ఓం నమో వేంకటేశాయ & గోవింద నామ జపం",
+      "titleEn": "Om Namo Venkatesaya & Govinda Nama Sankirtan",
+      "titleTe": "ఓం నమో వేంకటేశాయ & గోవింద నామ సంకీర్తన",
       "meaningEn": "Rhythmic Ashtakshari and Govinda name chanting suited for calm mental focus.",
       "meaningTe": "ప్రశాంతమైన ధ్యానం, మనోనిగ్రహం కోసం జపించే ఓం నమో వేంకటేశాయ మరియు గోవింద నామ జపం.",
       "entries": [
         {
-          "te": "ఓం నమో వేంకటేశాయ • ఓం నమో నారాయణాయ • గోవిందా హరి గోవిందా ||",
-          "en": "Om Namo Venkatesaya • Om Namo Narayanaya • Govinda Hari Govinda ||"
+          "te": "ఓం నమో వేంకటేశాయ • ఓం నమో నారాయణాయ • ఓం నమో భగవతే వాసుదేవాయ ||",
+          "en": "Om Namo Venkateshaya • Om Namo Narayanaya • Om Namo Bhagavate Vasudevaya ||"
+        },
+        {
+          "te": "గోవిందా హరి గోవిందా • గోకులానంద గోవిందా • ఆనంద నిలయ గోవిందా ||",
+          "en": "Govinda Hari Govinda • Gokulananda Govinda • Ananda Nilaya Govinda ||"
         }
       ]
     },
     {
       "cat": "HARATHI",
-      "titleEn": "Sri Venkateswara Mangala Harathi",
+      "titleEn": "Sri Venkateswara Mangala Harathi (Full Verse)",
       "titleTe": "శ్రీ వేంకటేశ్వర మంగళ హారతి",
-      "meaningEn": "Auspicious lamp-offering hymn sung at the conclusion of puja.",
-      "meaningTe": "పూజ, సేవ ముగింపులో ఆలపించే మంగళ హారతి.",
+      "meaningEn": "Auspicious lamp-offering hymn sung at the conclusion of puja and sevas.",
+      "meaningTe": "పూజ, సేవ ముగింపులో ఆలపించే సంపూర్ణ మంగళ హారతి.",
       "entries": [
         {
-          "te": "జయ మంగళం నిత్య శుభ మంగళం — శ్రీ వేంకటేశునకు శుభ మంగళం ||",
-          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings forever to Lord Venkateswara ||"
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — శ్రీ వేంకటేశునకు శుభ మంగళం ||\nశేషాచల నిలయునకు, శ్రితజన పోషకునకు, పద్మావతీ రమణునకు మంగళం ||\nనీరాజనం సమర్పయామి — శ్రీ వేంకటేశ్వర స్వామినే నమః ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings forever to Lord Venkateswara, dweller of Seshachalam, protector of devotees, and consort of Padmavathi ||"
         }
       ]
     }

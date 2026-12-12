@@ -1,75 +1,107 @@
 {
   "id": "navagrahas",
-  "nameEn": "Surya & Navagrahas",
-  "nameTe": "శ్రీ సూర్య & నవగ్రహ దేవతలు",
-  "emoji": "☀️",
+  "nameEn": "All 9 Navagrahas (Surya to Ketu)",
+  "nameTe": "నవగ్రహాలు (సూర్యుడు నుండి కేతువు వరకు)",
+  "emoji": "🪐",
   "items": [
     {
       "cat": "SLOKA",
-      "titleEn": "Aditya Hridayam & Navagraha Peedahara Stotram",
-      "titleTe": "ఆదిత్య హృదయం & నవగ్రహ పీడాహర స్తోత్రం",
-      "meaningEn": "Vedic and Puranic invocations to Surya (Arasavalli) and all nine planetary deities for balance and vitality.",
-      "meaningTe": "అరసవల్లి సూర్యనారాయణ స్వామిని మరియు నవగ్రహ దేవతలను శాంతింపజేసే స్తోత్ర శ్లోకాలు.",
+      "titleEn": "Complete 9 Navagraha Mantras & Dhyana Slokas (1. Surya, 2. Chandra, 3. Mangala, 4. Budha, 5. Brihaspati/Guru, 6. Shukra, 7. Shani, 8. Rahu, 9. Ketu)",
+      "titleTe": "సంపూర్ణ 9 నవగ్రహ మంత్రాలు & ధ్యాన శ్లోకాలు (సూర్య, చంద్ర, కుజ, బుధ, గురు, శుక్ర, శని, రాహు, కేతు)",
+      "meaningEn": "All nine planetary mantras and traditional invocations—not just Surya—with Telugu and English text.",
+      "meaningTe": "సూర్యుడితో పాటు చంద్ర, కుజ (అంగారక), బుధ, గురు (బృహస్పతి), శుక్ర, శని, రాహు, కేతువుల సంపూర్ణ మంత్రాలు.",
       "entries": [
         {
-          "te": "ఆదిత్య హృదయం పుణ్యం సర్వశత్రు వినాశనమ్ | జయావహం జపేన్నిత్యం అక్షయ్యం పరమం శివమ్ ||",
-          "en": "Aditya Hridayam Punyam Sarva-Shatru Vinashanam | Jayavaham Japen-Nityam Akshayyam Paramam Shivam ||"
+          "te": "సమష్టి నవగ్రహ మంత్రం: ఆదిత్యాయ చ సోమాయ మంగళాయ బుధాయ చ | గురు శుక్ర శనిభ్యశ్చ రాహవే కేతవే నమః ||",
+          "en": "Combined Navagraha Mantra: Adityaya Cha Somaya Mangalaya Budhaya Cha | Guru Shukra Shanibhyashcha Rahave Ketave Namah ||"
         },
         {
-          "te": "ఆదిత్యాయ చ సోమాయ మంగళాయ బుధాయ చ | గురు శుక్ర శనిభ్యశ్చ రాహవే కేతవే నమః ||",
-          "en": "Adityaya Cha Somaya Mangalaya Budhaya Cha | Guru Shukra Shanibhyashcha Rahave Ketave Namah ||"
+          "te": "1. సూర్యుడు (Surya — Sunday): ఓం హ్రాం హ్రీం హ్రౌం సః సూర్యాయ నమః | జపాకుసుమ సంకాశం కాశ్యపేయం మహాద్యుతిమ్ | తమోఽరిం సర్వపాపఘ్నం ప్రణతోస్మి దివాకరమ్ ||",
+          "en": "1. Surya (Sunday): Om Hram Hrim Hraum Sah Suryaya Namah | Japakusuma Sankasham Kashyapeyam Mahadyutim | Tamorim Sarva-Papaghnam Pranatosmi Divakaram ||"
+        },
+        {
+          "te": "2. చంద్రుడు (Chandra / Soma — Monday): ఓం శ్రాం శ్రీం శ్రౌం సః చంద్రాయ నమః | దధిశంఖ తుషారాభం క్షీరోదార్ణవ సంభవమ్ | నమామి శశినం సోమం శంభోర్ముకుట భూషణమ్ ||",
+          "en": "2. Chandra / Soma (Monday): Om Shram Shrim Shraum Sah Chandraya Namah | Dadhi-Shankha Tusharabham Kshirodarnava Sambhavam | Namami Shashinam Somam Shambhor-Mukuta Bhushanam ||"
+        },
+        {
+          "te": "3. కుజుడు / అంగారకుడు (Mangala — Tuesday): ఓం క్ర్రాం క్రీం క్రౌం సః భౌమాయ నమః | ధరణీ గర్భ సంభూతం విద్యుత్కాంతి సమప్రభమ్ | కుమారం శక్తిహస్తం తం మంగళం ప్రణమామ్యహమ్ ||",
+          "en": "3. Mangala / Kuja (Tuesday): Om Kram Krim Kraum Sah Bhaumaya Namah | Dharani Garbha Sambhutam Vidyut-Kanti Samaprabham | Kumaram Shakti-Hastam Tam Mangalam Pranamamyaham ||"
+        },
+        {
+          "te": "4. బుధుడు (Budha — Wednesday): ఓం బ్రాం బ్రీం బ్రౌం సః బుధాయ నమః | ప్రియంగు కలికాశ్యామం రూపేణా ప్రతిమం బుధమ్ | సౌమ్యం సౌమ్యగుణోపేతం తం బుధం ప్రణమామ్యహమ్ ||",
+          "en": "4. Budha (Wednesday): Om Bram Brim Braum Sah Budhaya Namah | Priyangu Kalika-Shyamam Rupena Apratimam Budham | Saumyam Saumya-Gunopetam Tam Budham Pranamamyaham ||"
+        },
+        {
+          "te": "5. గురువు / బృహస్పతి (Brihaspati — Thursday): ఓం గ్రాం గ్రీం గ్రౌం సః గురవే నమః | దేవానాం చ ఋషీణాం చ గురుం కాంచన సన్నిభమ్ | బుద్ధిభూతం త్రిలోకేశం తం నమామి బృహస్పతిమ్ ||",
+          "en": "5. Brihaspati / Guru (Thursday): Om Gram Grim Graum Sah Gurave Namah | Devanam Cha Rishinam Cha Gurum Kanchana Sannibham | Buddhi-Bhutam Trilokesham Tam Namami Brihaspatim ||"
+        },
+        {
+          "te": "6. శుక్రుడు (Shukra — Friday): ఓం ద్రాం ద్రీం ద్రౌం సః శుక్రాయ నమః | హిమకుంద మృణాలాభం దైత్యానం పరమం గురుమ్ | సర్వశాస్త్ర ప్రవక్తారం భార్గవం ప్రణమామ్యహమ్ ||",
+          "en": "6. Shukra (Friday): Om Dram Drim Draum Sah Shukraya Namah | Hima-Kunda Mrinalabham Daityanam Paramam Gurum | Sarva-Shastra Pravaktaram Bhargavam Pranamamyaham ||"
+        },
+        {
+          "te": "7. శని (Shani — Saturday): ఓం ప్రాం ప్రీం ప్రౌం సః శనైశ్చరాయ నమః | నీలాంజన సమాభాసం రవిపుత్రం యమాగ్రజమ్ | ఛాయామార్తాండ సంభూతం తం నమామి శనైశ్చరమ్ ||",
+          "en": "7. Shani (Saturday): Om Pram Prim Praum Sah Shanaishcharaya Namah | Nilanjana Samabhasam Ravi-Putram Yamagrajam | Chhaya-Martanda Sambhutam Tam Namami Shanaishcharam ||"
+        },
+        {
+          "te": "8. రాహువు (Rahu): ఓం భ్రాం భ్రీం భ్రౌం సః రాహవే నమః | అర్ధకాయం మహావీర్యం చంద్రాదిత్య విమర్దనమ్ | సింహికా గర్భ సంభూతం తం రాహుం ప్రణమామ్యహమ్ ||",
+          "en": "8. Rahu: Om Bhram Bhrim Bhraum Sah Rahave Namah | Ardha-Kayam Maha-Viryam Chandraditya Vimardanam | Simhika Garbha Sambhutam Tam Rahum Pranamamyaham ||"
+        },
+        {
+          "te": "9. కేతువు (Ketu): ఓం స్రాం స్రీం స్రౌం సః కేతవే నమః | పలాశ పుష్ప సంకాశం తారకా గ్రహ మస్తకమ్ | రౌద్రం రౌద్రాత్మకం ఘోరం తం కేతుం ప్రణమామ్యహమ్ ||",
+          "en": "9. Ketu: Om Sram Srim Sraum Sah Ketave Namah | Palasha Pushpa Sankasham Taraka Graha Mastakam | Raudram Raudratmakam Ghoram Tam Ketum Pranamamyaham ||"
         }
       ]
     },
     {
       "cat": "POEM",
-      "titleEn": "Surya Namaskara Twelve Names",
-      "titleTe": "సూర్య నమస్కార ద్వాదశ నామాలు",
-      "meaningEn": "The twelve sacred solar names chanted at sunrise.",
-      "meaningTe": "ఉదయ సూర్య నమస్కార వేళ జపించే 12 సూర్య నామాలు.",
+      "titleEn": "Navagraha Prarthana & Vara-Dana Verses",
+      "titleTe": "నవగ్రహ ప్రార్థన & అనుగ్రహ స్తోత్ర పంక్తులు",
+      "meaningEn": "Devotional verses praying for harmony, health, wisdom, and peace across all nine grahas.",
+      "meaningTe": "నవగ్రహాల అనుగ్రహంతో ఆరోగ్యం, వివేకం, శాంతి సిద్ధించాలని కోరే స్తోత్ర పంక్తులు.",
       "entries": [
         {
-          "te": "ఓం మిత్రాయ నమః • రవయే నమః • సూర్యాయ నమః • భాస్కరాయ నమః • అర్కాయ నమః • భాస్కరాయ నమో నమః ||",
-          "en": "Om Mitraya Namah • Ravaye Namah • Suryaya Namah • Bhanave Namah • Khagaya Namah • Pushne Namah ||"
+          "te": "ఆరోగ్యం భాస్కరాదిచ్ఛేత్ ధనమిచ్ఛేత్ హుతాశనాత్ | జ్ఞానం మహేశ్వరాదిచ్ఛేత్ మోక్షమిచ్ఛేత్ జనార్దనాత్ ||",
+          "en": "Health from Surya, prosperity from Agni, wisdom from Rudra, and liberation from Narayana."
         }
       ]
     },
     {
       "cat": "STORY",
-      "titleEn": "Ratha Saptami, Arasavalli Surya & Navagraha Harmony",
-      "titleTe": "రథసప్తమి, అరసవల్లి సూర్య క్షేత్రం & నవగ్రహ అనుగ్రహం",
-      "meaningEn": "How Sage Kashyapa consecrated Arasavalli Suryanarayana Swamy and how planetary alignment guides human dharma.",
-      "meaningTe": "కశ్యప మహర్షి ప్రతిష్ఠించిన అరసవల్లి సూర్యనారాయణ స్వామి క్షేత్ర విశేషం మరియు నవగ్రహ ఆరాధన ప్రాధాన్యత.",
+      "titleEn": "Origin & History of the 9 Navagrahas & Sacred Kshetras",
+      "titleTe": "నవగ్రహాల మూలం, పురాణ చరిత్ర & పుణ్యక్షేత్రాలు",
+      "meaningEn": "Mythological origins and significance of Surya, Chandra, Mangala, Budha, Brihaspati, Shukra, Shani, Rahu, and Ketu.",
+      "meaningTe": "సూర్య, చంద్ర, కుజ, బుధ, గురు, శుక్ర, శని, రాహు, కేతువుల ఆవిర్భావ కథలు మరియు వాటి ఆరాధనా ప్రాధాన్యత.",
       "entries": [
         {
-          "te": "ప్రత్యక్ష దైవమైన సూర్యభగవానుడు ఏడు గుర్రాల రథంపై ఉత్తరాయణ పథంలో పయనించే రథసప్తమి నాడు సూర్యారాధన చేయడం వల్ల ఆయురారోగ్యాలు కలుగుతాయి.",
-          "en": "Worshipping Surya on Ratha Saptami and honoring the Navagrahas brings vitality, clarity, and balance."
+          "te": "సూర్యుడు (అదితి-కశ్యపుల పుత్రుడు, అరసవల్లి), చంద్రుడు (క్షీరసాగర, సోమ), కుజుడు (భూదేవి పుత్రుడు), బుధుడు (చంద్ర-తారా పుత్రుడు), గురువు (అంగీరస పుత్రుడు, దేవగురువు), శుక్రుడు (భృగు పుత్రుడు, అసురగురువు), శని (సూర్య-ఛాయా పుత్రుడు, న్యాయదేవత), రాహు-కేతువులు (స్వర్భాను/సింహికా పుత్రులు, జ్ఞాన-వైరాగ్య సూచికలు).",
+          "en": "Each of the nine Navagrahas has a distinct Puranic lineage and symbolic role—from Surya (vitality), Chandra (mind), Mangala (courage), Budha (intellect), Brihaspati (wisdom), Shukra (arts/harmony), and Shani (discipline/justice) to Rahu and Ketu (moksha/discernment)."
         }
       ]
     },
     {
       "cat": "HUMMING",
-      "titleEn": "Om Hreem Suryaya & Navagraha Shanti Japa",
-      "titleTe": "ఓం హ్రీం సూర్యాయ & నవగ్రహ శాంతి జపం",
-      "meaningEn": "Morning solar and Navagraha peace chant.",
-      "meaningTe": "ఉదయ సూర్య మరియు నవగ్రహ శాంతి మంత్రం.",
+      "titleEn": "Navagraha Shanti & Graha Dosha Nivaran Chant",
+      "titleTe": "నవగ్రహ శాంతి మంత్ర జపం",
+      "meaningEn": "Peaceful chant invoking harmony across all nine planets.",
+      "meaningTe": "నవగ్రహాల శాంతి, అనుకూలత కోసం జపించే మంత్రం.",
       "entries": [
         {
-          "te": "ఓం ఘృణిః సూర్య ఆదిత్యః • ఓం నవగ్రహ దేవతాభ్యో నమః ||",
-          "en": "Om Ghrinih Surya Adityah • Om Navagraha Devatabhyo Namah ||"
+          "te": "ఓం నవగ్రహ దేవతాభ్యో నమః • సర్వగ్రహ శాంతిర్భవతు ||",
+          "en": "Om Navagraha Devatabhyo Namah • Sarvagraha Shantir-Bhavatu ||"
         }
       ]
     },
     {
       "cat": "HARATHI",
-      "titleEn": "Suryanarayana & Navagraha Mangala Harathi",
-      "titleTe": "సూర్యనారాయణ & నవగ్రహ మంగళ హారతి",
-      "meaningEn": "Auspicious mangala harathi to Surya and the Navagrahas.",
-      "meaningTe": "శ్రీ సూర్యనారాయణ స్వామికి, నవగ్రహాలకు మంగళ హారతి.",
+      "titleEn": "Navagraha Devata Mangala Harathi",
+      "titleTe": "నవగ్రహ దేవతల మంగళ హారతి",
+      "meaningEn": "Auspicious mangala harathi offered to all nine Navagrahas.",
+      "meaningTe": "నవగ్రహ దేవతలకు సమర్పించే మంగళ హారతి.",
       "entries": [
         {
-          "te": "జయ మంగళం నిత్య శుభ మంగళం — అరసవల్లి సూర్యనారాయణునకు మంగళం ||",
-          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Suryanarayana Swamy ||"
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — సూర్యాది నవగ్రహ దేవతలకు శుభ మంగళం ||",
+          "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to all nine Navagrahas starting with Surya ||"
         }
       ]
     }

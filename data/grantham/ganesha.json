@@ -8,8 +8,8 @@
       "cat": "SLOKA",
       "titleEn": "Vakratunda Mahakaya & Sankata Nashana Ganesha Stotram",
       "titleTe": "వక్రతుండ మహాకాయ & సంకట నాశన గణేశ స్తోత్రం",
-      "meaningEn": "Obstacle-removing invocations to Kanipakam Varasiddhi Vinayaka and Ashtavinayaka.",
-      "meaningTe": "కాణిపాకం వరసిద్ధి వినాయకుని, అష్టవినాయకులను స్మరిస్తూ విఘ్న నివారణ కోసం పఠించే శ్లోకాలు.",
+      "meaningEn": "Obstacle-removing invocations to Lord Ganesha and Kanipakam Varasiddhi Vinayaka.",
+      "meaningTe": "విఘ్న నివారణ కోసం పఠించే గణపతి శ్లోకాలు మరియు సంకట నాశన గణేశ స్తోత్రం.",
       "entries": [
         {
           "te": "వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||",
@@ -25,24 +25,28 @@
       "cat": "POEM",
       "titleEn": "Ganesha Pancharatnam (Mudakaratta Modakam)",
       "titleTe": "గణేశ పంచరత్నం (ముదాకరాత్త మోదకం)",
-      "meaningEn": "Adi Shankaracharya's joyful five-verse hymn to Lord Ganesha.",
+      "meaningEn": "Adi Shankaracharya's joyful hymn to Lord Ganesha.",
       "meaningTe": "ఆదిశంకరులు రచించిన శ్రీ గణేశ పంచరత్న స్తోత్ర పంక్తులు.",
       "entries": [
         {
           "te": "ముదాకరాత్త మోదకం సదా విముక్తి సాధకమ్ | కలాధరావతంసకం విలాసిలోక రక్షకమ్ ||",
           "en": "Mudakaratta Modakam Sada Vimukti Sadhakam | Kaladharavatamsakam Vilasiloka Rakshakam ||"
+        },
+        {
+          "te": "అనాదితాపహారకం అచింత్యరూపమద్వయమ్ | భక్తి ప్రియం గణేశ్వరం వినాయకం నమామ్యహమ్ ||",
+          "en": "Anaditapa-Harakam Achintya-Rupam-Advayam | Bhakti Priyam Ganeshvaram Vinayakam Namamyaham ||"
         }
       ]
     },
     {
       "cat": "STORY",
-      "titleEn": "Prathama Pujya Boon & Kanipakam Swayambhu Vinayaka",
-      "titleTe": "ప్రథమ పూజ్య వరం & కాణిపాకం స్వయంభువు వినాయకుడు",
-      "meaningEn": "How Lord Ganesha earned first worship in all rituals and the legend of Kanipakam Varasiddhi Vinayaka.",
-      "meaningTe": "సమస్త శుభకార్యాలలో తొలి పూజ అందుకునే వరం పొందిన కథ మరియు చిత్తూరు జిల్లా కాణిపాకం స్వయంభువు వినాయకుని విశేషం.",
+      "titleEn": "Origin & History: Prathama Pujya Boon & Kanipakam Vinayaka",
+      "titleTe": "మూలం & చరిత్ర: ప్రథమ పూజ్య వరం & కాణిపాకం స్వయంభువు వినాయకుడు",
+      "meaningEn": "How Lord Ganesha earned first worship in rituals and the sacred history of Kanipakam Varasiddhi Vinayaka.",
+      "meaningTe": "సమస్త శుభకార్యాలలో తొలి పూజ అందుకునే వినాయకుని కథ మరియు కాణిపాకం స్వయంభువు వినాయక క్షేత్ర చరిత్ర.",
       "entries": [
         {
-          "te": "తల్లిదండ్రులైన శివపార్వతులనే సమస్త విశ్వంగా భావించి ప్రదక్షిణ చేసిన వినాయకుడు గణాధిపత్యం, ప్రథమ పూజ్య వరం పొందారు; కాణిపాకంలో బావిలో స్వయంభువుగా వెలసి భక్తుల సత్యప్రమాణాలకు సాక్షిగా నిలుస్తున్నారు.",
+          "te": "తల్లిదండ్రులైన శివపార్వతులనే సమస్త విశ్వంగా భావించి ప్రదక్షిణ చేసిన వినాయకుడు ప్రథమ పూజ్య వరం పొందారు; కాణిపాకంలో బావిలో స్వయంభువుగా వెలసి భక్తుల సత్యప్రమాణాలకు సాక్షిగా నిలుస్తున్నారు.",
           "en": "Honoring Shiva and Parvati as the universe, Ganesha earned first worship in all rites and manifests as Swayambhu Varasiddhi Vinayaka at Kanipakam."
         }
       ]

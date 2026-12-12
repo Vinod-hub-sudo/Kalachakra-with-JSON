@@ -6,9 +6,9 @@
   "items": [
     {
       "cat": "SLOKA",
-      "titleEn": "Sri Rama Raksha Stotram & Nama Ramayanam",
-      "titleTe": "శ్రీ రామ రక్షా స్తోత్రం & నామ రామాయణం",
-      "meaningEn": "Protective verses invoking Sri Kodanda Rama, Sita Devi, and Lakshmana.",
+      "titleEn": "Sri Rama Raksha Stotram & Nama Ramayanam Core Slokas",
+      "titleTe": "శ్రీ రామ రక్షా స్తోత్రం & నామ రామాయణ శ్లోకాలు",
+      "meaningEn": "Protective verses invoking Sri Kodanda Rama, Sita Devi, Lakshmana, and Hanuman.",
       "meaningTe": "శ్రీరామ రక్షా కవచ శ్లోకాలు మరియు నామ రామాయణ పంక్తులు.",
       "entries": [
         {
@@ -18,6 +18,10 @@
         {
           "te": "అపదామపహర్తారం దాతారం సర్వసంపదామ్ | లోకాభిరామం శ్రీరామం భూయో భూయో నమామ్యహమ్ ||",
           "en": "Apadam-Apahartaram Dataram Sarva-Sampadam | Lokabhiramam Sri-Ramam Bhuyo Bhuyo Namamyaham ||"
+        },
+        {
+          "te": "రామాయ రామభద్రాయ రామచంద్రాయ వేధసే | రఘునాథాయ నాథాయ సీతాయాః పతయే నమః ||",
+          "en": "Ramaya Ramabhadraya Ramachandraya Vedhase | Raghunathaya Nathaya Sitayah Pataye Namah ||"
         }
       ]
     },
@@ -29,7 +33,7 @@
       "meaningTe": "భక్త రామదాసు, త్యాగయ్య స్వామి వారి ప్రసిద్ధ రామభక్తి కీర్తనలు.",
       "entries": [
         {
-          "te": "ఇక్ష్వాకు కుల తిలకా ఇకనైన పలుకరాదా | ఎక్కడి కరుణ నీకు ఎందులకు దాచితివో ||",
+          "te": "ఇక్ష్వాకు కుల తిలకా ఇకనైన పలుకరాదా | ఎక్కడి కరుణ నీకు ఎందులకు దాచితివో ||\nభక్తవత్సల బిరుదు పంచినట్టి నీకు | ఇత్తడి పడకైన ఇయ్యలేదా ||",
           "en": "Ikshvaku Kula Tilaka Ikanaina Palukarada — O jewel of the Ikshvaku dynasty, will You not answer now?"
         },
         {
@@ -40,14 +44,18 @@
     },
     {
       "cat": "STORY",
-      "titleEn": "Ramayana Dharma & Bhadrachalam Sita Rama Kalyanam",
-      "titleTe": "రామాయణ ధర్మ సారం & భద్రాద్రి సీతారామ కల్యాణం",
-      "meaningEn": "The ideals of truth, duty, and devotion exemplified in Srimad Ramayana and celebrated at Bhadrachalam.",
-      "meaningTe": "సత్యనిష్ఠ, పితృవాక్య పరిపాలన, ధర్మరక్షణకు ప్రతీక అయిన శ్రీరామాయణం మరియు భద్రాచల క్షేత్ర విశేషం.",
+      "titleEn": "Origin & History: Ikshvaku Lineage, Dharma & Bhadrachalam",
+      "titleTe": "మూలం & చరిత్ర: ఇక్ష్వాకు వంశం, ధర్మమూర్తి & భద్రాచల క్షేత్రం",
+      "meaningEn": "Origin of Sri Rama in the solar Ikshvaku dynasty on Chaitra Shukla Navami and Bhadrachalam's sacred history.",
+      "meaningTe": "ఇక్ష్వాకు వంశంలో చైత్ర శుద్ధ నవమి నాడు శ్రీరాముని ఆవిర్భావం మరియు గోదావరి తీరంలోని భద్రాచల క్షేత్ర చరిత్ర.",
       "entries": [
         {
-          "te": "పునర్వసు నక్షత్రంలో చైత్ర శుద్ధ నవమి నాడు జన్మించిన శ్రీరాముడు ధర్మమార్గానికి ఆదర్శంగా నిలిచి, భద్రాద్రిపై సీతాలక్ష్మణ సమేతంగా కొలువై భక్తులను అనుగ్రహిస్తున్నారు.",
-          "en": "Born on Chaitra Shukla Navami in Punarvasu Nakshatra, Sri Rama embodied dharma and blesses devotees at Bhadrachalam alongside Sita and Lakshmana."
+          "te": "దశరథ మహారాజు, కౌసల్యా దేవిలకు పునర్వసు నక్షత్రంలో చైత్ర శుద్ధ నవమి నాడు అవతరించిన శ్రీరాముడు సత్యవాక్పరిపాలన, ధర్మరక్షణకు ఆదర్శంగా నిలిచారు.",
+          "en": "Born to King Dasharatha and Queen Kausalya on Chaitra Shukla Navami in Punarvasu Nakshatra, Sri Rama exemplified truth, duty, and righteousness."
+        },
+        {
+          "te": "గోదావరి తీరాన భద్రగిరిపై భద్రుని తపస్సుకు మెచ్చి సీతాలక్ష్మణ సమేతంగా వెలసిన శ్రీరామచంద్రునికి భక్త రామదాసు ఆలయ నిర్మాణం చేసి చరిత్రలో నిలిచారు.",
+          "en": "On Bhadragiri beside the Godavari, Lord Rama blessed Sage Bhadra and became revered across Telugu lands through Bhadrachalam and Bhakta Ramadasu."
         }
       ]
     },
@@ -72,7 +80,7 @@
       "meaningTe": "సీతారామచంద్ర స్వామికి సమర్పించే మంగళ హారతి.",
       "entries": [
         {
-          "te": "జయ మంగళం నిత్య శుభ మంగళం — భద్రాద్రి సీతారామచంద్రునకు మంగళం ||",
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — భద్రాద్రి సీతారామచంద్రునకు మంగళం ||\nనీరాజనం సమర్పయామి — శ్రీ సీతారామచంద్ర స్వామినే నమః ||",
           "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Bhadradri Sita Ramachandra ||"
         }
       ]

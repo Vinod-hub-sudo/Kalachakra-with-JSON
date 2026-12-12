@@ -6,8 +6,8 @@
   "items": [
     {
       "cat": "SLOKA",
-      "titleEn": "Manojavam Marutatulyavegam & Panchamukha Hanuman Slokas",
-      "titleTe": "మనోజవం మారుతతుల్యవేగం & పంచముఖ ఆంజనేయ శ్లోకాలు",
+      "titleEn": "Manojavam Marutatulyavegam & Buddhir Balam Yasho Dhairyam",
+      "titleTe": "మనోజవం మారుతతుల్యవేగం & బుద్ధిర్బలం యశో ధైర్యం",
       "meaningEn": "Invocations to Sri Anjaneya of Kondagattu, Karmanghat, and Kasapuram for strength and intellect.",
       "meaningTe": "కొండగట్టు, కర్మన్‌ఘాట్, కసాపురం ఆంజనేయ స్వామి అనుగ్రహం కోసం పఠించే ధ్యాన శ్లోకాలు.",
       "entries": [
@@ -23,31 +23,39 @@
     },
     {
       "cat": "POEM",
-      "titleEn": "Sri Hanuman Chalisa (Opening & Closing Doha-Chaupai)",
-      "titleTe": "శ్రీ హనుమాన్ చాలీసా (ప్రారంభ & ముగింపు పంక్తులు)",
+      "titleEn": "Sri Hanuman Chalisa (Opening Doha, Opening Verses & Closing Doha)",
+      "titleTe": "శ్రీ హనుమాన్ చాలీసా (ప్రారంభ దోహా, స్తోత్ర పంక్తులు & ముగింపు దోహా)",
       "meaningEn": "Goswami Tulsidas's beloved devotional hymn to Bajrangbali.",
       "meaningTe": "గోస్వామి తులసీదాసు రచించిన శ్రీ హనుమాన్ చాలీసా పవిత్ర పంక్తులు.",
       "entries": [
         {
-          "te": "జయ హనుమాన్ జ్ఞాన గుణ సాగర్ | జయ కపీశ తిహు లోక ఉజాగర్ || రామదూత అతులిత బలధామా | అంజని పుత్ర పవనసుత నామా ||",
+          "te": "శ్రీగురు చరణ సరోజ రజ నిజ మన ముకుర సుధారి |\nబర్నఉ రఘుబర బిమల జసు జో దాయకు ఫల చారి ||",
+          "en": "Shri Guru Charana Saroja Raja Nija Mana Mukura Sudhari | Barnau Raghubara Bimala Jasu Jo Dayaku Phala Chari ||"
+        },
+        {
+          "te": "జయ హనుమాన్ జ్ఞాన గుణ సాగర్ | జయ కపీశ తిహు లోక ఉజాగర్ ||\nరామదూత అతులిత బలధామా | అంజని పుత్ర పవనసుత నామా ||",
           "en": "Jaya Hanuman Jnana Guna Sagar | Jaya Kapisha Tihu Loka Ujagar || Ramaduta Atulita Baladhama | Anjani Putra Pavanasuta Nama ||"
         },
         {
-          "te": "పవన తనయ సంకట హరణ మంగళ మూరతి రూప్ | రామ లఖన సీతా సహిత హృదయ బసహు సుర భూప్ ||",
+          "te": "పవన తనయ సంకట హరణ మంగళ మూరతి రూప్ |\nరామ లఖన సీతా సహిత హృదయ బసహు సుర భూప్ ||",
           "en": "Pavana Tanaya Sankata Harana Mangala Murati Rup | Rama Lakhana Sita Sahita Hridaya Basahu Sura Bhup ||"
         }
       ]
     },
     {
       "cat": "STORY",
-      "titleEn": "Sundarakanda Leap Across the Ocean & Sanjeevani Mountain",
-      "titleTe": "సుందరకాండ సముద్ర లంఘనం & సంజీవని పర్వత గాథ",
-      "meaningEn": "Hanuman's selfless devotion in finding Sita Devi in Lanka and bringing the Sanjeevani herb to save Lakshmana.",
-      "meaningTe": "లంకలో సీతమ్మను దర్శించి రాముని ముద్రిక అందించిన సుందరకాండ ఘట్టం మరియు సంజీవని పర్వతాన్ని తెచ్చిన వీరగాథ.",
+      "titleEn": "Origin & History: Anjana-Kesari, Sundarakanda & Kondagattu-Karmanghat",
+      "titleTe": "మూలం & చరిత్ర: అంజనా-కేసరి, సుందరకాండ & కొండగట్టు-కర్మన్‌ఘాట్ క్షేత్రాలు",
+      "meaningEn": "Origin of Hanuman as Rudra's incarnation to Anjana and Kesari, Sundarakanda devotion, and Telangana shrines.",
+      "meaningTe": "అంజనాదేవి-కేసరి కుమారునిగా రుద్రాంశతో అవతరించిన హనుమంతుని చరిత్ర, సుందరకాండ మహిమ మరియు కొండగట్టు, కర్మన్‌ఘాట్ ఆలయ విశేషాలు.",
       "entries": [
         {
-          "te": "శ్రీరామ నామ స్మరణతో నూరు యోజనాల సముద్రాన్ని దాటి సీతమ్మకు అభయమిచ్చి, యుద్ధంలో సంజీవని పర్వతాన్ని తీసుకువచ్చి లక్ష్మణుని ప్రాణాలు కాపాడిన చిరంజీవి శ్రీ ఆంజనేయుడు.",
-          "en": "Crossing the ocean with Rama's name on his lips and bringing the Sanjeevani mountain, Chiranjeevi Hanuman remains the eternal symbol of devotion."
+          "te": "శ్రీరామ నామ స్మరణతో సముద్రాన్ని దాటి లంకలో సీతమ్మకు అభయమిచ్చి, సంజీవని పర్వతాన్ని తెచ్చిన చిరంజీవి శ్రీ ఆంజనేయుడు భక్తి, వినయం, శౌర్యానికి ప్రతీక.",
+          "en": "Crossing the ocean with Rama's name and bringing the Sanjeevani mountain, Chiranjeevi Hanuman remains the eternal symbol of devotion and courage."
+        },
+        {
+          "te": "తెలంగాణలో కొండగట్టు, కర్మన్‌ఘాట్ వంటి ఆంజనేయ క్షేత్రాలలో శనివారాలు, హనుమత్ జయంతి విశేష పూజలు జరుగుతాయి.",
+          "en": "Kondagattu and Karmanghat in Telangana are prominent centers of Anjaneya devotion."
         }
       ]
     },

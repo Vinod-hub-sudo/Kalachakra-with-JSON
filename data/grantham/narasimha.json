@@ -8,8 +8,8 @@
       "cat": "SLOKA",
       "titleEn": "Ugram Veeram Maha Vishnum & Lakshmi Narasimha Karavalamba Stotram",
       "titleTe": "ఉగ్రం వీరం మహావిష్ణుం & లక్ష్మీ నృసింహ కరావలంబ స్తోత్రం",
-      "meaningEn": "Invocations to Lord Narasimha of Yadadri, Ahobilam, Simhachalam, and Mangalagiri for fearless protection.",
-      "meaningTe": "యాదాద్రి, అహోబిలం, సింహాచలం, మంగళగిరి క్షేత్రాలలో కొలువైన శ్రీ నృసింహ స్వామి రక్షణ కోసం పఠించే శ్లోకాలు.",
+      "meaningEn": "Protective invocations to Lord Narasimha for fearlessness, vitality, and spiritual refuge.",
+      "meaningTe": "భయనివారణ, ఆత్మబలం, శరణాగతి కోసం పఠించే ఉగ్రవీర మంత్రం మరియు లక్ష్మీ నృసింహ కరావలంబ స్తోత్ర శ్లోకాలు.",
       "entries": [
         {
           "te": "ఉగ్రం వీరం మహావిష్ణుం జ్వలంతం సర్వతోముఖమ్ | నృసింహం భీషణం భద్రం మృత్యుమృత్యుం నమామ్యహమ్ ||",
@@ -18,6 +18,10 @@
         {
           "te": "శ్రీమత్పయోనిధి నికేతన చక్రపాణే భోగీంద్రభోగ మణిరాజిత పుణ్యమూర్తే | యోగీశ శాశ్వత శరణ్య భవాబ్ధిపోత లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ||",
           "en": "Srimat-Payonidhi Niketana Chakrapane Bhogindra-Bhoga Manirajita Punyamurte | Yogisha Shashvata Sharanya Bhavabdhi-Pota Lakshmi-Nrisimha Mama Dehi Karavalambam ||"
+        },
+        {
+          "te": "నారసింహ కరావలంబన స్తోత్రం పఠేద్భక్త్యా సదా నరః | సర్వపాప వినిర్ముక్తో విష్ణులోకం స గచ్ఛతి ||",
+          "en": "Whoever recites the Narasimha Karavalamba Stotram with devotion attains peace, clarity, and liberation from fear."
         }
       ]
     },
@@ -31,19 +35,27 @@
         {
           "te": "నృసింహ కవచం వక్ష్యే ప్రహ్లాదేనోదితం పురా | సర్వరక్షాకరం పుణ్యం సర్వోపద్రవ నాశనమ్ ||",
           "en": "Nrisimha Kavacham Vakshye Prahladenoditam Pura | Sarva-Rakshakaram Punyam Sarvopadrava Nashanam ||"
+        },
+        {
+          "te": "జయ నరసింహ శ్రీ నరసింహ జయ జయ నరసింహ దేవ | కరుణారస సాగర నరసింహ కలిమల సంహార నరసింహ ||",
+          "en": "Jaya Narasimha Sri Narasimha Jaya Jaya Narasimha Deva — Ocean of compassion and dispeller of darkness."
         }
       ]
     },
     {
       "cat": "STORY",
-      "titleEn": "Stambhodbhava Avatar & Pancha Narasimha Kshetras",
-      "titleTe": "స్తంభోద్భవ అవతారం & పంచ నృసింహ క్షేత్రాల మహిమ",
-      "meaningEn": "How Lord Narasimha emerged from the palace pillar at dusk to protect Prahlada and sanctified Ahobilam and Yadadri.",
-      "meaningTe": "సంధ్యా సమయంలో స్తంభం నుండి ఆవిర్భవించి ప్రహ్లాదుని రక్షించిన పురాణ గాథ మరియు అహోబిలం, యాదాద్రి క్షేత్ర విశేషాలు.",
+      "titleEn": "Origin & History: Stambhodbhava Avatar, Yadadri, Ahobilam & Simhachalam",
+      "titleTe": "మూలం & చరిత్ర: స్తంభోద్భవ అవతారం, యాదాద్రి, అహోబిలం & సింహాచలం",
+      "meaningEn": "Origin of the Narasimha incarnation at twilight to protect Prahlada and sacred South Indian shrines (Yadadri, Ahobilam, Simhachalam).",
+      "meaningTe": "ప్రహ్లాదుని రక్షించడానికి సంధ్యా సమయంలో స్తంభం నుండి ఆవిర్భవించిన కథ మరియు యాదాద్రి, అహోబిలం, సింహాచల క్షేత్ర చరిత్ర.",
       "entries": [
         {
-          "te": "భక్త ప్రహ్లాదుని రక్షించడానికి వైశాఖ శుద్ధ చతుర్దశి సంధ్యా వేళ హిరణ్యకశిపుని సభలోని స్తంభం నుండి శ్రీమహావిష్ణువు నరసింహ రూపంలో ఆవిర్భవించి అభయమిచ్చారు.",
-          "en": "At twilight on Vaishakha Shukla Chaturdashi, Lord Vishnu emerged from the pillar as Narasimha to protect Prahlada and restore dharma."
+          "te": "వైశాఖ శుద్ధ చతుర్దశి (నృసింహ జయంతి) సంధ్యా సమయంలో హిరణ్యకశిపుని సభలోని స్తంభం నుండి శ్రీమహావిష్ణువు నరసింహ రూపంలో ఆవిర్భవించి, బాలుడైన ప్రహ్లాదుని అనుగ్రహించారు.",
+          "en": "On Vaishakha Shukla Chaturdashi at twilight, Lord Vishnu emerged from the pillar as Narasimha to protect devotee Prahlada and uphold dharma."
+        },
+        {
+          "te": "తెలంగాణలోని యాదాద్రి (యాదగిరిగుట్ట), ఆంధ్రప్రదేశ్‌లోని నవ నారసింహ క్షేత్రమైన అహోబిలం, మరియు విశాఖపట్నం వద్ద వరాహ లక్ష్మీనృసింహ క్షేత్రమైన సింహాచలం భక్తుల ఆరాధ్య పుణ్యక్షేత్రాలు.",
+          "en": "Yadadri in Telangana, Nava Narasimha kshetra Ahobilam, and Simhachalam in Andhra Pradesh preserve ancient traditions of Narasimha worship."
         }
       ]
     },
@@ -55,8 +67,8 @@
       "meaningTe": "భయనివారణ, ఆత్మధైర్యం కోసం జపించే నృసింహ మంత్రం.",
       "entries": [
         {
-          "te": "ఓం నమో భగవతే నారసింహాయ • జై లక్ష్మీ నృసింహ ||",
-          "en": "Om Namo Bhagavate Narasimhaya • Jai Lakshmi Nrisimha ||"
+          "te": "ఓం నమో భగవతే నారసింహాయ • జై లక్ష్మీ నృసింహ • జై యాదాద్రి నరసింహ ||",
+          "en": "Om Namo Bhagavate Narasimhaya • Jai Lakshmi Nrisimha • Jai Yadadri Nrisimha ||"
         }
       ]
     },
@@ -68,7 +80,7 @@
       "meaningTe": "శ్రీ లక్ష్మీ నృసింహ స్వామికి సమర్పించే మంగళ హారతి.",
       "entries": [
         {
-          "te": "జయ మంగళం నిత్య శుభ మంగళం — యాదాద్రి, అహోబిల లక్ష్మీ నృసింహునకు మంగళం ||",
+          "te": "జయ మంగళం నిత్య శుభ మంగళం — యాదాద్రి, అహోబిల లక్ష్మీ నృసింహునకు మంగళం ||\nనీరాజనం సమర్పయామి — శ్రీ లక్ష్మీ నరసింహ స్వామినే నమః ||",
           "en": "Jaya Mangalam Nitya Shubha Mangalam — Auspicious blessings to Sri Lakshmi Narasimha ||"
         }
       ]
