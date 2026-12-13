@@ -978,7 +978,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras'];
+    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'tirumala'];
     const ptTabStack = ['clock'];
     let ptHandlingPop = false;
 
@@ -1021,6 +1021,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
     });
     window.switchTab = (tabId, skipScroll = false, fromPopState = false) => {
+      if (tabId === 'tirumala' && typeof renderTirumalaLiveTab === 'function') {
+        renderTirumalaLiveTab();
+      }
       if (tabId === 'temples' && BASE_TEMPLES.length === 0) {
         const cont = document.getElementById('templeListContainer');
         if (cont) cont.innerHTML = '<div class="glass rounded-2xl p-5 text-center text-xs text-amber-200">🛕 Loading Sacred Temples Directory...</div>';
@@ -8378,6 +8381,360 @@ setAppLanguage(currentLang);
         }
       } catch (e) {}
     };
+
+    
+    // =========================================================================
+    // EXCLUSIVE TIRUMALA LIVE UPDATES TAB (DYNAMIC + 1-MIN AUTO-SYNC)
+    // =========================================================================
+    const DEFAULT_TIRUMALA_LIVE_DATA = {
+      sourceUrl: 'https://news.tirumala.org/category/darshan/',
+      updatedLabelEn: '13 Dec 2026 • TTD Bulletin & Live Sync',
+      updatedLabelTe: '13 డిసెంబర్ 2026 • TTD నివేదిక & ప్రత్యక్ష సమాచారం',
+      weatherEn: '16°C • Misty & cold — carry warm clothes',
+      weatherTe: '16°C • చలిగాలి & మంచు — వెచ్చని దుస్తులు తీసుకెళ్లండి',
+      crowdLevelEn: 'Very High',
+      crowdLevelTe: 'అధిక రద్దీ',
+      freeDarshanWait: '18 hrs',
+      queueLocationEn: 'Outside line at Silathoranam (to Baata Gangamma Temple)',
+      queueLocationTe: 'శిలాతోరణం వెలుపల క్యూ లైన్ (బాట గంగమ్మ ఆలయం వరకు)',
+      waitingCount: '13,950',
+      doneTodayCount: '67,052',
+      compartmentsStatus: '31/31 (Full)',
+      balanceCapacity: '13,000',
+      extraQueueNoteEn: 'TTD Official Situation: Waiting compartments full; outside queue line extending past Silathoranam.',
+      extraQueueNoteTe: 'TTD అధికారిక నివేదిక: వేచి ఉండే కంపార్ట్‌మెంట్లు నిండి, శిలాతోరణం వెలుపల వరకు భక్తుల క్యూ లైన్ ఉంది.',
+      ssdTokenStatusEn: 'Completed • Counters may open anytime',
+      ssdTokenStatusTe: 'పూర్తయింది • కౌంటర్లు ఎప్పుడైనా తెరవవచ్చు',
+      sedWait: '3-6 hrs',
+      sedSubEn: 'Available • ₹300 Special Entry Darshan',
+      sedSubTe: 'అందుబాటులో ఉంది • ₹300 ప్రత్యేక ప్రవేశ దర్శనం',
+      ssdDarshanWait: '3-8 hrs',
+      ssdDarshanSubEn: "Token-holders' darshan wait",
+      ssdDarshanSubTe: 'టోకెన్ కలిగిన భక్తుల దర్శన సమయం',
+      roomsAvailable: '675 Available',
+      roomsVacantSubEn: '1,180 vacant • Quota: 1,350 • Allotted: 675',
+      roomsVacantSubTe: '1,180 ఖాళీ • రోజువారీ కోటా: 1,350',
+      roomNumbersText: 'Cat A (₹50/100): A12130163 • Cat B (₹1000/1500): B12130007',
+      lockersTextEn: '5 Locations • Free luggage & footwear',
+      lockersTextTe: '5 కేంద్రాలు • ఉచిత లగేజీ & పాదరక్షల కౌంటర్లు',
+      srivaniLeft: '200 left',
+      srivaniSubEn: 'Airport quota: 0 / 200 issued',
+      srivaniSubTe: 'విమానాశ్రయ కోటా: 0 / 200 జారీ',
+      ssdQuotaNoteEn: 'SSD / DD Token Update: Completed at 04:18 AM (Sreevari Mettu / DD at 04:12 AM). Next counter release: 03:00 AM – 04:00 AM at Srinivasam, Vishnunivasam & Bhudevi Complex.',
+      ssdQuotaNoteTe: 'SSD / DD టోకెన్ల వివరాలు: ఉదయం 04:18 AM వద్ద పూర్తయ్యాయి; తదుపరి విడుదల 03:00 AM – 04:00 AM (శ్రీనివాసం, విష్ణునివాసం, భూదేవి కాంప్లెక్స్).',
+      latestStatsDate: '11.12.2026 (TTD Official)',
+      latestPilgrims: '67,052',
+      pilgrimsDelta: '▲ +1,732 vs 10.12.2026',
+      tonsuresCount: '33,234',
+      hundiAmount: '₹4.58 Cr',
+      darshanHoursStat: '18h',
+      ladduSale: '4.34 Lac',
+      annaprasadam: '2.75 Lac',
+      medicalCount: '3,295',
+      waitingCompsStat: '31/31',
+      weekAvgPilgrims: '72,462',
+      prevYearPilgrims: '69,425',
+      recentDailyBulletins: [
+        { date: '11.12.2026', pilgrims: '67,052', tonsures: '33,234', hundi: '₹4.58 Cr', laddu: '4.34 Lac', annaprasadam: '2.75 Lac', medical: '3,295', wait: '18h' },
+        { date: '10.12.2026', pilgrims: '65,320', tonsures: '28,651', hundi: '₹4.99 Cr', laddu: '4.47 Lac', annaprasadam: '2.29 Lac', medical: '3,112', wait: '18h' },
+        { date: '09.12.2026', pilgrims: '75,616', tonsures: '28,644', hundi: '₹4.61 Cr', laddu: '4.09 Lac', annaprasadam: '2.28 Lac', medical: '2,988', wait: '18h' },
+        { date: '08.12.2026', pilgrims: '72,701', tonsures: '25,515', hundi: '₹5.08 Cr', laddu: '4.40 Lac', annaprasadam: '2.40 Lac', medical: '3,189', wait: '18h' },
+        { date: '07.12.2026', pilgrims: '74,056', tonsures: '29,516', hundi: '₹4.86 Cr', laddu: '4.23 Lac', annaprasadam: '2.25 Lac', medical: '2,707', wait: '18h' },
+        { date: '06.12.2026', pilgrims: '81,469', tonsures: '29,083', hundi: '₹4.40 Cr', laddu: '4.51 Lac', annaprasadam: '2.48 Lac', medical: '2,960', wait: '18h' },
+        { date: '05.12.2026', pilgrims: '82,399', tonsures: '32,166', hundi: '₹3.86 Cr', laddu: '4.47 Lac', annaprasadam: '2.34 Lac', medical: '2,788', wait: '18h' }
+      ],
+      calmestMonths: ['December • 66,910', 'February • 68,086', 'March • 68,662'],
+      busiestMonths: ['June • 78,793', 'May • 77,380', 'July • 75,563'],
+      forecast7Day: [
+        { dayEn: 'Saturday 12 Dec', dayTe: 'శనివారం 12 డిసెంబర్', levelEn: 'Very High', levelTe: 'అత్యధిక రద్దీ', expected: '~84,100 expected', wait: '16-24h', noteEn: '', noteTe: '' },
+        { dayEn: 'Sunday 13 Dec', dayTe: 'ఆదివారం 13 డిసెంబర్', levelEn: 'Very High', levelTe: 'అత్యధిక రద్దీ', expected: '~84,054 expected', wait: '16-28h', noteEn: '', noteTe: '' },
+        { dayEn: 'Monday 14 Dec', dayTe: 'సోమవారం 14 డిసెంబర్', levelEn: 'High', levelTe: 'అధిక రద్దీ', expected: '~77,176 expected', wait: '8-14h', noteEn: '', noteTe: '' },
+        { dayEn: 'Tuesday 15 Dec', dayTe: 'మంగళవారం 15 డిసెంబర్', levelEn: 'High', levelTe: 'అధిక రద్దీ', expected: '~78,500 expected', wait: '8-14h', noteEn: '', noteTe: '' },
+        { dayEn: 'Wednesday 16 Dec', dayTe: 'బుధవారం 16 డిసెంబర్', levelEn: 'High', levelTe: 'అధిక రద్దీ', expected: '~77,178 expected', wait: '8-14h', noteEn: '', noteTe: '' },
+        { dayEn: 'Thursday 17 Dec', dayTe: 'గురువారం 17 డిసెంబర్', levelEn: 'Very High', levelTe: 'అత్యధిక రద్దీ', expected: '~1,09,027 expected', wait: '14-22h', noteEn: '🎉 Dhanu Sankranti', noteTe: '🎉 ధనుర్మాస సంక్రాంతి' },
+        { dayEn: 'Friday 18 Dec', dayTe: 'శుక్రవారం 18 డిసెంబర్', levelEn: 'High', levelTe: 'అధిక రద్దీ', expected: '~67,751 expected', wait: '8-14h', noteEn: '', noteTe: '' }
+      ]
+    };
+
+    let _tirumalaLiveState = Object.assign({}, DEFAULT_TIRUMALA_LIVE_DATA);
+    let _tirumalaSubView = 'ALL';
+    let _tirumalaPollTimer = null;
+
+    window.setTirumalaSubView = (view) => {
+      _tirumalaSubView = view || 'ALL';
+      document.querySelectorAll('.tmview-pill').forEach(btn => {
+        const active = btn.dataset.tmview === _tirumalaSubView;
+        btn.className = `tmview-pill px-3 py-1 rounded-full text-[11px] shrink-0 ${active ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-white/10 text-slate-200'}`;
+      });
+      const map = {
+        tmSecLive: _tirumalaSubView === 'ALL' || _tirumalaSubView === 'LIVE',
+        tmSecReport: _tirumalaSubView === 'ALL' || _tirumalaSubView === 'REPORT',
+        tmSecCalendar: _tirumalaSubView === 'ALL' || _tirumalaSubView === 'CALENDAR',
+        tmSecStats: _tirumalaSubView === 'ALL' || _tirumalaSubView === 'STATS'
+      };
+      Object.entries(map).forEach(([id, show]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !show);
+      });
+    };
+
+    function renderTirumalaLiveTab() {
+      const hero = document.getElementById('tirumalaHeroDarshanCard');
+      const grid = document.getElementById('tirumalaStatusGrid');
+      const reportBox = document.getElementById('tirumalaDetailedReportBox');
+      const forecastEl = document.getElementById('tirumalaForecastList');
+      const calEl = document.getElementById('tirumalaCrowdCalendarGrid');
+      const statsEl = document.getElementById('tirumalaStatsBox');
+      if (!hero || !grid || !reportBox || !forecastEl || !calEl || !statsEl) return;
+
+      const isTe = (typeof currentLang !== 'undefined' && currentLang === 'te');
+      const d = _tirumalaLiveState;
+
+      const updBadge = document.getElementById('tirumalaUpdatedBadge');
+      const wBadge = document.getElementById('tirumalaWeatherBadge');
+      const cPill = document.getElementById('tirumalaCrowdPill');
+      const editBtn = document.getElementById('tirumalaEditToggleBtn');
+
+      if (updBadge) updBadge.textContent = isTe ? d.updatedLabelTe : d.updatedLabelEn;
+      if (wBadge) wBadge.textContent = isTe ? d.weatherTe : d.weatherEn;
+      if (cPill) cPill.textContent = `${isTe ? 'రద్దీ' : 'Crowd'}: ${isTe ? d.crowdLevelTe : d.crowdLevelEn}`;
+      if (editBtn && typeof isPtAdminUser === 'function' && isPtAdminUser()) {
+        editBtn.classList.remove('hidden');
+      }
+
+      hero.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-amber-200">🛕 ${isTe ? 'ఉచిత సర్వదర్శనం (Free Sarva Darshan)' : 'Free Sarva Darshan'}</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-bold text-[10px]">${isTe ? d.crowdLevelTe : d.crowdLevelEn}</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${d.freeDarshanWait}</div>
+        <div class="text-xs text-amber-100/95">📍 ${isTe ? 'క్యూ చివర ప్రాంతం' : 'Queue tail'} • ${isTe ? d.queueLocationTe : d.queueLocationEn}</div>
+        <div class="grid grid-cols-3 gap-2 pt-1.5 border-t border-white/15 text-center">
+          <div class="rounded-xl bg-black/25 p-2">
+            <div class="text-sm font-bold text-white">${d.waitingCount}</div>
+            <div class="text-[10px] text-amber-100/80">${isTe ? 'వేచి ఉన్నవారు' : 'Waiting'}</div>
+          </div>
+          <div class="rounded-xl bg-black/25 p-2">
+            <div class="text-sm font-bold text-white">${d.doneTodayCount}</div>
+            <div class="text-[10px] text-amber-100/80">${isTe ? 'TTD దర్శనం పూర్తి' : 'TTD Darshan Done'}</div>
+          </div>
+          <div class="rounded-xl bg-black/25 p-2">
+            <div class="text-sm font-bold text-white">${d.compartmentsStatus}</div>
+            <div class="text-[10px] text-amber-100/80">${isTe ? 'కంపార్ట్‌మెంట్లు' : 'Compartments'}</div>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = `
+        <div class="rounded-2xl bg-purple-700/75 border border-purple-300/30 p-3.5 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-purple-100">${isTe ? 'SSD / DD టోకెన్ల స్థితి' : 'SSD / DD TOKENS STATUS'}</div>
+          <div class="text-base font-extrabold text-white">${isTe ? 'పూర్తయింది' : 'Completed'}</div>
+          <div class="text-[11px] text-purple-100/90">${isTe ? d.ssdTokenStatusTe : d.ssdTokenStatusEn}</div>
+        </div>
+        <div class="rounded-2xl bg-sky-700/75 border border-sky-300/30 p-3.5 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-sky-100">${isTe ? '₹300 ప్రత్యేక ప్రవేశ దర్శనం' : '₹300 SPECIAL ENTRY DARSHAN'}</div>
+          <div class="text-base font-extrabold text-white">${d.sedWait}</div>
+          <div class="text-[11px] text-sky-100/90">${isTe ? d.sedSubTe : d.sedSubEn}</div>
+        </div>
+        <div class="rounded-2xl bg-emerald-700/75 border border-emerald-300/30 p-3.5 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-100">${isTe ? 'గదుల వివరాలు (CRO)' : 'ROOMS (CRO)'}</div>
+          <div class="text-base font-extrabold text-white">${d.roomsAvailable}</div>
+          <div class="text-[11px] text-emerald-100/90">${isTe ? d.roomsVacantSubTe : d.roomsVacantSubEn}</div>
+        </div>
+        <div class="rounded-2xl bg-amber-600/80 border border-amber-200/30 p-3.5 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-50">${isTe ? 'లాకర్లు (LOCKERS)' : 'LOCKERS'}</div>
+          <div class="text-base font-extrabold text-white">${isTe ? '5 కేంద్రాలు' : '5 Locations'}</div>
+          <div class="text-[11px] text-amber-50/90">${isTe ? d.lockersTextTe : d.lockersTextEn}</div>
+        </div>
+        <div class="rounded-2xl bg-teal-700/75 border border-teal-300/30 p-3.5 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-teal-100">${isTe ? 'SSD / DD దర్శన సమయం' : 'SSD / DD DARSHANAM TIME'}</div>
+          <div class="text-base font-extrabold text-white">${d.ssdDarshanWait}</div>
+          <div class="text-[11px] text-teal-100/90">${isTe ? d.ssdDarshanSubTe : d.ssdDarshanSubEn}</div>
+        </div>
+        <div class="rounded-2xl bg-fuchsia-700/75 border border-fuchsia-300/30 p-3.5 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-100">${isTe ? 'శ్రీవాణి కోటా' : 'SRIVANI'}</div>
+          <div class="text-base font-extrabold text-white">${d.srivaniLeft}</div>
+          <div class="text-[11px] text-fuchsia-100/90">${isTe ? d.srivaniSubTe : d.srivaniSubEn}</div>
+        </div>
+      `;
+
+      reportBox.innerHTML = `
+        <div class="text-xs font-bold text-amber-300">📋 ${isTe ? 'పూర్తి అధికారిక నివేదిక • వసతి & SSD టోకెన్ వివరాలు' : 'Full Official Report • Accommodation & SSD Tokens'}</div>
+        <p class="text-[11px] text-slate-200 leading-relaxed">⏳ ${isTe ? d.extraQueueNoteTe : d.extraQueueNoteEn}</p>
+        <p class="text-[11px] text-slate-200 leading-relaxed">🏨 ${isTe ? 'ఈరోజు కోటా' : 'Quota'}: 1,350 • ${isTe ? 'కేటాయింపు' : 'Allotted'}: 675 • ${isTe ? 'ఖాళీ' : 'Vacant'}: 1,180 • ${d.roomNumbersText}</p>
+        <p class="text-[11px] text-amber-100/90 leading-relaxed">🎟️ ${isTe ? d.ssdQuotaNoteTe : d.ssdQuotaNoteEn}</p>
+        <p class="text-[10px] text-slate-400">⚠️ ${isTe ? 'గమనిక: TTD అధికారిక నివేదిక (news.tirumala.org) ఆధారంగా వివరాలు నవీకరించబడతాయి.' : 'Source: TTD Official Darshan Bulletins (news.tirumala.org) & live weather feed; queue timings vary dynamically.'}</p>
+      `;
+
+      forecastEl.innerHTML = (d.forecast7Day || []).map(item => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-white">${isTe ? item.dayTe : item.dayEn}</div>
+            <div class="text-[10px] text-slate-300">${isTe ? item.levelTe : item.levelEn} • ${item.expected}${item.noteEn ? ` • <span class="text-amber-300 font-semibold">${isTe ? item.noteTe : item.noteEn}</span>` : ''}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-200 font-mono font-bold text-[11px] shrink-0">${item.wait}</span>
+        </div>
+      `).join('');
+
+      const decLevels = {
+        13: 'bg-rose-500/30 border-rose-400 text-rose-100 font-bold',
+        14: 'bg-amber-500/20 border-amber-400/40 text-amber-200',
+        15: 'bg-amber-500/20 border-amber-400/40 text-amber-200',
+        16: 'bg-amber-500/20 border-amber-400/40 text-amber-200',
+        17: 'bg-rose-600/35 border-rose-400 text-rose-100 font-bold',
+        18: 'bg-amber-500/20 border-amber-400/40 text-amber-200'
+      };
+      const blanks = '<div class="p-1.5"></div><div class="p-1.5"></div>';
+      const daysHtml = Array.from({ length: 31 }, (_, i) => i + 1).map(dayNum => {
+        const cls = decLevels[dayNum] || (dayNum <= 12 ? 'bg-white/5 border-white/10 text-slate-400' : 'bg-orange-500/15 border-orange-400/30 text-orange-200');
+        return `<div class="p-1.5 rounded-lg border ${cls}">${dayNum}</div>`;
+      }).join('');
+      calEl.innerHTML = blanks + daysHtml;
+
+      const historyRows = (d.recentDailyBulletins || []).map(r => `
+        <tr class="border-t border-white/10 text-[10px]">
+          <td class="py-1.5 font-mono text-amber-200">${r.date}</td>
+          <td class="py-1.5 font-bold text-white">${r.pilgrims}</td>
+          <td class="py-1.5 text-slate-200">${r.tonsures}</td>
+          <td class="py-1.5 text-amber-300 font-semibold">${r.hundi}</td>
+          <td class="py-1.5 text-slate-200">${r.laddu}</td>
+          <td class="py-1.5 text-emerald-200">${r.annaprasadam}</td>
+        </tr>
+      `).join('');
+
+      statsEl.innerHTML = `
+        <div class="text-xs font-bold text-amber-300">📊 ${isTe ? 'TTD అధికారిక భక్తుల గణాంకాలు & అనుకూల నెలలు' : 'Official TTD Pilgrim Stats & Best Months'} (${d.latestStatsDate})</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="rounded-xl bg-white/5 p-2"><div class="text-sm font-bold text-white">${d.latestPilgrims}</div><div class="text-[10px] text-slate-300">${isTe ? 'భక్తులు' : 'Pilgrims'} (${d.pilgrimsDelta})</div></div>
+          <div class="rounded-xl bg-white/5 p-2"><div class="text-sm font-bold text-white">${d.tonsuresCount}</div><div class="text-[10px] text-slate-300">${isTe ? 'తలనీలాలు' : 'Tonsures'}</div></div>
+          <div class="rounded-xl bg-white/5 p-2"><div class="text-sm font-bold text-amber-300">${d.hundiAmount}</div><div class="text-[10px] text-slate-300">${isTe ? 'హుండీ కానుకలు' : 'Hundi'}</div></div>
+          <div class="rounded-xl bg-white/5 p-2"><div class="text-sm font-bold text-white">${d.darshanHoursStat}</div><div class="text-[10px] text-slate-300">${isTe ? 'దర్శన సమయం' : 'Darshan time'}</div></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+          <div class="rounded-xl bg-white/5 p-2"><div class="font-bold text-amber-200">${d.ladduSale}</div><div class="text-[10px] text-slate-400">Laddu Sale</div></div>
+          <div class="rounded-xl bg-white/5 p-2"><div class="font-bold text-emerald-200">${d.annaprasadam}</div><div class="text-[10px] text-slate-400">Annaprasadam</div></div>
+          <div class="rounded-xl bg-white/5 p-2"><div class="font-bold text-sky-200">${d.medicalCount}</div><div class="text-[10px] text-slate-400">Ashwini Medical</div></div>
+          <div class="rounded-xl bg-white/5 p-2"><div class="font-bold text-slate-200">${d.weekAvgPilgrims} / ${d.prevYearPilgrims}</div><div class="text-[10px] text-slate-400">Week Avg vs 2025</div></div>
+        </div>
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[9px] uppercase text-slate-400">
+                <th class="py-1">Date</th>
+                <th class="py-1">Pilgrims</th>
+                <th class="py-1">Tonsures</th>
+                <th class="py-1">Hundi</th>
+                <th class="py-1">Laddu</th>
+                <th class="py-1">Annaprasadam</th>
+              </tr>
+            </thead>
+            <tbody>${historyRows}</tbody>
+          </table>
+        </div>
+        <div class="text-[11px] text-slate-200 space-y-1 pt-1 border-t border-white/10">
+          <div>🟢 <strong class="text-emerald-300">${isTe ? 'తక్కువ రద్దీ నెలలు' : 'Calmest Months'}:</strong> ${(d.calmestMonths || []).join(' • ')}</div>
+          <div>🔴 <strong class="text-rose-300">${isTe ? 'అధిక రద్దీ నెలలు' : 'Busiest Months'}:</strong> ${(d.busiestMonths || []).join(' • ')}</div>
+        </div>
+      `;
+    }
+
+    window.pullTirumalaUpdatesAutomatically = async (manual = false) => {
+      try {
+        const res = await fetch(`./data/tirumala-live.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const jsonData = await res.json();
+          if (jsonData && typeof jsonData === 'object') {
+            const cleaned = Object.fromEntries(
+              Object.entries(jsonData).filter(([, v]) => v !== undefined && v !== null && v !== '')
+            );
+            _tirumalaLiveState = Object.assign({}, _tirumalaLiveState, cleaned);
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const wRes = await fetch('https://api.open-meteo.com/v1/forecast?latitude=13.6288&longitude=79.3452&current=temperature_2m');
+        if (wRes.ok) {
+          const wJson = await wRes.json();
+          const temp = wJson?.current?.temperature_2m;
+          if (typeof temp === 'number') {
+            _tirumalaLiveState.weatherEn = `${Math.round(temp)}°C • Tirumala Hills live weather`;
+            _tirumalaLiveState.weatherTe = `${Math.round(temp)}°C • తిరుమల కొండ ప్రత్యక్ష వాతావరణం`;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        if (typeof ptFirebaseDb !== 'undefined' && ptFirebaseDb) {
+          ptFirebaseDb.ref('config/tirumalaLive').once('value', (snap) => {
+            if (snap.val() && typeof snap.val() === 'object') {
+              _tirumalaLiveState = Object.assign({}, _tirumalaLiveState, snap.val());
+            }
+            renderTirumalaLiveTab();
+          }).catch(() => renderTirumalaLiveTab());
+          return;
+        }
+      } catch (e) {}
+      renderTirumalaLiveTab();
+    };
+
+    window.refreshTirumalaLiveTab = () => window.pullTirumalaUpdatesAutomatically(true);
+
+    window.toggleTirumalaAdminEditor = () => {
+      const panel = document.getElementById('tirumalaAdminEditorPanel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      document.getElementById('tmEditFreeWait').value = _tirumalaLiveState.freeDarshanWait || '';
+      document.getElementById('tmEditLocation').value = _tirumalaLiveState.queueLocationEn || '';
+      document.getElementById('tmEditWaiting').value = _tirumalaLiveState.waitingCount || '';
+      document.getElementById('tmEditDoneToday').value = _tirumalaLiveState.doneTodayCount || '';
+      document.getElementById('tmEditRoomsAvail').value = _tirumalaLiveState.roomsAvailable || '';
+      document.getElementById('tmEditSrivaniLeft').value = _tirumalaLiveState.srivaniLeft || '';
+    };
+
+    window.saveTirumalaLiveToFirebase = async () => {
+      if (typeof isPtAdminUser !== 'function' || !isPtAdminUser() || typeof ptFirebaseDb === 'undefined' || !ptFirebaseDb) return;
+      const patch = {
+        freeDarshanWait: (document.getElementById('tmEditFreeWait')?.value || '').trim() || _tirumalaLiveState.freeDarshanWait,
+        queueLocationEn: (document.getElementById('tmEditLocation')?.value || '').trim() || _tirumalaLiveState.queueLocationEn,
+        waitingCount: (document.getElementById('tmEditWaiting')?.value || '').trim() || _tirumalaLiveState.waitingCount,
+        doneTodayCount: (document.getElementById('tmEditDoneToday')?.value || '').trim() || _tirumalaLiveState.doneTodayCount,
+        roomsAvailable: (document.getElementById('tmEditRoomsAvail')?.value || '').trim() || _tirumalaLiveState.roomsAvailable,
+        srivaniLeft: (document.getElementById('tmEditSrivaniLeft')?.value || '').trim() || _tirumalaLiveState.srivaniLeft,
+        updatedAt: Date.now()
+      };
+      _tirumalaLiveState = Object.assign({}, _tirumalaLiveState, patch);
+      renderTirumalaLiveTab();
+      try {
+        await ptFirebaseDb.ref('config/tirumalaLive').set(_tirumalaLiveState);
+        alert('Tirumala live status updated in Firebase RTDB.');
+      } catch (e) {
+        alert('Saved locally; Firebase write error: ' + (e.message || e));
+      }
+    };
+
+    (function initTirumalaLiveListener() {
+      setTimeout(() => {
+        try {
+          if (typeof ptFirebaseDb !== 'undefined' && ptFirebaseDb) {
+            ptFirebaseDb.ref('config/tirumalaLive').on('value', (snap) => {
+              if (snap.val() && typeof snap.val() === 'object') {
+                _tirumalaLiveState = Object.assign({}, DEFAULT_TIRUMALA_LIVE_DATA, snap.val());
+                renderTirumalaLiveTab();
+              }
+            });
+          }
+        } catch (e) {}
+        pullTirumalaUpdatesAutomatically(false);
+        if (_tirumalaPollTimer) clearInterval(_tirumalaPollTimer);
+        _tirumalaPollTimer = setInterval(() => {
+          const sec = document.getElementById('tab-tirumala');
+          if (sec && !sec.classList.contains('hidden') && !document.hidden) {
+            pullTirumalaUpdatesAutomatically(false);
+          }
+        }, 60 * 1000);
+      }, 1200);
+    })();
 
     function renderDeityMantrasTab() {
       const deityBar = document.getElementById('deitySelectorBar');
