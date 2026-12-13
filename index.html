@@ -167,10 +167,6 @@
           <span id="drawer-lbl-events">🎂 My Birthdays &amp; Personal Events</span>
           <span class="text-[10px] text-emerald-300">CALENDAR ➔</span>
         </button>
-        <button type="button" onclick="openDrawerFeature('tirumala')" class="w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center justify-between">
-          <span>🛕 Tirumala Live Updates &amp; Crowd</span>
-          <span class="text-[10px] text-amber-300">LIVE ➔</span>
-        </button>
         <button type="button" onclick="openDrawerFeature('mantras')" class="w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs font-bold flex items-center justify-between">
           <span id="drawer-lbl-mantras">📿 Mantras, Slokas &amp; Harathi</span>
           <span class="text-[10px] text-amber-300">➔</span>
@@ -204,7 +200,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.1</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.2.1</span>
       </div>
     </div>
   </aside>
@@ -1430,87 +1426,6 @@
         </div>
 
         <div id="fullMantraContentBox" class="space-y-3 max-h-[68vh] overflow-y-auto pr-1"></div>
-      </div>
-    </section>
-
-    <!-- EXCLUSIVE TAB: TIRUMALA LIVE UPDATES, DARSHAN, ACCOMMODATION & CROWD CALENDAR -->
-    <section id="tab-tirumala" class="hidden space-y-3.5">
-      <div class="rounded-3xl bg-gradient-to-br from-rose-950/75 via-slate-900/95 to-amber-950/75 border border-amber-400/40 p-4 space-y-3.5 shadow-2xl">
-        <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">🛕 TIRUMALA LIVE PILGRIM DESK • తిరుమల ప్రత్యక్ష సమాచారం</span>
-            <h2 id="tirumalaTabTitle" class="text-lg font-telugu font-bold text-white mt-0.5">Tirumala Live Darshan, Tokens, Rooms &amp; Crowd Calendar</h2>
-            <p id="tirumalaTabMeta" class="text-[11px] text-slate-300 mt-0.5">Auto-syncs every 1 min from TTD Darshan Bulletins (<code class="text-amber-200">news.tirumala.org</code>), weather &amp; Firebase RTDB.</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="pullTirumalaUpdatesAutomatically(true)" class="px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-[11px]">↻ Refresh</button>
-            <button type="button" onclick="toggleTirumalaAdminEditor()" id="tirumalaEditToggleBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-300/30 text-amber-200 font-bold text-[11px]">✏️ Override</button>
-          </div>
-        </div>
-
-        <!-- LIVE STATUS STRIP -->
-        <div class="flex items-center justify-between gap-2 flex-wrap px-3 py-2 rounded-2xl bg-black/35 border border-white/10 text-[11px]">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">● LIVE • 1m Auto-Sync</span>
-            <span id="tirumalaUpdatedBadge" class="text-slate-200">Updated: 13 Dec 2026</span>
-            <span id="tirumalaWeatherBadge" class="text-sky-200">16°C • Misty &amp; cold</span>
-          </div>
-          <span id="tirumalaCrowdPill" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-bold">Crowd: Very High</span>
-        </div>
-
-        <!-- SUB-VIEW TABS (FITS APP PILL NAVIGATION) -->
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-tmview="ALL" onclick="setTirumalaSubView('ALL')" class="tmview-pill px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-[11px] shrink-0">All Views</button>
-          <button type="button" data-tmview="LIVE" onclick="setTirumalaSubView('LIVE')" class="tmview-pill px-3 py-1 rounded-full bg-white/10 text-amber-200 text-[11px] shrink-0">🛕 Live Darshan &amp; Tokens</button>
-          <button type="button" data-tmview="REPORT" onclick="setTirumalaSubView('REPORT')" class="tmview-pill px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] shrink-0">📋 Official Report &amp; Rooms</button>
-          <button type="button" data-tmview="CALENDAR" onclick="setTirumalaSubView('CALENDAR')" class="tmview-pill px-3 py-1 rounded-full bg-white/10 text-orange-200 text-[11px] shrink-0">📅 7-Day &amp; Crowd Calendar</button>
-          <button type="button" data-tmview="STATS" onclick="setTirumalaSubView('STATS')" class="tmview-pill px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-[11px] shrink-0">📊 TTD Daily Bulletins</button>
-        </div>
-
-        <!-- SECTION 1: LIVE DARSHAN & TOKENS -->
-        <div id="tmSecLive" class="space-y-3">
-          <div id="tirumalaHeroDarshanCard" class="rounded-2xl bg-gradient-to-r from-rose-600/80 via-red-700/80 to-amber-700/75 border border-rose-300/30 p-4 space-y-2.5"></div>
-          <div id="tirumalaStatusGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-        </div>
-
-        <!-- SECTION 2: OFFICIAL REPORT & CRO ACCOMMODATION -->
-        <div id="tmSecReport" class="space-y-3">
-          <div id="tirumalaDetailedReportBox" class="rounded-2xl bg-black/35 border border-white/10 p-3.5 space-y-2.5"></div>
-        </div>
-
-        <!-- SECTION 3: 7-DAY FORECAST & CROWD CALENDAR -->
-        <div id="tmSecCalendar" class="rounded-2xl bg-black/35 border border-white/10 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">📅 7-Day Crowd Forecast &amp; Best Days to Visit</h3>
-            <span id="tirumalaSeasonBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">Vaikunta Ekadashi / Dhanu Season</span>
-          </div>
-          <div id="tirumalaForecastList" class="space-y-1.5"></div>
-          <div class="pt-2 border-t border-white/10">
-            <div class="text-[11px] font-bold text-amber-200 mb-1.5">December 2026 Crowd Calendar (Hover/Tap for expected crowd)</div>
-            <div id="tirumalaCrowdCalendarGrid" class="grid grid-cols-7 gap-1 text-center text-[10px]"></div>
-          </div>
-        </div>
-
-        <!-- SECTION 4: TTD DAILY BULLETINS & BEST MONTHS -->
-        <div id="tmSecStats" class="space-y-3">
-          <div id="tirumalaStatsBox" class="rounded-2xl bg-black/35 border border-white/10 p-3.5 space-y-2.5"></div>
-        </div>
-
-        <!-- ADMIN LIVE UPDATER PANEL (OPTIONAL OVERRIDE FOR ADMIN) -->
-        <div id="tirumalaAdminEditorPanel" class="hidden rounded-2xl bg-slate-950/90 border border-amber-400/40 p-3.5 space-y-2.5">
-          <div class="text-xs font-bold text-amber-300">🛡️ Admin Live Tirumala Override (<code class="text-amber-100">/config/tirumalaLive</code>)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <input id="tmEditFreeWait" type="text" placeholder="Free Sarva Darshan wait (e.g. 18 hrs)" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white" />
-            <input id="tmEditLocation" type="text" placeholder="Queue tail location (e.g. Outside line at Silathoranam)" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white" />
-            <input id="tmEditWaiting" type="text" placeholder="Waiting count (e.g. 13,950)" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white" />
-            <input id="tmEditDoneToday" type="text" placeholder="Done today count (e.g. 67,052)" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white" />
-            <input id="tmEditRoomsAvail" type="text" placeholder="CRO Rooms available (e.g. 675 Available)" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white" />
-            <input id="tmEditSrivaniLeft" type="text" placeholder="SRIVANI left (e.g. 200 left)" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white" />
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="saveTirumalaLiveToFirebase()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">💾 Save &amp; Sync Live</button>
-          </div>
-        </div>
       </div>
     </section>
   </main>
