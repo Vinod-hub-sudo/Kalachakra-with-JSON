@@ -67,15 +67,23 @@ async function run() {
   await fs.mkdir('data', { recursive: true });
   await fs.writeFile('data/tirumala-live.json', JSON.stringify(cleaned, null, 2) + '\n', 'utf8');
 
-  const rtdbUrl = process.env.FIREBASE_RTDB_URL;
-  const rtdbSecret = process.env.FIREBASE_RTDB_SECRET;
+  let rtdbUrl = (process.env.FIREBASE_RTDB_URL || '').trim().replace(/^["']|["']$/g, '').replace(/\/+$/, '');
+  const rtdbSecret = (process.env.FIREBASE_RTDB_SECRET || '').trim().replace(/^["']|["']$/g, '');
+  if (rtdbUrl && !/^https?:\/\//i.test(rtdbUrl)) {
+    rtdbUrl = `https://${rtdbUrl}`;
+  }
+
   if (rtdbUrl && rtdbSecret) {
-    const target = `${rtdbUrl.replace(/\/+$/, '')}/config/tirumalaLive.json?auth=${encodeURIComponent(rtdbSecret)}`;
-    await fetch(target, {
+    const target = `${rtdbUrl}/config/tirumalaLive.json?auth=${encodeURIComponent(rtdbSecret)}`;
+    const fbRes = await fetch(target, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(cleaned)
     });
+    console.log('Firebase RTDB sync status:', fbRes.status);
+    if (!fbRes.ok) {
+      throw new Error(`Firebase PATCH failed with HTTP ${fbRes.status}`);
+    }
   }
 }
 
