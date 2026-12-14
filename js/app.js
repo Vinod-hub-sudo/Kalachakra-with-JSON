@@ -3971,10 +3971,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         });
         if (Object.keys(map).length > 0) {
           LIVE_OSRM_ROAD_KM_CACHE[oKey] = map;
-          if (getOsrmOriginKey(userOrigin?.lat, userOrigin?.lon) === oKey) {
-            if (typeof renderTemples === 'function') renderTemples();
-            if (typeof renderYatraPlanner === 'function') renderYatraPlanner();
-          }
+          if (typeof renderTemples === 'function') renderTemples();
+          if (typeof renderYatraPlanner === 'function') renderYatraPlanner();
         }
       } catch (e) {
       } finally {
