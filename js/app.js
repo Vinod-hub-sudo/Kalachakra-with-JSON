@@ -1065,7 +1065,26 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
       }
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof updateJumpToBottomBanner === 'function') setTimeout(updateJumpToBottomBanner, 80);
     };
+
+    window.scrollToPageBottom = () => {
+      const target = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      window.scrollTo({ top: target, behavior: 'smooth' });
+    };
+
+    function updateJumpToBottomBanner() {
+      const banner = document.getElementById('jumpToBottomBanner');
+      if (!banner) return;
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const nearBottom = maxScroll < 140 || (maxScroll - scrollTop) < 90;
+      banner.classList.toggle('opacity-0', nearBottom);
+      banner.classList.toggle('pointer-events-none', nearBottom);
+    }
+    window.addEventListener('scroll', updateJumpToBottomBanner, { passive: true });
+    window.addEventListener('resize', updateJumpToBottomBanner, { passive: true });
 
     // 3. World Clock & Accurate Sun Arc Engine
     let cities = [
@@ -8909,21 +8928,58 @@ setAppLanguage(currentLang);
       );
     };
 
+    const PANCHANG_METHOD_BRIEFS = {
+      sampradaya: {
+        smarta: '<strong>Smarta (Advaita):</strong> Followed across Telangana, Andhra Pradesh &amp; Karnataka; observes Ekadashi/Vratams when Dashami ends before Arunodaya (sunrise).',
+        vaishnava: '<strong>Sri Vaishnava:</strong> Followed by Srivaishnava temples &amp; households (TN, AP, TS); strictly avoids Dashami-vedha and observes Ekadashi on the next Shuddha day.'
+      },
+      masam: {
+        amanta: '<strong>Amanta (TS/AP/KA/MH):</strong> Lunar month ends on <em>Amavasya</em> (New Moon); standard across Telugu, Kannada &amp; Marathi calendars.',
+        purnimanta: '<strong>Purnimanta (North India):</strong> Lunar month ends on <em>Pournami</em> (Full Moon); Krishna Paksha shifts one month name ahead.'
+      },
+      ayanamsha: {
+        lahiri: '<strong>Lahiri / Chitrapaksha (Drik):</strong> Official Indian Govt (Rashtriya Panchang) sidereal reference anchored opposite Chitra star (180°) using modern astronomical positions.',
+        surya: '<strong>Surya Siddhanta:</strong> Classical Sanskrit treatise calculation using traditional mean-motion planetary parameters followed by orthodox Panchangam makers.'
+      }
+    };
+
+    function renderPanchangMethodBriefs(lastChangedGroup = null) {
+      const sText = PANCHANG_METHOD_BRIEFS.sampradaya[currentSampradayaMode] || '';
+      const mText = PANCHANG_METHOD_BRIEFS.masam[currentMasamMode] || '';
+      const aText = PANCHANG_METHOD_BRIEFS.ayanamsha[currentAyanamshaMode] || '';
+
+      const summaryHtml = `
+        <div class="space-y-1">
+          ${lastChangedGroup === 'sampradaya' ? `<div class="text-amber-200">${sText}</div>` : `<div>${sText}</div>`}
+          ${lastChangedGroup === 'masam' ? `<div class="text-sky-200">${mText}</div>` : `<div>${mText}</div>`}
+          ${lastChangedGroup === 'ayanamsha' ? `<div class="text-emerald-200">${aText}</div>` : `<div>${aText}</div>`}
+        </div>
+      `;
+
+      const pBox = document.getElementById('panchangMethodBrief');
+      if (pBox) pBox.innerHTML = summaryHtml;
+      const stBox = document.getElementById('settingsMethodBrief');
+      if (stBox) stBox.innerHTML = summaryHtml;
+    }
+
     window.setSampradayaMode = (mode) => {
       currentSampradayaMode = mode === 'vaishnava' ? 'vaishnava' : 'smarta';
       try { localStorage.setItem('panchtattva_sampradaya', currentSampradayaMode); } catch (e) {}
+      renderPanchangMethodBriefs('sampradaya');
       renderAll();
     };
 
     window.setMasamMode = (mode) => {
       currentMasamMode = mode === 'purnimanta' ? 'purnimanta' : 'amanta';
       try { localStorage.setItem('panchtattva_masam', currentMasamMode); } catch (e) {}
+      renderPanchangMethodBriefs('masam');
       renderAll();
     };
 
     window.setAyanamshaMode = (mode) => {
       currentAyanamshaMode = mode === 'surya' ? 'surya' : 'lahiri';
       try { localStorage.setItem('panchtattva_ayanamsha', currentAyanamshaMode); } catch (e) {}
+      renderPanchangMethodBriefs('ayanamsha');
       renderJathakam();
       renderAll();
     };
@@ -9008,6 +9064,8 @@ setAppLanguage(currentLang);
         if (document.getElementById('sampradayaSelect')) document.getElementById('sampradayaSelect').value = currentSampradayaMode;
         if (document.getElementById('masamModeSelect')) document.getElementById('masamModeSelect').value = currentMasamMode;
         if (document.getElementById('ayanamshaModeSelect')) document.getElementById('ayanamshaModeSelect').value = currentAyanamshaMode;
+        if (typeof renderPanchangMethodBriefs === 'function') renderPanchangMethodBriefs();
+        if (typeof updateJumpToBottomBanner === 'function') updateJumpToBottomBanner();
         try {
           const savedShared = JSON.parse(localStorage.getItem('panchtattva_shared_loc_v1') || 'null');
           if (savedShared && typeof savedShared.lat === 'number' && typeof savedShared.lon === 'number' && savedShared.name) {
@@ -9694,7 +9752,7 @@ setAppLanguage(currentLang);
       const now = new Date();
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
       const [by, bm, bd] = (ev.date || '').split('-').map(Number);
-      if (!by || !bm || !bd) return { daysText: '', ageText: '', turningText: '' };
+      if (!by || !bm || !bd) return { daysText: '', ageText: '', turningText: '', diffDays: 99999 };
 
       const isAnnual = (ev.category === 'birthday' || ev.category === 'anniversary');
       let targetDate;
@@ -9734,7 +9792,17 @@ setAppLanguage(currentLang);
           }
         }
       }
-      return { daysText, ageText, turningText };
+      return { daysText, ageText, turningText, diffDays };
+    }
+
+    function getEventJanmaRashiLabel(ev) {
+      const timeStr = ev.time || '08:30';
+      const birthP = getPanchangam(new Date(`${ev.date}T${timeStr}:00`), 'Asia/Kolkata');
+      const rArr = currentLang === 'te' ? RASHIS_TE : RASHIS_EN;
+      const rashiName = (typeof birthP.rashiIdx === 'number' && rArr[birthP.rashiIdx])
+        ? rArr[birthP.rashiIdx]
+        : (birthP.rashi || '');
+      return `${rashiName} • ${birthP.teluguMonth} ${birthP.tithi}`;
     }
 
     function renderPersonalCalDayDetail(isoStr) {
@@ -9742,13 +9810,15 @@ setAppLanguage(currentLang);
       if (!detailBox) return;
       const items = getPersonalEventsForIsoDate(isoStr);
       const p = getPanchangam(new Date(isoStr + 'T08:30:00'), 'Asia/Kolkata');
+      const rArr = currentLang === 'te' ? RASHIS_TE : RASHIS_EN;
+      const dayRashi = (typeof p.rashiIdx === 'number' && rArr[p.rashiIdx]) ? rArr[p.rashiIdx] : (p.rashi || '');
       if (!items.length) {
-        detailBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white/5 text-[11px] text-slate-400">Selected date: <strong class="text-white font-mono">${isoStr}</strong> (${p.nakshatra} • ${p.tithi}) — No personal events on this day.</div>`;
+        detailBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white/5 text-[11px] text-slate-400">Selected date: <strong class="text-white font-mono">${isoStr}</strong> (${dayRashi} • ${p.tithi}) — No personal events on this day.</div>`;
         return;
       }
       detailBox.innerHTML = `
         <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 space-y-1.5">
-          <div class="text-[10px] font-mono text-emerald-300 font-bold">🗓️ ${isoStr} • ${p.nakshatra} • ${p.tithi}</div>
+          <div class="text-[10px] font-mono text-emerald-300 font-bold">🗓️ ${isoStr} • ${dayRashi} • ${p.tithi}</div>
           ${items.map(ev => {
             const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
             const stats = computeEventCountdownAndAge(ev, isoStr);
@@ -9883,6 +9953,7 @@ setAppLanguage(currentLang);
       cancelEditPersonalEvent();
       renderPersonalCalendar();
       renderPersonalEventsList();
+      if (typeof runLiveMinuteAlertWatcher === 'function') runLiveMinuteAlertWatcher();
     };
 
     window.deletePersonalUserEvent = (id) => {
@@ -9914,13 +9985,24 @@ setAppLanguage(currentLang);
       if (!box) return;
       const all = getSavedPersonalEvents();
       if (!all.length) {
-        box.innerHTML = `<div class="p-3 rounded-xl bg-white/5 text-[11px] text-slate-400 text-center">No birthdays or personal events saved yet. Add your family events above to track age, countdowns, and Janma Nakshatra.</div>`;
+        box.innerHTML = `<div class="p-3 rounded-xl bg-white/5 text-[11px] text-slate-400 text-center">No birthdays or personal events saved yet. Add your family events above to track age, countdowns, and Janma Rashi.</div>`;
         return;
       }
 
-      const bdays = all.filter(e => e.category === 'birthday');
-      const annivs = all.filter(e => e.category === 'anniversary');
-      const others = all.filter(e => e.category !== 'birthday' && e.category !== 'anniversary');
+      const sortByNearestUpcoming = (arr) => {
+        return [...arr].sort((a, b) => {
+          const da = computeEventCountdownAndAge(a).diffDays;
+          const db = computeEventCountdownAndAge(b).diffDays;
+          const scoreA = da >= 0 ? da : 100000 + Math.abs(da);
+          const scoreB = db >= 0 ? db : 100000 + Math.abs(db);
+          return scoreA - scoreB;
+        });
+      };
+
+      const bdays = sortByNearestUpcoming(all.filter(e => e.category === 'birthday'));
+      const annivs = sortByNearestUpcoming(all.filter(e => e.category === 'anniversary'));
+      const others = sortByNearestUpcoming(all.filter(e => e.category !== 'birthday' && e.category !== 'anniversary'));
+      const allSorted = sortByNearestUpcoming(all);
 
       const chips = [
         { id: 'ALL', label: `All (${all.length})` },
@@ -9941,8 +10023,7 @@ setAppLanguage(currentLang);
 
       const renderCard = (ev) => {
         const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
-        const timeStr = ev.time || '08:30';
-        const birthP = getPanchangam(new Date(`${ev.date}T${timeStr}:00`), 'Asia/Kolkata');
+        const rashiLine = getEventJanmaRashiLabel(ev);
         const thisYrIso = `${pcalYear}-${ev.date.slice(5, 10)}`;
         const stats = computeEventCountdownAndAge(ev);
         return `
@@ -9964,7 +10045,7 @@ setAppLanguage(currentLang);
               ${stats.turningText ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono">${stats.turningText}</span>` : ''}
             </div>
             <div class="text-[11px] text-slate-300 border-t border-white/10 pt-1.5">
-              🪔 ${birthP.nakshatra} • ${birthP.teluguMonth} ${birthP.tithi}
+              🔮 ${rashiLine}
             </div>
           </div>
         `;
@@ -9980,12 +10061,18 @@ setAppLanguage(currentLang);
         `;
       };
 
-      let sectionsHtml = '';
-      if (activePeGroupFilter === 'ALL' || activePeGroupFilter === 'birthday') sectionsHtml += renderSection('🎂 Birthdays', bdays);
-      if (activePeGroupFilter === 'ALL' || activePeGroupFilter === 'anniversary') sectionsHtml += renderSection('💍 Anniversaries', annivs);
-      if (activePeGroupFilter === 'ALL' || activePeGroupFilter === 'other') sectionsHtml += renderSection('🪔 Personal Vratams & Custom Events', others);
+      let bodyHtml = '';
+      if (activePeGroupFilter === 'ALL') {
+        bodyHtml = renderSection('⏳ Upcoming Events (Nearest First)', allSorted);
+      } else if (activePeGroupFilter === 'birthday') {
+        bodyHtml = renderSection('🎂 Birthdays', bdays);
+      } else if (activePeGroupFilter === 'anniversary') {
+        bodyHtml = renderSection('💍 Anniversaries', annivs);
+      } else {
+        bodyHtml = renderSection('🪔 Personal Vratams & Custom Events', others);
+      }
 
-      box.innerHTML = filterBar + sectionsHtml;
+      box.innerHTML = filterBar + bodyHtml;
     }
 
     // =========================================================================
@@ -10654,21 +10741,42 @@ setAppLanguage(currentLang);
       const noon = sun.sr.total + span / 2;
       const dow = now.getDay();
 
-      // 1) Personal Birthdays / Anniversaries / Events alert at 07:00 AM (420 mins)
-      if (curMin >= 420 && curMin <= 425) {
-        const peToday = getPersonalEventsForIsoDate(ymd);
-        if (peToday.length) {
-          const bKey = `pt_alert_pe_${ymd}`;
-          if (!localStorage.getItem(bKey)) {
-            localStorage.setItem(bKey, '1');
-            const names = peToday.map(e => e.title).join(', ');
+      // 1a) Personal Events: After 06:00 PM (1080 mins) on the evening BEFORE the event whenever app is opened/active
+      if (curMin >= 1080) {
+        const tmrw = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12, 0, 0);
+        const tmrwYmd = `${tmrw.getFullYear()}-${String(tmrw.getMonth() + 1).padStart(2, '0')}-${String(tmrw.getDate()).padStart(2, '0')}`;
+        const peTomorrow = getPersonalEventsForIsoDate(tmrwYmd);
+        peTomorrow.forEach(ev => {
+          const eveKey = `pt_alert_pe_eve_${tmrwYmd}_${ev.id}`;
+          if (!localStorage.getItem(eveKey)) {
+            localStorage.setItem(eveKey, '1');
+            const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : '🪔';
             triggerBrowserPushNotification(
-              `🎂 Personal Calendar Reminder (${ymd})`,
-              `Today's family event: ${names}`,
-              bKey
+              `${icon} Tomorrow's Event Reminder (${tmrwYmd})`,
+              `${ev.title} is tomorrow!`,
+              eveKey,
+              'events'
             );
           }
-        }
+        });
+      }
+
+      // 1b) Personal Events: From 06:00 AM to 12:00 PM (360..720 mins) ON the event day whenever app is opened/active
+      if (curMin >= 360 && curMin <= 720) {
+        const peToday = getPersonalEventsForIsoDate(ymd);
+        peToday.forEach(ev => {
+          const dayKey = `pt_alert_pe_day_${ymd}_${ev.id}`;
+          if (!localStorage.getItem(dayKey)) {
+            localStorage.setItem(dayKey, '1');
+            const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : '🪔';
+            triggerBrowserPushNotification(
+              `${icon} Today's Event (${ymd})`,
+              `Today: ${ev.title}`,
+              dayKey,
+              'events'
+            );
+          }
+        });
       }
 
       // 2) Rahu Kalam 10-minute advance warning
@@ -10744,10 +10852,16 @@ setAppLanguage(currentLang);
       ptFirebaseAuth.onAuthStateChanged(() => {
         syncAdminRoleVisibility();
         if (isPtAdminUser()) renderAdminDashboard();
+        runLiveMinuteAlertWatcher();
       });
     }
     setInterval(runLiveMinuteAlertWatcher, 60000);
-    setTimeout(runLiveMinuteAlertWatcher, 4000);
+    setTimeout(runLiveMinuteAlertWatcher, 1200);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        runLiveMinuteAlertWatcher();
+      }
+    });
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('message', (ev) => {
@@ -10804,6 +10918,7 @@ setAppLanguage(currentLang);
       if (ayEl) ayEl.value = currentAyanamshaMode;
       if (msEl) msEl.value = currentMasamMode;
       if (smEl) smEl.value = currentSampradayaMode;
+      if (typeof renderPanchangMethodBriefs === 'function') renderPanchangMethodBriefs();
 
       const b24 = document.getElementById('settings24hBtn');
       if (b24) b24.textContent = use24HourClock ? '24h' : '12h';
