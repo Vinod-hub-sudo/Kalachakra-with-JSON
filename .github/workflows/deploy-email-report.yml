@@ -13,15 +13,76 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 25
 
-      - name: Gather Commit and File Details
+      - name: Gather Commit, Diff, and Last 20 History
         id: info
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%B | tr '\n' ' ')
-          CHANGED_FILES=$(git diff-tree --no-commit-id --name-only -r HEAD | tr '\n' ', ' | sed 's/, $//')
+          TIMESTAMP=$(TZ='Asia/Kolkata' date '+%d %b %Y, %I:%M %p IST')
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          PREV_SHORT=$(git rev-parse --short HEAD~1 2>/dev/null || echo "$SHORT_SHA")
+
+          # Extract exact changed lines with color coding
+          DIFF_HTML=$(git diff HEAD~1 HEAD --unified=1 2>/dev/null | head -n 70 | python3 -c "
+          import sys, html
+          for line in sys.stdin:
+              esc = html.escape(line.rstrip('\n'))
+              if line.startswith('+') and not line.startswith('+++'):
+                  print(f'<div style=\"background:#dafbe1;color:#116329;\">{esc}</div>')
+              elif line.startswith('-') and not line.startswith('---'):
+                  print(f'<div style=\"background:#ffebe9;color:#82071e;\">{esc}</div>')
+              elif line.startswith('@@'):
+                  print(f'<div style=\"color:#0969da;font-weight:bold;margin-top:4px;\">{esc}</div>')
+              else:
+                  print(f'<div style=\"color:#57606a;\">{esc}</div>')
+          ")
+
+          if [ -z "$DIFF_HTML" ]; then
+            DIFF_HTML="<div style='color:#57606a;'>No line-level text changes detected.</div>"
+          fi
+
+          # Generate HTML rows for the last 20 commits/deployments
+          HISTORY_ROWS=$(TZ='Asia/Kolkata' git log -n 20 --date=format-local:'%d %b, %I:%M %p' --pretty=format:'%h|%H|%ad|%s' | python3 -c "
+          import sys, html
+          repo = '${{ github.repository }}'
+          for idx, line in enumerate(sys.stdin):
+              parts = line.strip().split('|', 3)
+              if len(parts) < 4:
+                  continue
+              short_sha, full_sha, dt, msg = parts
+              badge = '<span style=\"background:#dafbe1;color:#1a7f37;padding:2px 6px;border-radius:10px;font-size:10px;font-weight:bold;margin-left:4px;\">LIVE</span>' if idx == 0 else ''
+              bg = '#f6f8fa' if idx % 2 == 1 else '#ffffff'
+              print(f'''
+              <tr style=\"background-color:{bg};border-bottom:1px solid #d0d7de;\">
+                <td style=\"padding:8px;white-space:nowrap;vertical-align:top;\">
+                  <a href=\"https://github.com{repo}/commit/{full_sha}\" style=\"font-family:monospace;font-weight:bold;color:#0969da;text-decoration:none;\">{short_sha}</a>{badge}
+                </td>
+                <td style=\"padding:8px;white-space:nowrap;color:#57606a;font-size:12px;vertical-align:top;\">{html.escape(dt)}</td>
+                <td style=\"padding:8px;color:#24292f;font-size:12px;vertical-align:top;\">{html.escape(msg)}</td>
+                <td style=\"padding:8px;white-space:nowrap;text-align:right;vertical-align:top;\">
+                  <a href=\"https://github.com{repo}/commit/{full_sha}\" style=\"background:#f6f8fa;border:1px solid #d0d7de;color:#24292f;padding:4px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:600;\">Inspect / Revert</a>
+                </td>
+              </tr>
+              ''')
+          ")
+
           echo "commit_msg=$COMMIT_MSG" >> $GITHUB_OUTPUT
-          echo "changed_files=$CHANGED_FILES" >> $GITHUB_OUTPUT
+          echo "timestamp=$TIMESTAMP" >> $GITHUB_OUTPUT
+          echo "short_sha=$SHORT_SHA" >> $GITHUB_OUTPUT
+          echo "prev_short=$PREV_SHORT" >> $GITHUB_OUTPUT
+
+          {
+            echo 'diff_output<<EOF'
+            echo "$DIFF_HTML"
+            echo 'EOF'
+          } >> $GITHUB_OUTPUT
+
+          {
+            echo 'history_rows<<EOF'
+            echo "$HISTORY_ROWS"
+            echo 'EOF'
+          } >> $GITHUB_OUTPUT
 
       - name: Send Email Report
         uses: dawidd6/action-send-mail@v3
@@ -31,25 +92,72 @@ jobs:
           secure: true
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "Deployment ${{ github.event.workflow_run.conclusion }}: ${{ github.repository }}"
+          subject: "${{ github.event.workflow_run.conclusion == 'success' && '✅' || '❌' }} Deploy (${{ steps.info.outputs.short_sha }}): ${{ steps.info.outputs.commit_msg }}"
           to: ${{ secrets.MAIL_USERNAME }}
           from: "GitHub Deploy Bot <${{ secrets.MAIL_USERNAME }}>"
           html_body: |
-            <div style="font-family: Arial, sans-serif; max-width: 600px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px;">
-              <h2 style="margin-top: 0; color: #24292e;">GitHub Deployment Report</h2>
-              <p><strong>Status:</strong> 
-                <span style="padding: 4px 8px; border-radius: 4px; color: white; background-color: ${{ github.event.workflow_run.conclusion == 'success' && '#28a745' || '#d73a49' }};">
-                  ${{ github.event.workflow_run.conclusion }}
-                </span>
-              </p>
-              <hr style="border: 0; border-top: 1px solid #eee;">
-              <p><strong>Repository:</strong> ${{ github.repository }}</p>
-              <p><strong>Commit Message:</strong> ${{ steps.info.outputs.commit_msg }}</p>
-              <p><strong>Updated Files:</strong> ${{ steps.info.outputs.changed_files || 'None' }}</p>
-              <p><strong>Commit SHA:</strong> <code>${{ github.event.workflow_run.head_sha }}</code></p>
-              <br>
-              <a href="${{ github.event.workflow_run.html_url }}" style="background-color: #0366d6; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; display: inline-block;">
-                View Deployment Logs
-              </a>
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 700px; margin: 0 auto; background-color: #ffffff; border: 1px solid #d0d7de; border-radius: 10px; overflow: hidden;">
+              
+              <!-- Top Banner -->
+              <div style="background-color: ${{ github.event.workflow_run.conclusion == 'success' && '#1a7f37' || '#cf222e' }}; color: #ffffff; padding: 18px 20px;">
+                <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">${{ github.repository }}</div>
+                <h2 style="margin: 4px 0 0 0; font-size: 20px;">Deployment ${{ github.event.workflow_run.conclusion == 'success' && 'Succeeded' || 'Failed' }}</h2>
+              </div>
+
+              <!-- Summary Metadata -->
+              <div style="padding: 20px; color: #24292f;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                  <tr>
+                    <td style="padding: 6px 0; color: #57606a; width: 140px;"><strong>Latest Change:</strong></td>
+                    <td style="padding: 6px 0;">${{ steps.info.outputs.commit_msg }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 0; color: #57606a;"><strong>Deployed At:</strong></td>
+                    <td style="padding: 6px 0;">${{ steps.info.outputs.timestamp }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 0; color: #57606a;"><strong>Current Version:</strong></td>
+                    <td style="padding: 6px 0;"><code style="background: #f6f8fa; padding: 2px 6px; border-radius: 4px; border: 1px solid #d0d7de;">${{ steps.info.outputs.short_sha }}</code></td>
+                  </tr>
+                </table>
+
+                <!-- Primary Action Buttons -->
+                <div style="margin: 18px 0; text-align: center;">
+                  <a href="https://github.io" style="background-color: #1a7f37; color: #ffffff; padding: 10px 16px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; display: inline-block; margin: 4px;">
+                    Open Live Site
+                  </a>
+                  <a href="${{ github.event.workflow_run.html_url }}" style="background-color: #0969da; color: #ffffff; padding: 10px 16px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; display: inline-block; margin: 4px;">
+                    View Build Logs
+                  </a>
+                  <a href="https://github.com{{ github.repository }}/commit/${{ github.event.workflow_run.head_sha }}" style="background-color: #cf222e; color: #ffffff; padding: 10px 16px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; display: inline-block; margin: 4px;">
+                    Revert Latest Commit
+                  </a>
+                </div>
+
+                <!-- Exact Line Changes -->
+                <h3 style="margin: 22px 0 8px 0; font-size: 15px; color: #24292f; border-bottom: 1px solid #d0d7de; padding-bottom: 6px;">Exact Line Changes (Latest)</h3>
+                <div style="background-color: #f6f8fa; padding: 10px; border-radius: 6px; border: 1px solid #d0d7de; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.45; overflow-x: auto; white-space: pre-wrap; word-break: break-word;">
+                  ${{ steps.info.outputs.diff_output }}
+                </div>
+
+                <!-- Last 20 Deployments Table -->
+                <h3 style="margin: 26px 0 8px 0; font-size: 15px; color: #24292f; border-bottom: 1px solid #d0d7de; padding-bottom: 6px;">Deployment History (Last 20 Versions)</h3>
+                <p style="font-size: 12px; color: #57606a; margin-top: 0;">Tap <strong>Inspect / Revert</strong> on any version below to view its changes or restore that version on GitHub.</p>
+                <div style="overflow-x: auto; border: 1px solid #d0d7de; border-radius: 6px;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                    <thead>
+                      <tr style="background-color: #f6f8fa; border-bottom: 1px solid #d0d7de; color: #24292f;">
+                        <th style="padding: 8px;">Version</th>
+                        <th style="padding: 8px;">Timestamp (IST)</th>
+                        <th style="padding: 8px;">Description of Changes</th>
+                        <th style="padding: 8px; text-align: right;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${{ steps.info.outputs.history_rows }}
+                    </tbody>
+                  </table>
+                </div>
+
+              </div>
             </div>
-            
