@@ -20,25 +20,90 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract ZIP to Root Directory
+        id: extract
         run: |
+          ZIP_NAMES=""
           for zipfile in *.zip; do
             if [ -f "$zipfile" ]; then
               echo "Extracting $zipfile..."
               unzip -o "$zipfile" -d ./
               rm "$zipfile"
+              ZIP_NAMES="$ZIP_NAMES $zipfile"
             fi
           done
+          rm -rf __MACOSX
+          echo "zip_names=$(echo $ZIP_NAMES | xargs)" >> $GITHUB_OUTPUT
+
+      - name: Generate Smart Commit Message with Gemini
+        id: smart_msg
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZIP_NAMES: ${{ steps.extract.outputs.zip_names }}
+        run: |
+          git add .
+          if git diff --cached --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          echo "has_changes=true" >> $GITHUB_OUTPUT
+
+          COMMIT_MSG=$(python3 -c '
+          import os, subprocess, json, urllib.request
+
+          api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          zip_names = os.environ.get("ZIP_NAMES", "archive.zip") or "archive.zip"
+          changed_files = subprocess.check_output(["git", "diff", "--cached", "--name-only"], text=True).strip()
+          diff = subprocess.check_output(["git", "diff", "--cached", "--unified=1"], text=True, stderr=subprocess.DEVNULL)
+
+          fallback_subject = f"Update site from {zip_names}"
+          fallback_body = f"Updated files:\n{changed_files}"
+
+          if not api_key or not diff.strip():
+              print(f"{fallback_subject}\n\n{fallback_body}")
+              exit(0)
+
+          prompt = (
+              "You are a Git commit message generator for the Kalachakra-with-JSON web app. "
+              "Read the staged git diff below and write a concise, descriptive commit message.\n"
+              "Format rules:\n"
+              "1. Line 1: A short summary title under 65 characters describing the main feature or data updated (no quotes, no markdown).\n"
+              "2. Line 2: Blank line.\n"
+              "3. Lines 3+: 2 to 4 brief bullet points (- ) explaining what features, UI, logic, or JSON data changed.\n\n"
+              f"Source archive: {zip_names}\n"
+              f"Changed files:\n{changed_files}\n\n"
+              f"Staged Diff:\n{diff[:12000]}"
+          )
+
+          base = "https://googleapis.com"
+          path = "/v1beta/models/gemini-2.5-flash:generateContent?key="
+          url = base + path + api_key
+          payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+          req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+                  text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                  lines = [l.strip() for l in text.splitlines() if l.strip()]
+                  title = lines[0].lstrip("#*- ").strip()[:72]
+                  details = "\n".join(lines[1:]) if len(lines) > 1 else fallback_body
+                  print(f"{title}\n\n{details}")
+          except Exception:
+              print(f"{fallback_subject}\n\n{fallback_body}")
+          ')
+
+          {
+            echo 'message<<EOF'
+            echo "$COMMIT_MSG"
+            echo 'EOF'
+          } >> $GITHUB_OUTPUT
 
       - name: Commit and Push Updated Files
+        if: steps.smart_msg.outputs.has_changes == 'true'
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
+          BOT_EMAIL="github-actions[bot]@https://github.com"
+          git config --local user.email "$BOT_EMAIL"
           git config --local user.name "github-actions[bot]"
+          git commit -m "${{ steps.smart_msg.outputs.message }}"
+          git push
           
-          git add .
-          
-          if ! git diff-index --quiet HEAD; then
-            git commit -m "Bot: Extracted zip and updated repository files"
-            git push
-          else
-            echo "No file changes detected after extraction."
-          fi
