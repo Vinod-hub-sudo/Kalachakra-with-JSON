@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - '*.zip'            # Watches for ANY .zip file uploaded directly to the main page
+      - '*.zip'
   workflow_dispatch:
 
 permissions:
@@ -47,7 +47,7 @@ jobs:
           fi
           echo "has_changes=true" >> $GITHUB_OUTPUT
 
-          COMMIT_MSG=$(python3 -c '
+          COMMIT_MSG=$(ZIP_NAMES="$ZIP_NAMES" python3 - <<'PY'
           import os, subprocess, json, urllib.request
 
           api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -60,7 +60,7 @@ jobs:
 
           if not api_key or not diff.strip():
               print(f"{fallback_subject}\n\n{fallback_body}")
-              exit(0)
+              raise SystemExit(0)
 
           prompt = (
               "You are a Git commit message generator for the Kalachakra-with-JSON web app. "
@@ -74,9 +74,7 @@ jobs:
               f"Staged Diff:\n{diff[:12000]}"
           )
 
-          base = "https://googleapis.com"
-          path = "/v1beta/models/gemini-2.5-flash:generateContent?key="
-          url = base + path + api_key
+          url = f"https://googleapis.com{api_key}"
           payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
           req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
@@ -90,7 +88,8 @@ jobs:
                   print(f"{title}\n\n{details}")
           except Exception:
               print(f"{fallback_subject}\n\n{fallback_body}")
-          ')
+          PY
+          )
 
           {
             echo 'message<<EOF'
@@ -101,8 +100,7 @@ jobs:
       - name: Commit and Push Updated Files
         if: steps.smart_msg.outputs.has_changes == 'true'
         run: |
-          BOT_EMAIL="github-actions[bot]@https://github.com"
-          git config --local user.email "$BOT_EMAIL"
+          git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
           git commit -m "${{ steps.smart_msg.outputs.message }}"
           git push
