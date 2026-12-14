@@ -51,24 +51,91 @@
 </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
 
-  <!-- NON-BLOCKING UPDATE BANNER -->
-  <div id="swUpdateBanner" role="region" aria-live="polite" aria-labelledby="swUpdateTitle" class="fixed top-2 inset-x-0 z-40 mx-auto max-w-lg px-3 hidden">
-    <div class="rounded-2xl bg-slate-900/95 border border-amber-400/45 shadow-xl p-3 text-white flex items-center justify-between gap-2.5">
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5">
-          <span class="text-sm" aria-hidden="true">🚀</span>
-          <span id="swUpdateTitle" class="text-xs font-bold text-amber-300 truncate">Updated to v1.2.8</span>
-        </div>
-        <p id="swUpdateDesc" class="text-[11px] text-slate-300 mt-0.5 leading-snug">
-          PanchTattva is updated to v1.2.8. Post-update banner &amp; menu version updated to v1.2.8.
+  <!-- FULL-SCREEN MANDATORY UPDATE POPUP OVERLAY -->
+  <div id="swUpdateBanner" role="dialog" aria-modal="true" aria-labelledby="swUpdateTitle" class="hidden fixed inset-0 z-[999] w-screen h-screen bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900/95 to-indigo-950/90 border border-amber-400/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-6 text-center space-y-5 text-white">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-400 flex items-center justify-center text-2xl shadow-lg">
+        ✨
+      </div>
+      <div class="space-y-2">
+        <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
+          PanchTattva Update Required
+        </span>
+        <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
+        <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
         </p>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="swUpdateActionBtn" type="button" onclick="applyPendingServiceWorkerUpdate()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-[11px] whitespace-nowrap">
-          Refresh
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-left text-[11px] text-slate-300 space-y-1">
+        <div class="font-semibold text-amber-300">What's included:</div>
+        <div>• Temple search &amp; accuracy improvements</div>
+        <div>• Smoother scrolling &amp; UI bug fixes</div>
+      </div>
+      <button id="swUpdateActionBtn" type="button" onclick="applyPendingServiceWorkerUpdate()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 hover:brightness-105 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg transition">
+        🔄 Update Now &amp; Enter App
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Top Native App Bar (Clean, Spacious & Uncongested) -->
+  <header class="sticky top-0 z-30 glass border-b border-white/10 px-2.5 py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+      <button id="menuDrawerBtn" type="button" onclick="toggleNavDrawer()" aria-label="Open Menu" title="Menu, Account & Tools" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-amber-400/40 text-amber-300 text-base font-bold flex items-center justify-center shrink-0">☰</button>
+      <button type="button" onclick="switchTab('clock')" title="Go to Home" class="flex items-center gap-1.5 sm:gap-2 min-w-0 text-left shrink-0">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-sm sm:text-base shrink-0 shadow">
+          ఓం
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-base font-bold text-white tracking-tight whitespace-nowrap">PanchTattva</h1>
+          <p id="appSubtitle" class="hidden md:block text-[10px] text-slate-400 truncate">World Clock • Panchangam • Jyothishyam • Sacred Temples</p>
+        </div>
+      </button>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="headerAuthBtn" type="button" onclick="handleHeaderAuthClick()" title="Google Account" class="px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[96px] sm:max-w-[145px] overflow-hidden">
+        <img id="headerAuthAvatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover border border-emerald-300/60 shrink-0" />
+        <span id="headerAuthDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span id="headerAuthLabel" class="truncate min-w-0 block">Sign In</span>
+      </button>
+      <select id="langSwitcher" aria-label="Select Language" onchange="setAppLanguage(this.value)" class="bg-slate-900 border border-amber-400/40 rounded-xl px-2 py-1.5 text-[11px] text-amber-300 font-bold shrink-0">
+        <option value="en">EN</option>
+        <option value="te">తెలుగు</option>
+      </select>
+      <button id="installBtn" type="button" class="hidden px-2 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-bold shrink-0">Install</button>
+      <label for="datePicker" title="Select Date" class="relative w-8 h-8 rounded-xl bg-slate-900 border border-white/15 flex items-center justify-center text-amber-200 text-sm cursor-pointer shrink-0">
+        <span>🗓️</span>
+        <input type="date" id="datePicker" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
+      </label>
+    </div>
+  </header>
+
+  <!-- WELCOME / GMAIL SIGN-IN VS GUEST BIG POPUP (SHOWN WHEN NOT SIGNED IN) -->
+  <div id="welcomeGateModal" class="fixed inset-0 z-[850] hidden bg-slate-950/75 backdrop-blur-md p-4 flex items-center justify-center">
+    <div class="w-full max-w-md rounded-3xl bg-gradient-to-br from-slate-900 via-[#0d142d] to-indigo-950 border border-amber-400/45 shadow-2xl p-5 space-y-4 text-white">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-2xl shadow-lg shrink-0">ఓం</div>
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">WELCOME TO PANCHTATTVA</span>
+          <h2 id="welcomeModalTitle" class="text-lg font-bold text-white leading-tight">Sign in with Gmail for Full Experience</h2>
+        </div>
+      </div>
+
+      <p id="welcomeModalDesc" class="text-xs text-slate-300 leading-relaxed">
+        Unlock the real usage of PanchTattva with your Gmail account—sync your private <strong class="text-amber-200">Kundali profiles</strong>, <strong class="text-emerald-200">Birthdays &amp; Personal Events calendar</strong>, and receive <strong class="text-sky-200">push notifications</strong> for daily Panchangam, festivals, Rahu Kalam &amp; Muhurtham timings.
+      </p>
+
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1.5 text-[11px] text-slate-200">
+        <div class="flex items-center gap-2"><span class="text-emerald-300">✓</span><span>Private cloud backup per user across phone &amp; desktop</span></div>
+        <div class="flex items-center gap-2"><span class="text-amber-300">✓</span><span>Dedicated Birthdays &amp; Personal Events calendar in Menu</span></div>
+        <div class="flex items-center gap-2"><span class="text-sky-300">✓</span><span>Push alerts for Panchangam, festivals &amp; auspicious timings</span></div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button type="button" onclick="signInFromWelcomeModal()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2">
+          <span>✉️</span><span>Sign in with Gmail (Recommended)</span>
         </button>
-        <button type="button" onclick="dismissUpdateBanner()" aria-label="Dismiss update banner" class="px-2 py-1.5 rounded-xl bg-white/10 text-slate-300 text-[11px] font-bold">
-          ✕
+        <button type="button" onclick="continueAsGuestModal()" class="w-full py-2.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-semibold text-xs">
+          Continue with Guest (Local Only)
         </button>
       </div>
     </div>
@@ -147,7 +214,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" data-pt-ver="v1.2.8" class="font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-bold">v1.2.8</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.2.1</span>
       </div>
     </div>
   </aside>
