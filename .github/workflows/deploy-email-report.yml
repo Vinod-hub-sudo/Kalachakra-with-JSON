@@ -25,7 +25,7 @@ jobs:
           SHORT_SHA=$(git rev-parse --short HEAD)
           FILES_CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD | tr '\n' ', ' | sed 's/, $//')
 
-          SUMMARY_HTML=$(python3 -c '
+          SUMMARY_HTML=$(COMMIT_TITLE="$COMMIT_TITLE" FILES_CHANGED="$FILES_CHANGED" python3 - <<'PY'
           import os, subprocess, json, urllib.request, html
 
           api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -38,8 +38,8 @@ jobs:
               diff = ""
 
           if not api_key or not diff.strip():
-              print(f"<p style=\"margin:0;\">{html.escape(commit_title)}</p>")
-              exit(0)
+              print(f'<p style="margin:0;">{html.escape(commit_title)}</p>')
+              raise SystemExit(0)
 
           prompt = (
               "You are a release-notes assistant for a web app (Kalachakra-with-JSON). "
@@ -50,9 +50,7 @@ jobs:
               f"Git Diff:\n{diff[:12000]}"
           )
 
-          base = "https://" + "https://googleapis.com"
-          path = "/v1beta/models/gemini-2.5-flash:generateContent?key="
-          url = base + path + api_key
+          url = f"https://googleapis.com{api_key}"
           payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
           req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
@@ -61,11 +59,12 @@ jobs:
                   data = json.loads(resp.read().decode("utf-8"))
                   text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
                   lines = [l.lstrip("*-• ").strip() for l in text.splitlines() if l.strip()]
-                  bullets = "".join(f"<li style=\"margin-bottom:4px;\">{html.escape(b)}</li>" for b in lines[:4])
-                  print(f"<ul style=\"margin:4px 0 0 18px;padding:0;\">{bullets}</ul>")
+                  bullets = "".join(f'<li style="margin-bottom:4px;">{html.escape(b)}</li>' for b in lines[:4])
+                  print(f'<ul style="margin:4px 0 0 18px;padding:0;">{bullets}</ul>')
           except Exception:
-              print(f"<p style=\\"margin:0;\\">{html.escape(commit_title)}</p>")
-          ' COMMIT_TITLE="$COMMIT_TITLE" FILES_CHANGED="$FILES_CHANGED")
+              print(f'<p style="margin:0;">{html.escape(commit_title)}</p>')
+          PY
+          )
 
           echo "commit_title=$COMMIT_TITLE" >> $GITHUB_OUTPUT
           echo "timestamp=$TIMESTAMP" >> $GITHUB_OUTPUT
