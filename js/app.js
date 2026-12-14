@@ -928,6 +928,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       setTxt('templeTotalHeading', d.templeHeading);
       setTxt('calHintText', d.calHint);
       setTxt('lblFestivalList', d.festListTitle);
+      syncDrawerVersionBadge();
 
       if (typeof updateAuthUiState === 'function') updateAuthUiState(window.PT_AUTH_USER);
       if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
@@ -978,6 +979,14 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
+    const PT_APP_VERSION = 'v1.2.8';
+    function syncDrawerVersionBadge() {
+      const badge = document.getElementById('drawerVersionBadge');
+      if (badge && badge.textContent !== PT_APP_VERSION) {
+        badge.textContent = PT_APP_VERSION;
+      }
+    }
+
     const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras'];
     const ptTabStack = ['clock'];
     let ptHandlingPop = false;
@@ -8145,6 +8154,7 @@ setAppLanguage(currentLang);
     let _swUpdateApplying = false;
 
     function lockAppBehindUpdatePopup() {
+      syncDrawerVersionBadge();
       const modal = document.getElementById('swUpdateBanner');
       if (!modal) return;
       modal.classList.remove('hidden');
@@ -8166,7 +8176,7 @@ setAppLanguage(currentLang);
       const desc = document.getElementById('swUpdateDesc');
       if (btn) {
         btn.disabled = true;
-        btn.textContent = '⏳ Updating App...';
+        btn.innerHTML = '<span>⏳</span><span>Updating to ' + PT_APP_VERSION + '...</span>';
       }
       if (desc) {
         desc.textContent = 'A new update is available. Ensure to update to use more features and bug fixes. Applying update now...';
@@ -8183,11 +8193,16 @@ setAppLanguage(currentLang);
         }
       } catch (e) {}
       setTimeout(() => {
+        unlockAppAfterUpdatePopup();
         window.location.reload();
       }, 450);
     };
 
     (function wireServiceWorkerUpdateBanner() {
+      syncDrawerVersionBadge();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncDrawerVersionBadge, { once: true });
+      }
       if (!('serviceWorker' in navigator)) return;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (_swUpdateApplying) {
