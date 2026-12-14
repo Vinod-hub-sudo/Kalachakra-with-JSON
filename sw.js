@@ -1,9 +1,8 @@
-const CACHE_NAME = 'panchtattva-v1.2.8';
+const CACHE_NAME = 'panchtattva-v1.3.1';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './css/styles.css',
-  './styles.css',
   './js/app.js',
   './js/astronomy.js',
   './js/temples-geo.js',

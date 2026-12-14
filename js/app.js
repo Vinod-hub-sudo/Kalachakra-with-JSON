@@ -979,7 +979,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const PT_APP_VERSION = 'v1.2.8';
+    const PT_APP_VERSION = 'v1.3.1';
     function syncDrawerVersionBadge() {
       const badge = document.getElementById('drawerVersionBadge');
       if (badge && badge.textContent !== PT_APP_VERSION) {
@@ -1457,8 +1457,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const ssMin = sun.ss.total;
       const isNight = curMin >= ssMin || curMin < srMin;
 
+      const lunarWrap = document.getElementById('lunarTrackerWrap');
       if (solarSvg) solarSvg.style.display = isNight ? 'none' : 'block';
       if (lunarSvg) lunarSvg.style.display = isNight ? 'block' : 'none';
+      if (lunarWrap) lunarWrap.style.display = isNight ? 'block' : 'none';
 
       const nextDay = new Date(selectedDate.getTime() + 86400000);
       const nextSun = calcSunTimes(nextDay, activeCity.lat, activeCity.lon, activeCity.tz);
@@ -2868,46 +2870,71 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function tickClocks() {
       const now = new Date();
-      const activeCity = cities[selectedCityIndex] || cities[0];
+      const activeCity = (typeof cities !== 'undefined' && Array.isArray(cities) && cities[selectedCityIndex]) ? cities[selectedCityIndex] : { name: 'Secunderabad', tz: 'Asia/Kolkata', lat: 17.4344, lon: 78.5013, label: 'IST • Home' };
       const slEl = document.getElementById('clockFormatSlider');
       const mLblEl = document.getElementById('clockModeLabel');
       if (slEl && String(slEl.value) !== (use24HourClock ? '1' : '0')) slEl.value = use24HourClock ? '1' : '0';
       if (mLblEl) mLblEl.textContent = use24HourClock ? '24h' : '12h';
-      document.getElementById('heroTime').textContent = now.toLocaleTimeString(use24HourClock ? 'en-GB' : 'en-US', { timeZone: activeCity.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !use24HourClock });
-      document.getElementById('heroDate').textContent = now.toLocaleDateString('en-IN', { timeZone: activeCity.tz, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+      const heroTimeEl = document.getElementById('heroTime');
+      const heroDateEl = document.getElementById('heroDate');
+      try {
+        if (heroTimeEl) heroTimeEl.textContent = now.toLocaleTimeString(use24HourClock ? 'en-GB' : 'en-US', { timeZone: activeCity.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !use24HourClock });
+      } catch (e) {
+        if (heroTimeEl) heroTimeEl.textContent = now.toLocaleTimeString(use24HourClock ? 'en-GB' : 'en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !use24HourClock });
+      }
+      try {
+        if (heroDateEl) heroDateEl.textContent = now.toLocaleDateString('en-IN', { timeZone: activeCity.tz, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (e) {
+        if (heroDateEl) heroDateEl.textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
       const heroTempEl = document.getElementById('heroCityTemp');
-      if (heroTempEl) heroTempEl.textContent = getCityTempLabel(activeCity);
+      if (heroTempEl) {
+        try { heroTempEl.textContent = getCityTempLabel(activeCity); } catch (e) {}
+      }
 
-      // Update Sun Dot position along Quadratic Bezier M 32 108 Q 180 -12 328 108
-      const sun = calcSunTimes(selectedDate, activeCity.lat, activeCity.lon, activeCity.tz);
-      const cityParts = new Date(now.toLocaleString('en-US', { timeZone: activeCity.tz }));
-      const curMin = cityParts.getHours() * 60 + cityParts.getMinutes();
-      const progress = Math.max(0.02, Math.min(0.98, (curMin - sun.sr.total) / Math.max(1, sun.spanMin)));
-      const bx = (1 - progress) * (1 - progress) * 32 + 2 * (1 - progress) * progress * 180 + progress * progress * 328;
-      const by = (1 - progress) * (1 - progress) * 108 + 2 * (1 - progress) * progress * (-12) + progress * progress * 108;
-      const sunDot = document.getElementById('sunDot');
-      const sunHalo = document.getElementById('sunHalo');
-      if (sunDot) { sunDot.setAttribute('cx', bx.toFixed(1)); sunDot.setAttribute('cy', by.toFixed(1)); }
-      if (sunHalo) { sunHalo.setAttribute('cx', bx.toFixed(1)); sunHalo.setAttribute('cy', by.toFixed(1)); }
-      const dayTagEl = document.getElementById('heroDayRel');
-      if (dayTagEl) dayTagEl.textContent = getRelativeDayTag(now, activeCity.tz);
-      try { updateSkyAndLunarArcs(activeCity, now, sun, curMin); } catch (e) {}
-      try { updateGoldenHourAndOverlap(now, activeCity, sun); } catch (e) {}
-      try { const pNow = getPanchangam(now, activeCity.tz); updateMoonPhaseFromTithi(pNow.tithiIdx, ((pNow.moonSid - pNow.sunSid) % 360 + 360) % 360); updateCelestialTelemetry(now, activeCity, pNow); } catch (e) {}
+      try {
+        const sun = calcSunTimes(selectedDate, activeCity.lat, activeCity.lon, activeCity.tz);
+        const cityParts = new Date(now.toLocaleString('en-US', { timeZone: activeCity.tz }));
+        const curMin = cityParts.getHours() * 60 + cityParts.getMinutes();
+        const progress = Math.max(0.02, Math.min(0.98, (curMin - sun.sr.total) / Math.max(1, sun.spanMin)));
+        const bx = (1 - progress) * (1 - progress) * 32 + 2 * (1 - progress) * progress * 180 + progress * progress * 328;
+        const by = (1 - progress) * (1 - progress) * 108 + 2 * (1 - progress) * progress * (-12) + progress * progress * 108;
+        const sunDot = document.getElementById('sunDot');
+        const sunHalo = document.getElementById('sunHalo');
+        if (sunDot) { sunDot.setAttribute('cx', bx.toFixed(1)); sunDot.setAttribute('cy', by.toFixed(1)); }
+        if (sunHalo) { sunHalo.setAttribute('cx', bx.toFixed(1)); sunHalo.setAttribute('cy', by.toFixed(1)); }
+        const dayTagEl = document.getElementById('heroDayRel');
+        if (dayTagEl) dayTagEl.textContent = getRelativeDayTag(now, activeCity.tz);
+        try { updateSkyAndLunarArcs(activeCity, now, sun, curMin); } catch (e) {}
+        try { updateGoldenHourAndOverlap(now, activeCity, sun); } catch (e) {}
+      } catch (e) {}
 
-      document.getElementById('cityList').innerHTML = cities.map((c, idx) => `
-        <div onclick="pickCity(${idx})" class="${idx===selectedCityIndex?'gold-border bg-amber-500/10':'glass'} rounded-2xl p-3 cursor-pointer relative">
-          <div class="flex items-center justify-between gap-1">
-            <div class="text-xs font-bold text-white truncate">${localizePlaceName(c.name)}</div>
-            ${cities.length > 1 ? `<button type="button" onclick="deleteCity(event, ${idx})" title="Remove city" class="w-5 h-5 rounded-full bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 text-[10px] flex items-center justify-center shrink-0">✕</button>` : ''}
-          </div>
-          <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-bold text-amber-300">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
-          <div class="mt-1.5 space-y-1">
-            <div class="text-[10px] text-slate-400 truncate">${currentLang === 'te' ? c.label.replace('IST • Home', 'భారత సమయం • స్వస్థానం').replace('Selected Location', 'ఎంచుకున్న ప్రదేశం') : c.label}</div>
-            <div class="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-200 leading-snug break-words">${getCityTempLabel(c)}</div>
-          </div>
-        </div>
-      `).join('');
+      try {
+        const pNow = getPanchangam(now, activeCity.tz);
+        updateMoonPhaseFromTithi(pNow.tithiIdx, ((pNow.moonSid - pNow.sunSid) % 360 + 360) % 360);
+        updateCelestialTelemetry(now, activeCity, pNow);
+      } catch (e) {}
+
+      const cityListEl = document.getElementById('cityList');
+      if (cityListEl && Array.isArray(cities)) {
+        try {
+          cityListEl.innerHTML = cities.map((c, idx) => `
+            <div onclick="pickCity(${idx})" class="${idx===selectedCityIndex?'gold-border bg-amber-500/10':'glass'} rounded-2xl p-3 cursor-pointer relative">
+              <div class="flex items-center justify-between gap-1">
+                <div class="text-xs font-bold text-white truncate">${localizePlaceName(c.name)}</div>
+                ${cities.length > 1 ? `<button type="button" onclick="deleteCity(event, ${idx})" title="Remove city" class="w-5 h-5 rounded-full bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 text-[10px] flex items-center justify-center shrink-0">✕</button>` : ''}
+              </div>
+              <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-bold text-amber-300">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
+              <div class="mt-1.5 space-y-1">
+                <div class="text-[10px] text-slate-400 truncate">${currentLang === 'te' ? c.label.replace('IST • Home', 'భారత సమయం • స్వస్థానం').replace('Selected Location', 'ఎంచుకున్న ప్రదేశం') : c.label}</div>
+                <div class="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-200 leading-snug break-words">${getCityTempLabel(c)}</div>
+              </div>
+            </div>
+          `).join('');
+        } catch (e) {}
+      }
     }
 
     // 4. TRADITIONAL VAKYA / SURYA SIDDHANTA PANCHANGAM ENGINE (Tangirala Family Lineage • Sri Venkatrama & Co)
@@ -8199,22 +8226,24 @@ setAppLanguage(currentLang);
     };
 
     (function wireServiceWorkerUpdateBanner() {
+      unlockAppAfterUpdatePopup();
       syncDrawerVersionBadge();
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncDrawerVersionBadge, { once: true });
+        document.addEventListener('DOMContentLoaded', () => {
+          unlockAppAfterUpdatePopup();
+          syncDrawerVersionBadge();
+        }, { once: true });
       }
       if (!('serviceWorker' in navigator)) return;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (_swUpdateApplying) {
           unlockAppAfterUpdatePopup();
           window.location.reload();
-        } else {
-          lockAppBehindUpdatePopup();
         }
       });
       navigator.serviceWorker.ready.then((reg) => {
         _pendingSwReg = reg;
-        if (reg.waiting) {
+        if (reg.waiting && navigator.serviceWorker.controller) {
           lockAppBehindUpdatePopup();
         }
         reg.addEventListener('updatefound', () => {

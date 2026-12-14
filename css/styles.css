@@ -306,3 +306,5 @@ body.te-font-lg .font-telugu {
 .glass {
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
+
+.pt-update-overlay.hidden { display: none !important; }
