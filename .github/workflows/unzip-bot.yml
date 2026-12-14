@@ -5,11 +5,11 @@ on:
     branches:
       - main
     paths:
-      - 'uploads/**.zip'   # Runs whenever you upload ANY .zip file into the 'uploads' folder
-  workflow_dispatch:       # Allows manual runs from the Actions tab
+      - '*.zip'            # Watches for ANY .zip file uploaded directly to the main page
+  workflow_dispatch:
 
 permissions:
-  contents: write          # Grants permission to update files and delete the processed zip
+  contents: write
 
 jobs:
   extract-and-update:
@@ -21,15 +21,10 @@ jobs:
 
       - name: Extract ZIP to Root Directory
         run: |
-          # Loop through any .zip file inside the uploads/ folder
-          for zipfile in uploads/*.zip; do
+          for zipfile in *.zip; do
             if [ -f "$zipfile" ]; then
               echo "Extracting $zipfile..."
-              
-              # -o overwrites existing files in css/, data/, js/, and root without prompting
               unzip -o "$zipfile" -d ./
-              
-              # Delete the zip file after extraction so it doesn't clutter the repo
               rm "$zipfile"
             fi
           done
@@ -41,7 +36,6 @@ jobs:
           
           git add .
           
-          # Only commit if files actually changed
           if ! git diff-index --quiet HEAD; then
             git commit -m "Bot: Extracted zip and updated repository files"
             git push
