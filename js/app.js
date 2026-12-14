@@ -1068,20 +1068,72 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (typeof updateJumpToBottomBanner === 'function') setTimeout(updateJumpToBottomBanner, 80);
     };
 
+    function getActualContentBottomScrollTop() {
+      const mainEl = document.querySelector('main');
+      const navEl = document.querySelector('nav[role="tablist"]');
+      const navH = navEl ? navEl.getBoundingClientRect().height : 56;
+      if (mainEl) {
+        const visibleSection = Array.from(mainEl.querySelectorAll('section')).find(s => !s.classList.contains('hidden'));
+        const anchorEl = visibleSection || mainEl;
+        const rect = anchorEl.getBoundingClientRect();
+        const absBottom = rect.bottom + (window.scrollY || window.pageYOffset || 0);
+        const desired = Math.max(0, Math.round(absBottom - window.innerHeight + navH + 14));
+        const docMax = Math.max(0, Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight);
+        return Math.min(docMax, desired);
+      }
+      return Math.max(0, Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight);
+    }
+
     window.scrollToPageBottom = () => {
-      const target = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      const target = getActualContentBottomScrollTop();
       window.scrollTo({ top: target, behavior: 'smooth' });
+      setTimeout(updateJumpToBottomBanner, 320);
+    };
+
+    window.scrollToPageTop = () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(updateJumpToBottomBanner, 320);
+    };
+
+    window.handleFloatingScrollClick = () => {
+      const btn = document.getElementById('scrollNavBtn');
+      if (btn && btn.dataset.mode === 'top') {
+        window.scrollToPageTop();
+      } else {
+        window.scrollToPageBottom();
+      }
     };
 
     function updateJumpToBottomBanner() {
       const banner = document.getElementById('jumpToBottomBanner');
-      if (!banner) return;
-      const doc = document.documentElement;
-      const scrollTop = window.scrollY || doc.scrollTop || 0;
-      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
-      const nearBottom = maxScroll < 140 || (maxScroll - scrollTop) < 90;
-      banner.classList.toggle('opacity-0', nearBottom);
-      banner.classList.toggle('pointer-events-none', nearBottom);
+      const btn = document.getElementById('scrollNavBtn');
+      const iconEl = document.getElementById('scrollNavIcon');
+      const labelEl = document.getElementById('scrollNavLabel');
+      if (!banner || !btn) return;
+
+      const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      const bottomTarget = getActualContentBottomScrollTop();
+      const docMax = Math.max(0, Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight);
+      const effectiveBottom = Math.min(docMax, bottomTarget);
+
+      if (effectiveBottom < 80) {
+        banner.classList.add('opacity-0', 'pointer-events-none');
+        return;
+      }
+      banner.classList.remove('opacity-0', 'pointer-events-none');
+
+      const atBottom = scrollTop >= Math.max(0, effectiveBottom - 48);
+      if (atBottom) {
+        btn.dataset.mode = 'top';
+        btn.setAttribute('aria-label', 'Go to Top');
+        if (iconEl) iconEl.textContent = '⬆';
+        if (labelEl) labelEl.textContent = currentLang === 'te' ? 'పైకి వెళ్ళండి' : 'Go to Top';
+      } else {
+        btn.dataset.mode = 'bottom';
+        btn.setAttribute('aria-label', 'Jump to Bottom');
+        if (iconEl) iconEl.textContent = '⬇';
+        if (labelEl) labelEl.textContent = currentLang === 'te' ? 'క్రిందికి వెళ్ళండి' : 'Jump to Bottom';
+      }
     }
     window.addEventListener('scroll', updateJumpToBottomBanner, { passive: true });
     window.addEventListener('resize', updateJumpToBottomBanner, { passive: true });
@@ -3971,8 +4023,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         });
         if (Object.keys(map).length > 0) {
           LIVE_OSRM_ROAD_KM_CACHE[oKey] = map;
-          if (typeof renderTemples === 'function') renderTemples();
-          if (typeof renderYatraPlanner === 'function') renderYatraPlanner();
+          if (getOsrmOriginKey(userOrigin?.lat, userOrigin?.lon) === oKey) {
+            if (typeof renderTemples === 'function') renderTemples();
+            if (typeof renderYatraPlanner === 'function') renderYatraPlanner();
+          }
         }
       } catch (e) {
       } finally {
@@ -8080,12 +8134,7 @@ setAppLanguage(currentLang);
   const obs = new MutationObserver(applyBg);
   if (document.body) obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        const b = document.getElementById('swUpdateBanner');
-        if (b) b.classList.remove('hidden');
-      });
-    }
+
 
 
     // ==========================================================================
@@ -8093,26 +8142,65 @@ setAppLanguage(currentLang);
     // MOON PHASE WIDGET & 2026–2075 FESTIVAL/VRATAM QUICK-SEARCH
     // ==========================================================================
     let _pendingSwReg = null;
-    window.applyPendingServiceWorkerUpdate = () => {
+    let _swUpdateApplying = false;
+
+    function lockAppBehindUpdatePopup() {
+      const modal = document.getElementById('swUpdateBanner');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      document.documentElement.classList.add('overflow-hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function unlockAppAfterUpdatePopup() {
+      const modal = document.getElementById('swUpdateBanner');
+      if (modal) modal.classList.add('hidden');
+      document.documentElement.classList.remove('overflow-hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    window.applyPendingServiceWorkerUpdate = async () => {
+      if (_swUpdateApplying) return;
+      _swUpdateApplying = true;
+      const btn = document.getElementById('swUpdateActionBtn');
+      const desc = document.getElementById('swUpdateDesc');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Updating App...';
+      }
+      if (desc) {
+        desc.textContent = 'A new update is available. Ensure to update to use more features and bug fixes. Applying update now...';
+      }
       try {
-        if (_pendingSwReg && _pendingSwReg.waiting) {
-          _pendingSwReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        if ('serviceWorker' in navigator) {
+          const reg = _pendingSwReg || await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            try { await reg.update(); } catch (e) {}
+            if (reg.waiting) {
+              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+          }
         }
       } catch (e) {}
-      window.location.reload();
+      setTimeout(() => {
+        window.location.reload();
+      }, 450);
     };
 
     (function wireServiceWorkerUpdateBanner() {
       if (!('serviceWorker' in navigator)) return;
-      const showBanner = () => {
-        const b = document.getElementById('swUpdateBanner');
-        if (b) b.classList.remove('hidden');
-      };
-      navigator.serviceWorker.addEventListener('controllerchange', showBanner);
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (_swUpdateApplying) {
+          unlockAppAfterUpdatePopup();
+          window.location.reload();
+        } else {
+          lockAppBehindUpdatePopup();
+        }
+      });
       navigator.serviceWorker.ready.then((reg) => {
+        _pendingSwReg = reg;
         if (reg.waiting) {
-          _pendingSwReg = reg;
-          showBanner();
+          lockAppBehindUpdatePopup();
         }
         reg.addEventListener('updatefound', () => {
           const nw = reg.installing;
@@ -8120,7 +8208,7 @@ setAppLanguage(currentLang);
           nw.addEventListener('statechange', () => {
             if (nw.state === 'installed' && navigator.serviceWorker.controller) {
               _pendingSwReg = reg;
-              showBanner();
+              lockAppBehindUpdatePopup();
             }
           });
         });
@@ -8849,28 +8937,16 @@ setAppLanguage(currentLang);
     }
 
     function getTemplePrimaryExternalLink(t, fallbackDriveUrl) {
-      if (t && t.id === 't_alwal_old_balaji') {
-        return {
-          href: buildTempleGoogleSearchUrl(t),
-          label: '🔍 Temple in Google ↗'
-        };
-      }
       return {
-        href: fallbackDriveUrl,
-        label: '🚗 Road Map'
+        href: buildTempleGoogleSearchUrl(t),
+        label: '🔍 Temple in Google ↗'
       };
     }
 
     function getTempleModalRouteLink(t, fallbackDriveUrl) {
-      if (t && t.id === 't_alwal_old_balaji') {
-        return {
-          href: buildTempleGoogleSearchUrl(t),
-          label: '🔍 Temple in Google ↗'
-        };
-      }
       return {
-        href: fallbackDriveUrl,
-        label: '🚗 Exact Gate Route ↗'
+        href: buildTempleGoogleSearchUrl(t),
+        label: '🔍 Temple in Google ↗'
       };
     }
 
