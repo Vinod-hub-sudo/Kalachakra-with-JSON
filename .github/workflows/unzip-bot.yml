@@ -1,0 +1,50 @@
+name: Extract Zip and Update Repo
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'uploads/**.zip'   # Runs whenever you upload ANY .zip file into the 'uploads' folder
+  workflow_dispatch:       # Allows manual runs from the Actions tab
+
+permissions:
+  contents: write          # Grants permission to update files and delete the processed zip
+
+jobs:
+  extract-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP to Root Directory
+        run: |
+          # Loop through any .zip file inside the uploads/ folder
+          for zipfile in uploads/*.zip; do
+            if [ -f "$zipfile" ]; then
+              echo "Extracting $zipfile..."
+              
+              # -o overwrites existing files in css/, data/, js/, and root without prompting
+              unzip -o "$zipfile" -d ./
+              
+              # Delete the zip file after extraction so it doesn't clutter the repo
+              rm "$zipfile"
+            fi
+          done
+
+      - name: Commit and Push Updated Files
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          
+          git add .
+          
+          # Only commit if files actually changed
+          if ! git diff-index --quiet HEAD; then
+            git commit -m "Bot: Extracted zip and updated repository files"
+            git push
+          else
+            echo "No file changes detected after extraction."
+          fi
