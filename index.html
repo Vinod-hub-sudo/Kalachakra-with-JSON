@@ -690,6 +690,7 @@
             </select>
           </div>
         </div>
+        <div id="panchangMethodBrief" class="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-slate-200 leading-snug"></div>
         <div class="grid grid-cols-1 gap-2 mt-3" id="panchaAngasGrid"></div>
 
         <div id="krishnaTithiExplainBox" class="mt-3"></div>
@@ -1272,6 +1273,7 @@
               </select>
             </div>
           </div>
+          <div id="settingsMethodBrief" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-slate-200 leading-snug"></div>
         </div>
 
         <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
@@ -1428,7 +1430,15 @@
         <div id="fullMantraContentBox" class="space-y-3 max-h-[68vh] overflow-y-auto pr-1"></div>
       </div>
     </section>
-  </main>
+  
+  <!-- JUMP TO BOTTOM BANNER (VISIBLE ACROSS ALL TABS) -->
+  <div id="jumpToBottomBanner" class="fixed bottom-16 right-3 z-30 transition-opacity duration-200">
+    <button type="button" onclick="scrollToPageBottom()" aria-label="Jump to Bottom"
+      class="px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-amber-500 hover:text-slate-950 backdrop-blur-md border border-amber-400/45 text-amber-200 text-[11px] font-bold shadow-lg flex items-center gap-1.5">
+      <span>⬇</span><span>Jump to Bottom</span>
+    </button>
+  </div>
+</main>
 
   <!-- Temple Transparent Frosted-Glass Sub-Tab Overlay -->
   <div id="templeModal" class="fixed inset-0 z-50 hidden bg-slate-950/35 backdrop-blur-md overflow-y-auto p-3 flex items-start justify-center">
