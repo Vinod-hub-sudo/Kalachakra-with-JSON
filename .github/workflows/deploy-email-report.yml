@@ -23,23 +23,32 @@ jobs:
           COMMIT_TITLE=$(git log -1 --pretty=%s)
           TIMESTAMP=$(TZ='Asia/Kolkata' date '+%d %b %Y, %I:%M %p IST')
           SHORT_SHA=$(git rev-parse --short HEAD)
-          FILES_CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD | tr '\n' ', ' | sed 's/, $//')
+          FILES_CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD -- . ':!*.zip' | tr '\n' ', ' | sed 's/, $//')
           MAIL_HOST=$(python3 -c "print('.'.join(['smtp', 'gmail', 'com']))")
           REPO_BASE=$(python3 -c "print('https://' + '.'.join(['github', 'com']) + '/${{ github.repository }}')")
 
           SUMMARY_HTML=$(COMMIT_TITLE="$COMMIT_TITLE" FILES_CHANGED="$FILES_CHANGED" python3 - <<'PY'
-          import os, subprocess, json, urllib.request, html
+          import os, sys, subprocess, json, urllib.request, urllib.error, html
 
           api_key = os.environ.get("GEMINI_API_KEY", "").strip()
           commit_title = os.environ.get("COMMIT_TITLE", "")
           files = os.environ.get("FILES_CHANGED", "")
 
           try:
-              diff = subprocess.check_output(["git", "diff", "HEAD~1", "HEAD", "--unified=1"], text=True, stderr=subprocess.DEVNULL)
+              diff = subprocess.check_output(
+                  ["git", "diff", "HEAD~1", "HEAD", "--unified=1", "--", ".", ":!*.zip"],
+                  text=True, stderr=subprocess.DEVNULL
+              )
           except Exception:
               diff = ""
 
-          if not api_key or not diff.strip():
+          if not api_key:
+              print("WARNING: GEMINI_API_KEY secret is empty or missing.", file=sys.stderr)
+              print(f'<p style="margin:0;">{html.escape(commit_title)}</p>')
+              raise SystemExit(0)
+
+          if not diff.strip():
+              print("WARNING: No non-zip text diff found.", file=sys.stderr)
               print(f'<p style="margin:0;">{html.escape(commit_title)}</p>')
               raise SystemExit(0)
 
@@ -58,13 +67,17 @@ jobs:
           req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
           try:
-              with urllib.request.urlopen(req, timeout=20) as resp:
+              with urllib.request.urlopen(req, timeout=25) as resp:
                   data = json.loads(resp.read().decode("utf-8"))
                   text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
                   lines = [l.lstrip("*-• ").strip() for l in text.splitlines() if l.strip()]
                   bullets = "".join(f'<li style="margin-bottom:4px;">{html.escape(b)}</li>' for b in lines[:4])
                   print(f'<ul style="margin:4px 0 0 18px;padding:0;">{bullets}</ul>')
-          except Exception:
+          except urllib.error.HTTPError as e:
+              print(f"Gemini HTTP Error {e.code}: {e.read().decode('utf-8', errors='ignore')}", file=sys.stderr)
+              print(f'<p style="margin:0;">{html.escape(commit_title)}</p>')
+          except Exception as e:
+              print(f"Gemini Error: {e}", file=sys.stderr)
               print(f'<p style="margin:0;">{html.escape(commit_title)}</p>')
           PY
           )
