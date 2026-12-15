@@ -24,6 +24,8 @@ jobs:
           TIMESTAMP=$(TZ='Asia/Kolkata' date '+%d %b %Y, %I:%M %p IST')
           SHORT_SHA=$(git rev-parse --short HEAD)
           FILES_CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD | tr '\n' ', ' | sed 's/, $//')
+          MAIL_HOST=$(python3 -c "print('.'.join(['smtp', 'gmail', 'com']))")
+          REPO_BASE=$(python3 -c "print('https://' + '.'.join(['github', 'com']) + '/${{ github.repository }}')")
 
           SUMMARY_HTML=$(COMMIT_TITLE="$COMMIT_TITLE" FILES_CHANGED="$FILES_CHANGED" python3 - <<'PY'
           import os, subprocess, json, urllib.request, html
@@ -50,7 +52,8 @@ jobs:
               f"Git Diff:\n{diff[:12000]}"
           )
 
-          url = f"https://googleapis.com{api_key}"
+          host = ".".join(["generativelanguage", "googleapis", "com"])
+          url = f"https://{host}/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
           payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
           req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
@@ -70,6 +73,8 @@ jobs:
           echo "timestamp=$TIMESTAMP" >> $GITHUB_OUTPUT
           echo "short_sha=$SHORT_SHA" >> $GITHUB_OUTPUT
           echo "files_changed=$FILES_CHANGED" >> $GITHUB_OUTPUT
+          echo "mail_host=$MAIL_HOST" >> $GITHUB_OUTPUT
+          echo "repo_base=$REPO_BASE" >> $GITHUB_OUTPUT
 
           {
             echo 'summary_html<<EOF'
@@ -80,7 +85,7 @@ jobs:
       - name: Send Email Report
         uses: dawidd6/action-send-mail@v3
         with:
-          server_address: https://gmail.com
+          server_address: ${{ steps.info.outputs.mail_host }}
           server_port: 465
           secure: true
           username: ${{ secrets.MAIL_USERNAME }}
@@ -115,10 +120,10 @@ jobs:
                   <a href="https://${{ github.repository_owner }}.github.io/Kalachakra-with-JSON/" style="display: block; text-align: center; background-color: #1a7f37; color: #ffffff; padding: 10px 14px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; margin-bottom: 8px;">
                     Open Live Site
                   </a>
-                  <a href="https://github.com{{ github.repository }}/commit/${{ github.event.workflow_run.head_sha }}" style="display: block; text-align: center; background-color: #0969da; color: #ffffff; padding: 10px 14px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; margin-bottom: 8px;">
+                  <a href="${{ steps.info.outputs.repo_base }}/commit/${{ github.event.workflow_run.head_sha }}" style="display: block; text-align: center; background-color: #0969da; color: #ffffff; padding: 10px 14px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; margin-bottom: 8px;">
                     View Exact Line Changes &amp; Revert
                   </a>
-                  <a href="https://github.com{{ github.repository }}/commits/${{ github.event.workflow_run.head_branch }}" style="display: block; text-align: center; background-color: #f6f8fa; color: #24292f; border: 1px solid #d0d7de; padding: 10px 14px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; margin-bottom: 8px;">
+                  <a href="${{ steps.info.outputs.repo_base }}/commits/${{ github.event.workflow_run.head_branch }}" style="display: block; text-align: center; background-color: #f6f8fa; color: #24292f; border: 1px solid #d0d7de; padding: 10px 14px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; margin-bottom: 8px;">
                     Browse All Previous Versions
                   </a>
                   <a href="${{ github.event.workflow_run.html_url }}" style="display: block; text-align: center; color: #57606a; padding: 6px; text-decoration: none; font-size: 12px;">
