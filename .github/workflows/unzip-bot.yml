@@ -48,17 +48,27 @@ jobs:
           echo "has_changes=true" >> $GITHUB_OUTPUT
 
           COMMIT_MSG=$(ZIP_NAMES="$ZIP_NAMES" python3 - <<'PY'
-          import os, subprocess, json, urllib.request
+          import os, sys, subprocess, json, urllib.request, urllib.error
 
           api_key = os.environ.get("GEMINI_API_KEY", "").strip()
           zip_names = os.environ.get("ZIP_NAMES", "archive.zip") or "archive.zip"
-          changed_files = subprocess.check_output(["git", "diff", "--cached", "--name-only"], text=True).strip()
-          diff = subprocess.check_output(["git", "diff", "--cached", "--unified=1"], text=True, stderr=subprocess.DEVNULL)
+          changed_files = subprocess.check_output(
+              ["git", "diff", "--cached", "--name-only", "--", ".", ":!*.zip"], text=True
+          ).strip()
+          diff = subprocess.check_output(
+              ["git", "diff", "--cached", "--unified=1", "--", ".", ":!*.zip"], text=True, stderr=subprocess.DEVNULL
+          )
 
           fallback_subject = f"Update site from {zip_names}"
           fallback_body = f"Updated files:\n{changed_files}"
 
-          if not api_key or not diff.strip():
+          if not api_key:
+              print("WARNING: GEMINI_API_KEY secret is empty or missing.", file=sys.stderr)
+              print(f"{fallback_subject}\n\n{fallback_body}")
+              raise SystemExit(0)
+
+          if not diff.strip():
+              print("WARNING: No non-zip text diff found.", file=sys.stderr)
               print(f"{fallback_subject}\n\n{fallback_body}")
               raise SystemExit(0)
 
@@ -80,14 +90,18 @@ jobs:
           req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
           try:
-              with urllib.request.urlopen(req, timeout=20) as resp:
+              with urllib.request.urlopen(req, timeout=25) as resp:
                   data = json.loads(resp.read().decode("utf-8"))
                   text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
                   lines = [l.strip() for l in text.splitlines() if l.strip()]
                   title = lines[0].lstrip("#*- ").strip()[:72]
                   details = "\n".join(lines[1:]) if len(lines) > 1 else fallback_body
                   print(f"{title}\n\n{details}")
-          except Exception:
+          except urllib.error.HTTPError as e:
+              print(f"Gemini HTTP Error {e.code}: {e.read().decode('utf-8', errors='ignore')}", file=sys.stderr)
+              print(f"{fallback_subject}\n\n{fallback_body}")
+          except Exception as e:
+              print(f"Gemini Error: {e}", file=sys.stderr)
               print(f"{fallback_subject}\n\n{fallback_body}")
           PY
           )
