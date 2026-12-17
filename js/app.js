@@ -2158,7 +2158,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const cx = parseFloat(moonDot.getAttribute('cx') || '180');
         const cy = parseFloat(moonDot.getAttribute('cy') || '48');
         const r = parseFloat(moonDot.getAttribute('r') || '7.5');
-        // Shade ONLY the dark (unlit) portion so bright waxing/waning moon is clearly luminous
+        // Shade ONLY the unlit portion accurately:
+        // Waxing (Shukla): lit on RIGHT, dark shadow on LEFT (sweep=1 goes left from top to bottom).
+        // Waning (Krishna): lit on LEFT, dark shadow on RIGHT (sweep=0 goes right from top to bottom).
         if (tithiIdx === 14 || info.illum >= 0.99) {
           moonDot.setAttribute('fill', '#fef08a');
           overlay.setAttribute('d', '');
@@ -2166,19 +2168,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           moonDot.setAttribute('fill', '#1e293b');
           overlay.setAttribute('d', '');
         } else if (info.waxing) {
-          // Bright right side, dark sliver on left side
-          moonDot.setAttribute('fill', '#fef9c3');
-          const darkFrac = 1 - info.illum;
-          const rx = Math.max(0.4, Math.abs(1 - 2 * darkFrac) * r);
-          const bulgeSweep = darkFrac > 0.5 ? 1 : 0;
-          overlay.setAttribute('d', `M ${cx},${cy - r} A ${r},${r} 0 0,0 ${cx},${cy + r} A ${rx.toFixed(2)},${r} 0 0,${bulgeSweep} ${cx},${cy - r} Z`);
-        } else {
-          // Bright left side, dark sliver on right side
           moonDot.setAttribute('fill', '#fef9c3');
           const darkFrac = 1 - info.illum;
           const rx = Math.max(0.4, Math.abs(1 - 2 * darkFrac) * r);
           const bulgeSweep = darkFrac > 0.5 ? 0 : 1;
           overlay.setAttribute('d', `M ${cx},${cy - r} A ${r},${r} 0 0,1 ${cx},${cy + r} A ${rx.toFixed(2)},${r} 0 0,${bulgeSweep} ${cx},${cy - r} Z`);
+        } else {
+          moonDot.setAttribute('fill', '#fef9c3');
+          const darkFrac = 1 - info.illum;
+          const rx = Math.max(0.4, Math.abs(1 - 2 * darkFrac) * r);
+          const bulgeSweep = darkFrac > 0.5 ? 1 : 0;
+          overlay.setAttribute('d', `M ${cx},${cy - r} A ${r},${r} 0 0,0 ${cx},${cy + r} A ${rx.toFixed(2)},${r} 0 0,${bulgeSweep} ${cx},${cy - r} Z`);
         }
       }
     }
@@ -7568,8 +7568,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const refMoment = isTodaySelected ? new Date() : new Date(Date.UTC(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), 1, 0, 0));
       const panchang = getPanchangam(refMoment, city.tz);
 
+      const selDateFmt = selectedDate.toLocaleDateString(currentLang === 'te' ? 'te-IN' : 'en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const dateTagTxt = isTodaySelected ? (currentLang === 'te' ? `నేడు • ${selDateFmt}` : `Today • ${selDateFmt}`) : `📅 ${selDateFmt}`;
       document.getElementById('heroCityName').textContent = localizePlaceName(city.name);
-      document.getElementById('heroCitySub').textContent = `${city.label} • ${city.lat.toFixed(2)}°N, ${city.lon.toFixed(2)}°E`;
+      document.getElementById('heroCitySub').textContent = `${dateTagTxt} • ${city.label} • ${city.lat.toFixed(2)}°N, ${city.lon.toFixed(2)}°E`;
       document.getElementById('svgSunrise').textContent = sun.sr.str24;
       document.getElementById('svgNoon').textContent = sun.nn.str24;
       document.getElementById('svgSunset').textContent = sun.ss.str24;
@@ -7578,7 +7580,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       document.getElementById('cardDaylight').textContent = sun.spanStr;
       document.getElementById('muhurthamCityTag').textContent = city.name;
 
-      document.getElementById('panchangSub').textContent = `${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha}`;
+      const panchDateLabel = selectedDate.toLocaleDateString(currentLang === 'te' ? 'te-IN' : 'en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      document.getElementById('panchangSub').textContent = `📅 ${panchDateLabel} • ${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha}`;
       const pillEl = document.getElementById('siddhantaTransparencyPill');
       if (pillEl) {
         const ayLbl = currentAyanamshaMode === 'surya' ? 'Surya Siddhanta' : 'Chitrapaksha (Lahiri)';
@@ -11097,3 +11100,27 @@ setAppLanguage(currentLang);
       } catch (e) {}
       alert('Weather, Panchangam memo & route caches cleared.');
     };
+
+
+    const PT_APP_VERSION_LABEL = 'v1.3.2';
+    function syncMenuVersionBadge() {
+      try {
+        document.querySelectorAll('[data-pt-version]').forEach(el => {
+          el.textContent = PT_APP_VERSION_LABEL;
+        });
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const val = node.nodeValue || '';
+          if (/^v?1\.\d+\.\d+(?:-\w+)?$/.test(val.trim())) {
+            node.nodeValue = PT_APP_VERSION_LABEL;
+          }
+        }
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', syncMenuVersionBadge);
+    } else {
+      syncMenuVersionBadge();
+    }
+    setTimeout(syncMenuVersionBadge, 150);
