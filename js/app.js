@@ -380,7 +380,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       ['Road Map', 'రోడ్డు మార్గం'],
       ['Exact Gate Route ↗', 'ఆలయ ద్వారం మార్గం ↗'],
       ['Fix Gate Pin', 'ద్వారం పిన్ సరిచేయండి'],
-      ['PILGRIM MODES OF TRANSPORT TO TEMPLE', 'ఆలయానికి చేరుకునే రవాణా మార్గాలు'],
       ['Pilgrim How-To-Reach Guide', 'యాత్రికుల ప్రయాణ మార్గదర్శి'],
       ['Suburban / MMTS Local Train', 'సబర్బన్ / MMTS లోకల్ రైలు'],
       ['Metro Rail / Rapid Transit', 'మెట్రో రైలు'],
@@ -5901,72 +5900,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return enhanced;
     }
 
-    function buildPilgrimTransportModes(t, distKm, originLat, originLon) {
-      const hasCoords = Number.isFinite(Number(t.gateLat ?? t.lat)) && Number.isFinite(Number(t.gateLon ?? t.lon));
-      const destLat = Number(t.gateLat ?? t.lat);
-      const destLon = Number(t.gateLon ?? t.lon);
-      const oParam = (Number.isFinite(Number(originLat)) && Number.isFinite(Number(originLon)))
-        ? `&origin=${Number(originLat).toFixed(6)},${Number(originLon).toFixed(6)}`
-        : '';
-      const destLabel = encodeURIComponent(t.googlePlaceName || `${t.name}, ${t.district || ''}, ${t.state || 'India'}`);
-      const pidParam = (t.googlePlaceId || t.placeId)
-        ? `&destination_place_id=${encodeURIComponent(t.googlePlaceId || t.placeId)}`
-        : '';
-      const coordDest = `${destLat},${destLon}`;
-
-      const driveUrl = `https://www.google.com/maps/dir/?api=1${oParam}&destination=${destLabel}${pidParam}&travelmode=driving`;
-      const twoWheelerUrl = `https://www.google.com/maps/dir/?api=1${oParam}&destination=${destLabel}${pidParam}&travelmode=two-wheeler`;
-      const transitUrl = `https://www.google.com/maps/dir/?api=1${oParam}&destination=${destLabel}${pidParam}&travelmode=transit`;
-      const walkUrl = `https://www.google.com/maps/dir/?api=1${oParam}&destination=${coordDest}&travelmode=walking`;
-
-      const isHillOrGhat = /tirumala|srisailam|ahobilam|yadadri|simhachalam|sabarimala|kedarnath|badrinath|palani|tiruttani/i.test(
-        `${t.name || ''} ${t.lastMile || ''}`
-      );
-      const estDriveMins = Math.max(15, Math.round((distKm / (isHillOrGhat ? 34 : 48)) * 60));
-      const estTwoWheelerMins = Math.max(12, Math.round((distKm / (isHillOrGhat ? 32 : 42)) * 60));
-
-      return [
-        {
-          id: 'cab_car',
-          icon: '🚗',
-          title: 'Car / Cab / Family Taxi',
-          eta: `~${estDriveMins} mins (${distKm} km)`,
-          tip: isHillOrGhat
-            ? 'Ghat/hill approach: check ghat road timing & parking rules near temple gate.'
-            : 'Door-to-gate comfort for elders, children & family darshan bags.',
-          url: driveUrl,
-          cta: 'Drive Route ↗'
-        },
-        {
-          id: 'two_wheeler',
-          icon: '🛵',
-          title: 'Scooter / Two-Wheeler',
-          eta: `~${estTwoWheelerMins} mins (${distKm} km)`,
-          tip: 'Fastest for city & short-hop shrines; park only in designated temple two-wheeler zones.',
-          url: twoWheelerUrl,
-          cta: 'Bike Route ↗'
-        },
-        {
-          id: 'public_transit',
-          icon: '🚇',
-          title: 'Metro / Suburban / City Bus',
-          eta: distKm <= 45 ? 'Local feeder + last-mile auto' : 'Rail + RTC / Shuttle transfer',
-          tip: 'Check live public transit legs, metro stations & bus stops in Google Maps.',
-          url: transitUrl,
-          cta: 'Transit Map ↗'
-        },
-        {
-          id: 'walk_step',
-          icon: '🚶',
-          title: 'Walking / Footpath / Steps',
-          eta: distKm <= 4 ? `~${Math.max(5, Math.round(distKm * 13))} mins walk` : 'Last-mile temple approach',
-          tip: hasCoords ? 'Use for temple queue lanes, ghat steps, or nearby station-to-temple walk.' : 'Nearest approach path.',
-          url: walkUrl,
-          cta: 'Walk Path ↗'
-        }
-      ];
-    }
-
     window._ptTrainServiceFilter = window._ptTrainServiceFilter || 'ALL';
     window._ptTrainTimeWindow = window._ptTrainTimeWindow || 'ALL';
     window._ptTrainSortBy = window._ptTrainSortBy || 'dep';
@@ -6841,33 +6774,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (busComf !== 'ALL' && b._comfort !== busComf) return false;
         return true;
       });
-
-      const transportModes = buildPilgrimTransportModes(t, distKm, userOrigin?.lat, userOrigin?.lon);
-      const modesGridHtml = `
-        <div class="p-3 rounded-2xl bg-emerald-950/30 border border-emerald-400/30 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🧭 PILGRIM MODES OF TRANSPORT TO TEMPLE</span>
-            <span class="text-[10px] font-mono text-slate-300">~${distKm} km • ${t.lastMile || t.district || ''}</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${transportModes.map(m => `
-              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-between gap-1.5">
-                <div>
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="font-bold text-white text-[11px]">${m.icon} ${m.title}</span>
-                    <span class="text-[10px] font-mono text-amber-300">${m.eta}</span>
-                  </div>
-                  <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">${m.tip}</p>
-                </div>
-                <a href="${m.url}" target="_blank" rel="noopener" class="inline-block text-center py-1.5 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
-                  ${m.cta}
-                </a>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-
       const detailsHtml = `
         <div class="space-y-3">
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-1.5 text-xs">
@@ -6930,7 +6836,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="text-slate-200 leading-relaxed">${localTr.autoCab}</div>
             </div>
           </div>
-          ${modesGridHtml}
+          
         </div>
       `;
 
@@ -7036,7 +6942,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <div class="text-slate-200 mt-0.5 leading-relaxed">${onwardToTempleGuide}</div>
             </div>
           </div>
-          ${modesGridHtml}
+          
         </div>
       `;
 
@@ -7077,7 +6983,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               </div>
             `).join('') : '<div class="p-2.5 rounded-xl bg-slate-950/60 text-[11px] text-slate-300">No buses match this filter. Tap <strong>All Operators</strong> or <strong>All</strong> above.</div>'}
           </div>
-          ${modesGridHtml}
+          
         </div>
       `;
 
@@ -11129,7 +11035,7 @@ setAppLanguage(currentLang);
     const PT_LATEST_CHANGELOG = [
       'Full Jan–Dec 2027 Venkatrama & Co Panchangam dates mapped into js/app.js',
       'Selected date shown on Clock & Panchangam headers; menu version synced to v1.3.2',
-      'Corrected waxing vs. waning Moon SVG shading & filtered out misplaced Karnataka Ganagapur entry from Maharashtra'
+      'Corrected waxing vs. waning Moon SVG shading, filtered misplaced Ganagapur entry, and removed Pilgrim Modes of Transport to Temple'
     ];
 
     function syncUpdateChangelogModal() {
