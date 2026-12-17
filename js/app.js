@@ -4579,23 +4579,22 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function updateOriginTerminalsDropdown() {
       const termSel = document.getElementById('terminalSelect');
       if (!termSel) return;
-      const hub = getActiveOriginStationHub();
-      const prevVal = termSel.value;
-      const extraStations = [];
-      if (typeof userOrigin?.lat === 'number' && typeof userOrigin?.lon === 'number' && typeof getNearestRailwayStationInfo === 'function') {
-        const nearSt = getNearestRailwayStationInfo(userOrigin.lat, userOrigin.lon);
-        if (nearSt && nearSt.code && !hub.stations.some(s => s.code === nearSt.code)) {
-          extraStations.push({ code: nearSt.code, name: `📍 ${nearSt.name} (Nearest • ~${nearSt.distKm} km)` });
-        }
+      const hasCoords = typeof userOrigin?.lat === 'number' && typeof userOrigin?.lon === 'number';
+      const nearSt = hasCoords ? getNearestRailwayStationInfo(userOrigin.lat, userOrigin.lon) : null;
+      const majorHub = hasCoords ? getNearestMajorServiceHub(userOrigin.lat, userOrigin.lon) : { code: 'SC', name: 'Secunderabad Jn (SC)', distKm: 0 };
+
+      const options = [];
+      if (nearSt && nearSt.code) {
+        options.push({ code: nearSt.code, name: `📍 ${nearSt.name} (Nearest • ~${nearSt.distKm} km)` });
       }
-      const combinedStations = [...extraStations, ...hub.stations];
-      const opts = [
-        `<option value="ALL">${hub.allLabel}</option>`,
-        ...combinedStations.map(st => `<option value="${st.code}">${st.name}</option>`)
-      ];
-      termSel.innerHTML = opts.join('');
-      const validCodes = ['ALL', ...combinedStations.map(s => s.code)];
-      termSel.value = validCodes.includes(prevVal) ? prevVal : 'ALL';
+      if (!options.some(o => o.code === majorHub.code)) {
+        options.push({ code: majorHub.code, name: `🚆 ${majorHub.name} (Nearest Major Hub • ~${majorHub.distKm} km)` });
+      }
+      options.push({ code: 'ALL', name: '🚆 All Corridors' });
+
+      termSel.innerHTML = options.map(st => `<option value="${st.code}">${st.name}</option>`).join('');
+      termSel.value = (nearSt && nearSt.code) ? nearSt.code : majorHub.code;
+      termSel.dataset.prevVal = termSel.value;
     }
 
     const CITY_CORRIDOR_TRAINS = {
@@ -6057,7 +6056,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     };
 
     
-    const NEARBY_RAIL_STATIONS = [
+    const MAJOR_SERVICE_HUBS = [
       { code: 'SC',   name: 'Secunderabad Jn (SC)', lat: 17.4344, lon: 78.5013 },
       { code: 'HYB',  name: 'Hyderabad Deccan (HYB)', lat: 17.3924, lon: 78.4682 },
       { code: 'KCG',  name: 'Kacheguda (KCG)', lat: 17.3886, lon: 78.4969 },
@@ -6076,22 +6075,138 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       { code: 'SBC',  name: 'KSR Bengaluru (SBC)', lat: 12.9716, lon: 77.5946 }
     ];
 
-    function getNearestRailwayStationInfo(lat, lon) {
-      if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) {
-        return { code: 'SC', name: 'Secunderabad Jn (SC)', distKm: 0 };
+    window._ptGpsNearestStation = window._ptGpsNearestStation || null;
+
+    function _distBetweenLatLon(lat1, lon1, lat2, lon2) {
+      return (typeof haversineKm === 'function')
+        ? haversineKm(lat1, lon1, lat2, lon2)
+        : Math.hypot((lat1 - lat2) * 111, (lon1 - lon2) * 105);
+    }
+
+    function _makeStationCodeFromName(name) {
+      const words = String(name || '').replace(/[^A-Za-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return 'STN';
+      if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+      return (words[0][0] + words[1].slice(0, 2)).toUpperCase();
+    }
+
+    async function fetchLiveNearestRailwayStationFromGps(lat, lon) {
+      if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) return null;
+      const cacheKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+      if (window._ptGpsNearestStation && window._ptGpsNearestStation._key === cacheKey) {
+        return window._ptGpsNearestStation;
       }
-      let best = NEARBY_RAIL_STATIONS[2]; // SC
+      try {
+        // Query OpenStreetMap Overpass for actual railway stations near GPS pin (within 15 km)
+        const q = `[out:json][timeout:6];(node["railway"="station"](around:15000,${lat},${lon});way["railway"="station"](around:15000,${lat},${lon}););out center 15;`;
+        const resp = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: 'data=' + encodeURIComponent(q)
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          let best = null;
+          let bestDist = Infinity;
+          for (const el of (data.elements || [])) {
+            const tags = el.tags || {};
+            const stName = (tags['name:en'] || tags.name || '').trim();
+            if (!stName) continue;
+            const sLat = el.lat ?? el.center?.lat;
+            const sLon = el.lon ?? el.center?.lon;
+            if (typeof sLat !== 'number' || typeof sLon !== 'number') continue;
+            const d = _distBetweenLatLon(lat, lon, sLat, sLon);
+            if (d < bestDist) {
+              bestDist = d;
+              const code = (tags['ref'] || tags['railway:ref'] || _makeStationCodeFromName(stName)).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5) || 'STN';
+              best = {
+                _key: cacheKey,
+                code,
+                name: stName.toLowerCase().includes('station') || stName.toLowerCase().includes('jn') ? `${stName} (${code})` : `${stName} Station (${code})`,
+                rawName: stName,
+                lat: sLat,
+                lon: sLon,
+                distKm: Math.round(d * 10) / 10,
+                isLocalOnly: true
+              };
+            }
+          }
+          if (best) {
+            window._ptGpsNearestStation = best;
+            if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
+            if (typeof renderTemples === 'function') renderTemples();
+            return best;
+          }
+        }
+      } catch (e) {}
+
+      // Secondary Nominatim search for nearby railway station if Overpass is unreachable
+      try {
+        const nResp = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${encodeURIComponent(`railway station near ${lat},${lon}`)}`, {
+          headers: { 'Accept': 'application/json' }
+        });
+        if (nResp.ok) {
+          const arr = await nResp.json();
+          let best = null;
+          let bestDist = Infinity;
+          for (const item of (arr || [])) {
+            const sLat = parseFloat(item.lat), sLon = parseFloat(item.lon);
+            if (Number.isNaN(sLat) || Number.isNaN(sLon)) continue;
+            const d = _distBetweenLatLon(lat, lon, sLat, sLon);
+            if (d < bestDist) {
+              bestDist = d;
+              const stName = (item.name || (item.display_name || '').split(',')[0] || 'Nearest Railway Station').trim();
+              const code = _makeStationCodeFromName(stName);
+              best = {
+                _key: cacheKey,
+                code,
+                name: `${stName} (${code})`,
+                rawName: stName,
+                lat: sLat,
+                lon: sLon,
+                distKm: Math.round(d * 10) / 10,
+                isLocalOnly: true
+              };
+            }
+          }
+          if (best) {
+            window._ptGpsNearestStation = best;
+            if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
+            if (typeof renderTemples === 'function') renderTemples();
+            return best;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function getNearestMajorServiceHub(lat, lon, availStations = []) {
+      let best = MAJOR_SERVICE_HUBS[0];
       let bestDist = Infinity;
-      for (const st of NEARBY_RAIL_STATIONS) {
-        const d = (typeof haversineKm === 'function')
-          ? haversineKm(lat, lon, st.lat, st.lon)
-          : Math.hypot((lat - st.lat) * 111, (lon - st.lon) * 105);
+      for (const hub of MAJOR_SERVICE_HUBS) {
+        if (availStations.length && !availStations.includes(hub.code)) continue;
+        const d = _distBetweenLatLon(lat, lon, hub.lat, hub.lon);
         if (d < bestDist) {
           bestDist = d;
-          best = st;
+          best = hub;
         }
       }
       return { ...best, distKm: Math.round(bestDist * 10) / 10 };
+    }
+
+    function getNearestRailwayStationInfo(lat, lon) {
+      if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) {
+        return { code: 'SC', name: 'Secunderabad Jn (SC)', distKm: 0, isLocalOnly: false };
+      }
+      const cacheKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+      if (window._ptGpsNearestStation && window._ptGpsNearestStation._key === cacheKey) {
+        const st = window._ptGpsNearestStation;
+        const d = Math.round(_distBetweenLatLon(lat, lon, st.lat, st.lon) * 10) / 10;
+        return { ...st, distKm: d };
+      }
+      // Trigger async live GPS station lookup and return closest known hub immediately
+      fetchLiveNearestRailwayStationFromGps(lat, lon);
+      return { ...getNearestMajorServiceHub(lat, lon), isLocalOnly: false };
     }
 
     function getAvailableTrainStationsForTemple(t) {
@@ -6108,81 +6223,31 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function getBoardingPointsForOrigin(templeObj = null) {
       const originName = (userOrigin?.name || '').trim();
-      const lower = originName.toLowerCase();
       const hasCoords = typeof userOrigin?.lat === 'number' && typeof userOrigin?.lon === 'number';
       const nearestSt = hasCoords ? getNearestRailwayStationInfo(userOrigin.lat, userOrigin.lon) : null;
       const availStations = templeObj ? getAvailableTrainStationsForTemple(templeObj) : [];
+      const majorHub = hasCoords
+        ? getNearestMajorServiceHub(userOrigin.lat, userOrigin.lon, availStations)
+        : { code: 'SC', name: 'Secunderabad Jn (SC)', distKm: 0 };
 
-      let baseList = null;
-      for (const [k, stList] of Object.entries(EXTRA_CITY_STATIONS)) {
-        if (lower.includes(k)) {
-          baseList = [...stList];
-          break;
-        }
-      }
-
-      if (!baseList && typeof CITY_STATION_HUBS !== 'undefined' && Array.isArray(CITY_STATION_HUBS)) {
-        for (const hub of CITY_STATION_HUBS) {
-          const keys = (hub.key || '').split('|').map(s => s.trim().toLowerCase()).filter(Boolean);
-          if (keys.some(k => lower.includes(k)) && Array.isArray(hub.stations) && hub.stations.length) {
-            baseList = hub.stations.map(s => ({ code: s.code, name: `${s.name} (${s.code})` }));
-            break;
-          }
-        }
-      }
-
-      if (!baseList) {
-        const words = originName.replace(/[^A-Za-z\s]/g, '').trim().split(/\s+/).filter(Boolean);
-        const dynCode = words.length > 1
-          ? (words[0][0] + words[1][0] + (words[1][1] || 'X')).toUpperCase()
-          : ((originName.replace(/[^A-Za-z]/g, '').slice(0, 3) || 'SRC').toUpperCase());
-        baseList = [
-          { code: dynCode, name: `${originName || 'Selected City'} Jn (${dynCode})` },
-          { code: 'SC', name: 'Secunderabad Jn (SC — Connecting)' }
-        ];
-      }
-
+      const list = [];
       if (nearestSt && nearestSt.code) {
-        const hasDirectFromNearest = !availStations.length || availStations.includes(nearestSt.code);
-        let fallbackMajorSt = null;
-        if (!hasDirectFromNearest && Array.isArray(NEARBY_RAIL_STATIONS)) {
-          let bestMajorDist = Infinity;
-          for (const st of NEARBY_RAIL_STATIONS) {
-            if (st.code === nearestSt.code) continue;
-            if (availStations.length && !availStations.includes(st.code)) continue;
-            const d = (typeof haversineKm === 'function')
-              ? haversineKm(userOrigin.lat, userOrigin.lon, st.lat, st.lon)
-              : Math.hypot((userOrigin.lat - st.lat) * 111, (userOrigin.lon - st.lon) * 105);
-            if (d < bestMajorDist) {
-              bestMajorDist = d;
-              fallbackMajorSt = { ...st, distKm: Math.round(d * 10) / 10 };
-            }
-          }
-        }
-        const viaLabel = fallbackMajorSt
-          ? `${fallbackMajorSt.name} (~${fallbackMajorSt.distKm} km)`
-          : (availStations.slice(0, 2).join(' / ') || 'SC');
-        const noteSuffix = hasDirectFromNearest
+        const hasDirect = !availStations.length || availStations.includes(nearestSt.code);
+        const suffix = hasDirect
           ? `Nearest • ~${nearestSt.distKm} km`
-          : `Nearest • ~${nearestSt.distKm} km (No direct trains — use ${viaLabel})`;
-        const nearestEntry = {
-          code: fallbackMajorSt ? fallbackMajorSt.code : nearestSt.code,
-          name: `${nearestSt.name} (${noteSuffix})`
-        };
-        const idx = baseList.findIndex(item => item.code === nearestEntry.code);
-        if (idx >= 0) {
-          baseList.splice(idx, 1);
-        }
-        baseList.unshift(nearestEntry);
-        if (fallbackMajorSt && !baseList.some(item => item.code === fallbackMajorSt.code && item.name.startsWith(fallbackMajorSt.name))) {
-          baseList.splice(1, 0, {
-            code: fallbackMajorSt.code,
-            name: `${fallbackMajorSt.name} (Nearest Service Hub • ~${fallbackMajorSt.distKm} km)`
-          });
-        }
+          : `Nearest • ~${nearestSt.distKm} km (No direct trains — use ${majorHub.name})`;
+        list.push({
+          code: nearestSt.code,
+          name: `${nearestSt.name} (${suffix})`
+        });
       }
-
-      return baseList;
+      if (!list.some(item => item.code === majorHub.code)) {
+        list.push({
+          code: majorHub.code,
+          name: `${majorHub.name} (Nearest Service Hub • ~${majorHub.distKm} km)`
+        });
+      }
+      return list;
     }
 
     if (false) function _unusedLegacyBoarding() {
@@ -6218,10 +6283,24 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       ];
     }
 
-    function buildConfirmTktUrl(fromCode, toCode, dateIso) {
-      const [yyyy, mm, dd] = (dateIso || '').split('-');
-      const ddmmyyyy = (yyyy && mm && dd) ? `${dd}-${mm}-${yyyy}` : '05-12-2026';
-      return `https://www.confirmtkt.com/rbooking/trains/from/${encodeURIComponent(fromCode)}/to/${encodeURIComponent(toCode)}/${encodeURIComponent(ddmmyyyy)}`;
+    function resolveServiceStationCodeForConfirmTkt(code, templeObj = null) {
+      const clean = (code || '').toUpperCase();
+      const avail = templeObj ? getAvailableTrainStationsForTemple(templeObj) : [];
+      const majorCodes = MAJOR_SERVICE_HUBS.map(h => h.code);
+      if (clean && avail.length && avail.includes(clean)) return clean;
+      if (clean && !avail.length && majorCodes.includes(clean)) return clean;
+      const hasCoords = typeof userOrigin?.lat === 'number' && typeof userOrigin?.lon === 'number';
+      if (hasCoords) {
+        return getNearestMajorServiceHub(userOrigin.lat, userOrigin.lon, avail).code;
+      }
+      return avail[0] || 'SC';
+    }
+
+    function buildConfirmTktUrl(fromCode, toCode, dateIso, templeObj = null) {
+      const effectiveFrom = resolveServiceStationCodeForConfirmTkt(fromCode, templeObj);
+      const parts = (dateIso || '').split('-');
+      const ddmmyyyy = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : '05-12-2026';
+      return `https://www.confirmtkt.com/rbooking/trains/from/${encodeURIComponent(effectiveFrom)}/to/${encodeURIComponent(toCode)}/${encodeURIComponent(ddmmyyyy)}`;
     }
 
     function buildConfirmTktSearchContext(t, overrideFrom = '') {
@@ -11071,7 +11150,7 @@ setAppLanguage(currentLang);
       'Full Jan–Dec 2027 Venkatrama & Co Panchangam dates mapped into js/app.js',
       'Selected date shown on Clock & Panchangam headers; menu version synced to v1.3.2',
       'Corrected waxing vs. waning Moon SVG shading, filtered misplaced Ganagapur entry, and removed Pilgrim Modes of Transport to Temple',
-      'GPS location includes nearest railway station in dropdown with nearest major railhead fallback for ConfirmTkt search'
+      'Dynamic GPS nearest railway station lookup for any location (including Bolarum & Toopran) with nearest major railhead fallback for ConfirmTkt'
     ];
 
     function syncUpdateChangelogModal() {
