@@ -2208,6 +2208,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
       const o1 = document.getElementById('originLabel');
       if (o1) o1.textContent = cleanName;
+      if (typeof fetchLiveNearestRailwayStationFromGps === 'function') {
+        fetchLiveNearestRailwayStationFromGps(Number(lat), Number(lon)).then((st) => {
+          if (st) {
+            if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
+            const mSel = document.getElementById('modalBoardingSelect');
+            const activeId = document.getElementById('templeModal')?.dataset?.activeTempleId;
+            if (mSel && activeId && typeof window.openTempleModal === 'function') {
+              const focusMode = document.getElementById('templeModal')?.dataset?.activeFocus || 'trains';
+              window.openTempleModal(activeId, focusMode);
+            }
+          }
+        }).catch(() => {});
+      }
       if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
       try {
         localStorage.setItem('panchtattva_shared_loc_v1', JSON.stringify({ lat: Number(lat), lon: Number(lon), name: cleanName, tz }));
@@ -2311,7 +2324,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           const lat = +pos.coords.latitude.toFixed(4);
           const lon = +pos.coords.longitude.toFixed(4);
           const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
-          const resolvedName = await resolvePlaceNameFromCoords(lat, lon);
+          const [resolvedName] = await Promise.all([
+            resolvePlaceNameFromCoords(lat, lon),
+            fetchLiveNearestRailwayStationFromGps(lat, lon).catch(() => null)
+          ]);
           syncLocationAcrossAllTabs(lat, lon, resolvedName, tz);
         },
         () => {
