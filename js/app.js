@@ -11124,3 +11124,61 @@ setAppLanguage(currentLang);
       syncMenuVersionBadge();
     }
     setTimeout(syncMenuVersionBadge, 150);
+
+
+    const PT_LATEST_CHANGELOG = [
+      'Full Jan–Dec 2027 Venkatrama & Co Panchangam dates mapped into js/app.js',
+      'Selected date shown on Clock & Panchangam headers; menu version synced to v1.3.2',
+      'Corrected waxing vs. waning Moon SVG shading & filtered out misplaced Karnataka Ganagapur entry from Maharashtra'
+    ];
+
+    function syncUpdateChangelogModal() {
+      try {
+        const nodes = Array.from(document.querySelectorAll('li, p, div, span'));
+        for (const el of nodes) {
+          if (el.children.length > 0) continue;
+          const txt = (el.textContent || '').trim();
+          if (txt === 'Temple search & accuracy improvements' || txt === 'Smoother scrolling & UI bug fixes') {
+            const parentUl = el.closest('ul');
+            if (parentUl && !parentUl.dataset.ptChangelogSynced) {
+              parentUl.dataset.ptChangelogSynced = '1';
+              parentUl.innerHTML = PT_LATEST_CHANGELOG.map(item => `<li>${item}</li>`).join('');
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 2. Guard against misplaced Ganagapur / Kalaburagi record tagged as Maharashtra in temple listings/details
+    function isMisplacedKarnatakaGanagapurInMh(t, selectedStateVal) {
+      if (!t) return false;
+      const st = String(t.state || '').trim().toLowerCase();
+      const name = String(t.name || '').toLowerCase();
+      const dist = String(t.district || '').toLowerCase();
+      const mandal = String(t.mandal || '').toLowerCase();
+      const isGanagapur = name.includes('ganagapur') || dist.includes('kalaburagi') || mandal.includes('kalaburagi');
+      if (!isGanagapur) return false;
+      if (selectedStateVal && String(selectedStateVal).toLowerCase() === 'maharashtra') return true;
+      return st === 'maharashtra';
+    }
+
+    (function patchTempleFilterAndModal() {
+      const origFilter = Array.prototype.filter;
+      // Wrap temple list rendering if present
+      if (typeof window.renderTemples === 'function') {
+        const prevRenderTemples = window.renderTemples;
+        window.renderTemples = function(...args) {
+          const stSel = document.getElementById('stateFilter')?.value || '';
+          if (Array.isArray(BASE_TEMPLES)) {
+            BASE_TEMPLES = BASE_TEMPLES.filter(t => !isMisplacedKarnatakaGanagapurInMh(t, stSel));
+          }
+          return prevRenderTemples.apply(this, args);
+        };
+      }
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', syncUpdateChangelogModal);
+      } else {
+        syncUpdateChangelogModal();
+      }
+      setTimeout(syncUpdateChangelogModal, 120);
+    })();
