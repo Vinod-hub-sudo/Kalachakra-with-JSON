@@ -4581,12 +4581,20 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!termSel) return;
       const hub = getActiveOriginStationHub();
       const prevVal = termSel.value;
+      const extraStations = [];
+      if (typeof userOrigin?.lat === 'number' && typeof userOrigin?.lon === 'number' && typeof getNearestRailwayStationInfo === 'function') {
+        const nearSt = getNearestRailwayStationInfo(userOrigin.lat, userOrigin.lon);
+        if (nearSt && nearSt.code && !hub.stations.some(s => s.code === nearSt.code)) {
+          extraStations.push({ code: nearSt.code, name: `📍 ${nearSt.name} (Nearest • ~${nearSt.distKm} km)` });
+        }
+      }
+      const combinedStations = [...extraStations, ...hub.stations];
       const opts = [
         `<option value="ALL">${hub.allLabel}</option>`,
-        ...hub.stations.map(st => `<option value="${st.code}">${st.name}</option>`)
+        ...combinedStations.map(st => `<option value="${st.code}">${st.name}</option>`)
       ];
       termSel.innerHTML = opts.join('');
-      const validCodes = ['ALL', ...hub.stations.map(s => s.code)];
+      const validCodes = ['ALL', ...combinedStations.map(s => s.code)];
       termSel.value = validCodes.includes(prevVal) ? prevVal : 'ALL';
     }
 
@@ -6136,15 +6144,42 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       if (nearestSt && nearestSt.code) {
         const hasDirectFromNearest = !availStations.length || availStations.includes(nearestSt.code);
+        let fallbackMajorSt = null;
+        if (!hasDirectFromNearest && Array.isArray(NEARBY_RAIL_STATIONS)) {
+          let bestMajorDist = Infinity;
+          for (const st of NEARBY_RAIL_STATIONS) {
+            if (st.code === nearestSt.code) continue;
+            if (availStations.length && !availStations.includes(st.code)) continue;
+            const d = (typeof haversineKm === 'function')
+              ? haversineKm(userOrigin.lat, userOrigin.lon, st.lat, st.lon)
+              : Math.hypot((userOrigin.lat - st.lat) * 111, (userOrigin.lon - st.lon) * 105);
+            if (d < bestMajorDist) {
+              bestMajorDist = d;
+              fallbackMajorSt = { ...st, distKm: Math.round(d * 10) / 10 };
+            }
+          }
+        }
+        const viaLabel = fallbackMajorSt
+          ? `${fallbackMajorSt.name} (~${fallbackMajorSt.distKm} km)`
+          : (availStations.slice(0, 2).join(' / ') || 'SC');
         const noteSuffix = hasDirectFromNearest
           ? `Nearest • ~${nearestSt.distKm} km`
-          : `Nearest • ~${nearestSt.distKm} km (Trains via ${availStations.slice(0, 3).join(' / ') || 'SC'})`;
-        const nearestEntry = { code: nearestSt.code, name: `${nearestSt.name} (${noteSuffix})` };
-        const idx = baseList.findIndex(item => item.code === nearestSt.code);
+          : `Nearest • ~${nearestSt.distKm} km (No direct trains — use ${viaLabel})`;
+        const nearestEntry = {
+          code: fallbackMajorSt ? fallbackMajorSt.code : nearestSt.code,
+          name: `${nearestSt.name} (${noteSuffix})`
+        };
+        const idx = baseList.findIndex(item => item.code === nearestEntry.code);
         if (idx >= 0) {
           baseList.splice(idx, 1);
         }
         baseList.unshift(nearestEntry);
+        if (fallbackMajorSt && !baseList.some(item => item.code === fallbackMajorSt.code && item.name.startsWith(fallbackMajorSt.name))) {
+          baseList.splice(1, 0, {
+            code: fallbackMajorSt.code,
+            name: `${fallbackMajorSt.name} (Nearest Service Hub • ~${fallbackMajorSt.distKm} km)`
+          });
+        }
       }
 
       return baseList;
@@ -11035,23 +11070,35 @@ setAppLanguage(currentLang);
     const PT_LATEST_CHANGELOG = [
       'Full Jan–Dec 2027 Venkatrama & Co Panchangam dates mapped into js/app.js',
       'Selected date shown on Clock & Panchangam headers; menu version synced to v1.3.2',
-      'Corrected waxing vs. waning Moon SVG shading, filtered misplaced Ganagapur entry, and removed Pilgrim Modes of Transport to Temple'
+      'Corrected waxing vs. waning Moon SVG shading, filtered misplaced Ganagapur entry, and removed Pilgrim Modes of Transport to Temple',
+      'GPS location includes nearest railway station in dropdown with nearest major railhead fallback for ConfirmTkt search'
     ];
 
     function syncUpdateChangelogModal() {
       try {
-        const nodes = Array.from(document.querySelectorAll('li, p, div, span'));
-        for (const el of nodes) {
-          if (el.children.length > 0) continue;
-          const txt = (el.textContent || '').trim();
-          if (txt === 'Temple search & accuracy improvements' || txt === 'Smoother scrolling & UI bug fixes') {
-            const parentUl = el.closest('ul');
-            if (parentUl && !parentUl.dataset.ptChangelogSynced) {
-              parentUl.dataset.ptChangelogSynced = '1';
-              parentUl.innerHTML = PT_LATEST_CHANGELOG.map(item => `<li>${item}</li>`).join('');
-            }
+        // 1. Replace any stale hardcoded changelog bullets anywhere in DOM (with or without <ul>)
+        const stalePhrases = [
+          'Temple search & accuracy improvements',
+          'Smoother scrolling & UI bug fixes'
+        ];
+        const leaves = Array.from(document.querySelectorAll('li, p, div, span')).filter(el => el.children.length === 0);
+        const matchedStale = leaves.filter(el => stalePhrases.some(sp => (el.textContent || '').includes(sp)));
+        if (matchedStale.length > 0) {
+          const first = matchedStale[0];
+          const container = first.parentElement;
+          if (container && !container.dataset.ptChangelogSynced) {
+            container.dataset.ptChangelogSynced = '1';
+            matchedStale.slice(1).forEach(extra => extra.remove());
+            first.innerHTML = PT_LATEST_CHANGELOG.map(item => `• ${item}`).join('<br>');
           }
         }
+        // 2. Also populate #swUpdateChangelog / #ptUpdateChangelog if present in update modal
+        ['swUpdateChangelog', 'ptUpdateChangelog'].forEach(id => {
+          const box = document.getElementById(id);
+          if (box) {
+            box.innerHTML = PT_LATEST_CHANGELOG.map(item => `<li>${item}</li>`).join('');
+          }
+        });
       } catch (e) {}
     }
 
@@ -11069,8 +11116,6 @@ setAppLanguage(currentLang);
     }
 
     (function patchTempleFilterAndModal() {
-      const origFilter = Array.prototype.filter;
-      // Wrap temple list rendering if present
       if (typeof window.renderTemples === 'function') {
         const prevRenderTemples = window.renderTemples;
         window.renderTemples = function(...args) {
@@ -11081,10 +11126,19 @@ setAppLanguage(currentLang);
           return prevRenderTemples.apply(this, args);
         };
       }
+      const origLock = window.lockAppBehindUpdatePopup;
+      if (typeof lockAppBehindUpdatePopup === 'function') {
+        const baseLock = lockAppBehindUpdatePopup;
+        lockAppBehindUpdatePopup = function(...a) {
+          syncUpdateChangelogModal();
+          return baseLock.apply(this, a);
+        };
+      }
       if (document.readyState === 'loading') {
         window.addEventListener('DOMContentLoaded', syncUpdateChangelogModal);
       } else {
         syncUpdateChangelogModal();
       }
       setTimeout(syncUpdateChangelogModal, 120);
+      setTimeout(syncUpdateChangelogModal, 600);
     })();
