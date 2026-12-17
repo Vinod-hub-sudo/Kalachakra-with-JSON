@@ -6374,16 +6374,14 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     function resolveServiceStationCodeForConfirmTkt(code, templeObj = null) {
-      const clean = (code || '').toUpperCase();
-      const avail = templeObj ? getAvailableTrainStationsForTemple(templeObj) : [];
-      const majorCodes = MAJOR_SERVICE_HUBS.map(h => h.code);
-      if (clean && avail.length && avail.includes(clean)) return clean;
-      if (clean && !avail.length && majorCodes.includes(clean)) return clean;
+      const clean = String(code || '').trim().toUpperCase();
+      if (clean && clean !== 'ALL') return clean;
       const hasCoords = typeof userOrigin?.lat === 'number' && typeof userOrigin?.lon === 'number';
       if (hasCoords) {
-        return getNearestMajorServiceHub(userOrigin.lat, userOrigin.lon, avail).code;
+        const near = getNearestRailwayStationInfo(userOrigin.lat, userOrigin.lon);
+        if (near && near.code) return near.code;
       }
-      return avail[0] || 'SC';
+      return 'SC';
     }
 
     function buildConfirmTktUrl(fromCode, toCode, dateIso, templeObj = null) {
@@ -6398,20 +6396,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const toCode = (typeof resolveDestStationCodeForApi === 'function' ? resolveDestStationCodeForApi(t) : (t?.corridor || 'TPTY')) || 'TPTY';
       const nonSamePoint = points.find(p => p.code !== toCode);
       const preferredDefault = nonSamePoint?.code || points[0]?.code || 'SC';
-      const rawFromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || preferredDefault;
+      const fromCode = overrideFrom || window._panchtattvaSelectedBoarding?.[t?.id] || preferredDefault;
       const dateIso = (typeof getJourneyDateIsoForTrains === 'function' ? getJourneyDateIsoForTrains() : (document.getElementById('datePicker')?.value || '2026-12-05'));
-      const corrTrains = (typeof CORRIDOR_TRAINS !== 'undefined' && CORRIDOR_TRAINS[toCode]) ? CORRIDOR_TRAINS[toCode] : [];
-      const hasStretchTrains = !rawFromCode || rawFromCode === 'ALL' || corrTrains.some(tr => String(tr?.origin || '').toUpperCase().includes(String(rawFromCode).toUpperCase()));
-      let fromCode = rawFromCode;
-      let jumpedFromCode = null;
-      if (!hasStretchTrains) {
-        const nearestAvail = findNearestStationWithTrains(t, rawFromCode, dateIso, false);
-        if (nearestAvail && nearestAvail.code) {
-          jumpedFromCode = rawFromCode;
-          fromCode = nearestAvail.code;
-          window._ptLastAutoJumpedStation = { from: rawFromCode, to: fromCode, name: nearestAvail.name, distKm: nearestAvail.distKm };
-        }
-      }
       const url = buildConfirmTktUrl(fromCode, toCode, dateIso, t);
       const destStationName = (typeof getDestStationDisplayName === 'function' ? getDestStationDisplayName(t) : (t?.city || t?.name || toCode));
       return {
