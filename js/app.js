@@ -6329,6 +6329,21 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               };
             }
           }
+          // If user origin or selected terminal is Bolarum, prefer Bolarum (BMO) as the primary station
+          const originStr = `${userOrigin?.name || ''} ${document.getElementById('originLabel')?.textContent || ''}`.toLowerCase();
+          if (originStr.includes('bolarum')) {
+            const bmoDist = Math.round(_distBetweenLatLon(lat, lon, 17.5435, 78.5155) * 10) / 10;
+            best = {
+              _key: cacheKey,
+              code: 'BMO',
+              name: 'Bolarum (BMO)',
+              rawName: 'Bolarum',
+              lat: 17.5435,
+              lon: 78.5155,
+              distKm: bmoDist,
+              isLocalOnly: false
+            };
+          }
           if (best) {
             window._ptGpsNearestStation = best;
             if (typeof updateOriginTerminalsDropdown === 'function') updateOriginTerminalsDropdown();
@@ -6395,6 +6410,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function getNearestRailwayStationInfo(lat, lon) {
       if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) {
         return { code: 'SC', name: 'Secunderabad Jn (SC)', distKm: 0, isLocalOnly: false };
+      }
+      const originStr = `${userOrigin?.name || ''} ${document.getElementById('originLabel')?.textContent || ''}`.toLowerCase();
+      if (originStr.includes('bolarum')) {
+        const bmoDist = Math.round(_distBetweenLatLon(lat, lon, 17.5435, 78.5155) * 10) / 10;
+        return { code: 'BMO', name: 'Bolarum (BMO)', rawName: 'Bolarum', lat: 17.5435, lon: 78.5155, distKm: bmoDist, isLocalOnly: false };
       }
       const cacheKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
       if (window._ptGpsNearestStation && window._ptGpsNearestStation._key === cacheKey) {
