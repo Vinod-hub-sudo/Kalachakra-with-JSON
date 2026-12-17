@@ -2946,90 +2946,67 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       currentMasamMode = localStorage.getItem('panchtattva_masam') || 'amanta';
     } catch (e) {}
 
-    function normDeg360(x) {
-      return ((x % 360.0) + 360.0) % 360.0;
-    }
-
     function getActiveAyanamsha(jd) {
-      const T = (jd - 2451545.0) / 36525.0;
       if (currentAyanamshaMode === 'surya') {
-        // Traditional Surya Siddhanta / Vakya Ayanamsha (used by Venkatrama & Co Panchangam)
-        return ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0);
+        const yearsSinceZeroAyan = (jd - 1903396.8) / 365.25875648;
+        return yearsSinceZeroAyan * (54.0 / 3600.0) - 1.35;
       }
-      // Chitrapaksha (Lahiri • Drik Siddhanta): IAU Spica-anchored ayanamsha
-      return 23.853267 + (5028.796195 * T + 1.1054348 * T * T) / 3600.0;
+      // Chitrapaksha (Lahiri • Drik Siddhanta): 23°51'25.5" at J2000.0 + 50.288"/year
+      const yearsFromJ2000 = (jd - 2451545.0) / 365.25;
+      return 23.857083 + yearsFromJ2000 * (50.288 / 3600.0);
     }
 
     function getSuryaSiddhantaAyanamsha(jd) {
       return getActiveAyanamsha(jd);
     }
 
-    function getTropicalSunLon(jd) {
-      // Meeus Ch. 25 high-precision apparent solar longitude (accurate to ~0.01° across 2000–2100)
-      const T = (jd - 2451545.0) / 36525.0;
-      const rad = Math.PI / 180.0;
-      const L0 = normDeg360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
-      const M = normDeg360(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
-      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M * rad)
-        + (0.019993 - 0.000101 * T) * Math.sin(2 * M * rad)
-        + 0.000289 * Math.sin(3 * M * rad);
-      const trueLon = L0 + C;
-      const omega = 125.04 - 1934.136 * T;
-      return normDeg360(trueLon - 0.00569 - 0.00478 * Math.sin(omega * rad));
-    }
-
-    const ELP_MOON_TERMS = [
-      [0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],
-      [0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],
-      [2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],
-      [0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],
-      [4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],
-      [2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],
-      [2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],
-      [2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],
-      [0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],
-      [2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],
-      [2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],
-      [2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],
-      [4,-1,0,0,520],[1,0,-2,0,-487],[2,1,0,-2,-399],[0,0,2,-2,-381],
-      [1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],[2,-1,2,0,327],
-      [0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]
-    ];
-
-    function getTropicalMoonLon(jd) {
-      // ELP-2000/82B (Meeus Ch. 47) 60-term lunar periodic series + nutation (accurate to ~0.01° across 2000–2100)
-      const T = (jd - 2451545.0) / 36525.0;
-      const T2 = T * T, T3 = T2 * T, T4 = T2 * T2;
-      const rad = Math.PI / 180.0;
-      const Lp = normDeg360(218.3164477 + 481267.88123421 * T - 0.0015786 * T2 + T3 / 538841.0 - T4 / 65194000.0);
-      const D  = normDeg360(297.8501921 + 445267.1114034 * T - 0.0018819 * T2 + T3 / 545868.0 - T4 / 113065000.0);
-      const M  = normDeg360(357.5291092 + 35999.0502909 * T - 0.0001536 * T2 + T3 / 24490000.0);
-      const Mp = normDeg360(134.9633964 + 477198.8675055 * T + 0.0087414 * T2 + T3 / 69699.0 - T4 / 14712000.0);
-      const F  = normDeg360(93.2720950 + 483202.0175233 * T - 0.0036539 * T2 - T3 / 3526000.0 + T4 / 863310000.0);
-      const A1 = normDeg360(119.75 + 131.849 * T);
-      const A2 = normDeg360(53.09 + 479264.290 * T);
-      const E = 1.0 - 0.002516 * T - 0.0000074 * T2;
-      const E2 = E * E;
-
-      let sL = 0.0;
-      for (let i = 0; i < ELP_MOON_TERMS.length; i++) {
-        const t = ELP_MOON_TERMS[i];
-        const arg = (t[0] * D + t[1] * M + t[2] * Mp + t[3] * F) * rad;
-        const mult = t[1] === 0 ? 1.0 : (Math.abs(t[1]) === 1 ? E : E2);
-        sL += t[4] * mult * Math.sin(arg);
-      }
-      sL += 3958.0 * Math.sin(A1 * rad) + 1962.0 * Math.sin((Lp - F) * rad) + 318.0 * Math.sin(A2 * rad);
-      const omega = 125.04452 - 1934.136261 * T;
-      const nutLon = (-17.20 * Math.sin(omega * rad) - 1.32 * Math.sin(2 * Lp * rad)) / 3600.0;
-      return normDeg360(Lp + sL / 1000000.0 + nutLon);
-    }
-
     function getSuryaSiddhantaSunLon(jd) {
-      return normDeg360(getTropicalSunLon(jd) - getActiveAyanamsha(jd));
+      // True Surya Siddhanta Sphuta Ravi (Tangirala Family Lineage • Sri Venkatrama & Co)
+      const ahargana = jd - SS_KALI_EPOCH_JD;
+      const rad = Math.PI / 180.0;
+      const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const centuriesKali = ahargana / 36525.0;
+      const raviBija = -0.0317 * centuriesKali;
+      const sunMean = ((sunMeanRaw + raviBija) % 360.0 + 360.0) % 360.0;
+
+      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
+      const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
+      const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
+      const ssLon = ((sunMean + sunManda) % 360.0 + 360.0) % 360.0;
+      if (currentAyanamshaMode === 'lahiri') {
+        const ayanDiff = getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0);
+        return ((ssLon - ayanDiff) % 360.0 + 360.0) % 360.0;
+      }
+      return ssLon;
     }
 
     function getSuryaSiddhantaMoonLon(jd) {
-      return normDeg360(getTropicalMoonLon(jd) - getActiveAyanamsha(jd));
+      // Surya Siddhanta / Vakya (Tangirala Family Lineage • Venkatrama & Co) vs Lahiri (Drik)
+      const ahargana = jd - SS_KALI_EPOCH_JD;
+      const rad = Math.PI / 180.0;
+      const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunMean = ((sunMeanRaw - 0.0317 * (ahargana / 36525.0)) % 360.0 + 360.0) % 360.0;
+      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
+      const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
+      const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
+
+      const moonMean = ((ahargana * (57753336.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const chandrocca = ((90.0 + ahargana * (488203.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const moonKendra = ((moonMean - chandrocca) % 360.0 + 360.0) % 360.0;
+      const moonEpicycle = 32.0 - (20.0 / 60.0) * Math.abs(Math.sin(moonKendra * rad));
+      const moonManda = -Math.asin((moonEpicycle / 360.0) * Math.sin(moonKendra * rad)) * (180.0 / Math.PI);
+      const bhujantaraMoon = sunManda * (13.176358 / 360.0);
+
+      if (currentAyanamshaMode === 'lahiri') {
+        const dMean = ((moonMean - sunMean) % 360.0 + 360.0) % 360.0;
+        const tungantara = 1.274 * Math.sin((2 * dMean - moonKendra) * rad) - 0.186 * Math.sin(sunKendra * rad) + 0.658 * Math.sin(2 * dMean * rad);
+        const ayanDiff = getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0);
+        return ((moonMean + moonManda + bhujantaraMoon + tungantara - ayanDiff) % 360.0 + 360.0) % 360.0;
+      }
+      // Classical Surya Siddhanta / Vakya (Venkatrama & Co): pure Siddhantic Manda + Bhujantara
+      return ((moonMean + moonManda + bhujantaraMoon) % 360.0 + 360.0) % 360.0;
     }
 
     const VENKATRAMA_DEC_2026 = {
@@ -3136,39 +3113,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return `${timeStr} (${partPhrase})`;
     }
 
-    function solveBoundaryCrossingHours(startUTC, targetDeg, fnDegAtJd, maxHours = 36.0) {
-      // Exact bisection root-finder for angular boundary crossing (Tithi, Nakshatra, Yoga, Karana)
-      const signedDiff = (ms) => {
-        const jd = ms / 86400000.0 + 2440587.5;
-        const val = fnDegAtJd(jd);
-        return ((val - targetDeg + 180.0) % 360.0 + 360.0) % 360.0 - 180.0;
-      };
-      const stepMs = 1800000.0; // 30-min bracket scan
-      let tPrev = startUTC;
-      let dPrev = signedDiff(tPrev);
-      if (dPrev >= 0) {
-        tPrev += 60000.0;
-        dPrev = signedDiff(tPrev);
-      }
-      const maxSteps = Math.ceil((maxHours * 3600000.0) / stepMs);
-      for (let i = 0; i < maxSteps; i++) {
-        const tCur = tPrev + stepMs;
-        const dCur = signedDiff(tCur);
-        if (dPrev < 0 && dCur >= 0) {
-          let lo = tPrev, hi = tCur;
-          for (let iter = 0; iter < 20; iter++) {
-            const mid = 0.5 * (lo + hi);
-            if (signedDiff(mid) < 0) lo = mid;
-            else hi = mid;
-          }
-          return Math.max(0.01, (0.5 * (lo + hi) - startUTC) / 3600000.0);
-        }
-        tPrev = tCur;
-        dPrev = dCur;
-      }
-      return 12.0;
-    }
-
     const __ptPanchMemo = new Map();
     function getPanchangam(dateObj, tz = 'Asia/Kolkata') {
       const minuteBucket = Math.floor(dateObj.getTime() / 60000);
@@ -3176,29 +3120,27 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (__ptPanchMemo.has(memoKey)) return __ptPanchMemo.get(memoKey);
       const targetUTC = dateObj.getTime();
       const jd = getJulianDay(dateObj);
+      const ayan = getSuryaSiddhantaAyanamsha(jd);
       const sunSid = getSuryaSiddhantaSunLon(jd);
       const moonSid = getSuryaSiddhantaMoonLon(jd);
 
-      const elongation = normDeg360(moonSid - sunSid);
+      const jdPlus = jd + (1 / 24);
+      const sunRate = (((getSuryaSiddhantaSunLon(jdPlus) - sunSid) % 360 + 540) % 360) - 180;
+      const moonRate = (((getSuryaSiddhantaMoonLon(jdPlus) - moonSid) % 360 + 540) % 360) - 180;
+
+      const elongation = ((moonSid - sunSid) % 360 + 360) % 360;
       const tithiFloat = elongation / 12.0;
       let tithiIdx = Math.floor(tithiFloat);
-      const tithiEndHours = solveBoundaryCrossingHours(
-        targetUTC,
-        normDeg360((tithiIdx + 1) * 12.0),
-        (j) => normDeg360(getTropicalMoonLon(j) - getTropicalSunLon(j))
-      );
-      let tithiEndStr = formatTransitionTime(targetUTC, tithiEndHours, tz);
+      const remTithiDeg = (tithiIdx + 1) * 12.0 - elongation;
+      const relRate = Math.max(0.35, moonRate - sunRate);
+      let tithiEndStr = formatTransitionTime(targetUTC, remTithiDeg / relRate, tz);
 
       const nakSpan = 360.0 / 27.0;
       const padaSpan = 360.0 / 108.0;
       let nakIdx = Math.floor(moonSid / nakSpan);
       let pada = Math.floor((moonSid % nakSpan) / padaSpan) + 1;
-      const nakEndHours = solveBoundaryCrossingHours(
-        targetUTC,
-        normDeg360((nakIdx + 1) * nakSpan),
-        (j) => getSuryaSiddhantaMoonLon(j)
-      );
-      let nakEndStr = formatTransitionTime(targetUTC, nakEndHours, tz);
+      const remNakDeg = (nakIdx + 1) * nakSpan - moonSid;
+      let nakEndStr = formatTransitionTime(targetUTC, remNakDeg / Math.max(0.45, moonRate), tz);
 
       let nextTithiIdx = (tithiIdx + 1) % 30;
       let nextNakIdx = (nakIdx + 1) % 27;
@@ -3218,7 +3160,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       // Sampradaya adjustment: Sri Vaishnava follows Arunodaya-Shuddha Tithi (96 mins before sunrise) vs Smarta Udaya/Aparahna Tithi
       let sampradayaNote = '';
       if (currentSampradayaMode === 'vaishnava') {
-        const arunodayaElong = normDeg360((moonSid - 1.35) - (sunSid - 0.11));
+        const arunodayaElong = (((moonSid - 1.35) - (sunSid - 0.11)) % 360 + 360) % 360;
         const arunoTithi = Math.floor(arunodayaElong / 12.0);
         if (arunoTithi !== tithiIdx && (tithiIdx === 10 || tithiIdx === 25 || tithiIdx === 14 || tithiIdx === 29)) {
           sampradayaNote = currentLang === 'te' ? ' • శ్రీవైష్ణవ శుద్ధ తిథి నియమం' : ' • Sri Vaishnava Shuddha Rule';
@@ -3232,25 +3174,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const rashiIdx = Math.floor(moonSid / 30.0);
       const sunRashiIdx = Math.floor(sunSid / 30.0);
 
-      const yogaLon = normDeg360(moonSid + sunSid);
+      const yogaLon = (moonSid + sunSid) % 360.0;
       const yogaIdx = Math.floor(yogaLon / nakSpan);
-      const yogaEndHours = solveBoundaryCrossingHours(
-        targetUTC,
-        normDeg360((yogaIdx + 1) * nakSpan),
-        (j) => normDeg360(getSuryaSiddhantaMoonLon(j) + getSuryaSiddhantaSunLon(j))
-      );
-      const yogaEndStr = formatTransitionTime(targetUTC, yogaEndHours, tz);
+      const remYogaDeg = (yogaIdx + 1) * nakSpan - yogaLon;
+      const yogaEndStr = formatTransitionTime(targetUTC, remYogaDeg / Math.max(0.45, moonRate + sunRate), tz);
 
       const karanaHalfIdx = Math.floor(elongation / 6.0);
       const karanaIdx = (karanaHalfIdx === 0 || karanaHalfIdx >= 57) ? 6 : ((karanaHalfIdx - 1) % 7);
       const nextKaranaIdx = (karanaIdx + 1) % 7;
-      const karanaEndHours = solveBoundaryCrossingHours(
-        targetUTC,
-        normDeg360((karanaHalfIdx + 1) * 6.0),
-        (j) => normDeg360(getTropicalMoonLon(j) - getTropicalSunLon(j)),
-        20.0
-      );
-      const karanaEndStr = formatTransitionTime(targetUTC, karanaEndHours, tz);
+      const remKaranaDeg = (karanaHalfIdx + 1) * 6.0 - elongation;
+      const karanaEndStr = formatTransitionTime(targetUTC, remKaranaDeg / relRate, tz);
 
       // True Amanta lunar month rule: named after the solar Rashi (0=Mesha..11=Meena)
       // in which the closing Amavasya of that lunar month occurs (with 2-step Newton refinement).
