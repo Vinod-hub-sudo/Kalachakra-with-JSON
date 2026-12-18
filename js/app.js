@@ -8674,7 +8674,7 @@ setAppLanguage(currentLang);
                 });
                 if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
               }
-              syncDeityGranthamToFirebase();
+              if (typeof isPtAdminUser === 'function' && isPtAdminUser()) syncDeityGranthamToFirebase();
             }).catch(() => {});
           }
         } catch (e) {}

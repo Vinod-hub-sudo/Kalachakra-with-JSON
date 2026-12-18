@@ -31,7 +31,7 @@ export function resolvePuranicGeography(lat, lon, placeName, lang = 'en') {
         : `Jambudvipe, Bharata Varshe, Bharata Khande, Meroh Dakshina Digbhage, Srisailasya Pradeshe, Krishna-Godavari Madhya Deshe (${placeName})`;
     }
     return isTe
-      ? `జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోః దక్షిణ దిగ్భాగే, ఆర్యாவర్త అంతర్గత పుణ్యప్రదేశే (${placeName})`
+      ? `జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోః దక్షిణ దిగ్భాగే, ఆర్యావర్త అంతర్గత పుణ్యప్రదేశే (${placeName})`
       : `Jambudvipe, Bharata Varshe, Bharata Khande, Meroh Dakshina Digbhage, Bharata Punya Pradeshe (${placeName})`;
   }
   if (lon < -30) {
