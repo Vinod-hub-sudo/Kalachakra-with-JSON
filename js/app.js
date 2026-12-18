@@ -10146,7 +10146,12 @@ setAppLanguage(currentLang);
           } else {
             ageText = `${yrs} yr${yrs === 1 ? '' : 's'} completed`;
             const nextYr = targetDate.getFullYear() - by;
-            if (nextYr > 0) turningText = `${nextYr}th Anniversary`;
+            if (nextYr > 0) {
+              const mod100 = nextYr % 100;
+              const mod10 = nextYr % 10;
+              const suf = (mod100 >= 11 && mod100 <= 13) ? 'th' : (mod10 === 1 ? 'st' : (mod10 === 2 ? 'nd' : (mod10 === 3 ? 'rd' : 'th')));
+              turningText = `${nextYr}${suf} Anniversary`;
+            }
           }
         }
       }
@@ -10160,7 +10165,10 @@ setAppLanguage(currentLang);
       const rashiName = (typeof birthP.rashiIdx === 'number' && rArr[birthP.rashiIdx])
         ? rArr[birthP.rashiIdx]
         : (birthP.rashi || '');
-      return `${rashiName} • ${birthP.teluguMonth} ${birthP.tithi}`;
+      const monthLabel = currentLang === 'te'
+        ? `${birthP.teluguMonth} మాసంలో జన్మించారు`
+        : `born in ${birthP.teluguMonth}`;
+      return `${rashiName} • ${monthLabel} • ${birthP.tithi}`;
     }
 
     function renderPersonalCalDayDetail(isoStr) {
@@ -11336,7 +11344,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.10';
+    const PT_APP_VERSION_LABEL = 'v1.3.11';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -11361,6 +11369,10 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.11': [
+        'Fixed ordinal suffixes on anniversaries (3rd Anniversary instead of 3th)',
+        'Updated event Janma Rashi subtitle to show "born in <masam>"'
+      ],
       'v1.3.10': [
         'Version-mapped update popup notes so each release displays accurate release notes',
         'Tightened Service Worker update banner triggers to only lock when a waiting update exists',
