@@ -8441,8 +8441,6 @@ setAppLanguage(currentLang);
         if (_swUpdateApplying) {
           unlockAppAfterUpdatePopup();
           window.location.reload();
-        } else {
-          lockAppBehindUpdatePopup();
         }
       });
       navigator.serviceWorker.ready.then((reg) => {
@@ -11338,7 +11336,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.2';
+    const PT_APP_VERSION_LABEL = 'v1.3.10';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -11362,19 +11360,46 @@ setAppLanguage(currentLang);
     setTimeout(syncMenuVersionBadge, 150);
 
 
-    const PT_LATEST_CHANGELOG = [
-      'Full Jan–Dec 2027 Venkatrama & Co Panchangam dates mapped into js/app.js',
-      'Selected date shown on Clock & Panchangam headers; menu version synced to v1.3.2',
-      'Corrected waxing vs. waning Moon SVG shading, filtered misplaced Ganagapur entry, and removed Pilgrim Modes of Transport to Temple',
-      'Dynamic GPS nearest railway station lookup for any location (including Bolarum & Toopran) with nearest major railhead fallback for ConfirmTkt'
-    ];
+    const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.10': [
+        'Version-mapped update popup notes so each release displays accurate release notes',
+        'Tightened Service Worker update banner triggers to only lock when a waiting update exists',
+        'Cleared stale changelog bullets inside the update modal unconditionally'
+      ],
+      'v1.3.9': [
+        'Restored verified pre-split PanchTattva runtime with admin guard on grantham sync',
+        'Cleaned up leftover split modules after Phase 3 rollback'
+      ],
+      'v1.3.2': [
+        'Full Jan–Dec 2027 Venkatrama & Co Panchangam dates mapped into js/app.js',
+        'Selected date shown on Clock & Panchangam headers; menu version synced to v1.3.2',
+        'Corrected waxing vs. waning Moon SVG shading, filtered misplaced Ganagapur entry, and removed Pilgrim Modes of Transport to Temple',
+        'Dynamic GPS nearest railway station lookup for any location (including Bolarum & Toopran) with nearest major railhead fallback for ConfirmTkt'
+      ]
+    };
+    const PT_LATEST_CHANGELOG = PT_CHANGELOG_BY_VERSION[PT_APP_VERSION_LABEL] || PT_CHANGELOG_BY_VERSION['v1.3.9'];
 
-    function syncUpdateChangelogModal() {
+    function resolveChangelogForVersion(ver) {
+      const clean = String(ver || PT_APP_VERSION_LABEL || '').replace(/^panchtattva-/, '');
+      if (PT_CHANGELOG_BY_VERSION[clean]) return { version: clean, notes: PT_CHANGELOG_BY_VERSION[clean] };
+      const matchKey = Object.keys(PT_CHANGELOG_BY_VERSION).find(k => clean.includes(k));
+      if (matchKey) return { version: matchKey, notes: PT_CHANGELOG_BY_VERSION[matchKey] };
+      return {
+        version: clean || PT_APP_VERSION_LABEL,
+        notes: PT_LATEST_CHANGELOG
+      };
+    }
+
+    function syncUpdateChangelogModal(versionOverride) {
       try {
-        // 1. Replace any stale hardcoded changelog bullets anywhere in DOM (with or without <ul>)
+        const { version, notes } = resolveChangelogForVersion(versionOverride);
+        const badge = document.getElementById('swUpdateVersionBadge');
+        if (badge) badge.textContent = version;
+
         const stalePhrases = [
           'Temple search & accuracy improvements',
-          'Smoother scrolling & UI bug fixes'
+          'Smoother scrolling & UI bug fixes',
+          'Full Jan–Dec 2027 Venkatrama & Co Panchangam dates mapped into js/app.js'
         ];
         const leaves = Array.from(document.querySelectorAll('li, p, div, span')).filter(el => el.children.length === 0);
         const matchedStale = leaves.filter(el => stalePhrases.some(sp => (el.textContent || '').includes(sp)));
@@ -11382,16 +11407,15 @@ setAppLanguage(currentLang);
           const first = matchedStale[0];
           const container = first.parentElement;
           if (container && !container.dataset.ptChangelogSynced) {
-            container.dataset.ptChangelogSynced = '1';
+            container.dataset.ptChangelogSynced = version;
             matchedStale.slice(1).forEach(extra => extra.remove());
-            first.innerHTML = PT_LATEST_CHANGELOG.map(item => `• ${item}`).join('<br>');
+            first.innerHTML = notes.map(item => `• ${item}`).join('<br>');
           }
         }
-        // 2. Also populate #swUpdateChangelog / #ptUpdateChangelog if present in update modal
         ['swUpdateChangelog', 'ptUpdateChangelog'].forEach(id => {
           const box = document.getElementById(id);
           if (box) {
-            box.innerHTML = PT_LATEST_CHANGELOG.map(item => `<li>${item}</li>`).join('');
+            box.innerHTML = notes.map(item => `<li>${item}</li>`).join('');
           }
         });
       } catch (e) {}
