@@ -10112,6 +10112,10 @@ setAppLanguage(currentLang);
       const [by, bm, bd] = (ev.date || '').split('-').map(Number);
       if (!by || !bm || !bd) return { daysText: '', ageText: '', turningText: '', diffDays: 99999 };
 
+      const lang = (typeof currentLang === 'string' && currentLang) ? currentLang : 'en';
+      const isTe = lang === 'te';
+      const isHi = lang === 'hi';
+
       const isAnnual = (ev.category === 'birthday' || ev.category === 'anniversary');
       let targetDate;
       if (isAnnual) {
@@ -10125,10 +10129,16 @@ setAppLanguage(currentLang);
 
       const diffDays = Math.round((targetDate.getTime() - todayMid.getTime()) / 86400000);
       let daysText = '';
-      if (diffDays === 0) daysText = '🎉 Today!';
-      else if (diffDays === 1) daysText = '⏳ Tomorrow (in 1 day)';
-      else if (diffDays > 1) daysText = `⏳ In ${diffDays} days`;
-      else daysText = `📅 ${Math.abs(diffDays)} days ago`;
+      if (diffDays === 0) {
+        daysText = isTe ? '🎉 ఈరోజే!' : (isHi ? '🎉 आज!' : '🎉 Today!');
+      } else if (diffDays === 1) {
+        daysText = isTe ? '⏳ రేపు (1 రోజులో)' : (isHi ? '⏳ कल (1 दिन में)' : '⏳ Tomorrow (in 1 day)');
+      } else if (diffDays > 1) {
+        daysText = isTe ? `⏳ ${diffDays} రోజుల్లో` : (isHi ? `⏳ ${diffDays} दिनों में` : `⏳ In ${diffDays} days`);
+      } else {
+        const ago = Math.abs(diffDays);
+        daysText = isTe ? `📅 ${ago} రోజుల క్రితం` : (isHi ? `📅 ${ago} दिन पहले` : `📅 ${ago} days ago`);
+      }
 
       let ageText = '';
       let turningText = '';
@@ -10140,17 +10150,37 @@ setAppLanguage(currentLang);
           if (todayMid.getDate() < bd) mos -= 1;
           if (mos < 0) { yrs -= 1; mos += 12; }
           if (ev.category === 'birthday') {
-            ageText = yrs > 0 ? `Age: ${yrs} yr${yrs === 1 ? '' : 's'}${mos > 0 ? `, ${mos} mo` : ''}` : `Age: ${mos} mo`;
+            if (isTe) {
+              ageText = yrs > 0 ? `వయస్సు: ${yrs} సం.${mos > 0 ? `, ${mos} నె.` : ''}` : `వయస్సు: ${mos} నె.`;
+            } else if (isHi) {
+              ageText = yrs > 0 ? `आयु: ${yrs} वर्ष${mos > 0 ? `, ${mos} माह` : ''}` : `आयु: ${mos} माह`;
+            } else {
+              ageText = yrs > 0 ? `Age: ${yrs} yr${yrs === 1 ? '' : 's'}${mos > 0 ? `, ${mos} mo` : ''}` : `Age: ${mos} mo`;
+            }
             const nextAge = targetDate.getFullYear() - by;
-            if (nextAge > 0) turningText = `Turning ${nextAge}`;
+            if (nextAge > 0) {
+              turningText = isTe ? `${nextAge}వ పుట్టినరోజు` : (isHi ? `${nextAge}वां जन्मदिन` : `Turning ${nextAge}`);
+            }
           } else {
-            ageText = `${yrs} yr${yrs === 1 ? '' : 's'} completed`;
+            if (isTe) {
+              ageText = `${yrs} సం. పూర్తయ్యాయి`;
+            } else if (isHi) {
+              ageText = `${yrs} वर्ष पूर्ण`;
+            } else {
+              ageText = `${yrs} yr${yrs === 1 ? '' : 's'} completed`;
+            }
             const nextYr = targetDate.getFullYear() - by;
             if (nextYr > 0) {
-              const mod100 = nextYr % 100;
-              const mod10 = nextYr % 10;
-              const suf = (mod100 >= 11 && mod100 <= 13) ? 'th' : (mod10 === 1 ? 'st' : (mod10 === 2 ? 'nd' : (mod10 === 3 ? 'rd' : 'th')));
-              turningText = `${nextYr}${suf} Anniversary`;
+              if (isTe) {
+                turningText = `${nextYr}వ వార్షికోత్సవం`;
+              } else if (isHi) {
+                turningText = `${nextYr}वीं वर्षगांठ`;
+              } else {
+                const mod100 = nextYr % 100;
+                const mod10 = nextYr % 10;
+                const suf = (mod100 >= 11 && mod100 <= 13) ? 'th' : (mod10 === 1 ? 'st' : (mod10 === 2 ? 'nd' : (mod10 === 3 ? 'rd' : 'th')));
+                turningText = `${nextYr}${suf} Anniversary`;
+              }
             }
           }
         }
@@ -10165,10 +10195,14 @@ setAppLanguage(currentLang);
       const rashiName = (typeof birthP.rashiIdx === 'number' && rArr[birthP.rashiIdx])
         ? rArr[birthP.rashiIdx]
         : (birthP.rashi || '');
-      const monthLabel = currentLang === 'te'
-        ? `${birthP.teluguMonth} మాసంలో జన్మించారు`
-        : `born in ${birthP.teluguMonth}`;
-      return `${rashiName} • ${monthLabel} • ${birthP.tithi}`;
+      const isBirthday = ev && ev.category === 'birthday';
+      if (isBirthday) {
+        const monthLabel = currentLang === 'te'
+          ? `${birthP.teluguMonth} మాసంలో జన్మించారు`
+          : `Born in ${birthP.teluguMonth}`;
+        return `${rashiName} • ${monthLabel} • ${birthP.tithi}`;
+      }
+      return `${rashiName} • ${birthP.teluguMonth} • ${birthP.tithi}`;
     }
 
     function renderPersonalCalDayDetail(isoStr) {
@@ -10179,7 +10213,9 @@ setAppLanguage(currentLang);
       const rArr = currentLang === 'te' ? RASHIS_TE : RASHIS_EN;
       const dayRashi = (typeof p.rashiIdx === 'number' && rArr[p.rashiIdx]) ? rArr[p.rashiIdx] : (p.rashi || '');
       if (!items.length) {
-        detailBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white/5 text-[11px] text-slate-400">Selected date: <strong class="text-white font-mono">${isoStr}</strong> (${dayRashi} • ${p.tithi}) — No personal events on this day.</div>`;
+        const selLbl = currentLang === 'te' ? 'ఎంచుకున్న తేదీ' : (currentLang === 'hi' ? 'चयनित तिथि' : 'Selected date');
+        const noneLbl = currentLang === 'te' ? 'ఈ రోజు వ్యక్తిగత కార్యక్రమాలు లేవు.' : (currentLang === 'hi' ? 'इस दिन कोई व्यक्तिगत कार्यक्रम नहीं है।' : 'No personal events on this day.');
+        detailBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white/5 text-[11px] text-slate-400">${selLbl}: <strong class="text-white font-mono">${isoStr}</strong> (${dayRashi} • ${p.tithi}) — ${noneLbl}</div>`;
         return;
       }
       detailBox.innerHTML = `
@@ -11344,7 +11380,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.11';
+    const PT_APP_VERSION_LABEL = 'v1.3.16';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -11369,6 +11405,25 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.16': [
+        'Added visible Enable Background Alerts button and live status indicator'
+      ],
+      'v1.3.15': [
+        'Added VAPID public key and Web Push subscription registration under users/{uid}/pushTokens',
+        'Added Service Worker push and notificationclick handlers for sleeping-device alerts'
+      ],
+      'v1.3.14': [
+        'Stopped Clock day blinking by guarding Telugu MutationObserver against clock/tick loops',
+        'Localized select dropdown options and Admin tab placeholders across EN/TE/HI'
+      ],
+      'v1.3.13': [
+        'Localized Upcoming Events countdown, age, turning, and anniversary badges (EN/TE/HI)',
+        'Localized Personal Calendar empty-day message and Update Modal chrome'
+      ],
+      'v1.3.12': [
+        'Restricted "Born in <masam>" phrasing to birthdays only and capitalized it',
+        'Kept marriage anniversary labels free of "Born in" phrasing'
+      ],
       'v1.3.11': [
         'Fixed ordinal suffixes on anniversaries (3rd Anniversary instead of 3th)',
         'Updated event Janma Rashi subtitle to show "born in <masam>"'
@@ -11407,6 +11462,22 @@ setAppLanguage(currentLang);
         const { version, notes } = resolveChangelogForVersion(versionOverride);
         const badge = document.getElementById('swUpdateVersionBadge');
         if (badge) badge.textContent = version;
+        const swTitle = document.getElementById('swUpdateTitle');
+        const swDesc = document.getElementById('swUpdateDesc');
+        const swBtn = document.getElementById('swUpdateActionBtn');
+        if (swTitle) {
+          swTitle.textContent = currentLang === 'te' ? 'కొత్త అప్‌డేట్ అందుబాటులో ఉంది' : (currentLang === 'hi' ? 'नया अपडेट उपलब्ध है' : 'A New Update Is Available');
+        }
+        if (swDesc && !_swUpdateApplying) {
+          swDesc.textContent = currentLang === 'te'
+            ? 'కొత్త ఫీచర్లు మరియు బగ్ ఫిక్స్‌ల కోసం దయచేసి ముందుగా యాప్‌ను అప్‌డేట్ చేయండి.'
+            : (currentLang === 'hi'
+              ? 'नए फीचर्स और बग फिक्स के लिए कृपया पहले ऐप अपडेट करें।'
+              : 'A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.');
+        }
+        if (swBtn && !_swUpdateApplying) {
+          swBtn.textContent = currentLang === 'te' ? '🔄 ఇప్పుడే అప్‌డేట్ చేసి ప్రవేశించండి' : (currentLang === 'hi' ? '🔄 अभी अपडेट करें और आगे बढ़ें' : '🔄 Update Now & Enter App');
+        }
 
         const stalePhrases = [
           'Temple search & accuracy improvements',
@@ -11473,3 +11544,170 @@ setAppLanguage(currentLang);
       setTimeout(syncUpdateChangelogModal, 120);
       setTimeout(syncUpdateChangelogModal, 600);
     })();
+
+
+    const PT_SELECT_OPTION_LABELS = {
+      te: {
+        'sampradayaSelect': { 'Smarta (Advaita)': 'స్మార్త (అద్వైతం)', 'Sri Vaishnava': 'శ్రీ వైష్ణవం' },
+        'masamModeSelect': { 'Amanta (TS/AP)': 'అమాంత (తెలంగాణ/ఏపీ)', 'Purnimanta (North)': 'పూర్ణిమాంత (ఉత్తర)' },
+        'ayanamshaModeSelect': { 'Lahiri (Drik)': 'లాహిరి (దృక్)', 'Surya Siddhanta': 'సూర్య సిద్ధాంతం' },
+        'settingsAyanamsha': { 'Lahiri (Drik)': 'లాహిరి (దృక్)', 'Surya Siddhanta': 'సూర్య సిద్ధాంతం' },
+        'settingsMasam': { 'Amanta (TS/AP)': 'అమాంత (తెలంగాణ/ఏపీ)', 'Purnimanta': 'పూర్ణిమాంత' },
+        'settingsSampradaya': { 'Smarta': 'స్మార్త', 'Sri Vaishnava': 'శ్రీ వైష్ణవం' },
+        'peCategoryInput': {
+          '🎂 Birthday (Annual)': '🎂 పుట్టినరోజు (వార్షికం)',
+          '💍 Anniversary (Annual)': '💍 వివాహ వార్షికోత్సవం (వార్షికం)',
+          '🪔 Personal Vratam / Puja': '🪔 వ్యక్తిగత వ్రతం / పూజ',
+          '📌 Custom Event': '📌 ప్రత్యేక కార్యక్రమం'
+        },
+        'terminalSelect': {
+          '🚆 All 4 Hyd Terminals': '🚆 హైదరాబాద్ 4 టెర్మినల్స్',
+          'Secunderabad Jn (SC)': 'సికింద్రాబాద్ జంక్షన్ (SC)',
+          'Hyderabad Deccan (HYB)': 'హైదరాబాద్ దక్కన్ (HYB)',
+          'Kacheguda (KCG)': 'కాచిగూడ (KCG)'
+        },
+        'stateFilter': { '🗺️ All States': '🗺️ అన్ని రాష్ట్రాలు' },
+        'districtFilter': { '🏛️ All Districts': '🏛️ అన్ని జిల్లాలు' },
+        'mandalFilter': { '🌿 All Mandals': '🌿 అన్ని మండలాలు' }
+      },
+      hi: {
+        'sampradayaSelect': { 'Smarta (Advaita)': 'स्मार्त (अद्वैत)', 'Sri Vaishnava': 'श्री वैष्णव' },
+        'masamModeSelect': { 'Amanta (TS/AP)': 'अमांत (तेलंगाना/आंध्र)', 'Purnimanta (North)': 'पूर्णिमांत (उत्तर)' },
+        'ayanamshaModeSelect': { 'Lahiri (Drik)': 'लाहिरि (दृक)', 'Surya Siddhanta': 'सूर्य सिद्धांत' },
+        'peCategoryInput': {
+          '🎂 Birthday (Annual)': '🎂 जन्मदिन (वार्षिक)',
+          '💍 Anniversary (Annual)': '💍 वर्षगांठ (वार्षिक)',
+          '🪔 Personal Vratam / Puja': '🪔 व्यक्तिगत व्रत / पूजा',
+          '📌 Custom Event': '📌 विशेष कार्यक्रम'
+        }
+      }
+    };
+
+    function localizeSelectsAndAdminTab() {
+      const lang = (typeof currentLang === 'string' && currentLang) ? currentLang : 'en';
+      const prevPaused = (typeof ptObserverPaused !== 'undefined') ? ptObserverPaused : false;
+      if (typeof ptObserverPaused !== 'undefined') ptObserverPaused = true;
+      try {
+        const dict = PT_SELECT_OPTION_LABELS[lang] || {};
+        Object.keys(dict).forEach((selectId) => {
+          const sel = document.getElementById(selectId);
+          if (!sel) return;
+          const map = dict[selectId];
+          Array.from(sel.options || []).forEach((opt) => {
+            if (!opt.dataset.ptOrigText) opt.dataset.ptOrigText = opt.textContent;
+            opt.textContent = (lang === 'en') ? opt.dataset.ptOrigText : (map[opt.dataset.ptOrigText] || opt.dataset.ptOrigText);
+          });
+        });
+        const adminTab = document.getElementById('tab-admin');
+        if (adminTab) {
+          const pushInput = document.getElementById('adminPushBroadcastInput');
+          const annInput = document.getElementById('adminAnnouncementInput');
+          if (pushInput) {
+            if (!pushInput.dataset.ptOrigPh) pushInput.dataset.ptOrigPh = pushInput.placeholder || '';
+            pushInput.placeholder = lang === 'te'
+              ? 'అందరికీ పుష్ బ్రాడ్‌కాస్ట్ సందేశం...'
+              : (lang === 'hi' ? 'सभी के लिए पुश ब्रॉडकास्ट संदेश...' : pushInput.dataset.ptOrigPh);
+          }
+          if (annInput) {
+            if (!annInput.dataset.ptOrigPh) annInput.dataset.ptOrigPh = annInput.placeholder || '';
+            annInput.placeholder = lang === 'te'
+              ? 'పండుగ లేదా యాప్ అప్‌డేట్ బ్యానర్...'
+              : (lang === 'hi' ? 'त्योहार या ऐप अपडेट बैनर...' : annInput.dataset.ptOrigPh);
+          }
+        }
+      } catch (e) {}
+      if (typeof ptObserverPaused !== 'undefined') {
+        setTimeout(() => { ptObserverPaused = prevPaused; }, 80);
+      }
+    }
+
+    (function hookFullLocalizationSweep() {
+      const origSetLang = window.setLanguage;
+      if (typeof origSetLang === 'function') {
+        window.setLanguage = function(...args) {
+          const res = origSetLang.apply(this, args);
+          setTimeout(() => {
+            localizeSelectsAndAdminTab();
+            if (typeof syncUpdateChangelogModal === 'function') syncUpdateChangelogModal();
+          }, 60);
+          return res;
+        };
+      }
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', () => setTimeout(localizeSelectsAndAdminTab, 120));
+      } else {
+        setTimeout(localizeSelectsAndAdminTab, 120);
+      }
+    })();
+
+
+    const PT_FCM_VAPID_PUBLIC_KEY = 'BH9ssyBcu1AReJTY7u8yf0SyxM_sKtaqpZufb13RyDG6HkrnfVMVi7l19wh3gGZF3z4SAKPYkN9qxnasdwS5Ty4';
+
+    function ptUrlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      return Uint8Array.from([...rawData].map((ch) => ch.charCodeAt(0)));
+    }
+
+    async function ptRegisterWebPushSubscription(uid) {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+        return { ok: false, reason: 'unsupported' };
+      }
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        return { ok: false, reason: permission };
+      }
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: ptUrlBase64ToUint8Array(PT_FCM_VAPID_PUBLIC_KEY)
+        });
+      }
+      const subJson = sub.toJSON ? sub.toJSON() : {};
+      const tokenId = btoa(sub.endpoint || String(Date.now())).replace(/[^a-zA-Z0-9]/g, '').slice(-24) || 'default';
+      const activeUid = uid || (window.firebase && firebase.auth && firebase.auth().currentUser && firebase.auth().currentUser.uid) || 'guest';
+      if (window.firebase && firebase.database && activeUid !== 'guest') {
+        await firebase.database().ref(`users/${activeUid}/pushTokens/${tokenId}`).set({
+          token: sub.endpoint,
+          subscription: subJson,
+          lang: (typeof currentLang === 'string' && currentLang) ? currentLang : 'en',
+          tz: 'Asia/Kolkata',
+          updatedAt: Date.now()
+        });
+      }
+      return { ok: true, endpoint: sub.endpoint, tokenId };
+    }
+
+    window.ptRegisterWebPushSubscription = ptRegisterWebPushSubscription;
+
+    if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        const msg = event.data;
+        if (msg && msg.type === 'PT_OPEN_TAB' && typeof window.switchTab === 'function') {
+          window.switchTab(msg.tab || 'festivals');
+        }
+      });
+    }
+
+
+    window.ptHandleEnablePushClick = async function() {
+      const statusEl = document.getElementById('ptPushStatusText');
+      const btn = document.getElementById('ptEnablePushBtn');
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Requesting notification permission...';
+      try {
+        const res = await window.ptRegisterWebPushSubscription();
+        if (res && res.ok) {
+          if (statusEl) statusEl.textContent = '✅ Background alerts enabled and saved.';
+        } else {
+          if (statusEl) statusEl.textContent = '⚠️ Not enabled: ' + ((res && res.reason) || 'unknown');
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = '❌ Error: ' + (err && err.message ? err.message : String(err));
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };

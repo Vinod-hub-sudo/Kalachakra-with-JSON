@@ -61,7 +61,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.11</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.16</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -1495,5 +1495,15 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="./js/app.js"></script>
+
+<div id="ptPushAlertBox" style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.35);">
+  <button id="ptEnablePushBtn" type="button" onclick="window.ptHandleEnablePushClick && window.ptHandleEnablePushClick()" style="width:100%;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-weight:700;cursor:pointer;">
+    Enable Background Alerts
+  </button>
+  <div id="ptPushStatusText" style="margin-top:6px;font-size:12px;color:#cbd5e1;text-align:center;">
+    Tap to receive event reminders even when phone is sleeping.
+  </div>
+</div>
+
 </body>
 </html>

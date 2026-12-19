@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v1.3.11';
+const CACHE_NAME = 'panchtattva-v1.3.16';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -76,6 +76,58 @@ self.addEventListener('notificationclick', (event) => {
       if (clients.openWindow) {
         return clients.openWindow(targetUrl);
       }
+    })
+  );
+});
+
+
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: 'PanchTattva Reminder',
+    body: 'You have an upcoming Panchangam / event reminder.',
+    tab: 'festivals',
+    url: './'
+  };
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      const notif = parsed.notification || parsed;
+      payload = {
+        title: notif.title || payload.title,
+        body: notif.body || payload.body,
+        tab: (parsed.data && parsed.data.tab) || parsed.tab || payload.tab,
+        url: (parsed.data && parsed.data.url) || (parsed.fcmOptions && parsed.fcmOptions.link) || parsed.url || payload.url
+      };
+    } catch (e) {
+      payload.body = event.data.text() || payload.body;
+    }
+  }
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: './icons/icon-192.png',
+      badge: './icons/icon-192.png',
+      tag: 'panchtattva-event-reminder',
+      renotify: true,
+      data: { tab: payload.tab, url: payload.url }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  const targetUrl = data.url || './';
+  const targetTab = data.tab || 'festivals';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          client.postMessage({ type: 'PT_OPEN_TAB', tab: targetTab });
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
     })
   );
 });
