@@ -22,7 +22,10 @@ function istDateParts(offsetDays = 0) {
     day: '2-digit',
   }).formatToParts(d);
   const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
-  return { mmdd: `${map.month}-${map.day}`, iso: `${map.year}-${map.month}-${map.day}` };
+  return {
+    mmdd: `${map.month}-${map.day}`,
+    iso: `${map.year}-${map.month}-${map.day}`,
+  };
 }
 
 function isEventDue(ev, targetIso, targetMmDd) {
@@ -47,10 +50,17 @@ async function dispatchReminders(windowType) {
     const eventsObj = user.events || user.personalEvents || {};
 
     const due = Object.values(eventsObj).filter(ev => isEventDue(ev, target.iso, target.mmdd));
-    console.log({ uid, target, totalEvents: Object.keys(eventsObj).length, dueCount: due.length });
+    console.log({
+      uid,
+      target,
+      totalEvents: Object.keys(eventsObj).length,
+      dueCount: due.length,
+    });
     if (!due.length) continue;
 
-    const entries = Object.entries(tokensObj).filter(([, v]) => v && v.subscription && v.subscription.endpoint);
+    const entries = Object.entries(tokensObj).filter(
+      ([, v]) => v && v.subscription && v.subscription.endpoint
+    );
     console.log({ uid, tokenCount: entries.length });
     if (!entries.length) continue;
 
@@ -78,7 +88,10 @@ async function dispatchReminders(windowType) {
         }
       }
     }
-    if (Object.keys(updates).length) await db.ref().update(updates);
+
+    if (Object.keys(updates).length) {
+      await db.ref().update(updates);
+    }
   }
 }
 
