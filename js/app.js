@@ -11645,7 +11645,7 @@ setAppLanguage(currentLang);
     })();
 
 
-    const PT_FCM_VAPID_PUBLIC_KEY = 'BH9ssyBcu1AReJTY7u8yf0SyxM_sKtaqpZufb13RyDG6HkrnfVMVi7l19wh3gGZF3z4SAKPYkN9qxnasdwS5Ty4';
+    const PT_FCM_VAPID_PUBLIC_KEY = 'BHUhgMNGNmS3YQoOxrnBFno5C_dI4c2H-y1SGDBA2TQ2W2zddK7An97AIIP_X-VnbfnC7U7ahSowM3tVNyznX5I';
 
     function ptUrlBase64ToUint8Array(base64String) {
       const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -11667,7 +11667,7 @@ setAppLanguage(currentLang);
       if (!sub) {
         sub = await reg.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey: 'BHUhgMNGNmS3YQoOxrnBFno5C_dI4c2H-y1SGDBA2TQ2W2zddK7An97AIIP_X-VnbfnC7U7ahSowM3tVNyznX5I'(PT_FCM_VAPID_PUBLIC_KEY)
+          applicationServerKey: ptUrlBase64ToUint8Array(PT_FCM_VAPID_PUBLIC_KEY)
         });
       }
       const subJson = sub.toJSON ? sub.toJSON() : {};
