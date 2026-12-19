@@ -1,9 +1,15 @@
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { initializeApp } = require('firebase-admin/app');
 const { getDatabase } = require('firebase-admin/database');
-const { getMessaging } = require('firebase-admin/messaging');
+const webpush = require('web-push');
 
 initializeApp();
+
+const VAPID_PUBLIC_KEY = 'BGYAXY70TCIa4woD9AeVM18G00Ap2EZLa09kUpxq8vvoAXLoW-jUagrTJDKKJAT4FCFRRPYldKcVNDLzazwIxUM';
+const VAPID_PRIVATE_KEY = '1krt3Zot0wMzGAaui4z3wUL4z6qFDi3Buq7_Ngi0yD6w';
+const VAPID_SUBJECT = 'mailto:vinodsandiri@gmail.com';
+
+webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 
 const APP_LINK = 'https://vinod-hub-sudo.github.io/Kalachakra-with-JSON/';
 
@@ -13,7 +19,7 @@ function istDateParts(offsetDays = 0) {
     timeZone: 'Asia/Kolkata',
     year: 'numeric',
     month: '2-digit',
-    day: '2-digit'
+    day: '2-digit',
   }).formatToParts(d);
   const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
   return { mmdd: `${map.month}-${map.day}`, iso: `${map.year}-${map.month}-${map.day}` };
@@ -41,37 +47,37 @@ async function dispatchReminders(windowType) {
     const eventsObj = user.events || user.personalEvents || {};
 
     const due = Object.values(eventsObj).filter(ev => isEventDue(ev, target.iso, target.mmdd));
+    console.log({ uid, target, totalEvents: Object.keys(eventsObj).length, dueCount: due.length });
     if (!due.length) continue;
 
-    const entries = Object.entries(tokensObj).filter(([, v]) => v && v.token);
+    const entries = Object.entries(tokensObj).filter(([, v]) => v && v.subscription && v.subscription.endpoint);
+    console.log({ uid, tokenCount: entries.length });
     if (!entries.length) continue;
 
-    const tokens = entries.map(([, v]) => v.token);
     const lang = entries[0][1].lang || 'en';
     const title = due[0].title || 'PanchTattva Reminder';
     const body = lang === 'te'
       ? (windowType === 'eve' ? 'రేపు కార్యక్రమం ఉంది' : 'ఈరోజు కార్యక్రమం ఉంది')
       : (windowType === 'eve' ? 'Upcoming event tomorrow' : 'Event scheduled today');
 
-    const res = await getMessaging().sendEachForMulticast({
-      tokens,
-      notification: { title, body },
-      data: { tab: 'festivals', url: './' },
-      webpush: { fcmOptions: { link: APP_LINK } }
+    const payload = JSON.stringify({
+      title,
+      body,
+      url: APP_LINK,
+      tab: 'festivals',
     });
 
     const updates = {};
-    res.responses.forEach((r, i) => {
-      if (!r.success) {
-        const code = r.error && r.error.code;
-        if (
-          code === 'messaging/registration-token-not-registered' ||
-          code === 'messaging/invalid-registration-token'
-        ) {
-          updates[`users/${uid}/pushTokens/${entries[i][0]}`] = null;
+    for (const [tokenId, entry] of entries) {
+      try {
+        await webpush.sendNotification(entry.subscription, payload);
+      } catch (err) {
+        console.error('PUSH_ERR', err.statusCode, err.body || err.message);
+        if (err && (err.statusCode === 404 || err.statusCode === 410)) {
+          updates[`users/${uid}/pushTokens/${tokenId}`] = null;
         }
       }
-    });
+    }
     if (Object.keys(updates).length) await db.ref().update(updates);
   }
 }
@@ -82,7 +88,7 @@ exports.sendEveEventReminders = onSchedule(
     timeZone: 'Asia/Kolkata',
     region: 'asia-south1',
     maxInstances: 1,
-    timeoutSeconds: 120
+    timeoutSeconds: 120,
   },
   () => dispatchReminders('eve')
 );
@@ -93,7 +99,7 @@ exports.sendMorningEventReminders = onSchedule(
     timeZone: 'Asia/Kolkata',
     region: 'asia-south1',
     maxInstances: 1,
-    timeoutSeconds: 120
+    timeoutSeconds: 120,
   },
   () => dispatchReminders('morning')
 );
