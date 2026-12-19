@@ -11380,7 +11380,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.16';
+    const PT_APP_VERSION_LABEL = 'v1.3.17';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -11405,6 +11405,10 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.17': [
+        'Added first-tap auto-subscribe for Web Push notifications while keeping the Enable Background Alerts button',
+        'Silently refreshes/syncs push subscription on app open when permission is already granted'
+      ],
       'v1.3.16': [
         'Added visible Enable Background Alerts button and live status indicator'
       ],
@@ -11711,3 +11715,61 @@ setAppLanguage(currentLang);
         if (btn) btn.disabled = false;
       }
     };
+
+
+    (function initPtAutoWebPush() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
+
+      let _ptAutoPushAttempted = false;
+
+      function updateStatusIfPresent(text) {
+        const statusEl = document.getElementById('ptPushStatusText');
+        if (statusEl) statusEl.textContent = text;
+      }
+
+      async function silentSyncIfGranted() {
+        if (Notification.permission !== 'granted') return;
+        try {
+          if (typeof window.ptRegisterWebPushSubscription === 'function') {
+            const res = await window.ptRegisterWebPushSubscription();
+            if (res && res.ok) {
+              updateStatusIfPresent('✅ Background alerts enabled and synced.');
+            }
+          }
+        } catch (e) {}
+      }
+
+      async function handleFirstTapAutoSubscribe() {
+        if (_ptAutoPushAttempted) return;
+        _ptAutoPushAttempted = true;
+        document.removeEventListener('click', handleFirstTapAutoSubscribe, true);
+        document.removeEventListener('touchend', handleFirstTapAutoSubscribe, true);
+
+        if (Notification.permission === 'granted') {
+          await silentSyncIfGranted();
+          return;
+        }
+        if (Notification.permission === 'denied') {
+          return;
+        }
+        try {
+          if (typeof window.ptRegisterWebPushSubscription === 'function') {
+            const res = await window.ptRegisterWebPushSubscription();
+            if (res && res.ok) {
+              updateStatusIfPresent('✅ Background alerts enabled and saved.');
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (Notification.permission === 'granted') {
+        if (document.readyState === 'loading') {
+          window.addEventListener('DOMContentLoaded', () => setTimeout(silentSyncIfGranted, 1500));
+        } else {
+          setTimeout(silentSyncIfGranted, 1500);
+        }
+      } else if (Notification.permission === 'default') {
+        document.addEventListener('click', handleFirstTapAutoSubscribe, { capture: true, once: true });
+        document.addEventListener('touchend', handleFirstTapAutoSubscribe, { capture: true, once: true });
+      }
+    })();
