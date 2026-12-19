@@ -11667,7 +11667,7 @@ setAppLanguage(currentLang);
       if (!sub) {
         sub = await reg.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey: BHUhgMNGNmS3YQoOxrnBFno5C_dI4c2H-y1SGDBA2TQ2W2zddK7An97AIIP_X-VnbfnC7U7ahSowM3tVNyznX5I(PT_FCM_VAPID_PUBLIC_KEY)
+          applicationServerKey: 'BHUhgMNGNmS3YQoOxrnBFno5C_dI4c2H-y1SGDBA2TQ2W2zddK7An97AIIP_X-VnbfnC7U7ahSowM3tVNyznX5I'(PT_FCM_VAPID_PUBLIC_KEY)
         });
       }
       const subJson = sub.toJSON ? sub.toJSON() : {};
