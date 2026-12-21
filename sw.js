@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v1.3.35';
+const CACHE_NAME = 'panchtattva-v1.3.33';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -90,7 +90,7 @@ self.addEventListener('push', (event) => {
       body: payload.body,
       icon: iconUrl,
       badge: iconUrl,
-      tag: payload.tab === 'panchangam' ? 'panchtattva-morning-card' : 'panchtattva-event-reminder',
+      tag: payload.tab === 'panchangam' ? 'panchtattva-broadcast' : 'panchtattva-event-reminder',
       renotify: true,
       actions: [{ action: 'open_panchangam', title: 'Open Panchangam' }],
       data: { tab: payload.tab, url: payload.url }

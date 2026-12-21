@@ -11012,14 +11012,8 @@ setAppLanguage(currentLang);
 
       try {
         const bcastRef = ptFirebaseDb.ref(`adminBroadcasts/${id}`);
+        try { localStorage.setItem('pt_last_broadcast_seen_v1', id); } catch (_) {}
         await bcastRef.set(payload);
-        await ptFirebaseDb.ref('config/pushBroadcast').set({
-          id,
-          title: payload.title,
-          body: payload.body,
-          sentAt: Date.now(),
-          by: payload.by
-        });
         if (inp) inp.value = '';
         if (statusEl) statusEl.textContent = `Queued ${id} — waiting for Cloud Function...`;
 
