@@ -11730,9 +11730,9 @@ const cacheMap = {};
     for (let i = 0; i < 14; i++) {
       const d = new Date(now.getTime() + i * 86400000);
       const key = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-      const p = typeof getPanchangam === "function"
-        ? (getPanchangam(d, activeCity) || getPanchangam(d, activeCity.tz || "Asia/Kolkata"))
-        : null;
+const p = typeof getPanchangam === "function"
+     ? getPanchangam(d, activeCity.tz || "Asia/Kolkata")
+     : null;
       const sun = typeof calcSunTimes === "function"
         ? calcSunTimes(d, activeCity.lat, activeCity.lon, activeCity.tz || "Asia/Kolkata")
         : null;
