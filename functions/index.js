@@ -135,7 +135,21 @@ function fmtIstMinutes(totalMin) {
   return `${String(h12).padStart(2, '0')}:${String(min).padStart(2, '0')} ${suffix}`;
 }
 
-function buildMorningPanchangCard(dow, lang = 'en') {
+function istDateKey(offsetDays = 0) {
+  const now = new Date(Date.now() + offsetDays * 86400000);
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const y = parts.find((p) => p.type === 'year')?.value || '1970';
+  const m = parts.find((p) => p.type === 'month')?.value || '01';
+  const d = parts.find((p) => p.type === 'day')?.value || '01';
+  return `${y}-${m}-${d}`;
+}
+
+function buildMorningPanchangCard(dow, lang = 'en', cached = null) {
   const sr = 390; // 06:30 AM IST
   const ss = 1065; // 05:45 PM IST
   const part = (ss - sr) / 8;
@@ -145,36 +159,43 @@ function buildMorningPanchangCard(dow, lang = 'en') {
   const yamaSlot = [5, 4, 3, 2, 1, 7, 6][dow];
   const gulikaSlot = [7, 6, 5, 4, 3, 2, 1][dow];
 
-  const rahuStr = `${fmtIstMinutes(sr + (rahuSlot - 1) * part)} – ${fmtIstMinutes(sr + rahuSlot * part)}`;
-  const yamaStr = `${fmtIstMinutes(sr + (yamaSlot - 1) * part)} – ${fmtIstMinutes(sr + yamaSlot * part)}`;
-  const gulikaStr = `${fmtIstMinutes(sr + (gulikaSlot - 1) * part)} – ${fmtIstMinutes(sr + gulikaSlot * part)}`;
-  const abhijitStr = `${fmtIstMinutes(noon - 24)} – ${fmtIstMinutes(noon + 24)}`;
-  const sunStr = `${fmtIstMinutes(sr)} – ${fmtIstMinutes(ss)}`;
+  const rahuStr = (cached && cached.rahu) || `${fmtIstMinutes(sr + (rahuSlot - 1) * part)} – ${fmtIstMinutes(sr + rahuSlot * part)}`;
+  const yamaStr = (cached && cached.yama) || `${fmtIstMinutes(sr + (yamaSlot - 1) * part)} – ${fmtIstMinutes(sr + yamaSlot * part)}`;
+  const gulikaStr = (cached && cached.gulika) || `${fmtIstMinutes(sr + (gulikaSlot - 1) * part)} – ${fmtIstMinutes(sr + gulikaSlot * part)}`;
+  const abhijitStr = (cached && cached.abhijit) || `${fmtIstMinutes(noon - 24)} – ${fmtIstMinutes(noon + 24)}`;
+  const sunStr = (cached && (cached.sun || (cached.sunrise && cached.sunset ? `${cached.sunrise} – ${cached.sunset}` : ''))) || `${fmtIstMinutes(sr)} – ${fmtIstMinutes(ss)}`;
 
-  const daysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const daysTe = ['ఆదివారం', 'సోమవారం', 'మంగళవారం', 'బుధవారం', 'గురువారం', 'శుక్రవారం', 'శనివారం'];
+  const daysEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const daysTe = ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'];
 
   if (lang === 'te') {
+    const lines = [`☀️ సూర్య: ${sunStr}`];
+    if (cached && cached.tithi) lines.push(`🌙 తిథి: ${cached.tithi}`);
+    if (cached && cached.nakshatra) lines.push(`⭐ నక్షత్రం: ${cached.nakshatra}`);
+    if (cached && cached.amrit) lines.push(`🍯 అమృత ఘడియలు: ${cached.amrit}`);
+    if (cached && cached.durmuhurta) lines.push(`🚫 దుర్ముహూర్తం: ${cached.durmuhurta}`);
+    lines.push(`✨ శుభ సమయం (అభిజిత్): ${abhijitStr}`);
+    lines.push(`⛔ రాహుకాలం: ${rahuStr}`);
+    lines.push(`⚠️ యమ: ${yamaStr} • గుళిక: ${gulikaStr}`);
     return {
-      title: `🌅 నేటి పంచాంగం (${daysTe[dow]})`,
-      body: [
-        `☀️ సూర్యోదయం–అస్తమయం: ${sunStr}`,
-        `⛔ రాహుకాలం: ${rahuStr}`,
-        `✨ అభిజిత్ ముహూర్తం: ${abhijitStr}`,
-        `⚠️ యమగండం: ${yamaStr} • గుళిక: ${gulikaStr}`,
-      ].join('
+      title: `🌅 నేటి పంచాంగం • ${daysTe[dow]}`,
+      body: lines.join('
 '),
     };
   }
 
+  const lines = [`☀️ Sun: ${sunStr}`];
+  if (cached && cached.tithi) lines.push(`🌙 Tithi: ${cached.tithi}`);
+  if (cached && cached.nakshatra) lines.push(`⭐ Nakshatra: ${cached.nakshatra}`);
+  if (cached && cached.amrit) lines.push(`🍯 Amrutha Gadiyalu: ${cached.amrit}`);
+  if (cached && cached.durmuhurta) lines.push(`🚫 Durmuhurtham: ${cached.durmuhurta}`);
+  lines.push(`✨ Subha (Abhijit): ${abhijitStr}`);
+  lines.push(`⛔ Rahu: ${rahuStr}`);
+  lines.push(`⚠️ Yama: ${yamaStr} • Gulika: ${gulikaStr}`);
+
   return {
-    title: `🌅 Morning Panchangam (${daysEn[dow]})`,
-    body: [
-      `☀️ Sun: ${sunStr}`,
-      `⛔ Rahu: ${rahuStr}`,
-      `✨ Abhijit: ${abhijitStr}`,
-      `⚠️ Yama: ${yamaStr} • Gulika: ${gulikaStr}`,
-    ].join('
+    title: `🌅 Morning Panchangam • ${daysEn[dow]}`,
+    body: lines.join('
 '),
   };
 }
@@ -205,9 +226,12 @@ exports.sendMorningPanchangCard = onSchedule(
       );
       if (!entries.length) continue;
 
+      const todayKey = istDateKey(0);
+      const panchangCache = user.panchangCache || {};
+      const cachedToday = panchangCache[todayKey] || null;
       const updates = {};
       for (const [tokenId, entry] of entries) {
-        const card = buildMorningPanchangCard(dow, entry.lang || 'en');
+        const card = buildMorningPanchangCard(dow, entry.lang || 'en', cachedToday);
         const payload = JSON.stringify({
           title: card.title,
           body: card.body,
