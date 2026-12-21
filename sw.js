@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v1.3.24';
+const CACHE_NAME = 'panchtattva-v1.3.25';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -53,60 +53,43 @@ self.addEventListener('message', (event) => {
   }
 });
 
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  const action = event.action || '';
-  const targetTab = action === 'open_festivals'
-    ? 'festivals'
-    : action === 'open_panchangam'
-      ? 'panchangam'
-      : (event.notification.data && event.notification.data.tab) || 'panchangam';
-
-  const targetUrl = new URL(`index.html?tab=${encodeURIComponent(targetTab)}#${encodeURIComponent(targetTab)}`, self.registration.scope).href;
-
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (clientList) => {
-      for (const client of clientList) {
-        if ('focus' in client) {
-          await client.focus();
-          client.postMessage({ type: 'OPEN_TAB', tab: targetTab });
-          return;
-        }
-      }
-      if (clients.openWindow) {
-        return clients.openWindow(targetUrl);
-      }
-    })
-  );
-});
-
-
 self.addEventListener('push', (event) => {
   let payload = {
     title: 'PanchTattva Reminder',
     body: 'You have an upcoming Panchangam / event reminder.',
-    tab: 'festivals',
-    url: './'
+    tab: 'events',
+    url: './?tab=events#events'
   };
+
   if (event.data) {
     try {
       const parsed = event.data.json();
       const notif = parsed.notification || parsed;
+      const resolvedTab = (parsed.data && parsed.data.tab) || parsed.tab || payload.tab;
+      const rawUrl = (parsed.data && parsed.data.url) || (parsed.fcmOptions && parsed.fcmOptions.link) || parsed.url;
+      const resolvedUrl =
+        rawUrl && rawUrl !== './'
+          ? rawUrl
+          : `./?tab=${encodeURIComponent(resolvedTab)}#${encodeURIComponent(resolvedTab)}`;
+
       payload = {
         title: notif.title || payload.title,
         body: notif.body || payload.body,
-        tab: (parsed.data && parsed.data.tab) || parsed.tab || payload.tab,
-        url: (parsed.data && parsed.data.url) || (parsed.fcmOptions && parsed.fcmOptions.link) || parsed.url || payload.url
+        tab: resolvedTab,
+        url: resolvedUrl
       };
     } catch (e) {
       payload.body = event.data.text() || payload.body;
     }
   }
+
+  const iconUrl = new URL('./icon.svg', self.registration.scope).href;
+
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: './icons/icon-192.png',
-      badge: './icons/icon-192.png',
+      icon: iconUrl,
+      badge: iconUrl,
       tag: 'panchtattva-event-reminder',
       renotify: true,
       data: { tab: payload.tab, url: payload.url }
@@ -116,18 +99,35 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  const action = event.action || '';
   const data = event.notification.data || {};
-  const targetUrl = data.url || './';
-  const targetTab = data.tab || 'festivals';
+  const targetTab =
+    action === 'open_festivals'
+      ? 'festivals'
+      : action === 'open_panchangam'
+        ? 'panchangam'
+        : action === 'open_events'
+          ? 'events'
+          : data.tab || 'events';
+
+  const targetUrl = new URL(
+    data.url || `./?tab=${encodeURIComponent(targetTab)}#${encodeURIComponent(targetTab)}`,
+    self.registration.scope
+  ).href;
+
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (clientList) => {
       for (const client of clientList) {
         if ('focus' in client) {
+          await client.focus();
+          client.postMessage({ type: 'OPEN_TAB', tab: targetTab });
           client.postMessage({ type: 'PT_OPEN_TAB', tab: targetTab });
-          return client.focus();
+          return;
         }
       }
-      if (clients.openWindow) return clients.openWindow(targetUrl);
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
     })
   );
 });
