@@ -1,4 +1,5 @@
 const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { onValueCreated } = require('firebase-functions/v2/database');
 const { initializeApp } = require('firebase-admin/app');
 const { getDatabase } = require('firebase-admin/database');
 const webpush = require('web-push');
@@ -267,5 +268,103 @@ exports.sendMorningPanchangCard = onSchedule(
         await db.ref().update(updates);
       }
     }
+  }
+);
+
+
+function normalizeWebPushSubscription(tObj) {
+  if (!tObj || typeof tObj !== 'object') return null;
+  let sub = tObj.subscription ?? tObj.token ?? null;
+  if (typeof sub === 'string') {
+    try {
+      sub = JSON.parse(sub);
+    } catch (_) {
+      return null;
+    }
+  }
+  if (!sub || typeof sub !== 'object' || !sub.endpoint) return null;
+  return sub;
+}
+
+exports.onAdminBroadcastCreated = onValueCreated(
+  {
+    ref: '/adminBroadcasts/{broadcastId}',
+    region: 'asia-southeast1',
+    instance: 'panchtattva1510-default-rtdb',
+  },
+  async (event) => {
+    const snap = event.data;
+    if (!snap) return;
+    const broadcast = snap.val();
+    if (!broadcast || broadcast.status !== 'pending') return;
+
+    const title = String(broadcast.title || 'PanchTattva Alert').trim();
+    const body = String(broadcast.body || '').trim();
+    const targetLang = broadcast.targetLang ? String(broadcast.targetLang).trim().toLowerCase() : '';
+    const testOnlyUid = broadcast.testOnlyUid ? String(broadcast.testOnlyUid).trim() : '';
+
+    if (!body) {
+      await snap.ref.update({
+        status: 'sent',
+        sent: 0,
+        failed: 0,
+        pruned: 0,
+        processedAt: Date.now(),
+      });
+      return;
+    }
+
+    const db = getDatabase();
+    const usersSnap = await db.ref('users').get();
+    const usersObj = (usersSnap.exists() && usersSnap.val()) || {};
+
+    let sent = 0;
+    let failed = 0;
+    let pruned = 0;
+
+    const payload = JSON.stringify({
+      title,
+      body,
+      url: APP_LINK,
+      tab: 'panchangam',
+    });
+
+    for (const [uid, user] of Object.entries(usersObj)) {
+      if (testOnlyUid && uid !== testOnlyUid) continue;
+      if (!user || user.pushAlertsEnabled === false) continue;
+
+      const tokensObj = user.pushTokens || {};
+      for (const [tokenId, tObj] of Object.entries(tokensObj)) {
+        if (!tObj || typeof tObj !== 'object') continue;
+        if (targetLang && String(tObj.lang || '').toLowerCase() !== targetLang) continue;
+
+        const sub = normalizeWebPushSubscription(tObj);
+        if (!sub) {
+          failed++;
+          continue;
+        }
+
+        try {
+          await webpush.sendNotification(sub, payload);
+          sent++;
+        } catch (err) {
+          failed++;
+          const code = err && err.statusCode;
+          console.error('BROADCAST_PUSH_ERR', uid, tokenId, code, (err && (err.body || err.message)) || err);
+          if (code === 404 || code === 410) {
+            await db.ref(`users/${uid}/pushTokens/${tokenId}`).remove();
+            pruned++;
+          }
+        }
+      }
+    }
+
+    await snap.ref.update({
+      status: 'sent',
+      sent,
+      failed,
+      pruned,
+      processedAt: Date.now(),
+    });
   }
 );

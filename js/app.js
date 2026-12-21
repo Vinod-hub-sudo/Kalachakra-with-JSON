@@ -10978,21 +10978,57 @@ setAppLanguage(currentLang);
     window.sendAdminBroadcastNotification = async () => {
       if (!isPtAdminUser() || !ptFirebaseDb) return;
       const inp = document.getElementById('adminPushBroadcastInput');
+      const langSel = document.getElementById('adminPushLangSelect');
+      const testOnlyChk = document.getElementById('adminPushTestOnly');
+      const statusEl = document.getElementById('adminPushBroadcastStatus');
       const text = (inp?.value || '').trim();
       if (!text) return;
+
+      const targetLang = (langSel?.value || '').trim().toLowerCase();
+      const testOnly = Boolean(testOnlyChk?.checked);
+      const uid = window.PT_AUTH_USER?.uid || '';
+
+      if (!testOnly) {
+        const scope = targetLang ? `language "${targetLang}"` : 'ALL subscribed devices';
+        if (!window.confirm(`Send push notification to ${scope}?\n\n${text}`)) return;
+      }
+
+      const id = 'bcast_' + Date.now();
       const payload = {
-        id: 'bcast_' + Date.now(),
+        id,
+        status: 'pending',
         title: '🪔 PanchTattva Alert',
         body: text,
-        sentAt: Date.now(),
+        createdAt: Date.now(),
         by: window.PT_AUTH_USER.email
       };
+      if (targetLang) payload.targetLang = targetLang;
+      if (testOnly && uid) payload.testOnlyUid = uid;
+
       try {
-        await ptFirebaseDb.ref('config/pushBroadcast').set(payload);
+        const bcastRef = ptFirebaseDb.ref(`adminBroadcasts/${id}`);
+        await bcastRef.set(payload);
+        await ptFirebaseDb.ref('config/pushBroadcast').set({
+          id,
+          title: payload.title,
+          body: payload.body,
+          sentAt: Date.now(),
+          by: payload.by
+        });
         if (inp) inp.value = '';
-        await triggerBrowserPushNotification(payload.title, payload.body, payload.id, 'panchangam');
-        alert('Push notification broadcast saved for all signed-in devices.');
+        if (statusEl) statusEl.textContent = `Queued ${id} — waiting for Cloud Function...`;
+
+        const onUpdate = (snap) => {
+          const val = snap.val();
+          if (!val || val.status !== 'sent') return;
+          if (statusEl) {
+            statusEl.textContent = `Sent: ${val.sent ?? 0}, Failed: ${val.failed ?? 0}, Pruned: ${val.pruned ?? 0}`;
+          }
+          bcastRef.off('value', onUpdate);
+        };
+        bcastRef.on('value', onUpdate);
       } catch (e) {
+        if (statusEl) statusEl.textContent = `Error: ${e.message || e}`;
         alert('Broadcast error: ' + (e.message || e));
       }
     };
