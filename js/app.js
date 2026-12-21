@@ -29,7 +29,14 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     // 1. Service Worker & Install
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update();
+          const params = new URLSearchParams(window.location.search || '');
+          const reqTab = (params.get('tab') || (window.location.hash || '').replace(/^#/, '')).trim();
+          if (reqTab === 'events' && typeof window.switchTab === 'function') {
+            window.switchTab('events', false, false);
+          }
+        }).catch(() => {});
       });
     }
     let deferredPrompt;
@@ -11267,8 +11274,9 @@ setAppLanguage(currentLang);
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('message', (ev) => {
-        if (ev.data && ev.data.type === 'OPEN_TAB' && ev.data.tab) {
-          switchTab(ev.data.tab);
+        if (ev.data && (ev.data.type === 'OPEN_TAB' || ev.data.type === 'PT_OPEN_TAB')) {
+          const targetTab = (ev.data.tab && typeof VALID_TABS !== 'undefined' && VALID_TABS.includes(ev.data.tab)) ? ev.data.tab : 'events';
+          switchTab(targetTab, false, false);
         }
       });
     }
@@ -11690,8 +11698,9 @@ setAppLanguage(currentLang);
     if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
       navigator.serviceWorker.addEventListener('message', (event) => {
         const msg = event.data;
-        if (msg && msg.type === 'PT_OPEN_TAB' && typeof window.switchTab === 'function') {
-          window.switchTab(msg.tab || 'festivals');
+        if (msg && (msg.type === 'PT_OPEN_TAB' || msg.type === 'OPEN_TAB') && typeof window.switchTab === 'function') {
+          const targetTab = (msg.tab && typeof VALID_TABS !== 'undefined' && VALID_TABS.includes(msg.tab)) ? msg.tab : 'events';
+          window.switchTab(targetTab, false, false);
         }
       });
     }
