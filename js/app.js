@@ -11726,49 +11726,67 @@ setAppLanguage(currentLang);
         const lastSync = Number(localStorage.getItem(throttleKey) || 0);
         if (!force && Date.now() - lastSync < 6 * 60 * 60 * 1000) return;
 
-        const cacheMap = {};
-        for (let i = 0; i < 14; i++) {
-          const d = new Date(now.getTime() + i * 86400000);
-          const key = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-          const p = typeof getPanchangam === "function" ? getPanchangam(d, activeCity.tz || "Asia/Kolkata") : null;
-          const sun = typeof calcSunTimes === "function" ? calcSunTimes(d, activeCity.lat, activeCity.lon, activeCity.tz || "Asia/Kolkata") : null;
-          const win = typeof getRecommendedTimeWindows === "function" ? getRecommendedTimeWindows(d, activeCity) : null;
-          const amr = (sun && typeof calcAmruthaGadiyalu === "function") ? calcAmruthaGadiyalu(d, sun.sr.total, sun.ss.total) : "";
-          const mList = (sun && typeof calcMuhurthams === "function") ? calcMuhurthams(d, sun.sr.total, sun.ss.total) : [];
+const cacheMap = {};
+    for (let i = 0; i < 14; i++) {
+      const d = new Date(now.getTime() + i * 86400000);
+      const key = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+      const p = typeof getPanchangam === "function"
+        ? (getPanchangam(d, activeCity) || getPanchangam(d, activeCity.tz || "Asia/Kolkata"))
+        : null;
+      const sun = typeof calcSunTimes === "function"
+        ? calcSunTimes(d, activeCity.lat, activeCity.lon, activeCity.tz || "Asia/Kolkata")
+        : null;
+      const win = typeof getRecommendedTimeWindows === "function"
+        ? getRecommendedTimeWindows(d, activeCity)
+        : null;
+      const rawAmr = (sun && typeof calcAmruthaGadiyalu === "function")
+        ? calcAmruthaGadiyalu(d, sun.sr.total, sun.ss.total)
+        : "";
+      const amrText = typeof rawAmr === "string"
+        ? rawAmr
+        : (rawAmr && (rawAmr.text || rawAmr.label || rawAmr.range)) || "";
+      const mList = (sun && typeof calcMuhurthams === "function")
+        ? (calcMuhurthams(d, sun.sr.total, sun.ss.total) || [])
+        : [];
 
-          const tithi = ptCleanCalcVal(p && (p.paksha && p.tithi ? `${p.paksha} ${p.tithi}` : p.tithi));
-          const nakshatra = ptCleanCalcVal(p && p.nakshatra);
-          const padam = ptCleanCalcVal(p && (p.padam || p.pada || p.nakPada));
-          const amrit = ptCleanCalcVal(typeof amr === "string" ? amr : "");
-          const durmuhurta = ptCleanCalcVal(mList && mList[3] && mList[3].time ? mList[3].time : "");
-          const yama = ptCleanCalcVal(mList && mList[4] && mList[4].time ? mList[4].time : (win && win.yamaStr));
-          const rahu = ptCleanCalcVal(win && win.rahuStr);
-          const abhijit = ptCleanCalcVal(win && win.abhijitStr);
-          const sunRange = ptCleanCalcVal(sun && sun.sr && sun.ss ? `${sun.sr.str12} – ${sun.ss.str12}` : "");
+      const durmEntry = Array.isArray(mList)
+        ? mList.find((m) => m && /durmuhur/i.test(String(m.name || m.label || m.type || ""))) || mList[3]
+        : null;
+      const yamaEntry = Array.isArray(mList)
+        ? mList.find((m) => m && /yama/i.test(String(m.name || m.label || m.type || ""))) || mList[4]
+        : null;
 
-          cacheMap[key] = {
-            tithi,
-            nakshatra,
-            padam,
-            amrit,
-            durmuhurta,
-            yama,
-            rahu,
-            abhijit,
-            sun: sunRange,
-            cityKey,
-            updatedAt: Date.now()
-          };
-        }
+      const entry = { cityKey, updatedAt: Date.now() };
+      const setIfClean = (k, val) => {
+        const clean = ptCleanCalcVal(val);
+        if (clean) entry[k] = clean;
+      };
 
-        await firebase.database().ref(`users/${activeUid}/panchangCache`).update(cacheMap);
-        if (cacheMap[todayIso]) {
-          firebase.database().ref(`sharedPanchang/${cityKey}/${todayIso}`).set(cacheMap[todayIso]).catch(() => {});
-        }
-        localStorage.setItem(throttleKey, String(Date.now()));
-      } catch (err) {
-        console.warn("ptSyncPanchangCacheToRtdb skipped:", err && err.message ? err.message : err);
+      setIfClean("tithi", p && (p.tithiFormatted || (p.paksha && p.tithi ? `${p.paksha} ${p.tithi}` : p.tithi)));
+      setIfClean("nakshatra", p && (p.nakshatraName || p.nakshatra));
+      setIfClean("padam", p && (p.padam || p.pada || p.nakPada));
+      setIfClean("amrit", amrText);
+      setIfClean("durmuhurta", durmEntry && (durmEntry.time || durmEntry.range || durmEntry.text));
+      setIfClean("yama", (yamaEntry && (yamaEntry.time || yamaEntry.range)) || (win && win.yamaStr));
+      setIfClean("rahu", win && win.rahuStr);
+      setIfClean("abhijit", win && win.abhijitStr);
+      setIfClean("sun", sun && sun.sr && sun.ss ? `${sun.sr.str12} – ${sun.ss.str12}` : "");
+
+      cacheMap[key] = entry;
+    }
+
+    await firebase.database().ref(`users/${activeUid}/panchangCache`).update(cacheMap);
+    if (cacheMap[todayIso]) {
+      try {
+        await firebase.database().ref(`sharedPanchang/${cityKey}/${todayIso}`).set(cacheMap[todayIso]);
+      } catch (sharedErr) {
+        console.warn("sharedPanchang sync failed:", sharedErr && sharedErr.message ? sharedErr.message : sharedErr);
       }
+    }
+    localStorage.setItem(throttleKey, String(Date.now()));
+  } catch (err) {
+    console.warn("ptSyncPanchangCacheToRtdb skipped:", err && err.message ? err.message : err);
+  }
     }
     window.ptSyncPanchangCacheToRtdb = ptSyncPanchangCacheToRtdb;
 
