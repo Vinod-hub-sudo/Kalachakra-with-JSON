@@ -5,8 +5,8 @@ const webpush = require('web-push');
 
 initializeApp();
 
-const VAPID_PUBLIC_KEY = 'BGYAXY70TCIa4woD9AeVM18G00Ap2EZLa09kUpxq8vvoAXLoW-jUagrTJDKKJAT4FCFRRPYldKcVNDLzazwIxUM';
-const VAPID_PRIVATE_KEY = '1krt3Zot0wMzGAaui4z3wUL4z6qFDi3Buq7_Ngi0yD6w';
+const VAPID_PUBLIC_KEY = 'BMUFxTPPCYS_H5csrknpmW40myo0cshIlZ74TziGaWs7BYs8hxNzhuplkNdK9gC8pBP2utEz7Z9q9CkLADTOYNU';
+const VAPID_PRIVATE_KEY = 'JkD9CZuOOsjx96FeIH2bVRwl7Kb2dVXunoSyv4K_24E';
 const VAPID_SUBJECT = 'mailto:vinodsandiri@gmail.com';
 
 webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
@@ -136,29 +136,46 @@ function fmtIstMinutes(totalMin) {
 }
 
 function buildMorningPanchangCard(dow, lang = 'en') {
-  const sr = 390;
-  const ss = 1065;
+  const sr = 390; // 06:30 AM IST
+  const ss = 1065; // 05:45 PM IST
   const part = (ss - sr) / 8;
   const noon = (sr + ss) / 2;
 
   const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
-  const rahuStart = sr + (rahuSlot - 1) * part;
-  const rahuEnd = sr + rahuSlot * part;
-  const abhijitStart = noon - 24;
-  const abhijitEnd = noon + 24;
+  const yamaSlot = [5, 4, 3, 2, 1, 7, 6][dow];
+  const gulikaSlot = [7, 6, 5, 4, 3, 2, 1][dow];
 
-  const rahuStr = `${fmtIstMinutes(rahuStart)} – ${fmtIstMinutes(rahuEnd)}`;
-  const abhijitStr = `${fmtIstMinutes(abhijitStart)} – ${fmtIstMinutes(abhijitEnd)}`;
+  const rahuStr = `${fmtIstMinutes(sr + (rahuSlot - 1) * part)} – ${fmtIstMinutes(sr + rahuSlot * part)}`;
+  const yamaStr = `${fmtIstMinutes(sr + (yamaSlot - 1) * part)} – ${fmtIstMinutes(sr + yamaSlot * part)}`;
+  const gulikaStr = `${fmtIstMinutes(sr + (gulikaSlot - 1) * part)} – ${fmtIstMinutes(sr + gulikaSlot * part)}`;
+  const abhijitStr = `${fmtIstMinutes(noon - 24)} – ${fmtIstMinutes(noon + 24)}`;
+  const sunStr = `${fmtIstMinutes(sr)} – ${fmtIstMinutes(ss)}`;
+
+  const daysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const daysTe = ['ఆదివారం', 'సోమవారం', 'మంగళవారం', 'బుధవారం', 'గురువారం', 'శుక్రవారం', 'శనివారం'];
 
   if (lang === 'te') {
     return {
-      title: '🌅 నేటి పంచాంగం కార్డు',
-      body: `రాహుకాలం: ${rahuStr} • అభిజిత్: ${abhijitStr}`,
+      title: `🌅 నేటి పంచాంగం (${daysTe[dow]})`,
+      body: [
+        `☀️ సూర్యోదయం–అస్తమయం: ${sunStr}`,
+        `⛔ రాహుకాలం: ${rahuStr}`,
+        `✨ అభిజిత్ ముహూర్తం: ${abhijitStr}`,
+        `⚠️ యమగండం: ${yamaStr} • గుళిక: ${gulikaStr}`,
+      ].join('
+'),
     };
   }
+
   return {
-    title: '🌅 Morning Panchangam Card',
-    body: `Rahu: ${rahuStr} • Abhijit: ${abhijitStr}`,
+    title: `🌅 Morning Panchangam (${daysEn[dow]})`,
+    body: [
+      `☀️ Sun: ${sunStr}`,
+      `⛔ Rahu: ${rahuStr}`,
+      `✨ Abhijit: ${abhijitStr}`,
+      `⚠️ Yama: ${yamaStr} • Gulika: ${gulikaStr}`,
+    ].join('
+'),
   };
 }
 
