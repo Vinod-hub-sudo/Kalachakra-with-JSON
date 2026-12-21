@@ -11394,7 +11394,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.30';
+    const PT_APP_VERSION_LABEL = 'v1.3.27';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -11419,9 +11419,6 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
-      'v1.3.30': [
-        'Added 14-day panchangCache sync to RTDB so Morning Panchangam push includes Tithi, Nakshatra, Amrutha Gadiyalu, Durmuhurtham, and Subha Samayam'
-      ],
       'v1.3.27': [
         'Synced menu and update-modal version badges to v1.3.27',
         'Added updateViaCache: none and controllerchange auto-reload for SW updates',
@@ -11704,60 +11701,74 @@ setAppLanguage(currentLang);
           updatedAt: Date.now()
         });
       }
-      if (activeUid !== 'guest') { await ptSyncPanchangCacheToRtdb(activeUid); }
+      ptSyncPanchangCacheToRtdb(activeUid, true).catch(() => {});
       return { ok: true, endpoint: sub.endpoint, tokenId };
     }
 
     window.ptRegisterWebPushSubscription = ptRegisterWebPushSubscription;
 
-    async function ptSyncPanchangCacheToRtdb(uid) {
+    function ptCleanCalcVal(v) {
+      if (!v || typeof v !== "string") return "";
+      const s = v.replace(/\([^)]*\)/g, "").replace(/Day Star:.*$/i, "").replace(/(?:->|→|•)+\s*$/g, "").replace(/\s+/g, " ").trim();
+      if (!s || /^[-–—]+$/.test(s) || /^(Nectar Window|Avoid New Starts)$/i.test(s)) return "";
+      return s;
+    }
+
+    async function ptSyncPanchangCacheToRtdb(uid, force = false) {
       try {
         const activeUid = uid || (window.firebase && firebase.auth && firebase.auth().currentUser && firebase.auth().currentUser.uid);
-        if (!activeUid || activeUid === 'guest' || !window.firebase || !firebase.database) return;
-        const tz = 'Asia/Kolkata';
-        const now = Date.now();
-        const updates = {};
-        const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        if (!activeUid || activeUid === "guest" || !window.firebase || !firebase.database) return;
+        const activeCity = (typeof cities !== "undefined" && cities[selectedCityIndex]) || (typeof cities !== "undefined" && cities[0]) || { name: "Hyderabad", lat: 17.385, lon: 78.4867, tz: "Asia/Kolkata" };
+        const cityKey = String(activeCity.name || "hyderabad").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "hyderabad";
+        const now = new Date();
+        const todayIso = now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+        const throttleKey = `pt_panchang_sync_${activeUid}_${cityKey}_${todayIso}`;
+        const lastSync = Number(localStorage.getItem(throttleKey) || 0);
+        if (!force && Date.now() - lastSync < 6 * 60 * 60 * 1000) return;
+
+        const cacheMap = {};
         for (let i = 0; i < 14; i++) {
-          const d = new Date(now + i * 86400000);
-          const key = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
-          const dow = new Date(d.toLocaleString('en-US', { timeZone: tz })).getDay();
-          const sr = 390, ss = 1065, part = (ss - sr) / 8, noon = (sr + ss) / 2;
-          const fmt = (mins) => {
-            const m = Math.round(mins);
-            const h24 = Math.floor(m / 60), min = m % 60;
-            const suf = h24 >= 12 ? 'PM' : 'AM';
-            const h12 = h24 % 12 || 12;
-            return `${String(h12).padStart(2, '0')}:${String(min).padStart(2, '0')} ${suf}`;
+          const d = new Date(now.getTime() + i * 86400000);
+          const key = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+          const p = typeof getPanchangam === "function" ? getPanchangam(d, activeCity.tz || "Asia/Kolkata") : null;
+          const sun = typeof calcSunTimes === "function" ? calcSunTimes(d, activeCity.lat, activeCity.lon, activeCity.tz || "Asia/Kolkata") : null;
+          const win = typeof getRecommendedTimeWindows === "function" ? getRecommendedTimeWindows(d, activeCity) : null;
+          const amr = (sun && typeof calcAmruthaGadiyalu === "function") ? calcAmruthaGadiyalu(d, sun.sr.total, sun.ss.total) : "";
+          const mList = (sun && typeof calcMuhurthams === "function") ? calcMuhurthams(d, sun.sr.total, sun.ss.total) : [];
+
+          const tithi = ptCleanCalcVal(p && (p.paksha && p.tithi ? `${p.paksha} ${p.tithi}` : p.tithi));
+          const nakshatra = ptCleanCalcVal(p && p.nakshatra);
+          const padam = ptCleanCalcVal(p && (p.padam || p.pada || p.nakPada));
+          const amrit = ptCleanCalcVal(typeof amr === "string" ? amr : "");
+          const durmuhurta = ptCleanCalcVal(mList && mList[3] && mList[3].time ? mList[3].time : "");
+          const yama = ptCleanCalcVal(mList && mList[4] && mList[4].time ? mList[4].time : (win && win.yamaStr));
+          const rahu = ptCleanCalcVal(win && win.rahuStr);
+          const abhijit = ptCleanCalcVal(win && win.abhijitStr);
+          const sunRange = ptCleanCalcVal(sun && sun.sr && sun.ss ? `${sun.sr.str12} – ${sun.ss.str12}` : "");
+
+          cacheMap[key] = {
+            tithi,
+            nakshatra,
+            padam,
+            amrit,
+            durmuhurta,
+            yama,
+            rahu,
+            abhijit,
+            sun: sunRange,
+            cityKey,
+            updatedAt: Date.now()
           };
-          const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
-          const yamaSlot = [5, 4, 3, 2, 1, 7, 6][dow];
-          const gulikaSlot = [7, 6, 5, 4, 3, 2, 1][dow];
-          const entry = {
-            dowName: dayNames[dow],
-            sun: `${fmt(sr)} – ${fmt(ss)}`,
-            abhijit: `${fmt(noon - 24)} – ${fmt(noon + 24)}`,
-            rahu: `${fmt(sr + (rahuSlot - 1) * part)} – ${fmt(sr + rahuSlot * part)}`,
-            yama: `${fmt(sr + (yamaSlot - 1) * part)} – ${fmt(sr + yamaSlot * part)}`,
-            gulika: `${fmt(sr + (gulikaSlot - 1) * part)} – ${fmt(sr + gulikaSlot * part)}`,
-            updatedAt: now
-          };
-          if (i === 0 && typeof document !== 'undefined') {
-            const txt = (document.body && document.body.innerText) || '';
-            const grab = (re) => { const m = txt.match(re); return m ? m[1].trim() : ''; };
-            const tithi = grab(/Tithi[:\s]+([^\n]+)/i);
-            const nakshatra = grab(/Nakshatra[:\s]+([^\n]+)/i);
-            const amrit = grab(/(?:Amrutha\s*Gadiyalu|Amrit\s*Kalam)[:\s]+([^\n]+)/i);
-            const durmuhurta = grab(/Durmuhurth(?:am|a)[:\s]+([^\n]+)/i);
-            if (tithi) entry.tithi = tithi.slice(0, 60);
-            if (nakshatra) entry.nakshatra = nakshatra.slice(0, 60);
-            if (amrit) entry.amrit = amrit.slice(0, 60);
-            if (durmuhurta) entry.durmuhurta = durmuhurta.slice(0, 60);
-          }
-          updates[`users/${activeUid}/panchangCache/${key}`] = entry;
         }
-        await firebase.database().ref().update(updates);
-      } catch (_) {}
+
+        await firebase.database().ref(`users/${activeUid}/panchangCache`).update(cacheMap);
+        if (cacheMap[todayIso]) {
+          firebase.database().ref(`sharedPanchang/${cityKey}/${todayIso}`).set(cacheMap[todayIso]).catch(() => {});
+        }
+        localStorage.setItem(throttleKey, String(Date.now()));
+      } catch (err) {
+        console.warn("ptSyncPanchangCacheToRtdb skipped:", err && err.message ? err.message : err);
+      }
     }
     window.ptSyncPanchangCacheToRtdb = ptSyncPanchangCacheToRtdb;
 

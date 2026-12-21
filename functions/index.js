@@ -137,21 +137,32 @@ function fmtIstMinutes(totalMin) {
 
 function istDateKey(offsetDays = 0) {
   const now = new Date(Date.now() + offsetDays * 86400000);
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   }).formatToParts(now);
-  const y = parts.find((p) => p.type === 'year')?.value || '1970';
-  const m = parts.find((p) => p.type === 'month')?.value || '01';
-  const d = parts.find((p) => p.type === 'day')?.value || '01';
+  const y = parts.find((x) => x.type === "year")?.value || "1970";
+  const m = parts.find((x) => x.type === "month")?.value || "01";
+  const d = parts.find((x) => x.type === "day")?.value || "01";
   return `${y}-${m}-${d}`;
 }
 
-function buildMorningPanchangCard(dow, lang = 'en', cached = null) {
-  const sr = 390; // 06:30 AM IST
-  const ss = 1065; // 05:45 PM IST
+function cleanCardVal(v) {
+  if (!v || typeof v !== "string") return "";
+  const s = v
+    .replace(/\([^)]*\)/g, "")
+    .replace(/Day Star:.*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!s || /^[-–—]+$/.test(s) || /^(Nectar Window|Avoid New Starts)$/i.test(s)) return "";
+  return s;
+}
+
+function buildMorningPanchangCard(dow, lang = "en", cached = null) {
+  const sr = 390;
+  const ss = 1065;
   const part = (ss - sr) / 8;
   const noon = (sr + ss) / 2;
 
@@ -159,65 +170,68 @@ function buildMorningPanchangCard(dow, lang = 'en', cached = null) {
   const yamaSlot = [5, 4, 3, 2, 1, 7, 6][dow];
   const gulikaSlot = [7, 6, 5, 4, 3, 2, 1][dow];
 
-  const rahuStr = (cached && cached.rahu) || `${fmtIstMinutes(sr + (rahuSlot - 1) * part)} – ${fmtIstMinutes(sr + rahuSlot * part)}`;
-  const yamaStr = (cached && cached.yama) || `${fmtIstMinutes(sr + (yamaSlot - 1) * part)} – ${fmtIstMinutes(sr + yamaSlot * part)}`;
-  const gulikaStr = (cached && cached.gulika) || `${fmtIstMinutes(sr + (gulikaSlot - 1) * part)} – ${fmtIstMinutes(sr + gulikaSlot * part)}`;
-  const abhijitStr = (cached && cached.abhijit) || `${fmtIstMinutes(noon - 24)} – ${fmtIstMinutes(noon + 24)}`;
-  const sunStr = (cached && (cached.sun || (cached.sunrise && cached.sunset ? `${cached.sunrise} – ${cached.sunset}` : ''))) || `${fmtIstMinutes(sr)} – ${fmtIstMinutes(ss)}`;
+  const rahuStr = cleanCardVal(cached && cached.rahu) || `${fmtIstMinutes(sr + (rahuSlot - 1) * part)} – ${fmtIstMinutes(sr + rahuSlot * part)}`;
+  const yamaStr = cleanCardVal(cached && cached.yama) || `${fmtIstMinutes(sr + (yamaSlot - 1) * part)} – ${fmtIstMinutes(sr + yamaSlot * part)}`;
+  const gulikaStr = cleanCardVal(cached && cached.gulika) || `${fmtIstMinutes(sr + (gulikaSlot - 1) * part)} – ${fmtIstMinutes(sr + gulikaSlot * part)}`;
+  const abhijitStr = cleanCardVal(cached && cached.abhijit) || `${fmtIstMinutes(noon - 24)} – ${fmtIstMinutes(noon + 24)}`;
+  const sunStr =
+    cleanCardVal(cached && (cached.sun || (cached.sunrise && cached.sunset ? `${cached.sunrise} – ${cached.sunset}` : ""))) ||
+    `${fmtIstMinutes(sr)} – ${fmtIstMinutes(ss)}`;
 
-  const daysEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const daysTe = ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'];
+  const tithiVal = cleanCardVal(cached && cached.tithi);
+  const nakBase = cleanCardVal(cached && cached.nakshatra);
+  const padVal = cleanCardVal(cached && (cached.padam || cached.pada));
+  const nakVal = nakBase
+    ? (padVal && !/padam|pada/i.test(nakBase) ? `${nakBase} • ${padVal}` : nakBase)
+    : "";
+  const amritVal = cleanCardVal(cached && cached.amrit);
+  const durmVal = cleanCardVal(cached && cached.durmuhurta);
 
-  if (lang === 'te') {
+  const daysEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const daysTe = ["ఆది", "సోమ", "మంగళ", "బుధ", "గురు", "శుక్ర", "శని"];
+
+  if (lang === "te") {
     const lines = [`☀️ సూర్య: ${sunStr}`];
-    if (cached && cached.tithi) lines.push(`🌙 తిథి: ${cached.tithi}`);
-    if (cached && cached.nakshatra) lines.push(`⭐ నక్షత్రం: ${cached.nakshatra}`);
-    if (cached && cached.amrit) lines.push(`🍯 అమృత ఘడియలు: ${cached.amrit}`);
-    if (cached && cached.durmuhurta) lines.push(`🚫 దుర్ముహూర్తం: ${cached.durmuhurta}`);
+    if (tithiVal) lines.push(`🌙 తిథి: ${tithiVal}`);
+    if (nakVal) lines.push(`⭐ నక్షత్రం: ${nakVal}`);
+    if (amritVal) lines.push(`🍯 అమృత ఘడియలు: ${amritVal}`);
+    if (durmVal) lines.push(`🚫 దుర్ముహూర్తం: ${durmVal}`);
     lines.push(`✨ శుభ సమయం (అభిజిత్): ${abhijitStr}`);
     lines.push(`⛔ రాహుకాలం: ${rahuStr}`);
     lines.push(`⚠️ యమ: ${yamaStr} • గుళిక: ${gulikaStr}`);
-    return {
-      title: `🌅 నేటి పంచాంగం • ${daysTe[dow]}`,
-      body: lines.join('
-'),
-    };
+    return { title: `🌅 నేటి పంచాంగం • ${daysTe[dow]}`, body: lines.join("\n") };
   }
 
   const lines = [`☀️ Sun: ${sunStr}`];
-  if (cached && cached.tithi) lines.push(`🌙 Tithi: ${cached.tithi}`);
-  if (cached && cached.nakshatra) lines.push(`⭐ Nakshatra: ${cached.nakshatra}`);
-  if (cached && cached.amrit) lines.push(`🍯 Amrutha Gadiyalu: ${cached.amrit}`);
-  if (cached && cached.durmuhurta) lines.push(`🚫 Durmuhurtham: ${cached.durmuhurta}`);
+  if (tithiVal) lines.push(`🌙 Tithi: ${tithiVal}`);
+  if (nakVal) lines.push(`⭐ Nakshatra: ${nakVal}`);
+  if (amritVal) lines.push(`🍯 Amrutha Gadiyalu: ${amritVal}`);
+  if (durmVal) lines.push(`🚫 Durmuhurtham: ${durmVal}`);
   lines.push(`✨ Subha (Abhijit): ${abhijitStr}`);
   lines.push(`⛔ Rahu: ${rahuStr}`);
   lines.push(`⚠️ Yama: ${yamaStr} • Gulika: ${gulikaStr}`);
-
-  return {
-    title: `🌅 Morning Panchangam • ${daysEn[dow]}`,
-    body: lines.join('
-'),
-  };
+  return { title: `🌅 Morning Panchangam • ${daysEn[dow]}`, body: lines.join("\n") };
 }
 
 exports.sendMorningPanchangCard = onSchedule(
   {
-    schedule: '0 6 * * *',
-    timeZone: 'Asia/Kolkata',
-    region: 'asia-south1',
+    schedule: "0 6 * * *",
+    timeZone: "Asia/Kolkata",
+    region: "asia-south1",
     maxInstances: 1,
     timeoutSeconds: 120,
   },
   async () => {
     const db = getDatabase();
-    const snap = await db.ref('users').get();
+    const snap = await db.ref("users").get();
     if (!snap.exists()) return;
 
     const { dow } = istDateInfo(0);
+    const todayKey = istDateKey(0);
     const users = snap.val() || {};
 
     for (const [uid, user] of Object.entries(users)) {
-      if (!user || typeof user !== 'object') continue;
+      if (!user || typeof user !== "object") continue;
       if (user.pushAlertsEnabled === false) continue;
 
       const tokensObj = user.pushTokens || {};
@@ -226,22 +240,24 @@ exports.sendMorningPanchangCard = onSchedule(
       );
       if (!entries.length) continue;
 
-      const todayKey = istDateKey(0);
-      const panchangCache = user.panchangCache || {};
-      const cachedToday = panchangCache[todayKey] || null;
+      const sharedRoot = (sharedPanchangSnap && sharedPanchangSnap.val()) || {};
+      const userCityKey = String((user && (user.cityKey || user.city)) || "hyderabad").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "hyderabad";
+      const sharedToday = (sharedRoot[userCityKey] && sharedRoot[userCityKey][todayKey]) || (sharedRoot.hyderabad && sharedRoot.hyderabad[todayKey]) || null;
+      const userCached = (user.panchangCache && user.panchangCache[todayKey]) || null;
+      const cachedToday = Object.assign({}, sharedToday || {}, userCached || {});
       const updates = {};
       for (const [tokenId, entry] of entries) {
-        const card = buildMorningPanchangCard(dow, entry.lang || 'en', cachedToday);
+        const card = buildMorningPanchangCard(dow, entry.lang || "en", cachedToday);
         const payload = JSON.stringify({
           title: card.title,
           body: card.body,
           url: `${APP_LINK}?tab=panchangam#panchangam`,
-          tab: 'panchangam',
+          tab: "panchangam",
         });
         try {
           await webpush.sendNotification(entry.subscription, payload);
         } catch (err) {
-          console.error('PANCH_PUSH_ERR', uid, tokenId, err.statusCode, err.body || err.message);
+          console.error("PANCH_PUSH_ERR", uid, tokenId, err.statusCode, err.body || err.message);
           if (err && (err.statusCode === 404 || err.statusCode === 410)) {
             updates[`users/${uid}/pushTokens/${tokenId}`] = null;
           }
