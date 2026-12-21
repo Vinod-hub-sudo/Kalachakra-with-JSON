@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060813" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preload" as="image" href="./bg-panchtattva.jpg" />
+  <title>PanchTattva — World Clock, Panchangam, Jyothishyam & Temples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Tiro+Telugu&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            telugu: ['Inter', '"Noto Sans Telugu"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cosmos: '#060813',
+            nebula: '#0e1329',
+            gold: '#f59e0b',
+            saffron: '#fb923c',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+    <style>
+    body.te-font-lg { font-size: 115% !important; }
+    body.te-font-lg .text-xs { font-size: 0.875rem !important; }
+    body.te-font-lg .text-sm { font-size: 1rem !important; }
+    body.te-font-lg .text-base { font-size: 1.125rem !important; }
+    body.te-font-lg .text-\[10px\], body.te-font-lg .text-\[11px\] { font-size: 0.8rem !important; }
+    header input[type="date"]::-webkit-calendar-picker-indicator {
+      margin-left: 0 !important;
+      padding-left: 2px !important;
+      width: 12px !important;
+      height: 12px !important;
+    }
+  </style>
+
+</head>
+<body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
+
+  <!-- FULL-SCREEN MANDATORY UPDATE POPUP OVERLAY -->
+  <div id="swUpdateBanner" role="dialog" aria-modal="true" aria-labelledby="swUpdateTitle" class="hidden fixed inset-0 z-[999] w-screen h-screen bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900/95 to-indigo-950/90 border border-amber-400/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-6 text-center space-y-5 text-white">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-400 flex items-center justify-center text-2xl shadow-lg">
+        ✨
+      </div>
+      <div class="space-y-2">
+        <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
+          PanchTattva Update Required
+        </span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.32</span>
+        <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
+        <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-left text-[11px] text-slate-300 space-y-1">
+        <div class="font-semibold text-amber-300">What's included:</div>
+        <div>• Temple search &amp; accuracy improvements</div>
+        <div>• Smoother scrolling &amp; UI bug fixes</div>
+      </div>
+      <button id="swUpdateActionBtn" type="button" onclick="applyPendingServiceWorkerUpdate()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 hover:brightness-105 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg transition">
+        🔄 Update Now &amp; Enter App
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Top Native App Bar (Clean, Spacious & Uncongested) -->
+  <header class="sticky top-0 z-30 glass border-b border-white/10 px-2.5 py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+      <button id="menuDrawerBtn" type="button" onclick="toggleNavDrawer()" aria-label="Open Menu" title="Menu, Account & Tools" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-amber-400/40 text-amber-300 text-base font-bold flex items-center justify-center shrink-0">☰</button>
+      <button type="button" onclick="switchTab('clock')" title="Go to Home" class="flex items-center gap-1.5 sm:gap-2 min-w-0 text-left shrink-0">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-sm sm:text-base shrink-0 shadow">
+          ఓం
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-base font-bold text-white tracking-tight whitespace-nowrap">PanchTattva</h1>
+          <p id="appSubtitle" class="hidden md:block text-[10px] text-slate-400 truncate">World Clock • Panchangam • Jyothishyam • Sacred Temples</p>
+        </div>
+      </button>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="headerAuthBtn" type="button" onclick="handleHeaderAuthClick()" title="Google Account" class="px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[96px] sm:max-w-[145px] overflow-hidden">
+        <img id="headerAuthAvatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover border border-emerald-300/60 shrink-0" />
+        <span id="headerAuthDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span id="headerAuthLabel" class="truncate min-w-0 block">Sign In</span>
+      </button>
+      <select id="langSwitcher" aria-label="Select Language" onchange="setAppLanguage(this.value)" class="bg-slate-900 border border-amber-400/40 rounded-xl px-2 py-1.5 text-[11px] text-amber-300 font-bold shrink-0">
+        <option value="en">EN</option>
+        <option value="te">తెలుగు</option>
+      </select>
+      <button id="installBtn" type="button" class="hidden px-2 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-bold shrink-0">Install</button>
+      <label for="datePicker" title="Select Date" class="relative w-8 h-8 rounded-xl bg-slate-900 border border-white/15 flex items-center justify-center text-amber-200 text-sm cursor-pointer shrink-0">
+        <span>🗓️</span>
+        <input type="date" id="datePicker" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
+      </label>
+    </div>
+  </header>
+
+  <!-- WELCOME / GMAIL SIGN-IN VS GUEST BIG POPUP (SHOWN WHEN NOT SIGNED IN) -->
+  <div id="welcomeGateModal" class="fixed inset-0 z-[850] hidden bg-slate-950/75 backdrop-blur-md p-4 flex items-center justify-center">
+    <div class="w-full max-w-md rounded-3xl bg-gradient-to-br from-slate-900 via-[#0d142d] to-indigo-950 border border-amber-400/45 shadow-2xl p-5 space-y-4 text-white">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-2xl shadow-lg shrink-0">ఓం</div>
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">WELCOME TO PANCHTATTVA</span>
+          <h2 id="welcomeModalTitle" class="text-lg font-bold text-white leading-tight">Sign in with Gmail for Full Experience</h2>
+        </div>
+      </div>
+
+      <p id="welcomeModalDesc" class="text-xs text-slate-300 leading-relaxed">
+        Unlock the real usage of PanchTattva with your Gmail account—sync your private <strong class="text-amber-200">Kundali profiles</strong>, <strong class="text-emerald-200">Birthdays &amp; Personal Events calendar</strong>, and receive <strong class="text-sky-200">push notifications</strong> for daily Panchangam, festivals, Rahu Kalam &amp; Muhurtham timings.
+      </p>
+
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1.5 text-[11px] text-slate-200">
+        <div class="flex items-center gap-2"><span class="text-emerald-300">✓</span><span>Private cloud backup per user across phone &amp; desktop</span></div>
+        <div class="flex items-center gap-2"><span class="text-amber-300">✓</span><span>Dedicated Birthdays &amp; Personal Events calendar in Menu</span></div>
+        <div class="flex items-center gap-2"><span class="text-sky-300">✓</span><span>Push alerts for Panchangam, festivals &amp; auspicious timings</span></div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button type="button" onclick="signInFromWelcomeModal()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2">
+          <span>✉️</span><span>Sign in with Gmail (Recommended)</span>
+        </button>
+        <button type="button" onclick="continueAsGuestModal()" class="w-full py-2.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-semibold text-xs">
+          Continue with Guest (Local Only)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER LEFT NAVIGATION & FEATURES DRAWER -->
+  <div id="ptNavDrawerBackdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm"></div>
+  <aside id="ptNavDrawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[84vw] -translate-x-full transition-transform duration-200 bg-[#0b1024] border-r border-amber-400/35 shadow-2xl flex flex-col justify-between overflow-hidden">
+    <div class="p-4 pb-2 border-b border-white/10 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-base">ఓం</div>
+        <div>
+          <div id="drawer-brand-title" class="text-sm font-bold text-white">PanchTattva Menu</div>
+          <div id="drawer-brand-sub" class="text-[10px] text-amber-300">Mantras &amp; Quick Tools</div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close Menu" class="w-7 h-7 rounded-lg bg-white/10 text-slate-200 text-xs font-bold">✕</button>
+    </div>
+
+    <div class="p-4 pt-3 space-y-4 overflow-y-auto flex-1">
+      <div id="drawerAccountBox" class="p-3 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-slate-900 to-indigo-950/60 border border-emerald-400/35 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="drawerUserAvatar" src="" alt="" class="hidden w-8 h-8 rounded-full object-cover border border-emerald-300/60 shrink-0" />
+            <div class="min-w-0">
+              <div id="drawerUserTitle" class="text-xs font-bold text-white truncate">Guest Mode (Local Only)</div>
+              <div id="drawerUserSub" class="text-[10px] text-slate-300 truncate">Sign in with Google to sync your private Kundali &amp; Events</div>
+            </div>
+          </div>
+          <span id="drawerSyncPill" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300 shrink-0">LOCAL</span>
+        </div>
+        <button id="drawerGoogleAuthBtn" type="button" onclick="handleHeaderAuthClick()" class="w-full py-2 px-3 rounded-xl bg-white text-slate-950 hover:bg-amber-100 font-bold text-xs flex items-center justify-center gap-2 shadow">
+          <span>G</span><span id="drawerGoogleAuthBtnTxt">Sign in with Google</span>
+        </button>
+      </div>
+      <div class="space-y-1.5">
+        <div id="drawer-sec-sacred" class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-1">Devotional &amp; Sacred Texts</div>
+        <button id="drawerAdminShortcutBtn" type="button" onclick="openDrawerFeature('admin')" class="hidden w-full text-left px-3 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-rose-200 text-xs font-bold flex items-center justify-between">
+          <span>🛡️ Admin Telemetry &amp; Ops</span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-100">ADMIN</span>
+        </button>
+        <button type="button" onclick="openDrawerFeature('events')" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold flex items-center justify-between">
+          <span id="drawer-lbl-events">🎂 My Birthdays &amp; Personal Events</span>
+          <span class="text-[10px] text-emerald-300">CALENDAR ➔</span>
+        </button>
+        <button type="button" onclick="openDrawerFeature('mantras')" class="w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs font-bold flex items-center justify-between">
+          <span id="drawer-lbl-mantras">📿 Mantras, Slokas &amp; Harathi</span>
+          <span class="text-[10px] text-amber-300">➔</span>
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div id="drawer-sec-shortcuts" class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-1">Quick Shortcuts</div>
+        <button id="drawer-lbl-clock" type="button" onclick="openDrawerFeature('clock')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🌐 World Clock &amp; Sun/Moon Arc</button>
+        <button id="drawer-lbl-panchangam" type="button" onclick="openDrawerFeature('panchangam')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🪔 Today's Panchangam &amp; Rahu Kalam</button>
+        <button id="drawer-lbl-temples" type="button" onclick="openDrawerFeature('temples')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🛕 Sacred Temples &amp; Yatra Planner</button>
+        <button id="drawer-lbl-festivals" type="button" onclick="openDrawerFeature('festivals')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🗓️ 50-Year Festivals &amp; Moon Phase</button>
+        <button id="drawer-lbl-jyothishyam" type="button" onclick="openDrawerFeature('jyothishyam')" class="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium">🔮 Janma Kundali &amp; Dasha</button>
+      </div>
+
+      <div class="space-y-1.5 pt-1">
+        <button type="button" onclick="openDrawerFeature('settings')" class="w-full text-left px-3 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 text-xs font-bold flex items-center justify-between">
+          <span id="drawer-lbl-settings">⚙️ App Settings &amp; Preferences</span>
+          <span class="text-[10px] text-sky-300">➔</span>
+        </button>
+        <button type="button" onclick="openDrawerFeature('about')" class="w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-bold flex items-center justify-between">
+          <span id="drawer-sec-modules">ℹ️ About App &amp; How It Works</span>
+          <span class="text-[10px] text-amber-300">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="p-3.5 pt-2.5 border-t border-white/15 bg-[#080c1c] shrink-0 space-y-2 text-[10px]">
+      <button id="drawerBottomSignOutBtn" type="button" onclick="handleHeaderAuthClick()" class="hidden w-full py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-xs flex items-center justify-center gap-1.5">
+        <span>🚪</span><span>Sign Out</span>
+      </button>
+      <div class="flex items-center justify-between gap-2">
+        <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.2.1</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="max-w-lg mx-auto px-3 pt-1 pb-16 space-y-2.5">
+    <div id="globalAnnouncementBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-rose-500/20 border border-amber-400/45 px-3.5 py-2.5 text-xs text-amber-100 flex items-center justify-between gap-2 shadow">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-base shrink-0">📢</span>
+        <span id="globalAnnouncementText" class="font-medium leading-snug"></span>
+      </div>
+      <button type="button" onclick="document.getElementById('globalAnnouncementBanner').classList.add('hidden')" class="text-xs text-amber-200 hover:text-white shrink-0">✕</button>
+    </div>
+
+    <!-- TAB 1: WORLD CLOCK & SOLAR ARC -->
+    <section id="tab-clock" class="space-y-2.5 mt-0">
+      <div class="glass gold-border rounded-2xl p-4">
+        <div class="grid grid-cols-[1fr_auto] items-start gap-2.5 overflow-hidden">
+          <div class="min-w-0">
+            <span id="obsBadge" class="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              ● SOLAR & LUNAR OBSERVATORY
+            </span>
+            <div class="mt-1.5 space-y-1">
+              <h2 id="heroCityName" class="text-lg font-bold text-white leading-snug break-words">Secunderabad</h2>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="heroCityTemp" class="inline-block text-[10px] font-mono px-2 py-0.5 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/30 whitespace-normal break-words">🌡️ --°C</span>
+              </div>
+            </div>
+            <p id="heroCitySub" class="text-xs text-slate-400 mt-1 truncate">IST • Home • 17.49°N, 78.50°E</p>
+            <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+                            <select id="homeIndiaCitySelect" onchange="selectHomeIndiaCity(this.value)" class="bg-slate-900 border border-emerald-400/35 rounded-lg px-2 py-1 text-[11px] text-emerald-200 font-semibold max-w-[175px]">
+                <option value="">🇮🇳 Select Indian City...</option>
+                <optgroup label="Telangana (TS — 10+ Cities)">
+                  <option value="Macha Bolarum, Secunderabad|Asia/Kolkata|17.5318|78.5112">Macha Bolarum, Secunderabad</option>
+                  <option value="Secunderabad|Asia/Kolkata|17.4344|78.5013">Secunderabad</option>
+                  <option value="Hyderabad|Asia/Kolkata|17.3850|78.4867">Hyderabad</option>
+                  <option value="Warangal|Asia/Kolkata|17.9689|79.5941">Warangal</option>
+                  <option value="Hanamkonda|Asia/Kolkata|18.0072|79.5584">Hanamkonda</option>
+                  <option value="Karimnagar|Asia/Kolkata|18.4386|79.1288">Karimnagar</option>
+                  <option value="Nizamabad|Asia/Kolkata|18.6725|78.0941">Nizamabad</option>
+                  <option value="Khammam|Asia/Kolkata|17.2473|80.1514">Khammam</option>
+                  <option value="Yadagirigutta|Asia/Kolkata|17.5885|78.9437">Yadagirigutta</option>
+                  <option value="Bhadrachalam|Asia/Kolkata|17.6688|80.8936">Bhadrachalam</option>
+                  <option value="Basar|Asia/Kolkata|18.8789|77.9519">Basar</option>
+                  <option value="Mahbubnagar|Asia/Kolkata|16.7488|77.9882">Mahbubnagar</option>
+                  <option value="Siddipet|Asia/Kolkata|18.1009|78.8521">Siddipet</option>
+                </optgroup>
+                <optgroup label="Andhra Pradesh (AP — 10+ Cities)">
+                  <option value="Vijayawada|Asia/Kolkata|16.5062|80.6480">Vijayawada</option>
+                  <option value="Visakhapatnam|Asia/Kolkata|17.6868|83.2185">Visakhapatnam</option>
+                  <option value="Tirupati|Asia/Kolkata|13.6288|79.4192">Tirupati</option>
+                  <option value="Tirumala|Asia/Kolkata|13.6833|79.3472">Tirumala</option>
+                  <option value="Guntur|Asia/Kolkata|16.3067|80.4365">Guntur</option>
+                  <option value="Rajahmundry|Asia/Kolkata|17.0005|81.8040">Rajahmundry</option>
+                  <option value="Kurnool|Asia/Kolkata|15.8281|78.0373">Kurnool</option>
+                  <option value="Nellore|Asia/Kolkata|14.4426|79.9865">Nellore</option>
+                  <option value="Eluru|Asia/Kolkata|16.7107|81.0952">Eluru</option>
+                  <option value="Kakinada|Asia/Kolkata|16.9891|82.2475">Kakinada</option>
+                  <option value="Srikakulam|Asia/Kolkata|18.2949|83.8938">Srikakulam</option>
+                  <option value="Anantapur|Asia/Kolkata|14.6819|77.6006">Anantapur</option>
+                </optgroup>
+                <optgroup label="Karnataka (KA — 10+ Cities)">
+                  <option value="Bengaluru|Asia/Kolkata|12.9716|77.5946">Bengaluru</option>
+                  <option value="Mysuru|Asia/Kolkata|12.2958|76.6394">Mysuru</option>
+                  <option value="Mangaluru|Asia/Kolkata|12.9141|74.8560">Mangaluru</option>
+                  <option value="Hubballi|Asia/Kolkata|15.3647|75.1240">Hubballi</option>
+                  <option value="Dharwad|Asia/Kolkata|15.4589|75.0078">Dharwad</option>
+                  <option value="Udupi|Asia/Kolkata|13.3409|74.7421">Udupi</option>
+                  <option value="Hampi|Asia/Kolkata|15.3350|76.4600">Hampi</option>
+                  <option value="Belagavi|Asia/Kolkata|15.8497|74.4977">Belagavi</option>
+                  <option value="Shivamogga|Asia/Kolkata|13.9299|75.5681">Shivamogga</option>
+                  <option value="Kalaburagi|Asia/Kolkata|17.3297|76.8343">Kalaburagi</option>
+                </optgroup>
+                <optgroup label="Tamil Nadu (TN — 10+ Cities)">
+                  <option value="Chennai|Asia/Kolkata|13.0827|80.2707">Chennai</option>
+                  <option value="Madurai|Asia/Kolkata|9.9252|78.1198">Madurai</option>
+                  <option value="Coimbatore|Asia/Kolkata|11.0168|76.9558">Coimbatore</option>
+                  <option value="Tiruchirappalli|Asia/Kolkata|10.7905|78.7047">Tiruchirappalli</option>
+                  <option value="Thanjavur|Asia/Kolkata|10.7870|79.1378">Thanjavur</option>
+                  <option value="Kumbakonam|Asia/Kolkata|10.9617|79.3881">Kumbakonam</option>
+                  <option value="Tiruvannamalai|Asia/Kolkata|12.2253|79.0747">Tiruvannamalai</option>
+                  <option value="Kanchipuram|Asia/Kolkata|12.8342|79.7036">Kanchipuram</option>
+                  <option value="Rameswaram|Asia/Kolkata|9.2881|79.3129">Rameswaram</option>
+                  <option value="Kanyakumari|Asia/Kolkata|8.0883|77.5385">Kanyakumari</option>
+                </optgroup>
+                <optgroup label="Kerala (KL — 10+ Cities)">
+                  <option value="Kochi|Asia/Kolkata|9.9312|76.2673">Kochi</option>
+                  <option value="Thiruvananthapuram|Asia/Kolkata|8.5241|76.9366">Thiruvananthapuram</option>
+                  <option value="Thrissur|Asia/Kolkata|10.5276|76.2144">Thrissur</option>
+                  <option value="Guruvayur|Asia/Kolkata|10.5944|76.0392">Guruvayur</option>
+                  <option value="Kozhikode|Asia/Kolkata|11.2588|75.7804">Kozhikode</option>
+                  <option value="Kottayam|Asia/Kolkata|9.5916|76.5222">Kottayam</option>
+                  <option value="Alappuzha|Asia/Kolkata|9.4981|76.3388">Alappuzha</option>
+                  <option value="Kollam|Asia/Kolkata|8.8932|76.6141">Kollam</option>
+                  <option value="Palakkad|Asia/Kolkata|10.7867|76.6548">Palakkad</option>
+                  <option value="Kannur|Asia/Kolkata|11.8745|75.3704">Kannur</option>
+                </optgroup>
+                <optgroup label="Maharashtra (MH — 10+ Cities)">
+                  <option value="Mumbai|Asia/Kolkata|19.0760|72.8777">Mumbai</option>
+                  <option value="Pune|Asia/Kolkata|18.5204|73.8567">Pune</option>
+                  <option value="Nagpur|Asia/Kolkata|21.1458|79.0882">Nagpur</option>
+                  <option value="Nashik|Asia/Kolkata|19.9975|73.7898">Nashik</option>
+                  <option value="Shirdi|Asia/Kolkata|19.7645|74.4762">Shirdi</option>
+                  <option value="Chhatrapati Sambhajinagar|Asia/Kolkata|19.8762|75.3433">Chhatrapati Sambhajinagar</option>
+                  <option value="Kolhapur|Asia/Kolkata|16.7050|74.2433">Kolhapur</option>
+                  <option value="Solapur|Asia/Kolkata|17.6599|75.9064">Solapur</option>
+                  <option value="Nanded|Asia/Kolkata|19.1383|77.3210">Nanded</option>
+                  <option value="Amravati|Asia/Kolkata|20.9374|77.7796">Amravati</option>
+                </optgroup>
+                <optgroup label="Gujarat (GJ — 10+ Cities)">
+                  <option value="Ahmedabad|Asia/Kolkata|23.0225|72.5714">Ahmedabad</option>
+                  <option value="Surat|Asia/Kolkata|21.1702|72.8311">Surat</option>
+                  <option value="Vadodara|Asia/Kolkata|22.3072|73.1812">Vadodara</option>
+                  <option value="Rajkot|Asia/Kolkata|22.3039|70.8022">Rajkot</option>
+                  <option value="Dwarka|Asia/Kolkata|22.2442|68.9685">Dwarka</option>
+                  <option value="Somnath|Asia/Kolkata|20.8880|70.4012">Somnath</option>
+                  <option value="Bhavnagar|Asia/Kolkata|21.7645|72.1519">Bhavnagar</option>
+                  <option value="Jamnagar|Asia/Kolkata|22.4707|70.0577">Jamnagar</option>
+                  <option value="Junagadh|Asia/Kolkata|21.5222|70.4579">Junagadh</option>
+                  <option value="Gandhinagar|Asia/Kolkata|23.2156|72.6369">Gandhinagar</option>
+                </optgroup>
+                <optgroup label="Rajasthan (RJ — 10+ Cities)">
+                  <option value="Jaipur|Asia/Kolkata|26.9124|75.7873">Jaipur</option>
+                  <option value="Udaipur|Asia/Kolkata|24.5854|73.7125">Udaipur</option>
+                  <option value="Jodhpur|Asia/Kolkata|26.2389|73.0243">Jodhpur</option>
+                  <option value="Ajmer|Asia/Kolkata|26.4499|74.6399">Ajmer</option>
+                  <option value="Pushkar|Asia/Kolkata|26.4899|74.5511">Pushkar</option>
+                  <option value="Bikaner|Asia/Kolkata|28.0229|73.3119">Bikaner</option>
+                  <option value="Kota|Asia/Kolkata|25.2138|75.8648">Kota</option>
+                  <option value="Jaisalmer|Asia/Kolkata|26.9157|70.9083">Jaisalmer</option>
+                  <option value="Mount Abu|Asia/Kolkata|24.5926|72.7156">Mount Abu</option>
+                  <option value="Alwar|Asia/Kolkata|27.5530|76.6346">Alwar</option>
+                </optgroup>
+                <optgroup label="Uttar Pradesh & Delhi (UP/DL — 10+ Cities)">
+                  <option value="New Delhi|Asia/Kolkata|28.6139|77.2090">New Delhi</option>
+                  <option value="Varanasi|Asia/Kolkata|25.3176|82.9739">Varanasi</option>
+                  <option value="Ayodhya|Asia/Kolkata|26.7922|82.1998">Ayodhya</option>
+                  <option value="Prayagraj|Asia/Kolkata|25.4358|81.8463">Prayagraj</option>
+                  <option value="Mathura|Asia/Kolkata|27.4924|77.6737">Mathura</option>
+                  <option value="Vrindavan|Asia/Kolkata|27.5800|77.7006">Vrindavan</option>
+                  <option value="Lucknow|Asia/Kolkata|26.8467|80.9462">Lucknow</option>
+                  <option value="Kanpur|Asia/Kolkata|26.4499|80.3319">Kanpur</option>
+                  <option value="Agra|Asia/Kolkata|27.1767|78.0081">Agra</option>
+                  <option value="Gorakhpur|Asia/Kolkata|26.7606|83.3732">Gorakhpur</option>
+                </optgroup>
+                <optgroup label="Uttarakhand & Himachal (UK/HP — 10+ Cities)">
+                  <option value="Haridwar|Asia/Kolkata|29.9457|78.1642">Haridwar</option>
+                  <option value="Rishikesh|Asia/Kolkata|30.0869|78.2676">Rishikesh</option>
+                  <option value="Dehradun|Asia/Kolkata|30.3165|78.0322">Dehradun</option>
+                  <option value="Badrinath|Asia/Kolkata|30.7433|79.4938">Badrinath</option>
+                  <option value="Kedarnath|Asia/Kolkata|30.7352|79.0669">Kedarnath</option>
+                  <option value="Nainital|Asia/Kolkata|29.3919|79.4542">Nainital</option>
+                  <option value="Shimla|Asia/Kolkata|31.1048|77.1734">Shimla</option>
+                  <option value="Manali|Asia/Kolkata|32.2432|77.1892">Manali</option>
+                  <option value="Dharamshala|Asia/Kolkata|32.2190|76.3234">Dharamshala</option>
+                  <option value="Kullu|Asia/Kolkata|31.9579|77.1095">Kullu</option>
+                </optgroup>
+                <optgroup label="Odisha & West Bengal (OD/WB — 10+ Cities)">
+                  <option value="Bhubaneswar|Asia/Kolkata|20.2961|85.8245">Bhubaneswar</option>
+                  <option value="Puri|Asia/Kolkata|19.8135|85.8312">Puri</option>
+                  <option value="Cuttack|Asia/Kolkata|20.4625|85.8830">Cuttack</option>
+                  <option value="Berhampur|Asia/Kolkata|19.3150|84.7941">Berhampur</option>
+                  <option value="Sambalpur|Asia/Kolkata|21.4669|83.9812">Sambalpur</option>
+                  <option value="Rourkela|Asia/Kolkata|22.2604|84.8536">Rourkela</option>
+                  <option value="Kolkata|Asia/Kolkata|22.5726|88.3639">Kolkata</option>
+                  <option value="Siliguri|Asia/Kolkata|26.7271|88.3953">Siliguri</option>
+                  <option value="Durgapur|Asia/Kolkata|23.5204|87.3119">Durgapur</option>
+                  <option value="Kharagpur|Asia/Kolkata|22.3458|87.3245">Kharagpur</option>
+                </optgroup>
+                <optgroup label="Madhya Pradesh & Chhattisgarh (MP/CG — 10+ Cities)">
+                  <option value="Ujjain|Asia/Kolkata|23.1765|75.7885">Ujjain</option>
+                  <option value="Indore|Asia/Kolkata|22.7196|75.8577">Indore</option>
+                  <option value="Bhopal|Asia/Kolkata|23.2599|77.4126">Bhopal</option>
+                  <option value="Jabalpur|Asia/Kolkata|23.1815|79.9864">Jabalpur</option>
+                  <option value="Gwalior|Asia/Kolkata|26.2183|78.1828">Gwalior</option>
+                  <option value="Omkareshwar|Asia/Kolkata|22.2450|76.1516">Omkareshwar</option>
+                  <option value="Raipur|Asia/Kolkata|21.2514|81.6296">Raipur</option>
+                  <option value="Bilaspur|Asia/Kolkata|22.0797|82.1409">Bilaspur</option>
+                  <option value="Jagdalpur|Asia/Kolkata|19.0785|82.0218">Jagdalpur</option>
+                  <option value="Durg / Bhilai|Asia/Kolkata|21.1904|81.2849">Durg / Bhilai</option>
+                </optgroup>
+                <optgroup label="Bihar, Jharkhand & Assam (BR/JH/AS — 10+ Cities)">
+                  <option value="Patna|Asia/Kolkata|25.5941|85.1376">Patna</option>
+                  <option value="Gaya|Asia/Kolkata|24.7914|85.0002">Gaya</option>
+                  <option value="Bodh Gaya|Asia/Kolkata|24.6961|84.9912">Bodh Gaya</option>
+                  <option value="Muzaffarpur|Asia/Kolkata|26.1197|85.3910">Muzaffarpur</option>
+                  <option value="Bhagalpur|Asia/Kolkata|25.2425|86.9842">Bhagalpur</option>
+                  <option value="Ranchi|Asia/Kolkata|23.3441|85.3096">Ranchi</option>
+                  <option value="Deoghar|Asia/Kolkata|24.4852|86.6948">Deoghar</option>
+                  <option value="Jamshedpur|Asia/Kolkata|22.8046|86.2029">Jamshedpur</option>
+                  <option value="Guwahati|Asia/Kolkata|26.1445|91.7362">Guwahati</option>
+                  <option value="Tezpur / Dibrugarh|Asia/Kolkata|26.6338|92.7926">Tezpur / Dibrugarh</option>
+                </optgroup>
+                <optgroup label="Punjab, Haryana & J&K (PB/HR/JK — 10+ Cities)">
+                  <option value="Amritsar|Asia/Kolkata|31.6340|74.8723">Amritsar</option>
+                  <option value="Ludhiana|Asia/Kolkata|30.9010|75.8573">Ludhiana</option>
+                  <option value="Jalandhar|Asia/Kolkata|31.3260|75.5762">Jalandhar</option>
+                  <option value="Patiala|Asia/Kolkata|30.3398|76.3869">Patiala</option>
+                  <option value="Chandigarh|Asia/Kolkata|30.7333|76.7794">Chandigarh</option>
+                  <option value="Kurukshetra|Asia/Kolkata|29.9695|76.8783">Kurukshetra</option>
+                  <option value="Gurugram / Faridabad|Asia/Kolkata|28.4595|77.0266">Gurugram / Faridabad</option>
+                  <option value="Jammu|Asia/Kolkata|32.7266|74.8570">Jammu</option>
+                  <option value="Katra|Asia/Kolkata|32.9916|74.9318">Katra (Vaishno Devi)</option>
+                  <option value="Srinagar|Asia/Kolkata|34.0837|74.7973">Srinagar</option>
+                </optgroup>
+              </select>
+              <button type="button" onclick="useHomeGpsLocation()" class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[11px] font-bold">
+                🛰️ Use GPS
+              </button>
+            </div>
+          </div>
+          <div class="text-right shrink-0 space-y-1">
+            <div class="flex items-center justify-end gap-1">
+              <span id="heroDayRel" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Today</span>
+            </div>
+            <div id="heroTime" class="text-xl font-mono font-bold text-amber-300 leading-none whitespace-nowrap">--:--:--</div>
+            <div id="heroDate" class="text-[11px] text-slate-400 whitespace-nowrap">---</div>
+            <div class="flex items-center justify-end gap-1.5 pt-0.5">
+              <span class="text-[10px] font-mono text-slate-400">12h</span>
+              <input id="clockFormatSlider" type="range" min="0" max="1" step="1" value="0" oninput="toggleClockFormatSlider(this.value)" title="Slide between 12h and 24h clock" class="w-10 h-1.5 accent-amber-400 cursor-pointer" />
+              <span id="clockModeLabel" class="text-[10px] font-mono text-amber-300 font-bold">24h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <svg id="solarSvg" viewBox="0 0 360 135" class="w-full h-auto overflow-visible">
+            <defs>
+              <linearGradient id="skyArc" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="50%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+              <radialGradient id="sunGlow">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <line x1="16" y1="108" x2="344" y2="108" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M 32 108 Q 180 -12 328 108" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.5"/>
+            <path id="solarProgressArc" d="M 32 108 Q 180 -12 328 108" fill="none" stroke="url(#skyArc)" stroke-width="3" stroke-linecap="round"/>
+            <circle id="sunHalo" cx="180" cy="48" r="18" fill="url(#sunGlow)"/>
+            <circle id="sunDot" cx="180" cy="48" r="6.5" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+            <text x="32" y="124" text-anchor="middle" fill="#fdba74" font-size="10" font-family="JetBrains Mono">🌅 <tspan id="svgSunrise">06:22</tspan></text>
+            <text x="180" y="124" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">☀️ <tspan id="svgNoonLbl">Noon</tspan> <tspan id="svgNoon">12:08</tspan></text>
+            <text x="328" y="124" text-anchor="middle" fill="#f472b6" font-size="10" font-family="JetBrains Mono">🌇 <tspan id="svgSunset">17:42</tspan></text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+          <div class="bg-white/5 rounded-xl p-2">
+            <div id="lblSunrise" class="text-[10px] text-amber-300 font-semibold">Sunrise</div>
+            <div id="cardSunrise" class="text-xs font-mono font-bold text-white mt-0.5">06:22 AM</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2">
+            <div id="lblDaylight" class="text-[10px] text-sky-300 font-semibold">Daylight Span</div>
+            <div id="cardDaylight" class="text-xs font-mono font-bold text-white mt-0.5">11h 20m</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2">
+            <div id="lblSunset" class="text-[10px] text-pink-300 font-semibold">Sunset</div>
+            <div id="cardSunset" class="text-xs font-mono font-bold text-white mt-0.5">05:42 PM</div>
+          </div>
+        </div>
+
+        <!-- NIGHT & LUNAR ARC TRACKER -->
+        <div id="lunarTrackerWrap" class="mt-3 pt-3 border-t border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 font-semibold">
+              🌙 NIGHT & LUNAR ARC TRACKER
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span id="moonPhaseBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200">🌕 Pournami</span>
+              <span id="nightStatusPill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200">
+                Night Window
+              </span>
+            </div>
+          </div>
+          <svg id="lunarSvg" viewBox="0 0 360 135" class="w-full h-auto overflow-visible">
+            <defs>
+              <linearGradient id="nightSkyArc" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ec4899"/>
+                <stop offset="50%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <radialGradient id="moonGlow">
+                <stop offset="0%" stop-color="#c7d2fe" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <line x1="16" y1="108" x2="344" y2="108" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M 32 108 Q 180 -12 328 108" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="2.5"/>
+            <path id="lunarProgressArc" d="M 32 108 Q 180 -12 328 108" fill="none" stroke="url(#nightSkyArc)" stroke-width="3" stroke-linecap="round"/>
+            <circle id="moonHalo" cx="180" cy="48" r="18" fill="url(#moonGlow)"/>
+            <g id="moonPhaseGroup">
+              <circle id="moonDot" cx="180" cy="48" r="7.5" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.5"/>
+              <path id="moonPhaseOverlay" d="" fill="#0a0e1f" opacity="0.88"/>
+            </g>
+            <text x="32" y="124" text-anchor="middle" fill="#f472b6" font-size="10" font-family="JetBrains Mono">🌇 <tspan id="svgNightStart">17:42</tspan></text>
+            <text x="180" y="124" text-anchor="middle" fill="#a5b4fc" font-size="10" font-family="JetBrains Mono">🌑 <tspan id="svgMidnightLbl">Midnight</tspan> <tspan id="svgMidnight">00:00</tspan></text>
+            <text x="328" y="124" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="JetBrains Mono">🌅 <tspan id="svgNextSunrise">06:22</tspan></text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+          <div class="bg-white/5 rounded-xl p-2">
+            <div class="text-[10px] text-pink-300 font-semibold">Nightfall</div>
+            <div id="cardNightStart" class="text-xs font-mono font-bold text-white mt-0.5">05:42 PM</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2">
+            <div class="text-[10px] text-indigo-300 font-semibold">Night Span</div>
+            <div id="cardNightSpan" class="text-xs font-mono font-bold text-white mt-0.5">12h 40m</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2">
+            <div class="text-[10px] text-sky-300 font-semibold">Next Dawn</div>
+            <div id="cardNextSunrise" class="text-xs font-mono font-bold text-white mt-0.5">06:22 AM</div>
+          </div>
+        </div>
+
+        <!-- GOLDEN HOUR, BLUE HOUR & SKY SYNC STATUS -->
+        <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">📸 GOLDEN HOUR & TWILIGHT WINDOWS</span>
+            <span id="weatherSyncBadge" class="text-[10px] font-mono text-slate-400">Syncing telemetry...</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="bg-amber-500/10 border border-amber-400/25 rounded-xl p-2">
+              <div class="text-[10px] text-amber-300 font-semibold">🌅 Morning Golden Hour</div>
+              <div id="cardMorningGolden" class="font-mono font-bold text-white mt-0.5">--:-- – --:--</div>
+            </div>
+            <div class="bg-orange-500/10 border border-orange-400/25 rounded-xl p-2">
+              <div class="text-[10px] text-orange-300 font-semibold">🌇 Evening Golden Hour</div>
+              <div id="cardEveningGolden" class="font-mono font-bold text-white mt-0.5">--:-- – --:--</div>
+            </div>
+            <div class="bg-sky-500/10 border border-sky-400/25 rounded-xl p-2">
+              <div class="text-[10px] text-sky-300 font-semibold">🌌 Dawn Blue Hour</div>
+              <div id="cardDawnBlue" class="font-mono font-bold text-white mt-0.5">--:-- – --:--</div>
+            </div>
+            <div class="bg-indigo-500/10 border border-indigo-400/25 rounded-xl p-2">
+              <div class="text-[10px] text-indigo-300 font-semibold">🌃 Dusk Blue Hour</div>
+              <div id="cardDuskBlue" class="font-mono font-bold text-white mt-0.5">--:-- – --:--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUN & MOON CELESTIAL TELEMETRY: UPCOMING FESTIVAL, POURNAMI & AMAVASYA -->
+        <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-wider text-indigo-300 font-bold">🔭 SUN & MOON CELESTIAL TELEMETRY</span>
+            <span id="celestialPhaseName" class="text-[10px] font-mono text-amber-200">Panchangam Milestones</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2 text-[11px]">
+            <div class="bg-amber-500/10 border border-amber-400/25 rounded-xl p-2 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-amber-300 font-semibold">🪔 Upcoming Festival</div>
+                <div id="celestialNextFestName" class="font-bold text-white mt-0.5">--</div>
+              </div>
+              <div id="celestialNextFestDate" class="font-mono font-bold text-amber-200 text-right shrink-0">--</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white/5 rounded-xl p-2">
+                <div class="text-[10px] text-yellow-200 font-semibold">🌕 Next Pournami (Full Moon)</div>
+                <div id="celestialNextFull" class="font-mono font-bold text-amber-300 mt-0.5">--</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-2">
+                <div class="text-[10px] text-indigo-200 font-semibold">🌑 Next Amavasya (New Moon)</div>
+                <div id="celestialNextAmavasya" class="font-mono font-bold text-sky-300 mt-0.5">--</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="lblGlobalTz" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Global Timezones</h3>
+                <select id="addCitySelect" onchange="handleAddCity(this.value)" class="bg-slate-900 border border-amber-400/35 rounded-lg px-2.5 py-1.5 text-xs text-amber-200 font-medium max-w-[215px]">
+          <option value="">+ Add World City (All Zones)</option>
+          <optgroup label="🇮🇳 India (IST • UTC+05:30)">
+            <option value="Secunderabad|Asia/Kolkata|17.4948|78.5011">Secunderabad (IST)</option>
+            <option value="Hyderabad|Asia/Kolkata|17.3850|78.4867">Hyderabad (IST)</option>
+            <option value="Bengaluru|Asia/Kolkata|12.9716|77.5946">Bengaluru (IST)</option>
+            <option value="Chennai|Asia/Kolkata|13.0827|80.2707">Chennai (IST)</option>
+            <option value="Mumbai|Asia/Kolkata|19.0760|72.8777">Mumbai (IST)</option>
+            <option value="New Delhi|Asia/Kolkata|28.6139|77.2090">New Delhi (IST)</option>
+          </optgroup>
+          <optgroup label="🇦🇪 Middle East (GST/AST • UTC+3/+4)">
+            <option value="Dubai|Asia/Dubai|25.2048|55.2708">Dubai (GST • UTC+4)</option>
+            <option value="Abu Dhabi|Asia/Dubai|24.4539|54.3773">Abu Dhabi (GST • UTC+4)</option>
+            <option value="Muscat|Asia/Muscat|23.5880|58.3829">Muscat (GST • UTC+4)</option>
+            <option value="Riyadh|Asia/Riyadh|24.7136|46.6753">Riyadh (AST • UTC+3)</option>
+            <option value="Doha|Asia/Qatar|25.2854|51.5310">Doha (AST • UTC+3)</option>
+            <option value="Kuwait City|Asia/Kuwait|29.3759|47.9774">Kuwait City (AST • UTC+3)</option>
+          </optgroup>
+          <optgroup label="🌏 East & SE Asia (SGT/JST • UTC+8/+9)">
+            <option value="Singapore|Asia/Singapore|1.3521|103.8198">Singapore (SGT • UTC+8)</option>
+            <option value="Kuala Lumpur|Asia/Kuala_Lumpur|3.1390|101.6869">Kuala Lumpur (MYT • UTC+8)</option>
+            <option value="Hong Kong|Asia/Hong_Kong|22.3193|114.1694">Hong Kong (HKT • UTC+8)</option>
+            <option value="Tokyo|Asia/Tokyo|35.6762|139.6503">Tokyo (JST • UTC+9)</option>
+            <option value="Seoul|Asia/Seoul|37.5665|126.9780">Seoul (KST • UTC+9)</option>
+          </optgroup>
+          <optgroup label="🇬🇧 UK & Ireland (GMT/BST • UTC+0/+1)">
+            <option value="London|Europe/London|51.5074|-0.1278">London (GMT/BST)</option>
+            <option value="Manchester|Europe/London|53.4808|-2.2426">Manchester (GMT/BST)</option>
+            <option value="Birmingham|Europe/London|52.4862|-1.8904">Birmingham (GMT/BST)</option>
+            <option value="Edinburgh|Europe/London|55.9533|-3.1883">Edinburgh (GMT/BST)</option>
+            <option value="Dublin|Europe/Dublin|53.3498|-6.2603">Dublin (GMT/IST)</option>
+          </optgroup>
+          <optgroup label="🇪🇺 Central Europe (CET/CEST • UTC+1/+2)">
+            <option value="Paris|Europe/Paris|48.8566|2.3522">Paris (CET/CEST)</option>
+            <option value="Frankfurt|Europe/Berlin|50.1109|8.6821">Frankfurt (CET/CEST)</option>
+            <option value="Amsterdam|Europe/Amsterdam|52.3676|4.9041">Amsterdam (CET/CEST)</option>
+            <option value="Zurich|Europe/Zurich|47.3769|8.5417">Zurich (CET/CEST)</option>
+            <option value="Rome|Europe/Rome|41.9028|12.4964">Rome (CET/CEST)</option>
+          </optgroup>
+          <optgroup label="🇺🇸 US & Canada East (EST/EDT • UTC-5/-4)">
+            <option value="New York|America/New_York|40.7128|-74.0060">New York (EST/EDT)</option>
+            <option value="Boston|America/New_York|42.3601|-71.0589">Boston (EST/EDT)</option>
+            <option value="Atlanta|America/New_York|33.7490|-84.3880">Atlanta (EST/EDT)</option>
+            <option value="Miami|America/New_York|25.7617|-80.1918">Miami (EST/EDT)</option>
+            <option value="Toronto|America/Toronto|43.6532|-79.3832">Toronto (EST/EDT)</option>
+          </optgroup>
+          <optgroup label="🇺🇸 US Central (CST/CDT • UTC-6/-5)">
+            <option value="Chicago|America/Chicago|41.8781|-87.6298">Chicago (CST/CDT)</option>
+            <option value="Dallas|America/Chicago|32.7767|-96.7970">Dallas (CST/CDT)</option>
+            <option value="Houston|America/Chicago|29.7604|-95.3698">Houston (CST/CDT)</option>
+            <option value="Austin|America/Chicago|30.2672|-97.7431">Austin (CST/CDT)</option>
+            <option value="Minneapolis|America/Chicago|44.9778|-93.2650">Minneapolis (CST/CDT)</option>
+          </optgroup>
+          <optgroup label="🇺🇸 US & Canada Pacific (PST/PDT • UTC-8/-7)">
+            <option value="San Francisco|America/Los_Angeles|37.7749|-122.4194">San Francisco (PST/PDT)</option>
+            <option value="Los Angeles|America/Los_Angeles|34.0522|-118.2437">Los Angeles (PST/PDT)</option>
+            <option value="Seattle|America/Los_Angeles|47.6062|-122.3321">Seattle (PST/PDT)</option>
+            <option value="San Jose|America/Los_Angeles|37.3382|-121.8863">San Jose (PST/PDT)</option>
+            <option value="Vancouver|America/Vancouver|49.2827|-123.1207">Vancouver (PST/PDT)</option>
+          </optgroup>
+          <optgroup label="🇦🇺 Australia & NZ (AEST/NZST • UTC+10/+12)">
+            <option value="Sydney|Australia/Sydney|-33.8688|151.2093">Sydney (AEST/AEDT)</option>
+            <option value="Melbourne|Australia/Melbourne|-37.8136|144.9631">Melbourne (AEST/AEDT)</option>
+            <option value="Brisbane|Australia/Brisbane|-27.4705|153.0260">Brisbane (AEST)</option>
+            <option value="Perth|Australia/Perth|-31.9505|115.8605">Perth (AWST • UTC+8)</option>
+            <option value="Auckland|Pacific/Auckland|-36.8485|174.7633">Auckland (NZST/NZDT)</option>
+          </optgroup>
+        </select>
+      </div>
+            <div id="cityList" class="grid grid-cols-2 gap-2.5"></div>
+      <div class="glass rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">🕒 LIVE WORLD TIMEZONE OVERLAP</span>
+          <span class="text-[10px] text-slate-400">Day / Night Call Window</span>
+        </div>
+        <div id="worldOverlapStrip" class="space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRADITIONAL VAKYA / SURYA SIDDHANTA PANCHANGAM -->
+    <section id="tab-panchangam" class="hidden space-y-3.5">
+      <div class="glass gold-border rounded-2xl p-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <div>
+            <h2 id="panchangTitle" class="text-lg font-telugu font-bold text-white">Sri Parabhava Nama Samvatsaram</h2>
+            <p id="panchangSub" class="text-xs text-slate-300"></p>
+            <div id="siddhantaTransparencyPill" class="mt-1 inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-400/30">
+              🧭 Chitrapaksha (Lahiri) • Amanta
+            </div>
+          </div>
+          <div id="moonPhaseIcon" class="text-3xl">🌔</div>
+        </div>
+        <!-- SAMPRADAYA, MASAM & SIDDHANTA TRANSPARENCY BAR -->
+        <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-white/10 grid grid-cols-3 gap-1.5 text-[10px]">
+          <div>
+            <label class="text-slate-400 block mb-0.5">Sampradaya</label>
+            <select id="sampradayaSelect" onchange="setSampradayaMode(this.value)" class="w-full bg-slate-900 border border-amber-400/30 rounded-lg px-1.5 py-1 text-amber-200 font-semibold">
+              <option value="smarta">Smarta (Advaita)</option>
+              <option value="vaishnava">Sri Vaishnava</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-slate-400 block mb-0.5">Lunar Month</label>
+            <select id="masamModeSelect" onchange="setMasamMode(this.value)" class="w-full bg-slate-900 border border-sky-400/30 rounded-lg px-1.5 py-1 text-sky-200 font-semibold">
+              <option value="amanta">Amanta (TS/AP)</option>
+              <option value="purnimanta">Purnimanta (North)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-slate-400 block mb-0.5">Ayanamsha</label>
+            <select id="ayanamshaModeSelect" onchange="setAyanamshaMode(this.value)" class="w-full bg-slate-900 border border-emerald-400/30 rounded-lg px-1.5 py-1 text-emerald-200 font-semibold">
+              <option value="lahiri">Lahiri (Drik)</option>
+              <option value="surya">Surya Siddhanta</option>
+            </select>
+          </div>
+        </div>
+        <div id="panchangMethodBrief" class="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-slate-200 leading-snug"></div>
+        <div class="grid grid-cols-1 gap-2 mt-3" id="panchaAngasGrid"></div>
+
+        <div id="krishnaTithiExplainBox" class="mt-3"></div>
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+          <span id="shareCardHint" class="text-[10px] text-slate-400">Share daily Panchangam & Rahu Kalam as image</span>
+          <button id="sharePanchCardBtn" type="button" onclick="sharePanchangamCardImage()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px] shrink-0">📤 Share Panchangam Card</button>
+        </div>
+
+      </div>
+
+      
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center justify-between">
+          <span id="lblKalaVibhagam">Kala Vibhagam (Auspicious & Rahu Kalam)</span>
+          <span id="muhurthamCityTag" class="text-[10px] font-mono text-slate-400">Secunderabad</span>
+        </h3>
+        <div id="kalaVratamSuitabilityBox" class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-1.5 text-xs"></div>
+        <div id="muhurthamList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- TELUGU RITUALS & SHUBHA MUHURTHAM SUITABILITY -->
+      <div class="glass gold-border rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🪔 TELUGU SHASTRA MUHURTHA NIRNAYAM</span>
+            <h3 class="text-sm font-telugu font-bold text-white">Ritual & Event Suitability (వివాహ • గృహప్రవేశ • ప్రయాణ)</h3>
+          </div>
+          <span id="muhurthamOverallBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Checking...</span>
+        </div>
+        <p id="muhurthamShastraNote" class="text-[11px] text-slate-300 leading-relaxed"></p>
+        <div id="teluguRitualSuitabilityGrid" class="grid grid-cols-1 gap-2 text-xs"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lblTarabalam" class="text-xs font-semibold text-slate-200">Quick Tarabalam (Janma Nakshatra)</span>
+          <select id="userNakshatra" onchange="renderAll()" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-xs text-amber-300"></select>
+        </div>
+        <div id="tarabalamResult" class="p-2.5 rounded-xl bg-white/5 text-xs text-slate-200"></div>
+      </div>
+
+      
+
+    </section>
+<!-- TAB 3: FULL VEDIC JYOTHISHYAM & KUNDALI CHARTS -->
+    <section id="tab-jyothishyam" class="hidden space-y-3.5">
+      <div class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">BRIHAT PARASHARA HORA SHASTRA • JANMA KUNDALI</span>
+          <h2 id="jyHeading" class="text-lg font-telugu font-bold text-white">Janma Kundali, Rashi Chart &amp; Personality</h2>
+          <p id="jySubDesc" class="text-[11px] text-slate-400">Enter Date, Time &amp; Place of Birth for Lagna Kundali Chart, Navagraha Sthiti, Janma Rashi, Nakshatra Pada, Gana, Yoni, Nadi &amp; Detailed Nature Analysis.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <label id="lblJyName" class="text-[10px] text-slate-400 block mb-1">Full Name</label>
+            <input id="jyName" type="text" placeholder="e.g. Vinod / Rudransh" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label id="lblJyPlace" class="text-[10px] text-slate-400 block mb-1">Birth Place</label>
+            <select id="jyPlace" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-xs text-white">
+              <option value="17.3850|78.4867|Hyderabad / Secunderabad">Hyderabad / Secunderabad</option>
+              <option value="16.5062|80.6480|Vijayawada">Vijayawada</option>
+              <option value="17.6868|83.2185|Visakhapatnam">Visakhapatnam</option>
+              <option value="13.6288|79.4192|Tirupati">Tirupati</option>
+              <option value="17.9689|79.5941|Warangal">Warangal</option>
+              <option value="18.6725|78.0941|Nizamabad">Nizamabad</option>
+              <option value="14.4426|79.9865|Nellore">Nellore</option>
+              <option value="15.8281|78.0373|Kurnool">Kurnool</option>
+              <option value="12.9716|77.5946|Bengaluru">Bengaluru</option>
+              <option value="13.0827|80.2707|Chennai">Chennai</option>
+            </select>
+          </div>
+          <div>
+            <label id="lblJyDob" class="text-[10px] text-slate-400 block mb-1">Date of Birth</label>
+            <input id="jyDob" type="date" value="1995-10-15" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
+          </div>
+          <div>
+            <label id="lblJyTob" class="text-[10px] text-slate-400 block mb-1">Time of Birth</label>
+            <input id="jyTob" type="time" value="08:30" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
+          </div>
+        </div>
+
+              <!-- SAVED FAMILY KUNDALI PROFILES -->
+        <div class="pt-1 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">👨‍👩‍👦 SAVED FAMILY PROFILES</span>
+            <button type="button" onclick="saveCurrentJyProfile()" class="text-[10px] px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold">+ Save Current</button>
+          </div>
+          <div id="savedJyProfilesBar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <button id="calcJathakamBtn" type="button" onclick="renderJathakam(); translateUiChromeForLanguage();
+      renderAll();" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-xs shadow-lg">
+          🔮 Generate Full Janma Kundali, Chart & Personality
+        </button>
+      </div>
+
+      <div id="jathakamOutput" class="space-y-3.5"></div>
+
+      <!-- DAILY • MONTHLY • QUARTERLY • YEARLY RASHI PHALALU -->
+      <div class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">GOCHARA PHALITALU • RASHI PHALALU</span>
+            <h3 id="rashiPhalaluHeading" class="text-base font-telugu font-bold text-white">Rashi Phalalu (Daily • Monthly • Quarterly • Yearly)</h3>
+          </div>
+          <select id="rashiPhalaluSelect" onchange="renderRashiPhalalu()" class="bg-slate-900 border border-amber-400/40 rounded-xl px-2.5 py-1.5 text-xs text-amber-200 font-semibold"></select>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-950 border border-white/10 text-[11px] font-bold">
+          <button type="button" data-rperiod="daily" onclick="setRashiPeriod('daily')" class="rperiod-btn py-1.5 rounded-lg bg-amber-500 text-slate-950">Daily</button>
+          <button type="button" data-rperiod="monthly" onclick="setRashiPeriod('monthly')" class="rperiod-btn py-1.5 rounded-lg text-slate-300">Monthly</button>
+          <button type="button" data-rperiod="quarterly" onclick="setRashiPeriod('quarterly')" class="rperiod-btn py-1.5 rounded-lg text-slate-300">Quarterly</button>
+          <button type="button" data-rperiod="yearly" onclick="setRashiPeriod('yearly')" class="rperiod-btn py-1.5 rounded-lg text-slate-300">Yearly</button>
+        </div>
+
+        <div id="rashiPhalaluContent" class="space-y-2"></div>
+      </div>
+
+      <!-- VIVAHA PONTANA -->
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <h3 id="lblMatchTitle" class="text-xs font-bold uppercase tracking-wider text-amber-300">💑 Vivaha Pontana (36 Gunas Ashtakoota)</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <label id="lblPartnerDob" class="text-[10px] text-slate-400 block mb-1">Partner Date of Birth</label>
+            <input id="partnerDob" type="date" value="1997-05-12" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-amber-200 font-mono" />
+          </div>
+          <div class="flex items-end">
+            <button id="calcMatchBtn" type="button" onclick="renderCompatibility()" class="w-full py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-semibold text-xs">
+              Check Compatibility
+            </button>
+          </div>
+        </div>
+        <div id="matchResultBox" class="text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SACRED TEMPLES OF INDIA -->
+    <section id="tab-temples" class="hidden space-y-3">
+      <div id="geofenceTempleBanner" class="hidden"></div>
+      <div class="glass gold-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">KSHETRA DARSHINI • TEMPLE DIRECTORY</span>
+            <h2 id="templeTotalHeading" class="text-base font-bold text-white">Sacred Temples of India</h2>
+          </div>
+          <button id="useGpsBtn" type="button" onclick="triggerGps()" class="px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-bold shrink-0">
+            🛰️ Live GPS
+          </button>
+        </div>
+
+        <!-- Expandable City Origin Selector + Custom City Search -->
+        <div class="grid grid-cols-12 gap-1.5">
+                    <select id="userLocationPreset" onchange="changeUserOriginPreset(this.value)" class="col-span-7 bg-slate-900 border border-emerald-400/35 rounded-xl px-2 py-2 text-xs text-emerald-300 font-semibold">
+            <optgroup label="Telangana — All 33 Districts & Temple Towns">
+              <option value="17.5318|78.5112|Macha Bolarum, Secunderabad|HYD">📍 Macha Bolarum, Secunderabad</option>
+              <option value="17.4344|78.5013|Secunderabad / Hyderabad|HYD">📍 Secunderabad / Hyderabad</option>
+              <option value="17.3850|78.4867|Hyderabad|HYD">📍 Hyderabad</option>
+              <option value="17.5236|78.6656|Keesaragutta / Medchal|HYD">📍 Keesaragutta / Medchal-Malkajgiri</option>
+              <option value="17.3583|78.2986|Chilkur / Shamshabad|HYD">📍 Chilkur / Ranga Reddy</option>
+              <option value="17.5865|78.9436|Yadagirigutta / Bhongir|KZJ">📍 Yadagirigutta / Yadadri Bhuvanagiri</option>
+              <option value="17.9689|79.5941|Warangal / Hanamkonda|KZJ">📍 Warangal / Hanamkonda</option>
+              <option value="18.2593|79.9433|Ramappa / Mulugu|KZJ">📍 Ramappa / Mulugu</option>
+              <option value="18.8118|79.9040|Kaleshwaram / Bhupalpally|KZJ">📍 Kaleshwaram / Jayashankar Bhupalpally</option>
+              <option value="18.4386|79.1288|Karimnagar|KZJ">📍 Karimnagar</option>
+              <option value="18.4667|78.8833|Vemulawada / Sircilla|KZJ">📍 Vemulawada / Rajanna Sircilla</option>
+              <option value="18.6795|78.9229|Kondagattu / Jagtial|KZJ">📍 Kondagattu / Jagtial</option>
+              <option value="18.6130|79.3810|Peddapalli / Manthani|KZJ">📍 Peddapalli / Manthani</option>
+              <option value="18.8714|79.4443|Mancherial|KZJ">📍 Mancherial</option>
+              <option value="19.3584|79.2816|Asifabad / Komaram Bheem|KZJ">📍 Komaram Bheem Asifabad</option>
+              <option value="19.6647|78.5320|Adilabad|KZJ">📍 Adilabad</option>
+              <option value="18.8789|77.9519|Basar / Nirmal|NZB">📍 Basar / Nirmal</option>
+              <option value="18.6725|78.0941|Nizamabad|NZB">📍 Nizamabad</option>
+              <option value="18.3204|78.3419|Kamareddy|NZB">📍 Kamareddy</option>
+              <option value="18.0453|78.2608|Medak|NZB">📍 Medak</option>
+              <option value="17.6194|78.0816|Sangareddy|HYD">📍 Sangareddy</option>
+              <option value="17.3364|77.9048|Vikarabad / Ananthagiri|HYD">📍 Vikarabad / Ananthagiri</option>
+              <option value="18.1009|78.8521|Siddipet / Komuravelli|KZJ">📍 Siddipet / Komuravelli</option>
+              <option value="17.7219|79.1520|Jangaon|KZJ">📍 Jangaon</option>
+              <option value="17.6022|80.0020|Mahabubabad|KZJ">📍 Mahabubabad</option>
+              <option value="17.2473|80.1514|Khammam|KZJ">📍 Khammam</option>
+              <option value="17.6688|80.8936|Bhadrachalam / Kothagudem|KZJ">📍 Bhadrachalam / Bhadradri Kothagudem</option>
+              <option value="17.1405|79.6236|Suryapet|KZJ">📍 Suryapet</option>
+              <option value="17.0544|79.2674|Nalgonda / Panagal|KZJ">📍 Nalgonda / Panagal</option>
+              <option value="16.4848|78.3168|Nagarkurnool / Srisailam North|KRNT">📍 Nagarkurnool</option>
+              <option value="16.3610|78.0620|Wanaparthy|KRNT">📍 Wanaparthy</option>
+              <option value="15.8770|78.1320|Alampur / Gadwal|KRNT">📍 Alampur / Jogulamba Gadwal</option>
+              <option value="16.7488|77.9882|Mahabubnagar|KRNT">📍 Mahabubnagar</option>
+              <option value="16.7454|77.4960|Narayanpet|KRNT">📍 Narayanpet</option>
+            </optgroup>
+            <optgroup label="Andhra Pradesh — All 26 Districts & Temple Towns">
+              <option value="13.6288|79.4192|Tirupati (Vakula Matha / Tirumala)|TPTY">📍 Tirupati (Vakula Matha / Tirumala)</option>
+              <option value="13.7498|79.6984|Srikalahasti|TPTY">📍 Srikalahasti</option>
+              <option value="13.2172|79.1003|Chittoor / Kanipakam|TPTY">📍 Chittoor / Kanipakam</option>
+              <option value="14.0580|78.7517|Rayachoti / Annamayya|TPTY">📍 Rayachoti / Annamayya</option>
+              <option value="14.4673|78.8242|Kadapa / Vontimitta|KRNT">📍 YSR Kadapa / Vontimitta</option>
+              <option value="14.1650|77.8117|Puttaparthi / Lepakshi|SBC">📍 Puttaparthi / Sri Sathya Sai</option>
+              <option value="14.6819|77.6006|Anantapur|KRNT">📍 Anantapur</option>
+              <option value="14.9091|78.0092|Tadipatri (Bugga Ramalingeswara)|KRNT">📍 Tadipatri (Bugga Ramalingeswara)</option>
+              <option value="15.8281|78.0373|Kurnool / Mantralayam|KRNT">📍 Kurnool / Mantralayam</option>
+              <option value="15.4777|78.4836|Nandyal / Mahanandi / Ahobilam|KRNT">📍 Nandyal / Mahanandi / Ahobilam</option>
+              <option value="16.0744|78.8686|Srisailam|KRNT">📍 Srisailam</option>
+              <option value="14.4426|79.9865|Nellore / Jonnavada|TPTY">📍 Nellore / SPSR Nellore</option>
+              <option value="15.5057|80.0499|Ongole / Prakasam|BZA">📍 Ongole / Prakasam</option>
+              <option value="15.9039|80.4675|Bapatla / Chirala|BZA">📍 Bapatla / Chirala</option>
+              <option value="16.2359|80.0496|Narasaraopet / Kotappakonda / Palnadu|BZA">📍 Narasaraopet / Palnadu</option>
+              <option value="16.3067|80.4365|Guntur / Mangalagiri|BZA">📍 Guntur / Mangalagiri</option>
+              <option value="16.5062|80.6480|Vijayawada / Kanaka Durga|BZA">📍 Vijayawada / NTR</option>
+              <option value="16.1809|81.1303|Machilipatnam / Mopidevi / Krishna|BZA">📍 Machilipatnam / Krishna</option>
+              <option value="16.7107|81.0952|Eluru / Dwaraka Tirumala|BZA">📍 Eluru / Dwaraka Tirumala</option>
+              <option value="16.5449|81.5212|Bhimavaram / Palakollu|BZA">📍 Bhimavaram / West Godavari</option>
+              <option value="17.0005|81.8040|Rajahmundry / Korukonda|VSKP">📍 Rajahmundry / East Godavari</option>
+              <option value="16.5787|82.0061|Amalapuram / Draksharamam / Konaseema|VSKP">📍 Amalapuram / Konaseema</option>
+              <option value="16.9891|82.2475|Kakinada / Pithapuram / Annavaram|VSKP">📍 Kakinada / Pithapuram / Annavaram</option>
+              <option value="17.6913|83.0039|Anakapalli / Bojjannakonda|VSKP">📍 Anakapalli</option>
+              <option value="17.6868|83.2185|Visakhapatnam / Simhachalam|VSKP">📍 Visakhapatnam / Simhachalam</option>
+              <option value="18.0818|82.6626|Paderu / Araku / ASR|VSKP">📍 Paderu / Araku (ASR)</option>
+              <option value="18.1067|83.3956|Vizianagaram / Ramatheertham|VSKP">📍 Vizianagaram</option>
+              <option value="18.7818|83.4268|Parvathipuram Manyam|VSKP">📍 Parvathipuram Manyam</option>
+              <option value="18.2949|83.8938|Srikakulam / Arasavalli / Srikurmam|VSKP">📍 Srikakulam / Arasavalli</option>
+            </optgroup>
+            <optgroup label="Other Major South & National Hubs">
+              <option value="12.9716|77.5946|Bengaluru|SBC">📍 Bengaluru</option>
+              <option value="13.0827|80.2707|Chennai|MAS">📍 Chennai</option>
+              <option value="19.0760|72.8777|Mumbai|PUNE">📍 Mumbai</option>
+              <option value="28.6139|77.2090|New Delhi|NDLS">📍 New Delhi</option>
+            </optgroup>
+          </select>
+          <div class="col-span-5 flex gap-1">
+            <input id="customOriginInput" type="text" placeholder="Any city..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-xs text-white" />
+            <button type="button" onclick="setCustomOriginCity()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Go</button>
+          </div>
+        </div>
+        <div id="gpsStatusMsg" class="text-[10px] text-slate-400 px-0.5"></div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="terminalSelect" onchange="renderTemples()" class="bg-slate-900 border border-sky-400/30 rounded-xl px-2.5 py-2 text-xs text-sky-200 font-semibold">
+            <option value="ALL">🚆 All 4 Hyd Terminals</option>
+            <option value="SC">Secunderabad Jn (SC)</option>
+            <option value="HYB">Hyderabad Deccan (HYB)</option>
+            <option value="KCG">Kacheguda (KCG)</option>
+            <option value="CHZ">Charlapalli Terminal (CHZ)</option>
+          </select>
+          <select id="stateFilter" onchange="onStateFilterChange()" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-semibold">
+            <option value="ALL">🗺️ All States</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Himachal Pradesh">Himachal Pradesh</option>
+            <option value="Chhattisgarh">Chhattisgarh</option>
+          </select>
+        </div>
+
+        <!-- Cascading District -> Mandal (Stops at Mandal Level) -->
+        <div class="grid grid-cols-2 gap-2">
+          <select id="districtFilter" onchange="onDistrictFilterChange()" class="bg-slate-900 border border-amber-400/25 rounded-xl px-2.5 py-2 text-xs text-amber-100">
+            <option value="ALL">🏛️ All Districts</option>
+          </select>
+          <select id="mandalFilter" onchange="renderTemples()" class="bg-slate-900 border border-emerald-400/25 rounded-xl px-2.5 py-2 text-xs text-emerald-200">
+            <option value="ALL">🌿 All Mandals</option>
+          </select>
+        </div>
+
+        <input id="templeSearch" oninput="renderTemples()" type="text" placeholder="Search temple, city, deity, nearby place..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-tier="ALL" onclick="setTierFilter('ALL')" class="tier-chip px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-semibold text-[11px] shrink-0">All Tiers</button>
+          <button type="button" data-tier="TIER1" onclick="setTierFilter('TIER1')" class="tier-chip px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] shrink-0">Tier 1 (National)</button>
+          <button type="button" data-tier="TIER2" onclick="setTierFilter('TIER2')" class="tier-chip px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] shrink-0">Tier 2 (Regional)</button>
+          <button type="button" data-tier="TIER3" onclick="setTierFilter('TIER3')" class="tier-chip px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] shrink-0">Tier 3 (Heritage Gems)</button>
+        </div>
+      </div>
+
+      <div id="templeCountBar" class="text-[11px] text-slate-400 px-1 flex justify-between items-center">
+        <span id="filteredCountText">Showing temples</span>
+        <div class="flex items-center gap-1.5 flex-wrap"><span>📍 <strong id="originLabel" class="text-emerald-300">Secunderabad / Hyderabad</strong></span><span class="origin-live-temp-badge text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">🌡️ Loading...</span></div>
+      </div>
+
+      <!-- MULTI-TEMPLE YATRA ROUTE PLANNER -->
+      <div id="yatraPlannerCard" class="glass gold-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🛕 MULTI-TEMPLE YATRA PLANNER</span>
+            <h3 class="text-xs font-bold text-white">Build Your Pilgrimage Route & Darshan Checklist</h3>
+          </div>
+          <button type="button" onclick="clearYatraStops()" class="text-[10px] px-2 py-1 rounded-lg bg-white/10 text-slate-300">Clear</button>
+        </div>
+        <div id="yatraPlannerBody" class="text-xs text-slate-300">Tap "+ Add to Yatra" on any temple card below to compute multi-stop route distance and Google Maps multi-stop navigation.</div>
+      </div>
+
+      <div id="templeListContainer" class="space-y-3.5"></div>
+    </section>
+
+    <!-- TAB 6: FESTIVALS & DETAILED PURANIC STORIES -->
+    <section id="tab-festivals" class="hidden space-y-3.5">
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs">◀</button>
+          <div class="flex items-center gap-1.5">
+            <h2 id="calMonthLabel" class="text-sm font-bold text-amber-300">November</h2>
+            <select id="calYearJump" onchange="jumpCalendarYear(this.value)" title="Select Year (2026–2075)" class="bg-slate-900 border border-amber-400/40 rounded-lg px-2 py-0.5 text-xs font-mono font-bold text-amber-200"></select>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="jumpToTodayCalendar()" class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/35 text-amber-200 text-[10px] font-bold">Today</button>
+            <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs">▶</button>
+          </div>
+        </div>
+        <p id="calHintText" class="text-[10px] text-slate-400 text-center mb-2.5">Tap any date below to inspect its complete Panchangam, Festivals & Puranic Story</p>
+        <div class="grid grid-cols-7 text-center text-[10px] text-slate-400 font-semibold mb-1.5">
+          <div class="text-rose-400">Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="text-amber-300">Sat</div>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-2">
+          <button type="button" data-calvrat="ALL" onclick="setCalVratFilter('ALL')" class="calvrat-chip px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] shrink-0">All Days</button>
+          <button type="button" data-calvrat="FEST" onclick="setCalVratFilter('FEST')" class="calvrat-chip px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] shrink-0">🎉 Festivals</button>
+          <button type="button" data-calvrat="EKADASHI" onclick="setCalVratFilter('EKADASHI')" class="calvrat-chip px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] shrink-0">🪔 Ekadashi</button>
+          <button type="button" data-calvrat="POURNAMI" onclick="setCalVratFilter('POURNAMI')" class="calvrat-chip px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] shrink-0">🌕 Pournami</button>
+          <button type="button" data-calvrat="AMAVASYA" onclick="setCalVratFilter('AMAVASYA')" class="calvrat-chip px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] shrink-0">🌑 Amavasya</button>
+          <button type="button" data-calvrat="PRADOSHAM" onclick="setCalVratFilter('PRADOSHAM')" class="calvrat-chip px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] shrink-0">🔱 Pradosham</button>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+      </div>
+
+      <div id="selectedDateDetailCard" class="space-y-3"></div>
+
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 id="lblFestivalList" class="text-xs font-bold uppercase tracking-wider text-amber-300">Complete Pandugalu & Vratams (Full Puranic Stories)</h3>
+        </div>
+        <input id="festivalSearchInput" type="text" oninput="renderFestivals()" placeholder="Search festival, vratam, deity or month (e.g. Ugadi, Ekadashi, Karthika)..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+        <!-- 50-YEAR ACCURATE FESTIVAL EXPLORER (2026–2075) -->
+        
+      <!-- MOON PHASE & 50-YEAR FESTIVAL / VRATAM QUICK-SEARCH (2026–2075) -->
+      <div id="moonAndFiftyYearSearchBox" class="p-3.5 rounded-2xl bg-indigo-950/35 border border-indigo-400/30 space-y-2.5 mb-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span id="moonWidgetEmoji" class="text-2xl">🌕</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-indigo-300 font-bold">🌙 LUNAR PHASE &amp; 2026–2075 FESTIVAL SEARCH</div>
+              <div id="moonWidgetDetail" class="text-xs font-bold text-white">Loading lunar phase...</div>
+            </div>
+          </div>
+          <span id="moonWidgetIllum" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">--%</span>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="fiftyYearFestSearchInput" type="search" oninput="renderFiftyYearSearchResults(this.value)" placeholder="Search any festival or Vratam (2026–2075): Bonalu, Bathukamma, Ugadi, Christmas, Ekadashi..." class="w-full bg-slate-950/85 border border-indigo-400/35 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400" />
+        </div>
+        <div id="fiftyYearSearchResults" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+      </div>
+
+        <div class="p-3 rounded-2xl bg-amber-950/25 border border-amber-400/30 space-y-2 mb-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">📆 50-YEAR PANCHANGAM FESTIVAL ARCHIVE (2026–2075)</div>
+              <div id="fiftyYearTitle" class="text-xs font-bold text-white">Tap a Year Below to View Accurate Festival Dates</div>
+            </div>
+            <span id="fiftyYearCountBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-200">2026</span>
+          </div>
+          <div id="fiftyYearButtonsGrid" class="flex gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
+          <div id="fiftyYearFestivalsPanel" class="space-y-1.5 pt-1"></div>
+        </div>
+
+        <div id="festivalList" class="space-y-3"></div>
+      </div>
+    </section>
+
+
+    <!-- DEDICATED MENU SECTION: MY BIRTHDAYS & PERSONAL EVENTS + SEPARATE CALENDAR -->
+    <section id="tab-events" class="hidden space-y-3.5">
+      <div class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🎂 PERSONAL CALENDAR &amp; EVENTS</span>
+            <h2 class="text-base font-bold text-white">My Birthdays &amp; Personal Events Calendar</h2>
+          </div>
+          <span id="personalEventsSyncBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-300">Private</span>
+        </div>
+
+        <!-- Dedicated Personal Events Calendar Grid -->
+        <div class="p-3 rounded-2xl bg-slate-950/60 border border-emerald-400/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="shiftPersonalCalMonth(-1)" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs">◀</button>
+            <div class="flex items-center gap-1.5">
+              <h3 id="pcalMonthLabel" class="text-xs font-bold text-emerald-300">December</h3>
+              <select id="pcalYearJump" onchange="jumpPersonalCalYear(this.value)" class="bg-slate-900 border border-emerald-400/35 rounded-lg px-2 py-0.5 text-xs font-mono font-bold text-emerald-200"></select>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="jumpPersonalCalToday()" class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-[10px] font-bold">Today</button>
+              <button type="button" onclick="shiftPersonalCalMonth(1)" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs">▶</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[10px] text-slate-400 font-semibold">
+            <div class="text-rose-400">Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="text-amber-300">Sat</div>
+          </div>
+          <div id="personalCalendarGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+          <div id="personalCalDayDetail" class="pt-1 text-xs"></div>
+        </div>
+
+        <!-- Add / Edit Birthday / Anniversary / Personal Event Form -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <input id="peEditIdInput" type="hidden" value="" />
+          <input id="peTitleInput" type="text" placeholder="Name / Event (e.g. Rudransh Birthday)" class="col-span-2 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-0.5">Date</label>
+            <input id="peDateInput" type="date" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-0.5">Time (Optional)</label>
+            <input id="peTimeInput" type="time" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-sky-200 font-mono" />
+          </div>
+          <select id="peCategoryInput" class="col-span-2 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white">
+            <option value="birthday">🎂 Birthday (Annual)</option>
+            <option value="anniversary">💍 Anniversary (Annual)</option>
+            <option value="vratam">🪔 Personal Vratam / Puja</option>
+            <option value="event">📌 Custom Event</option>
+          </select>
+          <div class="col-span-2 flex gap-2">
+            <button id="peSaveBtn" type="button" onclick="addPersonalUserEvent()" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs shadow">
+              + Save to My Personal Calendar
+            </button>
+            <button id="peCancelEditBtn" type="button" onclick="cancelEditPersonalEvent()" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <div id="personalEventsList" class="space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN ONLY: TELEMETRY, CALL VOLUME, LATENCY & OPS DASHBOARD -->
+    <section id="tab-admin" class="hidden space-y-3.5">
+      <div class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">🛡️ ADMIN OBSERVABILITY &amp; OPS</span>
+            <h2 class="text-base font-bold text-white">App Usage, API Calls &amp; Response Latency</h2>
+            <p id="adminIdentitySub" class="text-[10px] text-slate-300 font-mono">Verified Admin: vinodsandiri@gmail.com</p>
+          </div>
+          <button type="button" onclick="renderAdminDashboard()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-bold shrink-0">↻ Refresh</button>
+        </div>
+
+        <!-- Top KPI Summary Cards -->
+        <div id="adminKpiGrid" class="grid grid-cols-3 gap-2 text-center"></div>
+
+        <!-- Free-Tier Quota & Remaining Calls Visualization (Firebase, Google Cloud, GitHub) -->
+        <div class="p-3 rounded-2xl bg-slate-950/65 border border-emerald-400/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">📊 FREE TIER QUOTA &amp; REMAINING CALLS</span>
+            <span class="text-[10px] font-mono text-slate-400">Spark / Free Plans</span>
+          </div>
+          <div id="adminFreeTierBars" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Hourly Call Distribution (Today) -->
+        <div class="p-3 rounded-2xl bg-slate-950/65 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⏱️ TODAY'S CALLS BY HOUR (LOCAL)</span>
+            <span id="adminTodayDateTag" class="text-[10px] font-mono text-slate-400"></span>
+          </div>
+          <div id="adminHourlyBars" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Endpoint Call Counts & Response Times (ms) -->
+        <div class="p-3 rounded-2xl bg-slate-950/65 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">⚡ FIREBASE &amp; CLOUD API LATENCY</span>
+            <span class="text-[10px] text-slate-400">Calls • Avg ms • Last ms</span>
+          </div>
+          <div id="adminApiLatencyTable" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Most-Used Features Leaderboard -->
+        <div class="p-3 rounded-2xl bg-slate-950/65 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🏆 MOST-USED APP FEATURES</span>
+            <button type="button" onclick="resetAdminTelemetryStats()" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">Reset Counters</button>
+          </div>
+          <div id="adminTopFeaturesList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Signed-In Users & Guest Activity + JSON Import -->
+        <div class="p-3 rounded-2xl bg-slate-950/65 border border-sky-400/30 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">👥 USERS &amp; GUESTS ACTIVITY</span>
+            <div class="flex items-center gap-1.5">
+              <label class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[10px] font-bold cursor-pointer">
+                📥 Import JSON
+                <input id="adminImportJsonInput" type="file" accept=".json,application/json" onchange="importAdminTelemetryJson(this.files && this.files[0])" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div id="adminSignedInUsersList" class="space-y-1.5"></div>
+          <div id="adminGuestUsersList" class="space-y-1.5 pt-1 border-t border-white/10"></div>
+        </div>
+
+        <!-- Admin Push Notification Broadcaster (All Signed-In Devices) -->
+        <div class="p-3 rounded-2xl bg-emerald-950/25 border border-emerald-400/35 space-y-2">
+          <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 PUSH NOTIFICATION TO ALL DEVICES</span>
+          <div class="space-y-2">
+            <input id="adminPushBroadcastInput" type="text" placeholder="Type Panchangam / Festival / Muhurtham alert for all devices..." class="w-full min-w-0 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <select id="adminPushLangSelect" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-xs text-white">
+                  <option value="">All languages</option>
+                  <option value="en">English (en)</option>
+                  <option value="te">Telugu (te)</option>
+                  <option value="hi">Hindi (hi)</option>
+                </select>
+                <label class="inline-flex items-center gap-1.5 text-xs text-amber-200 cursor-pointer">
+                  <input id="adminPushTestOnly" type="checkbox" class="rounded" />
+                  <span>Test only (my UID)</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="sendTestPushNotificationNow()" class="px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs shrink-0">Test Self</button>
+                <button type="button" onclick="sendAdminBroadcastNotification()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Send Push</button>
+              </div>
+            </div>
+            <div id="adminPushBroadcastStatus" class="text-[11px] text-emerald-200 font-mono"></div>
+          </div>
+          <div class="text-[10px] text-slate-400">Delivers a system notification to all signed-in devices when active or resumed.</div>
+        </div>
+
+        <!-- Global Announcement Banner Publisher -->
+        <div class="p-3 rounded-2xl bg-amber-950/25 border border-amber-400/30 space-y-2">
+          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">📢 GLOBAL APP ANNOUNCEMENT (FIREBASE)</span>
+          <div class="flex gap-1.5">
+            <input id="adminAnnouncementInput" type="text" placeholder="Enter festival or app update banner for all users..." class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            <button type="button" onclick="publishAdminAnnouncement()" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shrink-0">Publish</button>
+          </div>
+          <div class="flex justify-between items-center text-[10px] text-slate-400">
+            <span>Stored at <code class="text-amber-200">/config/announcement</code></span>
+            <button type="button" onclick="clearAdminAnnouncement()" class="text-rose-300 hover:underline">Clear Banner</button>
+          </div>
+        </div>
+
+        <!-- Quick Console Links -->
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold text-center">
+          <a href="https://console.firebase.google.com/project/panchtattva1510/database/panchtattva1510-default-rtdb/usage" target="_blank" rel="noopener" class="p-2 rounded-xl bg-indigo-500/20 border border-indigo-400/35 text-indigo-200">🔥 RTDB Usage ↗</a>
+          <a href="https://console.firebase.google.com/project/panchtattva1510/authentication/users" target="_blank" rel="noopener" class="p-2 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200">👥 Auth Users ↗</a>
+          <a href="https://console.cloud.google.com/apis/dashboard?project=panchtattva1510" target="_blank" rel="noopener" class="p-2 rounded-xl bg-sky-500/20 border border-sky-400/35 text-sky-200">☁️ Cloud APIs ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-PAGE FROM MENU: APP SETTINGS & PREFERENCES -->
+    <section id="tab-settings" class="hidden space-y-3.5">
+      <div class="glass gold-border rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⚙️ APP SETTINGS &amp; PREFERENCES</span>
+            <h2 class="text-base font-bold text-white">Customize PanchTattva</h2>
+          </div>
+          <button type="button" onclick="switchTab('clock')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🪔 Panchangam &amp; Calculation Defaults</div>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-0.5">Ayanamsha</label>
+              <select id="settingsAyanamsha" onchange="setAyanamshaMode(this.value); syncSettingsUi();" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-amber-200 font-semibold">
+                <option value="lahiri">Lahiri (Drik)</option>
+                <option value="surya">Surya Siddhanta</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-0.5">Lunar Month</label>
+              <select id="settingsMasam" onchange="setMasamMode(this.value); syncSettingsUi();" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-sky-200 font-semibold">
+                <option value="amanta">Amanta (TS/AP)</option>
+                <option value="purnimanta">Purnimanta</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-0.5">Sampradaya</label>
+              <select id="settingsSampradaya" onchange="setSampradayaMode(this.value); syncSettingsUi();" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-emerald-200 font-semibold">
+                <option value="smarta">Smarta</option>
+                <option value="vaishnava">Sri Vaishnava</option>
+              </select>
+            </div>
+          </div>
+          <div id="settingsMethodBrief" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-slate-200 leading-snug"></div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">🎨 Display, Clock &amp; Accessibility</div>
+          <div class="flex items-center justify-between py-1">
+            <span>24-Hour Time Format</span>
+            <button id="settings24hBtn" type="button" onclick="toggleClockFormatSlider(use24HourClock ? '0' : '1'); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">12h</button>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <span>Elder Mode (Large Text)</span>
+            <button id="settingsElderBtn" type="button" onclick="toggleElderMode(); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">OFF</button>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <span>Theme &amp; Font Scale</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="toggleAppTheme()" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-white/15 text-[11px] text-amber-200">☀️ Theme</button>
+              <button type="button" onclick="toggleTeluguFontScale()" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-white/15 text-[11px] text-amber-200">A+ Font</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 Notifications &amp; Alert Preferences</div>
+          <div class="flex items-center justify-between py-1 gap-2 flex-wrap">
+            <span>Daily Notifications</span>
+            <div class="flex items-center gap-1">
+              <button id="dailyNotifYesBtn" type="button" onclick="setDailyNotificationsChoice('yes')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-bold text-emerald-200">Yes</button>
+              <button id="dailyNotifNoBtn" type="button" onclick="setDailyNotificationsChoice('no')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-bold text-slate-300">No</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between py-1 gap-2">
+            <span>Daily Panchangam &amp; Birthday Alerts</span>
+            <div class="flex items-center gap-1.5">
+              <button id="settingsPushBtn" type="button" onclick="toggleSignedInPushAlerts(); setTimeout(syncSettingsUi, 300);" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-emerald-200">OFF</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <span>Rahu Kalam 10-Min Warning</span>
+            <button id="settingsRahuAlertBtn" type="button" onclick="togglePtSettingFlag('rahuAlert', true); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">ON</button>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <span>Abhijit Muhurtham Start Alert</span>
+            <button id="settingsAbhijitAlertBtn" type="button" onclick="togglePtSettingFlag('abhijitAlert', true); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">ON</button>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <span>Quiet Hours (10:00 PM – 06:00 AM)</span>
+            <button id="settingsQuietHoursBtn" type="button" onclick="togglePtSettingFlag('quietHours', true); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-sky-200">ON</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-purple-300 font-bold">⚡ Performance, Backup &amp; Storage</div>
+          <div class="flex items-center justify-between py-1">
+            <span>Low-Data / Fast Mode (Skip Live Weather/OSRM)</span>
+            <button id="settingsLiteModeBtn" type="button" onclick="togglePtSettingFlag('liteMode', false); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-purple-200">OFF</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="exportPersonalBackupJson()" class="py-2 px-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold text-[11px]">⬇️ Export JSON Backup</button>
+            <button type="button" onclick="clearCachedApiData()" class="py-2 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/35 text-amber-200 font-bold text-[11px]">🧹 Clear Weather/Route Cache</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-PAGE FROM MENU: ABOUT APP & HOW IT WORKS -->
+    <section id="tab-about" class="hidden space-y-3.5">
+      <div class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">ℹ️ APP OVERVIEW &amp; GUIDE</span>
+            <h2 class="text-base font-bold text-white">About PanchTattva &amp; How It Works</h2>
+          </div>
+          <button type="button" onclick="switchTab('clock')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
+        </div>
+
+        <div id="mod-how-box" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-100 leading-relaxed">
+          <strong class="text-amber-300">How the App Works:</strong> Pick a date or location once—Clock, Panchangam, Temples, and Festivals stay synchronized locally in your browser with offline caching via Service Worker. Sign in with Gmail to sync your private Kundali profiles, Birthdays &amp; Personal Events calendar, and Yatra routes to your private Firebase account.
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-lg shrink-0">🌐</span>
+            <div>
+              <div id="mod-clock-t" class="font-bold text-white">World Clock &amp; Solar/Lunar Arc</div>
+              <div id="mod-clock-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Tracks live IST &amp; global timezones, solar/lunar arc progress, golden/blue hours, moon phase illumination, and local weather.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-lg shrink-0">🪔</span>
+            <div>
+              <div id="mod-panch-t" class="font-bold text-white">Panchangam &amp; Muhurtham</div>
+              <div id="mod-panch-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Computes Tithi, Nakshatram, Yogam, Karanam, Rahu Kalam, Amrutha Gadiyalu, and ritual suitability across Surya Siddhanta &amp; Lahiri modes.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-lg shrink-0">🔮</span>
+            <div>
+              <div id="mod-jy-t" class="font-bold text-white">Jyothishyam &amp; Kundali</div>
+              <div id="mod-jy-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Generates South Indian Rashi charts, 9-planet Gochara transits, Vimshottari Dasha, and Rashi Phalalu with private per-user saved profiles.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-lg shrink-0">🛕</span>
+            <div>
+              <div id="mod-temp-t" class="font-bold text-white">Sacred Temples &amp; Yatra</div>
+              <div id="mod-temp-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Filters shrines by state, district, and mandal, computes live OSRM road distances, finds nearest rail stations, and builds multi-stop Yatra routes.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-lg shrink-0">🗓️</span>
+            <div>
+              <div id="mod-fest-t" class="font-bold text-white">50-Year Festivals &amp; Personal Calendar</div>
+              <div id="mod-fest-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Explores 2026–2075 festivals with Puranic stories, plus a separate private Birthdays &amp; Personal Events calendar in the Menu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: COMPLETE DEVOTIONAL GRANTHAM (NO CHANTING) -->
+    <section id="tab-mantras" class="hidden space-y-3.5">
+      <div class="rounded-3xl bg-gradient-to-br from-amber-950/70 via-slate-900/95 to-indigo-950/75 border border-amber-400/40 p-4 space-y-3.5 shadow-2xl">
+        <div class="border-b border-white/10 pb-3">
+          <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">📿 SACRED DEVOTIONAL GRANTHAM</span>
+          <h2 class="text-lg font-telugu font-bold text-white mt-0.5">Deity Slokas, Keertanas, Stories, Hummings &amp; Harathis</h2>
+          <p class="text-[11px] text-slate-300 mt-0.5">Browse complete devotional texts segregated by Deity and category.</p>
+        </div>
+
+        <!-- DEITY SELECTOR GRID -->
+        <div id="deitySelectorBar" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+
+        <!-- CATEGORY FILTER PILLS -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-mcat="ALL" onclick="setMantraSubCategory('ALL')" class="mcat-pill px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-[11px] shrink-0">All</button>
+          <button type="button" data-mcat="SLOKA" onclick="setMantraSubCategory('SLOKA')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-amber-200 text-[11px] shrink-0">📜 Slokas &amp; Stotrams</button>
+          <button type="button" data-mcat="POEM" onclick="setMantraSubCategory('POEM')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] shrink-0">🎶 Songs &amp; Keertanas</button>
+          <button type="button" data-mcat="STORY" onclick="setMantraSubCategory('STORY')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-orange-200 text-[11px] shrink-0">📖 Sacred Stories</button>
+          <button type="button" data-mcat="HUMMING" onclick="setMantraSubCategory('HUMMING')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-purple-200 text-[11px] shrink-0">🧘 Nama Japa / Hummings</button>
+          <button type="button" data-mcat="HARATHI" onclick="setMantraSubCategory('HARATHI')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-[11px] shrink-0">🪔 Harathis</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="mantraSearchInput" type="search" oninput="if(typeof renderDeityMantrasTab==='function') renderDeityMantrasTab();" placeholder="Search across all deities: sloka, keertana, story, harathi..." class="flex-1 min-w-0 bg-slate-950/75 border border-amber-400/30 rounded-2xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="adjustMantraFontSize(-1)" title="Smaller text" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A-</button>
+            <button type="button" onclick="adjustMantraFontSize(1)" title="Larger text" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A+</button>
+          </div>
+        </div>
+
+        <div id="fullMantraContentBox" class="space-y-3 max-h-[68vh] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  
+  <!-- FLOATING SCROLL NAVIGATION BUTTON (JUMP TO BOTTOM / GO TO TOP) -->
+  <div id="jumpToBottomBanner" class="fixed bottom-14 right-3 z-30 transition-opacity duration-200">
+    <button id="scrollNavBtn" type="button" onclick="handleFloatingScrollClick()" aria-label="Jump to Bottom"
+      class="px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-amber-500 hover:text-slate-950 backdrop-blur-md border border-amber-400/45 text-amber-200 text-[11px] font-bold shadow-lg flex items-center gap-1.5">
+      <span id="scrollNavIcon">⬇</span><span id="scrollNavLabel">Jump to Bottom</span>
+    </button>
+  </div>
+</main>
+
+  <!-- Temple Transparent Frosted-Glass Sub-Tab Overlay -->
+  <div id="templeModal" class="fixed inset-0 z-50 hidden bg-slate-950/35 backdrop-blur-md overflow-y-auto p-3 flex items-start justify-center">
+    <div class="w-full max-w-2xl my-4 rounded-3xl bg-slate-900/55 backdrop-blur-xl border border-amber-400/40 shadow-2xl p-4 sm:p-5 text-white">
+      <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/15">
+        <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🛕 TEMPLE SUB-TAB • TRANSPARENT VIEW</span>
+        <button id="closeModalBtn" type="button" onclick="closeTempleModal()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold">✕ Back to List</button>
+      </div>
+      <div id="templeModalBody" class="space-y-3.5"></div>
+    </div>
+  </div>
+
+  <!-- Bottom 6-Tab Navigation -->
+  <nav role="tablist" aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 px-0.5 py-1.5 flex justify-around items-center" style="padding-bottom: max(6px, env(safe-area-inset-bottom));">
+    <button type="button" data-tab="clock" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-amber-400">
+      <span class="text-base">🌐</span><span id="nav-lbl-clock" class="text-[9px] font-semibold mt-0.5">Clock</span>
+    </button>
+    <button type="button" data-tab="panchangam" onclick="switchTab('panchangam')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
+      <span class="text-base">🪔</span><span id="nav-lbl-panchangam" class="text-[9px] font-semibold mt-0.5">Panchangam</span>
+    </button>
+    <button type="button" data-tab="jyothishyam" onclick="switchTab('jyothishyam')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
+      <span class="text-base">🔮</span><span id="nav-lbl-jyothishyam" class="text-[9px] font-semibold mt-0.5">Jyothishyam</span>
+    </button>
+    <button type="button" data-tab="temples" onclick="switchTab('temples')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
+      <span class="text-base">🛕</span><span id="nav-lbl-temples" class="text-[9px] font-semibold mt-0.5">Temples</span>
+    </button>
+    <button type="button" data-tab="festivals" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
+      <span class="text-base">🗓️</span><span id="nav-lbl-festivals" class="text-[9px] font-semibold mt-0.5">Festivals</span>
+    </button>
+
+  </nav>
+
+  <script type="module">
+    import * as AstroMod from './js/astronomy.js';
+    import * as TempleGeoMod from './js/temples-geo.js';
+    window.PT = Object.assign(window.PT || {}, { AstroMod, TempleGeoMod });
+  </script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="./js/app.js"></script>
+
+<div id="ptPushAlertBox" style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.35);">
+  <button id="ptEnablePushBtn" type="button" onclick="window.ptHandleEnablePushClick && window.ptHandleEnablePushClick()" style="width:100%;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-weight:700;cursor:pointer;">
+    Enable Background Alerts
+  </button>
+  <div id="ptPushStatusText" style="margin-top:6px;font-size:12px;color:#cbd5e1;text-align:center;">
+    Tap to receive event reminders even when phone is sleeping.
+  </div>
+</div>
+
+</body>
+</html>
