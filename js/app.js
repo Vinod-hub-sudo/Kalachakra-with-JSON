@@ -10050,8 +10050,13 @@ setAppLanguage(currentLang);
           return;
         }
       }
-      const msg = buildDailyPanchangamPushSummary();
+      const inp = document.getElementById('adminPushBroadcastInput');
+      const customText = (inp && inp.value ? inp.value : '').trim();
+      const msg = customText
+        ? { title: '🪔 PanchTattva Test', body: customText, image: null }
+        : buildDailyPanchangamPushSummary();
       const sent = await triggerBrowserPushNotification(msg.title, msg.body, 'pt-manual-alert', 'panchangam', msg.image);
+      if (customText && sent && inp) inp.value = '';
       if (!sent) {
         alert(`${msg.title}\n\n${msg.body}`);
       }
