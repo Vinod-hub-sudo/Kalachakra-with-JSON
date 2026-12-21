@@ -29,7 +29,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     // 1. Service Worker & Install
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
           reg.update();
           const params = new URLSearchParams(window.location.search || '');
           const reqTab = (params.get('tab') || (window.location.hash || '').replace(/^#/, '')).trim();
@@ -37,6 +37,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             window.switchTab(reqTab, false, false);
           }
         }).catch(() => {});
+      });
+      let _ptSwReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (_ptSwReloading) return;
+        _ptSwReloading = true;
+        window.location.reload();
       });
     }
     let deferredPrompt;
@@ -11388,7 +11394,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.17';
+    const PT_APP_VERSION_LABEL = 'v1.3.27';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -11413,6 +11419,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.27': [
+        'Synced menu and update-modal version badges to v1.3.27',
+        'Added updateViaCache: none and controllerchange auto-reload for SW updates',
+        'Added cloud-scheduled Morning Panchangam Card push notifications'
+      ],
       'v1.3.17': [
         'Added first-tap auto-subscribe for Web Push notifications while keeping the Enable Background Alerts button',
         'Silently refreshes/syncs push subscription on app open when permission is already granted'
