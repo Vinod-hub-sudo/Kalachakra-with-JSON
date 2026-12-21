@@ -1,0 +1,271 @@
+const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { initializeApp } = require('firebase-admin/app');
+const { getDatabase } = require('firebase-admin/database');
+const webpush = require('web-push');
+
+initializeApp();
+
+const VAPID_PUBLIC_KEY = 'BMUFxTPPCYS_H5csrknpmW40myo0cshIlZ74TziGaWs7BYs8hxNzhuplkNdK9gC8pBP2utEz7Z9q9CkLADTOYNU';
+const VAPID_PRIVATE_KEY = 'JkD9CZuOOsjx96FeIH2bVRwl7Kb2dVXunoSyv4K_24E';
+const VAPID_SUBJECT = 'mailto:vinodsandiri@gmail.com';
+
+webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+
+const APP_LINK = 'https://vinod-hub-sudo.github.io/Kalachakra-with-JSON/';
+
+function istDateParts(offsetDays = 0) {
+  const d = new Date(Date.now() + offsetDays * 86400000);
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(d);
+  const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  return {
+    mmdd: `${map.month}-${map.day}`,
+    iso: `${map.year}-${map.month}-${map.day}`,
+  };
+}
+
+function isEventDue(ev, targetIso, targetMmDd) {
+  if (!ev || typeof ev !== 'object') return false;
+  if (typeof ev.date === 'string' && (ev.date === targetIso || ev.date.slice(5) === targetMmDd)) {
+    return true;
+  }
+  return typeof ev.mmdd === 'string' && ev.mmdd === targetMmDd;
+}
+
+async function dispatchReminders(windowType) {
+  const db = getDatabase();
+  const snap = await db.ref('users').get();
+  if (!snap.exists()) return;
+
+  const target = windowType === 'eve' ? istDateParts(1) : istDateParts(0);
+  const users = snap.val() || {};
+
+  for (const [uid, user] of Object.entries(users)) {
+    if (!user || typeof user !== 'object') continue;
+    const tokensObj = user.pushTokens || {};
+    const eventsObj = user.events || user.personalEvents || {};
+
+    const due = Object.values(eventsObj).filter(ev => isEventDue(ev, target.iso, target.mmdd));
+    console.log({
+      uid,
+      target,
+      totalEvents: Object.keys(eventsObj).length,
+      dueCount: due.length,
+    });
+    if (!due.length) continue;
+
+    const entries = Object.entries(tokensObj).filter(
+      ([, v]) => v && v.subscription && v.subscription.endpoint
+    );
+    console.log({ uid, tokenCount: entries.length });
+    if (!entries.length) continue;
+
+    const lang = entries[0][1].lang || 'en';
+    const title = due[0].title || 'PanchTattva Reminder';
+    const body = lang === 'te'
+      ? (windowType === 'eve' ? 'రేపు కార్యక్రమం ఉంది' : 'ఈరోజు కార్యక్రమం ఉంది')
+      : (windowType === 'eve' ? 'Upcoming event tomorrow' : 'Event scheduled today');
+
+    const payload = JSON.stringify({
+      title,
+      body,
+      url: APP_LINK,
+      tab: 'festivals',
+    });
+
+    const updates = {};
+    for (const [tokenId, entry] of entries) {
+      try {
+        await webpush.sendNotification(entry.subscription, payload);
+      } catch (err) {
+        console.error('PUSH_ERR', err.statusCode, err.body || err.message);
+        if (err && (err.statusCode === 404 || err.statusCode === 410)) {
+          updates[`users/${uid}/pushTokens/${tokenId}`] = null;
+        }
+      }
+    }
+
+    if (Object.keys(updates).length) {
+      await db.ref().update(updates);
+    }
+  }
+}
+
+exports.sendEveEventReminders = onSchedule(
+  {
+    schedule: '0 18 * * *',
+    timeZone: 'Asia/Kolkata',
+    region: 'asia-south1',
+    maxInstances: 1,
+    timeoutSeconds: 120,
+  },
+  () => dispatchReminders('eve')
+);
+
+exports.sendMorningEventReminders = onSchedule(
+  {
+    schedule: '0 6 * * *',
+    timeZone: 'Asia/Kolkata',
+    region: 'asia-south1',
+    maxInstances: 1,
+    timeoutSeconds: 120,
+  },
+  () => dispatchReminders('morning')
+);
+
+function istDateInfo(offsetDays = 0) {
+  const nowIst = new Date(Date.now() + offsetDays * 86400000 + 330 * 60000);
+  const y = nowIst.getUTCFullYear();
+  const m = String(nowIst.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(nowIst.getUTCDate()).padStart(2, '0');
+  const dow = nowIst.getUTCDay();
+  return { iso: `${y}-${m}-${d}`, mmdd: `${m}-${d}`, dow };
+}
+
+function fmtIstMinutes(totalMin) {
+  const t = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+  const h24 = Math.floor(t / 60);
+  const min = t % 60;
+  const suffix = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 || 12;
+  return `${String(h12).padStart(2, '0')}:${String(min).padStart(2, '0')} ${suffix}`;
+}
+
+function istDateKey(offsetDays = 0) {
+  const now = new Date(Date.now() + offsetDays * 86400000);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const y = parts.find((x) => x.type === "year")?.value || "1970";
+  const m = parts.find((x) => x.type === "month")?.value || "01";
+  const d = parts.find((x) => x.type === "day")?.value || "01";
+  return `${y}-${m}-${d}`;
+}
+
+function cleanCardVal(v) {
+  if (!v || typeof v !== "string") return "";
+  const s = v
+    .replace(/\([^)]*\)/g, "")
+    .replace(/Day Star:.*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!s || /^[-–—]+$/.test(s) || /^(Nectar Window|Avoid New Starts)$/i.test(s)) return "";
+  return s;
+}
+
+function buildMorningPanchangCard(dow, lang = "en", cached = null) {
+  const sr = 390;
+  const ss = 1065;
+  const part = (ss - sr) / 8;
+  const noon = (sr + ss) / 2;
+
+  const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
+  const yamaSlot = [5, 4, 3, 2, 1, 7, 6][dow];
+  const gulikaSlot = [7, 6, 5, 4, 3, 2, 1][dow];
+
+  const rahuStr = cleanCardVal(cached && cached.rahu) || `${fmtIstMinutes(sr + (rahuSlot - 1) * part)} – ${fmtIstMinutes(sr + rahuSlot * part)}`;
+  const yamaStr = cleanCardVal(cached && cached.yama) || `${fmtIstMinutes(sr + (yamaSlot - 1) * part)} – ${fmtIstMinutes(sr + yamaSlot * part)}`;
+  const gulikaStr = cleanCardVal(cached && cached.gulika) || `${fmtIstMinutes(sr + (gulikaSlot - 1) * part)} – ${fmtIstMinutes(sr + gulikaSlot * part)}`;
+  const abhijitStr = cleanCardVal(cached && cached.abhijit) || `${fmtIstMinutes(noon - 24)} – ${fmtIstMinutes(noon + 24)}`;
+  const sunStr =
+    cleanCardVal(cached && (cached.sun || (cached.sunrise && cached.sunset ? `${cached.sunrise} – ${cached.sunset}` : ""))) ||
+    `${fmtIstMinutes(sr)} – ${fmtIstMinutes(ss)}`;
+
+  const tithiVal = cleanCardVal(cached && cached.tithi);
+  const nakBase = cleanCardVal(cached && cached.nakshatra);
+  const padVal = cleanCardVal(cached && (cached.padam || cached.pada));
+  const nakVal = nakBase
+    ? (padVal && !/padam|pada/i.test(nakBase) ? `${nakBase} • ${padVal}` : nakBase)
+    : "";
+  const amritVal = cleanCardVal(cached && cached.amrit);
+  const durmVal = cleanCardVal(cached && cached.durmuhurta);
+
+  const daysEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const daysTe = ["ఆది", "సోమ", "మంగళ", "బుధ", "గురు", "శుక్ర", "శని"];
+
+  if (lang === "te") {
+    const lines = [`☀️ సూర్య: ${sunStr}`];
+    if (tithiVal) lines.push(`🌙 తిథి: ${tithiVal}`);
+    if (nakVal) lines.push(`⭐ నక్షత్రం: ${nakVal}`);
+    if (amritVal) lines.push(`🍯 అమృత ఘడియలు: ${amritVal}`);
+    if (durmVal) lines.push(`🚫 దుర్ముహూర్తం: ${durmVal}`);
+    lines.push(`✨ శుభ సమయం (అభిజిత్): ${abhijitStr}`);
+    lines.push(`⛔ రాహుకాలం: ${rahuStr}`);
+    lines.push(`⚠️ యమ: ${yamaStr} • గుళిక: ${gulikaStr}`);
+    return { title: `🌅 నేటి పంచాంగం • ${daysTe[dow]}`, body: lines.join("\n") };
+  }
+
+  const lines = [`☀️ Sun: ${sunStr}`];
+  if (tithiVal) lines.push(`🌙 Tithi: ${tithiVal}`);
+  if (nakVal) lines.push(`⭐ Nakshatra: ${nakVal}`);
+  if (amritVal) lines.push(`🍯 Amrutha Gadiyalu: ${amritVal}`);
+  if (durmVal) lines.push(`🚫 Durmuhurtham: ${durmVal}`);
+  lines.push(`✨ Subha (Abhijit): ${abhijitStr}`);
+  lines.push(`⛔ Rahu: ${rahuStr}`);
+  lines.push(`⚠️ Yama: ${yamaStr} • Gulika: ${gulikaStr}`);
+  return { title: `🌅 Morning Panchangam • ${daysEn[dow]}`, body: lines.join("\n") };
+}
+
+exports.sendMorningPanchangCard = onSchedule(
+  {
+    schedule: "0 6 * * *",
+    timeZone: "Asia/Kolkata",
+    region: "asia-south1",
+    maxInstances: 1,
+    timeoutSeconds: 120,
+  },
+  async () => {
+    const db = getDatabase();
+    const snap = await db.ref("users").get();
+    if (!snap.exists()) return;
+
+    const { dow } = istDateInfo(0);
+    const todayKey = istDateKey(0);
+    const users = snap.val() || {};
+
+    for (const [uid, user] of Object.entries(users)) {
+      if (!user || typeof user !== "object") continue;
+      if (user.pushAlertsEnabled === false) continue;
+
+      const tokensObj = user.pushTokens || {};
+      const entries = Object.entries(tokensObj).filter(
+        ([, v]) => v && v.subscription && v.subscription.endpoint
+      );
+      if (!entries.length) continue;
+
+      const sharedRoot = (sharedPanchangSnap && sharedPanchangSnap.val()) || {};
+      const userCityKey = String((user && (user.cityKey || user.city)) || "hyderabad").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "hyderabad";
+      const sharedToday = (sharedRoot[userCityKey] && sharedRoot[userCityKey][todayKey]) || (sharedRoot.hyderabad && sharedRoot.hyderabad[todayKey]) || null;
+      const userCached = (user.panchangCache && user.panchangCache[todayKey]) || null;
+      const cachedToday = Object.assign({}, sharedToday || {}, userCached || {});
+      const updates = {};
+      for (const [tokenId, entry] of entries) {
+        const card = buildMorningPanchangCard(dow, entry.lang || "en", cachedToday);
+        const payload = JSON.stringify({
+          title: card.title,
+          body: card.body,
+          url: `${APP_LINK}?tab=panchangam#panchangam`,
+          tab: "panchangam",
+        });
+        try {
+          await webpush.sendNotification(entry.subscription, payload);
+        } catch (err) {
+          console.error("PANCH_PUSH_ERR", uid, tokenId, err.statusCode, err.body || err.message);
+          if (err && (err.statusCode === 404 || err.statusCode === 410)) {
+            updates[`users/${uid}/pushTokens/${tokenId}`] = null;
+          }
+        }
+      }
+      if (Object.keys(updates).length) {
+        await db.ref().update(updates);
+      }
+    }
+  }
+);
