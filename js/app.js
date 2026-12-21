@@ -11664,7 +11664,7 @@ setAppLanguage(currentLang);
     })();
 
 
-    const PT_FCM_VAPID_PUBLIC_KEY = 'BGYAxY70TCIa4woD9AevH18G0OAp2EZla09kUpxqSvvoAXL0w-jUagrTJDKkJAT4fCFKRPYldKcvMDLZszw1xUM';
+    const PT_FCM_VAPID_PUBLIC_KEY = 'BMUFxTPPCYS_H5csrknpmW40myo0cshIlZ74TziGaWs7BYs8hxNzhuplkNdK9gC8pBP2utEz7Z9q9CkLADTOYNU';
 
     function ptUrlBase64ToUint8Array(base64String) {
       const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
