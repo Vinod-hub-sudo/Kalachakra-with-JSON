@@ -116,3 +116,99 @@ exports.sendMorningEventReminders = onSchedule(
   },
   () => dispatchReminders('morning')
 );
+
+function istDateInfo(offsetDays = 0) {
+  const nowIst = new Date(Date.now() + offsetDays * 86400000 + 330 * 60000);
+  const y = nowIst.getUTCFullYear();
+  const m = String(nowIst.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(nowIst.getUTCDate()).padStart(2, '0');
+  const dow = nowIst.getUTCDay();
+  return { iso: `${y}-${m}-${d}`, mmdd: `${m}-${d}`, dow };
+}
+
+function fmtIstMinutes(totalMin) {
+  const t = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+  const h24 = Math.floor(t / 60);
+  const min = t % 60;
+  const suffix = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 || 12;
+  return `${String(h12).padStart(2, '0')}:${String(min).padStart(2, '0')} ${suffix}`;
+}
+
+function buildMorningPanchangCard(dow, lang = 'en') {
+  const sr = 390;
+  const ss = 1065;
+  const part = (ss - sr) / 8;
+  const noon = (sr + ss) / 2;
+
+  const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
+  const rahuStart = sr + (rahuSlot - 1) * part;
+  const rahuEnd = sr + rahuSlot * part;
+  const abhijitStart = noon - 24;
+  const abhijitEnd = noon + 24;
+
+  const rahuStr = `${fmtIstMinutes(rahuStart)} – ${fmtIstMinutes(rahuEnd)}`;
+  const abhijitStr = `${fmtIstMinutes(abhijitStart)} – ${fmtIstMinutes(abhijitEnd)}`;
+
+  if (lang === 'te') {
+    return {
+      title: '🌅 నేటి పంచాంగం కార్డు',
+      body: `రాహుకాలం: ${rahuStr} • అభిజిత్: ${abhijitStr}`,
+    };
+  }
+  return {
+    title: '🌅 Morning Panchangam Card',
+    body: `Rahu: ${rahuStr} • Abhijit: ${abhijitStr}`,
+  };
+}
+
+exports.sendMorningPanchangCard = onSchedule(
+  {
+    schedule: '0 6 * * *',
+    timeZone: 'Asia/Kolkata',
+    region: 'asia-south1',
+    maxInstances: 1,
+    timeoutSeconds: 120,
+  },
+  async () => {
+    const db = getDatabase();
+    const snap = await db.ref('users').get();
+    if (!snap.exists()) return;
+
+    const { dow } = istDateInfo(0);
+    const users = snap.val() || {};
+
+    for (const [uid, user] of Object.entries(users)) {
+      if (!user || typeof user !== 'object') continue;
+      if (user.pushAlertsEnabled === false) continue;
+
+      const tokensObj = user.pushTokens || {};
+      const entries = Object.entries(tokensObj).filter(
+        ([, v]) => v && v.subscription && v.subscription.endpoint
+      );
+      if (!entries.length) continue;
+
+      const updates = {};
+      for (const [tokenId, entry] of entries) {
+        const card = buildMorningPanchangCard(dow, entry.lang || 'en');
+        const payload = JSON.stringify({
+          title: card.title,
+          body: card.body,
+          url: `${APP_LINK}?tab=panchangam#panchangam`,
+          tab: 'panchangam',
+        });
+        try {
+          await webpush.sendNotification(entry.subscription, payload);
+        } catch (err) {
+          console.error('PANCH_PUSH_ERR', uid, tokenId, err.statusCode, err.body || err.message);
+          if (err && (err.statusCode === 404 || err.statusCode === 410)) {
+            updates[`users/${uid}/pushTokens/${tokenId}`] = null;
+          }
+        }
+      }
+      if (Object.keys(updates).length) {
+        await db.ref().update(updates);
+      }
+    }
+  }
+);

@@ -33,8 +33,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           reg.update();
           const params = new URLSearchParams(window.location.search || '');
           const reqTab = (params.get('tab') || (window.location.hash || '').replace(/^#/, '')).trim();
-          if (reqTab === 'events' && typeof window.switchTab === 'function') {
-            window.switchTab('events', false, false);
+          if (reqTab && typeof VALID_TABS !== 'undefined' && VALID_TABS.includes(reqTab) && typeof window.switchTab === 'function') {
+            window.switchTab(reqTab, false, false);
           }
         }).catch(() => {});
       });
@@ -11275,7 +11275,7 @@ setAppLanguage(currentLang);
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('message', (ev) => {
         if (ev.data && (ev.data.type === 'OPEN_TAB' || ev.data.type === 'PT_OPEN_TAB')) {
-          const targetTab = (ev.data.tab && typeof VALID_TABS !== 'undefined' && VALID_TABS.includes(ev.data.tab)) ? ev.data.tab : 'events';
+          const targetTab = (ev.data.tab && typeof VALID_TABS !== 'undefined' && VALID_TABS.includes(ev.data.tab)) ? ev.data.tab : 'panchangam';
           switchTab(targetTab, false, false);
         }
       });
@@ -11699,7 +11699,7 @@ setAppLanguage(currentLang);
       navigator.serviceWorker.addEventListener('message', (event) => {
         const msg = event.data;
         if (msg && (msg.type === 'PT_OPEN_TAB' || msg.type === 'OPEN_TAB') && typeof window.switchTab === 'function') {
-          const targetTab = (msg.tab && typeof VALID_TABS !== 'undefined' && VALID_TABS.includes(msg.tab)) ? msg.tab : 'events';
+          const targetTab = (msg.tab && typeof VALID_TABS !== 'undefined' && VALID_TABS.includes(msg.tab)) ? msg.tab : 'panchangam';
           window.switchTab(targetTab, false, false);
         }
       });
