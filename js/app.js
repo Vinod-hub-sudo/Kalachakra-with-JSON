@@ -10206,13 +10206,40 @@ setAppLanguage(currentLang);
       return { daysText, ageText, turningText, diffDays };
     }
 
+    function computeSiderealMoonRashiIdx(ev) {
+      try {
+        if (!ev || !ev.date) return null;
+        const rawTime = String(ev.time || '12:00').trim();
+        const normTime = /^\d{1,2}:\d{2}$/.test(rawTime)
+          ? rawTime.padStart(5, '0') + ':00'
+          : '12:00:00';
+        const dt = new Date(`${ev.date}T${normTime}+05:30`);
+        if (Number.isNaN(dt.getTime())) return null;
+        const jd = dt.getTime() / 86400000 + 2440587.5;
+        const d = jd - 2451545.0;
+        // Mean tropical Moon longitude (deg)
+        const moonMean = ((218.3164477 + 13.176396468 * d) % 360 + 360) % 360;
+        // Chitrapaksha/Lahiri ayanamsha (with optional Surya Siddhanta offset)
+        let ayanamsha = 23.857083 + (d / 365.25) * (50.288 / 3600.0);
+        const mode = (typeof getAyanamshaMode === 'function' ? getAyanamshaMode() : 'lahiri');
+        if (mode === 'surya') ayanamsha -= 1.25;
+        const siderealMoon = ((moonMean - ayanamsha) % 360 + 360) % 360;
+        return Math.floor(siderealMoon / 30) % 12;
+      } catch (_) {
+        return null;
+      }
+    }
+
     function getEventJanmaRashiLabel(ev) {
       const timeStr = ev.time || '08:30';
       const birthP = getPanchangam(new Date(`${ev.date}T${timeStr}:00`), 'Asia/Kolkata');
       const rArr = currentLang === 'te' ? RASHIS_TE : RASHIS_EN;
-      const rashiName = (typeof birthP.rashiIdx === 'number' && rArr[birthP.rashiIdx])
-        ? rArr[birthP.rashiIdx]
-        : (birthP.rashi || '');
+      const moonIdx = computeSiderealMoonRashiIdx(ev);
+      const rashiName = (typeof moonIdx === 'number' && rArr[moonIdx])
+        ? rArr[moonIdx]
+        : ((typeof birthP.rashiIdx === 'number' && rArr[birthP.rashiIdx])
+          ? rArr[birthP.rashiIdx]
+          : (birthP.rashi || ''));
       const isBirthday = ev && ev.category === 'birthday';
       if (isBirthday) {
         const monthLabel = currentLang === 'te'
