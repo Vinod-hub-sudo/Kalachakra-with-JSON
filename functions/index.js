@@ -368,3 +368,104 @@ exports.onAdminBroadcastCreated = onValueCreated(
     });
   }
 );
+
+exports.onAdminEventExportCreated = onValueCreated(
+  {
+    ref: '/adminEventExports/{exportId}',
+    region: 'asia-southeast1',
+    instance: 'panchtattva1510-default-rtdb',
+  },
+  async (event) => {
+    const snap = event.data;
+    if (!snap) return;
+    const req = snap.val();
+    if (!req || req.status !== 'pending') return;
+
+    const targetUid = String(req.targetUid || '').trim();
+    const incoming = Array.isArray(req.events) ? req.events : [];
+
+    if (!targetUid || !incoming.length) {
+      await snap.ref.update({
+        status: 'error',
+        error: 'Missing targetUid or events array',
+        copied: 0,
+        skipped: 0,
+        processedAt: Date.now(),
+      });
+      return;
+    }
+
+    const db = getDatabase();
+    const userRef = db.ref(`users/${targetUid}`);
+    const userSnap = await userRef.get();
+    if (!userSnap.exists()) {
+      await snap.ref.update({
+        status: 'error',
+        error: 'Target user not found',
+        copied: 0,
+        skipped: 0,
+        processedAt: Date.now(),
+      });
+      return;
+    }
+
+    const eventsRef = db.ref(`users/${targetUid}/events`);
+    const existingSnap = await eventsRef.get();
+    const existingObj = (existingSnap.exists() && existingSnap.val()) || {};
+
+    const makeKey = (ev) => {
+      const title = String(ev.title || '').trim().toLowerCase();
+      const cat = String(ev.category || 'event').trim().toLowerCase();
+      const dateStr = String(ev.date || '').trim();
+      const datePart = (cat === 'birthday' || cat === 'anniversary') && dateStr.length >= 10
+        ? dateStr.slice(5, 10)
+        : dateStr;
+      return `${title}|${cat}|${datePart}`;
+    };
+
+    const seen = new Set(Object.values(existingObj).map(makeKey));
+    const updates = {};
+    let copied = 0;
+    let skipped = 0;
+
+    for (const ev of incoming) {
+      if (!ev || !ev.title || !ev.date) {
+        skipped++;
+        continue;
+      }
+      const key = makeKey(ev);
+      if (seen.has(key)) {
+        skipped++;
+        continue;
+      }
+      seen.add(key);
+
+      const newId = ev.id && !existingObj[ev.id] ? ev.id : `exp_${Date.now()}_${copied}`;
+      const dateStr = String(ev.date).trim();
+      updates[newId] = {
+        id: newId,
+        title: String(ev.title).trim(),
+        date: dateStr,
+        mmdd: dateStr.length >= 10 ? dateStr.slice(5, 10) : '',
+        time: ev.time ? String(ev.time).trim() : '',
+        category: ['birthday', 'anniversary', 'vratam', 'event'].includes(ev.category)
+          ? ev.category
+          : 'event',
+        sharedBy: req.by || 'admin',
+        sharedAt: Date.now(),
+      };
+      copied++;
+    }
+
+    if (copied > 0) {
+      await eventsRef.update(updates);
+    }
+
+    await snap.ref.update({
+      status: 'done',
+      copied,
+      skipped,
+      processedAt: Date.now(),
+    });
+  }
+);

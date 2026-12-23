@@ -10757,6 +10757,104 @@ setAppLanguage(currentLang);
       renderAdminDashboard();
     };
 
+    
+    function collectKnownSignedInUsersForAdmin() {
+      const map = new Map();
+      try {
+        const st = typeof loadPtTelemetry === 'function' ? loadPtTelemetry() : null;
+        const users = (st && st.users) || {};
+        Object.entries(users).forEach(([k, u]) => {
+          const uid = (u && u.uid) || k;
+          if (!uid || uid === 'Q1PosQTA3jdunLxgqKGVPVEwZjL2') return;
+          map.set(uid, { uid, email: (u && (u.email || u.name)) || uid });
+        });
+      } catch (_) {}
+      return Array.from(map.values());
+    }
+
+    window.refreshAdminExportControls = () => {
+      if (!isPtAdminUser()) return;
+      const userSel = document.getElementById('adminExportTargetUser');
+      const listEl = document.getElementById('adminExportEventsChecklist');
+      if (!userSel || !listEl) return;
+
+      const users = collectKnownSignedInUsersForAdmin();
+      const prevUid = userSel.value;
+      userSel.innerHTML =
+        '<option value="">Select signed-in user...</option>' +
+        users.map(u => `<option value="${escapeHtml(u.uid)}">${escapeHtml(u.email)} (${escapeHtml(u.uid.slice(0, 8))}…)</option>`).join('');
+      if (prevUid) userSel.value = prevUid;
+
+      const myEvents = typeof getSavedPersonalEvents === 'function' ? getSavedPersonalEvents() : [];
+      if (!myEvents.length) {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-400">No personal events found in your account.</div>';
+        return;
+      }
+
+      listEl.innerHTML = myEvents.map((ev, idx) => `
+        <label class="flex items-center gap-2 p-2 rounded-xl bg-white/5 cursor-pointer">
+          <input type="checkbox" class="admin-export-ev-chk rounded" data-ev-idx="${idx}" />
+          <span class="truncate text-white font-medium">${escapeHtml(ev.title)}</span>
+          <span class="ml-auto font-mono text-[10px] text-amber-300 shrink-0">${escapeHtml(ev.date)}</span>
+        </label>
+      `).join('');
+    };
+
+    window.exportSelectedEventsToUser = async () => {
+      if (!isPtAdminUser() || !ptFirebaseDb) return;
+      const userSel = document.getElementById('adminExportTargetUser');
+      const statusEl = document.getElementById('adminExportStatus');
+      const targetUid = (userSel && userSel.value ? userSel.value : '').trim();
+      if (!targetUid) {
+        alert('Please select a target signed-in user.');
+        return;
+      }
+
+      const myEvents = typeof getSavedPersonalEvents === 'function' ? getSavedPersonalEvents() : [];
+      const checkedIndices = Array.from(document.querySelectorAll('.admin-export-ev-chk:checked'))
+        .map(el => parseInt(el.dataset.evIdx, 10))
+        .filter(i => Number.isInteger(i) && myEvents[i]);
+
+      if (!checkedIndices.length) {
+        alert('Select at least one event to export.');
+        return;
+      }
+
+      const selectedEvents = checkedIndices.map(i => ({
+        id: myEvents[i].id,
+        title: myEvents[i].title,
+        date: myEvents[i].date,
+        time: myEvents[i].time || '',
+        category: myEvents[i].category || 'event',
+      }));
+
+      const exportId = 'exp_' + Date.now();
+      const exportRef = ptFirebaseDb.ref(`adminEventExports/${exportId}`);
+
+      if (statusEl) statusEl.textContent = `Queueing ${selectedEvents.length} event(s)...`;
+
+      await exportRef.set({
+        id: exportId,
+        status: 'pending',
+        targetUid,
+        by: (window.PT_AUTH_USER && window.PT_AUTH_USER.email) || 'admin',
+        createdAt: Date.now(),
+        events: selectedEvents,
+      });
+
+      const onUpdate = (snap) => {
+        const val = snap.val();
+        if (!val || (val.status !== 'done' && val.status !== 'error')) return;
+        if (statusEl) {
+          statusEl.textContent = val.status === 'done'
+            ? `Done: copied ${val.copied ?? 0}, skipped ${val.skipped ?? 0}.`
+            : `Error: ${val.error || 'Export failed'}`;
+        }
+        exportRef.off('value', onUpdate);
+      };
+      exportRef.on('value', onUpdate);
+    };
+
     window.renderAdminDashboard = () => {
       if (!isPtAdminUser()) {
         switchTab('clock');
@@ -10766,6 +10864,7 @@ setAppLanguage(currentLang);
       const today = getPtTodayKey();
       const dayObj = st.daily[today] || { totalCalls: 0, hourly: {}, apis: {} };
 
+      if (typeof refreshAdminExportControls === 'function') refreshAdminExportControls();
       const dateTag = document.getElementById('adminTodayDateTag');
       if (dateTag) dateTag.textContent = today;
 
