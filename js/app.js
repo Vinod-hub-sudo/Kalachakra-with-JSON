@@ -10772,6 +10772,15 @@ setAppLanguage(currentLang);
       return Array.from(map.values());
     }
 
+        function getAdminExportDateSortKey(ev) {
+      const raw = String((ev && (ev.mmdd || ev.date)) || '').trim();
+      const mmddMatch = raw.match(/(\d{2}-\d{2})$/);
+      if (mmddMatch) return `0-${mmddMatch[1]}`;
+      const isoMatch = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (isoMatch) return `1-${isoMatch[1]}`;
+      return '9-9999-99-99';
+    }
+
     window.refreshAdminExportControls = () => {
       if (!isPtAdminUser()) return;
       const userSel = document.getElementById('adminExportTargetUser');
@@ -10785,7 +10794,15 @@ setAppLanguage(currentLang);
         users.map(u => `<option value="${escapeHtml(u.uid)}">${escapeHtml(u.email)} (${escapeHtml(u.uid.slice(0, 8))}…)</option>`).join('');
       if (prevUid) userSel.value = prevUid;
 
-      const myEvents = typeof getSavedPersonalEvents === 'function' ? getSavedPersonalEvents() : [];
+      const myEvents = (typeof getSavedPersonalEvents === 'function' ? getSavedPersonalEvents() : [])
+        .slice()
+        .sort((a, b) => {
+          const ka = getAdminExportDateSortKey(a);
+          const kb = getAdminExportDateSortKey(b);
+          if (ka !== kb) return ka.localeCompare(kb);
+          return String((a && a.title) || '').localeCompare(String((b && b.title) || ''));
+        });
+      window._adminExportEventsCache = myEvents;
       if (!myEvents.length) {
         listEl.innerHTML = '<div class="text-[11px] text-slate-400">No personal events found in your account.</div>';
         return;
@@ -10810,7 +10827,9 @@ setAppLanguage(currentLang);
         return;
       }
 
-      const myEvents = typeof getSavedPersonalEvents === 'function' ? getSavedPersonalEvents() : [];
+      const myEvents = Array.isArray(window._adminExportEventsCache) && window._adminExportEventsCache.length
+        ? window._adminExportEventsCache
+        : (typeof getSavedPersonalEvents === 'function' ? getSavedPersonalEvents() : []);
       const checkedIndices = Array.from(document.querySelectorAll('.admin-export-ev-chk:checked'))
         .map(el => parseInt(el.dataset.evIdx, 10))
         .filter(i => Number.isInteger(i) && myEvents[i]);
