@@ -10874,6 +10874,110 @@ setAppLanguage(currentLang);
       exportRef.on('value', onUpdate);
     };
 
+        const PT_COST_CFG_KEY = 'panchtattva_admin_cost_cfg_v1';
+    function loadAdminCostConfig() {
+      const defaults = { fx: 92.8, hostingInr: 0, externalApiInr: 0 };
+      try {
+        const raw = localStorage.getItem(PT_COST_CFG_KEY);
+        if (!raw) return defaults;
+        const p = JSON.parse(raw);
+        return {
+          fx: Number.isFinite(Number(p.fx)) && Number(p.fx) > 0 ? Number(p.fx) : 92.8,
+          hostingInr: Number.isFinite(Number(p.hostingInr)) && Number(p.hostingInr) >= 0 ? Number(p.hostingInr) : 0,
+          externalApiInr: Number.isFinite(Number(p.externalApiInr)) && Number(p.externalApiInr) >= 0 ? Number(p.externalApiInr) : 0,
+        };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    window.saveAdminCostConfig = () => {
+      const fx = parseFloat(document.getElementById('adminFxRateInput')?.value || '92.8');
+      const hostingInr = parseFloat(document.getElementById('adminHostingAddonInput')?.value || '0');
+      const externalApiInr = parseFloat(document.getElementById('adminExternalApiAddonInput')?.value || '0');
+      const cfg = {
+        fx: Number.isFinite(fx) && fx > 0 ? fx : 92.8,
+        hostingInr: Number.isFinite(hostingInr) && hostingInr >= 0 ? hostingInr : 0,
+        externalApiInr: Number.isFinite(externalApiInr) && externalApiInr >= 0 ? externalApiInr : 0,
+      };
+      try { localStorage.setItem(PT_COST_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+      if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
+    };
+
+    function renderAdminInrCostCard(dayObj) {
+      const todayEl = document.getElementById('adminCostToday');
+      const monthEl = document.getElementById('adminCostMonth');
+      const headEl = document.getElementById('adminCostHeadroom');
+      const badgeEl = document.getElementById('adminCostStatusBadge');
+      const listEl = document.getElementById('adminCostBreakdown');
+      if (!todayEl || !monthEl || !headEl || !listEl) return;
+
+      const cfg = loadAdminCostConfig();
+      const fxInput = document.getElementById('adminFxRateInput');
+      const hostInput = document.getElementById('adminHostingAddonInput');
+      const extInput = document.getElementById('adminExternalApiAddonInput');
+      if (fxInput && document.activeElement !== fxInput) fxInput.value = cfg.fx.toFixed(2);
+      if (hostInput && document.activeElement !== hostInput) hostInput.value = String(cfg.hostingInr);
+      if (extInput && document.activeElement !== extInput) extInput.value = String(cfg.externalApiInr);
+
+      const apis = (dayObj && dayObj.apis) || {};
+      const rtdbCalls = (apis['Firebase RTDB Write']?.count || 0) + (apis['Firebase RTDB Read']?.count || 0);
+      const gcpCalls = (apis['Google Places / Cloud']?.count || 0) + (apis['Firebase / Google Cloud']?.count || 0);
+      const staticCalls = apis['App Static Data (JSON)']?.count || 0;
+      const extFreeCalls = (apis['OSRM Road Routing API']?.count || 0) + (apis['Weather Telemetry API']?.count || 0) + (apis['Nominatim Reverse Geocode']?.count || 0);
+
+      // Overage estimates (INR) beyond typical free buffers
+      const rtdbOverageTodayInr = Math.max(0, rtdbCalls - 50000) * 0.000002 * cfg.fx;
+      const gcpOverageTodayInr = Math.max(0, gcpCalls - 950) * 0.004 * cfg.fx;
+      const todayOverage = rtdbOverageTodayInr + gcpOverageTodayInr;
+      const monthOverage = todayOverage * 30;
+      const fixedMonthly = cfg.hostingInr + cfg.externalApiInr;
+      const projMonth = monthOverage + fixedMonthly;
+      const projToday = todayOverage + (fixedMonthly / 30);
+
+      const ratios = [
+        Math.min(1, rtdbCalls / 50000),
+        Math.min(1, gcpCalls / 950),
+        Math.min(1, staticCalls / 10000),
+        Math.min(1, extFreeCalls / 10000),
+      ];
+      const maxRatio = Math.max(...ratios);
+      const headroomPct = Math.max(0, Math.round((1 - maxRatio) * 100));
+
+      todayEl.textContent = `₹${projToday.toFixed(2)}`;
+      monthEl.textContent = `₹${projMonth.toFixed(2)}`;
+      headEl.textContent = `${headroomPct}%`;
+
+      if (badgeEl) {
+        if (projMonth === 0) {
+          badgeEl.textContent = 'Within Free Tier';
+          badgeEl.className = 'ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold';
+        } else if (todayOverage === 0) {
+          badgeEl.textContent = 'Add-on / Fixed Only';
+          badgeEl.className = 'ml-2 text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-semibold';
+        } else {
+          badgeEl.textContent = 'Overage Est.';
+          badgeEl.className = 'ml-2 text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-semibold';
+        }
+      }
+
+      const rows = [
+        { name: 'Firebase RTDB & Functions', note: `${rtdbCalls} ops today`, inr: (rtdbOverageTodayInr * 30).toFixed(2) },
+        { name: 'Google Cloud / Auth / Push', note: `${gcpCalls} calls today`, inr: (gcpOverageTodayInr * 30).toFixed(2) },
+        { name: 'GitHub Pages & Static JSON', note: `${staticCalls} loads • Free tier`, inr: cfg.hostingInr.toFixed(2) },
+        { name: 'External APIs (OSRM/Weather/Paid)', note: `${extFreeCalls} free calls`, inr: cfg.externalApiInr.toFixed(2) },
+      ];
+      listEl.innerHTML = rows.map(r => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/5">
+          <div class="min-w-0">
+            <div class="text-white font-medium truncate">${escapeHtml(r.name)}</div>
+            <div class="text-[10px] text-slate-400">${escapeHtml(r.note)}</div>
+          </div>
+          <div class="font-mono text-amber-200 shrink-0">₹${r.inr}/mo</div>
+        </div>
+      `).join('');
+    }
+
     window.renderAdminDashboard = () => {
       if (!isPtAdminUser()) {
         switchTab('clock');
@@ -10911,6 +11015,7 @@ setAppLanguage(currentLang);
         `;
       }
 
+      renderAdminInrCostCard(dayObj);
       const freeTierBox = document.getElementById('adminFreeTierBars');
       if (freeTierBox) {
         const fbWritesToday = (dayObj.apis?.['Firebase RTDB Write']?.count || 0);

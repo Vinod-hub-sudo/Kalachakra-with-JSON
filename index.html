@@ -1166,7 +1166,50 @@
         <!-- Top KPI Summary Cards -->
         <div id="adminKpiGrid" class="grid grid-cols-3 gap-2 text-center"></div>
 
-        <!-- Free-Tier Quota & Remaining Calls Visualization (Firebase, Google Cloud, GitHub) -->
+        <!-- INR Cost & Runway Estimator (User-Friendly Estimates + Editable Overrides) -->
+        <div class="p-3 rounded-2xl bg-slate-950/65 border border-amber-400/35 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">₹ INR COST &amp; RUNWAY</span>
+              <span id="adminCostStatusBadge" class="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold">Within Free Tier</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px]">
+              <label class="text-slate-400">USD→INR</label>
+              <input id="adminFxRateInput" type="number" step="0.01" min="50" max="150" value="92.80" onchange="saveAdminCostConfig()" class="w-16 bg-slate-900 border border-white/15 rounded-lg px-1.5 py-0.5 font-mono text-amber-200 text-right" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-xl bg-white/5">
+              <div class="text-[10px] text-slate-400">Est. Today</div>
+              <div id="adminCostToday" class="text-sm font-mono font-bold text-emerald-300 mt-0.5">₹0.00</div>
+            </div>
+            <div class="p-2 rounded-xl bg-white/5">
+              <div class="text-[10px] text-slate-400">Proj. / Month</div>
+              <div id="adminCostMonth" class="text-sm font-mono font-bold text-amber-300 mt-0.5">₹0.00</div>
+            </div>
+            <div class="p-2 rounded-xl bg-white/5">
+              <div class="text-[10px] text-slate-400">Headroom</div>
+              <div id="adminCostHeadroom" class="text-sm font-mono font-bold text-sky-300 mt-0.5">100%</div>
+            </div>
+          </div>
+
+          <div id="adminCostBreakdown" class="space-y-1.5 text-[11px]"></div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10 text-[10px]">
+            <label class="space-y-0.5">
+              <span class="text-slate-400 block">Domain / Hosting Add-on (₹/mo)</span>
+              <input id="adminHostingAddonInput" type="number" step="10" min="0" value="0" onchange="saveAdminCostConfig()" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2 py-1 font-mono text-white" />
+            </label>
+            <label class="space-y-0.5">
+              <span class="text-slate-400 block">External Paid APIs (₹/mo)</span>
+              <input id="adminExternalApiAddonInput" type="number" step="10" min="0" value="0" onchange="saveAdminCostConfig()" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2 py-1 font-mono text-white" />
+            </label>
+          </div>
+          <div class="text-[10px] text-slate-400">Estimates use client telemetry + free-tier buffers. Verify actual invoices in Cloud Billing.</div>
+        </div>
+
+                <!-- Free-Tier Quota & Remaining Calls Visualization (Firebase, Google Cloud, GitHub) -->
         <div class="p-3 rounded-2xl bg-slate-950/65 border border-emerald-400/30 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">📊 FREE TIER QUOTA &amp; REMAINING CALLS</span>
@@ -1243,22 +1286,6 @@
             <div id="adminPushBroadcastStatus" class="text-[11px] text-emerald-200 font-mono"></div>
           </div>
           <div class="text-[10px] text-slate-400">Delivers a system notification to all signed-in devices when active or resumed.</div>
-        </div>
-
-        <!-- Export Selected Events to Signed-In User -->
-        <div class="p-3 rounded-2xl bg-indigo-950/25 border border-indigo-400/35 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] uppercase tracking-wider text-indigo-300 font-bold">📤 EXPORT SELECTED EVENTS TO USER</span>
-            <button type="button" onclick="refreshAdminExportControls()" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-200">↻ Sync Lists</button>
-          </div>
-          <select id="adminExportTargetUser" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white">
-            <option value="">Select signed-in user...</option>
-          </select>
-          <div id="adminExportEventsChecklist" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs"></div>
-          <button type="button" onclick="exportSelectedEventsToUser()" class="w-full py-2 rounded-xl bg-indigo-500 text-slate-950 font-bold text-xs">
-            Export Selected Events
-          </button>
-          <div id="adminExportStatus" class="text-[11px] text-indigo-200 font-mono"></div>
         </div>
 
         <!-- Global Announcement Banner Publisher -->
