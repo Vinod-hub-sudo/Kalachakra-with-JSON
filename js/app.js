@@ -12141,13 +12141,13 @@ const p = typeof getPanchangam === "function"
     })();
 
 
-/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.46) ===== */
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.47) ===== */
 (() => {
-  const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v3';
+  const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v4';
   const PT_ENV_TTL_MS = 15 * 60 * 1000;
-  const PT_ENV_TIMEOUT_MS = 9000;
+  const PT_ENV_TIMEOUT_MS = 10000;
 
-  let __ptEnvInFlight = null;
+  let __ptEnvReqId = 0;
   let __ptEnvLastKey = '';
   let __ptEnvPollTimer = null;
   let __ptEnvPickCityHooked = false;
@@ -12255,22 +12255,20 @@ const p = typeof getPanchangam === "function"
     return null;
   }
 
-  async function fetchJsonWithRetry(url, timeoutMs = PT_ENV_TIMEOUT_MS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-      try {
-        const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
-        if (r && r.ok) {
-          const j = await r.json();
-          if (j && !j.error) return j;
-        }
-      } catch (_) {}
-      finally {
-        if (timer) clearTimeout(timer);
-      }
+  async function fetchJsonDiag(url, timeoutMs = PT_ENV_TIMEOUT_MS) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+      if (!r.ok) return { data: null, err: `HTTP ${r.status}` };
+      const j = await r.json();
+      if (j && j.error) return { data: null, err: j.reason || 'API error' };
+      return { data: j, err: null };
+    } catch (e) {
+      return { data: null, err: e?.name === 'AbortError' ? 'Timeout' : 'Net err' };
+    } finally {
+      if (timer) clearTimeout(timer);
     }
-    return null;
   }
 
   function loadCacheMap() {
@@ -12294,7 +12292,33 @@ const p = typeof getPanchangam === "function"
     } catch (_) {}
   }
 
-  function renderPtEnvHub(payload, loc) {
+  function clearHubValues(loc) {
+    setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
+    setTxt('ptEnvFeels', '—');
+    setTxt('ptEnvTempMeta', 'Dew —');
+    setTxt('ptEnvElevation', '—');
+    setTxt('ptEnvUv', '—');
+    setTxt('ptEnvUvMeta', 'Max —');
+    setTxt('ptEnvHumidity', '—');
+    setTxt('ptEnvCloudMeta', 'Cloud —');
+    setTxt('ptEnvWind', '— / — km/h');
+    setTxt('ptEnvPressure', '—');
+    setTxt('ptEnvVisibility', '—');
+    setTxt('ptEnvDaylight', '— • —');
+    setTxt('ptEnvAqiNumeric', 'US AQI —');
+    const bar = document.getElementById('ptEnvAqiBar');
+    if (bar) bar.style.width = '4%';
+    const badge = document.getElementById('ptEnvAqiBadge');
+    if (badge) {
+      badge.textContent = 'Loading…';
+      badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-slate-500/20 text-slate-200';
+    }
+    ['ptEnvPm25', 'ptEnvPm10', 'ptEnvDust', 'ptEnvO3', 'ptEnvNo2', 'ptEnvSo2'].forEach(id => setTxt(id, '—'));
+    const strip = document.getElementById('ptEnvForecastStrip');
+    if (strip) strip.innerHTML = '';
+  }
+
+  function renderPtEnvHub(payload, loc, statusSuffix = '') {
     setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
     const forecast = payload.forecast || {};
     const cur = forecast.current || {};
@@ -12380,8 +12404,11 @@ const p = typeof getPanchangam === "function"
           </div>
         `;
       }).join('');
+    } else if (strip && !Array.isArray(daily.time)) {
+      strip.innerHTML = '';
     }
-    setTxt('ptEnvUpdatedAt', `Updated ${new Date(payload.ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`);
+    const baseTime = new Date(payload.ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    setTxt('ptEnvUpdatedAt', statusSuffix ? `${baseTime} • ${statusSuffix}` : `Updated ${baseTime}`);
   }
 
   window.refreshPtOpenMeteoHub = async (force = false) => {
@@ -12399,52 +12426,71 @@ const p = typeof getPanchangam === "function"
       renderPtEnvHub(cached, loc);
       if (!force && !keyChanged && (Date.now() - cached.ts) < PT_ENV_TTL_MS) return;
     } else {
-      setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
+      clearHubValues(loc);
     }
 
-    if (__ptEnvInFlight && !force && !keyChanged) return __ptEnvInFlight;
+    const reqId = ++__ptEnvReqId;
     setRefreshBusy(true);
 
     const lat = loc.lat.toFixed(4);
     const lon = loc.lon.toFixed(4);
-    const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m,weather_code&hourly=relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
+    // Removed `visibility` from current= (not supported on all Open-Meteo models and can cause HTTP 400).
+    // Kept `visibility` in hourly= where it is broadly supported.
+    const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,wind_speed_10m,wind_gusts_10m,weather_code&hourly=relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
     const forecastLiteUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=auto`;
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,dust,ozone,nitrogen_dioxide,sulphur_dioxide,uv_index&timezone=auto`;
     const elevUrl = `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`;
 
-    __ptEnvInFlight = (async () => {
-      try {
-        let [forecast, aqi, elevJson] = await Promise.all([
-          fetchJsonWithRetry(forecastUrl),
-          fetchJsonWithRetry(aqiUrl),
-          fetchJsonWithRetry(elevUrl)
-        ]);
-        if (!forecast || !forecast.current) {
-          forecast = await fetchJsonWithRetry(forecastLiteUrl);
-        }
-        const elevation = Array.isArray(elevJson?.elevation)
-          ? numOrNull(elevJson.elevation[0])
-          : (numOrNull(forecast?.elevation) ?? numOrNull(cached?.elevation));
-        const merged = {
-          key,
-          ts: Date.now(),
-          forecast: forecast || cached?.forecast || null,
-          aqi: aqi || cached?.aqi || null,
-          elevation
-        };
-        if (merged.forecast || merged.aqi || elevation !== null) {
-          saveCacheEntry(key, merged);
-          renderPtEnvHub(merged, loc);
-        } else {
-          setTxt('ptEnvUpdatedAt', 'Timed out • tap Refresh');
-        }
-      } finally {
-        __ptEnvInFlight = null;
-        setRefreshBusy(false);
-      }
-    })();
+    try {
+      const [fRes, aRes, eRes] = await Promise.all([
+        fetchJsonDiag(forecastUrl),
+        fetchJsonDiag(aqiUrl),
+        fetchJsonDiag(elevUrl)
+      ]);
+      if (reqId !== __ptEnvReqId) return; // stale response from an earlier city switch
 
-    return __ptEnvInFlight;
+      let forecast = fRes.data;
+      let fErr = fRes.err;
+      if (!forecast || !forecast.current) {
+        const fLite = await fetchJsonDiag(forecastLiteUrl);
+        if (reqId !== __ptEnvReqId) return;
+        if (fLite.data) {
+          forecast = fLite.data;
+          fErr = null;
+        } else {
+          fErr = fLite.err || fErr;
+        }
+      }
+
+      const elevation = Array.isArray(eRes.data?.elevation)
+        ? numOrNull(eRes.data.elevation[0])
+        : (numOrNull(forecast?.elevation) ?? numOrNull(cached?.elevation));
+
+      const merged = {
+        key,
+        ts: Date.now(),
+        forecast: forecast || cached?.forecast || null,
+        aqi: aRes.data || cached?.aqi || null,
+        elevation
+      };
+
+      const errs = [];
+      if (fErr && !merged.forecast) errs.push(`Forecast: ${fErr}`);
+      if (eRes.err && elevation === null) errs.push(`Elev: ${eRes.err}`);
+      if (aRes.err && !merged.aqi) errs.push(`AQI: ${aRes.err}`);
+
+      if (merged.forecast || merged.aqi || elevation !== null) {
+        // Only cache full successes as fresh; partial responses won't block next retry
+        if (merged.forecast && merged.forecast.current && merged.forecast.daily) {
+          saveCacheEntry(key, merged);
+        }
+        renderPtEnvHub(merged, loc, errs.join(' • '));
+      } else {
+        setTxt('ptEnvUpdatedAt', errs.length ? errs.join(' • ') : 'Timed out • tap Refresh');
+      }
+    } finally {
+      if (reqId === __ptEnvReqId) setRefreshBusy(false);
+    }
   };
 
   function hookPickCityOnce() {
