@@ -12141,11 +12141,11 @@ const p = typeof getPanchangam === "function"
     })();
 
 
-/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.45) ===== */
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.46) ===== */
 (() => {
-  const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v2';
+  const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v3';
   const PT_ENV_TTL_MS = 15 * 60 * 1000;
-  const PT_ENV_TIMEOUT_MS = 8000;
+  const PT_ENV_TIMEOUT_MS = 9000;
 
   let __ptEnvInFlight = null;
   let __ptEnvLastKey = '';
@@ -12227,20 +12227,25 @@ const p = typeof getPanchangam === "function"
     return Number.isFinite(n) ? n : null;
   }
 
-  function pickCurrentFromHourly(forecast, key) {
+  function pickForecastValue(forecast, key) {
     const cur = forecast?.current || {};
     const direct = numOrNull(cur[key]);
     if (direct !== null) return direct;
     const h = forecast?.hourly;
     if (!h || !Array.isArray(h.time) || !Array.isArray(h[key])) return null;
-    const targetTime = String(cur.time || '').slice(0, 13);
-    let idx = targetTime ? h.time.findIndex(t => String(t).slice(0, 13) === targetTime) : -1;
-    if (idx < 0) {
-      const nowIso = new Date().toISOString().slice(0, 13);
-      idx = h.time.findIndex(t => String(t).slice(0, 13) === nowIso);
+    const targetPrefix = String(cur.time || '').slice(0, 13);
+    if (targetPrefix) {
+      const idx = h.time.findIndex(t => String(t).slice(0, 13) === targetPrefix);
+      if (idx >= 0) {
+        const v = numOrNull(h[key][idx]);
+        if (v !== null) return v;
+      }
     }
-    if (idx >= 0) {
-      const v = numOrNull(h[key][idx]);
+    const utcOffsetSec = numOrNull(forecast?.utc_offset_seconds) || 0;
+    const localPrefix = new Date(Date.now() + utcOffsetSec * 1000).toISOString().slice(0, 13);
+    const lIdx = h.time.findIndex(t => String(t).slice(0, 13) === localPrefix);
+    if (lIdx >= 0) {
+      const v = numOrNull(h[key][lIdx]);
       if (v !== null) return v;
     }
     for (let i = 0; i < h[key].length; i++) {
@@ -12250,13 +12255,22 @@ const p = typeof getPanchangam === "function"
     return null;
   }
 
-  function fetchWithTimeout(url, timeoutMs = PT_ENV_TIMEOUT_MS) {
-    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
-      .then(r => (r.ok ? r.json() : null))
-      .catch(() => null)
-      .finally(() => { if (timer) clearTimeout(timer); });
+  async function fetchJsonWithRetry(url, timeoutMs = PT_ENV_TIMEOUT_MS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+      try {
+        const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+        if (r && r.ok) {
+          const j = await r.json();
+          if (j && !j.error) return j;
+        }
+      } catch (_) {}
+      finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+    return null;
   }
 
   function loadCacheMap() {
@@ -12272,7 +12286,7 @@ const p = typeof getPanchangam === "function"
       const entries = loadCacheMap();
       entries[key] = entry;
       const keys = Object.keys(entries);
-      if (keys.length > 20) {
+      if (keys.length > 25) {
         keys.sort((a, b) => (entries[a]?.ts || 0) - (entries[b]?.ts || 0));
         delete entries[keys[0]];
       }
@@ -12287,16 +12301,16 @@ const p = typeof getPanchangam === "function"
     const daily = forecast.daily || {};
     const aq = payload.aqi?.current || {};
 
-    const feels = pickCurrentFromHourly(forecast, 'apparent_temperature');
-    const dew = pickCurrentFromHourly(forecast, 'dew_point_2m');
-    const hum = pickCurrentFromHourly(forecast, 'relative_humidity_2m');
-    const cloud = pickCurrentFromHourly(forecast, 'cloud_cover');
-    const wind = pickCurrentFromHourly(forecast, 'wind_speed_10m');
-    const gusts = pickCurrentFromHourly(forecast, 'wind_gusts_10m');
-    const press = pickCurrentFromHourly(forecast, 'surface_pressure');
-    const vis = pickCurrentFromHourly(forecast, 'visibility');
+    const feels = pickForecastValue(forecast, 'apparent_temperature');
+    const dew = pickForecastValue(forecast, 'dew_point_2m');
+    const hum = pickForecastValue(forecast, 'relative_humidity_2m');
+    const cloud = pickForecastValue(forecast, 'cloud_cover');
+    const wind = pickForecastValue(forecast, 'wind_speed_10m');
+    const gusts = pickForecastValue(forecast, 'wind_gusts_10m');
+    const press = pickForecastValue(forecast, 'surface_pressure');
+    const vis = pickForecastValue(forecast, 'visibility');
 
-    const elevVal = numOrNull(forecast.elevation) ?? numOrNull(payload.elevation);
+    const elevVal = numOrNull(payload.elevation) ?? numOrNull(forecast.elevation);
 
     setTxt('ptEnvFeels', feels !== null ? `${feels.toFixed(1)}°C` : '—');
     setTxt('ptEnvTempMeta', `Dew ${dew !== null ? dew.toFixed(1) + '°C' : '—'}`);
@@ -12394,16 +12408,20 @@ const p = typeof getPanchangam === "function"
     const lat = loc.lat.toFixed(4);
     const lon = loc.lon.toFixed(4);
     const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m,weather_code&hourly=relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
+    const forecastLiteUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=auto`;
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,dust,ozone,nitrogen_dioxide,sulphur_dioxide,uv_index&timezone=auto`;
     const elevUrl = `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`;
 
     __ptEnvInFlight = (async () => {
       try {
-        const [forecast, aqi, elevJson] = await Promise.all([
-          fetchWithTimeout(forecastUrl),
-          fetchWithTimeout(aqiUrl),
-          fetchWithTimeout(elevUrl)
+        let [forecast, aqi, elevJson] = await Promise.all([
+          fetchJsonWithRetry(forecastUrl),
+          fetchJsonWithRetry(aqiUrl),
+          fetchJsonWithRetry(elevUrl)
         ]);
+        if (!forecast || !forecast.current) {
+          forecast = await fetchJsonWithRetry(forecastLiteUrl);
+        }
         const elevation = Array.isArray(elevJson?.elevation)
           ? numOrNull(elevJson.elevation[0])
           : (numOrNull(forecast?.elevation) ?? numOrNull(cached?.elevation));
