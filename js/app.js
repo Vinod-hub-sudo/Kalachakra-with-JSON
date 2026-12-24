@@ -12141,32 +12141,38 @@ const p = typeof getPanchangam === "function"
     })();
 
 
-/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.41) ===== */
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.43) ===== */
 (() => {
   const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v1';
   const PT_ENV_TTL_MS = 15 * 60 * 1000;
+  const PT_ENV_TIMEOUT_MS = 6000;
+
+  let __ptEnvInFlight = null;
+  let __ptEnvLastKey = '';
+  let __ptEnvPollTimer = null;
+  let __ptEnvPickCityHooked = false;
 
   function resolvePtActiveCoords() {
     try {
-      if (typeof window.getActiveLocation === 'function') {
-        const l = window.getActiveLocation();
-        if (l && Number.isFinite(Number(l.lat)) && Number.isFinite(Number(l.lon))) {
-          return { lat: Number(l.lat), lon: Number(l.lon), name: l.name || l.city || 'Active Location' };
+      if (typeof cities !== 'undefined' && Array.isArray(cities) && cities.length) {
+        const idx = (typeof selectedCityIndex === 'number' && cities[selectedCityIndex]) ? selectedCityIndex : 0;
+        const c = cities[idx];
+        if (c && Number.isFinite(Number(c.lat)) && Number.isFinite(Number(c.lon))) {
+          return {
+            lat: Number(c.lat),
+            lon: Number(c.lon),
+            name: c.name || c.city || 'Selected City'
+          };
         }
       }
-      if (window.PT_ACTIVE_CITY && Number.isFinite(Number(window.PT_ACTIVE_CITY.lat))) {
+      if (typeof activeCity !== 'undefined' && activeCity && Number.isFinite(Number(activeCity.lat))) {
         return {
-          lat: Number(window.PT_ACTIVE_CITY.lat),
-          lon: Number(window.PT_ACTIVE_CITY.lon),
-          name: window.PT_ACTIVE_CITY.name || 'Active Location'
+          lat: Number(activeCity.lat),
+          lon: Number(activeCity.lon),
+          name: activeCity.name || 'Active City'
         };
       }
-      const saved = JSON.parse(localStorage.getItem('panchtattva_custom_city') || 'null');
-      if (saved && Number.isFinite(Number(saved.lat)) && Number.isFinite(Number(saved.lon))) {
-        return { lat: Number(saved.lat), lon: Number(saved.lon), name: saved.name || 'Saved City' };
-      }
     } catch (_) {}
-    // Default fallback: Bolarum / Secunderabad, Hyderabad
     return { lat: 17.5169, lon: 78.5150, name: 'Bolarum / Secunderabad' };
   }
 
@@ -12197,11 +12203,52 @@ const p = typeof getPanchangam === "function"
     if (el) el.textContent = val;
   }
 
+  function setRefreshBusy(busy) {
+    const btn = document.querySelector('#ptEnvHubCard button[onclick*="refreshPtOpenMeteoHub"]');
+    if (btn) {
+      btn.disabled = !!busy;
+      btn.textContent = busy ? '⏳ Syncing…' : '↻ Refresh';
+      btn.classList.toggle('opacity-60', !!busy);
+    }
+    if (busy) setTxt('ptEnvUpdatedAt', 'Syncing…');
+  }
+
   function fmtDurSec(sec) {
     if (!Number.isFinite(Number(sec))) return '—';
     const h = Math.floor(sec / 3600);
     const m = Math.round((sec % 3600) / 60);
     return `${h}h ${m}m`;
+  }
+
+  function fetchWithTimeout(url, timeoutMs = PT_ENV_TIMEOUT_MS) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+      .then(r => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .finally(() => { if (timer) clearTimeout(timer); });
+  }
+
+  function loadCacheMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PT_ENV_CACHE_KEY) || '{}');
+      if (raw && raw.entries && typeof raw.entries === 'object') return raw.entries;
+      if (raw && raw.key && raw.ts) return { [raw.key]: raw };
+    } catch (_) {}
+    return {};
+  }
+
+  function saveCacheEntry(key, entry) {
+    try {
+      const entries = loadCacheMap();
+      entries[key] = entry;
+      const keys = Object.keys(entries);
+      if (keys.length > 20) {
+        keys.sort((a, b) => (entries[a]?.ts || 0) - (entries[b]?.ts || 0));
+        delete entries[keys[0]];
+      }
+      localStorage.setItem(PT_ENV_CACHE_KEY, JSON.stringify({ entries }));
+    } catch (_) {}
   }
 
   function renderPtEnvHub(payload, loc) {
@@ -12277,13 +12324,19 @@ const p = typeof getPanchangam === "function"
     if (!card) return;
     const loc = resolvePtActiveCoords();
     const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
-    try {
-      const cached = JSON.parse(localStorage.getItem(PT_ENV_CACHE_KEY) || 'null');
-      if (!force && cached && cached.key === key && (Date.now() - cached.ts) < PT_ENV_TTL_MS) {
-        renderPtEnvHub(cached, loc);
-        return;
-      }
-    } catch (_) {}
+    __ptEnvLastKey = key;
+
+    const cacheMap = loadCacheMap();
+    const cached = cacheMap[key];
+    if (cached && cached.forecast) {
+      renderPtEnvHub(cached, loc);
+      if (!force && (Date.now() - cached.ts) < PT_ENV_TTL_MS) return;
+    } else {
+      setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
+    }
+
+    if (__ptEnvInFlight) return __ptEnvInFlight;
+    setRefreshBusy(true);
 
     const lat = loc.lat.toFixed(4);
     const lon = loc.lon.toFixed(4);
@@ -12291,25 +12344,56 @@ const p = typeof getPanchangam === "function"
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,dust,ozone,nitrogen_dioxide,sulphur_dioxide,uv_index&timezone=auto`;
     const elevUrl = `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`;
 
-    try {
-      const [fRes, aRes, eRes] = await Promise.all([fetch(forecastUrl), fetch(aqiUrl), fetch(elevUrl)]);
-      const forecast = fRes.ok ? await fRes.json() : null;
-      const aqi = aRes.ok ? await aRes.json() : null;
-      const elevJson = eRes.ok ? await eRes.json() : null;
-      const elevation = Array.isArray(elevJson?.elevation) ? elevJson.elevation[0] : null;
-      const payload = { key, ts: Date.now(), forecast, aqi, elevation };
-      try { localStorage.setItem(PT_ENV_CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
-      renderPtEnvHub(payload, loc);
-    } catch (_) {
-      setTxt('ptEnvUpdatedAt', 'Offline / retry later');
-    }
+    __ptEnvInFlight = (async () => {
+      try {
+        const [forecast, aqi, elevJson] = await Promise.all([
+          fetchWithTimeout(forecastUrl),
+          fetchWithTimeout(aqiUrl),
+          fetchWithTimeout(elevUrl)
+        ]);
+        const elevation = Array.isArray(elevJson?.elevation) ? elevJson.elevation[0] : (cached?.elevation ?? null);
+        const merged = {
+          key,
+          ts: Date.now(),
+          forecast: forecast || cached?.forecast || null,
+          aqi: aqi || cached?.aqi || null,
+          elevation
+        };
+        if (merged.forecast || merged.aqi || Number.isFinite(merged.elevation)) {
+          saveCacheEntry(key, merged);
+          renderPtEnvHub(merged, loc);
+        } else {
+          setTxt('ptEnvUpdatedAt', 'Timed out • tap Refresh');
+        }
+      } finally {
+        __ptEnvInFlight = null;
+        setRefreshBusy(false);
+      }
+    })();
+
+    return __ptEnvInFlight;
   };
 
-  // Auto-refresh on city/location change, tab visibility return, and every 15 minutes
-  let __ptEnvLastKey = '';
-  let __ptEnvPollTimer = null;
+  function hookPickCityOnce() {
+    if (__ptEnvPickCityHooked || typeof window.pickCity !== 'function') return;
+    const origPickCity = window.pickCity;
+    window.pickCity = function (...args) {
+      const res = origPickCity.apply(this, args);
+      setTimeout(() => {
+        const loc = resolvePtActiveCoords();
+        const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+        if (key !== __ptEnvLastKey) {
+          __ptEnvLastKey = key;
+          window.refreshPtOpenMeteoHub(false);
+        }
+      }, 60);
+      return res;
+    };
+    __ptEnvPickCityHooked = true;
+  }
 
   function checkAndAutoRefreshEnv() {
+    hookPickCityOnce();
     const loc = resolvePtActiveCoords();
     const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
     if (key !== __ptEnvLastKey) {
@@ -12319,32 +12403,29 @@ const p = typeof getPanchangam === "function"
   }
 
   function startEnvAutoRefresh() {
+    hookPickCityOnce();
     const loc = resolvePtActiveCoords();
     __ptEnvLastKey = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
     window.refreshPtOpenMeteoHub(false);
 
-    // Watch for location changes (e.g., switching city or GPS update) every 2s
     if (!__ptEnvPollTimer) {
-      __ptEnvPollTimer = setInterval(checkAndAutoRefreshEnv, 2000);
+      __ptEnvPollTimer = setInterval(checkAndAutoRefreshEnv, 1500);
     }
-    // Periodic 15-minute background refresh when tab is visible
     setInterval(() => {
       if (!document.hidden) window.refreshPtOpenMeteoHub(false);
     }, PT_ENV_TTL_MS);
 
-    // Refresh stale data when returning to the app
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) window.refreshPtOpenMeteoHub(false);
     });
-    // Immediate reaction if localStorage custom city changes in another tab/view
     window.addEventListener('storage', (e) => {
       if (e.key === 'panchtattva_custom_city') checkAndAutoRefreshEnv();
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(startEnvAutoRefresh, 900));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(startEnvAutoRefresh, 600));
   } else {
-    setTimeout(startEnvAutoRefresh, 900);
+    setTimeout(startEnvAutoRefresh, 600);
   }
 })();
