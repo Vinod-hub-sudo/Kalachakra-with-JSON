@@ -666,6 +666,97 @@
         </div>
         <div id="worldOverlapStrip" class="space-y-1.5"></div>
       </div>
+
+      <!-- RICH OPEN-METEO ENVIRONMENT, ELEVATION, AIR QUALITY & 7-DAY OUTLOOK HUB -->
+      <div id="ptEnvHubCard" class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🌤️ ENVIRONMENT • ALTITUDE • AQI</span>
+              <span id="ptEnvAqiBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold">Loading…</span>
+            </div>
+            <div id="ptEnvLocLabel" class="text-xs text-slate-300 truncate mt-0.5">Active location</div>
+          </div>
+          <button type="button" onclick="window.refreshPtOpenMeteoHub(true)" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[10px] font-semibold text-amber-200 shrink-0">↻ Refresh</button>
+        </div>
+
+        <!-- 4 Hero Tiles: Temp/Feels • Altitude • UV • Humidity/Dew -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="p-2.5 rounded-xl bg-gradient-to-br from-amber-500/15 to-orange-500/5 border border-amber-400/20">
+            <div class="text-[10px] text-amber-200/80 uppercase tracking-wide">Feels Like</div>
+            <div id="ptEnvFeels" class="text-base font-mono font-bold text-white mt-0.5">—</div>
+            <div id="ptEnvTempMeta" class="text-[10px] text-slate-400">Dew —</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-gradient-to-br from-sky-500/15 to-indigo-500/5 border border-sky-400/20">
+            <div class="text-[10px] text-sky-200/80 uppercase tracking-wide">⛰️ Elevation</div>
+            <div id="ptEnvElevation" class="text-base font-mono font-bold text-sky-200 mt-0.5">—</div>
+            <div class="text-[10px] text-slate-400">Copernicus DEM</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-gradient-to-br from-purple-500/15 to-fuchsia-500/5 border border-purple-400/20">
+            <div class="text-[10px] text-purple-200/80 uppercase tracking-wide">☀️ UV Index</div>
+            <div id="ptEnvUv" class="text-base font-mono font-bold text-purple-200 mt-0.5">—</div>
+            <div id="ptEnvUvMeta" class="text-[10px] text-slate-400">Solar peak —</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-gradient-to-br from-emerald-500/15 to-teal-500/5 border border-emerald-400/20">
+            <div class="text-[10px] text-emerald-200/80 uppercase tracking-wide">💧 Humidity</div>
+            <div id="ptEnvHumidity" class="text-base font-mono font-bold text-emerald-200 mt-0.5">—</div>
+            <div id="ptEnvCloudMeta" class="text-[10px] text-slate-400">Cloud —</div>
+          </div>
+        </div>
+
+        <!-- Secondary Strip: Wind/Gusts • Pressure • Visibility • Daylight -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+          <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-slate-400">Wind &amp; Gusts</div>
+            <div id="ptEnvWind" class="font-mono text-white font-semibold mt-0.5">—</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-slate-400">Pressure</div>
+            <div id="ptEnvPressure" class="font-mono text-white font-semibold mt-0.5">—</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-slate-400">Visibility</div>
+            <div id="ptEnvVisibility" class="font-mono text-white font-semibold mt-0.5">—</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-slate-400">Daylight / Sun</div>
+            <div id="ptEnvDaylight" class="font-mono text-amber-200 font-semibold mt-0.5">—</div>
+          </div>
+        </div>
+
+        <!-- Air Quality Bar -->
+        <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="uppercase tracking-wider text-emerald-300 font-bold">🍃 AIR QUALITY &amp; DUST</span>
+            <span id="ptEnvAqiNumeric" class="font-mono text-slate-300">US AQI —</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div id="ptEnvAqiBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center text-[10px]">
+            <div class="p-1.5 rounded-lg bg-white/5"><div class="text-slate-400">PM2.5</div><div id="ptEnvPm25" class="font-mono text-white font-semibold">—</div></div>
+            <div class="p-1.5 rounded-lg bg-white/5"><div class="text-slate-400">PM10</div><div id="ptEnvPm10" class="font-mono text-white font-semibold">—</div></div>
+            <div class="p-1.5 rounded-lg bg-white/5"><div class="text-slate-400">Dust</div><div id="ptEnvDust" class="font-mono text-white font-semibold">—</div></div>
+            <div class="p-1.5 rounded-lg bg-white/5"><div class="text-slate-400">O₃</div><div id="ptEnvO3" class="font-mono text-white font-semibold">—</div></div>
+            <div class="p-1.5 rounded-lg bg-white/5"><div class="text-slate-400">NO₂</div><div id="ptEnvNo2" class="font-mono text-white font-semibold">—</div></div>
+            <div class="p-1.5 rounded-lg bg-white/5"><div class="text-slate-400">SO₂</div><div id="ptEnvSo2" class="font-mono text-white font-semibold">—</div></div>
+          </div>
+        </div>
+
+        <!-- 7-Day Forecast Strip -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="uppercase tracking-wider text-sky-300 font-bold">📅 7-DAY FORECAST &amp; RAIN</span>
+            <span id="ptEnvUpdatedAt" class="font-mono text-slate-400">Cached 15m</span>
+          </div>
+          <div id="ptEnvForecastStrip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div class="text-[10px] text-slate-400 flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+          <span>Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="text-sky-300 hover:underline">Open-Meteo</a> &amp; Copernicus DEM</span>
+          <span class="font-mono text-[9px] text-slate-500">Free non-commercial tier</span>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: TRADITIONAL VAKYA / SURYA SIDDHANTA PANCHANGAM -->
