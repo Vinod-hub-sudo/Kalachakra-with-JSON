@@ -12141,10 +12141,13 @@ const p = typeof getPanchangam === "function"
     })();
 
 
-/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.47) ===== */
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.48) ===== */
 (() => {
   const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v4';
-  const PT_ENV_TTL_MS = 15 * 60 * 1000;
+  const PT_ENV_ELEV_KEY = 'panchtattva_openmeteo_elev_cache_v1';
+  const PT_ENV_COOLDOWN_KEY = 'panchtattva_openmeteo_429_until';
+  const PT_ENV_TTL_MS = 30 * 60 * 1000; // 30m cache to respect free-tier limits
+  const PT_ENV_COOLDOWN_MS = 3 * 60 * 1000; // 3m pause on HTTP 429
   const PT_ENV_TIMEOUT_MS = 10000;
 
   let __ptEnvReqId = 0;
@@ -12260,12 +12263,12 @@ const p = typeof getPanchangam === "function"
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
     try {
       const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
-      if (!r.ok) return { data: null, err: `HTTP ${r.status}` };
+      if (!r.ok) return { data: null, status: r.status, err: `HTTP ${r.status}` };
       const j = await r.json();
-      if (j && j.error) return { data: null, err: j.reason || 'API error' };
-      return { data: j, err: null };
+      if (j && j.error) return { data: null, status: r.status, err: j.reason || 'API error' };
+      return { data: j, status: r.status, err: null };
     } catch (e) {
-      return { data: null, err: e?.name === 'AbortError' ? 'Timeout' : 'Net err' };
+      return { data: null, status: 0, err: e?.name === 'AbortError' ? 'Timeout' : 'Net err' };
     } finally {
       if (timer) clearTimeout(timer);
     }
@@ -12292,11 +12295,51 @@ const p = typeof getPanchangam === "function"
     } catch (_) {}
   }
 
+  function getCachedElevation(key) {
+    try {
+      const map = JSON.parse(localStorage.getItem(PT_ENV_ELEV_KEY) || '{}');
+      return numOrNull(map[key]);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveCachedElevation(key, elev) {
+    const n = numOrNull(elev);
+    if (n === null) return;
+    try {
+      const map = JSON.parse(localStorage.getItem(PT_ENV_ELEV_KEY) || '{}');
+      map[key] = Math.round(n);
+      localStorage.setItem(PT_ENV_ELEV_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function getCooldownRemainingSec() {
+    try {
+      const until = Number(localStorage.getItem(PT_ENV_COOLDOWN_KEY) || '0');
+      const rem = Math.ceil((until - Date.now()) / 1000);
+      return rem > 0 ? rem : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function setCooldown() {
+    try {
+      localStorage.setItem(PT_ENV_COOLDOWN_KEY, String(Date.now() + PT_ENV_COOLDOWN_MS));
+    } catch (_) {}
+  }
+
+  function clearCooldown() {
+    try { localStorage.removeItem(PT_ENV_COOLDOWN_KEY); } catch (_) {}
+  }
+
   function clearHubValues(loc) {
     setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
     setTxt('ptEnvFeels', '—');
     setTxt('ptEnvTempMeta', 'Dew —');
-    setTxt('ptEnvElevation', '—');
+    const savedElev = getCachedElevation(`${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`);
+    setTxt('ptEnvElevation', savedElev !== null ? `${Math.round(savedElev)} m` : '—');
     setTxt('ptEnvUv', '—');
     setTxt('ptEnvUvMeta', 'Max —');
     setTxt('ptEnvHumidity', '—');
@@ -12334,7 +12377,7 @@ const p = typeof getPanchangam === "function"
     const press = pickForecastValue(forecast, 'surface_pressure');
     const vis = pickForecastValue(forecast, 'visibility');
 
-    const elevVal = numOrNull(payload.elevation) ?? numOrNull(forecast.elevation);
+    const elevVal = numOrNull(payload.elevation) ?? numOrNull(forecast.elevation) ?? getCachedElevation(payload.key);
 
     setTxt('ptEnvFeels', feels !== null ? `${feels.toFixed(1)}°C` : '—');
     setTxt('ptEnvTempMeta', `Dew ${dew !== null ? dew.toFixed(1) + '°C' : '—'}`);
@@ -12429,42 +12472,56 @@ const p = typeof getPanchangam === "function"
       clearHubValues(loc);
     }
 
+    // Respect HTTP 429 cooldown so we don't keep burning the IP quota
+    const cooldownSec = getCooldownRemainingSec();
+    if (!force && cooldownSec > 0) {
+      const msg = `Rate-limited • retry in ${cooldownSec}s`;
+      if (hasCompleteForecast) renderPtEnvHub(cached, loc, msg);
+      else setTxt('ptEnvUpdatedAt', msg);
+      return;
+    }
+
     const reqId = ++__ptEnvReqId;
     setRefreshBusy(true);
 
     const lat = loc.lat.toFixed(4);
     const lon = loc.lon.toFixed(4);
-    // Removed `visibility` from current= (not supported on all Open-Meteo models and can cause HTTP 400).
-    // Kept `visibility` in hourly= where it is broadly supported.
+    // Single /v1/forecast call returns `elevation` too — eliminates the duplicate /v1/elevation hit!
     const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,wind_speed_10m,wind_gusts_10m,weather_code&hourly=relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
     const forecastLiteUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=auto`;
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,dust,ozone,nitrogen_dioxide,sulphur_dioxide,uv_index&timezone=auto`;
-    const elevUrl = `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`;
 
     try {
-      const [fRes, aRes, eRes] = await Promise.all([
+      const [fRes, aRes] = await Promise.all([
         fetchJsonDiag(forecastUrl),
-        fetchJsonDiag(aqiUrl),
-        fetchJsonDiag(elevUrl)
+        fetchJsonDiag(aqiUrl)
       ]);
-      if (reqId !== __ptEnvReqId) return; // stale response from an earlier city switch
+      if (reqId !== __ptEnvReqId) return;
 
       let forecast = fRes.data;
       let fErr = fRes.err;
-      if (!forecast || !forecast.current) {
-        const fLite = await fetchJsonDiag(forecastLiteUrl);
-        if (reqId !== __ptEnvReqId) return;
-        if (fLite.data) {
-          forecast = fLite.data;
-          fErr = null;
-        } else {
-          fErr = fLite.err || fErr;
+
+      if (fRes.status === 429) {
+        // NEVER retry against the same host on HTTP 429 — back off immediately
+        setCooldown();
+      } else {
+        if (fRes.data) clearCooldown();
+        if (!forecast || !forecast.current) {
+          const fLite = await fetchJsonDiag(forecastLiteUrl);
+          if (reqId !== __ptEnvReqId) return;
+          if (fLite.status === 429) setCooldown();
+          if (fLite.data) {
+            forecast = fLite.data;
+            fErr = null;
+          } else {
+            fErr = fLite.err || fErr;
+          }
         }
       }
 
-      const elevation = Array.isArray(eRes.data?.elevation)
-        ? numOrNull(eRes.data.elevation[0])
-        : (numOrNull(forecast?.elevation) ?? numOrNull(cached?.elevation));
+      const forecastElev = numOrNull(forecast?.elevation);
+      if (forecastElev !== null) saveCachedElevation(key, forecastElev);
+      const elevation = forecastElev ?? getCachedElevation(key) ?? numOrNull(cached?.elevation);
 
       const merged = {
         key,
@@ -12475,12 +12532,10 @@ const p = typeof getPanchangam === "function"
       };
 
       const errs = [];
-      if (fErr && !merged.forecast) errs.push(`Forecast: ${fErr}`);
-      if (eRes.err && elevation === null) errs.push(`Elev: ${eRes.err}`);
+      if (fErr && !merged.forecast) errs.push(fRes.status === 429 ? 'Forecast: HTTP 429 (paused 3m)' : `Forecast: ${fErr}`);
       if (aRes.err && !merged.aqi) errs.push(`AQI: ${aRes.err}`);
 
       if (merged.forecast || merged.aqi || elevation !== null) {
-        // Only cache full successes as fresh; partial responses won't block next retry
         if (merged.forecast && merged.forecast.current && merged.forecast.daily) {
           saveCacheEntry(key, merged);
         }
