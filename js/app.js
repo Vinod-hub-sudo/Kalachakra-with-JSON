@@ -12139,3 +12139,212 @@ const p = typeof getPanchangam === "function"
         document.addEventListener('touchend', handleFirstTapAutoSubscribe, { capture: true, once: true });
       }
     })();
+
+
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.41) ===== */
+(() => {
+  const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v1';
+  const PT_ENV_TTL_MS = 15 * 60 * 1000;
+
+  function resolvePtActiveCoords() {
+    try {
+      if (typeof window.getActiveLocation === 'function') {
+        const l = window.getActiveLocation();
+        if (l && Number.isFinite(Number(l.lat)) && Number.isFinite(Number(l.lon))) {
+          return { lat: Number(l.lat), lon: Number(l.lon), name: l.name || l.city || 'Active Location' };
+        }
+      }
+      if (window.PT_ACTIVE_CITY && Number.isFinite(Number(window.PT_ACTIVE_CITY.lat))) {
+        return {
+          lat: Number(window.PT_ACTIVE_CITY.lat),
+          lon: Number(window.PT_ACTIVE_CITY.lon),
+          name: window.PT_ACTIVE_CITY.name || 'Active Location'
+        };
+      }
+      const saved = JSON.parse(localStorage.getItem('panchtattva_custom_city') || 'null');
+      if (saved && Number.isFinite(Number(saved.lat)) && Number.isFinite(Number(saved.lon))) {
+        return { lat: Number(saved.lat), lon: Number(saved.lon), name: saved.name || 'Saved City' };
+      }
+    } catch (_) {}
+    // Default fallback: Bolarum / Secunderabad, Hyderabad
+    return { lat: 17.5169, lon: 78.5150, name: 'Bolarum / Secunderabad' };
+  }
+
+  function wmoEmoji(code) {
+    if (code === 0) return '☀️';
+    if (code === 1 || code === 2) return '🌤️';
+    if (code === 3) return '☁️';
+    if (code === 45 || code === 48) return '🌫️';
+    if (code >= 51 && code <= 67) return '🌧️';
+    if (code >= 71 && code <= 77) return '❄️';
+    if (code >= 80 && code <= 82) return '🌦️';
+    if (code >= 95) return '⛈️';
+    return '🌡️';
+  }
+
+  function aqiMeta(aqi) {
+    const n = Number(aqi);
+    if (!Number.isFinite(n)) return { label: 'N/A', cls: 'bg-slate-500/20 text-slate-200', pct: 0 };
+    if (n <= 50) return { label: 'Good', cls: 'bg-emerald-500/20 text-emerald-200', pct: Math.min(100, (n / 300) * 100) };
+    if (n <= 100) return { label: 'Moderate', cls: 'bg-amber-500/20 text-amber-200', pct: Math.min(100, (n / 300) * 100) };
+    if (n <= 150) return { label: 'Sensitive', cls: 'bg-orange-500/20 text-orange-200', pct: Math.min(100, (n / 300) * 100) };
+    if (n <= 200) return { label: 'Unhealthy', cls: 'bg-rose-500/20 text-rose-200', pct: Math.min(100, (n / 300) * 100) };
+    return { label: 'Very Poor', cls: 'bg-fuchsia-500/25 text-fuchsia-200', pct: 100 };
+  }
+
+  function setTxt(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  function fmtDurSec(sec) {
+    if (!Number.isFinite(Number(sec))) return '—';
+    const h = Math.floor(sec / 3600);
+    const m = Math.round((sec % 3600) / 60);
+    return `${h}h ${m}m`;
+  }
+
+  function renderPtEnvHub(payload, loc) {
+    setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
+    const cur = payload.forecast?.current || {};
+    const daily = payload.forecast?.daily || {};
+    const aq = payload.aqi?.current || {};
+
+    setTxt('ptEnvFeels', Number.isFinite(cur.apparent_temperature) ? `${cur.apparent_temperature.toFixed(1)}°C` : '—');
+    setTxt('ptEnvTempMeta', `Dew ${Number.isFinite(cur.dew_point_2m) ? cur.dew_point_2m.toFixed(1) + '°C' : '—'}`);
+    setTxt('ptEnvElevation', Number.isFinite(payload.elevation) ? `${Math.round(payload.elevation)} m` : '—');
+
+    const uvNow = Array.isArray(daily.uv_index_max) ? daily.uv_index_max[0] : null;
+    const uvCur = Number.isFinite(aq.uv_index) ? aq.uv_index : uvNow;
+    setTxt('ptEnvUv', Number.isFinite(uvCur) ? uvCur.toFixed(1) : '—');
+    setTxt('ptEnvUvMeta', `Max ${Number.isFinite(uvNow) ? uvNow.toFixed(1) : '—'}`);
+
+    setTxt('ptEnvHumidity', Number.isFinite(cur.relative_humidity_2m) ? `${Math.round(cur.relative_humidity_2m)}%` : '—');
+    setTxt('ptEnvCloudMeta', `Cloud ${Number.isFinite(cur.cloud_cover) ? Math.round(cur.cloud_cover) + '%' : '—'}`);
+
+    const ws = Number.isFinite(cur.wind_speed_10m) ? `${Math.round(cur.wind_speed_10m)}` : '—';
+    const wg = Number.isFinite(cur.wind_gusts_10m) ? `${Math.round(cur.wind_gusts_10m)}` : '—';
+    setTxt('ptEnvWind', `${ws} / ${wg} km/h`);
+    setTxt('ptEnvPressure', Number.isFinite(cur.surface_pressure) ? `${Math.round(cur.surface_pressure)} hPa` : '—');
+    setTxt('ptEnvVisibility', Number.isFinite(cur.visibility) ? `${(cur.visibility / 1000).toFixed(1)} km` : '—');
+
+    const daySec = Array.isArray(daily.daylight_duration) ? daily.daylight_duration[0] : null;
+    const sunSec = Array.isArray(daily.sunshine_duration) ? daily.sunshine_duration[0] : null;
+    setTxt('ptEnvDaylight', `${fmtDurSec(daySec)} • ${fmtDurSec(sunSec)}`);
+
+    const aqiVal = aq.us_aqi;
+    const am = aqiMeta(aqiVal);
+    const badge = document.getElementById('ptEnvAqiBadge');
+    if (badge) {
+      badge.textContent = Number.isFinite(aqiVal) ? `AQI ${Math.round(aqiVal)} • ${am.label}` : 'AQI —';
+      badge.className = `text-[10px] px-2 py-0.5 rounded-full font-semibold ${am.cls}`;
+    }
+    setTxt('ptEnvAqiNumeric', Number.isFinite(aqiVal) ? `US AQI ${Math.round(aqiVal)}` : 'US AQI —');
+    const bar = document.getElementById('ptEnvAqiBar');
+    if (bar) bar.style.width = `${Math.max(4, Math.round(am.pct))}%`;
+
+    setTxt('ptEnvPm25', Number.isFinite(aq.pm2_5) ? aq.pm2_5.toFixed(1) : '—');
+    setTxt('ptEnvPm10', Number.isFinite(aq.pm10) ? aq.pm10.toFixed(1) : '—');
+    setTxt('ptEnvDust', Number.isFinite(aq.dust) ? aq.dust.toFixed(0) : '—');
+    setTxt('ptEnvO3', Number.isFinite(aq.ozone) ? aq.ozone.toFixed(0) : '—');
+    setTxt('ptEnvNo2', Number.isFinite(aq.nitrogen_dioxide) ? aq.nitrogen_dioxide.toFixed(1) : '—');
+    setTxt('ptEnvSo2', Number.isFinite(aq.sulphur_dioxide) ? aq.sulphur_dioxide.toFixed(1) : '—');
+
+    const strip = document.getElementById('ptEnvForecastStrip');
+    if (strip && Array.isArray(daily.time)) {
+      strip.innerHTML = daily.time.map((iso, i) => {
+        const dt = new Date(iso + 'T12:00:00');
+        const day = i === 0 ? 'Today' : dt.toLocaleDateString('en-IN', { weekday: 'short' });
+        const em = wmoEmoji(daily.weather_code?.[i]);
+        const hi = Number.isFinite(daily.temperature_2m_max?.[i]) ? Math.round(daily.temperature_2m_max[i]) : '—';
+        const lo = Number.isFinite(daily.temperature_2m_min?.[i]) ? Math.round(daily.temperature_2m_min[i]) : '—';
+        const rp = Number.isFinite(daily.precipitation_probability_max?.[i]) ? Math.round(daily.precipitation_probability_max[i]) : 0;
+        return `
+          <div class="shrink-0 w-20 p-2 rounded-xl bg-white/5 border border-white/10 text-center space-y-0.5">
+            <div class="text-[10px] text-slate-300 font-semibold">${day}</div>
+            <div class="text-lg leading-tight">${em}</div>
+            <div class="text-[11px] font-mono text-white font-bold">${hi}° <span class="text-slate-400 font-normal">${lo}°</span></div>
+            <div class="text-[9px] font-mono ${rp >= 40 ? 'text-sky-300' : 'text-slate-400'}">💧 ${rp}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+    setTxt('ptEnvUpdatedAt', `Updated ${new Date(payload.ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`);
+  }
+
+  window.refreshPtOpenMeteoHub = async (force = false) => {
+    const card = document.getElementById('ptEnvHubCard');
+    if (!card) return;
+    const loc = resolvePtActiveCoords();
+    const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+    try {
+      const cached = JSON.parse(localStorage.getItem(PT_ENV_CACHE_KEY) || 'null');
+      if (!force && cached && cached.key === key && (Date.now() - cached.ts) < PT_ENV_TTL_MS) {
+        renderPtEnvHub(cached, loc);
+        return;
+      }
+    } catch (_) {}
+
+    const lat = loc.lat.toFixed(4);
+    const lon = loc.lon.toFixed(4);
+    const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
+    const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,dust,ozone,nitrogen_dioxide,sulphur_dioxide,uv_index&timezone=auto`;
+    const elevUrl = `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`;
+
+    try {
+      const [fRes, aRes, eRes] = await Promise.all([fetch(forecastUrl), fetch(aqiUrl), fetch(elevUrl)]);
+      const forecast = fRes.ok ? await fRes.json() : null;
+      const aqi = aRes.ok ? await aRes.json() : null;
+      const elevJson = eRes.ok ? await eRes.json() : null;
+      const elevation = Array.isArray(elevJson?.elevation) ? elevJson.elevation[0] : null;
+      const payload = { key, ts: Date.now(), forecast, aqi, elevation };
+      try { localStorage.setItem(PT_ENV_CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
+      renderPtEnvHub(payload, loc);
+    } catch (_) {
+      setTxt('ptEnvUpdatedAt', 'Offline / retry later');
+    }
+  };
+
+  // Auto-refresh on city/location change, tab visibility return, and every 15 minutes
+  let __ptEnvLastKey = '';
+  let __ptEnvPollTimer = null;
+
+  function checkAndAutoRefreshEnv() {
+    const loc = resolvePtActiveCoords();
+    const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+    if (key !== __ptEnvLastKey) {
+      __ptEnvLastKey = key;
+      window.refreshPtOpenMeteoHub(false);
+    }
+  }
+
+  function startEnvAutoRefresh() {
+    const loc = resolvePtActiveCoords();
+    __ptEnvLastKey = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+    window.refreshPtOpenMeteoHub(false);
+
+    // Watch for location changes (e.g., switching city or GPS update) every 2s
+    if (!__ptEnvPollTimer) {
+      __ptEnvPollTimer = setInterval(checkAndAutoRefreshEnv, 2000);
+    }
+    // Periodic 15-minute background refresh when tab is visible
+    setInterval(() => {
+      if (!document.hidden) window.refreshPtOpenMeteoHub(false);
+    }, PT_ENV_TTL_MS);
+
+    // Refresh stale data when returning to the app
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) window.refreshPtOpenMeteoHub(false);
+    });
+    // Immediate reaction if localStorage custom city changes in another tab/view
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'panchtattva_custom_city') checkAndAutoRefreshEnv();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(startEnvAutoRefresh, 900));
+  } else {
+    setTimeout(startEnvAutoRefresh, 900);
+  }
+})();
