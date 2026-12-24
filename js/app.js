@@ -12305,9 +12305,46 @@ const p = typeof getPanchangam === "function"
     }
   };
 
+  // Auto-refresh on city/location change, tab visibility return, and every 15 minutes
+  let __ptEnvLastKey = '';
+  let __ptEnvPollTimer = null;
+
+  function checkAndAutoRefreshEnv() {
+    const loc = resolvePtActiveCoords();
+    const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+    if (key !== __ptEnvLastKey) {
+      __ptEnvLastKey = key;
+      window.refreshPtOpenMeteoHub(false);
+    }
+  }
+
+  function startEnvAutoRefresh() {
+    const loc = resolvePtActiveCoords();
+    __ptEnvLastKey = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+    window.refreshPtOpenMeteoHub(false);
+
+    // Watch for location changes (e.g., switching city or GPS update) every 2s
+    if (!__ptEnvPollTimer) {
+      __ptEnvPollTimer = setInterval(checkAndAutoRefreshEnv, 2000);
+    }
+    // Periodic 15-minute background refresh when tab is visible
+    setInterval(() => {
+      if (!document.hidden) window.refreshPtOpenMeteoHub(false);
+    }, PT_ENV_TTL_MS);
+
+    // Refresh stale data when returning to the app
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) window.refreshPtOpenMeteoHub(false);
+    });
+    // Immediate reaction if localStorage custom city changes in another tab/view
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'panchtattva_custom_city') checkAndAutoRefreshEnv();
+    });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(() => window.refreshPtOpenMeteoHub(false), 900));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(startEnvAutoRefresh, 900));
   } else {
-    setTimeout(() => window.refreshPtOpenMeteoHub(false), 900);
+    setTimeout(startEnvAutoRefresh, 900);
   }
 })();
