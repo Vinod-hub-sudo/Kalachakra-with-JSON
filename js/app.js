@@ -12141,11 +12141,11 @@ const p = typeof getPanchangam === "function"
     })();
 
 
-/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.44) ===== */
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.45) ===== */
 (() => {
-  const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v1';
+  const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v2';
   const PT_ENV_TTL_MS = 15 * 60 * 1000;
-  const PT_ENV_TIMEOUT_MS = 6000;
+  const PT_ENV_TIMEOUT_MS = 8000;
 
   let __ptEnvInFlight = null;
   let __ptEnvLastKey = '';
@@ -12214,13 +12214,15 @@ const p = typeof getPanchangam === "function"
   }
 
   function fmtDurSec(sec) {
-    if (!Number.isFinite(Number(sec))) return '—';
-    const h = Math.floor(sec / 3600);
-    const m = Math.round((sec % 3600) / 60);
+    const n = numOrNull(sec);
+    if (n === null || n <= 0) return '—';
+    const h = Math.floor(n / 3600);
+    const m = Math.round((n % 3600) / 60);
     return `${h}h ${m}m`;
   }
 
   function numOrNull(v) {
+    if (v === null || v === undefined || v === '') return null;
     const n = Number(v);
     return Number.isFinite(n) ? n : null;
   }
@@ -12237,7 +12239,14 @@ const p = typeof getPanchangam === "function"
       const nowIso = new Date().toISOString().slice(0, 13);
       idx = h.time.findIndex(t => String(t).slice(0, 13) === nowIso);
     }
-    if (idx >= 0) return numOrNull(h[key][idx]);
+    if (idx >= 0) {
+      const v = numOrNull(h[key][idx]);
+      if (v !== null) return v;
+    }
+    for (let i = 0; i < h[key].length; i++) {
+      const v = numOrNull(h[key][i]);
+      if (v !== null) return v;
+    }
     return null;
   }
 
@@ -12254,7 +12263,6 @@ const p = typeof getPanchangam === "function"
     try {
       const raw = JSON.parse(localStorage.getItem(PT_ENV_CACHE_KEY) || '{}');
       if (raw && raw.entries && typeof raw.entries === 'object') return raw.entries;
-      if (raw && raw.key && raw.ts) return { [raw.key]: raw };
     } catch (_) {}
     return {};
   }
