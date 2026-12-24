@@ -12141,7 +12141,7 @@ const p = typeof getPanchangam === "function"
     })();
 
 
-/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.43) ===== */
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.44) ===== */
 (() => {
   const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v1';
   const PT_ENV_TTL_MS = 15 * 60 * 1000;
@@ -12220,6 +12220,27 @@ const p = typeof getPanchangam === "function"
     return `${h}h ${m}m`;
   }
 
+  function numOrNull(v) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function pickCurrentFromHourly(forecast, key) {
+    const cur = forecast?.current || {};
+    const direct = numOrNull(cur[key]);
+    if (direct !== null) return direct;
+    const h = forecast?.hourly;
+    if (!h || !Array.isArray(h.time) || !Array.isArray(h[key])) return null;
+    const targetTime = String(cur.time || '').slice(0, 13);
+    let idx = targetTime ? h.time.findIndex(t => String(t).slice(0, 13) === targetTime) : -1;
+    if (idx < 0) {
+      const nowIso = new Date().toISOString().slice(0, 13);
+      idx = h.time.findIndex(t => String(t).slice(0, 13) === nowIso);
+    }
+    if (idx >= 0) return numOrNull(h[key][idx]);
+    return null;
+  }
+
   function fetchWithTimeout(url, timeoutMs = PT_ENV_TIMEOUT_MS) {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
@@ -12253,49 +12274,68 @@ const p = typeof getPanchangam === "function"
 
   function renderPtEnvHub(payload, loc) {
     setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
-    const cur = payload.forecast?.current || {};
-    const daily = payload.forecast?.daily || {};
+    const forecast = payload.forecast || {};
+    const cur = forecast.current || {};
+    const daily = forecast.daily || {};
     const aq = payload.aqi?.current || {};
 
-    setTxt('ptEnvFeels', Number.isFinite(cur.apparent_temperature) ? `${cur.apparent_temperature.toFixed(1)}°C` : '—');
-    setTxt('ptEnvTempMeta', `Dew ${Number.isFinite(cur.dew_point_2m) ? cur.dew_point_2m.toFixed(1) + '°C' : '—'}`);
-    setTxt('ptEnvElevation', Number.isFinite(payload.elevation) ? `${Math.round(payload.elevation)} m` : '—');
+    const feels = pickCurrentFromHourly(forecast, 'apparent_temperature');
+    const dew = pickCurrentFromHourly(forecast, 'dew_point_2m');
+    const hum = pickCurrentFromHourly(forecast, 'relative_humidity_2m');
+    const cloud = pickCurrentFromHourly(forecast, 'cloud_cover');
+    const wind = pickCurrentFromHourly(forecast, 'wind_speed_10m');
+    const gusts = pickCurrentFromHourly(forecast, 'wind_gusts_10m');
+    const press = pickCurrentFromHourly(forecast, 'surface_pressure');
+    const vis = pickCurrentFromHourly(forecast, 'visibility');
 
-    const uvNow = Array.isArray(daily.uv_index_max) ? daily.uv_index_max[0] : null;
-    const uvCur = Number.isFinite(aq.uv_index) ? aq.uv_index : uvNow;
-    setTxt('ptEnvUv', Number.isFinite(uvCur) ? uvCur.toFixed(1) : '—');
-    setTxt('ptEnvUvMeta', `Max ${Number.isFinite(uvNow) ? uvNow.toFixed(1) : '—'}`);
+    const elevVal = numOrNull(forecast.elevation) ?? numOrNull(payload.elevation);
 
-    setTxt('ptEnvHumidity', Number.isFinite(cur.relative_humidity_2m) ? `${Math.round(cur.relative_humidity_2m)}%` : '—');
-    setTxt('ptEnvCloudMeta', `Cloud ${Number.isFinite(cur.cloud_cover) ? Math.round(cur.cloud_cover) + '%' : '—'}`);
+    setTxt('ptEnvFeels', feels !== null ? `${feels.toFixed(1)}°C` : '—');
+    setTxt('ptEnvTempMeta', `Dew ${dew !== null ? dew.toFixed(1) + '°C' : '—'}`);
+    setTxt('ptEnvElevation', elevVal !== null ? `${Math.round(elevVal)} m` : '—');
 
-    const ws = Number.isFinite(cur.wind_speed_10m) ? `${Math.round(cur.wind_speed_10m)}` : '—';
-    const wg = Number.isFinite(cur.wind_gusts_10m) ? `${Math.round(cur.wind_gusts_10m)}` : '—';
+    const uvMax = Array.isArray(daily.uv_index_max) ? numOrNull(daily.uv_index_max[0]) : null;
+    const uvCur = numOrNull(aq.uv_index) ?? numOrNull(cur.uv_index) ?? uvMax;
+    setTxt('ptEnvUv', uvCur !== null ? uvCur.toFixed(1) : '—');
+    setTxt('ptEnvUvMeta', `Max ${uvMax !== null ? uvMax.toFixed(1) : '—'}`);
+
+    setTxt('ptEnvHumidity', hum !== null ? `${Math.round(hum)}%` : '—');
+    setTxt('ptEnvCloudMeta', `Cloud ${cloud !== null ? Math.round(cloud) + '%' : '—'}`);
+
+    const ws = wind !== null ? `${Math.round(wind)}` : '—';
+    const wg = gusts !== null ? `${Math.round(gusts)}` : '—';
     setTxt('ptEnvWind', `${ws} / ${wg} km/h`);
-    setTxt('ptEnvPressure', Number.isFinite(cur.surface_pressure) ? `${Math.round(cur.surface_pressure)} hPa` : '—');
-    setTxt('ptEnvVisibility', Number.isFinite(cur.visibility) ? `${(cur.visibility / 1000).toFixed(1)} km` : '—');
+    setTxt('ptEnvPressure', press !== null ? `${Math.round(press)} hPa` : '—');
+    setTxt('ptEnvVisibility', vis !== null ? `${(vis / 1000).toFixed(1)} km` : '—');
 
-    const daySec = Array.isArray(daily.daylight_duration) ? daily.daylight_duration[0] : null;
-    const sunSec = Array.isArray(daily.sunshine_duration) ? daily.sunshine_duration[0] : null;
+    const daySec = Array.isArray(daily.daylight_duration) ? numOrNull(daily.daylight_duration[0]) : null;
+    const sunSec = Array.isArray(daily.sunshine_duration) ? numOrNull(daily.sunshine_duration[0]) : null;
     setTxt('ptEnvDaylight', `${fmtDurSec(daySec)} • ${fmtDurSec(sunSec)}`);
 
-    const aqiVal = aq.us_aqi;
+    const aqiVal = numOrNull(aq.us_aqi);
     const am = aqiMeta(aqiVal);
     const badge = document.getElementById('ptEnvAqiBadge');
     if (badge) {
-      badge.textContent = Number.isFinite(aqiVal) ? `AQI ${Math.round(aqiVal)} • ${am.label}` : 'AQI —';
+      badge.textContent = aqiVal !== null ? `AQI ${Math.round(aqiVal)} • ${am.label}` : 'AQI —';
       badge.className = `text-[10px] px-2 py-0.5 rounded-full font-semibold ${am.cls}`;
     }
-    setTxt('ptEnvAqiNumeric', Number.isFinite(aqiVal) ? `US AQI ${Math.round(aqiVal)}` : 'US AQI —');
+    setTxt('ptEnvAqiNumeric', aqiVal !== null ? `US AQI ${Math.round(aqiVal)}` : 'US AQI —');
     const bar = document.getElementById('ptEnvAqiBar');
     if (bar) bar.style.width = `${Math.max(4, Math.round(am.pct))}%`;
 
-    setTxt('ptEnvPm25', Number.isFinite(aq.pm2_5) ? aq.pm2_5.toFixed(1) : '—');
-    setTxt('ptEnvPm10', Number.isFinite(aq.pm10) ? aq.pm10.toFixed(1) : '—');
-    setTxt('ptEnvDust', Number.isFinite(aq.dust) ? aq.dust.toFixed(0) : '—');
-    setTxt('ptEnvO3', Number.isFinite(aq.ozone) ? aq.ozone.toFixed(0) : '—');
-    setTxt('ptEnvNo2', Number.isFinite(aq.nitrogen_dioxide) ? aq.nitrogen_dioxide.toFixed(1) : '—');
-    setTxt('ptEnvSo2', Number.isFinite(aq.sulphur_dioxide) ? aq.sulphur_dioxide.toFixed(1) : '—');
+    const pm25 = numOrNull(aq.pm2_5);
+    const pm10 = numOrNull(aq.pm10);
+    const dust = numOrNull(aq.dust);
+    const o3 = numOrNull(aq.ozone);
+    const no2 = numOrNull(aq.nitrogen_dioxide);
+    const so2 = numOrNull(aq.sulphur_dioxide);
+
+    setTxt('ptEnvPm25', pm25 !== null ? pm25.toFixed(1) : '—');
+    setTxt('ptEnvPm10', pm10 !== null ? pm10.toFixed(1) : '—');
+    setTxt('ptEnvDust', dust !== null ? dust.toFixed(0) : '—');
+    setTxt('ptEnvO3', o3 !== null ? o3.toFixed(0) : '—');
+    setTxt('ptEnvNo2', no2 !== null ? no2.toFixed(1) : '—');
+    setTxt('ptEnvSo2', so2 !== null ? so2.toFixed(1) : '—');
 
     const strip = document.getElementById('ptEnvForecastStrip');
     if (strip && Array.isArray(daily.time)) {
@@ -12303,9 +12343,12 @@ const p = typeof getPanchangam === "function"
         const dt = new Date(iso + 'T12:00:00');
         const day = i === 0 ? 'Today' : dt.toLocaleDateString('en-IN', { weekday: 'short' });
         const em = wmoEmoji(daily.weather_code?.[i]);
-        const hi = Number.isFinite(daily.temperature_2m_max?.[i]) ? Math.round(daily.temperature_2m_max[i]) : '—';
-        const lo = Number.isFinite(daily.temperature_2m_min?.[i]) ? Math.round(daily.temperature_2m_min[i]) : '—';
-        const rp = Number.isFinite(daily.precipitation_probability_max?.[i]) ? Math.round(daily.precipitation_probability_max[i]) : 0;
+        const hiVal = numOrNull(daily.temperature_2m_max?.[i]);
+        const loVal = numOrNull(daily.temperature_2m_min?.[i]);
+        const rpVal = numOrNull(daily.precipitation_probability_max?.[i]);
+        const hi = hiVal !== null ? Math.round(hiVal) : '—';
+        const lo = loVal !== null ? Math.round(loVal) : '—';
+        const rp = rpVal !== null ? Math.round(rpVal) : 0;
         return `
           <div class="shrink-0 w-20 p-2 rounded-xl bg-white/5 border border-white/10 text-center space-y-0.5">
             <div class="text-[10px] text-slate-300 font-semibold">${day}</div>
@@ -12324,23 +12367,25 @@ const p = typeof getPanchangam === "function"
     if (!card) return;
     const loc = resolvePtActiveCoords();
     const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+    const keyChanged = key !== __ptEnvLastKey;
     __ptEnvLastKey = key;
 
     const cacheMap = loadCacheMap();
     const cached = cacheMap[key];
-    if (cached && cached.forecast) {
+    const hasCompleteForecast = !!(cached && cached.forecast && cached.forecast.current && cached.forecast.daily);
+    if (hasCompleteForecast) {
       renderPtEnvHub(cached, loc);
-      if (!force && (Date.now() - cached.ts) < PT_ENV_TTL_MS) return;
+      if (!force && !keyChanged && (Date.now() - cached.ts) < PT_ENV_TTL_MS) return;
     } else {
       setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
     }
 
-    if (__ptEnvInFlight) return __ptEnvInFlight;
+    if (__ptEnvInFlight && !force && !keyChanged) return __ptEnvInFlight;
     setRefreshBusy(true);
 
     const lat = loc.lat.toFixed(4);
     const lon = loc.lon.toFixed(4);
-    const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
+    const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m,weather_code&hourly=relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,dust,ozone,nitrogen_dioxide,sulphur_dioxide,uv_index&timezone=auto`;
     const elevUrl = `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`;
 
@@ -12351,7 +12396,9 @@ const p = typeof getPanchangam === "function"
           fetchWithTimeout(aqiUrl),
           fetchWithTimeout(elevUrl)
         ]);
-        const elevation = Array.isArray(elevJson?.elevation) ? elevJson.elevation[0] : (cached?.elevation ?? null);
+        const elevation = Array.isArray(elevJson?.elevation)
+          ? numOrNull(elevJson.elevation[0])
+          : (numOrNull(forecast?.elevation) ?? numOrNull(cached?.elevation));
         const merged = {
           key,
           ts: Date.now(),
@@ -12359,7 +12406,7 @@ const p = typeof getPanchangam === "function"
           aqi: aqi || cached?.aqi || null,
           elevation
         };
-        if (merged.forecast || merged.aqi || Number.isFinite(merged.elevation)) {
+        if (merged.forecast || merged.aqi || elevation !== null) {
           saveCacheEntry(key, merged);
           renderPtEnvHub(merged, loc);
         } else {
