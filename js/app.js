@@ -2264,9 +2264,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       use24HourClock = String(val) === '1';
       try { localStorage.setItem('panchtattva_24h_clock', use24HourClock ? '1' : '0'); } catch (e) {}
       const lbl = document.getElementById('clockModeLabel');
+      const lbl12 = document.getElementById('clockMode12Label');
       const sl = document.getElementById('clockFormatSlider');
       if (sl) sl.value = use24HourClock ? '1' : '0';
-      if (lbl) lbl.textContent = use24HourClock ? '24h' : '12h';
+      if (lbl12) {
+        lbl12.textContent = '12h';
+        lbl12.className = use24HourClock ? 'text-[10px] font-mono text-slate-400' : 'text-[10px] font-mono text-amber-300 font-bold';
+      }
+      if (lbl) {
+        lbl.textContent = '24h';
+        lbl.className = use24HourClock ? 'text-[10px] font-mono text-amber-300 font-bold' : 'text-[10px] font-mono text-slate-400';
+      }
       tickClocks();
     };
 
@@ -2890,8 +2898,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const activeCity = cities[selectedCityIndex] || cities[0];
       const slEl = document.getElementById('clockFormatSlider');
       const mLblEl = document.getElementById('clockModeLabel');
+      const mLbl12El = document.getElementById('clockMode12Label');
       if (slEl && String(slEl.value) !== (use24HourClock ? '1' : '0')) slEl.value = use24HourClock ? '1' : '0';
-      if (mLblEl) mLblEl.textContent = use24HourClock ? '24h' : '12h';
+      if (mLbl12El) {
+        mLbl12El.textContent = '12h';
+        mLbl12El.className = use24HourClock ? 'text-[10px] font-mono text-slate-400' : 'text-[10px] font-mono text-amber-300 font-bold';
+      }
+      if (mLblEl) {
+        mLblEl.textContent = '24h';
+        mLblEl.className = use24HourClock ? 'text-[10px] font-mono text-amber-300 font-bold' : 'text-[10px] font-mono text-slate-400';
+      }
       document.getElementById('heroTime').textContent = now.toLocaleTimeString(use24HourClock ? 'en-GB' : 'en-US', { timeZone: activeCity.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !use24HourClock });
       document.getElementById('heroDate').textContent = now.toLocaleDateString('en-IN', { timeZone: activeCity.tz, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
       const heroTempEl = document.getElementById('heroCityTemp');
