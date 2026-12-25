@@ -12141,7 +12141,7 @@ const p = typeof getPanchangam === "function"
     })();
 
 
-/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.48) ===== */
+/* ===== Open-Meteo Environment, Elevation, Air Quality & 7-Day Forecast Hub (v1.3.49) ===== */
 (() => {
   const PT_ENV_CACHE_KEY = 'panchtattva_openmeteo_env_cache_v4';
   const PT_ENV_ELEV_KEY = 'panchtattva_openmeteo_elev_cache_v1';
@@ -12149,6 +12149,26 @@ const p = typeof getPanchangam === "function"
   const PT_ENV_TTL_MS = 30 * 60 * 1000; // 30m cache to respect free-tier limits
   const PT_ENV_COOLDOWN_MS = 3 * 60 * 1000; // 3m pause on HTTP 429
   const PT_ENV_TIMEOUT_MS = 10000;
+
+  // Pre-seeded elevations (meters) so key Clock cities never show blank during HTTP 429
+  const PT_KNOWN_ELEVATIONS = {
+    '17.52,78.52': 593, // Bolarum / Secunderabad
+    '17.51,78.51': 593,
+    '17.39,78.49': 505, // Hyderabad
+    '-33.87,151.21': 19, // Sydney
+    '13.08,80.27': 6,    // Chennai
+    '12.97,77.59': 920,  // Bengaluru
+    '19.08,72.88': 14,   // Mumbai
+    '28.61,77.21': 216,  // New Delhi
+    '17.69,83.22': 45,   // Visakhapatnam
+    '13.63,79.42': 162,  // Tirupati
+    '16.51,80.65': 19,   // Vijayawada
+    '51.51,-0.13': 11,   // London
+    '40.71,-74.01': 10,  // New York
+    '25.20,55.27': 5,    // Dubai
+    '1.35,103.82': 15,   // Singapore
+    '35.68,139.65': 40   // Tokyo
+  };
 
   let __ptEnvReqId = 0;
   let __ptEnvLastKey = '';
@@ -12189,6 +12209,18 @@ const p = typeof getPanchangam === "function"
     if (code >= 80 && code <= 82) return '🌦️';
     if (code >= 95) return '⛈️';
     return '🌡️';
+  }
+
+  function wwoToWmo(wwoCode) {
+    const c = Number(wwoCode);
+    if (c === 113) return 0; // Sunny/Clear
+    if (c === 116) return 1; // Partly cloudy
+    if (c === 119 || c === 122) return 3; // Cloudy/Overcast
+    if (c === 143 || c === 248 || c === 260) return 45; // Fog/Mist
+    if ([176, 263, 266, 293, 296, 299, 302, 305, 308, 353, 356, 359].includes(c)) return 61; // Rain
+    if ([185, 281, 284, 311, 314, 317, 320, 323, 326, 329, 332, 335, 338, 350, 368, 371, 374, 377].includes(c)) return 71; // Snow/Sleet
+    if ([200, 386, 389, 392, 395].includes(c)) return 95; // Thunder
+    return 1;
   }
 
   function aqiMeta(aqi) {
@@ -12274,6 +12306,54 @@ const p = typeof getPanchangam === "function"
     }
   }
 
+  // Convert wttr.in ?format=j1 response into Open-Meteo compatible forecast shape
+  function normalizeWttrToForecast(wttr) {
+    const cc = Array.isArray(wttr?.current_condition) ? wttr.current_condition[0] : null;
+    const days = Array.isArray(wttr?.weather) ? wttr.weather : [];
+    if (!cc && !days.length) return null;
+
+    const visKm = numOrNull(cc?.visibility);
+    const visMeters = visKm !== null ? visKm * 1000 : null;
+    const windKmh = numOrNull(cc?.windspeedKmph);
+    const gustFromHourly = Array.isArray(days[0]?.hourly)
+      ? numOrNull(days[0].hourly[0]?.WindGustKmph)
+      : null;
+    const dewFromHourly = Array.isArray(days[0]?.hourly)
+      ? numOrNull(days[0].hourly[0]?.DewPointC)
+      : null;
+
+    const current = cc ? {
+      temperature_2m: numOrNull(cc.temp_C),
+      relative_humidity_2m: numOrNull(cc.humidity),
+      apparent_temperature: numOrNull(cc.FeelsLikeC),
+      dew_point_2m: dewFromHourly,
+      cloud_cover: numOrNull(cc.cloudcover),
+      surface_pressure: numOrNull(cc.pressure),
+      visibility: visMeters,
+      wind_speed_10m: windKmh,
+      wind_gusts_10m: gustFromHourly,
+      uv_index: numOrNull(cc.uvIndex),
+      weather_code: wwoToWmo(cc.weatherCode)
+    } : {};
+
+    const daily = {
+      time: days.map(d => d.date).filter(Boolean),
+      weather_code: days.map(d => wwoToWmo(d.hourly?.[4]?.weatherCode || d.hourly?.[0]?.weatherCode)),
+      temperature_2m_max: days.map(d => numOrNull(d.maxtempC)),
+      temperature_2m_min: days.map(d => numOrNull(d.mintempC)),
+      precipitation_probability_max: days.map(d => {
+        if (!Array.isArray(d.hourly)) return 0;
+        const probs = d.hourly.map(h => numOrNull(h.chanceofrain) ?? 0);
+        return probs.length ? Math.max(...probs) : 0;
+      }),
+      uv_index_max: days.map(d => numOrNull(d.uvIndex)),
+      daylight_duration: [],
+      sunshine_duration: []
+    };
+
+    return { current, daily, _source: 'wttr.in' };
+  }
+
   function loadCacheMap() {
     try {
       const raw = JSON.parse(localStorage.getItem(PT_ENV_CACHE_KEY) || '{}');
@@ -12298,10 +12378,10 @@ const p = typeof getPanchangam === "function"
   function getCachedElevation(key) {
     try {
       const map = JSON.parse(localStorage.getItem(PT_ENV_ELEV_KEY) || '{}');
-      return numOrNull(map[key]);
-    } catch (_) {
-      return null;
-    }
+      const v = numOrNull(map[key]);
+      if (v !== null) return v;
+    } catch (_) {}
+    return numOrNull(PT_KNOWN_ELEVATIONS[key]);
   }
 
   function saveCachedElevation(key, elev) {
@@ -12335,10 +12415,11 @@ const p = typeof getPanchangam === "function"
   }
 
   function clearHubValues(loc) {
+    const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
     setTxt('ptEnvLocLabel', `${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)})`);
     setTxt('ptEnvFeels', '—');
     setTxt('ptEnvTempMeta', 'Dew —');
-    const savedElev = getCachedElevation(`${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`);
+    const savedElev = getCachedElevation(key);
     setTxt('ptEnvElevation', savedElev !== null ? `${Math.round(savedElev)} m` : '—');
     setTxt('ptEnvUv', '—');
     setTxt('ptEnvUvMeta', 'Max —');
@@ -12451,7 +12532,9 @@ const p = typeof getPanchangam === "function"
       strip.innerHTML = '';
     }
     const baseTime = new Date(payload.ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    setTxt('ptEnvUpdatedAt', statusSuffix ? `${baseTime} • ${statusSuffix}` : `Updated ${baseTime}`);
+    const srcTag = forecast._source === 'wttr.in' ? 'wttr.in backup' : '';
+    const extra = [statusSuffix, srcTag].filter(Boolean).join(' • ');
+    setTxt('ptEnvUpdatedAt', extra ? `${baseTime} • ${extra}` : `Updated ${baseTime}`);
   }
 
   window.refreshPtOpenMeteoHub = async (force = false) => {
@@ -12472,28 +12555,21 @@ const p = typeof getPanchangam === "function"
       clearHubValues(loc);
     }
 
-    // Respect HTTP 429 cooldown so we don't keep burning the IP quota
-    const cooldownSec = getCooldownRemainingSec();
-    if (!force && cooldownSec > 0) {
-      const msg = `Rate-limited • retry in ${cooldownSec}s`;
-      if (hasCompleteForecast) renderPtEnvHub(cached, loc, msg);
-      else setTxt('ptEnvUpdatedAt', msg);
-      return;
-    }
-
     const reqId = ++__ptEnvReqId;
     setRefreshBusy(true);
 
     const lat = loc.lat.toFixed(4);
     const lon = loc.lon.toFixed(4);
-    // Single /v1/forecast call returns `elevation` too — eliminates the duplicate /v1/elevation hit!
     const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,wind_speed_10m,wind_gusts_10m,weather_code&hourly=relative_humidity_2m,apparent_temperature,dew_point_2m,cloud_cover,surface_pressure,visibility,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,daylight_duration,sunshine_duration&forecast_days=7&timezone=auto`;
-    const forecastLiteUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=auto`;
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,dust,ozone,nitrogen_dioxide,sulphur_dioxide,uv_index&timezone=auto`;
+    const wttrUrl = `https://wttr.in/${lat},${lon}?format=j1`;
+
+    const cooldownSec = getCooldownRemainingSec();
+    const skipOpenMeteoForecast = !force && cooldownSec > 0;
 
     try {
       const [fRes, aRes] = await Promise.all([
-        fetchJsonDiag(forecastUrl),
+        skipOpenMeteoForecast ? Promise.resolve({ data: null, status: 429, err: `HTTP 429` }) : fetchJsonDiag(forecastUrl),
         fetchJsonDiag(aqiUrl)
       ]);
       if (reqId !== __ptEnvReqId) return;
@@ -12502,20 +12578,19 @@ const p = typeof getPanchangam === "function"
       let fErr = fRes.err;
 
       if (fRes.status === 429) {
-        // NEVER retry against the same host on HTTP 429 — back off immediately
-        setCooldown();
-      } else {
-        if (fRes.data) clearCooldown();
-        if (!forecast || !forecast.current) {
-          const fLite = await fetchJsonDiag(forecastLiteUrl);
-          if (reqId !== __ptEnvReqId) return;
-          if (fLite.status === 429) setCooldown();
-          if (fLite.data) {
-            forecast = fLite.data;
-            fErr = null;
-          } else {
-            fErr = fLite.err || fErr;
-          }
+        if (!skipOpenMeteoForecast) setCooldown();
+      } else if (fRes.data) {
+        clearCooldown();
+      }
+
+      // Automatic fallback to wttr.in whenever Open-Meteo forecast fails or is rate-limited
+      if (!forecast || !forecast.current) {
+        const wRes = await fetchJsonDiag(wttrUrl, 9000);
+        if (reqId !== __ptEnvReqId) return;
+        const normalized = wRes.data ? normalizeWttrToForecast(wRes.data) : null;
+        if (normalized) {
+          forecast = normalized;
+          fErr = null;
         }
       }
 
