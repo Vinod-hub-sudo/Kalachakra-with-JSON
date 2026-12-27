@@ -1,0 +1,3967 @@
+{
+  "year": 2027,
+  "location": "Macha Bolarum, Secunderabad, India",
+  "panchangakarta": "బ్రహ్మశ్రీ శ్రీరామశర్మ, ప్రథమ పుత్రుడు బ్రహ్మశ్రీ శ్రీనాథశర్మ (పుష్పగిరి మఠం, సిద్దిపేట)",
+  "days": {
+    "2027-01-01": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "New Year's Day",
+          "te": "ఆంగ్ల నూతన సంవత్సరాది"
+        }
+      ]
+    },
+    "2027-01-02": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-03": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Saphala Ekadashi",
+          "te": "సూర్యోదయ దుర్గాష్టమి / సఫల ఏకాదశి"
+        }
+      ]
+    },
+    "2027-01-04": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-05": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-06": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-01-07": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Shani Amavasya",
+          "te": "శని అమావాస్య"
+        }
+      ]
+    },
+    "2027-01-08": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-09": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-10": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-11": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Kali Puja",
+          "te": "ఉ.పా. కాళి"
+        }
+      ]
+    },
+    "2027-01-12": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Swami Vivekananda Jayanti",
+          "te": "వివేకానంద జయంతి"
+        }
+      ]
+    },
+    "2027-01-13": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-01-14": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Bhogi",
+          "te": "భోగి పండుగ"
+        }
+      ]
+    },
+    "2027-01-15": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Makara Sankranti",
+          "te": "మకర సంక్రాంతి పండుగ"
+        }
+      ]
+    },
+    "2027-01-16": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Kanuma",
+          "te": "కనుమ పండుగ"
+        }
+      ]
+    },
+    "2027-01-17": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-18": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Putrada Ekadashi",
+          "te": "పుత్రదా ఏకాదశి"
+        }
+      ]
+    },
+    "2027-01-19": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vaishnava Ekadashi",
+          "te": "శ్రీ వైష్ణవ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-01-20": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-01-21": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-22": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-23": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Netaji Jayanti",
+          "te": "సుభాష్ చంద్రబోస్ జయంతి"
+        }
+      ]
+    },
+    "2027-01-24": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Shravana Vratam",
+          "te": "శ్రవణ వ్రతం"
+        }
+      ]
+    },
+    "2027-01-25": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి (రా. 9-12)"
+        }
+      ]
+    },
+    "2027-01-26": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Republic Day / Tyagaraja Aradhana",
+          "te": "గణతంత్ర దినోత్సవం / త్యాగరాజస్వామి ఆరాధన"
+        }
+      ]
+    },
+    "2027-01-27": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-01-28": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-29": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-01-30": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Gandhi Punyatithi",
+          "te": "గాంధీ వర్ధంతి"
+        }
+      ]
+    },
+    "2027-01-31": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-01": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-02": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Shattila Ekadashi",
+          "te": "షట్తిల ఏకాదశి"
+        }
+      ]
+    },
+    "2027-02-03": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-02-04": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-02-05": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-06": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mauni Amavasya",
+          "te": "మౌని అమావాస్య"
+        }
+      ]
+    },
+    "2027-02-07": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-08": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vasant Panchami",
+          "te": "వసంత పంచమి"
+        }
+      ]
+    },
+    "2027-02-09": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ratha Saptami",
+          "te": "రథసప్తమి"
+        }
+      ]
+    },
+    "2027-02-10": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-02-11": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Bhishma Ekadashi",
+          "te": "భీష్మ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-02-12": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-13": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Kumbha Sankranti",
+          "te": "కుంభ సంక్రాంతి"
+        }
+      ]
+    },
+    "2027-02-14": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-15": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-16": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-17": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Jaya Ekadashi",
+          "te": "జయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-02-18": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-19": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-20": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Magha Pournami",
+          "te": "మాఘ పౌర్ణమి"
+        }
+      ]
+    },
+    "2027-02-21": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-22": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-23": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-24": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి (రా. 9-59)"
+        }
+      ]
+    },
+    "2027-02-25": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-26": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-27": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-02-28": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-01": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-02": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-03": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-03-04": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vijaya Ekadashi",
+          "te": "విజయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-03-05": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Bhauma Pradosham",
+          "te": "భౌమ ప్రదోషం"
+        }
+      ]
+    },
+    "2027-03-06": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Maha Shivaratri",
+          "te": "మహా శివరాత్రి"
+        }
+      ]
+    },
+    "2027-03-07": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-08": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Phalguna Amavasya",
+          "te": "ఫాల్గుణ అమావాస్య"
+        }
+      ]
+    },
+    "2027-03-09": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-10": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Rangavalli",
+          "te": "రంగవల్లి పండుగ"
+        }
+      ]
+    },
+    "2027-03-11": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Holika Dahan",
+          "te": "కామదహనం / హోళికా దహనం"
+        }
+      ]
+    },
+    "2027-03-12": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-13": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-14": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-15": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-16": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-17": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-03-18": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Amalaki Ekadashi",
+          "te": "ఆమలకీ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-03-19": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-20": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-21": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Holi",
+          "te": "హోళీ / కామ పండుగ"
+        }
+      ]
+    },
+    "2027-03-22": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-23": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vasantotsavam",
+          "te": "వసంతోత్సవం"
+        }
+      ]
+    },
+    "2027-03-24": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి (రా. 9-44)"
+        }
+      ]
+    },
+    "2027-03-25": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-26": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Good Friday",
+          "te": "గుడ్ ఫ్రైడే"
+        }
+      ]
+    },
+    "2027-03-27": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-28": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-29": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-30": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-03-31": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Revathi Karte",
+          "te": "రేవతి కార్తె"
+        }
+      ]
+    },
+    "2027-04-01": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-02": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Papamochani Ekadashi",
+          "te": "సర్వోపవాస ఏకాదశి"
+        }
+      ]
+    },
+    "2027-04-03": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-04": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-05": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-04-06": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-07": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Ugadi (Parabhava Samvatsara)",
+          "te": "ఉగాది (శ్రీ పరాభవ నామ సంవత్సరం)"
+        }
+      ]
+    },
+    "2027-04-08": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-09": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-10": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-11": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-12": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-13": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-14": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Ambedkar Jayanti / Mesha Sankranti",
+          "te": "అంబేద్కర్ జయంతి / మేష సంక్రాంతి"
+        }
+      ]
+    },
+    "2027-04-15": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sri Rama Navami",
+          "te": "శ్రీరామ నవమి"
+        }
+      ]
+    },
+    "2027-04-16": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-17": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Kamada Ekadashi",
+          "te": "కామదా ఏకాదశి"
+        }
+      ]
+    },
+    "2027-04-18": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-19": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mahavir Jayanti",
+          "te": "మహావీర జయంతి"
+        }
+      ]
+    },
+    "2027-04-20": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Hanuman Jayanti",
+          "te": "హనుమాన్ జయంతి"
+        }
+      ]
+    },
+    "2027-04-21": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-04-22": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-23": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-24": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి (రా. 9-57)"
+        }
+      ]
+    },
+    "2027-04-25": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-26": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-27": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-28": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-04-29": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-04-30": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-01": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Varuthini Ekadashi",
+          "te": "వరూధినీ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-05-02": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-03": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-04": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-05-05": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-05-06": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vaishakha Amavasya",
+          "te": "వైశాఖ అమావాస్య"
+        }
+      ]
+    },
+    "2027-05-07": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-08": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-09": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-10": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-11": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-12": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-05-13": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-14": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-15": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vrishabha Sankranti",
+          "te": "వృషభ సంక్రాంతి"
+        }
+      ]
+    },
+    "2027-05-16": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-17": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mohini Ekadashi",
+          "te": "మోహినీ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-05-18": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-19": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-05-20": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vaishakha Pournami / Narasimha Jayanti",
+          "te": "వైశాఖ పౌర్ణమి / నరసింహ జయంతి"
+        }
+      ]
+    },
+    "2027-05-21": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-22": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-23": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి (రా. 9-30)"
+        }
+      ]
+    },
+    "2027-05-24": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-25": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-26": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-05-27": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-28": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-29": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-30": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-05-31": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-01": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Apara Ekadashi",
+          "te": "సర్వోపవాస ఏకాదశి"
+        }
+      ]
+    },
+    "2027-06-02": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-06-03": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-06-04": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Jyeshtha Amavasya",
+          "te": "జ్యేష్ఠ అమావాస్య"
+        }
+      ]
+    },
+    "2027-06-05": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-06": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-07": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-08": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-09": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-06-10": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-11": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-12": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-13": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-14": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Nirjala Ekadashi",
+          "te": "నిర్జల ఏకాదశి"
+        }
+      ]
+    },
+    "2027-06-15": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mithuna Sankranti",
+          "te": "మిథున సంక్రాంతి"
+        }
+      ]
+    },
+    "2027-06-16": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-06-17": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-18": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Jyeshtha Pournami",
+          "te": "జ్యేష్ఠ పౌర్ణమి / వట సావిత్రి"
+        }
+      ]
+    },
+    "2027-06-19": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-20": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-21": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-22": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి"
+        }
+      ]
+    },
+    "2027-06-23": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-06-24": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-25": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-26": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ganapati Vratam",
+          "te": "గణపతి వ్రతం"
+        }
+      ]
+    },
+    "2027-06-27": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-28": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-29": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-06-30": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Yogini Ekadashi",
+          "te": "యోగినీ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-07-01": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-02": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-07-03": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-04": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-05": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Jagannath Rathayatra",
+          "te": "జగన్నాథ రథయాత్ర / శీతలాష్టమి"
+        }
+      ]
+    },
+    "2027-07-06": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Punarvasu Karte / Bonalu",
+          "te": "పునర్వసు కార్తె / గోళ్ళోందు బోనాలు"
+        }
+      ]
+    },
+    "2027-07-07": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-07-08": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Shukravaram",
+          "te": "శుక్రవారం ఆరంభం"
+        }
+      ]
+    },
+    "2027-07-09": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-10": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-11": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vindhya Bonalu",
+          "te": "వింధ్య బోనాలు"
+        }
+      ]
+    },
+    "2027-07-12": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-13": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-14": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Shayani Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి / శయన ఏకాదశి / చాతుర్మాస్య వ్రతారంభం"
+        }
+      ]
+    },
+    "2027-07-15": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-16": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-17": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Dakshinayana Punyakalam",
+          "te": "దక్షిణాయన పుణ్యకాలం"
+        }
+      ]
+    },
+    "2027-07-18": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Guru Pournima",
+          "te": "గురు పూర్ణిమ / వ్యాస పూర్ణిమ"
+        }
+      ]
+    },
+    "2027-07-19": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-20": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-21": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Pushyami Karte",
+          "te": "పుష్పమి కార్తె"
+        }
+      ]
+    },
+    "2027-07-22": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి"
+        }
+      ]
+    },
+    "2027-07-23": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-24": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-25": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ashlesha Karte",
+          "te": "ఆశ్లేష కార్తె"
+        }
+      ]
+    },
+    "2027-07-26": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-27": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-28": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Bonalu",
+          "te": "మహానవమి / బోనాలు"
+        }
+      ]
+    },
+    "2027-07-29": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-07-30": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-07-31": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి / శని త్రయోదశి"
+        }
+      ]
+    },
+    "2027-08-01": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-02": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Solar Eclipse (note)",
+          "te": "చుక్కల తూపువాసు సూర్య గ్రహణం"
+        }
+      ]
+    },
+    "2027-08-03": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-04": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Naga Panchami",
+          "te": "ఆషాఢ అమావాస్య / నాగ పంచమి / గరుడ పంచమి"
+        }
+      ]
+    },
+    "2027-08-05": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-06": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-07": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-08": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-09": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-10": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-11": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-08-12": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి / గురువార వ్రతం"
+        }
+      ]
+    },
+    "2027-08-13": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Varalakshmi Vratam",
+          "te": "వరలక్ష్మీ వ్రతం"
+        }
+      ]
+    },
+    "2027-08-14": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Shravana Shukravaram",
+          "te": "శ్రావణ శుక్రవారం"
+        }
+      ]
+    },
+    "2027-08-15": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Independence Day",
+          "te": "భారత స్వాతంత్ర్య దినోత్సవం"
+        }
+      ]
+    },
+    "2027-08-16": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Gayatri Jayanti",
+          "te": "మృగశిర కార్తె / గాయత్రీ జయంతి"
+        }
+      ]
+    },
+    "2027-08-17": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Raksha Bandhan",
+          "te": "రక్షాబంధన్ / రాఖీ పూర్ణిమ / ఉపాకర్మ"
+        }
+      ]
+    },
+    "2027-08-18": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-08-19": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Raghavendra Swamy Aradhana",
+          "te": "రాఘవేంద్రస్వామి ఆరాధన"
+        }
+      ]
+    },
+    "2027-08-20": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి"
+        }
+      ]
+    },
+    "2027-08-21": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-22": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-23": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-24": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sri Krishna Janmashtami",
+          "te": "శ్రీకృష్ణాష్టమి"
+        }
+      ]
+    },
+    "2027-08-25": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-08-26": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vinayaka Chavithi",
+          "te": "వినాయక చవితి / శ్రీకృష్ణ జయంతి"
+        }
+      ]
+    },
+    "2027-08-27": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-28": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-08-29": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-08-30": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-08-31": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Bhadrapada Amavasya",
+          "te": "భాద్రపద అమావాస్య"
+        }
+      ]
+    },
+    "2027-09-01": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-09-02": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-03": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Month Start",
+          "te": "పౌర్ణమ్యాది ఆశ్వయుజ మాసారంభం"
+        }
+      ]
+    },
+    "2027-09-04": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vinayaka Chavithi",
+          "te": "బలరామ జయంతి / వినాయక చవితి"
+        }
+      ]
+    },
+    "2027-09-05": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Rishi Panchami",
+          "te": "ఋషి పంచమి"
+        }
+      ]
+    },
+    "2027-09-06": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-07": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-08": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-09-09": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-10": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-11": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-09-12": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-13": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vamana Jayanti",
+          "te": "వామన జయంతి"
+        }
+      ]
+    },
+    "2027-09-14": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Uttara Karte",
+          "te": "ఉత్తరా కార్తె"
+        }
+      ]
+    },
+    "2027-09-15": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Ananta Padmanabha Vratam",
+          "te": "అనంత పద్మనాభ వ్రతం"
+        }
+      ]
+    },
+    "2027-09-16": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mahalaya Paksha Start",
+          "te": "మహాలయ పక్షారంభం"
+        }
+      ]
+    },
+    "2027-09-17": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-18": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-19": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి"
+        }
+      ]
+    },
+    "2027-09-20": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-21": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-22": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-09-23": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-24": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-25": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-26": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-09-27": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-09-28": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-09-29": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-09-30": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mahalaya Amavasya",
+          "te": "మహాలయ అమావాస్య / పితృ అమావాస్య"
+        }
+      ]
+    },
+    "2027-10-01": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sharad Navaratri Start",
+          "te": "శరన్నవరాత్రారంభం"
+        }
+      ]
+    },
+    "2027-10-02": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Gandhi Jayanti",
+          "te": "గాంధీ జయంతి"
+        }
+      ]
+    },
+    "2027-10-03": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-04": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-05": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-06": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-10-07": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Durgashtami",
+          "te": "దుర్గాష్టమి"
+        }
+      ]
+    },
+    "2027-10-08": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mahanavami",
+          "te": "మహానవమి"
+        }
+      ]
+    },
+    "2027-10-09": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vijayadashami / Dussera",
+          "te": "విజయదశమి / దసరా"
+        }
+      ]
+    },
+    "2027-10-10": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Papankusha Ekadashi",
+          "te": "రథసప్తమి / పాపాంకుశ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-10-11": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-12": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-13": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-10-14": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-15": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sharad Pournami",
+          "te": "ఆశ్వయుజ పౌర్ణమి / వాల్మీకి జయంతి"
+        }
+      ]
+    },
+    "2027-10-16": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-17": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-18": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి"
+        }
+      ]
+    },
+    "2027-10-19": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-20": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-10-21": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-22": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-23": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-24": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-25": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-10-26": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-10-27": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Dhanteras",
+          "te": "ధన త్రయోదశి"
+        }
+      ]
+    },
+    "2027-10-28": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Naraka Chaturdashi",
+          "te": "నరక చతుర్దశి"
+        }
+      ]
+    },
+    "2027-10-29": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Deepavali / Diwali",
+          "te": "దీపావళి పండుగ"
+        }
+      ]
+    },
+    "2027-10-30": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Kedara Gauri Vratam",
+          "te": "కేదార గౌరీ వ్రతం"
+        }
+      ]
+    },
+    "2027-10-31": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-01": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-02": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Naga Chaturthi",
+          "te": "నాగ చతుర్థి"
+        }
+      ]
+    },
+    "2027-11-03": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-11-04": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-05": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-06": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-07": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vishakha Karte",
+          "te": "విశాఖ కార్తె"
+        }
+      ]
+    },
+    "2027-11-08": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-09": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-10": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Utthana Ekadashi",
+          "te": "ఉత్థాన ఏకాదశి / క్షీరాబ్ది ద్వాదశి"
+        }
+      ]
+    },
+    "2027-11-11": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Karthika Pournami",
+          "te": "తులసీ పూజ / కార్తీక పౌర్ణమి"
+        }
+      ]
+    },
+    "2027-11-12": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Vaikuntha Chaturdashi",
+          "te": "వైకుంఠ చతుర్దశి"
+        }
+      ]
+    },
+    "2027-11-13": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-14": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Guru Nanak Jayanti",
+          "te": "కార్తీక పూర్ణిమ / గురునానక్ జయంతి"
+        }
+      ]
+    },
+    "2027-11-15": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-16": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-17": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి"
+        }
+      ]
+    },
+    "2027-11-18": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-19": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-20": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-21": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-22": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-23": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sathya Sai Jayanti",
+          "te": "సత్యసాయి జయంతి"
+        }
+      ]
+    },
+    "2027-11-24": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-11-25": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-26": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-11-27": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-28": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-29": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-11-30": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-01": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-12-02": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-03": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Moola Karte",
+          "te": "మూల కార్తె"
+        }
+      ]
+    },
+    "2027-12-04": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-05": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-06": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-07": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-08": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-12-09": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Mokshada Ekadashi / Gita Jayanti",
+          "te": "మోక్షదా ఏకాదశి / గీతా జయంతి"
+        }
+      ]
+    },
+    "2027-12-10": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-11": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-12": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-13": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Dhanurmasa Start",
+          "te": "ధనుర్మాసారంభం"
+        }
+      ]
+    },
+    "2027-12-14": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-15": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-12-16": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Sankashta Chaturthi",
+          "te": "సంకష్టహర చతుర్థి"
+        }
+      ]
+    },
+    "2027-12-17": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-18": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-19": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-20": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-21": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-22": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-12-23": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Ekadashi",
+          "te": "సర్వోదయ ఏకాదశి"
+        }
+      ]
+    },
+    "2027-12-24": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-25": {
+      "source": "2027_sheet",
+      "vara_te": "శనివారం",
+      "vara_en": "Saturday",
+      "rahu_kalam": "ఉ. 9:00 - 10:30",
+      "durmuhurtam": "ఉ. 6:25 - 7:13",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Christmas",
+          "te": "క్రిస్మస్ పండుగ"
+        }
+      ]
+    },
+    "2027-12-26": {
+      "source": "2027_sheet",
+      "vara_te": "ఆదివారం",
+      "vara_en": "Sunday",
+      "rahu_kalam": "సా. 4:30 - 6:00",
+      "durmuhurtam": "సా. 4:08 - 5:59",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Masa Shivaratri",
+          "te": "మాస శివరాత్రి"
+        }
+      ]
+    },
+    "2027-12-27": {
+      "source": "2027_sheet",
+      "vara_te": "సోమవారం",
+      "vara_en": "Monday",
+      "rahu_kalam": "ఉ. 7:30 - 9:00",
+      "durmuhurtam": "ప. 3:21 - సా. 4:55",
+      "abhijit_omitted": false,
+      "festivals": [
+        {
+          "en": "Margashira Amavasya",
+          "te": "మార్గశిర అమావాస్య"
+        }
+      ]
+    },
+    "2027-12-28": {
+      "source": "2027_sheet",
+      "vara_te": "మంగళవారం",
+      "vara_en": "Tuesday",
+      "rahu_kalam": "సా. 3:00 - 4:30",
+      "durmuhurtam": "ఉ. 9:16 - 10:29",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-29": {
+      "source": "2027_sheet",
+      "vara_te": "బుధవారం",
+      "vara_en": "Wednesday",
+      "rahu_kalam": "మ. 12:00 - 1:30",
+      "durmuhurtam": "మ. 12:06",
+      "abhijit_omitted": true,
+      "festivals": []
+    },
+    "2027-12-30": {
+      "source": "2027_sheet",
+      "vara_te": "గురువారం",
+      "vara_en": "Thursday",
+      "rahu_kalam": "మ. 1:30 - 3:00",
+      "durmuhurtam": "ప. 12:29 - సా. 5:21",
+      "abhijit_omitted": false,
+      "festivals": []
+    },
+    "2027-12-31": {
+      "source": "2027_sheet",
+      "vara_te": "శుక్రవారం",
+      "vara_en": "Friday",
+      "rahu_kalam": "ఉ. 10:30 - 12:00",
+      "durmuhurtam": "ఉ. 8:21 - ప. 12:55",
+      "abhijit_omitted": false,
+      "festivals": []
+    }
+  }
+}
