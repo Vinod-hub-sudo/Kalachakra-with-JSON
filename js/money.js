@@ -70,6 +70,7 @@
   function computeLedgerDeltas(allLedger) {
     let bankDelta = 0, cashDelta = 0;
     for (const tx of allLedger) {
+      if (tx.bucket === 'debt_payable_pending') continue;
       const p = Number(tx.paise || 0);
       const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
       const delta = isInflow ? p : -p;
@@ -202,9 +203,9 @@
     });
     saveJson(DEBT_KEY, debts);
 
-    // Giving debt deducts from Bank/Cash balance immediately in the ledger
+    const ledger = loadJson(LEDGER_KEY, []);
     if (kindRaw === 'given') {
-      const ledger = loadJson(LEDGER_KEY, []);
+      // Giving debt deducts from Bank/Cash balance immediately in the ledger
       ledger.unshift({
         id: 'tx_dg_' + Date.now(),
         date: givenDate,
@@ -216,8 +217,21 @@
         paise,
         linkedDebtId: debtId
       });
-      saveJson(LEDGER_KEY, ledger);
+    } else {
+      // Payable debt shows up in Recent Entries -> Debt as Pending (does NOT deduct Bank/Cash until paid)
+      ledger.unshift({
+        id: 'tx_dp_' + Date.now(),
+        date: givenDate,
+        month: givenDate.slice(0, 7),
+        type: 'debt',
+        bucket: 'debt_payable_pending',
+        account,
+        title: `Payable to ${name} (Pending)`,
+        paise,
+        linkedDebtId: debtId
+      });
     }
+    saveJson(LEDGER_KEY, ledger);
 
     const nEl = document.getElementById('debtName');
     const aEl = document.getElementById('debtAmount');
@@ -331,6 +345,7 @@
 
     // Live cumulative balance across all ledger entries (Bank vs Cash)
     for (const tx of allLedger) {
+      if (tx.bucket === 'debt_payable_pending') continue;
       const p = Number(tx.paise || 0);
       const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
       const delta = isInflow ? p : -p;
@@ -369,7 +384,7 @@
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <span class="font-mono font-bold ${isGiven ? 'text-emerald-300' : 'text-rose-300'}">${fmtInr(d.paise)}</span>
-          <button type="button" onclick="window.toggleDebtSettled('${d.id}')" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[9px] font-bold border border-emerald-400/30">${d.settled ? 'Undo' : (isGiven ? 'Received' : 'Paid')}</button>
+          <button type="button" onclick="window.toggleDebtSettled('${d.id}')" class="px-2 py-0.5 rounded ${d.settled ? 'bg-slate-600/30 text-slate-300 border-slate-400/30' : 'bg-amber-500/20 text-amber-200 border-amber-400/40'} text-[9px] font-bold border">${d.settled ? 'Undo' : (isGiven ? 'Mark Received' : 'Mark Paid')}</button>
           <button type="button" onclick="window.deleteDebtEntry('${d.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
         </div>
       </div>`;
@@ -386,7 +401,7 @@
     for (const tx of ledger) {
       if (tx.type === 'income' || tx.bucket === 'debt_given_received') inc += tx.paise;
       else if (tx.type === 'investment') inv += tx.paise;
-      else if (tx.type === 'debt') { exp += tx.paise; debtOut += tx.paise; }
+      else if (tx.type === 'debt') { if (tx.bucket !== 'debt_payable_pending') { exp += tx.paise; debtOut += tx.paise; } }
       else {
         exp += tx.paise;
         if (tx.bucket === 'wants') wants += tx.paise;
