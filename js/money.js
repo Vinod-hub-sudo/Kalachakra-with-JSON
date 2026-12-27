@@ -356,7 +356,7 @@
     if (!(odo > 0 && amt > 0 && price > 0)) return;
     const liters = Number((amt / price).toFixed(3));
     const logs = loadJson(FUEL_KEY, []);
-    const iso = new Date().toISOString().slice(0, 10);
+    const iso = (document.getElementById('fuelDate')?.value || new Date().toISOString().slice(0, 10));
     logs.push({ id: 'fl_' + Date.now(), date: iso, odo, liters, paise: toPaise(amt), isFullTank });
     logs.sort((a, b) => a.odo - b.odo);
     saveJson(FUEL_KEY, logs);
@@ -657,6 +657,67 @@
         : 'Log 2+ fills to plot km/L trend';
       svg.innerHTML = `<text x="140" y="26" text-anchor="middle" fill="#94a3b8" font-size="10">${msg}</text>`;
     }
+
+    // Fuel Log History grouped by Day / Week / Month / Year
+    const flCountEl = document.getElementById('fuelLogCount');
+    const flSumEl = document.getElementById('fuelHistorySummary');
+    const flListEl = document.getElementById('fuelLogList');
+    if (flCountEl) flCountEl.textContent = `${logs.length} ${logs.length === 1 ? 'fill' : 'fills'}`;
+    if (flSumEl) {
+      const totL = logs.reduce((s, l) => s + Number(l.liters || 0), 0);
+      const totP = logs.reduce((s, l) => s + Number(l.paise || 0), 0);
+      flSumEl.textContent = `${totL.toFixed(2)} L • ${fmtInr(totP)}`;
+    }
+    if (flListEl) {
+      const fp = window._ptFuelPeriod || 'day';
+      const sorted = [...logs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.odo || 0) - Number(a.odo || 0)));
+      const getIsoWk = (ds) => {
+        const d = new Date(ds + 'T00:00:00');
+        if (Number.isNaN(d.getTime())) return 'Unknown';
+        const day = (d.getDay() + 6) % 7;
+        const thu = new Date(d);
+        thu.setDate(d.getDate() - day + 3);
+        const firstThu = new Date(thu.getFullYear(), 0, 4);
+        const wk = 1 + Math.round(((thu - firstThu) / 86400000 - 3 + ((firstThu.getDay() + 6) % 7)) / 7);
+        return `${thu.getFullYear()}-W${String(wk).padStart(2, '0')}`;
+      };
+      const getKey = (ds) => {
+        if (fp === 'year') return String(ds || '').slice(0, 4) || 'Unknown';
+        if (fp === 'month') return String(ds || '').slice(0, 7) || 'Unknown';
+        if (fp === 'week') return getIsoWk(ds);
+        return String(ds || 'Unknown');
+      };
+      if (!sorted.length) {
+        flListEl.innerHTML = '<div class="text-slate-400 text-[11px]">No fuel logs saved yet. Add a fill-up above to start tracking.</div>';
+      } else {
+        const groups = {};
+        for (const r of sorted) {
+          const k = getKey(r.date);
+          if (!groups[k]) groups[k] = [];
+          groups[k].push(r);
+        }
+        flListEl.innerHTML = Object.keys(groups).sort().reverse().map(k => {
+          const rows = groups[k];
+          const gL = rows.reduce((s, r) => s + Number(r.liters || 0), 0);
+          const gP = rows.reduce((s, r) => s + Number(r.paise || 0), 0);
+          return `<div class="space-y-1 pt-1">
+            <div class="flex items-center justify-between text-[9px] font-mono text-sky-300/90 border-b border-white/10 pb-0.5">
+              <span>${fp.toUpperCase()}: ${k}</span>
+              <span>${gL.toFixed(2)} L • ${fmtInr(gP)}</span>
+            </div>` + rows.map(r => `
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-100 truncate">${r.odo} km • ${Number(r.liters || 0).toFixed(2)} L</div>
+                <div class="text-[10px] text-slate-400">${r.date} • ${r.isFullTank ? 'Full tank' : 'Partial top-up'}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-mono font-bold text-amber-200">${fmtInr(r.paise)}</span>
+                <button type="button" onclick="window.deleteFuelLog('${r.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
+              </div>
+            </div>`).join('') + `</div>`;
+        }).join('');
+      }
+    }
   };
 
   window.exportMoneyCsv = () => {
@@ -944,11 +1005,42 @@
     }
   };
 
+
+  window._ptFuelPeriod = 'day';
+  window.setFuelPeriod = (period) => {
+    window._ptFuelPeriod = period || 'day';
+    document.querySelectorAll('[data-fuel-period]').forEach(btn => {
+      const active = btn.getAttribute('data-fuel-period') === window._ptFuelPeriod;
+      btn.className = active
+        ? 'px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-bold'
+        : 'px-2 py-0.5 rounded text-slate-300 font-semibold';
+    });
+    window.renderMoneyHub();
+  };
+
+  window.deleteFuelLog = (id) => {
+    const logs = loadJson(FUEL_KEY, []).filter(x => x.id !== id);
+    saveJson(FUEL_KEY, logs);
+    showToast('fuelStatusMsg', 'Fuel log deleted');
+    window.renderMoneyHub();
+  };
+
+  window.clearAllFuelLogs = () => {
+    if (!confirm('Clear all saved fuel logs so mileage resets to 0?')) return;
+    saveJson(FUEL_KEY, []);
+    const ledger = loadJson(LEDGER_KEY, []).filter(tx => !(tx.bucket === 'fuel' && String(tx.id || '').startsWith('tx_fl_')));
+    saveJson(LEDGER_KEY, ledger);
+    showToast('fuelStatusMsg', 'All fuel logs cleared (0)');
+    window.renderMoneyHub();
+  };
+
   const boot = () => {
     const inp = document.getElementById('moneyMonthInput');
     if (inp && !inp.value) inp.value = defaultMonthStr();
     const dInp = document.getElementById('debtGivenDate');
     if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+    const fInp = document.getElementById('fuelDate');
+    if (fInp && !fInp.value) fInp.value = new Date().toISOString().slice(0, 10);
     window.syncMoneyBucketOptions();
     window.renderMoneyHub();
   };

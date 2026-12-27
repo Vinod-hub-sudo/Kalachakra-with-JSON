@@ -1720,7 +1720,10 @@
             </div>
             <div id="fuelVehicleMeta" class="text-[10px] text-slate-400">Select bike/scooty company &amp; model for reference mileage</div>
           </div>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">Hyd Ref: ₹116.15/L</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">Hyd Ref: ₹116.15/L</span>
+            <button type="button" onclick="window.clearAllFuelLogs && window.clearAllFuelLogs()" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/30 hover:bg-rose-500/25">Reset Logs</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
@@ -1743,21 +1746,30 @@
 
         <svg id="fuelSparkline" viewBox="0 0 280 44" class="w-full h-11 rounded-xl bg-white/5 p-1"></svg>
 
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="space-y-0.5">
+            <label for="fuelDate" class="text-[9px] text-slate-400 pl-1">Date</label>
+            <input id="fuelDate" type="date" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-slate-200 font-mono text-[11px]" />
+          </div>
+          <div class="space-y-0.5">
+            <label for="fuelAccount" class="text-[9px] text-slate-400 pl-1">Account</label>
+            <select id="fuelAccount" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-slate-200 text-[11px]">
+              <option value="bank">Bank/UPI</option>
+              <option value="cash">Cash</option>
+            </select>
+          </div>
+        </div>
         <div class="grid grid-cols-3 gap-2 text-xs">
           <input id="fuelOdo" type="number" step="1" placeholder="Odometer km" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-white font-mono" />
           <input id="fuelAmount" type="number" step="0.01" placeholder="Amount ₹" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-white font-mono" />
           <input id="fuelPrice" type="number" step="0.01" value="116.15" placeholder="₹/L" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-white font-mono" />
         </div>
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <label class="flex items-center gap-1.5 text-xs text-slate-200">
             <input id="fuelFullTank" type="checkbox" checked class="rounded" />
             <span>Full tank (auto-cut)</span>
           </label>
-          <select id="fuelAccount" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[10px] text-slate-200">
-            <option value="bank">Bank/UPI</option>
-            <option value="cash">Cash</option>
-          </select>
-          <button type="button" onclick="window.addFuelLog && window.addFuelLog()" class="px-3.5 py-2 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs active:scale-[0.99] transition" data-i18n="money.add_fuel">+ Fuel Log</button>
+          <button type="button" onclick="window.addFuelLog && window.addFuelLog()" class="px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs active:scale-[0.99] transition">Save Fuel Transaction</button>
         </div>
         <div id="fuelStatusMsg" class="text-[10px] font-mono text-sky-200"></div>
       </div>
@@ -1863,6 +1875,25 @@
           </div>
         </div>
         <div id="moneyLedgerList" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      
+      <!-- Fuel Log History (Day / Week / Month / Year) -->
+      <div data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-sky-400/30 shadow-lg shadow-sky-950/20 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⛽ Fuel Log History</div>
+          <span id="fuelLogCount" class="text-[10px] font-mono text-slate-400">0 fills</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center bg-slate-900 border border-white/15 rounded-lg p-0.5 text-[10px]">
+            <button type="button" data-fuel-period="day" onclick="window.setFuelPeriod && window.setFuelPeriod('day')" class="px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-bold">Day</button>
+            <button type="button" data-fuel-period="week" onclick="window.setFuelPeriod && window.setFuelPeriod('week')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Week</button>
+            <button type="button" data-fuel-period="month" onclick="window.setFuelPeriod && window.setFuelPeriod('month')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Month</button>
+            <button type="button" data-fuel-period="year" onclick="window.setFuelPeriod && window.setFuelPeriod('year')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Year</button>
+          </div>
+          <span id="fuelHistorySummary" class="text-[10px] font-mono text-sky-200">0.00 L • ₹0</span>
+        </div>
+        <div id="fuelLogList" class="space-y-1.5 text-xs"></div>
       </div>
 
       <!-- Collapsible India & Telangana Compliance Notes -->
