@@ -990,7 +990,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras'];
+    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'money'];
     const ptTabStack = ['clock'];
     let ptHandlingPop = false;
 
@@ -1039,6 +1039,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ensureTemplesLoaded().then(() => renderTemples());
       }
       if (!VALID_TABS.includes(tabId)) tabId = 'clock';
+      if (tabId === 'money' && typeof window.renderMoneyHub === 'function') setTimeout(window.renderMoneyHub, 40);
       try { localStorage.setItem('panchtattva_active_tab', tabId); } catch (e) {}
       if (!fromPopState) {
         if (ptTabStack[ptTabStack.length - 1] !== tabId) {
