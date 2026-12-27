@@ -7519,6 +7519,49 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     const ALL_FESTIVALS = [...FESTIVALS.map(f => ({ ...f, category: 'religious' })), ...NATIONAL_FESTIVALS]
       .sort((a, b) => a.date.localeCompare(b.date));
 
+    /* ===== 2027 Telugu Panchangam Festivals Loader (v1.3.52) ===== */
+    (function loadFestivals2027Json() {
+      if (typeof ALL_FESTIVALS === 'undefined' || !Array.isArray(ALL_FESTIVALS)) return;
+      const existingKeys = new Set(ALL_FESTIVALS.map(f => `${f.date}|${(f.en || '').toLowerCase().trim()}`));
+      const nationalKeywords = ['new year', 'republic day', 'independence day', 'gandhi', 'ambedkar', 'netaji', 'vivekananda', 'christmas', 'good friday'];
+      fetch('./data/festivals-2027.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data || !data.months) return;
+          let added = 0;
+          Object.keys(data.months).sort().forEach(ym => {
+            const mObj = data.months[ym];
+            if (!mObj || !Array.isArray(mObj.festivals)) return;
+            mObj.festivals.forEach(item => {
+              const d = String(item.day || '').padStart(2, '0');
+              const iso = `${ym}-${d}`;
+              const en = String(item.title_en || '').trim();
+              const te = String(item.title_te || '').trim();
+              if (!en && !te) return;
+              const dedupKey = `${iso}|${en.toLowerCase()}`;
+              if (existingKeys.has(dedupKey)) return;
+              existingKeys.add(dedupKey);
+              const isNat = nationalKeywords.some(k => en.toLowerCase().includes(k));
+              ALL_FESTIVALS.push({
+                date: iso,
+                en: en || te,
+                te: te || en,
+                desc: `${te}${en ? ' (' + en + ')' : ''} — 2027 Telugu Panchangam (Macha Bolarum, Secunderabad)`,
+                category: isNat ? 'national' : 'religious',
+                source: '2027_sheet'
+              });
+              added++;
+            });
+          });
+          if (added > 0) {
+            ALL_FESTIVALS.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+            if (typeof renderFestivals === 'function') renderFestivals();
+          }
+        })
+        .catch(() => {});
+    })();
+
+
     let festivalFilterMode = 'ALL'; // 'ALL' | 'religious' | 'national'
     let expandedFestivalDate = null;
 

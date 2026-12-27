@@ -1,0 +1,756 @@
+{
+  "year": 2027,
+  "location": "Macha Bolarum, Secunderabad, India",
+  "panchangakarta": "బ్రహ్మశ్రీ శ్రీరామశర్మ, ప్రథమ పుత్రుడు బ్రహ్మశ్రీ శ్రీనాథశర్మ (పుష్పగిరి మఠం, సిద్దిపేట)",
+  "months": {
+    "2027-01": {
+      "month_te": "జనవరి",
+      "month_en": "January",
+      "panchangakarta": "బ్రహ్మశ్రీ శ్రీరామశర్మ, ప్రథమ పుత్రుడు బ్రహ్మశ్రీ శ్రీనాథశర్మ (పుష్పగిరి మఠం, సిద్దిపేట)",
+      "festivals": [
+        {
+          "day": 1,
+          "title_te": "ఆంగ్ల నూతన సంవత్సరాది",
+          "title_en": "New Year's Day"
+        },
+        {
+          "day": 3,
+          "title_te": "సూర్యోదయ దుర్గాష్టమి / సఫల ఏకాదశి",
+          "title_en": "Saphala Ekadashi"
+        },
+        {
+          "day": 6,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 7,
+          "title_te": "శని అమావాస్య",
+          "title_en": "Shani Amavasya"
+        },
+        {
+          "day": 11,
+          "title_te": "ఉ.పా. కాళి",
+          "title_en": "Kali Puja"
+        },
+        {
+          "day": 12,
+          "title_te": "వివేకానంద జయంతి",
+          "title_en": "Swami Vivekananda Jayanti"
+        },
+        {
+          "day": 14,
+          "title_te": "భోగి పండుగ",
+          "title_en": "Bhogi"
+        },
+        {
+          "day": 15,
+          "title_te": "మకర సంక్రాంతి పండుగ",
+          "title_en": "Makara Sankranti"
+        },
+        {
+          "day": 16,
+          "title_te": "కనుమ పండుగ",
+          "title_en": "Kanuma"
+        },
+        {
+          "day": 18,
+          "title_te": "పుత్రదా ఏకాదశి",
+          "title_en": "Putrada Ekadashi"
+        },
+        {
+          "day": 19,
+          "title_te": "శ్రీ వైష్ణవ ఏకాదశి",
+          "title_en": "Vaishnava Ekadashi"
+        },
+        {
+          "day": 23,
+          "title_te": "సుభాష్ చంద్రబోస్ జయంతి",
+          "title_en": "Netaji Jayanti"
+        },
+        {
+          "day": 24,
+          "title_te": "శ్రవణ వ్రతం",
+          "title_en": "Shravana Vratam"
+        },
+        {
+          "day": 25,
+          "title_te": "సంకష్టహర చతుర్థి (రా. 9-12)",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 26,
+          "title_te": "గణతంత్ర దినోత్సవం / త్యాగరాజస్వామి ఆరాధన",
+          "title_en": "Republic Day / Tyagaraja Aradhana"
+        },
+        {
+          "day": 30,
+          "title_te": "గాంధీ వర్ధంతి",
+          "title_en": "Gandhi Punyatithi"
+        }
+      ],
+      "key_tithis_note": "Jan 14 Bhogi (Shashthi), Jan 15 Sankranti (Saptami), Jan 16 Kanuma (Ashtami)"
+    },
+    "2027-02": {
+      "month_te": "ఫిబ్రవరి",
+      "month_en": "February",
+      "festivals": [
+        {
+          "day": 2,
+          "title_te": "షట్తిల ఏకాదశి",
+          "title_en": "Shattila Ekadashi"
+        },
+        {
+          "day": 4,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 6,
+          "title_te": "మౌని అమావాస్య",
+          "title_en": "Mauni Amavasya"
+        },
+        {
+          "day": 8,
+          "title_te": "వసంత పంచమి",
+          "title_en": "Vasant Panchami"
+        },
+        {
+          "day": 9,
+          "title_te": "రథసప్తమి",
+          "title_en": "Ratha Saptami"
+        },
+        {
+          "day": 11,
+          "title_te": "భీష్మ ఏకాదశి",
+          "title_en": "Bhishma Ekadashi"
+        },
+        {
+          "day": 13,
+          "title_te": "కుంభ సంక్రాంతి",
+          "title_en": "Kumbha Sankranti"
+        },
+        {
+          "day": 17,
+          "title_te": "జయ ఏకాదశి",
+          "title_en": "Jaya Ekadashi"
+        },
+        {
+          "day": 20,
+          "title_te": "మాఘ పౌర్ణమి",
+          "title_en": "Magha Pournami"
+        },
+        {
+          "day": 24,
+          "title_te": "సంకష్టహర చతుర్థి (రా. 9-59)",
+          "title_en": "Sankashta Chaturthi"
+        }
+      ]
+    },
+    "2027-03": {
+      "month_te": "మార్చి",
+      "month_en": "March",
+      "festivals": [
+        {
+          "day": 4,
+          "title_te": "విజయ ఏకాదశి",
+          "title_en": "Vijaya Ekadashi"
+        },
+        {
+          "day": 5,
+          "title_te": "భౌమ ప్రదోషం",
+          "title_en": "Bhauma Pradosham"
+        },
+        {
+          "day": 6,
+          "title_te": "మహా శివరాత్రి",
+          "title_en": "Maha Shivaratri"
+        },
+        {
+          "day": 8,
+          "title_te": "ఫాల్గుణ అమావాస్య",
+          "title_en": "Phalguna Amavasya"
+        },
+        {
+          "day": 10,
+          "title_te": "రంగవల్లి పండుగ",
+          "title_en": "Rangavalli"
+        },
+        {
+          "day": 11,
+          "title_te": "కామదహనం / హోళికా దహనం",
+          "title_en": "Holika Dahan"
+        },
+        {
+          "day": 18,
+          "title_te": "ఆమలకీ ఏకాదశి",
+          "title_en": "Amalaki Ekadashi"
+        },
+        {
+          "day": 21,
+          "title_te": "హోళీ / కామ పండుగ",
+          "title_en": "Holi"
+        },
+        {
+          "day": 23,
+          "title_te": "వసంతోత్సవం",
+          "title_en": "Vasantotsavam"
+        },
+        {
+          "day": 24,
+          "title_te": "సంకష్టహర చతుర్థి (రా. 9-44)",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 26,
+          "title_te": "గుడ్ ఫ్రైడే",
+          "title_en": "Good Friday"
+        },
+        {
+          "day": 31,
+          "title_te": "రేవతి కార్తె",
+          "title_en": "Revathi Karte"
+        }
+      ]
+    },
+    "2027-04": {
+      "month_te": "ఏప్రిల్",
+      "month_en": "April",
+      "festivals": [
+        {
+          "day": 2,
+          "title_te": "సర్వోపవాస ఏకాదశి",
+          "title_en": "Papamochani Ekadashi"
+        },
+        {
+          "day": 5,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 7,
+          "title_te": "ఉగాది (శ్రీ పరాభవ నామ సంవత్సరం)",
+          "title_en": "Ugadi (Parabhava Samvatsara)"
+        },
+        {
+          "day": 14,
+          "title_te": "అంబేద్కర్ జయంతి / మేష సంక్రాంతి",
+          "title_en": "Ambedkar Jayanti / Mesha Sankranti"
+        },
+        {
+          "day": 15,
+          "title_te": "శ్రీరామ నవమి",
+          "title_en": "Sri Rama Navami"
+        },
+        {
+          "day": 17,
+          "title_te": "కామదా ఏకాదశి",
+          "title_en": "Kamada Ekadashi"
+        },
+        {
+          "day": 19,
+          "title_te": "మహావీర జయంతి",
+          "title_en": "Mahavir Jayanti"
+        },
+        {
+          "day": 20,
+          "title_te": "హనుమాన్ జయంతి",
+          "title_en": "Hanuman Jayanti"
+        },
+        {
+          "day": 24,
+          "title_te": "సంకష్టహర చతుర్థి (రా. 9-57)",
+          "title_en": "Sankashta Chaturthi"
+        }
+      ]
+    },
+    "2027-05": {
+      "month_te": "మే",
+      "month_en": "May",
+      "festivals": [
+        {
+          "day": 1,
+          "title_te": "వరూధినీ ఏకాదశి",
+          "title_en": "Varuthini Ekadashi"
+        },
+        {
+          "day": 4,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 6,
+          "title_te": "వైశాఖ అమావాస్య",
+          "title_en": "Vaishakha Amavasya"
+        },
+        {
+          "day": 15,
+          "title_te": "వృషభ సంక్రాంతి",
+          "title_en": "Vrishabha Sankranti"
+        },
+        {
+          "day": 17,
+          "title_te": "మోహినీ ఏకాదశి",
+          "title_en": "Mohini Ekadashi"
+        },
+        {
+          "day": 20,
+          "title_te": "వైశాఖ పౌర్ణమి / నరసింహ జయంతి",
+          "title_en": "Vaishakha Pournami / Narasimha Jayanti"
+        },
+        {
+          "day": 23,
+          "title_te": "సంకష్టహర చతుర్థి (రా. 9-30)",
+          "title_en": "Sankashta Chaturthi"
+        }
+      ]
+    },
+    "2027-06": {
+      "month_te": "జూన్",
+      "month_en": "June",
+      "festivals": [
+        {
+          "day": 1,
+          "title_te": "సర్వోపవాస ఏకాదశి",
+          "title_en": "Apara Ekadashi"
+        },
+        {
+          "day": 3,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 4,
+          "title_te": "జ్యేష్ఠ అమావాస్య",
+          "title_en": "Jyeshtha Amavasya"
+        },
+        {
+          "day": 14,
+          "title_te": "నిర్జల ఏకాదశి",
+          "title_en": "Nirjala Ekadashi"
+        },
+        {
+          "day": 15,
+          "title_te": "మిథున సంక్రాంతి",
+          "title_en": "Mithuna Sankranti"
+        },
+        {
+          "day": 18,
+          "title_te": "జ్యేష్ఠ పౌర్ణమి / వట సావిత్రి",
+          "title_en": "Jyeshtha Pournami"
+        },
+        {
+          "day": 22,
+          "title_te": "సంకష్టహర చతుర్థి",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 26,
+          "title_te": "గణపతి వ్రతం",
+          "title_en": "Ganapati Vratam"
+        },
+        {
+          "day": 30,
+          "title_te": "యోగినీ ఏకాదశి",
+          "title_en": "Yogini Ekadashi"
+        }
+      ]
+    },
+    "2027-07": {
+      "month_te": "జూలై",
+      "month_en": "July",
+      "festivals": [
+        {
+          "day": 2,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 5,
+          "title_te": "జగన్నాథ రథయాత్ర / శీతలాష్టమి",
+          "title_en": "Jagannath Rathayatra"
+        },
+        {
+          "day": 6,
+          "title_te": "పునర్వసు కార్తె / గోళ్ళోందు బోనాలు",
+          "title_en": "Punarvasu Karte / Bonalu"
+        },
+        {
+          "day": 8,
+          "title_te": "శుక్రవారం ఆరంభం",
+          "title_en": "Shukravaram"
+        },
+        {
+          "day": 11,
+          "title_te": "వింధ్య బోనాలు",
+          "title_en": "Vindhya Bonalu"
+        },
+        {
+          "day": 14,
+          "title_te": "సర్వోదయ ఏకాదశి / శయన ఏకాదశి / చాతుర్మాస్య వ్రతారంభం",
+          "title_en": "Shayani Ekadashi"
+        },
+        {
+          "day": 17,
+          "title_te": "దక్షిణాయన పుణ్యకాలం",
+          "title_en": "Dakshinayana Punyakalam"
+        },
+        {
+          "day": 18,
+          "title_te": "గురు పూర్ణిమ / వ్యాస పూర్ణిమ",
+          "title_en": "Guru Pournima"
+        },
+        {
+          "day": 21,
+          "title_te": "పుష్పమి కార్తె",
+          "title_en": "Pushyami Karte"
+        },
+        {
+          "day": 22,
+          "title_te": "సంకష్టహర చతుర్థి",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 25,
+          "title_te": "ఆశ్లేష కార్తె",
+          "title_en": "Ashlesha Karte"
+        },
+        {
+          "day": 28,
+          "title_te": "మహానవమి / బోనాలు",
+          "title_en": "Bonalu"
+        },
+        {
+          "day": 29,
+          "title_te": "సర్వోదయ ఏకాదశి",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 31,
+          "title_te": "మాస శివరాత్రి / శని త్రయోదశి",
+          "title_en": "Masa Shivaratri"
+        }
+      ]
+    },
+    "2027-08": {
+      "month_te": "ఆగష్టు",
+      "month_en": "August",
+      "festivals": [
+        {
+          "day": 2,
+          "title_te": "చుక్కల తూపువాసు సూర్య గ్రహణం",
+          "title_en": "Solar Eclipse (note)"
+        },
+        {
+          "day": 4,
+          "title_te": "ఆషాఢ అమావాస్య / నాగ పంచమి / గరుడ పంచమి",
+          "title_en": "Naga Panchami"
+        },
+        {
+          "day": 12,
+          "title_te": "సర్వోదయ ఏకాదశి / గురువార వ్రతం",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 13,
+          "title_te": "వరలక్ష్మీ వ్రతం",
+          "title_en": "Varalakshmi Vratam"
+        },
+        {
+          "day": 14,
+          "title_te": "శ్రావణ శుక్రవారం",
+          "title_en": "Shravana Shukravaram"
+        },
+        {
+          "day": 15,
+          "title_te": "భారత స్వాతంత్ర్య దినోత్సవం",
+          "title_en": "Independence Day"
+        },
+        {
+          "day": 16,
+          "title_te": "మృగశిర కార్తె / గాయత్రీ జయంతి",
+          "title_en": "Gayatri Jayanti"
+        },
+        {
+          "day": 17,
+          "title_te": "రక్షాబంధన్ / రాఖీ పూర్ణిమ / ఉపాకర్మ",
+          "title_en": "Raksha Bandhan"
+        },
+        {
+          "day": 19,
+          "title_te": "రాఘవేంద్రస్వామి ఆరాధన",
+          "title_en": "Raghavendra Swamy Aradhana"
+        },
+        {
+          "day": 20,
+          "title_te": "సంకష్టహర చతుర్థి",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 24,
+          "title_te": "శ్రీకృష్ణాష్టమి",
+          "title_en": "Sri Krishna Janmashtami"
+        },
+        {
+          "day": 26,
+          "title_te": "వినాయక చవితి / శ్రీకృష్ణ జయంతి",
+          "title_en": "Vinayaka Chavithi"
+        },
+        {
+          "day": 28,
+          "title_te": "సర్వోదయ ఏకాదశి",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 30,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 31,
+          "title_te": "భాద్రపద అమావాస్య",
+          "title_en": "Bhadrapada Amavasya"
+        }
+      ]
+    },
+    "2027-09": {
+      "month_te": "సెప్టెంబర్",
+      "month_en": "September",
+      "festivals": [
+        {
+          "day": 3,
+          "title_te": "పౌర్ణమ్యాది ఆశ్వయుజ మాసారంభం",
+          "title_en": "Month Start"
+        },
+        {
+          "day": 4,
+          "title_te": "బలరామ జయంతి / వినాయక చవితి",
+          "title_en": "Vinayaka Chavithi"
+        },
+        {
+          "day": 5,
+          "title_te": "ఋషి పంచమి",
+          "title_en": "Rishi Panchami"
+        },
+        {
+          "day": 11,
+          "title_te": "సర్వోదయ ఏకాదశి",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 13,
+          "title_te": "వామన జయంతి",
+          "title_en": "Vamana Jayanti"
+        },
+        {
+          "day": 14,
+          "title_te": "ఉత్తరా కార్తె",
+          "title_en": "Uttara Karte"
+        },
+        {
+          "day": 15,
+          "title_te": "అనంత పద్మనాభ వ్రతం",
+          "title_en": "Ananta Padmanabha Vratam"
+        },
+        {
+          "day": 16,
+          "title_te": "మహాలయ పక్షారంభం",
+          "title_en": "Mahalaya Paksha Start"
+        },
+        {
+          "day": 19,
+          "title_te": "సంకష్టహర చతుర్థి",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 26,
+          "title_te": "సర్వోదయ ఏకాదశి",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 28,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 30,
+          "title_te": "మహాలయ అమావాస్య / పితృ అమావాస్య",
+          "title_en": "Mahalaya Amavasya"
+        }
+      ]
+    },
+    "2027-10": {
+      "month_te": "అక్టోబర్",
+      "month_en": "October",
+      "festivals": [
+        {
+          "day": 1,
+          "title_te": "శరన్నవరాత్రారంభం",
+          "title_en": "Sharad Navaratri Start"
+        },
+        {
+          "day": 2,
+          "title_te": "గాంధీ జయంతి",
+          "title_en": "Gandhi Jayanti"
+        },
+        {
+          "day": 7,
+          "title_te": "దుర్గాష్టమి",
+          "title_en": "Durgashtami"
+        },
+        {
+          "day": 8,
+          "title_te": "మహానవమి",
+          "title_en": "Mahanavami"
+        },
+        {
+          "day": 9,
+          "title_te": "విజయదశమి / దసరా",
+          "title_en": "Vijayadashami / Dussera"
+        },
+        {
+          "day": 10,
+          "title_te": "రథసప్తమి / పాపాంకుశ ఏకాదశి",
+          "title_en": "Papankusha Ekadashi"
+        },
+        {
+          "day": 15,
+          "title_te": "ఆశ్వయుజ పౌర్ణమి / వాల్మీకి జయంతి",
+          "title_en": "Sharad Pournami"
+        },
+        {
+          "day": 18,
+          "title_te": "సంకష్టహర చతుర్థి",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 25,
+          "title_te": "సర్వోదయ ఏకాదశి",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 27,
+          "title_te": "ధన త్రయోదశి",
+          "title_en": "Dhanteras"
+        },
+        {
+          "day": 28,
+          "title_te": "నరక చతుర్దశి",
+          "title_en": "Naraka Chaturdashi"
+        },
+        {
+          "day": 29,
+          "title_te": "దీపావళి పండుగ",
+          "title_en": "Deepavali / Diwali"
+        },
+        {
+          "day": 30,
+          "title_te": "కేదార గౌరీ వ్రతం",
+          "title_en": "Kedara Gauri Vratam"
+        }
+      ]
+    },
+    "2027-11": {
+      "month_te": "నవంబర్",
+      "month_en": "November",
+      "festivals": [
+        {
+          "day": 2,
+          "title_te": "నాగ చతుర్థి",
+          "title_en": "Naga Chaturthi"
+        },
+        {
+          "day": 7,
+          "title_te": "విశాఖ కార్తె",
+          "title_en": "Vishakha Karte"
+        },
+        {
+          "day": 10,
+          "title_te": "ఉత్థాన ఏకాదశి / క్షీరాబ్ది ద్వాదశి",
+          "title_en": "Utthana Ekadashi"
+        },
+        {
+          "day": 11,
+          "title_te": "తులసీ పూజ / కార్తీక పౌర్ణమి",
+          "title_en": "Karthika Pournami"
+        },
+        {
+          "day": 12,
+          "title_te": "వైకుంఠ చతుర్దశి",
+          "title_en": "Vaikuntha Chaturdashi"
+        },
+        {
+          "day": 14,
+          "title_te": "కార్తీక పూర్ణిమ / గురునానక్ జయంతి",
+          "title_en": "Guru Nanak Jayanti"
+        },
+        {
+          "day": 17,
+          "title_te": "సంకష్టహర చతుర్థి",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 23,
+          "title_te": "సత్యసాయి జయంతి",
+          "title_en": "Sathya Sai Jayanti"
+        },
+        {
+          "day": 24,
+          "title_te": "సర్వోదయ ఏకాదశి",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 26,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        }
+      ]
+    },
+    "2027-12": {
+      "month_te": "డిసెంబర్",
+      "month_en": "December",
+      "festivals": [
+        {
+          "day": 3,
+          "title_te": "మూల కార్తె",
+          "title_en": "Moola Karte"
+        },
+        {
+          "day": 9,
+          "title_te": "మోక్షదా ఏకాదశి / గీతా జయంతి",
+          "title_en": "Mokshada Ekadashi / Gita Jayanti"
+        },
+        {
+          "day": 13,
+          "title_te": "ధనుర్మాసారంభం",
+          "title_en": "Dhanurmasa Start"
+        },
+        {
+          "day": 16,
+          "title_te": "సంకష్టహర చతుర్థి",
+          "title_en": "Sankashta Chaturthi"
+        },
+        {
+          "day": 23,
+          "title_te": "సర్వోదయ ఏకాదశి",
+          "title_en": "Ekadashi"
+        },
+        {
+          "day": 25,
+          "title_te": "క్రిస్మస్ పండుగ",
+          "title_en": "Christmas"
+        },
+        {
+          "day": 26,
+          "title_te": "మాస శివరాత్రి",
+          "title_en": "Masa Shivaratri"
+        },
+        {
+          "day": 27,
+          "title_te": "మార్గశిర అమావాస్య",
+          "title_en": "Margashira Amavasya"
+        }
+      ]
+    }
+  }
+}
