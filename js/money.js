@@ -772,9 +772,10 @@
       `).join('') : '<div class="text-slate-400 text-[10px]">No entries for this mini-tab in ' + ym + '.</div>';
     }
 
-    // 2. Trend Graph (last 14 days SVG)
+    // 2. Trend Graph (last 14 days SVG with amounts, Y-axis & tap readout)
     const svg = document.getElementById('moneyTrendGraph');
     const peakEl = document.getElementById('moneyTrendPeak');
+    const readoutEl = document.getElementById('moneyTrendReadout');
     if (svg) {
       const days = [];
       const now = new Date();
@@ -787,29 +788,55 @@
           .reduce((s, r) => s + Number(r.paise || 0), 0);
         days.push({ key, sum });
       }
+      window._ptTrendDays = days;
+      window.showTrendPoint = (idx) => {
+        const item = (window._ptTrendDays || [])[idx];
+        if (!item || !readoutEl) return;
+        readoutEl.textContent = `${item.key}: ${fmtInr(item.sum)}`;
+      };
       const vals = days.map(d => fromPaise(d.sum));
       const maxV = Math.max(...vals, 0);
       if (peakEl) peakEl.textContent = `Peak: ₹${Math.round(maxV).toLocaleString('en-IN')}`;
       if (maxV <= 0) {
-        svg.innerHTML = '<text x="150" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">No 14-day activity yet</text>';
+        svg.innerHTML = '<text x="150" y="48" text-anchor="middle" fill="#94a3b8" font-size="10">No 14-day activity yet</text>';
+        if (readoutEl) readoutEl.textContent = 'No entries in the last 14 days';
       } else {
+        const xMin = 36, xMax = 286, yTop = 18, yBot = 68;
         const pts = vals.map((v, i) => {
-          const x = (i / (vals.length - 1)) * 286 + 7;
-          const y = 56 - (v / maxV) * 44;
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
+          const x = xMin + (i / (vals.length - 1)) * (xMax - xMin);
+          const y = yBot - (v / maxV) * (yBot - yTop);
+          return { x, y, v, key: days[i].key };
+        });
+        const polyPts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const midV = Math.round(maxV / 2);
+        const lastNonZeroIdx = [...vals].reverse().findIndex(v => v > 0);
+        if (lastNonZeroIdx !== -1 && readoutEl) {
+          const activeIdx = vals.length - 1 - lastNonZeroIdx;
+          readoutEl.textContent = `${days[activeIdx].key}: ${fmtInr(days[activeIdx].sum)} (tap any dot)`;
+        }
         svg.innerHTML = `
-          <polyline fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
-          ${vals.map((v, i) => {
-            const x = (i / (vals.length - 1)) * 286 + 7;
-            const y = 56 - (v / maxV) * 44;
-            return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#34d399" />`;
-          }).join('')}
+          <line x1="${xMin}" y1="${yTop}" x2="${xMax}" y2="${yTop}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="2,2" />
+          <line x1="${xMin}" y1="${(yTop+yBot)/2}" x2="${xMax}" y2="${(yTop+yBot)/2}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="2,2" />
+          <line x1="${xMin}" y1="${yBot}" x2="${xMax}" y2="${yBot}" stroke="rgba(148,163,184,0.3)" />
+          <text x="${xMin-4}" y="${yTop+3}" text-anchor="end" fill="#94a3b8" font-size="8">₹${Math.round(maxV)}</text>
+          <text x="${xMin-4}" y="${(yTop+yBot)/2+3}" text-anchor="end" fill="#64748b" font-size="7.5">₹${midV}</text>
+          <text x="${xMin-4}" y="${yBot+2}" text-anchor="end" fill="#64748b" font-size="7.5">₹0</text>
+          <polyline fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${polyPts}" />
+          ${pts.map((p, i) => `
+            <g style="cursor:pointer" onclick="window.showTrendPoint && window.showTrendPoint(${i})">
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="transparent" />
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.v > 0 ? 3.2 : 2}" fill="${p.v > 0 ? '#34d399' : '#475569'}" />
+              ${p.v > 0 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(9, p.y - 6).toFixed(1)}" text-anchor="${i === pts.length - 1 ? 'end' : (i === 0 ? 'start' : 'middle')}" fill="#a7f3d0" font-size="8" font-weight="bold">₹${Math.round(p.v)}</text>` : ''}
+            </g>
+          `).join('')}
         `;
       }
       const dEl = document.getElementById('moneyTrendDates');
       if (dEl) {
-        const pick = [0, 3, 6, 10, 13].map(idx => days[idx]?.key?.slice(5) || '');
+        const pick = [0, 3, 6, 10, 13].map(idx => {
+          const ds = days[idx]?.key || '';
+          return ds ? `${ds.slice(8)}/${ds.slice(5, 7)}` : '';
+        });
         dEl.innerHTML = pick.map(lbl => `<span>${lbl}</span>`).join('');
       }
     }
