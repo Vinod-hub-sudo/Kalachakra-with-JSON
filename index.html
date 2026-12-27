@@ -1264,7 +1264,10 @@
               <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">📊 Admin 2.0 • Telemetry &amp; Visuals</div>
               <div class="text-[10px] text-slate-400">Live SW cache, trend sparklines &amp; tab engagement</div>
             </div>
-            <button type="button" onclick="window.renderAdminV2Hub && window.renderAdminV2Hub()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold shrink-0">↻ Sync</button>
+            <div class="flex flex-col items-end gap-0.5 shrink-0">
+              <button id="adminV2SyncBtn" type="button" data-i18n="admin.sync" onclick="window.syncAdminV2Hub && window.syncAdminV2Hub(this)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold active:scale-95 transition">↻ Sync</button>
+              <span id="adminV2SyncedAt" class="text-[9px] font-mono text-slate-400"></span>
+            </div>
           </div>
 
           <!-- 3-Column KPI + SVG Sparklines -->
@@ -1708,19 +1711,19 @@
   <!-- Bottom 6-Tab Navigation -->
   <nav role="tablist" aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 px-0.5 py-1.5 flex justify-around items-center" style="padding-bottom: max(6px, env(safe-area-inset-bottom));">
     <button type="button" data-tab="clock" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-amber-400">
-      <span class="text-base">🌐</span><span id="nav-lbl-clock" class="text-[9px] font-semibold mt-0.5">Clock</span>
+      <span class="text-base">🌐</span><span id="nav-lbl-clock" data-i18n="nav.clock" class="text-[9px] font-semibold mt-0.5">Clock</span>
     </button>
     <button type="button" data-tab="panchangam" onclick="switchTab('panchangam')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
-      <span class="text-base">🪔</span><span id="nav-lbl-panchangam" class="text-[9px] font-semibold mt-0.5">Panchangam</span>
+      <span class="text-base">🪔</span><span id="nav-lbl-panchangam" data-i18n="nav.panchangam" class="text-[9px] font-semibold mt-0.5">Panchangam</span>
     </button>
     <button type="button" data-tab="jyothishyam" onclick="switchTab('jyothishyam')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
-      <span class="text-base">🔮</span><span id="nav-lbl-jyothishyam" class="text-[9px] font-semibold mt-0.5">Jyothishyam</span>
+      <span class="text-base">🔮</span><span id="nav-lbl-jyothishyam" data-i18n="nav.jyothishyam" class="text-[9px] font-semibold mt-0.5">Jyothishyam</span>
     </button>
     <button type="button" data-tab="temples" onclick="switchTab('temples')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
-      <span class="text-base">🛕</span><span id="nav-lbl-temples" class="text-[9px] font-semibold mt-0.5">Temples</span>
+      <span class="text-base">🛕</span><span id="nav-lbl-temples" data-i18n="nav.temples" class="text-[9px] font-semibold mt-0.5">Temples</span>
     </button>
     <button type="button" data-tab="festivals" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">
-      <span class="text-base">🗓️</span><span id="nav-lbl-festivals" class="text-[9px] font-semibold mt-0.5">Festivals</span>
+      <span class="text-base">🗓️</span><span id="nav-lbl-festivals" data-i18n="nav.festivals" class="text-[9px] font-semibold mt-0.5">Festivals</span>
     </button>
 
   </nav>
@@ -1734,6 +1737,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="./js/app.js"></script>
+  <script src="./js/i18n.js"></script>
 
 <div id="ptPushAlertBox" style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.35);">
   <button id="ptEnablePushBtn" type="button" onclick="window.ptHandleEnablePushClick && window.ptHandleEnablePushClick()" style="width:100%;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-weight:700;cursor:pointer;">

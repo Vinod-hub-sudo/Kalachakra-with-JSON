@@ -12899,3 +12899,40 @@ const p = typeof getPanchangam === "function"
     setTimeout(() => window.renderAdminV2Hub && window.renderAdminV2Hub(), 600);
   }
 })();
+
+
+/* ===== Admin 2.0 Working Sync Button Helper (v1.3.52) ===== */
+window.syncAdminV2Hub = async (btnEl) => {
+  const btn = btnEl || document.getElementById('adminV2SyncBtn');
+  const stamp = document.getElementById('adminV2SyncedAt');
+  const syncLabel = (typeof window.t === 'function') ? window.t('admin.sync') : '↻ Sync';
+  const syncingLabel = (typeof window.t === 'function') ? window.t('admin.syncing') : 'Syncing…';
+  const syncedWord = (typeof window.t === 'function') ? window.t('admin.synced') : 'Synced';
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = syncingLabel;
+    btn.classList.add('opacity-60');
+  }
+  try {
+    if (typeof window.renderAdminV2Hub === 'function') {
+      await window.renderAdminV2Hub();
+    }
+    if (typeof window.applyDomTranslations === 'function') {
+      window.applyDomTranslations();
+    }
+    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    if (stamp) stamp.textContent = `${syncedWord} ${nowStr}`;
+  } catch (err) {
+    if (stamp) stamp.textContent = 'Sync err';
+    console.warn('Admin 2.0 sync error:', err);
+  } finally {
+    setTimeout(() => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = syncLabel;
+        btn.classList.remove('opacity-60');
+      }
+    }, 350);
+  }
+};
