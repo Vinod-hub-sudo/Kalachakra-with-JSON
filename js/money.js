@@ -99,6 +99,7 @@
       return;
     }
     panel.classList.remove('hidden');
+    panel.style.display = 'flex';
     const allLedger = loadJson(LEDGER_KEY, []);
     const { bankDelta, cashDelta } = computeLedgerDeltas(allLedger);
     const opening = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
@@ -132,7 +133,7 @@
     });
 
     const panel = document.getElementById('balEditorPanel');
-    if (panel) panel.classList.add('hidden');
+    if (panel) { panel.classList.add('hidden'); panel.style.display = 'none'; }
     showToast('moneyEntryToast', `Updated Bank ${fmtInr(targetBankPaise)} • Cash ${fmtInr(targetCashPaise)}`);
     try {
       const v = JSON.parse(localStorage.getItem(VEHICLE_KEY) || '{}');
@@ -205,6 +206,7 @@
     const panel = document.getElementById('moneyEditPanel');
     if (!panel) return;
     panel.classList.remove('hidden');
+    panel.style.display = 'flex';
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     setV('editTxId', tx.id);
     setV('editTxType', tx.type || 'expense');
@@ -213,13 +215,13 @@
     setV('editTxAmount', fromPaise(tx.paise || 0).toFixed(2).replace(/\.00$/, ''));
     setV('editTxDate', tx.date || new Date().toISOString().slice(0, 10));
     setV('editTxAccount', tx.account || (tx.type === 'credit_card' ? 'card' : 'bank'));
-    document.body.style.overflow = 'hidden';
+    
   };
 
   window.cancelEditMoneyEntry = () => {
     const panel = document.getElementById('moneyEditPanel');
-    if (panel) panel.classList.add('hidden');
-    document.body.style.overflow = '';
+    if (panel) { panel.classList.add('hidden'); panel.style.display = 'none'; }
+    
   };
 
   window.saveEditMoneyEntry = () => {
@@ -1034,7 +1036,8 @@
     const panel = document.getElementById('fuelEditPanel');
     if (!panel) return;
     panel.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+    panel.style.display = 'flex';
+    
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     const amtInr = fromPaise(row.paise || 0);
     const derivedPrice = (row.liters && row.liters > 0) ? (amtInr / row.liters) : 116.15;
@@ -1050,8 +1053,8 @@
 
   window.cancelEditFuelLog = () => {
     const panel = document.getElementById('fuelEditPanel');
-    if (panel) panel.classList.add('hidden');
-    document.body.style.overflow = '';
+    if (panel) { panel.classList.add('hidden'); panel.style.display = 'none'; }
+    
   };
 
   window.saveEditFuelLog = () => {
@@ -1089,6 +1092,15 @@
     showToast('fuelStatusMsg', 'All fuel logs cleared (0)');
     window.renderMoneyHub();
   };
+
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const mp = document.getElementById('moneyEditPanel');
+    const fp = document.getElementById('fuelEditPanel');
+    if (mp && !mp.classList.contains('hidden')) window.cancelEditMoneyEntry && window.cancelEditMoneyEntry();
+    if (fp && !fp.classList.contains('hidden')) window.cancelEditFuelLog && window.cancelEditFuelLog();
+  });
 
   const boot = () => {
     const inp = document.getElementById('moneyMonthInput');
