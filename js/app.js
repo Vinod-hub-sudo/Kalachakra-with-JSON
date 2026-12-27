@@ -12362,9 +12362,46 @@ const p = typeof getPanchangam === "function"
         const probs = d.hourly.map(h => numOrNull(h.chanceofrain) ?? 0);
         return probs.length ? Math.max(...probs) : 0;
       }),
-      uv_index_max: days.map(d => numOrNull(d.uvIndex)),
-      daylight_duration: [],
-      sunshine_duration: []
+      uv_index_max: days.map(d => {
+        const dUv = numOrNull(d.uvIndex);
+        const hUvs = Array.isArray(d.hourly)
+          ? d.hourly.map(h => numOrNull(h.uvIndex)).filter(v => v !== null)
+          : [];
+        const peak = hUvs.length ? Math.max(...hUvs) : null;
+        if (dUv !== null && peak !== null) return Math.max(dUv, peak);
+        return dUv ?? peak;
+      }),
+      daylight_duration: days.map(d => {
+        const astro = Array.isArray(d.astronomy) ? d.astronomy[0] : null;
+        if (!astro || !astro.sunrise || !astro.sunset) return null;
+        const toSec = (s) => {
+          const m = String(s).trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+          if (!m) return null;
+          let hh = parseInt(m[1], 10);
+          const mm = parseInt(m[2], 10);
+          const ap = m[3].toUpperCase();
+          if (ap === 'PM' && hh !== 12) hh += 12;
+          if (ap === 'AM' && hh === 12) hh = 0;
+          return hh * 3600 + mm * 60;
+        };
+        const sr = toSec(astro.sunrise);
+        const ss = toSec(astro.sunset);
+        if (sr === null || ss === null) return null;
+        let diff = ss - sr;
+        if (diff <= 0) diff += 86400;
+        return diff;
+      }),
+      sunshine_duration: days.map(d => {
+        const hSun = Array.isArray(d.hourly)
+          ? d.hourly.reduce((acc, h) => {
+              const cc = numOrNull(h.cloudcover);
+              const hrs = 3; // wttr.in j1 hourly buckets are 3-hour intervals
+              if (cc === null) return acc;
+              return acc + Math.max(0, 1 - cc / 100) * hrs * 3600;
+            }, 0)
+          : null;
+        return hSun !== null && hSun > 0 ? Math.round(hSun) : null;
+      })
     };
 
     return { current, daily, _source: 'wttr.in' };
@@ -12480,8 +12517,9 @@ const p = typeof getPanchangam === "function"
     setTxt('ptEnvTempMeta', `Dew ${dew !== null ? dew.toFixed(1) + '°C' : '—'}`);
     setTxt('ptEnvElevation', elevVal !== null ? `${Math.round(elevVal)} m` : '—');
 
-    const uvMax = Array.isArray(daily.uv_index_max) ? numOrNull(daily.uv_index_max[0]) : null;
-    const uvCur = numOrNull(aq.uv_index) ?? numOrNull(cur.uv_index) ?? uvMax;
+    const uvMaxRaw = Array.isArray(daily.uv_index_max) ? numOrNull(daily.uv_index_max[0]) : null;
+    const uvCur = numOrNull(aq.uv_index) ?? numOrNull(cur.uv_index) ?? uvMaxRaw;
+    const uvMax = (uvCur !== null && uvMaxRaw !== null) ? Math.max(uvCur, uvMaxRaw) : (uvMaxRaw ?? uvCur);
     setTxt('ptEnvUv', uvCur !== null ? uvCur.toFixed(1) : '—');
     setTxt('ptEnvUvMeta', `Max ${uvMax !== null ? uvMax.toFixed(1) : '—'}`);
 
@@ -12548,7 +12586,7 @@ const p = typeof getPanchangam === "function"
       strip.innerHTML = '';
     }
     const baseTime = new Date(payload.ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    const srcTag = forecast._source === 'wttr.in' ? 'wttr.in backup' : '';
+    const srcTag = forecast._source === 'wttr.in' ? 'wttr.in 3-day backup' : '';
     const extra = [statusSuffix, srcTag].filter(Boolean).join(' • ');
     setTxt('ptEnvUpdatedAt', extra ? `${baseTime} • ${extra}` : `Updated ${baseTime}`);
   }
