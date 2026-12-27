@@ -26,6 +26,15 @@
       { value: 'ppf', label: 'PPF / EPF' },
       { value: 'stocks', label: 'Equities / Stocks' }
     ],
+    credit_card: [
+      { value: 'cc_shopping', label: 'Shopping & Online' },
+      { value: 'cc_dining', label: 'Dining & Food' },
+      { value: 'cc_bills', label: 'Bills & Utilities' },
+      { value: 'cc_travel', label: 'Travel & Fuel' },
+      { value: 'cc_emi_fee', label: 'EMI / Card Fee' },
+      { value: 'cc_bill_payment', label: 'Card Bill Payment (Bank→CC)' },
+      { value: 'cc_other', label: 'Other Card Spend' }
+    ],
     debt: [
       { value: 'debt_given_out', label: 'Debt Given (Outflow)' },
       { value: 'debt_given_received', label: 'Debt Recovered (Inflow)' },
@@ -71,6 +80,7 @@
     let bankDelta = 0, cashDelta = 0;
     for (const tx of allLedger) {
       if (tx.bucket === 'debt_payable_pending') continue;
+      if ((tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment') continue;
       const p = Number(tx.paise || 0);
       const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
       const delta = isInflow ? p : -p;
@@ -169,6 +179,64 @@
   window.deleteMoneyEntry = (id) => {
     const ledger = loadJson(LEDGER_KEY, []).filter(x => x.id !== id);
     saveJson(LEDGER_KEY, ledger);
+    window.renderMoneyHub();
+  };
+
+  window.syncEditBucketOptions = (selectedVal) => {
+    const typeEl = document.getElementById('editTxType');
+    const bucketEl = document.getElementById('editTxBucket');
+    if (!typeEl || !bucketEl) return;
+    const opts = BUCKET_OPTIONS[typeEl.value] || BUCKET_OPTIONS.expense;
+    bucketEl.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+    if (selectedVal && opts.some(o => o.value === selectedVal)) bucketEl.value = selectedVal;
+  };
+
+  window.openEditMoneyEntry = (id) => {
+    const ledger = loadJson(LEDGER_KEY, []);
+    const tx = ledger.find(x => x.id === id);
+    if (!tx) return;
+    const panel = document.getElementById('moneyEditPanel');
+    if (!panel) return;
+    panel.classList.remove('hidden');
+    const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
+    setV('editTxId', tx.id);
+    setV('editTxType', tx.type || 'expense');
+    window.syncEditBucketOptions(tx.bucket || '');
+    setV('editTxTitle', tx.title || '');
+    setV('editTxAmount', fromPaise(tx.paise || 0).toFixed(2).replace(/\.00$/, ''));
+    setV('editTxDate', tx.date || new Date().toISOString().slice(0, 10));
+    setV('editTxAccount', tx.account || (tx.type === 'credit_card' ? 'card' : 'bank'));
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  window.cancelEditMoneyEntry = () => {
+    const panel = document.getElementById('moneyEditPanel');
+    if (panel) panel.classList.add('hidden');
+  };
+
+  window.saveEditMoneyEntry = () => {
+    const id = document.getElementById('editTxId')?.value || '';
+    if (!id) return;
+    const ledger = loadJson(LEDGER_KEY, []);
+    const tx = ledger.find(x => x.id === id);
+    if (!tx) return;
+    const newType = document.getElementById('editTxType')?.value || tx.type;
+    const newBucket = document.getElementById('editTxBucket')?.value || tx.bucket;
+    const newTitle = (document.getElementById('editTxTitle')?.value || '').trim() || newBucket.replace(/_/g, ' ');
+    const newAmt = Number(document.getElementById('editTxAmount')?.value || 0);
+    const newDate = document.getElementById('editTxDate')?.value || tx.date;
+    const newAccount = document.getElementById('editTxAccount')?.value || tx.account || 'bank';
+    if (!(newAmt > 0)) return;
+    tx.type = newType;
+    tx.bucket = newBucket;
+    tx.title = newTitle;
+    tx.paise = toPaise(newAmt);
+    tx.date = newDate;
+    tx.month = newDate.slice(0, 7);
+    tx.account = newAccount;
+    saveJson(LEDGER_KEY, ledger);
+    window.cancelEditMoneyEntry();
+    showToast('moneyEntryToast', `Updated ${newTitle}`);
     window.renderMoneyHub();
   };
 
@@ -338,7 +406,29 @@
   }
 
   window.renderMoneyHub = () => {
-    const allLedger = loadJson(LEDGER_KEY, []);
+    let allLedger = loadJson(LEDGER_KEY, []);
+    const rawDebts = loadJson(DEBT_KEY, []);
+    let ledgerMutated = false;
+    for (const d of rawDebts) {
+      const kind = d.kind || (d.dtype === 'lent' ? 'given' : 'payable');
+      const hasLinked = allLedger.some(tx => tx.linkedDebtId === d.id);
+      if (!hasLinked) {
+        const dt = d.givenDate || d.createdAt || d.dueDate || new Date().toISOString().slice(0, 10);
+        allLedger.unshift({
+          id: 'tx_sync_' + d.id,
+          date: dt,
+          month: dt.slice(0, 7),
+          type: 'debt',
+          bucket: kind === 'given' ? 'debt_given_out' : 'debt_payable_pending',
+          account: d.account || 'bank',
+          title: kind === 'given' ? `Debt given to ${d.name}` : `Payable to ${d.name}${d.settled ? '' : ' (Pending)'}`,
+          paise: Number(d.paise || 0),
+          linkedDebtId: d.id
+        });
+        ledgerMutated = true;
+      }
+    }
+    if (ledgerMutated) saveJson(LEDGER_KEY, allLedger);
     const opening = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
     let bankBal = Number(opening.bankPaise || 0);
     let cashBal = Number(opening.cashPaise || 0);
@@ -346,6 +436,7 @@
     // Live cumulative balance across all ledger entries (Bank vs Cash)
     for (const tx of allLedger) {
       if (tx.bucket === 'debt_payable_pending') continue;
+      if ((tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment') continue;
       const p = Number(tx.paise || 0);
       const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
       const delta = isInflow ? p : -p;
@@ -397,10 +488,11 @@
     // Monthly KPIs
     const ym = currentMonth();
     const ledger = allLedger.filter(x => x.month === ym);
-    let inc = 0, exp = 0, inv = 0, needs = 0, wants = 0, fuel = 0, debtOut = 0;
+    let inc = 0, exp = 0, inv = 0, ccSpend = 0, needs = 0, wants = 0, fuel = 0, debtOut = 0;
     for (const tx of ledger) {
       if (tx.type === 'income' || tx.bucket === 'debt_given_received') inc += tx.paise;
       else if (tx.type === 'investment') inv += tx.paise;
+      else if (tx.type === 'credit_card') { if (tx.bucket !== 'cc_bill_payment') ccSpend += tx.paise; else exp += tx.paise; }
       else if (tx.type === 'debt') { if (tx.bucket !== 'debt_payable_pending') { exp += tx.paise; debtOut += tx.paise; } }
       else {
         exp += tx.paise;
@@ -411,16 +503,18 @@
     }
     setT('moneyKpiIncome', fmtInr(inc));
     setT('moneyKpiSpend', fmtInr(exp));
+    setT('moneyKpiCc', fmtInr(ccSpend));
     setT('moneyKpiInvest', fmtInr(inv));
     setT('moneyKpiSurplus', fmtInr(inc - exp - inv));
     setT('moneyEntryCount', `${ledger.length} ${ledger.length === 1 ? 'entry' : 'entries'}`);
 
-    const totalOut = Math.max(1, needs + wants + fuel + debtOut + inv);
+    const totalOut = Math.max(1, needs + wants + ccSpend + fuel + debtOut + inv);
     const bar = document.getElementById('moneyCashflowBar');
     if (bar) {
       bar.innerHTML = [
         `<div class="bg-amber-400/80 h-full" style="width:${(needs/totalOut*100).toFixed(1)}%"></div>`,
         `<div class="bg-rose-400/80 h-full" style="width:${(wants/totalOut*100).toFixed(1)}%"></div>`,
+        `<div class="bg-fuchsia-400/85 h-full" style="width:${(ccSpend/totalOut*100).toFixed(1)}%" title="Credit Card"></div>`,
         `<div class="bg-sky-400/80 h-full" style="width:${(fuel/totalOut*100).toFixed(1)}%"></div>`,
         `<div class="bg-purple-400/80 h-full" style="width:${(debtOut/totalOut*100).toFixed(1)}%"></div>`,
         `<div class="bg-emerald-400/80 h-full" style="width:${(inv/totalOut*100).toFixed(1)}%"></div>`
@@ -454,9 +548,9 @@
         return getIsoWeekKey(ds);
       };
 
-      const typeOrder = ['income', 'expense', 'investment', 'debt'];
-      const typeLabels = { income: 'Income', expense: 'Expense', investment: 'Investment', debt: 'Debt' };
-      const typeColors = { income: 'text-emerald-300', expense: 'text-amber-300', investment: 'text-sky-300', debt: 'text-purple-300' };
+      const typeOrder = ['income', 'expense', 'credit_card', 'investment', 'debt'];
+      const typeLabels = { income: 'Income', expense: 'Expense', credit_card: 'Credit Card', investment: 'Investment', debt: 'Debt' };
+      const typeColors = { income: 'text-emerald-300', expense: 'text-amber-300', credit_card: 'text-fuchsia-300', investment: 'text-sky-300', debt: 'text-purple-300' };
 
       if (!sourceRows.length) {
         listEl.innerHTML = '<div class="text-slate-400 text-[11px]">No entries found for the selected type.</div>';
@@ -465,7 +559,9 @@
         for (const tp of typeOrder) {
           const items = sourceRows.filter(r => r.type === tp);
           if (!items.length) continue;
-          const tpTotal = items.reduce((s, r) => s + (r.paise || 0), 0);
+          const tpTotal = tp === 'debt'
+            ? items.reduce((s, r) => s + ((r.bucket === 'debt_given_out' || r.bucket === 'debt_given_received') ? (r.paise || 0) : -(r.paise || 0)), 0)
+            : items.reduce((s, r) => s + (r.paise || 0), 0);
           html += `<div class="space-y-1.5 pt-1.5">
             <div class="flex items-center justify-between border-b border-white/10 pb-0.5">
               <span class="text-[10px] font-bold uppercase tracking-wider ${typeColors[tp] || 'text-slate-200'}">${typeLabels[tp] || tp}</span>
@@ -479,14 +575,19 @@
           }
           for (const pk of Object.keys(byPeriod).sort().reverse()) {
             const pRows = byPeriod[pk];
-            const pSum = pRows.reduce((s, r) => s + (r.paise || 0), 0);
+            const pSum = tp === 'debt'
+              ? pRows.reduce((s, r) => s + ((r.bucket === 'debt_given_out' || r.bucket === 'debt_given_received') ? (r.paise || 0) : -(r.paise || 0)), 0)
+              : pRows.reduce((s, r) => s + (r.paise || 0), 0);
             html += `<div class="pl-1.5 space-y-1">
               <div class="flex items-center justify-between text-[9px] font-mono text-slate-400 pt-0.5">
                 <span>${periodMode.toUpperCase()}: ${pk}</span>
                 <span>${fmtInr(pSum)}</span>
               </div>` + pRows.map((tx) => {
-                const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
-                const acc = (tx.account || 'bank') === 'cash' ? '💵' : '🏦';
+                const isPositive = tx.type === 'income' || tx.bucket === 'debt_given_out' || tx.bucket === 'debt_given_received';
+                const acc = tx.type === 'credit_card' || tx.account === 'card' ? '💳' : ((tx.account || 'bank') === 'cash' ? '💵' : '🏦');
+                const amtColor = isPositive
+                  ? 'text-emerald-300'
+                  : (tx.type === 'credit_card' ? 'text-fuchsia-300' : (tx.type === 'investment' ? 'text-sky-300' : (tx.type === 'debt' ? 'text-rose-300' : 'text-amber-200')));
                 return `
                 <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
                   <div class="min-w-0">
@@ -494,9 +595,10 @@
                     <div class="text-[10px] text-slate-400">${tx.date} • ${String(tx.bucket || '').replace(/_/g, ' ')}</div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
-                    <span class="font-mono font-bold ${isInflow ? 'text-emerald-300' : (tx.type === 'investment' ? 'text-sky-300' : (tx.type === 'debt' ? 'text-purple-300' : 'text-amber-200'))}">
-                      ${isInflow ? '+' : '-'}${fmtInr(tx.paise)}
+                    <span class="font-mono font-bold ${amtColor}">
+                      ${isPositive ? '+' : '-'}${fmtInr(tx.paise)}
                     </span>
+                    <button type="button" onclick="window.openEditMoneyEntry('${tx.id}')" class="text-[10px] text-slate-400 hover:text-amber-300 px-1" title="Edit">✎</button>
                     <button type="button" onclick="window.deleteMoneyEntry('${tx.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
                   </div>
                 </div>`;
