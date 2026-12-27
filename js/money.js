@@ -136,6 +136,7 @@
     showToast('moneyEntryToast', `Updated Bank ${fmtInr(targetBankPaise)} • Cash ${fmtInr(targetCashPaise)}`);
     window.setMoneyToolTab('money');
     window.renderMoneyHub();
+    window.renderMoneyVisuals && window.renderMoneyVisuals();
   };
 
   window.editOpeningBalances = () => window.toggleBalanceEditor('bank');
@@ -456,13 +457,18 @@
     const payList = debts.filter(d => d.kind === 'payable');
     const givenOpen = givenList.filter(d => !d.settled).reduce((s, d) => s + (d.paise || 0), 0);
     const payOpen = payList.filter(d => !d.settled).reduce((s, d) => s + (d.paise || 0), 0);
-    const netWorth = liquidTotal + givenOpen - payOpen;
+    const investCumulative = allLedger
+      .filter(tx => tx.type === 'investment')
+      .reduce((s, tx) => s + Number(tx.paise || 0), 0);
+    const netExInv = liquidTotal + givenOpen - payOpen;
+    const netIncInv = netExInv + investCumulative;
 
     const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setT('moneyLiquidTotal', fmtInr(liquidTotal));
     setT('moneyBankBal', fmtInr(bankBal));
     setT('moneyCashBal', fmtInr(cashBal));
-    setT('moneyNetWorth', fmtInr(netWorth));
+    setT('moneyNetExInv', fmtInr(netExInv));
+    setT('moneyNetIncInv', fmtInr(netIncInv));
     setT('debtGivenTotal', fmtInr(givenOpen));
     setT('debtPayTotal', fmtInr(payOpen));
 
@@ -610,6 +616,8 @@
       }
     }
 
+    window.renderMoneyVisuals && window.renderMoneyVisuals();
+
     // Fuel stats & sparkline
     const logs = loadJson(FUEL_KEY, []);
     const stats = computeMileageStats(logs);
@@ -685,6 +693,116 @@
     if (typeof window.openDrawerFeature === 'function') window.openDrawerFeature('money');
     else if (typeof window.switchTab === 'function') window.switchTab('money');
     setTimeout(() => window.setMoneyToolTab(tool), 60);
+  };
+
+
+  window._ptMoneyVizType = 'all';
+  window.setMoneyVizType = (tp) => {
+    window._ptMoneyVizType = tp || 'all';
+    document.querySelectorAll('#moneyVizTabs [data-viz-type]').forEach(btn => {
+      const active = btn.getAttribute('data-viz-type') === window._ptMoneyVizType;
+      btn.className = active
+        ? 'px-2.5 py-1 rounded-lg bg-indigo-500/30 border border-indigo-400/50 text-indigo-100 font-bold shrink-0'
+        : 'px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0';
+    });
+    window.renderMoneyVisuals && window.renderMoneyVisuals();
+  };
+
+  window.renderMoneyVisuals = () => {
+    const vizType = window._ptMoneyVizType || 'all';
+    const allLedger = loadJson(LEDGER_KEY, []);
+    const ym = currentMonth();
+    const monthRows = allLedger.filter(tx => tx.month === ym && tx.bucket !== 'debt_payable_pending');
+    const filtered = vizType === 'all' ? monthRows : monthRows.filter(tx => tx.type === vizType);
+
+    const totalViz = filtered.reduce((s, r) => s + Number(r.paise || 0), 0);
+    const sumEl = document.getElementById('moneyVizSummary');
+    if (sumEl) sumEl.textContent = `${vizType.toUpperCase()}: ${fmtInr(totalViz)}`;
+
+    // 1. Bars (by bucket/category)
+    const barBox = document.getElementById('moneyBarChart');
+    if (barBox) {
+      const byBucket = {};
+      for (const r of filtered) {
+        const k = String(r.bucket || r.type || 'other').replace(/_/g, ' ');
+        byBucket[k] = (byBucket[k] || 0) + Number(r.paise || 0);
+      }
+      const entries = Object.entries(byBucket).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const maxB = Math.max(1, ...entries.map(e => e[1]));
+      barBox.innerHTML = entries.length ? entries.map(([label, val]) => `
+        <div class="space-y-0.5">
+          <div class="flex justify-between text-[10px] font-mono">
+            <span class="text-slate-200 capitalize">${label}</span>
+            <span class="text-indigo-200">${fmtInr(val)}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-emerald-400" style="width:${Math.max(4, (val / maxB) * 100).toFixed(1)}%"></div>
+          </div>
+        </div>
+      `).join('') : '<div class="text-slate-400 text-[10px]">No entries for this mini-tab in ' + ym + '.</div>';
+    }
+
+    // 2. Trend Graph (last 14 days SVG)
+    const svg = document.getElementById('moneyTrendGraph');
+    const peakEl = document.getElementById('moneyTrendPeak');
+    if (svg) {
+      const days = [];
+      const now = new Date();
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const sum = allLedger
+          .filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' || r.type === vizType))
+          .reduce((s, r) => s + Number(r.paise || 0), 0);
+        days.push({ key, sum });
+      }
+      const vals = days.map(d => fromPaise(d.sum));
+      const maxV = Math.max(...vals, 0);
+      if (peakEl) peakEl.textContent = `Peak: ₹${Math.round(maxV).toLocaleString('en-IN')}`;
+      if (maxV <= 0) {
+        svg.innerHTML = '<text x="150" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">No 14-day activity yet</text>';
+      } else {
+        const pts = vals.map((v, i) => {
+          const x = (i / (vals.length - 1)) * 286 + 7;
+          const y = 56 - (v / maxV) * 44;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        svg.innerHTML = `
+          <polyline fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+          ${vals.map((v, i) => {
+            const x = (i / (vals.length - 1)) * 286 + 7;
+            const y = 56 - (v / maxV) * 44;
+            return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#34d399" />`;
+          }).join('')}
+        `;
+      }
+    }
+
+    // 3. 28-Day Heat Map
+    const hm = document.getElementById('moneyHeatMap');
+    if (hm) {
+      const cells = [];
+      const now = new Date();
+      for (let i = 27; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const sum = allLedger
+          .filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' || r.type === vizType))
+          .reduce((s, r) => s + Number(r.paise || 0), 0);
+        cells.push({ key, sum });
+      }
+      const maxH = Math.max(1, ...cells.map(c => c.sum));
+      hm.innerHTML = cells.map(c => {
+        const ratio = c.sum / maxH;
+        const cls = c.sum === 0 ? 'bg-white/5 text-slate-500'
+          : ratio < 0.34 ? 'bg-indigo-500/30 text-indigo-100'
+          : ratio < 0.67 ? 'bg-indigo-500/60 text-white'
+          : 'bg-emerald-400/80 text-slate-950 font-bold';
+        return `<div title="${c.key}: ${fmtInr(c.sum)}" class="h-6 rounded flex items-center justify-center text-[8px] font-mono ${cls}">${c.key.slice(8)}</div>`;
+      }).join('');
+    }
   };
 
   const boot = () => {
