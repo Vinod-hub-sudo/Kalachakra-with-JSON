@@ -1100,6 +1100,8 @@
     const fp = document.getElementById('fuelEditPanel');
     if (mp && !mp.classList.contains('hidden')) window.cancelEditMoneyEntry && window.cancelEditMoneyEntry();
     if (fp && !fp.classList.contains('hidden')) window.cancelEditFuelLog && window.cancelEditFuelLog();
+    const pp = document.getElementById('personalEventEditModal');
+    if (pp && !pp.classList.contains('hidden')) window.cancelEditPersonalEvent && window.cancelEditPersonalEvent();
   });
 
   const boot = () => {

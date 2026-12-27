@@ -1221,33 +1221,53 @@
           <div id="personalCalDayDetail" class="pt-1 text-xs"></div>
         </div>
 
-        <!-- Add / Edit Birthday / Anniversary / Personal Event Form -->
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <input id="peEditIdInput" type="hidden" value="" />
-          <input id="peTitleInput" type="text" placeholder="Name / Event (e.g. Rudransh Birthday)" class="col-span-2 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
-          <div>
-            <label class="text-[10px] text-slate-400 block mb-0.5">Date</label>
-            <input id="peDateInput" type="date" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
+        <!-- Add Personal Event Trigger (Opens Centered Modal) -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="text-[11px] text-slate-300">Manage birthdays, anniversaries &amp; reminders</div>
+          <button type="button" onclick="window.openAddPersonalEventModal && window.openAddPersonalEventModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shrink-0">+ Add Event</button>
+        </div>
+
+      <!-- Personal Event Edit Modal (Same Approach as Money & Fuel) -->
+      <div id="personalEventEditModal" onclick="if (event.target === this) window.cancelEditPersonalEvent && window.cancelEditPersonalEvent()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85">
+        <div class="w-full max-w-md max-h-[90vh] overflow-y-auto p-4 rounded-2xl bg-slate-900 border border-amber-400/60 shadow-2xl shadow-amber-950/50 space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <span id="peModalTitle" class="text-xs font-bold text-amber-300 uppercase tracking-wider">✎ Edit Personal Event</span>
+            <button type="button" onclick="window.cancelEditPersonalEvent && window.cancelEditPersonalEvent()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
           </div>
-          <div>
-            <label class="text-[10px] text-slate-400 block mb-0.5">Time (Optional)</label>
-            <input id="peTimeInput" type="time" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-sky-200 font-mono" />
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <input id="peEditIdInput" type="hidden" value="" />
+            <div class="col-span-2 space-y-1">
+              <label for="peTitleInput" class="text-[10px] text-slate-400 pl-0.5">Name / Event</label>
+              <input id="peTitleInput" type="text" placeholder="Name / Event (e.g. Birthday / Anniversary)" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            </div>
+            <div class="space-y-1">
+              <label for="peDateInput" class="text-[10px] text-slate-400 pl-0.5">Date</label>
+              <input id="peDateInput" type="date" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label for="peTimeInput" class="text-[10px] text-slate-400 pl-0.5">Time (Optional)</label>
+              <input id="peTimeInput" type="time" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-sky-200 font-mono" />
+            </div>
+            <div class="col-span-2 space-y-1">
+              <label for="peCategoryInput" class="text-[10px] text-slate-400 pl-0.5">Category</label>
+              <select id="peCategoryInput" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white">
+                <option value="birthday">🎂 Birthday (Annual)</option>
+                <option value="anniversary">💍 Anniversary (Annual)</option>
+                <option value="vratam">🪔 Vratam / Puja</option>
+                <option value="reminder">🔔 Personal Reminder</option>
+              </select>
+            </div>
+            <div class="col-span-2 space-y-1">
+              <label for="peNotesInput" class="text-[10px] text-slate-400 pl-0.5">Notes</label>
+              <input id="peNotesInput" type="text" placeholder="Notes (optional)" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            </div>
           </div>
-          <select id="peCategoryInput" class="col-span-2 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white">
-            <option value="birthday">🎂 Birthday (Annual)</option>
-            <option value="anniversary">💍 Anniversary (Annual)</option>
-            <option value="vratam">🪔 Personal Vratam / Puja</option>
-            <option value="event">📌 Custom Event</option>
-          </select>
-          <div class="col-span-2 flex gap-2">
-            <button id="peSaveBtn" type="button" onclick="addPersonalUserEvent()" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs shadow">
-              + Save to My Personal Calendar
-            </button>
-            <button id="peCancelEditBtn" type="button" onclick="cancelEditPersonalEvent()" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs">
-              Cancel
-            </button>
+          <div class="flex justify-end gap-2 pt-1 border-t border-white/10">
+            <button id="peCancelEditBtn" type="button" onclick="cancelEditPersonalEvent()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold">Cancel</button>
+            <button id="peSaveBtn" type="button" onclick="addPersonalUserEvent()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">+ Save to My Personal Calendar</button>
           </div>
         </div>
+      </div>
 
         <div id="personalEventsList" class="space-y-1.5"></div>
       </div>

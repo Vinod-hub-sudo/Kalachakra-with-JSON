@@ -10331,9 +10331,24 @@ setAppLanguage(currentLang);
       if (dateEl) dateEl.value = ev.date || '';
       if (timeEl) timeEl.value = ev.time || '';
       if (catEl) catEl.value = ev.category || 'birthday';
+      const modal = document.getElementById('personalEventEditModal');
+      const modalTitle = document.getElementById('peModalTitle');
+      if (modalTitle) modalTitle.textContent = '✎ Edit Personal Event';
       if (saveBtn) saveBtn.textContent = '💾 Update Event';
       if (cancelBtn) cancelBtn.classList.remove('hidden');
-      if (titleEl) titleEl.focus();
+      if (modal) { modal.classList.remove('hidden'); modal.style.display = 'flex'; }
+      if (titleEl) setTimeout(() => titleEl.focus(), 40);
+    };
+
+    window.openAddPersonalEventModal = () => {
+      window.cancelEditPersonalEvent && window.cancelEditPersonalEvent();
+      const modal = document.getElementById('personalEventEditModal');
+      const modalTitle = document.getElementById('peModalTitle');
+      const saveBtn = document.getElementById('peSaveBtn');
+      if (modalTitle) modalTitle.textContent = '+ Add Personal Event';
+      if (saveBtn) saveBtn.textContent = '+ Save to My Personal Calendar';
+      if (modal) { modal.classList.remove('hidden'); modal.style.display = 'flex'; }
+      setTimeout(() => document.getElementById('peTitleInput')?.focus(), 40);
     };
 
     window.cancelEditPersonalEvent = () => {
@@ -10347,6 +10362,8 @@ setAppLanguage(currentLang);
       if (timeEl) timeEl.value = '';
       if (saveBtn) saveBtn.textContent = '+ Save to My Personal Calendar';
       if (cancelBtn) cancelBtn.classList.add('hidden');
+      const modal = document.getElementById('personalEventEditModal');
+      if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
     };
 
     window.addPersonalUserEvent = () => {
