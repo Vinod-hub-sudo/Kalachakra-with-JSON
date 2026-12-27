@@ -134,6 +134,12 @@
     const panel = document.getElementById('balEditorPanel');
     if (panel) panel.classList.add('hidden');
     showToast('moneyEntryToast', `Updated Bank ${fmtInr(targetBankPaise)} • Cash ${fmtInr(targetCashPaise)}`);
+    try {
+      const v = JSON.parse(localStorage.getItem(VEHICLE_KEY) || '{}');
+      const cEl = document.getElementById('fuelCompanySelect');
+      if (cEl && v.company) { cEl.value = v.company; window.onFuelVehicleChange(v.model || ''); }
+      else window.saveFuelVehiclePref();
+    } catch (_) {}
     window.setMoneyToolTab('money');
     window.renderMoneyHub();
     window.renderMoneyVisuals && window.renderMoneyVisuals();
@@ -363,7 +369,7 @@
       type: 'expense',
       bucket: 'fuel',
       account,
-      title: `Access 125 Fuel (${liters.toFixed(2)}L @ ${odo}km${isFullTank ? ' • Full' : ' • Partial'})`,
+      title: `${getFuelVehicleLabel()} Fuel (${liters.toFixed(2)}L @ ${odo}km${isFullTank ? ' • Full' : ' • Partial'})`,
       paise: toPaise(amt)
     });
     saveJson(LEDGER_KEY, ledger);
@@ -460,7 +466,16 @@
     const investCumulative = allLedger
       .filter(tx => tx.type === 'investment')
       .reduce((s, tx) => s + Number(tx.paise || 0), 0);
-    const netExInv = liquidTotal + givenOpen - payOpen;
+    // Unpaid Credit Card debt = cumulative CC spends minus CC bill payments
+    let ccUnpaidPaise = 0;
+    for (const tx of allLedger) {
+      if (tx.type === 'credit_card') {
+        if (tx.bucket === 'cc_bill_payment') ccUnpaidPaise -= Number(tx.paise || 0);
+        else ccUnpaidPaise += Number(tx.paise || 0);
+      }
+    }
+    ccUnpaidPaise = Math.max(0, ccUnpaidPaise);
+    const netExInv = liquidTotal + givenOpen - payOpen - ccUnpaidPaise;
     const netIncInv = netExInv + investCumulative;
 
     const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -511,7 +526,7 @@
     setT('moneyKpiSpend', fmtInr(exp));
     setT('moneyKpiCc', fmtInr(ccSpend));
     setT('moneyKpiInvest', fmtInr(inv));
-    setT('moneyKpiSurplus', fmtInr(inc - exp - inv));
+    setT('moneyKpiSurplus', fmtInr(inc - exp - inv - ccSpend));
     setT('moneyEntryCount', `${ledger.length} ${ledger.length === 1 ? 'entry' : 'entries'}`);
 
     const totalOut = Math.max(1, needs + wants + ccSpend + fuel + debtOut + inv);
@@ -673,20 +688,26 @@
   };
 
   window.setMoneyToolTab = (tool) => {
-    const mode = tool === 'fuel' ? 'fuel' : 'money';
+    const mode = (tool === 'fuel' || tool === 'analytics') ? tool : 'money';
     document.querySelectorAll('#tab-money [data-tool-panel]').forEach(el => {
       const show = el.getAttribute('data-tool-panel') === mode;
       el.classList.toggle('hidden', !show);
     });
+    const styleBtn = (id, activeCls) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.className = btn.id === activeCls
+        ? 'py-2 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition'
+        : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    };
     const mBtn = document.getElementById('toolTabMoney');
+    const aBtn = document.getElementById('toolTabAnalytics');
     const fBtn = document.getElementById('toolTabFuel');
-    if (mBtn) mBtn.className = mode === 'money'
-      ? 'py-2 rounded-xl text-xs font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition'
-      : 'py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
-    if (fBtn) fBtn.className = mode === 'fuel'
-      ? 'py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-sky-200 transition'
-      : 'py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    if (mBtn) mBtn.className = mode === 'money' ? 'py-2 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    if (aBtn) aBtn.className = mode === 'analytics' ? 'py-2 rounded-xl text-[11px] font-bold bg-indigo-500/30 border border-indigo-400/50 text-indigo-100 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    if (fBtn) fBtn.className = mode === 'fuel' ? 'py-2 rounded-xl text-[11px] font-bold bg-sky-500/25 border border-sky-400/40 text-sky-200 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
     if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
+    if (mode === 'analytics' && typeof window.renderMoneyVisuals === 'function') window.renderMoneyVisuals();
   };
 
   window.openTool = (tool) => {
@@ -723,8 +744,17 @@
     const barBox = document.getElementById('moneyBarChart');
     if (barBox) {
       const byBucket = {};
+      const flowLabels = {
+        income: 'Income (Inflow)',
+        expense: 'Expenditure (Outflow)',
+        credit_card: 'Credit Card Spend',
+        investment: 'Investment (SIP/ETF)',
+        debt: 'Debt / Settlement'
+      };
       for (const r of filtered) {
-        const k = String(r.bucket || r.type || 'other').replace(/_/g, ' ');
+        const k = vizType === 'all'
+          ? (flowLabels[r.type] || String(r.type || 'other'))
+          : String(r.bucket || r.type || 'other').replace(/_/g, ' ');
         byBucket[k] = (byBucket[k] || 0) + Number(r.paise || 0);
       }
       const entries = Object.entries(byBucket).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -777,6 +807,11 @@
           }).join('')}
         `;
       }
+      const dEl = document.getElementById('moneyTrendDates');
+      if (dEl) {
+        const pick = [0, 3, 6, 10, 13].map(idx => days[idx]?.key?.slice(5) || '');
+        dEl.innerHTML = pick.map(lbl => `<span>${lbl}</span>`).join('');
+      }
     }
 
     // 3. 28-Day Heat Map
@@ -802,6 +837,83 @@
           : 'bg-emerald-400/80 text-slate-950 font-bold';
         return `<div title="${c.key}: ${fmtInr(c.sum)}" class="h-6 rounded flex items-center justify-center text-[8px] font-mono ${cls}">${c.key.slice(8)}</div>`;
       }).join('');
+    }
+  };
+
+
+  const VEHICLE_KEY = 'panchtattva_fuel_vehicle_v1';
+  const VEHICLE_MODELS = {
+    Suzuki: [
+      { model: 'Access 125', refKmpl: 48 },
+      { model: 'Avenis 125', refKmpl: 47 },
+      { model: 'Burgman Street 125', refKmpl: 48 },
+      { model: 'Gixxer 155', refKmpl: 45 }
+    ],
+    Honda: [
+      { model: 'Activa 6G', refKmpl: 47 },
+      { model: 'Dio 125', refKmpl: 48 },
+      { model: 'SP 125', refKmpl: 60 },
+      { model: 'Shine 125', refKmpl: 55 }
+    ],
+    TVS: [
+      { model: 'Jupiter 125', refKmpl: 50 },
+      { model: 'Ntorq 125', refKmpl: 42 },
+      { model: 'Apache RTR 160', refKmpl: 45 },
+      { model: 'Raider 125', refKmpl: 56 }
+    ],
+    Hero: [
+      { model: 'Splendor Plus', refKmpl: 65 },
+      { model: 'HF Deluxe', refKmpl: 65 },
+      { model: 'Destini 125', refKmpl: 50 },
+      { model: 'Xtreme 125R', refKmpl: 60 }
+    ],
+    Bajaj: [
+      { model: 'Pulsar 150', refKmpl: 47 },
+      { model: 'Pulsar N160', refKmpl: 50 },
+      { model: 'Freedom 125', refKmpl: 65 }
+    ],
+    Yamaha: [
+      { model: 'RayZR 125 Fi', refKmpl: 54 },
+      { model: 'Fascino 125 Fi', refKmpl: 55 },
+      { model: 'MT-15 V2', refKmpl: 48 }
+    ],
+    'Royal Enfield': [
+      { model: 'Classic 350', refKmpl: 35 },
+      { model: 'Hunter 350', refKmpl: 36 },
+      { model: 'Meteor 350', refKmpl: 34 }
+    ]
+  };
+
+  function getFuelVehicleLabel() {
+    try {
+      const v = JSON.parse(localStorage.getItem(VEHICLE_KEY) || '{}');
+      if (v.company && v.model) return `${v.company} ${v.model}`;
+      if (v.company) return v.company;
+    } catch (_) {}
+    return 'Vehicle';
+  }
+
+  window.onFuelVehicleChange = (presetModel) => {
+    const compEl = document.getElementById('fuelCompanySelect');
+    const modEl = document.getElementById('fuelModelSelect');
+    if (!compEl || !modEl) return;
+    const models = VEHICLE_MODELS[compEl.value] || [];
+    modEl.innerHTML = '<option value="">Select Model</option>' + models.map(m => `<option value="${m.model}" data-kmpl="${m.refKmpl}">${m.model}</option>`).join('');
+    if (presetModel) modEl.value = presetModel;
+    window.saveFuelVehiclePref();
+  };
+
+  window.saveFuelVehiclePref = () => {
+    const comp = document.getElementById('fuelCompanySelect')?.value || '';
+    const model = document.getElementById('fuelModelSelect')?.value || '';
+    const models = VEHICLE_MODELS[comp] || [];
+    const found = models.find(m => m.model === model);
+    try { localStorage.setItem(VEHICLE_KEY, JSON.stringify({ company: comp, model, refKmpl: found ? found.refKmpl : null })); } catch (_) {}
+    const meta = document.getElementById('fuelVehicleMeta');
+    if (meta) {
+      meta.textContent = (comp && model)
+        ? `${comp} ${model} • Ref mileage: ~${found ? found.refKmpl : 45} km/L (India real-world)`
+        : 'Select bike/scooty company & model for reference mileage';
     }
   };
 
