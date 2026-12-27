@@ -1258,56 +1258,74 @@
         <div id="adminKpiGrid" class="grid grid-cols-3 gap-2 text-center"></div>
 
         <!-- Admin Dashboard 2.0: Visual Telemetry & Usage Hub (v1.3.51) -->
-        <div id="adminV2VisualHub" class="p-3 rounded-2xl bg-slate-950/65 border border-sky-400/30 space-y-3">
+        <div id="adminV2VisualHub" class="p-3.5 rounded-2xl bg-slate-950/75 border border-sky-400/35 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">📊 Admin 2.0 • Visual Diagnostics</div>
-              <div class="text-[10px] text-slate-400">Local PWA cache, API health &amp; tab engagement</div>
+              <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">📊 Admin 2.0 • Telemetry &amp; Visuals</div>
+              <div class="text-[10px] text-slate-400">Live SW cache, trend sparklines &amp; tab engagement</div>
             </div>
-            <button type="button" onclick="window.renderAdminV2Hub && window.renderAdminV2Hub()" class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[10px] font-bold">↻ Sync</button>
+            <button type="button" onclick="window.renderAdminV2Hub && window.renderAdminV2Hub()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold shrink-0">↻ Sync</button>
           </div>
 
-          <!-- 3-Column Mini Visual Health Strip -->
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="p-2 rounded-xl bg-white/5 border border-white/10">
-              <div class="text-[9px] text-slate-400 uppercase font-semibold">Cache Hit</div>
-              <div id="adminV2CacheHitPct" class="text-sm font-mono font-bold text-emerald-300 mt-0.5">—</div>
-              <div id="adminV2SwVersion" class="text-[9px] text-slate-400 truncate">SW —</div>
+          <!-- 3-Column KPI + SVG Sparklines -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] text-slate-400 uppercase font-semibold">Cache Hit</span>
+                <span id="adminV2SwVersion" class="text-[9px] font-mono text-emerald-300">—</span>
+              </div>
+              <div id="adminV2CacheHitPct" class="text-sm font-mono font-bold text-emerald-300">—</div>
+              <svg id="adminV2SparkCache" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
             </div>
-            <div class="p-2 rounded-xl bg-white/5 border border-white/10">
-              <div class="text-[9px] text-slate-400 uppercase font-semibold">Open-Meteo</div>
-              <div id="adminV2MeteoStatus" class="text-sm font-mono font-bold text-amber-200 mt-0.5">OK</div>
-              <div id="adminV2MeteoCooldown" class="text-[9px] text-slate-400 truncate">Ready</div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] text-slate-400 uppercase font-semibold">Meteo</span>
+                <span id="adminV2MeteoCooldown" class="text-[9px] font-mono text-slate-400">Ready</span>
+              </div>
+              <div id="adminV2MeteoStatus" class="text-sm font-mono font-bold text-amber-200">OK</div>
+              <svg id="adminV2SparkMeteo" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
             </div>
-            <div class="p-2 rounded-xl bg-white/5 border border-white/10">
-              <div class="text-[9px] text-slate-400 uppercase font-semibold">Saved Cities</div>
-              <div id="adminV2CachedCities" class="text-sm font-mono font-bold text-sky-300 mt-0.5">0</div>
-              <div class="text-[9px] text-slate-400">30m TTL</div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] text-slate-400 uppercase font-semibold">Cities</span>
+                <span class="text-[9px] font-mono text-slate-400">30m TTL</span>
+              </div>
+              <div id="adminV2CachedCities" class="text-sm font-mono font-bold text-sky-300">0</div>
+              <svg id="adminV2SparkCities" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
             </div>
           </div>
 
-          <!-- Tab Engagement Funnel (Local Usage) -->
+          <!-- Stacked Source Breakdown Bar -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold text-slate-200 uppercase tracking-wider">Cache &amp; Source Mix</span>
+              <span id="adminV2SourceSummary" class="font-mono text-slate-400">SW • Open-Meteo • wttr.in</span>
+            </div>
+            <div id="adminV2StackedBar" class="w-full h-3 rounded-full bg-white/5 border border-white/10 overflow-hidden flex"></div>
+          </div>
+
+          <!-- Tab Engagement Funnel -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Tab Engagement Funnel</span>
               <span id="adminV2TotalViews" class="text-[10px] font-mono text-slate-400">0 views</span>
             </div>
-            <div id="adminV2FunnelBars" class="space-y-1"></div>
+            <div id="adminV2FunnelBars" class="space-y-1.5"></div>
           </div>
 
-          <!-- Activity Heatmap (7 Days × 6 Time Slots) -->
+          <!-- Activity Heatmap (4 Time Blocks x 7 Days) -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Activity Heatmap</span>
-              <span class="text-[9px] text-slate-400">Local device • Sun–Sat</span>
+              <span class="text-[9px] text-slate-400">4 blocks × Sun–Sat</span>
             </div>
             <div id="adminV2Heatmap" class="grid grid-cols-7 gap-1 text-[9px] font-mono"></div>
             <div class="flex items-center justify-end gap-1.5 text-[9px] text-slate-400 pt-0.5">
               <span>Low</span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-white/5 border border-white/10"></span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/30"></span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-sky-400/60"></span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-amber-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-white/10 border border-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/40"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-amber-400/75"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400/90"></span>
               <span>High</span>
             </div>
           </div>

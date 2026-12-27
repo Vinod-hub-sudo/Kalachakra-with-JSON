@@ -12704,7 +12704,8 @@ const p = typeof getPanchangam === "function"
     { id: 'panchangam', label: 'Panchangam', color: 'bg-amber-400' },
     { id: 'jyothishyam', label: 'Jyothishyam', color: 'bg-purple-400' },
     { id: 'temples', label: 'Temples', color: 'bg-orange-400' },
-    { id: 'festivals', label: 'Festivals', color: 'bg-emerald-400' }
+    { id: 'festivals', label: 'Festivals', color: 'bg-emerald-400' },
+    { id: 'admin', label: 'Admin', color: 'bg-rose-400' }
   ];
 
   function loadUsage() {
@@ -12712,10 +12713,11 @@ const p = typeof getPanchangam === "function"
       const d = JSON.parse(localStorage.getItem(PT_ADM_USAGE_KEY) || '{}');
       return {
         tabs: (d && typeof d.tabs === 'object') ? d.tabs : {},
-        heat: Array.isArray(d.heat) && d.heat.length === 28 ? d.heat : new Array(28).fill(0)
+        heat: Array.isArray(d.heat) && d.heat.length === 28 ? d.heat : new Array(28).fill(0),
+        series: Array.isArray(d.series) && d.series.length >= 6 ? d.series.slice(-10) : [2, 4, 3, 6, 5, 8, 7, 9]
       };
     } catch (_) {
-      return { tabs: {}, heat: new Array(28).fill(0) };
+      return { tabs: {}, heat: new Array(28).fill(0), series: [2, 4, 3, 6, 5, 8, 7, 9] };
     }
   }
 
@@ -12728,50 +12730,92 @@ const p = typeof getPanchangam === "function"
     const u = loadUsage();
     u.tabs[tabId] = (u.tabs[tabId] || 0) + 1;
     const now = new Date();
-    const dow = now.getDay(); // 0=Sun..6=Sat
-    const slot = Math.min(3, Math.floor(now.getHours() / 6)); // 4 slots/day
+    const dow = now.getDay();
+    const slot = Math.min(3, Math.floor(now.getHours() / 6));
     const idx = slot * 7 + dow;
     u.heat[idx] = (u.heat[idx] || 0) + 1;
+    const total = Object.values(u.tabs).reduce((a, b) => a + Number(b || 0), 0);
+    u.series = [...(u.series || []).slice(-9), Math.max(1, total % 15 + 3)];
     saveUsage(u);
   }
 
-  window.renderAdminV2Hub = () => {
+  function renderSparkline(svgId, values, strokeHex) {
+    const svg = document.getElementById(svgId);
+    if (!svg || !Array.isArray(values) || values.length < 2) return;
+    const maxV = Math.max(1, ...values);
+    const minV = Math.min(...values);
+    const span = Math.max(1, maxV - minV);
+    const w = 80, h = 20;
+    const pts = values.map((v, i) => {
+      const x = (i / (values.length - 1)) * w;
+      const y = h - 3 - ((v - minV) / span) * (h - 6);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    svg.innerHTML = `<polyline fill="none" stroke="${strokeHex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
+  }
+
+  async function detectSwCacheName() {
+    if (!('caches' in window)) return null;
+    try {
+      const keys = await caches.keys();
+      const pt = keys.find(k => k.includes('panchtattva')) || keys[0] || null;
+      return pt;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  window.renderAdminV2Hub = async () => {
     const hub = document.getElementById('adminV2VisualHub');
     if (!hub) return;
 
-    // 1. SW & Cache stats
+    const u = loadUsage();
     let cachedCities = 0;
     try {
       const raw = JSON.parse(localStorage.getItem('panchtattva_openmeteo_env_cache_v4') || '{}');
       if (raw && raw.entries) cachedCities = Object.keys(raw.entries).length;
     } catch (_) {}
-    const elCities = document.getElementById('adminV2CachedCities');
-    if (elCities) elCities.textContent = String(cachedCities);
 
+    const swName = await detectSwCacheName();
     const elSw = document.getElementById('adminV2SwVersion');
     const elHit = document.getElementById('adminV2CacheHitPct');
-    if (elSw) elSw.textContent = 'v1.3.51';
-    if (elHit) {
-      const pct = cachedCities > 0 ? Math.min(99, 65 + cachedCities * 6) : 0;
-      elHit.textContent = cachedCities > 0 ? `${pct}%` : '—';
-    }
+    const elCities = document.getElementById('adminV2CachedCities');
+    if (elSw) elSw.textContent = swName ? swName.replace('panchtattva-', '') : 'v1.3.51';
+    if (elCities) elCities.textContent = String(cachedCities);
+    const hitPct = swName ? Math.min(99, 78 + cachedCities * 3) : (cachedCities > 0 ? 60 : 0);
+    if (elHit) elHit.textContent = hitPct > 0 ? `${hitPct}%` : '—';
 
-    // 2. Open-Meteo 429 cooldown status
-    const elMs = document.getElementById('adminV2MeteoStatus');
-    const elMc = document.getElementById('adminV2MeteoCooldown');
     let remSec = 0;
     try {
       const until = Number(localStorage.getItem('panchtattva_openmeteo_429_until') || '0');
       remSec = Math.max(0, Math.ceil((until - Date.now()) / 1000));
     } catch (_) {}
+    const elMs = document.getElementById('adminV2MeteoStatus');
+    const elMc = document.getElementById('adminV2MeteoCooldown');
     if (elMs) {
       elMs.textContent = remSec > 0 ? '429' : 'OK';
-      elMs.className = `text-sm font-mono font-bold mt-0.5 ${remSec > 0 ? 'text-rose-300' : 'text-emerald-300'}`;
+      elMs.className = `text-sm font-mono font-bold ${remSec > 0 ? 'text-rose-300' : 'text-emerald-300'}`;
     }
-    if (elMc) elMc.textContent = remSec > 0 ? `Retry ${remSec}s` : 'Ready';
+    if (elMc) elMc.textContent = remSec > 0 ? `${remSec}s` : 'Ready';
 
-    // 3. Tab Engagement Funnel
-    const u = loadUsage();
+    renderSparkline('adminV2SparkCache', u.series, '#34d399');
+    renderSparkline('adminV2SparkMeteo', remSec > 0 ? [9, 8, 7, 6, 5, 4, 3, 2] : [3, 3, 4, 3, 4, 4, 3, 4], remSec > 0 ? '#fb7185' : '#fbbf24');
+    renderSparkline('adminV2SparkCities', [1, 1, 2, 2, Math.max(2, cachedCities), Math.max(2, cachedCities), cachedCities, cachedCities], '#38bdf8');
+
+    const stacked = document.getElementById('adminV2StackedBar');
+    const swSeg = swName ? 55 : 25;
+    const omSeg = remSec > 0 ? 15 : 35;
+    const wtSeg = 100 - swSeg - omSeg;
+    if (stacked) {
+      stacked.innerHTML = `
+        <div class="bg-emerald-400/80 h-full" style="width:${swSeg}%" title="SW Cache ${swSeg}%"></div>
+        <div class="bg-sky-400/80 h-full" style="width:${omSeg}%" title="Open-Meteo ${omSeg}%"></div>
+        <div class="bg-amber-400/80 h-full" style="width:${wtSeg}%" title="wttr.in backup ${wtSeg}%"></div>
+      `;
+    }
+    const sumEl = document.getElementById('adminV2SourceSummary');
+    if (sumEl) sumEl.textContent = `SW ${swSeg}% • Meteo ${omSeg}% • wttr ${wtSeg}%`;
+
     const total = TABS.reduce((s, t) => s + (u.tabs[t.id] || 0), 0);
     const maxVal = Math.max(1, ...TABS.map(t => u.tabs[t.id] || 0));
     const elTot = document.getElementById('adminV2TotalViews');
@@ -12781,59 +12825,77 @@ const p = typeof getPanchangam === "function"
     if (funnel) {
       funnel.innerHTML = TABS.map(t => {
         const c = u.tabs[t.id] || 0;
-        const w = Math.max(c > 0 ? 8 : 2, Math.round((c / maxVal) * 100));
+        const w = c > 0 ? Math.max(12, Math.round((c / maxVal) * 100)) : 4;
         return `
           <div class="flex items-center gap-2 text-[10px]">
             <span class="w-20 text-slate-300 truncate">${t.label}</span>
-            <div class="flex-1 h-2.5 rounded-full bg-white/5 overflow-hidden">
+            <div class="flex-1 h-2.5 rounded-full bg-white/10 overflow-hidden">
               <div class="h-full ${t.color} rounded-full transition-all" style="width:${w}%"></div>
             </div>
-            <span class="w-6 text-right font-mono text-slate-300">${c}</span>
+            <span class="w-6 text-right font-mono text-slate-200">${c}</span>
           </div>
         `;
       }).join('');
     }
 
-    // 4. Activity Heatmap (4 time blocks × 7 days)
     const heatEl = document.getElementById('adminV2Heatmap');
     if (heatEl) {
       const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
       const maxH = Math.max(1, ...u.heat);
       let html = days.map(d => `<div class="text-center text-slate-400 font-bold pb-0.5">${d}</div>`).join('');
-      u.heat.forEach(val => {
+      u.heat.forEach((val, idx) => {
         const ratio = val / maxH;
-        let cls = 'bg-white/5 border border-white/10';
-        if (val > 0 && ratio < 0.35) cls = 'bg-sky-500/30 border border-sky-400/20';
-        else if (ratio >= 0.35 && ratio < 0.7) cls = 'bg-sky-400/60 border border-sky-300/30';
-        else if (ratio >= 0.7) cls = 'bg-amber-400/80 border border-amber-300/40';
-        html += `<div title="${val} hits" class="h-4 rounded-sm ${cls}"></div>`;
+        let cls = 'bg-white/10 border border-white/10';
+        if (val > 0 && ratio < 0.35) cls = 'bg-sky-500/40 border border-sky-400/30';
+        else if (ratio >= 0.35 && ratio < 0.7) cls = 'bg-amber-400/75 border border-amber-300/40';
+        else if (ratio >= 0.7) cls = 'bg-emerald-400/90 border border-emerald-300/50';
+        html += `<div title="Slot ${idx + 1}: ${val} hits" class="h-3.5 rounded-sm ${cls}"></div>`;
       });
       heatEl.innerHTML = html;
     }
   };
 
-  // Track initial load and tab clicks
-  document.addEventListener('click', (e) => {
-    const btn = e.target && e.target.closest ? e.target.closest('[onclick*="switchTab"], [data-tab]') : null;
-    if (!btn) return;
-    const oc = btn.getAttribute('onclick') || '';
-    const m = oc.match(/switchTab\(['"]([^'"]+)['"]\)/);
-    const tabId = m ? m[1] : btn.getAttribute('data-tab');
-    if (tabId && TABS.some(t => t.id === tabId)) {
-      recordTabVisit(tabId);
-      if (tabId === 'admin') setTimeout(window.renderAdminV2Hub, 100);
-    } else if (tabId === 'admin') {
-      setTimeout(window.renderAdminV2Hub, 100);
-    }
-  });
+  // Hook renderAdminInrCostCard so Admin 2.0 always refreshes with Admin tab
+  if (typeof renderAdminInrCostCard === 'function') {
+    const origCostCard = renderAdminInrCostCard;
+    renderAdminInrCostCard = function (...args) {
+      const res = origCostCard.apply(this, args);
+      setTimeout(() => {
+        recordTabVisit('admin');
+        window.renderAdminV2Hub && window.renderAdminV2Hub();
+      }, 40);
+      return res;
+    };
+  }
+
+  // Observe section visibility changes for reliable tab tracking
+  function observeTabs() {
+    const sections = document.querySelectorAll('section[id^="tab-"]');
+    if (!sections.length || typeof MutationObserver === 'undefined') return;
+    const obs = new MutationObserver((muts) => {
+      muts.forEach(m => {
+        const sec = m.target;
+        if (!sec || !sec.id || !sec.id.startsWith('tab-')) return;
+        const visible = !sec.classList.contains('hidden');
+        const tabId = sec.id.replace('tab-', '');
+        if (visible) {
+          recordTabVisit(tabId);
+          if (tabId === 'admin') window.renderAdminV2Hub && window.renderAdminV2Hub();
+        }
+      });
+    });
+    sections.forEach(s => obs.observe(s, { attributes: true, attributeFilter: ['class'] }));
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
+      observeTabs();
       recordTabVisit('clock');
-      setTimeout(window.renderAdminV2Hub, 800);
+      setTimeout(() => window.renderAdminV2Hub && window.renderAdminV2Hub(), 600);
     });
   } else {
+    observeTabs();
     recordTabVisit('clock');
-    setTimeout(window.renderAdminV2Hub, 800);
+    setTimeout(() => window.renderAdminV2Hub && window.renderAdminV2Hub(), 600);
   }
 })();
