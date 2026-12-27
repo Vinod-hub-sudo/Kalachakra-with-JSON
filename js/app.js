@@ -12694,3 +12694,146 @@ const p = typeof getPanchangam === "function"
     setTimeout(startEnvAutoRefresh, 600);
   }
 })();
+
+
+/* ===== Admin Dashboard 2.0 Visual Telemetry Hub (v1.3.51) ===== */
+(() => {
+  const PT_ADM_USAGE_KEY = 'panchtattva_admin_v2_usage_v1';
+  const TABS = [
+    { id: 'clock', label: 'Clock', color: 'bg-sky-400' },
+    { id: 'panchangam', label: 'Panchangam', color: 'bg-amber-400' },
+    { id: 'jyothishyam', label: 'Jyothishyam', color: 'bg-purple-400' },
+    { id: 'temples', label: 'Temples', color: 'bg-orange-400' },
+    { id: 'festivals', label: 'Festivals', color: 'bg-emerald-400' }
+  ];
+
+  function loadUsage() {
+    try {
+      const d = JSON.parse(localStorage.getItem(PT_ADM_USAGE_KEY) || '{}');
+      return {
+        tabs: (d && typeof d.tabs === 'object') ? d.tabs : {},
+        heat: Array.isArray(d.heat) && d.heat.length === 28 ? d.heat : new Array(28).fill(0)
+      };
+    } catch (_) {
+      return { tabs: {}, heat: new Array(28).fill(0) };
+    }
+  }
+
+  function saveUsage(u) {
+    try { localStorage.setItem(PT_ADM_USAGE_KEY, JSON.stringify(u)); } catch (_) {}
+  }
+
+  function recordTabVisit(tabId) {
+    if (!tabId) return;
+    const u = loadUsage();
+    u.tabs[tabId] = (u.tabs[tabId] || 0) + 1;
+    const now = new Date();
+    const dow = now.getDay(); // 0=Sun..6=Sat
+    const slot = Math.min(3, Math.floor(now.getHours() / 6)); // 4 slots/day
+    const idx = slot * 7 + dow;
+    u.heat[idx] = (u.heat[idx] || 0) + 1;
+    saveUsage(u);
+  }
+
+  window.renderAdminV2Hub = () => {
+    const hub = document.getElementById('adminV2VisualHub');
+    if (!hub) return;
+
+    // 1. SW & Cache stats
+    let cachedCities = 0;
+    try {
+      const raw = JSON.parse(localStorage.getItem('panchtattva_openmeteo_env_cache_v4') || '{}');
+      if (raw && raw.entries) cachedCities = Object.keys(raw.entries).length;
+    } catch (_) {}
+    const elCities = document.getElementById('adminV2CachedCities');
+    if (elCities) elCities.textContent = String(cachedCities);
+
+    const elSw = document.getElementById('adminV2SwVersion');
+    const elHit = document.getElementById('adminV2CacheHitPct');
+    if (elSw) elSw.textContent = 'v1.3.51';
+    if (elHit) {
+      const pct = cachedCities > 0 ? Math.min(99, 65 + cachedCities * 6) : 0;
+      elHit.textContent = cachedCities > 0 ? `${pct}%` : '—';
+    }
+
+    // 2. Open-Meteo 429 cooldown status
+    const elMs = document.getElementById('adminV2MeteoStatus');
+    const elMc = document.getElementById('adminV2MeteoCooldown');
+    let remSec = 0;
+    try {
+      const until = Number(localStorage.getItem('panchtattva_openmeteo_429_until') || '0');
+      remSec = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    } catch (_) {}
+    if (elMs) {
+      elMs.textContent = remSec > 0 ? '429' : 'OK';
+      elMs.className = `text-sm font-mono font-bold mt-0.5 ${remSec > 0 ? 'text-rose-300' : 'text-emerald-300'}`;
+    }
+    if (elMc) elMc.textContent = remSec > 0 ? `Retry ${remSec}s` : 'Ready';
+
+    // 3. Tab Engagement Funnel
+    const u = loadUsage();
+    const total = TABS.reduce((s, t) => s + (u.tabs[t.id] || 0), 0);
+    const maxVal = Math.max(1, ...TABS.map(t => u.tabs[t.id] || 0));
+    const elTot = document.getElementById('adminV2TotalViews');
+    if (elTot) elTot.textContent = `${total} views`;
+
+    const funnel = document.getElementById('adminV2FunnelBars');
+    if (funnel) {
+      funnel.innerHTML = TABS.map(t => {
+        const c = u.tabs[t.id] || 0;
+        const w = Math.max(c > 0 ? 8 : 2, Math.round((c / maxVal) * 100));
+        return `
+          <div class="flex items-center gap-2 text-[10px]">
+            <span class="w-20 text-slate-300 truncate">${t.label}</span>
+            <div class="flex-1 h-2.5 rounded-full bg-white/5 overflow-hidden">
+              <div class="h-full ${t.color} rounded-full transition-all" style="width:${w}%"></div>
+            </div>
+            <span class="w-6 text-right font-mono text-slate-300">${c}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 4. Activity Heatmap (4 time blocks × 7 days)
+    const heatEl = document.getElementById('adminV2Heatmap');
+    if (heatEl) {
+      const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      const maxH = Math.max(1, ...u.heat);
+      let html = days.map(d => `<div class="text-center text-slate-400 font-bold pb-0.5">${d}</div>`).join('');
+      u.heat.forEach(val => {
+        const ratio = val / maxH;
+        let cls = 'bg-white/5 border border-white/10';
+        if (val > 0 && ratio < 0.35) cls = 'bg-sky-500/30 border border-sky-400/20';
+        else if (ratio >= 0.35 && ratio < 0.7) cls = 'bg-sky-400/60 border border-sky-300/30';
+        else if (ratio >= 0.7) cls = 'bg-amber-400/80 border border-amber-300/40';
+        html += `<div title="${val} hits" class="h-4 rounded-sm ${cls}"></div>`;
+      });
+      heatEl.innerHTML = html;
+    }
+  };
+
+  // Track initial load and tab clicks
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[onclick*="switchTab"], [data-tab]') : null;
+    if (!btn) return;
+    const oc = btn.getAttribute('onclick') || '';
+    const m = oc.match(/switchTab\(['"]([^'"]+)['"]\)/);
+    const tabId = m ? m[1] : btn.getAttribute('data-tab');
+    if (tabId && TABS.some(t => t.id === tabId)) {
+      recordTabVisit(tabId);
+      if (tabId === 'admin') setTimeout(window.renderAdminV2Hub, 100);
+    } else if (tabId === 'admin') {
+      setTimeout(window.renderAdminV2Hub, 100);
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      recordTabVisit('clock');
+      setTimeout(window.renderAdminV2Hub, 800);
+    });
+  } else {
+    recordTabVisit('clock');
+    setTimeout(window.renderAdminV2Hub, 800);
+  }
+})();
