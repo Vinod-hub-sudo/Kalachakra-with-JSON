@@ -213,12 +213,13 @@
     setV('editTxAmount', fromPaise(tx.paise || 0).toFixed(2).replace(/\.00$/, ''));
     setV('editTxDate', tx.date || new Date().toISOString().slice(0, 10));
     setV('editTxAccount', tx.account || (tx.type === 'credit_card' ? 'card' : 'bank'));
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.body.style.overflow = 'hidden';
   };
 
   window.cancelEditMoneyEntry = () => {
     const panel = document.getElementById('moneyEditPanel');
     if (panel) panel.classList.add('hidden');
+    document.body.style.overflow = '';
   };
 
   window.saveEditMoneyEntry = () => {
@@ -712,6 +713,7 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="font-mono font-bold text-amber-200">${fmtInr(r.paise)}</span>
+                <button type="button" onclick="window.openEditFuelLog('${r.id}')" class="text-[10px] text-slate-400 hover:text-sky-300 px-1" title="Edit">✎</button>
                 <button type="button" onclick="window.deleteFuelLog('${r.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
               </div>
             </div>`).join('') + `</div>`;
@@ -1022,6 +1024,60 @@
     const logs = loadJson(FUEL_KEY, []).filter(x => x.id !== id);
     saveJson(FUEL_KEY, logs);
     showToast('fuelStatusMsg', 'Fuel log deleted');
+    window.renderMoneyHub();
+  };
+
+  window.openEditFuelLog = (id) => {
+    const logs = loadJson(FUEL_KEY, []);
+    const row = logs.find(x => x.id === id);
+    if (!row) return;
+    const panel = document.getElementById('fuelEditPanel');
+    if (!panel) return;
+    panel.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
+    const amtInr = fromPaise(row.paise || 0);
+    const derivedPrice = (row.liters && row.liters > 0) ? (amtInr / row.liters) : 116.15;
+    setV('editFuelId', row.id);
+    setV('editFuelDate', row.date || new Date().toISOString().slice(0, 10));
+    setV('editFuelOdo', row.odo || '');
+    setV('editFuelAmount', amtInr.toFixed(2).replace(/\.00$/, ''));
+    setV('editFuelPrice', derivedPrice.toFixed(2));
+    setV('editFuelAccount', row.account || 'bank');
+    const chk = document.getElementById('editFuelFullTank');
+    if (chk) chk.checked = Boolean(row.isFullTank);
+  };
+
+  window.cancelEditFuelLog = () => {
+    const panel = document.getElementById('fuelEditPanel');
+    if (panel) panel.classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+
+  window.saveEditFuelLog = () => {
+    const id = document.getElementById('editFuelId')?.value || '';
+    if (!id) return;
+    const logs = loadJson(FUEL_KEY, []);
+    const row = logs.find(x => x.id === id);
+    if (!row) return;
+    const date = document.getElementById('editFuelDate')?.value || row.date;
+    const odo = Number(document.getElementById('editFuelOdo')?.value || 0);
+    const amt = Number(document.getElementById('editFuelAmount')?.value || 0);
+    const price = Number(document.getElementById('editFuelPrice')?.value || 116.15);
+    const account = document.getElementById('editFuelAccount')?.value || 'bank';
+    const isFullTank = Boolean(document.getElementById('editFuelFullTank')?.checked);
+    if (!(odo > 0 && amt > 0 && price > 0)) return;
+    const liters = Number((amt / price).toFixed(3));
+    row.date = date;
+    row.odo = odo;
+    row.liters = liters;
+    row.paise = toPaise(amt);
+    row.account = account;
+    row.isFullTank = isFullTank;
+    logs.sort((a, b) => a.odo - b.odo);
+    saveJson(FUEL_KEY, logs);
+    window.cancelEditFuelLog();
+    showToast('fuelStatusMsg', `Updated ${odo} km (${liters.toFixed(2)} L)`);
     window.renderMoneyHub();
   };
 
