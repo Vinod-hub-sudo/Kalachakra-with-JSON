@@ -67,15 +67,66 @@
     setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2600);
   }
 
-  window.editOpeningBalances = () => {
-    const cur = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
-    const bankIn = prompt('Enter opening balance in Bank Accounts (₹):', String(fromPaise(cur.bankPaise || 0)));
-    if (bankIn === null) return;
-    const cashIn = prompt('Enter opening Physical Cash with you (₹):', String(fromPaise(cur.cashPaise || 0)));
-    if (cashIn === null) return;
-    saveJson(BAL_KEY, { bankPaise: toPaise(bankIn), cashPaise: toPaise(cashIn) });
+  function computeLedgerDeltas(allLedger) {
+    let bankDelta = 0, cashDelta = 0;
+    for (const tx of allLedger) {
+      const p = Number(tx.paise || 0);
+      const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
+      const delta = isInflow ? p : -p;
+      if ((tx.account || 'bank') === 'cash') cashDelta += delta;
+      else bankDelta += delta;
+    }
+    return { bankDelta, cashDelta };
+  }
+
+  window.toggleBalanceEditor = (focusField) => {
+    const panel = document.getElementById('balEditorPanel');
+    if (!panel) return;
+    const willOpen = focusField ? true : panel.classList.contains('hidden');
+    if (!willOpen) {
+      panel.classList.add('hidden');
+      return;
+    }
+    panel.classList.remove('hidden');
+    const allLedger = loadJson(LEDGER_KEY, []);
+    const { bankDelta, cashDelta } = computeLedgerDeltas(allLedger);
+    const opening = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
+    const bankCur = Number(opening.bankPaise || 0) + bankDelta;
+    const cashCur = Number(opening.cashPaise || 0) + cashDelta;
+
+    const bInp = document.getElementById('balBankInput');
+    const cInp = document.getElementById('balCashInput');
+    if (bInp) bInp.value = fromPaise(bankCur).toFixed(2).replace(/\.00$/, '');
+    if (cInp) cInp.value = fromPaise(cashCur).toFixed(2).replace(/\.00$/, '');
+
+    const note = document.getElementById('balOffsetNote');
+    if (note) note.textContent = `Ledger Δ: Bank ${fmtInr(bankDelta)} • Cash ${fmtInr(cashDelta)}`;
+
+    if (focusField === 'bank' && bInp) setTimeout(() => bInp.focus(), 50);
+    if (focusField === 'cash' && cInp) setTimeout(() => cInp.focus(), 50);
+  };
+
+  window.saveInlineBalances = () => {
+    const bVal = document.getElementById('balBankInput')?.value ?? '';
+    const cVal = document.getElementById('balCashInput')?.value ?? '';
+    const targetBankPaise = toPaise(String(bVal).replace(/,/g, ''));
+    const targetCashPaise = toPaise(String(cVal).replace(/,/g, ''));
+    const allLedger = loadJson(LEDGER_KEY, []);
+    const { bankDelta, cashDelta } = computeLedgerDeltas(allLedger);
+
+    // Store opening offset so displayed balance ALWAYS equals targetBankPaise / targetCashPaise
+    saveJson(BAL_KEY, {
+      bankPaise: targetBankPaise - bankDelta,
+      cashPaise: targetCashPaise - cashDelta
+    });
+
+    const panel = document.getElementById('balEditorPanel');
+    if (panel) panel.classList.add('hidden');
+    showToast('moneyEntryToast', `Updated Bank ${fmtInr(targetBankPaise)} • Cash ${fmtInr(targetCashPaise)}`);
     window.renderMoneyHub();
   };
+
+  window.editOpeningBalances = () => window.toggleBalanceEditor('bank');
 
   window.syncMoneyBucketOptions = () => {
     const typeEl = document.getElementById('moneyTxType');
