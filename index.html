@@ -1844,7 +1844,44 @@
           </div>
         </div>
         
-        <!-- Money Transaction Edit Modal (Blurred Backdrop + Centered Popup) -->
+        
+        <div id="moneyLedgerList" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      
+      <!-- Fuel Log History (Day / Week / Month / Year) -->
+      <div data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-sky-400/30 shadow-lg shadow-sky-950/20 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⛽ Fuel Log History</div>
+          <span id="fuelLogCount" class="text-[10px] font-mono text-slate-400">0 fills</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center bg-slate-900 border border-white/15 rounded-lg p-0.5 text-[10px]">
+            <button type="button" data-fuel-period="day" onclick="window.setFuelPeriod && window.setFuelPeriod('day')" class="px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-bold">Day</button>
+            <button type="button" data-fuel-period="week" onclick="window.setFuelPeriod && window.setFuelPeriod('week')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Week</button>
+            <button type="button" data-fuel-period="month" onclick="window.setFuelPeriod && window.setFuelPeriod('month')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Month</button>
+            <button type="button" data-fuel-period="year" onclick="window.setFuelPeriod && window.setFuelPeriod('year')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Year</button>
+          </div>
+          <span id="fuelHistorySummary" class="text-[10px] font-mono text-sky-200">0.00 L • ₹0</span>
+        </div>
+        <div id="fuelLogList" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <!-- Collapsible India & Telangana Compliance Notes -->
+      <details data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 group">
+        <summary class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold cursor-pointer list-none flex items-center justify-between" data-i18n="money.compliance_title">
+          <span>India &amp; Telangana Compliance (MoRTH / CMVR)</span>
+          <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+        </summary>
+        <div class="text-[11px] text-slate-300 space-y-1.5 mt-2.5">
+          <div class="p-2 rounded-xl bg-white/5">• <b>PUCC Rule 115(7) (Nov 2026):</b> BS-VI non-transport up to 6 yrs = 3 yrs validity; &gt;6–10 yrs = 1 yr; &gt;10 yrs = 6 mos (applies from first renewal).</div>
+          <div class="p-2 rounded-xl bg-white/5">• <b>CAFE-3 (Apr 2027–Mar 2032):</b> Fleet efficiency norms apply to 4-wheeled passenger vehicles (MIDC/WLTP), not two-wheelers.</div>
+          <div class="p-2 rounded-xl bg-white/5">• <b>Insurance &amp; RC:</b> Keep Third-Party/OD policy &amp; RC synced on mParivahan / DigiLocker for Secunderabad checks.</div>
+        </div>
+      </details>
+    
+
+      <!-- Money Transaction Edit Modal (Blurred Backdrop + Centered Popup) -->
         <div id="moneyEditPanel" onclick="if (event.target === this) window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85">
           <div class="w-full max-w-md max-h-[90vh] overflow-y-auto p-4 rounded-2xl bg-slate-900 border border-amber-400/60 shadow-2xl shadow-amber-950/50 space-y-3">
             <div class="flex items-center justify-between border-b border-white/10 pb-2">
@@ -1938,40 +1975,6 @@
             </div>
           </div>
         </div>
-        <div id="moneyLedgerList" class="space-y-1.5 text-xs"></div>
-      </div>
-
-      
-      <!-- Fuel Log History (Day / Week / Month / Year) -->
-      <div data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-sky-400/30 shadow-lg shadow-sky-950/20 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⛽ Fuel Log History</div>
-          <span id="fuelLogCount" class="text-[10px] font-mono text-slate-400">0 fills</span>
-        </div>
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center bg-slate-900 border border-white/15 rounded-lg p-0.5 text-[10px]">
-            <button type="button" data-fuel-period="day" onclick="window.setFuelPeriod && window.setFuelPeriod('day')" class="px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-bold">Day</button>
-            <button type="button" data-fuel-period="week" onclick="window.setFuelPeriod && window.setFuelPeriod('week')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Week</button>
-            <button type="button" data-fuel-period="month" onclick="window.setFuelPeriod && window.setFuelPeriod('month')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Month</button>
-            <button type="button" data-fuel-period="year" onclick="window.setFuelPeriod && window.setFuelPeriod('year')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Year</button>
-          </div>
-          <span id="fuelHistorySummary" class="text-[10px] font-mono text-sky-200">0.00 L • ₹0</span>
-        </div>
-        <div id="fuelLogList" class="space-y-1.5 text-xs"></div>
-      </div>
-
-      <!-- Collapsible India & Telangana Compliance Notes -->
-      <details data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 group">
-        <summary class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold cursor-pointer list-none flex items-center justify-between" data-i18n="money.compliance_title">
-          <span>India &amp; Telangana Compliance (MoRTH / CMVR)</span>
-          <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-        </summary>
-        <div class="text-[11px] text-slate-300 space-y-1.5 mt-2.5">
-          <div class="p-2 rounded-xl bg-white/5">• <b>PUCC Rule 115(7) (Nov 2026):</b> BS-VI non-transport up to 6 yrs = 3 yrs validity; &gt;6–10 yrs = 1 yr; &gt;10 yrs = 6 mos (applies from first renewal).</div>
-          <div class="p-2 rounded-xl bg-white/5">• <b>CAFE-3 (Apr 2027–Mar 2032):</b> Fleet efficiency norms apply to 4-wheeled passenger vehicles (MIDC/WLTP), not two-wheelers.</div>
-          <div class="p-2 rounded-xl bg-white/5">• <b>Insurance &amp; RC:</b> Keep Third-Party/OD policy &amp; RC synced on mParivahan / DigiLocker for Secunderabad checks.</div>
-        </div>
-      </details>
     </section>
 
     <section id="tab-settings" class="hidden space-y-3.5">
