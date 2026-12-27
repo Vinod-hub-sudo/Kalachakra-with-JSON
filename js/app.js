@@ -7519,49 +7519,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     const ALL_FESTIVALS = [...FESTIVALS.map(f => ({ ...f, category: 'religious' })), ...NATIONAL_FESTIVALS]
       .sort((a, b) => a.date.localeCompare(b.date));
 
-    /* ===== 2027 Telugu Panchangam Festivals Loader (v1.3.52) ===== */
-    (function loadFestivals2027Json() {
-      if (typeof ALL_FESTIVALS === 'undefined' || !Array.isArray(ALL_FESTIVALS)) return;
-      const existingKeys = new Set(ALL_FESTIVALS.map(f => `${f.date}|${(f.en || '').toLowerCase().trim()}`));
-      const nationalKeywords = ['new year', 'republic day', 'independence day', 'gandhi', 'ambedkar', 'netaji', 'vivekananda', 'christmas', 'good friday'];
-      fetch('./data/festivals-2027.json')
-        .then(r => (r.ok ? r.json() : null))
-        .then(data => {
-          if (!data || !data.months) return;
-          let added = 0;
-          Object.keys(data.months).sort().forEach(ym => {
-            const mObj = data.months[ym];
-            if (!mObj || !Array.isArray(mObj.festivals)) return;
-            mObj.festivals.forEach(item => {
-              const d = String(item.day || '').padStart(2, '0');
-              const iso = `${ym}-${d}`;
-              const en = String(item.title_en || '').trim();
-              const te = String(item.title_te || '').trim();
-              if (!en && !te) return;
-              const dedupKey = `${iso}|${en.toLowerCase()}`;
-              if (existingKeys.has(dedupKey)) return;
-              existingKeys.add(dedupKey);
-              const isNat = nationalKeywords.some(k => en.toLowerCase().includes(k));
-              ALL_FESTIVALS.push({
-                date: iso,
-                en: en || te,
-                te: te || en,
-                desc: `${te}${en ? ' (' + en + ')' : ''} — 2027 Telugu Panchangam (Macha Bolarum, Secunderabad)`,
-                category: isNat ? 'national' : 'religious',
-                source: '2027_sheet'
-              });
-              added++;
-            });
-          });
-          if (added > 0) {
-            ALL_FESTIVALS.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-            if (typeof renderFestivals === 'function') renderFestivals();
-          }
-        })
-        .catch(() => {});
-    })();
-
-
     let festivalFilterMode = 'ALL'; // 'ALL' | 'religious' | 'national'
     let expandedFestivalDate = null;
 
@@ -12737,57 +12694,3 @@ const p = typeof getPanchangam === "function"
     setTimeout(startEnvAutoRefresh, 600);
   }
 })();
-
-
-    /* ===== 2027 Calendar Sheet Panchangam Override (v1.3.53) ===== */
-    (function initPanchangam2027Override() {
-      window.PANCHANGAM_2027_SHEET = window.PANCHANGAM_2027_SHEET || null;
-
-      function apply2027SheetBanner() {
-        const data = window.PANCHANGAM_2027_SHEET;
-        if (!data || !data.days) return;
-        const panTab = document.getElementById('tab-panchangam') || document.getElementById('panchangamSection') || document.querySelector('[data-tab="panchangam"]');
-        if (!panTab) return;
-
-        // Detect selected date from input if present, otherwise current local ISO date
-        const dateInp = document.getElementById('panchangamDateInput') || document.querySelector('#tab-panchangam input[type="date"]');
-        const iso = (dateInp && dateInp.value) ? dateInp.value : new Date().toISOString().slice(0, 10);
-        const rec = data.days[iso];
-        let banner = document.getElementById('pt2027SheetOverrideBanner');
-        if (!rec) {
-          if (banner) banner.remove();
-          return;
-        }
-        if (!banner) {
-          banner = document.createElement('div');
-          banner.id = 'pt2027SheetOverrideBanner';
-          banner.className = 'mb-3 p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-xs space-y-1';
-          panTab.prepend(banner);
-        }
-        const festHtml = (rec.festivals && rec.festivals.length)
-          ? rec.festivals.map(f => `<span class="inline-block px-2 py-0.5 mr-1 mb-1 rounded-full bg-amber-400/20 text-amber-200 font-semibold">${f.te || f.en}</span>`).join('')
-          : '<span class="text-slate-400">No major festival/vrata listed</span>';
-
-        banner.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-amber-300">📅 2027 Calendar Sheet • ${iso} (${rec.vara_te})</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold">Sheet Override</span>
-          </div>
-          <div class="text-slate-200">Rahu Kalam: <b>${rec.rahu_kalam}</b> • Durmuhurtam: <b>${rec.durmuhurtam}</b>${rec.abhijit_omitted ? ' • <i>Abhijit omitted (Wed)</i>' : ''}</div>
-          <div class="pt-0.5">${festHtml}</div>
-        `;
-      }
-
-      fetch('./data/panchangam-2027.json')
-        .then(r => (r.ok ? r.json() : null))
-        .then(d => {
-          if (!d || !d.days) return;
-          window.PANCHANGAM_2027_SHEET = d;
-          apply2027SheetBanner();
-          document.addEventListener('change', (e) => {
-            if (e.target && e.target.type === 'date') setTimeout(apply2027SheetBanner, 60);
-          });
-          setInterval(apply2027SheetBanner, 2500);
-        })
-        .catch(() => {});
-    })();
