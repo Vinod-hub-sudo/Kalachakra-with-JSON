@@ -27,5 +27,6 @@
   "money.add_tx": "+ ఎంట్రీ",
   "money.add_fuel": "+ ఇంధన లాగ్",
   "money.export_csv": "CSV ఎగుమతి",
-  "money.compliance_title": "భారత & తెలంగాణ నిబంధనలు (MoRTH / CMVR)"
+  "money.compliance_title": "భారత & తెలంగాణ నిబంధనలు (MoRTH / CMVR)",
+  "money.debts_title": "💳 అప్పులు & EMIలు"
 }

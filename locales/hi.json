@@ -27,5 +27,6 @@
   "money.add_tx": "+ एंट्री",
   "money.add_fuel": "+ ईंधन लॉग",
   "money.export_csv": "CSV निर्यात",
-  "money.compliance_title": "भारत व तेलंगाना अनुपालन (MoRTH / CMVR)"
+  "money.compliance_title": "भारत व तेलंगाना अनुपालन (MoRTH / CMVR)",
+  "money.debts_title": "💳 कर्ज और EMI"
 }

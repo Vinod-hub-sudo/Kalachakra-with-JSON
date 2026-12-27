@@ -1,33 +1,95 @@
-/* ===== PanchTattva Money & Mobility Hub (v1.3.54) ===== */
+/* ===== PanchTattva Money, Balance, Debts & Mobility Hub (v1.3.57) ===== */
 (() => {
   const LEDGER_KEY = 'panchtattva_money_ledger_v1';
   const FUEL_KEY = 'panchtattva_fuel_logs_v1';
+  const DEBT_KEY = 'panchtattva_debts_v1';
+  const BAL_KEY = 'panchtattva_opening_balances_v1';
+
+  const BUCKET_OPTIONS = {
+    expense: [
+      { value: 'needs', label: 'Needs (Bills & Groceries)' },
+      { value: 'wants', label: 'Wants (Dining & Travel)' },
+      { value: 'fuel', label: 'Mobility / Fuel' },
+      { value: 'medical', label: 'Medical & Family' },
+      { value: 'other_expense', label: 'Other Expense' }
+    ],
+    income: [
+      { value: 'salary', label: 'Salary' },
+      { value: 'freelance', label: 'Freelance / Consulting' },
+      { value: 'dividends', label: 'Interest & Dividends' },
+      { value: 'refund', label: 'Refund / Cashback' },
+      { value: 'other_income', label: 'Other Income' }
+    ],
+    investment: [
+      { value: 'sip', label: 'SIP / Mutual Funds' },
+      { value: 'etf', label: 'Gold / Silver ETF' },
+      { value: 'ppf', label: 'PPF / EPF' },
+      { value: 'stocks', label: 'Equities / Stocks' }
+    ],
+    debt: [
+      { value: 'debt_given_out', label: 'Debt Given (Outflow)' },
+      { value: 'debt_given_received', label: 'Debt Recovered (Inflow)' },
+      { value: 'debt_payable_paid', label: 'Debt / EMI Paid (Outflow)' }
+    ]
+  };
 
   const toPaise = (inr) => Math.round((Number(inr) || 0) * 100);
   const fromPaise = (p) => (Number(p) || 0) / 100;
-  const fmtInr = (p) => '₹' + fromPaise(p).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+  const fmtInr = (p) => {
+    const val = fromPaise(p);
+    const sign = val < 0 ? '-' : '';
+    return `${sign}₹${Math.abs(val).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
+  };
 
   function loadJson(key, fallback) {
     try {
       const v = JSON.parse(localStorage.getItem(key) || 'null');
-      return Array.isArray(v) ? v : fallback;
+      return v !== null ? v : fallback;
     } catch (_) { return fallback; }
   }
   function saveJson(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
   }
 
-  function currentMonth() {
-    const inp = document.getElementById('moneyMonthInput');
-    if (inp && inp.value) return inp.value;
+  function defaultMonthStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   }
+  function currentMonth() {
+    const inp = document.getElementById('moneyMonthInput');
+    if (inp && !inp.value) inp.value = defaultMonthStr();
+    return (inp && inp.value) ? inp.value : defaultMonthStr();
+  }
+  function showToast(id, msg) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2600);
+  }
+
+  window.editOpeningBalances = () => {
+    const cur = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
+    const bankIn = prompt('Enter opening balance in Bank Accounts (₹):', String(fromPaise(cur.bankPaise || 0)));
+    if (bankIn === null) return;
+    const cashIn = prompt('Enter opening Physical Cash with you (₹):', String(fromPaise(cur.cashPaise || 0)));
+    if (cashIn === null) return;
+    saveJson(BAL_KEY, { bankPaise: toPaise(bankIn), cashPaise: toPaise(cashIn) });
+    window.renderMoneyHub();
+  };
+
+  window.syncMoneyBucketOptions = () => {
+    const typeEl = document.getElementById('moneyTxType');
+    const bucketEl = document.getElementById('moneyTxBucket');
+    if (!typeEl || !bucketEl) return;
+    const opts = BUCKET_OPTIONS[typeEl.value] || BUCKET_OPTIONS.expense;
+    bucketEl.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+  };
 
   window.addMoneyEntry = () => {
     const type = document.getElementById('moneyTxType')?.value || 'expense';
     const bucket = document.getElementById('moneyTxBucket')?.value || 'needs';
-    const title = (document.getElementById('moneyTxTitle')?.value || '').trim() || 'Ledger Entry';
+    const account = document.getElementById('moneyTxAccount')?.value || 'bank';
+    const title = (document.getElementById('moneyTxTitle')?.value || '').trim() || bucket.replace(/_/g, ' ');
     const amt = Number(document.getElementById('moneyTxAmount')?.value || 0);
     if (!(amt > 0)) return;
     const ledger = loadJson(LEDGER_KEY, []);
@@ -36,7 +98,10 @@
       id: 'tx_' + Date.now(),
       date: now.toISOString().slice(0, 10),
       month: currentMonth(),
-      type, bucket, title,
+      type,
+      bucket,
+      account,
+      title,
       paise: toPaise(amt)
     });
     saveJson(LEDGER_KEY, ledger);
@@ -44,13 +109,98 @@
     const aEl = document.getElementById('moneyTxAmount');
     if (tEl) tEl.value = '';
     if (aEl) aEl.value = '';
+    showToast('moneyEntryToast', `Saved ${fmtInr(toPaise(amt))} (${account})`);
+    window.renderMoneyHub();
+  };
+
+  window.deleteMoneyEntry = (id) => {
+    const ledger = loadJson(LEDGER_KEY, []).filter(x => x.id !== id);
+    saveJson(LEDGER_KEY, ledger);
+    window.renderMoneyHub();
+  };
+
+  window.addDebtEntry = () => {
+    const kindRaw = document.getElementById('debtKind')?.value || 'given';
+    const name = (document.getElementById('debtName')?.value || '').trim();
+    const amt = Number(document.getElementById('debtAmount')?.value || 0);
+    const givenDate = document.getElementById('debtGivenDate')?.value || new Date().toISOString().slice(0, 10);
+    const account = document.getElementById('debtAccount')?.value || 'bank';
+    if (!name || !(amt > 0)) return;
+
+    const debts = loadJson(DEBT_KEY, []);
+    const paise = toPaise(amt);
+    const debtId = 'db_' + Date.now();
+    debts.unshift({
+      id: debtId,
+      kind: kindRaw, // 'given' or 'payable'
+      name,
+      paise,
+      givenDate,
+      account,
+      settled: false
+    });
+    saveJson(DEBT_KEY, debts);
+
+    // Giving debt deducts from Bank/Cash balance immediately in the ledger
+    if (kindRaw === 'given') {
+      const ledger = loadJson(LEDGER_KEY, []);
+      ledger.unshift({
+        id: 'tx_dg_' + Date.now(),
+        date: givenDate,
+        month: givenDate.slice(0, 7),
+        type: 'debt',
+        bucket: 'debt_given_out',
+        account,
+        title: `Debt given to ${name}`,
+        paise,
+        linkedDebtId: debtId
+      });
+      saveJson(LEDGER_KEY, ledger);
+    }
+
+    const nEl = document.getElementById('debtName');
+    const aEl = document.getElementById('debtAmount');
+    if (nEl) nEl.value = '';
+    if (aEl) aEl.value = '';
+    window.renderMoneyHub();
+  };
+
+  window.toggleDebtSettled = (id) => {
+    const debts = loadJson(DEBT_KEY, []);
+    const target = debts.find(d => d.id === id);
+    if (!target) return;
+    target.settled = !target.settled;
+    saveJson(DEBT_KEY, debts);
+
+    if (target.settled) {
+      const ledger = loadJson(LEDGER_KEY, []);
+      const isGiven = (target.kind || (target.dtype === 'lent' ? 'given' : 'payable')) === 'given';
+      const today = new Date().toISOString().slice(0, 10);
+      ledger.unshift({
+        id: 'tx_ds_' + Date.now(),
+        date: today,
+        month: today.slice(0, 7),
+        type: isGiven ? 'income' : 'debt',
+        bucket: isGiven ? 'debt_given_received' : 'debt_payable_paid',
+        account: target.account || 'bank',
+        title: isGiven ? `Received back from ${target.name}` : `Paid debt to ${target.name}`,
+        paise: target.paise
+      });
+      saveJson(LEDGER_KEY, ledger);
+    }
+    window.renderMoneyHub();
+  };
+
+  window.deleteDebtEntry = (id) => {
+    saveJson(DEBT_KEY, loadJson(DEBT_KEY, []).filter(d => d.id !== id));
     window.renderMoneyHub();
   };
 
   window.addFuelLog = () => {
     const odo = Number(document.getElementById('fuelOdo')?.value || 0);
     const amt = Number(document.getElementById('fuelAmount')?.value || 0);
-    const price = Number(document.getElementById('fuelPrice')?.value || 115.73);
+    const price = Number(document.getElementById('fuelPrice')?.value || 116.15);
+    const account = document.getElementById('fuelAccount')?.value || 'bank';
     const isFullTank = Boolean(document.getElementById('fuelFullTank')?.checked);
     if (!(odo > 0 && amt > 0 && price > 0)) return;
     const liters = Number((amt / price).toFixed(3));
@@ -67,7 +217,8 @@
       month: iso.slice(0, 7),
       type: 'expense',
       bucket: 'fuel',
-      title: `Access 125 Fuel (${liters.toFixed(2)}L @ ${odo}km)`,
+      account,
+      title: `Access 125 Fuel (${liters.toFixed(2)}L @ ${odo}km${isFullTank ? ' • Full' : ' • Partial'})`,
       paise: toPaise(amt)
     });
     saveJson(LEDGER_KEY, ledger);
@@ -76,6 +227,7 @@
     const aEl = document.getElementById('fuelAmount');
     if (oEl) oEl.value = '';
     if (aEl) aEl.value = '';
+    showToast('fuelStatusMsg', isFullTank ? `Full tank saved (${liters.toFixed(2)} L)` : `Partial top-up queued (+${liters.toFixed(2)} L pending)`);
     window.renderMoneyHub();
   };
 
@@ -93,22 +245,86 @@
       lastFull = entry;
       pendingLiters = 0;
     }
+    let estKmpl = null, totalSpanDist = 0;
+    if (logs.length >= 2) {
+      totalSpanDist = Math.max(0, Number(logs[logs.length - 1].odo) - Number(logs[0].odo));
+      const spanLiters = logs.slice(1).reduce((s, l) => s + Number(l.liters || 0), 0);
+      if (totalSpanDist > 0 && spanLiters > 0) estKmpl = totalSpanDist / spanLiters;
+    }
     const latest = runs.length ? runs[runs.length - 1].kmpl : null;
     const recent = runs.slice(-5);
     const avg = recent.length ? recent.reduce((s, r) => s + r.kmpl, 0) / recent.length : null;
     const totalPaise = logs.reduce((s, l) => s + (l.paise || 0), 0);
-    const totalDist = runs.reduce((s, r) => s + r.dist, 0);
-    const costPerKm = totalDist > 0 ? fromPaise(totalPaise) / totalDist : null;
-    return { runs, latest, avg, costPerKm };
+    const exactDist = runs.reduce((s, r) => s + r.dist, 0);
+    const distForCost = exactDist > 0 ? exactDist : totalSpanDist;
+    const costPerKm = distForCost > 0 ? fromPaise(totalPaise) / distForCost : null;
+    return { runs, latest, avg, estKmpl, pendingLiters, totalDist: distForCost, costPerKm };
   }
 
   window.renderMoneyHub = () => {
+    const allLedger = loadJson(LEDGER_KEY, []);
+    const opening = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
+    let bankBal = Number(opening.bankPaise || 0);
+    let cashBal = Number(opening.cashPaise || 0);
+
+    // Live cumulative balance across all ledger entries (Bank vs Cash)
+    for (const tx of allLedger) {
+      const p = Number(tx.paise || 0);
+      const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
+      const delta = isInflow ? p : -p;
+      if ((tx.account || 'bank') === 'cash') cashBal += delta;
+      else bankBal += delta;
+    }
+    const liquidTotal = bankBal + cashBal;
+
+    // Debts (normalize legacy entries if any)
+    const debts = loadJson(DEBT_KEY, []).map(d => ({
+      ...d,
+      kind: d.kind || (d.dtype === 'lent' ? 'given' : 'payable'),
+      givenDate: d.givenDate || d.createdAt || d.dueDate || '',
+      settled: Boolean(d.settled ?? d.paid)
+    }));
+    const givenList = debts.filter(d => d.kind === 'given');
+    const payList = debts.filter(d => d.kind === 'payable');
+    const givenOpen = givenList.filter(d => !d.settled).reduce((s, d) => s + (d.paise || 0), 0);
+    const payOpen = payList.filter(d => !d.settled).reduce((s, d) => s + (d.paise || 0), 0);
+    const netWorth = liquidTotal + givenOpen - payOpen;
+
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT('moneyLiquidTotal', fmtInr(liquidTotal));
+    setT('moneyBankBal', fmtInr(bankBal));
+    setT('moneyCashBal', fmtInr(cashBal));
+    setT('moneyNetWorth', fmtInr(netWorth));
+    setT('debtGivenTotal', fmtInr(givenOpen));
+    setT('debtPayTotal', fmtInr(payOpen));
+
+    // Render 2 separate debt lists
+    const renderDebtRow = (d, isGiven) => `
+      <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10 ${d.settled ? 'opacity-55' : ''}">
+        <div class="min-w-0">
+          <div class="font-semibold text-slate-100 truncate ${d.settled ? 'line-through' : ''}">${d.name}</div>
+          <div class="text-[10px] text-slate-400">${d.givenDate ? d.givenDate + ' • ' : ''}${(d.account || 'bank') === 'cash' ? 'Cash' : 'Bank'}</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="font-mono font-bold ${isGiven ? 'text-emerald-300' : 'text-rose-300'}">${fmtInr(d.paise)}</span>
+          <button type="button" onclick="window.toggleDebtSettled('${d.id}')" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[9px] font-bold border border-emerald-400/30">${d.settled ? 'Undo' : (isGiven ? 'Received' : 'Paid')}</button>
+          <button type="button" onclick="window.deleteDebtEntry('${d.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
+        </div>
+      </div>`;
+
+    const givenEl = document.getElementById('debtGivenList');
+    if (givenEl) givenEl.innerHTML = givenList.length ? givenList.map(d => renderDebtRow(d, true)).join('') : '<div class="text-slate-400 text-[11px]">No debts given yet.</div>';
+    const payEl = document.getElementById('debtPayList');
+    if (payEl) payEl.innerHTML = payList.length ? payList.map(d => renderDebtRow(d, false)).join('') : '<div class="text-slate-400 text-[11px]">No payable debts yet.</div>';
+
+    // Monthly KPIs
     const ym = currentMonth();
-    const ledger = loadJson(LEDGER_KEY, []).filter((x) => x.month === ym);
-    let inc = 0, exp = 0, inv = 0, needs = 0, wants = 0, fuel = 0;
+    const ledger = allLedger.filter(x => x.month === ym);
+    let inc = 0, exp = 0, inv = 0, needs = 0, wants = 0, fuel = 0, debtOut = 0;
     for (const tx of ledger) {
-      if (tx.type === 'income') inc += tx.paise;
+      if (tx.type === 'income' || tx.bucket === 'debt_given_received') inc += tx.paise;
       else if (tx.type === 'investment') inv += tx.paise;
+      else if (tx.type === 'debt') { exp += tx.paise; debtOut += tx.paise; }
       else {
         exp += tx.paise;
         if (tx.bucket === 'wants') wants += tx.paise;
@@ -116,19 +332,20 @@
         else needs += tx.paise;
       }
     }
-    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setT('moneyKpiIncome', fmtInr(inc));
     setT('moneyKpiSpend', fmtInr(exp));
     setT('moneyKpiInvest', fmtInr(inv));
     setT('moneyKpiSurplus', fmtInr(inc - exp - inv));
+    setT('moneyEntryCount', `${ledger.length} ${ledger.length === 1 ? 'entry' : 'entries'}`);
 
-    const totalOut = Math.max(1, needs + wants + fuel + inv);
+    const totalOut = Math.max(1, needs + wants + fuel + debtOut + inv);
     const bar = document.getElementById('moneyCashflowBar');
     if (bar) {
       bar.innerHTML = [
         `<div class="bg-amber-400/80 h-full" style="width:${(needs/totalOut*100).toFixed(1)}%"></div>`,
         `<div class="bg-rose-400/80 h-full" style="width:${(wants/totalOut*100).toFixed(1)}%"></div>`,
         `<div class="bg-sky-400/80 h-full" style="width:${(fuel/totalOut*100).toFixed(1)}%"></div>`,
+        `<div class="bg-purple-400/80 h-full" style="width:${(debtOut/totalOut*100).toFixed(1)}%"></div>`,
         `<div class="bg-emerald-400/80 h-full" style="width:${(inv/totalOut*100).toFixed(1)}%"></div>`
       ].join('');
     }
@@ -137,24 +354,35 @@
 
     const listEl = document.getElementById('moneyLedgerList');
     if (listEl) {
-      listEl.innerHTML = ledger.length ? ledger.slice(0, 12).map((tx) => `
-        <div class="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/10">
-          <div>
-            <div class="font-semibold text-slate-100">${tx.title}</div>
-            <div class="text-[10px] text-slate-400">${tx.date} • ${tx.bucket}</div>
+      listEl.innerHTML = ledger.length ? ledger.slice(0, 15).map((tx) => {
+        const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
+        const acc = (tx.account || 'bank') === 'cash' ? '💵' : '🏦';
+        return `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-100 truncate">${acc} ${tx.title}</div>
+            <div class="text-[10px] text-slate-400">${tx.date} • ${tx.type} • ${String(tx.bucket || '').replace(/_/g, ' ')}</div>
           </div>
-          <div class="font-mono font-bold ${tx.type === 'income' ? 'text-emerald-300' : (tx.type === 'investment' ? 'text-sky-300' : 'text-amber-200')}">
-            ${tx.type === 'income' ? '+' : '-'}${fmtInr(tx.paise)}
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-mono font-bold ${isInflow ? 'text-emerald-300' : (tx.type === 'investment' ? 'text-sky-300' : (tx.type === 'debt' ? 'text-purple-300' : 'text-amber-200'))}">
+              ${isInflow ? '+' : '-'}${fmtInr(tx.paise)}
+            </span>
+            <button type="button" onclick="window.deleteMoneyEntry('${tx.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
           </div>
-        </div>
-      `).join('') : '<div class="text-slate-400 text-[11px]">No entries for this month yet.</div>';
+        </div>`;
+      }).join('') : '<div class="text-slate-400 text-[11px]">No entries for this month yet.</div>';
     }
 
+    // Fuel stats & sparkline
     const logs = loadJson(FUEL_KEY, []);
     const stats = computeMileageStats(logs);
-    setT('fuelLatestKmpl', stats.latest !== null ? stats.latest.toFixed(1) : '—');
-    setT('fuelAvgKmpl', stats.avg !== null ? stats.avg.toFixed(1) : '—');
+    const displayLatest = stats.latest !== null ? stats.latest : stats.estKmpl;
+    setT('fuelLatestKmpl', displayLatest !== null ? displayLatest.toFixed(1) : '—');
+    setT('fuelLatestNote', stats.latest !== null ? 'Full-tank exact' : (stats.estKmpl !== null ? 'Est. (partial)' : 'No runs'));
+    setT('fuelAvgKmpl', stats.avg !== null ? stats.avg.toFixed(1) : (stats.estKmpl !== null ? '~' + stats.estKmpl.toFixed(1) : '—'));
+    setT('fuelPendingBadge', `Pending: ${stats.pendingLiters.toFixed(2)} L`);
     setT('fuelCostPerKm', stats.costPerKm !== null ? '₹' + stats.costPerKm.toFixed(2) : '—');
+    setT('fuelTotalKmBadge', `${Math.round(stats.totalDist)} km`);
 
     const svg = document.getElementById('fuelSparkline');
     if (svg && stats.runs.length >= 2) {
@@ -164,15 +392,18 @@
       const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * 270 + 5).toFixed(1)},${(38 - ((v - minV) / span) * 30).toFixed(1)}`).join(' ');
       svg.innerHTML = `<polyline fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
     } else if (svg) {
-      svg.innerHTML = '<text x="140" y="26" text-anchor="middle" fill="#94a3b8" font-size="11">Log 2+ full-tank fills to plot km/L trend</text>';
+      const msg = stats.estKmpl !== null
+        ? `Est. ${stats.estKmpl.toFixed(1)} km/L • Tick "Full tank" on next fill for exact curve`
+        : 'Log 2+ fills to plot km/L trend';
+      svg.innerHTML = `<text x="140" y="26" text-anchor="middle" fill="#94a3b8" font-size="10">${msg}</text>`;
     }
   };
 
   window.exportMoneyCsv = () => {
     const ledger = loadJson(LEDGER_KEY, []);
-    const rows = ['id,date,month,type,bucket,title,amount_inr'];
+    const rows = ['id,date,month,type,bucket,account,title,amount_inr'];
     for (const r of ledger) {
-      rows.push([r.id, r.date, r.month, r.type, r.bucket, `"${String(r.title || '').replaceAll('"', '""')}"`, fromPaise(r.paise).toFixed(2)].join(','));
+      rows.push([r.id, r.date, r.month, r.type, r.bucket, r.account || 'bank', `"${String(r.title || '').replaceAll('"', '""')}"`, fromPaise(r.paise).toFixed(2)].join(','));
     }
     const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -183,5 +414,17 @@
     URL.revokeObjectURL(url);
   };
 
-  document.addEventListener('DOMContentLoaded', () => setTimeout(() => window.renderMoneyHub && window.renderMoneyHub(), 200));
+  const boot = () => {
+    const inp = document.getElementById('moneyMonthInput');
+    if (inp && !inp.value) inp.value = defaultMonthStr();
+    const dInp = document.getElementById('debtGivenDate');
+    if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+    window.syncMoneyBucketOptions();
+    window.renderMoneyHub();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 120));
+  } else {
+    setTimeout(boot, 120);
+  }
 })();
