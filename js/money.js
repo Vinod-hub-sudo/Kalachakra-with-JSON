@@ -123,6 +123,7 @@
     const panel = document.getElementById('balEditorPanel');
     if (panel) panel.classList.add('hidden');
     showToast('moneyEntryToast', `Updated Bank ${fmtInr(targetBankPaise)} • Cash ${fmtInr(targetCashPaise)}`);
+    window.setMoneyToolTab('money');
     window.renderMoneyHub();
   };
 
@@ -176,7 +177,16 @@
     const amt = Number(document.getElementById('debtAmount')?.value || 0);
     const givenDate = document.getElementById('debtGivenDate')?.value || new Date().toISOString().slice(0, 10);
     const account = document.getElementById('debtAccount')?.value || 'bank';
-    if (!name || !(amt > 0)) return;
+    if (!name) {
+      showToast('debtStatusMsg', '⚠ Enter person / lender name first.');
+      document.getElementById('debtName')?.focus();
+      return;
+    }
+    if (!(amt > 0)) {
+      showToast('debtStatusMsg', '⚠ Enter a valid amount greater than ₹0.');
+      document.getElementById('debtAmount')?.focus();
+      return;
+    }
 
     const debts = loadJson(DEBT_KEY, []);
     const paise = toPaise(amt);
@@ -213,6 +223,7 @@
     const aEl = document.getElementById('debtAmount');
     if (nEl) nEl.value = '';
     if (aEl) aEl.value = '';
+    showToast('debtStatusMsg', `✓ Saved ${kindRaw === 'given' ? 'debt given to' : 'payable to'} ${name} (${fmtInr(paise)})`);
     window.renderMoneyHub();
   };
 
@@ -405,23 +416,81 @@
 
     const listEl = document.getElementById('moneyLedgerList');
     if (listEl) {
-      listEl.innerHTML = ledger.length ? ledger.slice(0, 15).map((tx) => {
-        const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
-        const acc = (tx.account || 'bank') === 'cash' ? '💵' : '🏦';
-        return `
-        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
-          <div class="min-w-0">
-            <div class="font-semibold text-slate-100 truncate">${acc} ${tx.title}</div>
-            <div class="text-[10px] text-slate-400">${tx.date} • ${tx.type} • ${String(tx.bucket || '').replace(/_/g, ' ')}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="font-mono font-bold ${isInflow ? 'text-emerald-300' : (tx.type === 'investment' ? 'text-sky-300' : (tx.type === 'debt' ? 'text-purple-300' : 'text-amber-200'))}">
-              ${isInflow ? '+' : '-'}${fmtInr(tx.paise)}
-            </span>
-            <button type="button" onclick="window.deleteMoneyEntry('${tx.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
-          </div>
-        </div>`;
-      }).join('') : '<div class="text-slate-400 text-[11px]">No entries for this month yet.</div>';
+      const typeFilter = document.getElementById('moneyListTypeFilter')?.value || 'all';
+      const periodMode = window._ptLedgerPeriod || 'week';
+      const sourceRows = allLedger
+        .filter(tx => typeFilter === 'all' || tx.type === typeFilter)
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      const getIsoWeekKey = (dateStr) => {
+        const d = new Date(dateStr + 'T00:00:00');
+        if (Number.isNaN(d.getTime())) return 'Unknown Week';
+        const day = (d.getDay() + 6) % 7;
+        const thu = new Date(d);
+        thu.setDate(d.getDate() - day + 3);
+        const firstThu = new Date(thu.getFullYear(), 0, 4);
+        const wk = 1 + Math.round(((thu - firstThu) / 86400000 - 3 + ((firstThu.getDay() + 6) % 7)) / 7);
+        return `${thu.getFullYear()}-W${String(wk).padStart(2, '0')}`;
+      };
+      const getPeriodKey = (tx) => {
+        const ds = String(tx.date || '');
+        if (periodMode === 'year') return ds.slice(0, 4) || 'Unknown';
+        if (periodMode === 'month') return ds.slice(0, 7) || 'Unknown';
+        return getIsoWeekKey(ds);
+      };
+
+      const typeOrder = ['income', 'expense', 'investment', 'debt'];
+      const typeLabels = { income: 'Income', expense: 'Expense', investment: 'Investment', debt: 'Debt' };
+      const typeColors = { income: 'text-emerald-300', expense: 'text-amber-300', investment: 'text-sky-300', debt: 'text-purple-300' };
+
+      if (!sourceRows.length) {
+        listEl.innerHTML = '<div class="text-slate-400 text-[11px]">No entries found for the selected type.</div>';
+      } else {
+        let html = '';
+        for (const tp of typeOrder) {
+          const items = sourceRows.filter(r => r.type === tp);
+          if (!items.length) continue;
+          const tpTotal = items.reduce((s, r) => s + (r.paise || 0), 0);
+          html += `<div class="space-y-1.5 pt-1.5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-0.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider ${typeColors[tp] || 'text-slate-200'}">${typeLabels[tp] || tp}</span>
+              <span class="text-[10px] font-mono text-slate-300">${items.length} • ${fmtInr(tpTotal)}</span>
+            </div>`;
+          const byPeriod = {};
+          for (const r of items) {
+            const pk = getPeriodKey(r);
+            if (!byPeriod[pk]) byPeriod[pk] = [];
+            byPeriod[pk].push(r);
+          }
+          for (const pk of Object.keys(byPeriod).sort().reverse()) {
+            const pRows = byPeriod[pk];
+            const pSum = pRows.reduce((s, r) => s + (r.paise || 0), 0);
+            html += `<div class="pl-1.5 space-y-1">
+              <div class="flex items-center justify-between text-[9px] font-mono text-slate-400 pt-0.5">
+                <span>${periodMode.toUpperCase()}: ${pk}</span>
+                <span>${fmtInr(pSum)}</span>
+              </div>` + pRows.map((tx) => {
+                const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
+                const acc = (tx.account || 'bank') === 'cash' ? '💵' : '🏦';
+                return `
+                <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-slate-100 truncate">${acc} ${tx.title}</div>
+                    <div class="text-[10px] text-slate-400">${tx.date} • ${String(tx.bucket || '').replace(/_/g, ' ')}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-mono font-bold ${isInflow ? 'text-emerald-300' : (tx.type === 'investment' ? 'text-sky-300' : (tx.type === 'debt' ? 'text-purple-300' : 'text-amber-200'))}">
+                      ${isInflow ? '+' : '-'}${fmtInr(tx.paise)}
+                    </span>
+                    <button type="button" onclick="window.deleteMoneyEntry('${tx.id}')" class="text-[10px] text-slate-400 hover:text-rose-300 px-1" title="Delete">✕</button>
+                  </div>
+                </div>`;
+              }).join('') + `</div>`;
+          }
+          html += `</div>`;
+        }
+        listEl.innerHTML = html;
+      }
     }
 
     // Fuel stats & sparkline
@@ -463,6 +532,42 @@
     a.download = `panchtattva-money-${currentMonth()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+
+  window._ptLedgerPeriod = 'week';
+  window.setLedgerPeriod = (period) => {
+    window._ptLedgerPeriod = period;
+    document.querySelectorAll('[data-period]').forEach(btn => {
+      const active = btn.getAttribute('data-period') === period;
+      btn.className = active
+        ? 'px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold'
+        : 'px-2 py-0.5 rounded text-slate-300 font-semibold';
+    });
+    window.renderMoneyHub();
+  };
+
+  window.setMoneyToolTab = (tool) => {
+    const mode = tool === 'fuel' ? 'fuel' : 'money';
+    document.querySelectorAll('#tab-money [data-tool-panel]').forEach(el => {
+      const show = el.getAttribute('data-tool-panel') === mode;
+      el.classList.toggle('hidden', !show);
+    });
+    const mBtn = document.getElementById('toolTabMoney');
+    const fBtn = document.getElementById('toolTabFuel');
+    if (mBtn) mBtn.className = mode === 'money'
+      ? 'py-2 rounded-xl text-xs font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition'
+      : 'py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    if (fBtn) fBtn.className = mode === 'fuel'
+      ? 'py-2 rounded-xl text-xs font-bold bg-sky-500/25 border border-sky-400/40 text-sky-200 transition'
+      : 'py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
+  };
+
+  window.openTool = (tool) => {
+    if (typeof window.openDrawerFeature === 'function') window.openDrawerFeature('money');
+    else if (typeof window.switchTab === 'function') window.switchTab('money');
+    setTimeout(() => window.setMoneyToolTab(tool), 60);
   };
 
   const boot = () => {

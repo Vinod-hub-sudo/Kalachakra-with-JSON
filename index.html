@@ -182,10 +182,17 @@
           <span id="drawer-lbl-events">🎂 My Birthdays &amp; Personal Events</span>
           <span class="text-[10px] text-emerald-300">CALENDAR ➔</span>
         </button>
-        <button id="drawerMoneyShortcutBtn" type="button" onclick="openDrawerFeature('money')" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-bold flex items-center justify-between">
-          <span>₹ <span data-i18n="nav.money">Money</span> &amp; Mobility</span>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-100">LEDGER</span>
-        </button>
+        <div class="pt-1 space-y-1.5">
+          <div class="px-1 text-[10px] uppercase tracking-wider text-slate-400 font-bold">🧰 Tools</div>
+          <button id="drawerMoneyShortcutBtn" type="button" onclick="window.openTool && window.openTool('money')" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-bold flex items-center justify-between">
+            <span>₹ <span data-i18n="nav.money">Money</span> Tracker</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-100">TOOL</span>
+          </button>
+          <button id="drawerFuelShortcutBtn" type="button" onclick="window.openTool && window.openTool('fuel')" class="w-full text-left px-3 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 text-xs font-bold flex items-center justify-between">
+            <span>🛵 Fuel Tracker</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-100">TOOL</span>
+          </button>
+        </div>
         <button type="button" onclick="openDrawerFeature('mantras')" class="w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs font-bold flex items-center justify-between">
           <span id="drawer-lbl-mantras">📿 Mantras, Slokas &amp; Harathi</span>
           <span class="text-[10px] text-amber-300">➔</span>
@@ -1502,8 +1509,13 @@
     
     <!-- MONEY & MOBILITY TRACKER (v1.3.54) -->
     <section id="tab-money" class="hidden space-y-3 pb-6">
+      <!-- Tools Switcher (Money Tracker | Fuel Tracker) -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-950/80 border border-white/10">
+        <button id="toolTabMoney" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('money')" class="py-2 rounded-xl text-xs font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition">₹ Money Tracker</button>
+        <button id="toolTabFuel" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('fuel')" class="py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/5 border border-transparent transition">🛵 Fuel Tracker</button>
+      </div>
       <!-- Current Balance Hero (Bank + Physical Cash + Net Position) -->
-      <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-emerald-400/40 space-y-3">
+      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/85 border border-emerald-400/40 space-y-3">
         <div class="flex items-start justify-between gap-2 flex-wrap">
           <div>
             <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold" data-i18n="money.title">Money &amp; Mobility Ledger</div>
@@ -1592,7 +1604,7 @@
       </div>
 
       <!-- Quick Entry (Dynamic Category Dropdown + Bank/Cash Account) -->
-      <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-amber-400/25 space-y-2.5">
+      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/75 border border-amber-400/25 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Quick Entry (Paise-Exact)</div>
           <span id="moneyEntryToast" class="text-[10px] font-mono text-emerald-300"></span>
@@ -1618,7 +1630,7 @@
       </div>
 
       <!-- Debts (2 Clear Types: Given vs To Pay) -->
-      <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-rose-400/30 space-y-3">
+      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/75 border border-rose-400/30 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <div class="text-[10px] uppercase tracking-wider text-rose-300 font-bold" data-i18n="money.debts_title">💳 Debts (Given &amp; To Pay)</div>
@@ -1659,6 +1671,7 @@
           </div>
         </div>
         <button type="button" onclick="window.addDebtEntry && window.addDebtEntry()" class="w-full py-2 rounded-xl bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs active:scale-[0.99] transition">+ Save Debt Record</button>
+        <div id="debtStatusMsg" class="text-[11px] font-mono text-amber-300 min-h-[14px]"></div>
 
         <!-- 2 Separate Lists -->
         <div class="space-y-2 pt-1">
@@ -1674,7 +1687,7 @@
       </div>
 
       <!-- Scooty / Bike Mileage & Full-Tank Engine (2022 Access 125) -->
-      <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-sky-400/35 space-y-3">
+      <div data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/75 border border-sky-400/35 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">🛵 Scooty &amp; Bike Mileage • 2022 Access 125</div>
@@ -1723,16 +1736,30 @@
       </div>
 
       <!-- Recent Ledger List -->
-      <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Recent Entries</div>
+      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Recent Entries (By Type)</div>
           <span id="moneyEntryCount" class="text-[10px] font-mono text-slate-400">0 entries</span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <select id="moneyListTypeFilter" onchange="window.renderMoneyHub && window.renderMoneyHub()" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[10px] text-slate-200">
+            <option value="all">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+            <option value="investment">Investment</option>
+            <option value="debt">Debt</option>
+          </select>
+          <div class="flex items-center bg-slate-900 border border-white/15 rounded-lg p-0.5 text-[10px]">
+            <button type="button" data-period="week" onclick="window.setLedgerPeriod && window.setLedgerPeriod('week')" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">Week</button>
+            <button type="button" data-period="month" onclick="window.setLedgerPeriod && window.setLedgerPeriod('month')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Month</button>
+            <button type="button" data-period="year" onclick="window.setLedgerPeriod && window.setLedgerPeriod('year')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Year</button>
+          </div>
         </div>
         <div id="moneyLedgerList" class="space-y-1.5 text-xs"></div>
       </div>
 
       <!-- Collapsible India & Telangana Compliance Notes -->
-      <details class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 group">
+      <details data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 group">
         <summary class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold cursor-pointer list-none flex items-center justify-between" data-i18n="money.compliance_title">
           <span>India &amp; Telangana Compliance (MoRTH / CMVR)</span>
           <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
