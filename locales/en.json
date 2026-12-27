@@ -20,5 +20,12 @@
   "panch.rahu_kalam": "Rahu Kalam",
   "panch.durmuhurtam": "Durmuhurtam",
   "common.today": "Today",
-  "common.refresh": "Refresh"
+  "common.refresh": "Refresh",
+  "nav.money": "Money",
+  "money.title": "Money & Mobility Ledger",
+  "money.subtitle": "INR paise ledger • Access 125 fuel & compliance • Offline-first",
+  "money.add_tx": "+ Add Entry",
+  "money.add_fuel": "+ Fuel Log",
+  "money.export_csv": "Export CSV",
+  "money.compliance_title": "India & Telangana Compliance (MoRTH / CMVR)"
 }

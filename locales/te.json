@@ -20,5 +20,12 @@
   "panch.rahu_kalam": "రాహు కాలం",
   "panch.durmuhurtam": "దుర్ముహూర్తం",
   "common.today": "నేడు",
-  "common.refresh": "రిఫ్రెష్"
+  "common.refresh": "రిఫ్రెష్",
+  "nav.money": "ఆర్థికం",
+  "money.title": "ఆర్థిక & వాహన ఖాతా",
+  "money.subtitle": "INR పైసా లెడ్జర్ • యాక్సెస్ 125 ఇంధనం & నిబంధనలు",
+  "money.add_tx": "+ ఎంట్రీ",
+  "money.add_fuel": "+ ఇంధన లాగ్",
+  "money.export_csv": "CSV ఎగుమతి",
+  "money.compliance_title": "భారత & తెలంగాణ నిబంధనలు (MoRTH / CMVR)"
 }
