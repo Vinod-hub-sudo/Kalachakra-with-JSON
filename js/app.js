@@ -13468,8 +13468,8 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
   window.syncFuelBannerVisibility = () => {
     const banner = document.getElementById('ptHydFuelBanner');
     if (!banner) return;
-    const fuelTab = document.getElementById('toolTabFuel');
-    const isFuelActive = !!fuelTab && !fuelTab.classList.contains('hidden');
+    const fuelPanel = document.querySelector('[data-tool-panel="fuel"]');
+    const isFuelActive = !!fuelPanel && !fuelPanel.classList.contains('hidden');
     banner.classList.toggle('hidden', !isFuelActive);
   };
 
@@ -13525,13 +13525,18 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
 
     const rates = getFuelRates();
     let banner = document.getElementById('ptHydFuelBanner');
+    if (banner && banner.closest('button')) banner.remove(), banner = null;
     if (!banner) {
       banner = document.createElement('div');
       banner.id = 'ptHydFuelBanner';
       banner.className = 'mb-3 rounded-2xl p-3.5 border border-amber-400/35 bg-gradient-to-r from-amber-950/75 via-slate-900/90 to-sky-950/75 shadow-lg';
-      const fuelTabWrap = document.getElementById('toolTabFuel');
-      if (fuelTabWrap) fuelTabWrap.insertBefore(banner, fuelTabWrap.firstChild);
-      else host.parentElement.insertBefore(banner, host);
+      const fuelPanel = document.querySelector('[data-tool-panel="fuel"]');
+      if (fuelPanel) {
+        banner.setAttribute('data-tool-panel', 'fuel');
+        fuelPanel.parentElement.insertBefore(banner, fuelPanel);
+      } else {
+        host.parentElement.insertBefore(banner, host);
+      }
     }
     banner.innerHTML = `
       <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -13609,6 +13614,18 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       return res;
     };
     window.setToolsSubTab.__ptBannerHooked = true;
+  }
+
+    
+  if (typeof window.setMoneyToolTab === 'function' && !window.setMoneyToolTab.__ptBannerHooked) {
+    const __origSetMoneyToolTab = window.setMoneyToolTab;
+    window.setMoneyToolTab = function (subTab) {
+      const res = __origSetMoneyToolTab.apply(this, arguments);
+      const banner = document.getElementById('ptHydFuelBanner');
+      if (banner) banner.classList.toggle('hidden', subTab !== 'fuel');
+      return res;
+    };
+    window.setMoneyToolTab.__ptBannerHooked = true;
   }
 
     setTimeout(window.syncFuelBannerVisibility, 30);
