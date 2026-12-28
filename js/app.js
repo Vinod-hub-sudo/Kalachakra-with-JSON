@@ -13362,3 +13362,41 @@ window.syncAdminV2Hub = async (btnEl) => {
     }, 150);
   }
 })();
+
+
+// =========================================================================
+// VEHICLE CATALOG (2001–2026) — Scooty, Bikes & Cars for Fuel Tracker
+// =========================================================================
+window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6G", "Activa 125", "Dio", "Dio 125", "Aviator", "Grazia", "Cliq", "Activa e:", "QC1"], "TVS": ["Jupiter", "Jupiter 125", "NTorq 125", "Scooty Pep+", "Scooty Streak", "Wego", "Zest 110", "iQube Electric", "Orbiter"], "Suzuki": ["Access 125", "Burgman Street 125", "Burgman Street EX", "Avenis 125", "Swish 125", "Let's"], "Hero": ["Pleasure", "Pleasure+ Xtec", "Maestro", "Maestro Edge 110/125", "Destini 125", "Duet", "Vida V1 / VX2"], "Yamaha": ["Fascino 125 Fi Hybrid", "RayZR 125 Fi Hybrid", "Ray", "Alpha", "Aerox 155"], "Aprilia": ["SR 125", "SR 150", "SR 160", "Storm 125", "SXR 125", "SXR 160"], "Vespa": ["LX 125", "VX 125", "SXL 125/150", "VXL 125/150", "Elegante", "Notte", "Racing Sixties"], "Ola Electric": ["S1 Pro", "S1 Air", "S1 X", "S1 Z", "Gig"], "Ather": ["450X", "450S", "450 Apex", "Rizta"], "Bajaj": ["Chetak Electric", "Chetak 2901/35 Series", "Kristal"], "Kinetic / LML": ["Nova", "Zoom", "Italjet", "NV", "Trendy"]}, "bike": {"Hero / Hero Honda": ["Splendor+", "Splendor Pro", "Super Splendor", "HF Deluxe", "CD Dawn", "Passion", "Passion Pro", "Glamour", "Glamour Xtec", "Hunk", "Achiever", "Karizma", "Karizma ZMR", "Karizma XMR 210", "Xtreme 125R/160R/200R", "XPulse 200", "XPulse 210", "Mavrick 440"], "Bajaj": ["Pulsar 125/135/150/160/180/200/220F", "Pulsar NS125/160/200/400Z", "Pulsar RS200", "Pulsar N150/N160/N250", "Platina 100/110", "CT 100/110X", "Discover 100/125/135/150", "Avenger 150/160/180/200/220", "Dominar 250/400", "Freedom 125 CNG"], "Honda": ["CB Shine", "SP 125", "SP 160", "Unicorn", "CB Hornet 160R", "Hornet 2.0", "X-Blade", "Livo", "CD 110 Dream", "Dream Yuga", "CBR 150R", "CBR 250R", "CB300F", "CB350 / H'ness / RS", "NX200", "Transalp XL750", "Africa Twin"], "TVS": ["Apache RTR 160/180/200/310", "Apache RR 310", "Raider 125", "Star City+", "Sport", "Radeon", "Victor", "Phoenix", "Ronin"], "Royal Enfield": ["Classic 350", "Bullet 350", "Electra", "Thunderbird 350/500", "Meteor 350", "Hunter 350", "Goan Classic 350", "Himalayan 411/450", "Interceptor 650", "Continental GT 650", "Super Meteor 650", "Shotgun 650", "Bear 650"], "Yamaha": ["FZ / FZ-S / FZ-X", "YZF-R15 (V1–V4/M)", "MT-15", "FZ25 / Fazer 25", "Crux", "Libero", "Gladiator", "SZ-RR", "R3", "MT-03"], "Suzuki": ["Gixxer / Gixxer SF 150/250", "V-Strom SX 250", "Hayabusa", "Intruder 150", "Slingshot", "GSX-R1000"], "KTM": ["Duke 125/200/250/390", "RC 125/200/390", "Adventure 250/390"], "Jawa & Yezdi": ["Jawa 42 / Classic / Bobber", "Yezdi Roadster / Scrambler / Adventure"], "Triumph & Harley": ["Speed 400", "Scrambler 400X", "Tiger 660/900", "Street Twin / Bonneville", "Harley X440", "Iron 883", "Fat Bob"], "Kawasaki & EV Bikes": ["Ninja 300/400/500/650/ZX-10R", "Z650/Z900", "Revolt RV400", "Ultraviolette F77", "Oben Rorr", "Tork Kratos"]}, "car": {"Maruti Suzuki": ["Alto / Alto 800 / Alto K10", "Wagon R", "Swift", "Dzire / Swift Dzire", "Baleno", "Celerio", "Ignis", "Ritz", "Estilo / Zen", "A-Star", "Omni", "Eeco", "Ertiga", "XL6", "Brezza / Vitara Brezza", "Fronx", "Grand Vitara", "Jimny", "Invicto", "S-Cross", "Ciaz", "SX4", "Baleno Sedan", "Esteem", "Gypsy"], "Hyundai": ["Santro / Xing", "i10", "Grand i10 / Nios", "i20 / i20 N Line", "Aura", "Xcent", "Accent", "Verna", "Elantra", "Sonata", "Venue", "Creta", "Alcazar", "Tucson", "Exter", "Ioniq 5", "Getz", "Terracan"], "Tata Motors": ["Indica / Vista", "Indigo / Manza", "Nano", "Bolt", "Zest", "Tiago / Tiago.ev", "Tigor / Tigor.ev", "Altroz", "Punch / Punch.ev", "Nexon / Nexon.ev", "Harrier / Harrier.ev", "Safari / Storme / Dicor", "Hexa", "Sumo / Grande", "Curvv / Curvv.ev"], "Mahindra": ["Bolero / Bolero Neo", "Scorpio / Scorpio-N / Classic", "Thar / Thar Roxx", "XUV300 / XUV 3XO", "XUV400", "XUV500", "XUV700", "BE 6", "XEV 9e", "Marazzo", "Alturas G4", "TUV300", "KUV100", "Verito / Logan", "Quanto / NuvoSport", "Armada"], "Toyota": ["Innova / Innova Crysta / Hycross", "Fortuner", "Qualis", "Etios / Liva", "Glanza", "Urban Cruiser / Hyryder", "Taisor", "Camry", "Corolla Altis", "Hilux", "Vellfire", "Rumion"], "Honda": ["City", "Amaze", "Jazz", "Brio", "WR-V", "Elevate", "Civic", "Accord", "CR-V", "BR-V", "Mobilio"], "Kia": ["Seltos", "Sonet", "Carens / Clavis", "Syros", "EV6", "EV9", "Carnival"], "JSW MG Motor": ["Hector / Hector Plus", "Astor", "ZS EV", "Comet EV", "Windsor EV", "Gloster", "Cyberster"], "Volkswagen & Škoda": ["Polo", "Vento", "Virtus", "Taigun", "Tiguan", "Jetta", "Passat", "Octavia", "Laura", "Superb", "Fabia", "Rapid", "Slavia", "Kushaq", "Kylaq", "Kodiaq"], "Renault & Nissan": ["Duster", "Kwid", "Triber", "Kiger", "Pulse", "Scala", "Fluence", "Koleos", "Captur", "Lodgy", "Magnite", "Terrano", "Micra", "Sunny", "Kicks", "X-Trail"], "Ford & Chevrolet (Legacy 2001–2022)": ["Figo", "Freestyle", "Aspire", "EcoSport", "Endeavour", "Fiesta / Ikon", "Fusion", "Mustang", "Beat", "Spark", "Cruze", "Optra", "Aveo", "Enjoy", "Tavera", "Captiva"], "Luxury & EV (BMW, Merc, Audi, Jeep, BYD, VinFast)": ["BMW 3/5/7 Series, X1/X3/X5/X7, iX1/i7", "Mercedes C/E/S-Class, GLA/GLC/GLE/GLS, EQS", "Audi A4/A6/A8, Q3/Q5/Q7/Q8, e-tron", "Jeep Compass / Meridian / Wrangler", "BYD Atto 3 / Seal / eMAX 7 / Sealion", "VinFast VF 6 / VF 7"]}};
+
+(function () {
+  function populateVehicleDatalist() {
+    const cat = window.PANCHTATTVA_VEHICLES;
+    if (!cat) return;
+    let dl = document.getElementById('ptVehicleModelsDatalist');
+    if (!dl) {
+      dl = document.createElement('datalist');
+      dl.id = 'ptVehicleModelsDatalist';
+      document.body.appendChild(dl);
+    }
+    const opts = [];
+    ['scooty', 'bike', 'car'].forEach(type => {
+      const brands = cat[type] || {};
+      const labelType = type === 'scooty' ? 'Scooty' : (type === 'bike' ? 'Bike' : 'Car');
+      Object.keys(brands).forEach(brand => {
+        (brands[brand] || []).forEach(model => {
+          opts.push(`<option value="${brand} ${model} (${labelType})"></option>`);
+        });
+      });
+    });
+    dl.innerHTML = opts.join('');
+    document.querySelectorAll('input[id*="fuel" i][id*="model" i], input[id*="vehicle" i][id*="model" i], input[placeholder*="model" i][id*="fuel" i]').forEach(inp => {
+      inp.setAttribute('list', 'ptVehicleModelsDatalist');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(populateVehicleDatalist, 200));
+  } else {
+    setTimeout(populateVehicleDatalist, 200);
+  }
+})();
