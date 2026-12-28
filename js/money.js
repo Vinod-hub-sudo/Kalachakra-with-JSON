@@ -99,7 +99,7 @@
       return;
     }
     panel.classList.remove('hidden');
-    panel.style.display = 'flex';
+    panel.style.display = 'block';
     const allLedger = loadJson(LEDGER_KEY, []);
     const { bankDelta, cashDelta } = computeLedgerDeltas(allLedger);
     const opening = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
@@ -206,7 +206,7 @@
     const panel = document.getElementById('moneyEditPanel');
     if (!panel) return;
     panel.classList.remove('hidden');
-    panel.style.display = 'flex';
+    panel.style.display = 'block';
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     setV('editTxId', tx.id);
     setV('editTxType', tx.type || 'expense');
@@ -1036,7 +1036,7 @@
     const panel = document.getElementById('fuelEditPanel');
     if (!panel) return;
     panel.classList.remove('hidden');
-    panel.style.display = 'flex';
+    panel.style.display = 'block';
     
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     const amtInr = fromPaise(row.paise || 0);

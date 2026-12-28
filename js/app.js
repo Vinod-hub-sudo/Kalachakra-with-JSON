@@ -13318,6 +13318,10 @@ window.syncAdminV2Hub = async (btnEl) => {
             moonOrb.setAttribute('opacity', '0.72');
           }
           if (moonProg) moonProg.setAttribute('opacity', '0');
+          const lblL = document.getElementById('homeArcLeftLabel');
+          const lblR = document.getElementById('homeArcRightLabel');
+          if (lblL) { lblL.textContent = 'Sunrise'; lblL.setAttribute('fill', '#fdba74'); }
+          if (lblR) { lblR.textContent = 'Sunset'; lblR.setAttribute('fill', '#fda4af'); }
         } else {
           // Night / post-sunset: compute lunar arc fraction from sunset to next sunrise (~13h)
           const nightSpan = Math.max(240, (24 * 60 - ssMin) + srMin);
@@ -13335,6 +13339,10 @@ window.syncAdminV2Hub = async (btnEl) => {
             moonProg.setAttribute('opacity', '0.85');
           }
           if (sunOrb) sunOrb.setAttribute('opacity', '0.35');
+          const lblL = document.getElementById('homeArcLeftLabel');
+          const lblR = document.getElementById('homeArcRightLabel');
+          if (lblL) { lblL.textContent = 'Moonrise'; lblL.setAttribute('fill', '#cbd5e1'); }
+          if (lblR) { lblR.textContent = 'Moonset'; lblR.setAttribute('fill', '#94a3b8'); }
           if (sunProg) sunProg.setAttribute('opacity', '0.22');
         }
       }
@@ -13460,10 +13468,9 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
   window.syncFuelBannerVisibility = () => {
     const banner = document.getElementById('ptHydFuelBanner');
     if (!banner) return;
-    const compSel = document.getElementById('fuelCompanySelect');
-    const fuelSection = compSel && compSel.closest('section, div[id*="fuel" i], div[class*="glass"]');
-    const isFuelVisible = !!fuelSection && !fuelSection.classList.contains('hidden') && fuelSection.offsetParent !== null;
-    banner.classList.toggle('hidden', !isFuelVisible);
+    const fuelTab = document.getElementById('toolTabFuel');
+    const isFuelActive = !!fuelTab && !fuelTab.classList.contains('hidden');
+    banner.classList.toggle('hidden', !isFuelActive);
   };
 
   window.editHydFuelRates = () => {
@@ -13522,7 +13529,9 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       banner = document.createElement('div');
       banner.id = 'ptHydFuelBanner';
       banner.className = 'mb-3 rounded-2xl p-3.5 border border-amber-400/35 bg-gradient-to-r from-amber-950/75 via-slate-900/90 to-sky-950/75 shadow-lg';
-      host.parentElement.insertBefore(banner, host);
+      const fuelTabWrap = document.getElementById('toolTabFuel');
+      if (fuelTabWrap) fuelTabWrap.insertBefore(banner, fuelTabWrap.firstChild);
+      else host.parentElement.insertBefore(banner, host);
     }
     banner.innerHTML = `
       <div class="flex items-center justify-between gap-2 mb-2.5">
