@@ -1004,7 +1004,7 @@
     const meta = document.getElementById('fuelVehicleMeta');
     if (meta) {
       meta.textContent = (comp && model)
-        ? `${comp} ${model} • Ref mileage: ~${found ? found.refKmpl : 45} km/L (India real-world)`
+        ? (window.getRefMileageLabel ? window.getRefMileageLabel(comp, model, (localStorage.getItem('pt_fuel_category_v1') || 'scooty')) : (found ? `${comp} ${model} • Ref mileage: ~${found.refKmpl} km/L (India real-world)` : `${comp} ${model} • Log full-tank fills for actual km/L`))
         : 'Select bike/scooty company & model for reference mileage';
     }
   };

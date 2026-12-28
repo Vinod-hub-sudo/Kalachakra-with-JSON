@@ -13410,7 +13410,7 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
 
 
 // =========================================================================
-// FUEL TRACKER UPGRADE (v1.3.82) — Hyderabad Rate Banner + Category Flow
+// FUEL TRACKER UPGRADE (v1.3.83) — Scoped Rate Banner, Aligned Pills & Mileage
 // =========================================================================
 (function () {
   const FUEL_RATES_KEY = 'pt_hyd_fuel_rates_v1';
@@ -13422,6 +13422,31 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     source: 'Hyderabad Retail (6 AM IST)'
   };
 
+  window.VEHICLE_MILEAGE_KMPL = {
+    'Access 125': 47, 'Activa': 46, 'Activa 3G/4G/5G/6G': 46, 'Activa 125': 45,
+    'Jupiter': 48, 'Jupiter 125': 47, 'NTorq 125': 42, 'Fascino 125 Fi Hybrid': 50,
+    'RayZR 125 Fi Hybrid': 50, 'Dio': 46, 'Burgman Street 125': 46, 'Avenis 125': 46,
+    'Splendor+': 62, 'HF Deluxe': 60, 'Super Splendor': 55, 'CB Shine': 55,
+    'SP 125': 58, 'Unicorn': 50, 'Pulsar 125/135/150/160/180/200/220F': 42,
+    'Apache RTR 160/180/200/310': 40, 'Classic 350': 35, 'Bullet 350': 35,
+    'Meteor 350': 34, 'Hunter 350': 35, 'Himalayan 411/450': 30,
+    'XUV500': 13.0, 'XUV700': 13.0, 'XUV300 / XUV 3XO': 15.5, 'Scorpio / Scorpio-N / Classic': 12.5,
+    'Bolero / Bolero Neo': 14.0, 'Thar / Thar Roxx': 12.0, 'Swift': 19.0,
+    'Dzire / Swift Dzire': 20.0, 'Baleno': 19.0, 'Wagon R': 19.5, 'Alto / Alto 800 / Alto K10': 21.0,
+    'Ertiga': 16.5, 'Brezza / Vitara Brezza': 17.5, 'Grand Vitara': 19.0,
+    'i20 / i20 N Line': 16.5, 'Creta': 15.0, 'Venue': 16.0, 'Verna': 16.5,
+    'Nexon / Nexon.ev': 16.0, 'Punch / Punch.ev': 16.5, 'Altroz': 17.0,
+    'Harrier / Harrier.ev': 13.5, 'Safari / Storme / Dicor': 13.0,
+    'Innova / Innova Crysta / Hycross': 12.5, 'Fortuner': 11.0,
+    'City': 16.0, 'Amaze': 17.0, 'Seltos': 15.0, 'Sonet': 16.0
+  };
+
+  window.getRefMileageLabel = (company, model, category) => {
+    const val = window.VEHICLE_MILEAGE_KMPL && window.VEHICLE_MILEAGE_KMPL[model];
+    if (typeof val === 'number') return `${company} ${model} • Ref mileage: ~${val} km/L (India real-world)`;
+    return `${company} ${model} • Log full-tank fills for actual km/L`;
+  };
+
   function getFuelRates() {
     try {
       const saved = JSON.parse(localStorage.getItem(FUEL_RATES_KEY) || 'null');
@@ -13431,6 +13456,15 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     } catch (e) {}
     return Object.assign({}, DEFAULT_RATES);
   }
+
+  window.syncFuelBannerVisibility = () => {
+    const banner = document.getElementById('ptHydFuelBanner');
+    if (!banner) return;
+    const compSel = document.getElementById('fuelCompanySelect');
+    const fuelSection = compSel && compSel.closest('section, div[id*="fuel" i], div[class*="glass"]');
+    const isFuelVisible = !!fuelSection && !fuelSection.classList.contains('hidden') && fuelSection.offsetParent !== null;
+    banner.classList.toggle('hidden', !isFuelVisible);
+  };
 
   window.editHydFuelRates = () => {
     const cur = getFuelRates();
@@ -13480,7 +13514,7 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     const compSel = document.getElementById('fuelCompanySelect');
     if (!compSel) return;
     const host = compSel.closest('section, div[class*="glass"], form') || compSel.parentElement;
-    if (!host) return;
+    if (!host || !host.parentElement) return;
 
     const rates = getFuelRates();
     let banner = document.getElementById('ptHydFuelBanner');
@@ -13491,15 +13525,15 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       host.parentElement.insertBefore(banner, host);
     }
     banner.innerHTML = `
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">⛽🛵🚗</span>
-          <div>
-            <div class="text-xs font-extrabold text-amber-200 tracking-wide">Hyderabad Daily Fuel Rates</div>
-            <div class="text-[10px] text-slate-300">${rates.date} • ${rates.source}</div>
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl shrink-0">⛽</span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-amber-200 tracking-wide truncate">Hyderabad Daily Fuel Rates</div>
+            <div class="text-[10px] text-slate-300 truncate">${rates.date} • ${rates.source}</div>
           </div>
         </div>
-        <button type="button" onclick="window.editHydFuelRates()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200 border border-amber-300/30">Edit Rate</button>
+        <button type="button" onclick="window.editHydFuelRates()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200 border border-amber-300/30 whitespace-nowrap shrink-0">Edit Rate</button>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="rounded-xl p-2 bg-orange-500/15 border border-orange-400/30">
@@ -13520,18 +13554,17 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       </div>
     `;
 
-    // Category-first selector (Scooty -> Bike -> Car) right above Company
     if (!document.getElementById('ptFuelCategoryWrap')) {
       const wrap = document.createElement('div');
       wrap.id = 'ptFuelCategoryWrap';
       wrap.className = 'mb-2 space-y-1';
       const savedCat = localStorage.getItem('pt_fuel_category_v1') || 'scooty';
       wrap.innerHTML = `
-        <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-200">1. Vehicle Type (Scooty / Bike / Car)</label>
-        <div class="grid grid-cols-3 gap-1.5" id="ptFuelCatPills">
-          <button type="button" data-cat="scooty" onclick="window.setFuelCat('scooty')" class="py-2 rounded-xl text-xs font-bold border border-amber-400/40 bg-amber-500/20 text-amber-200">🛵 Scooty</button>
-          <button type="button" data-cat="bike" onclick="window.setFuelCat('bike')" class="py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200">🏍️ Bike</button>
-          <button type="button" data-cat="car" onclick="window.setFuelCat('car')" class="py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200">🚗 Car</button>
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-200 mb-1">1. Vehicle Type</label>
+        <div class="grid grid-cols-3 gap-2" id="ptFuelCatPills">
+          <button type="button" data-cat="scooty" onclick="window.setFuelCat('scooty')" class="h-10 rounded-xl text-xs font-bold border border-amber-400/40 bg-amber-500/20 text-amber-200 flex items-center justify-center gap-1 whitespace-nowrap">🛵 Scooty</button>
+          <button type="button" data-cat="bike" onclick="window.setFuelCat('bike')" class="h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1 whitespace-nowrap">🏍️ Bike</button>
+          <button type="button" data-cat="car" onclick="window.setFuelCat('car')" class="h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1 whitespace-nowrap">🚗 Car</button>
         </div>
         <select id="ptFuelCategorySelect" class="hidden"><option value="scooty">scooty</option><option value="bike">bike</option><option value="car">car</option></select>
       `;
@@ -13542,8 +13575,8 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
         document.querySelectorAll('#ptFuelCatPills button').forEach(b => {
           const active = b.dataset.cat === cat;
           b.className = active
-            ? 'py-2 rounded-xl text-xs font-bold border border-amber-400/60 bg-amber-500/25 text-amber-200'
-            : 'py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200';
+            ? 'h-10 rounded-xl text-xs font-bold border border-amber-400/60 bg-amber-500/25 text-amber-200 flex items-center justify-center gap-1 whitespace-nowrap'
+            : 'h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1 whitespace-nowrap';
         });
         window.onFuelCategoryChange(cat);
       };
@@ -13554,11 +13587,22 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       compSel.dataset.ptBound = '1';
       compSel.addEventListener('change', populateFuelModelsForCompany);
     }
+
+    setTimeout(window.syncFuelBannerVisibility, 30);
   };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn && /money|analytics|fuel/i.test(btn.textContent || '')) {
+      setTimeout(window.syncFuelBannerVisibility, 50);
+    }
+  });
 
   setInterval(() => {
     if (document.getElementById('fuelCompanySelect') && !document.getElementById('ptHydFuelBanner')) {
       window.renderFuelBanner();
+    } else {
+      window.syncFuelBannerVisibility();
     }
   }, 600);
 })();
