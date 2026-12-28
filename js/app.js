@@ -13568,7 +13568,9 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
         </div>
         <select id="ptFuelCategorySelect" class="hidden"><option value="scooty">scooty</option><option value="bike">bike</option><option value="car">car</option></select>
       `;
-      compSel.parentElement.insertBefore(wrap, compSel);
+      const slot = document.getElementById('ptFuelCategorySlot');
+      if (slot) slot.appendChild(wrap);
+      else compSel.parentElement.parentElement.insertBefore(wrap, compSel.parentElement);
       window.setFuelCat = (cat) => {
         const sel = document.getElementById('ptFuelCategorySelect');
         if (sel) sel.value = cat;

@@ -639,7 +639,7 @@
     // Fuel stats & sparkline
     const logs = loadJson(FUEL_KEY, []);
     const stats = computeMileageStats(logs);
-    const displayLatest = stats.latest !== null ? stats.latest : stats.estKmpl;
+    const displayLatest = stats.latest !== null ? stats.latest : (stats.estKmpl !== null && stats.estKmpl <= 95 ? stats.estKmpl : null);
     setT('fuelLatestKmpl', displayLatest !== null ? displayLatest.toFixed(1) : '—');
     setT('fuelLatestNote', stats.latest !== null ? 'Full-tank exact' : (stats.estKmpl !== null ? 'Est. (partial)' : 'No runs'));
     setT('fuelAvgKmpl', stats.avg !== null ? stats.avg.toFixed(1) : (stats.estKmpl !== null ? '~' + stats.estKmpl.toFixed(1) : '—'));
