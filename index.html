@@ -263,52 +263,71 @@
 
           <!-- Ultra-Clear Vedic Sun & Moon Transit Arc (SVG) -->
           <div class="pt-2 pb-1 max-w-sm mx-auto">
-            <svg id="homeVedicArcSvg" viewBox="0 0 360 155" class="w-full h-auto overflow-visible" role="img" aria-label="Vedic Sun and Moon Transit Arc">
+            <svg id="homeVedicArcSvg" viewBox="0 0 360 164" class="w-full h-auto" role="img" aria-label="Vedic Sun and Moon Transit Arc">
               <defs>
                 <linearGradient id="homeSunArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" />
                   <stop offset="50%" stop-color="#fbbf24" stop-opacity="1" />
                   <stop offset="100%" stop-color="#ea580c" stop-opacity="0.85" />
                 </linearGradient>
+                <linearGradient id="homeMoonArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.55" />
+                </linearGradient>
                 <radialGradient id="homeSunGlow" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
                   <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.85" />
                   <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
                 </radialGradient>
+                <radialGradient id="homeMoonGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.9" />
+                  <stop offset="60%" stop-color="#cbd5e1" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#64748b" stop-opacity="0" />
+                </radialGradient>
               </defs>
 
-              <path d="M 55 130 A 125 110 0 0 1 305 130" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
-              <path d="M 80 130 A 100 88 0 0 1 280 130" fill="none" stroke="rgba(251,191,36,0.18)" stroke-width="1" stroke-dasharray="3 4" />
-              <path d="M 105 130 A 75 66 0 0 1 255 130" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1.2" />
+              <!-- Outer & Inner Guide Arcs -->
+              <path d="M 55 130 A 125 106 0 0 1 305 130" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+              <path d="M 80 130 A 100 84 0 0 1 280 130" fill="none" stroke="rgba(251,191,36,0.18)" stroke-width="1" stroke-dasharray="3 4" />
+              <path d="M 105 130 A 75 63 0 0 1 255 130" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1.2" />
 
-              <path id="homeSunProgressArc" d="M 55 130 A 125 110 0 0 1 180 20" fill="none" stroke="url(#homeSunArcGrad)" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Active Solar Progress Arc (daytime) -->
+              <path id="homeSunProgressArc" d="M 55 130 A 125 106 0 0 1 180 24" fill="none" stroke="url(#homeSunArcGrad)" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Active Lunar Progress Arc (night / post-sunset) -->
+              <path id="homeMoonProgressArc" d="M 305 130 A 125 106 0 0 0 305 130" fill="none" stroke="url(#homeMoonArcGrad)" stroke-width="3" stroke-linecap="round" opacity="0" />
 
-              <line x1="25" y1="130" x2="335" y2="130" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+              <!-- Horizon Baseline -->
+              <line x1="24" y1="130" x2="336" y2="130" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
 
-              <circle cx="55" cy="130" r="5" fill="#f59e0b" />
-              <circle cx="180" cy="20" r="4.5" fill="#fde047" />
-              <circle cx="305" cy="130" r="5" fill="#fb7185" />
+              <!-- Sunrise / Noon / Sunset Markers -->
+              <circle cx="55" cy="130" r="4.5" fill="#f59e0b" />
+              <circle cx="180" cy="24" r="4" fill="#fde047" />
+              <circle cx="305" cy="130" r="4.5" fill="#fb7185" />
 
-              <g id="homeSunOrbGroup" transform="translate(180,20)">
+              <!-- Live Sun Orb -->
+              <g id="homeSunOrbGroup" transform="translate(180,24)">
                 <circle r="14" fill="url(#homeSunGlow)" />
                 <circle r="6" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.5" />
               </g>
 
-              <g transform="translate(270,38)">
-                <circle cx="0" cy="0" r="10" fill="rgba(148,163,184,0.16)" stroke="rgba(226,232,240,0.45)" stroke-width="1" />
-                <path d="M -2 -6 A 6 6 0 1 0 5 5 A 4.8 4.8 0 1 1 -2 -6 Z" fill="#e2e8f0" />
+              <!-- Live Moon Tracker Orb (illuminated after Sunset, subtle badge during Day) -->
+              <g id="homeMoonOrbGroup" transform="translate(278,48)">
+                <circle r="15" fill="url(#homeMoonGlow)" opacity="0.35" />
+                <circle r="9.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.4" />
+                <path d="M -2 -6 A 6 6 0 1 0 5 5 A 4.8 4.8 0 1 1 -2 -6 Z" fill="#f8fafc" />
               </g>
 
-              <text x="180" y="9" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="700">Madhyahna</text>
-              <text id="homeArcNoon" x="180" y="38" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">--:-- PM</text>
+              <!-- Labels -->
+              <text x="180" y="13" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="700">Madhyahna</text>
+              <text id="homeArcNoon" x="180" y="42" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">--:-- PM</text>
 
-              <text x="55" y="144" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="600">Sunrise</text>
-              <text id="homeArcSunrise" x="55" y="154" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- AM</text>
+              <text x="55" y="145" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="600">Sunrise</text>
+              <text id="homeArcSunrise" x="55" y="156" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- AM</text>
 
-              <text x="305" y="144" text-anchor="middle" fill="#fda4af" font-size="9" font-weight="600">Sunset</text>
-              <text id="homeArcSunset" x="305" y="154" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- PM</text>
+              <text x="305" y="145" text-anchor="middle" fill="#fda4af" font-size="9" font-weight="600">Sunset</text>
+              <text id="homeArcSunset" x="305" y="156" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- PM</text>
 
-              <text id="homeArcMoonLabel" x="286" y="42" text-anchor="start" fill="#e2e8f0" font-size="8.5" font-weight="600">Moon Phase</text>
+              <text id="homeArcMoonLabel" x="180" y="156" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="600">Moon: --</text>
               <text x="180" y="102" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">Vedic Sun &amp;</text>
               <text x="180" y="116" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="700">Moon Transit Arc</text>
             </svg>

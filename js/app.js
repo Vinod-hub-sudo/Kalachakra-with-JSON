@@ -13211,10 +13211,47 @@ window.syncAdminV2Hub = async (btnEl) => {
         const angle = Math.PI * (1 - frac);
         const sx = 180 + 125 * Math.cos(angle);
         const sy = 130 - 110 * Math.sin(angle);
-        const orb = document.getElementById('homeSunOrbGroup');
-        if (orb) orb.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
-        const prog = document.getElementById('homeSunProgressArc');
-        if (prog) prog.setAttribute('d', `M 55 130 A 125 110 0 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
+        const isNight = curMin > ssMin || curMin < srMin;
+        const sunOrb = document.getElementById('homeSunOrbGroup');
+        const sunProg = document.getElementById('homeSunProgressArc');
+        const moonOrb = document.getElementById('homeMoonOrbGroup');
+        const moonProg = document.getElementById('homeMoonProgressArc');
+
+        if (!isNight) {
+          if (sunOrb) {
+            sunOrb.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+            sunOrb.setAttribute('opacity', '1');
+          }
+          if (sunProg) {
+            const sweep = frac > 0.5 ? 1 : 0;
+            sunProg.setAttribute('d', `M 55 130 A 125 106 0 ${sweep} 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
+            sunProg.setAttribute('opacity', '1');
+          }
+          if (moonOrb) {
+            moonOrb.setAttribute('transform', 'translate(278,48)');
+            moonOrb.setAttribute('opacity', '0.72');
+          }
+          if (moonProg) moonProg.setAttribute('opacity', '0');
+        } else {
+          // Night / post-sunset: compute lunar arc fraction from sunset to next sunrise (~13h)
+          const nightSpan = Math.max(240, (24 * 60 - ssMin) + srMin);
+          const elapsedNight = curMin >= ssMin ? (curMin - ssMin) : ((24 * 60 - ssMin) + curMin);
+          const mFrac = Math.max(0, Math.min(1, elapsedNight / nightSpan));
+          const mAngle = Math.PI * (1 - mFrac);
+          const mx = 180 + 125 * Math.cos(mAngle);
+          const my = 130 - 106 * Math.sin(mAngle);
+          if (moonOrb) {
+            moonOrb.setAttribute('transform', `translate(${mx.toFixed(1)},${my.toFixed(1)})`);
+            moonOrb.setAttribute('opacity', '1');
+          }
+          if (moonProg) {
+            const mSweep = mFrac > 0.5 ? 1 : 0;
+            moonProg.setAttribute('d', `M 55 130 A 125 106 0 ${mSweep} 1 ${mx.toFixed(1)} ${my.toFixed(1)}`);
+            moonProg.setAttribute('opacity', '0.85');
+          }
+          if (sunOrb) sunOrb.setAttribute('opacity', '0.35');
+          if (sunProg) sunProg.setAttribute('opacity', '0.22');
+        }
       }
 
       if (typeof getRecommendedTimeWindows === 'function') {
