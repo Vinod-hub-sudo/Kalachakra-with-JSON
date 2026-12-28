@@ -83,7 +83,7 @@
   <header class="sticky top-0 z-30 glass border-b border-white/10 px-2.5 py-2 flex items-center justify-between gap-2">
     <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
       <button id="menuDrawerBtn" type="button" onclick="toggleNavDrawer()" aria-label="Open Menu" title="Menu, Account & Tools" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-amber-400/40 text-amber-300 text-base font-bold flex items-center justify-center shrink-0">☰</button>
-      <button type="button" onclick="switchTab('clock')" title="Go to Home" class="flex items-center gap-1.5 sm:gap-2 min-w-0 text-left shrink-0">
+      <button type="button" onclick="switchTab('home')" title="Go to Home" class="flex items-center gap-1.5 sm:gap-2 min-w-0 text-left shrink-0">
         <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-sm sm:text-base shrink-0 shadow">
           ఓం
         </div>
@@ -241,7 +241,206 @@
     </div>
 
     <!-- TAB 1: WORLD CLOCK & SOLAR ARC -->
-    <section id="tab-clock" class="space-y-2.5 mt-0">
+    <section id="tab-home" class="space-y-3 pb-6">
+      <!-- HERO: Location + Greeting + Live Time + Vedic Sun & Moon Transit Arc -->
+      <div class="glass gold-border rounded-3xl p-4 sm:p-5 relative overflow-hidden bg-gradient-to-b from-slate-900/95 via-[#0f172a]/95 to-slate-950/95 border border-amber-400/25 shadow-2xl">
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 text-center space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-amber-200 font-medium">
+            <span>📍</span>
+            <span id="homeLocationLabel">Secunderabad, Telangana • India</span>
+          </div>
+          <h1 id="homeGreetingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight pt-0.5">Namaste Vinod Kumar 🙏</h1>
+          <p id="homeGreetingSub" class="text-[11px] sm:text-xs text-amber-200/95 leading-snug max-w-md mx-auto">
+            Loading live Tithi, Nakshatram &amp; Muhurtham...
+          </p>
+
+          <!-- Big Live Digital Time -->
+          <div class="pt-1.5">
+            <div id="homeBigClock" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white font-mono tabular-nums drop-shadow-[0_0_16px_rgba(251,191,36,0.28)]">--:--:--</div>
+            <div id="homeDateMasamLine" class="text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5">-- • -- • --</div>
+          </div>
+
+          <!-- Ultra-Clear Vedic Sun & Moon Transit Arc (SVG) -->
+          <div class="pt-2 pb-1 max-w-sm mx-auto">
+            <svg id="homeVedicArcSvg" viewBox="0 0 360 155" class="w-full h-auto overflow-visible" role="img" aria-label="Vedic Sun and Moon Transit Arc">
+              <defs>
+                <linearGradient id="homeSunArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" />
+                  <stop offset="50%" stop-color="#fbbf24" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#ea580c" stop-opacity="0.85" />
+                </linearGradient>
+                <radialGradient id="homeSunGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
+                  <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Outer & Inner Guide Arcs -->
+              <path d="M 55 130 A 125 110 0 0 1 305 130" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+              <path d="M 80 130 A 100 88 0 0 1 280 130" fill="none" stroke="rgba(251,191,36,0.18)" stroke-width="1" stroke-dasharray="3 4" />
+              <path d="M 105 130 A 75 66 0 0 1 255 130" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1.2" />
+
+              <!-- Active Solar Progress Arc (updated live by JS) -->
+              <path id="homeSunProgressArc" d="M 55 130 A 125 110 0 0 1 180 20" fill="none" stroke="url(#homeSunArcGrad)" stroke-width="3.2" stroke-linecap="round" />
+
+              <!-- Horizon Baseline -->
+              <line x1="25" y1="130" x2="335" y2="130" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+
+              <!-- Sunrise / Noon / Sunset Markers -->
+              <circle cx="55" cy="130" r="5" fill="#f59e0b" />
+              <circle cx="180" cy="20" r="4.5" fill="#fde047" />
+              <circle cx="305" cy="130" r="5" fill="#fb7185" />
+
+              <!-- Live Sun Orb -->
+              <g id="homeSunOrbGroup" transform="translate(180,20)">
+                <circle r="14" fill="url(#homeSunGlow)" />
+                <circle r="6" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.5" />
+              </g>
+
+              <!-- Moon Badge (upper right of arc) -->
+              <g transform="translate(270,38)">
+                <circle cx="0" cy="0" r="10" fill="rgba(148,163,184,0.16)" stroke="rgba(226,232,240,0.45)" stroke-width="1" />
+                <path d="M -2 -6 A 6 6 0 1 0 5 5 A 4.8 4.8 0 1 1 -2 -6 Z" fill="#e2e8f0" />
+              </g>
+
+              <!-- Labels -->
+              <text x="180" y="9" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="700">Madhyahna</text>
+              <text id="homeArcNoon" x="180" y="38" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">--:-- PM</text>
+
+              <text x="55" y="144" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="600">Sunrise</text>
+              <text id="homeArcSunrise" x="55" y="154" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- AM</text>
+
+              <text x="305" y="144" text-anchor="middle" fill="#fda4af" font-size="9" font-weight="600">Sunset</text>
+              <text id="homeArcSunset" x="305" y="154" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- PM</text>
+
+              <text id="homeArcMoonLabel" x="286" y="42" text-anchor="start" fill="#e2e8f0" font-size="8.5" font-weight="600">Moon Phase</text>
+              <text x="180" y="102" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">Vedic Sun &amp;</text>
+              <text x="180" y="116" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="700">Moon Transit Arc</text>
+            </svg>
+          </div>
+          <div id="homeSamvatsaramLine" class="text-[10px] text-amber-300/80 font-medium pt-0.5">
+            Sri Parabhava Nama Samvatsaram
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE CLOCK & MUHURTHAM CARD -->
+      <div class="glass rounded-2xl p-3.5 border border-amber-400/25 bg-slate-900/85 space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0">
+            <div class="text-[10px] uppercase tracking-wider font-bold text-amber-300 flex items-center gap-1.5">
+              <span>⏱️</span> <span>Live Clock &amp; Muhurtham</span>
+            </div>
+            <div id="homeCardClock" class="text-xl font-extrabold text-white font-mono tabular-nums">--:--:-- IST</div>
+            <div id="homeSunSpanLine" class="text-[11px] text-slate-300">🌅 --:-- AM • 🌇 --:-- PM • ⏳ --</div>
+          </div>
+          <button type="button" onclick="switchTab('clock')" title="Open full Clock" class="w-11 h-11 rounded-full bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-xl hover:bg-amber-500/25 shrink-0">🕰️</button>
+        </div>
+        <div id="homeMuhurthamLine" class="text-[11px] px-2.5 py-2 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-200 font-medium">
+          🍯 Abhijit / Amrutha • Rahu Kalam loading...
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <button type="button" onclick="switchTab('clock')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-slate-100">🌐 World Clocks</button>
+          <button type="button" onclick="switchTab('events')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-slate-100">🔔 Alarms &amp; Events</button>
+          <button type="button" onclick="switchTab('panchangam')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-slate-100">⏳ Choghadiya</button>
+        </div>
+      </div>
+
+      <!-- TODAY'S PANCHANGAM CARD -->
+      <div class="rounded-2xl p-3.5 border border-amber-400/40 bg-gradient-to-br from-amber-950/60 via-amber-900/35 to-slate-900/90 space-y-2 shadow-lg">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5">
+            <span>🗓️</span> <span>Today's Panchangam</span>
+          </div>
+          <span id="homePanchPakshaPill" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 font-semibold">--</span>
+        </div>
+        <div id="homePanchSummary" class="text-xs text-slate-100 leading-relaxed space-y-0.5">
+          Loading today's Tithi, Nakshatram, Yoga &amp; Karana...
+        </div>
+        <button type="button" onclick="switchTab('panchangam')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">
+          <span>View Full Panchangam</span> <span>→</span>
+        </button>
+      </div>
+
+      <!-- TRACKER TOOLS (EXPLICITLY CALLED OUT AS TOOLS) -->
+      <div class="space-y-1.5 pt-1">
+        <div class="flex items-center justify-between px-0.5">
+          <div>
+            <div class="text-xs font-extrabold text-white tracking-wide uppercase flex items-center gap-1.5">
+              <span>🛠️</span> <span>Tracker Tools</span>
+            </div>
+            <div class="text-[10px] text-slate-400">Manage your daily finance &amp; vehicle logs</div>
+          </div>
+          <button type="button" onclick="window.openToolsSection && window.openToolsSection('money')" class="text-[10px] font-bold text-amber-300 hover:underline">Open Tools →</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- Money Tracker Tool Card -->
+          <div onclick="window.openToolsSection && window.openToolsSection('money')" class="cursor-pointer rounded-2xl p-3 border border-emerald-400/35 bg-gradient-to-br from-emerald-950/75 via-emerald-900/35 to-slate-900/90 hover:border-emerald-300/60 transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-base">💰</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-bold uppercase">Tool</span>
+            </div>
+            <div class="text-xs font-extrabold text-emerald-200 leading-tight">Money Tracker Tool</div>
+            <div id="homeMoneyMetrics" class="text-[10px] text-slate-200 space-y-0.5 leading-snug">
+              <div>Balance: --</div>
+              <div>Surplus: --</div>
+            </div>
+            <div class="text-[10px] font-bold text-emerald-300 pt-0.5">+ Expense / + Income →</div>
+          </div>
+
+          <!-- Fuel Tracker Tool Card -->
+          <div onclick="window.openToolsSection && window.openToolsSection('fuel')" class="cursor-pointer rounded-2xl p-3 border border-sky-400/35 bg-gradient-to-br from-sky-950/75 via-sky-900/35 to-slate-900/90 hover:border-sky-300/60 transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-base">🛵</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 font-bold uppercase">Tool</span>
+            </div>
+            <div class="text-xs font-extrabold text-sky-200 leading-tight">Fuel Tracker Tool</div>
+            <div id="homeFuelMetrics" class="text-[10px] text-slate-200 space-y-0.5 leading-snug">
+              <div>Avg Mileage: --</div>
+              <div>Latest Fill: --</div>
+            </div>
+            <div class="text-[10px] font-bold text-sky-300 pt-0.5">+ Save Fuel Log →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SACRED FEATURES & DISCOVERY -->
+      <div class="space-y-1.5 pt-1">
+        <div class="text-xs font-extrabold text-white tracking-wide uppercase flex items-center gap-1.5 px-0.5">
+          <span>ॐ</span> <span>Sacred Features &amp; Discovery</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="switchTab('jyothishyam')" class="text-left rounded-2xl p-3 border border-purple-400/30 bg-slate-900/85 hover:border-purple-300/60 transition flex items-start gap-2.5">
+            <span class="text-xl shrink-0">🔮</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-amber-200 truncate">Jyothishyam</div>
+              <div class="text-[10px] text-slate-400 leading-snug">Rashi Phalalu, Jathakam &amp; Kundali</div>
+            </div>
+          </button>
+          <button type="button" onclick="switchTab('temples')" class="text-left rounded-2xl p-3 border border-orange-400/30 bg-slate-900/85 hover:border-orange-300/60 transition flex items-start gap-2.5">
+            <span class="text-xl shrink-0">🛕</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-amber-200 truncate">Sacred Temples</div>
+              <div class="text-[10px] text-slate-400 leading-snug">Darshan timings &amp; routes nearby</div>
+            </div>
+          </button>
+        </div>
+        <button type="button" onclick="switchTab('events')" class="w-full text-left rounded-2xl p-3 border border-white/15 bg-slate-900/85 hover:border-amber-400/40 transition flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-lg shrink-0">🗓️</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-amber-200">Events &amp; Festivals</div>
+              <div id="homeEventsPreview" class="text-[10px] text-slate-300 truncate">Personal Calendar • Vratams &amp; Reminders</div>
+            </div>
+          </div>
+          <span class="text-xs text-amber-300 font-bold shrink-0">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="tab-clock" class="hidden" class="space-y-2.5 mt-0">
       <div class="glass gold-border rounded-2xl p-4">
         <div class="grid grid-cols-[1fr_auto] items-start gap-2.5 overflow-hidden">
           <div class="min-w-0">
@@ -2004,7 +2203,7 @@
             <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⚙️ APP SETTINGS &amp; PREFERENCES</span>
             <h2 class="text-base font-bold text-white">Customize PanchTattva</h2>
           </div>
-          <button type="button" onclick="switchTab('clock')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
+          <button type="button" onclick="switchTab('home')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
         </div>
 
         <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5 text-xs">
@@ -2105,7 +2304,7 @@
             <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">ℹ️ APP OVERVIEW &amp; GUIDE</span>
             <h2 class="text-base font-bold text-white">About PanchTattva &amp; How It Works</h2>
           </div>
-          <button type="button" onclick="switchTab('clock')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
+          <button type="button" onclick="switchTab('home')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
         </div>
 
         <div id="mod-how-box" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-100 leading-relaxed">
@@ -2212,7 +2411,10 @@
 
   <!-- Bottom 6-Tab Navigation -->
   <nav role="tablist" aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 px-0.5 py-1.5 flex justify-around items-center" style="padding-bottom: max(6px, env(safe-area-inset-bottom));">
-    <button type="button" data-tab="clock" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-amber-400">
+    <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1 px-1 rounded-xl text-amber-400">
+      <span class="text-base">🏠</span><span id="nav-lbl-home" class="text-[9px] font-semibold mt-0.5">Home</span>
+    </button>
+    <button type="button" data-tab="clock" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center py-1 px-1 rounded-xl text-slate-400">
       <span class="text-base">🌐</span><span id="nav-lbl-clock" data-i18n="nav.clock" class="text-[9px] font-semibold mt-0.5">Clock</span>
     </button>
     <button type="button" data-tab="panchangam" onclick="switchTab('panchangam')" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-slate-400">

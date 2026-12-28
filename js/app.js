@@ -990,7 +990,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const VALID_TABS = ['clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'money'];
+    const VALID_TABS = ['home', 'clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'money'];
     const ptTabStack = ['clock'];
     let ptHandlingPop = false;
 
@@ -1038,7 +1038,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (cont) cont.innerHTML = '<div class="glass rounded-2xl p-5 text-center text-xs text-amber-200">🛕 Loading Sacred Temples Directory...</div>';
         ensureTemplesLoaded().then(() => renderTemples());
       }
-      if (!VALID_TABS.includes(tabId)) tabId = 'clock';
+      if (!VALID_TABS.includes(tabId)) tabId = 'home';
       if (tabId === 'money' && typeof window.renderMoneyHub === 'function') setTimeout(window.renderMoneyHub, 40);
       try { localStorage.setItem('panchtattva_active_tab', tabId); } catch (e) {}
       if (!fromPopState) {
@@ -1057,6 +1057,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         btn.classList.toggle('text-amber-400', active);
         btn.classList.toggle('text-slate-400', !active);
       });
+      if (tabId === 'home' && typeof window.renderHomeDashboard === 'function') window.renderHomeDashboard();
       if (tabId === 'panchangam' && typeof renderAll === 'function') renderAll();
       if (tabId === 'temples' && typeof renderTemples === 'function') renderTemples();
       if (tabId === 'jyothishyam') {
@@ -13037,3 +13038,165 @@ window.syncAdminV2Hub = async (btnEl) => {
     }, 350);
   }
 };
+
+
+// =========================================================================
+// HOME DASHBOARD (v1.3.73) — Live Greeting, Vedic Arc, Panchangam & Tools
+// =========================================================================
+(function () {
+  window.openToolsSection = (subTab = 'money') => {
+    if (typeof window.switchTab === 'function') window.switchTab('money');
+    setTimeout(() => {
+      if (typeof window.setToolsSubTab === 'function') window.setToolsSubTab(subTab);
+      else if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
+    }, 60);
+  };
+
+  function safeInr(paise) {
+    const val = Math.round((Number(paise) || 0) / 100);
+    return '₹' + val.toLocaleString('en-IN');
+  }
+
+  function updateHomeMetricsFromStorage() {
+    const moneyEl = document.getElementById('homeMoneyMetrics');
+    if (moneyEl) {
+      try {
+        const ledger = JSON.parse(localStorage.getItem('panchtattva_money_ledger_v1') || '[]');
+        const debts = JSON.parse(localStorage.getItem('panchtattva_debts_v1') || '[]');
+        const bal = JSON.parse(localStorage.getItem('panchtattva_opening_balances_v1') || '{"bank":0,"cash":0}');
+        let inc = 0, exp = 0;
+        ledger.forEach(t => {
+          const p = Number(t.paise || 0);
+          if (t.type === 'income') inc += p;
+          else if (t.type === 'expense' || t.type === 'credit_card') exp += p;
+        });
+        const totalBal = Number(bal.bank || 0) + Number(bal.cash || 0) + inc - exp;
+        const ccDebt = debts.reduce((s, d) => s + (d.kind === 'credit_card' || d.type === 'owed' ? Number(d.paise || 0) : 0), 0);
+        const surplus = totalBal - ccDebt;
+        moneyEl.innerHTML = `<div>Total: <span class="font-bold text-white font-mono">${safeInr(totalBal)}</span></div><div>Surplus: <span class="font-bold ${surplus >= 0 ? 'text-emerald-300' : 'text-rose-300'} font-mono">${safeInr(surplus)}</span></div>`;
+      } catch (e) {}
+    }
+
+    const fuelEl = document.getElementById('homeFuelMetrics');
+    if (fuelEl) {
+      try {
+        const logs = JSON.parse(localStorage.getItem('panchtattva_fuel_logs_v1') || '[]').sort((a, b) => Number(a.odo || 0) - Number(b.odo || 0));
+        if (logs.length >= 2) {
+          let dist = Number(logs[logs.length - 1].odo || 0) - Number(logs[0].odo || 0);
+          let liters = 0;
+          for (let i = 1; i < logs.length; i++) liters += Number(logs[i].liters || 0);
+          const avg = liters > 0 && dist > 0 ? (dist / liters).toFixed(1) : '--';
+          fuelEl.innerHTML = `<div>Avg: <span class="font-bold text-sky-200 font-mono">~${avg} km/L</span></div><div>Logs: <span class="font-bold text-white">${logs.length}</span> entries</div>`;
+        } else if (logs.length === 1) {
+          fuelEl.innerHTML = `<div>Latest: <span class="font-bold text-white font-mono">${logs[0].odo} km</span></div><div>Logs: <span class="font-bold text-sky-200">1 fill</span></div>`;
+        } else {
+          fuelEl.innerHTML = `<div>Scooty &amp; Bike logs</div><div>Tap to add first fill</div>`;
+        }
+      } catch (e) {}
+    }
+  }
+
+  window.renderHomeDashboard = () => {
+    try {
+      const now = new Date();
+      const city = (typeof cities !== 'undefined' && cities[selectedCityIndex]) || { name: 'Secunderabad', lat: 17.4399, lon: 78.4983, tz: 'Asia/Kolkata' };
+      const locEl = document.getElementById('homeLocationLabel');
+      if (locEl) locEl.textContent = `${city.name}, Telangana • India`;
+
+      // Greeting using signed-in profile name (or fallback)
+      let userName = '';
+      try {
+        const titleEl = document.getElementById('drawerUserTitle');
+        if (titleEl && !/Guest/i.test(titleEl.textContent || '')) userName = titleEl.textContent.trim();
+        if (!userName) {
+          const authCache = JSON.parse(localStorage.getItem('pt_auth_user_v1') || 'null');
+          if (authCache && authCache.displayName) userName = authCache.displayName.trim();
+        }
+      } catch (e) {}
+      const greetEl = document.getElementById('homeGreetingTitle');
+      if (greetEl) greetEl.textContent = userName ? `Namaste ${userName} 🙏` : 'Namaste 🙏';
+
+      const timeStr12 = now.toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+      const dateStr = now.toLocaleDateString('en-IN', { timeZone: city.tz, weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
+      const bigClock = document.getElementById('homeBigClock');
+      const cardClock = document.getElementById('homeCardClock');
+      if (bigClock) bigClock.textContent = timeStr12;
+      if (cardClock) cardClock.textContent = `${timeStr12} IST`;
+
+      if (typeof getPanchangam === 'function') {
+        const p = getPanchangam(now, city.tz);
+        const subEl = document.getElementById('homeGreetingSub');
+        if (subEl) subEl.textContent = `You are currently in ${p.tithi} (${p.tithiEndStr}) • ${p.nakshatra}`;
+        const dmEl = document.getElementById('homeDateMasamLine');
+        if (dmEl) dmEl.textContent = `${dateStr} • ${p.teluguMonth} • ${p.paksha}`;
+        const samEl = document.getElementById('homeSamvatsaramLine');
+        if (samEl) samEl.textContent = `${p.samvatsaram || 'Sri Parabhava Nama Samvatsaram'} • ${p.ayana || ''}`;
+        const pillEl = document.getElementById('homePanchPakshaPill');
+        if (pillEl) pillEl.textContent = p.paksha;
+        const pSum = document.getElementById('homePanchSummary');
+        if (pSum) {
+          pSum.innerHTML = `<div><span class="text-amber-300 font-bold">Tithi:</span> ${p.tithi} • ${p.tithiEndStr}</div>` +
+            `<div><span class="text-amber-300 font-bold">Nakshatram:</span> ${p.nakshatra} • ${p.nakEndStr}</div>` +
+            `<div><span class="text-amber-300 font-bold">Yogam:</span> ${p.yoga} • <span class="text-amber-300 font-bold">Karana:</span> ${p.karana}</div>`;
+        }
+        const arcMoon = document.getElementById('homeArcMoonLabel');
+        if (arcMoon) arcMoon.textContent = p.tithi;
+      }
+
+      if (typeof calcSunTimes === 'function') {
+        const sun = calcSunTimes(now, city.lat, city.lon, city.tz);
+        const srEl = document.getElementById('homeArcSunrise');
+        const ssEl = document.getElementById('homeArcSunset');
+        const nnEl = document.getElementById('homeArcNoon');
+        const spEl = document.getElementById('homeSunSpanLine');
+        if (srEl) srEl.textContent = sun.sr.str12;
+        if (ssEl) ssEl.textContent = sun.ss.str12;
+        if (nnEl) nnEl.textContent = sun.nn.str12;
+        if (spEl) spEl.textContent = `🌅 ${sun.sr.str12} • 🌇 ${sun.ss.str12} • ⏳ ${sun.spanStr}`;
+
+        // Update sun orb position along arc
+        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+        const hNow = parseInt((parts.find(x => x.type === 'hour') || {}).value || '0', 10);
+        const mNow = parseInt((parts.find(x => x.type === 'minute') || {}).value || '0', 10);
+        const curHr = hNow + mNow / 60;
+        const frac = Math.max(0, Math.min(1, (curHr - sun.sr.total) / Math.max(1, sun.ss.total - sun.sr.total)));
+        const angle = Math.PI * (1 - frac);
+        const sx = 180 + 125 * Math.cos(angle);
+        const sy = 130 - 110 * Math.sin(angle);
+        const orb = document.getElementById('homeSunOrbGroup');
+        if (orb) orb.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+        const prog = document.getElementById('homeSunProgressArc');
+        if (prog) prog.setAttribute('d', `M 55 130 A 125 110 0 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
+      }
+
+      if (typeof getRecommendedTimeWindows === 'function') {
+        const win = getRecommendedTimeWindows(now, city);
+        const mEl = document.getElementById('homeMuhurthamLine');
+        if (mEl) mEl.innerHTML = `🍯 <strong>Subha:</strong> ${win.abhijitStr || win.primaryWindow} &nbsp;•&nbsp; 🚫 <strong>Rahu:</strong> ${win.rahuStr}`;
+      }
+
+      updateHomeMetricsFromStorage();
+    } catch (e) {}
+  };
+
+  setInterval(() => {
+    const homeSec = document.getElementById('tab-home');
+    if (homeSec && !homeSec.classList.contains('hidden')) {
+      window.renderHomeDashboard();
+    }
+  }, 1000);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+      const saved = localStorage.getItem('panchtattva_active_tab');
+      if (!saved || saved === 'home') window.switchTab && window.switchTab('home', true, true);
+      window.renderHomeDashboard();
+    }, 150));
+  } else {
+    setTimeout(() => {
+      const saved = localStorage.getItem('panchtattva_active_tab');
+      if (!saved || saved === 'home') window.switchTab && window.switchTab('home', true, true);
+      window.renderHomeDashboard();
+    }, 150);
+  }
+})();
