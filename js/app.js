@@ -13096,6 +13096,38 @@ window.syncAdminV2Hub = async (btnEl) => {
     }
   }
 
+
+  let __homeWeatherCache = { key: '', ts: 0 };
+  function updateHomeWeather(city) {
+    const tempEl = document.getElementById('homeWeatherTemp');
+    const descEl = document.getElementById('homeWeatherDesc');
+    const metaEl = document.getElementById('homeWeatherMeta');
+    const iconEl = document.getElementById('homeWeatherIcon');
+    if (!tempEl || !city) return;
+    const key = `${Number(city.lat).toFixed(2)},${Number(city.lon).toFixed(2)}`;
+    if (__homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 60 * 1000) return;
+    __homeWeatherCache = { key, ts: Date.now() };
+    const codeMap = {
+      0: ['☀️', 'Clear sky'], 1: ['🌤️', 'Mostly clear'], 2: ['⛅', 'Partly cloudy'], 3: ['☁️', 'Overcast'],
+      45: ['🌫️', 'Foggy'], 51: ['🌦️', 'Light drizzle'], 61: ['🌧️', 'Light rain'], 63: ['🌧️', 'Moderate rain'],
+      65: ['⛈️', 'Heavy rain'], 80: ['🌦️', 'Rain showers'], 95: ['⛈️', 'Thunderstorm']
+    };
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.current) return;
+        const c = d.current;
+        const [ic, label] = codeMap[c.weather_code] || ['🌤️', 'Clear / Sunny'];
+        if (iconEl) iconEl.textContent = ic;
+        tempEl.textContent = `${Math.round(c.temperature_2m)}°C`;
+        if (descEl) descEl.textContent = `${label} • ${city.name}`;
+        if (metaEl) metaEl.innerHTML = `<div>Humidity: ${Math.round(c.relative_humidity_2m)}%</div><div>Wind: ${Math.round(c.wind_speed_10m)} km/h</div>`;
+      })
+      .catch(() => {
+        if (descEl) descEl.textContent = `${city.name} • Offline`;
+      });
+  }
+
   window.renderHomeDashboard = () => {
     try {
       const now = new Date();
@@ -13126,7 +13158,9 @@ window.syncAdminV2Hub = async (btnEl) => {
       if (typeof getPanchangam === 'function') {
         const p = getPanchangam(now, city.tz);
         const subEl = document.getElementById('homeGreetingSub');
-        if (subEl) subEl.textContent = `You are currently in ${p.tithi} (${p.tithiEndStr}) • ${p.nakshatra}`;
+        const cleanTithiEnd = String(p.tithiEndStr || '').replace(/\s*[•·]?\s*Smarta Udaya Rule/gi, '').trim();
+        const cleanTithi = String(p.tithi || '').replace(/\s*[•·]?\s*Smarta Udaya Rule/gi, '').trim();
+        if (subEl) subEl.textContent = `You are currently in ${cleanTithi} (${cleanTithiEnd}) • ${p.nakshatra}`;
         const dmEl = document.getElementById('homeDateMasamLine');
         if (dmEl) dmEl.textContent = `${dateStr} • ${p.teluguMonth} • ${p.paksha}`;
         const samEl = document.getElementById('homeSamvatsaramLine');
@@ -13176,6 +13210,7 @@ window.syncAdminV2Hub = async (btnEl) => {
       }
 
       updateHomeMetricsFromStorage();
+      updateHomeWeather(city);
     } catch (e) {}
   };
 
@@ -13188,14 +13223,12 @@ window.syncAdminV2Hub = async (btnEl) => {
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
-      const saved = localStorage.getItem('panchtattva_active_tab');
-      if (!saved || saved === 'home') window.switchTab && window.switchTab('home', true, true);
+      window.switchTab && window.switchTab('home', true, true);
       window.renderHomeDashboard();
     }, 150));
   } else {
     setTimeout(() => {
-      const saved = localStorage.getItem('panchtattva_active_tab');
-      if (!saved || saved === 'home') window.switchTab && window.switchTab('home', true, true);
+      window.switchTab && window.switchTab('home', true, true);
       window.renderHomeDashboard();
     }, 150);
   }
