@@ -13097,20 +13097,56 @@ window.syncAdminV2Hub = async (btnEl) => {
   }
 
 
-  let __homeWeatherCache = { key: '', ts: 0, ok: false };
-  function updateHomeWeather(city) {
+  let __homeWeatherCache = { key: '', ts: 0, ok: false, inflight: false };
+  const HOME_WEATHER_LS_KEY = 'pt_home_weather_v1';
+
+  function renderHomeWeatherObj(w, fallbackNote = '') {
     const tempEl = document.getElementById('homeWeatherTemp');
     const descEl = document.getElementById('homeWeatherDesc');
     const metaEl = document.getElementById('homeWeatherMeta');
     const iconEl = document.getElementById('homeWeatherIcon');
+    if (!tempEl || !w) return;
+    if (iconEl) iconEl.textContent = w.icon || '🌤️';
+    tempEl.textContent = `${Math.round(w.temp)}°C`;
+    if (descEl) descEl.textContent = fallbackNote ? `${w.label} • ${fallbackNote}` : `${w.label} • ${w.name}`;
+    if (metaEl) metaEl.innerHTML = `<div>Humidity: ${Math.round(w.humidity)}%</div><div>Wind: ${Math.round(w.wind)} km/h</div>`;
+  }
+
+  window.retryHomeWeather = () => {
+    __homeWeatherCache = { key: '', ts: 0, ok: false, inflight: false };
+    const city = (typeof cities !== 'undefined' && cities[selectedCityIndex]) || { name: 'Secunderabad', lat: 17.5043, lon: 78.5426, tz: 'Asia/Kolkata' };
+    const descEl = document.getElementById('homeWeatherDesc');
+    if (descEl) descEl.textContent = `Refreshing ${city.name}...`;
+    updateHomeWeather(city, true);
+  };
+
+  function updateHomeWeather(city, force = false) {
+    const tempEl = document.getElementById('homeWeatherTemp');
+    const descEl = document.getElementById('homeWeatherDesc');
     if (!tempEl) return;
+
     const lat = Number((city && city.lat) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lat) || 17.5043);
     const lon = Number((city && city.lon) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lon) || 78.5426);
     const name = (city && city.name) || 'Secunderabad';
     const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
-    if (__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 60 * 1000) return;
-    if (!__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 1000) return;
-    __homeWeatherCache = { key, ts: Date.now(), ok: false };
+
+    // Immediately hydrate from localStorage cache if we haven't painted yet
+    if (tempEl.textContent === '--°C') {
+      try {
+        const cached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null');
+        if (cached && cached.key === key && typeof cached.temp === 'number') {
+          renderHomeWeatherObj(cached, `${cached.name} (cached)`);
+        }
+      } catch (e) {}
+    }
+
+    if (!force) {
+      if (__homeWeatherCache.inflight && __homeWeatherCache.key === key) return;
+      if (__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 60 * 1000) return;
+      if (!__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 1000) return;
+    }
+
+    __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: true };
 
     const codeMap = {
       0: ['☀️', 'Clear sky'], 1: ['🌤️', 'Mostly clear'], 2: ['⛅', 'Partly cloudy'], 3: ['☁️', 'Overcast'],
@@ -13119,22 +13155,43 @@ window.syncAdminV2Hub = async (btnEl) => {
       80: ['🌦️', 'Rain showers'], 95: ['⛈️', 'Thunderstorm']
     };
 
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
-    fetch(url)
+
+    fetch(url, controller ? { signal: controller.signal } : {})
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(d => {
+        if (timer) clearTimeout(timer);
         if (!d || !d.current) throw new Error('No current');
         const c = d.current;
-        const [ic, label] = codeMap[c.weather_code] || ['🌤️', 'Mostly sunny'];
-        if (iconEl) iconEl.textContent = ic;
-        tempEl.textContent = `${Math.round(c.temperature_2m)}°C`;
-        if (descEl) descEl.textContent = `${label} • ${name}`;
-        if (metaEl) metaEl.innerHTML = `<div>Humidity: ${Math.round(c.relative_humidity_2m)}%</div><div>Wind: ${Math.round(c.wind_speed_10m)} km/h</div>`;
-        __homeWeatherCache = { key, ts: Date.now(), ok: true };
+        const [icon, label] = codeMap[c.weather_code] || ['🌤️', 'Mostly sunny'];
+        const payload = {
+          key,
+          name,
+          icon,
+          label,
+          temp: Number(c.temperature_2m),
+          humidity: Number(c.relative_humidity_2m),
+          wind: Number(c.wind_speed_10m),
+          ts: Date.now()
+        };
+        try { localStorage.setItem(HOME_WEATHER_LS_KEY, JSON.stringify(payload)); } catch (e) {}
+        renderHomeWeatherObj(payload);
+        __homeWeatherCache = { key, ts: Date.now(), ok: true, inflight: false };
       })
       .catch(() => {
-        if (descEl) descEl.textContent = `${name} • Offline / Tap to retry`;
-        __homeWeatherCache = { key, ts: Date.now(), ok: false };
+        if (timer) clearTimeout(timer);
+        let usedCache = false;
+        try {
+          const cached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null');
+          if (cached && typeof cached.temp === 'number') {
+            renderHomeWeatherObj(cached, 'Offline • Tap to retry');
+            usedCache = true;
+          }
+        } catch (e) {}
+        if (!usedCache && descEl) descEl.textContent = `${name} • Tap to retry`;
+        __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
       });
   }
 

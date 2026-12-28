@@ -339,7 +339,7 @@
       </div>
 
       <!-- LIVE WEATHER CARD (Selected Location) -->
-      <div class="rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/30 to-slate-900/65 shadow-lg flex items-center justify-between gap-3">
+      <div id="homeWeatherCard" onclick="window.retryHomeWeather && window.retryHomeWeather()" title="Tap to refresh weather" class="cursor-pointer rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/30 to-slate-900/65 shadow-lg flex items-center justify-between gap-3 hover:border-sky-300/60 transition">
         <div class="flex items-center gap-3 min-w-0">
           <div id="homeWeatherIcon" class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl shrink-0">🌤️</div>
           <div class="min-w-0">
