@@ -3178,14 +3178,59 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       let tithiIdx = Math.floor(tithiFloat);
       const remTithiDeg = (tithiIdx + 1) * 12.0 - elongation;
       const relRate = Math.max(0.35, moonRate - sunRate);
-      let tithiEndStr = formatTransitionTime(targetUTC, remTithiDeg / relRate, tz);
+
+      // Exact root-finder (bisection over +/- 36h) for Tithi & Nakshatra boundaries
+      const findCrossingHours = (phaseFn, targetBoundary, spanDeg, initHours) => {
+        const unwrapDiff = (cur, target) => {
+          let d = (target - cur) % 360.0;
+          if (d < 0) d += 360.0;
+          return d;
+        };
+        const baseVal = phaseFn(targetUTC);
+        const targetDeg = (Math.floor(baseVal / spanDeg) + 1) * spanDeg;
+        const f = (h) => {
+          const val = phaseFn(targetUTC + h * 3600000);
+          let diff = (val - targetDeg) % 360.0;
+          if (diff > 180.0) diff -= 360.0;
+          if (diff < -180.0) diff += 360.0;
+          return diff;
+        };
+        let lo = Math.max(-36.0, initHours - 8.0);
+        let hi = Math.min(36.0, initHours + 8.0);
+        let fLo = f(lo), fHi = f(hi);
+        if (fLo * fHi > 0) {
+          lo = -36.0; hi = 36.0;
+          fLo = f(lo); fHi = f(hi);
+        }
+        if (fLo * fHi > 0) return Math.max(0.05, initHours);
+        for (let i = 0; i < 28; i++) {
+          const mid = 0.5 * (lo + hi);
+          const fMid = f(mid);
+          if (fLo * fMid <= 0) { hi = mid; fHi = fMid; }
+          else { lo = mid; fLo = fMid; }
+        }
+        return Math.max(0.02, 0.5 * (lo + hi));
+      };
+
+      const elongationAtMs = (ms) => {
+        const jdM = getJulianDay(new Date(ms));
+        return ((getSuryaSiddhantaMoonLon(jdM) - getSuryaSiddhantaSunLon(jdM)) % 360 + 360) % 360;
+      };
+      const moonSidAtMs = (ms) => {
+        const jdM = getJulianDay(new Date(ms));
+        return ((getSuryaSiddhantaMoonLon(jdM)) % 360 + 360) % 360;
+      };
+
+      const tithiRemHours = findCrossingHours(elongationAtMs, (tithiIdx + 1) * 12.0, 12.0, remTithiDeg / relRate);
+      let tithiEndStr = formatTransitionTime(targetUTC, tithiRemHours, tz);
 
       const nakSpan = 360.0 / 27.0;
       const padaSpan = 360.0 / 108.0;
       let nakIdx = Math.floor(moonSid / nakSpan);
       let pada = Math.floor((moonSid % nakSpan) / padaSpan) + 1;
       const remNakDeg = (nakIdx + 1) * nakSpan - moonSid;
-      let nakEndStr = formatTransitionTime(targetUTC, remNakDeg / Math.max(0.45, moonRate), tz);
+      const nakRemHours = findCrossingHours(moonSidAtMs, (nakIdx + 1) * nakSpan, nakSpan, remNakDeg / Math.max(0.45, moonRate));
+      let nakEndStr = formatTransitionTime(targetUTC, nakRemHours, tz);
 
       let nextTithiIdx = (tithiIdx + 1) % 30;
       let nextNakIdx = (nakIdx + 1) % 27;
