@@ -13045,11 +13045,18 @@ window.syncAdminV2Hub = async (btnEl) => {
 // =========================================================================
 (function () {
   window.openToolsSection = (subTab = 'money') => {
+    if (typeof window.openTool === 'function' && subTab === 'fuel') {
+      window.openTool('fuel');
+      setTimeout(() => {
+        if (typeof window.renderFuelBanner === 'function') window.renderFuelBanner();
+      }, 120);
+      return;
+    }
     if (typeof window.switchTab === 'function') window.switchTab('money');
     setTimeout(() => {
       if (typeof window.setToolsSubTab === 'function') window.setToolsSubTab(subTab);
       else if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
-    }, 60);
+    }, 80);
   };
 
   function safeInr(paise) {
@@ -13399,4 +13406,159 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
   } else {
     setTimeout(populateVehicleDatalist, 200);
   }
+})();
+
+
+// =========================================================================
+// FUEL TRACKER UPGRADE (v1.3.82) — Hyderabad Rate Banner + Category Flow
+// =========================================================================
+(function () {
+  const FUEL_RATES_KEY = 'pt_hyd_fuel_rates_v1';
+  const DEFAULT_RATES = {
+    petrol: 116.15,
+    diesel: 104.23,
+    cng: 115.00,
+    date: '28 Dec 2026',
+    source: 'Hyderabad Retail (6 AM IST)'
+  };
+
+  function getFuelRates() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(FUEL_RATES_KEY) || 'null');
+      if (saved && typeof saved.petrol === 'number' && typeof saved.diesel === 'number') {
+        return Object.assign({}, DEFAULT_RATES, saved);
+      }
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_RATES);
+  }
+
+  window.editHydFuelRates = () => {
+    const cur = getFuelRates();
+    const p = prompt('Enter Hyderabad Petrol price (₹/L):', String(cur.petrol));
+    if (p === null) return;
+    const d = prompt('Enter Hyderabad Diesel price (₹/L):', String(cur.diesel));
+    if (d === null) return;
+    const pn = parseFloat(p), dn = parseFloat(d);
+    if (!isNaN(pn) && pn > 50 && !isNaN(dn) && dn > 50) {
+      const next = {
+        petrol: Number(pn.toFixed(2)),
+        diesel: Number(dn.toFixed(2)),
+        cng: cur.cng,
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        source: 'Updated by User'
+      };
+      try { localStorage.setItem(FUEL_RATES_KEY, JSON.stringify(next)); } catch (e) {}
+      window.renderFuelBanner();
+    }
+  };
+
+  window.onFuelCategoryChange = (category) => {
+    const cat = window.PANCHTATTVA_VEHICLES && window.PANCHTATTVA_VEHICLES[category];
+    const compSel = document.getElementById('fuelCompanySelect');
+    const modelSel = document.getElementById('fuelModelSelect');
+    try { localStorage.setItem('pt_fuel_category_v1', category); } catch (e) {}
+    if (!cat || !compSel) return;
+    const brands = Object.keys(cat);
+    compSel.innerHTML = '<option value="">Select Company</option>' + brands.map(b => `<option value="${b}">${b}</option>`).join('');
+    if (modelSel) modelSel.innerHTML = '<option value="">Select Model</option>';
+    if (typeof window.onFuelVehicleChange === 'function') window.onFuelVehicleChange();
+  };
+
+  function populateFuelModelsForCompany() {
+    const catSel = document.getElementById('ptFuelCategorySelect');
+    const compSel = document.getElementById('fuelCompanySelect');
+    const modelSel = document.getElementById('fuelModelSelect');
+    if (!catSel || !compSel || !modelSel || !window.PANCHTATTVA_VEHICLES) return;
+    const brands = window.PANCHTATTVA_VEHICLES[catSel.value] || {};
+    const models = brands[compSel.value] || [];
+    if (models.length) {
+      modelSel.innerHTML = '<option value="">Select Model</option>' + models.map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+  }
+
+  window.renderFuelBanner = () => {
+    const compSel = document.getElementById('fuelCompanySelect');
+    if (!compSel) return;
+    const host = compSel.closest('section, div[class*="glass"], form') || compSel.parentElement;
+    if (!host) return;
+
+    const rates = getFuelRates();
+    let banner = document.getElementById('ptHydFuelBanner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'ptHydFuelBanner';
+      banner.className = 'mb-3 rounded-2xl p-3.5 border border-amber-400/35 bg-gradient-to-r from-amber-950/75 via-slate-900/90 to-sky-950/75 shadow-lg';
+      host.parentElement.insertBefore(banner, host);
+    }
+    banner.innerHTML = `
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⛽🛵🚗</span>
+          <div>
+            <div class="text-xs font-extrabold text-amber-200 tracking-wide">Hyderabad Daily Fuel Rates</div>
+            <div class="text-[10px] text-slate-300">${rates.date} • ${rates.source}</div>
+          </div>
+        </div>
+        <button type="button" onclick="window.editHydFuelRates()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200 border border-amber-300/30">Edit Rate</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-xl p-2 bg-orange-500/15 border border-orange-400/30">
+          <div class="text-[9px] uppercase font-bold text-orange-200">Petrol</div>
+          <div class="text-sm font-extrabold text-white font-mono">₹${rates.petrol.toFixed(2)}</div>
+          <div class="text-[9px] text-slate-300">per litre</div>
+        </div>
+        <div class="rounded-xl p-2 bg-sky-500/15 border border-sky-400/30">
+          <div class="text-[9px] uppercase font-bold text-sky-200">Diesel</div>
+          <div class="text-sm font-extrabold text-white font-mono">₹${rates.diesel.toFixed(2)}</div>
+          <div class="text-[9px] text-slate-300">per litre</div>
+        </div>
+        <div class="rounded-xl p-2 bg-emerald-500/15 border border-emerald-400/30">
+          <div class="text-[9px] uppercase font-bold text-emerald-200">CNG</div>
+          <div class="text-sm font-extrabold text-white font-mono">₹${Number(rates.cng || 115).toFixed(2)}</div>
+          <div class="text-[9px] text-slate-300">per kg</div>
+        </div>
+      </div>
+    `;
+
+    // Category-first selector (Scooty -> Bike -> Car) right above Company
+    if (!document.getElementById('ptFuelCategoryWrap')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'ptFuelCategoryWrap';
+      wrap.className = 'mb-2 space-y-1';
+      const savedCat = localStorage.getItem('pt_fuel_category_v1') || 'scooty';
+      wrap.innerHTML = `
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-200">1. Vehicle Type (Scooty / Bike / Car)</label>
+        <div class="grid grid-cols-3 gap-1.5" id="ptFuelCatPills">
+          <button type="button" data-cat="scooty" onclick="window.setFuelCat('scooty')" class="py-2 rounded-xl text-xs font-bold border border-amber-400/40 bg-amber-500/20 text-amber-200">🛵 Scooty</button>
+          <button type="button" data-cat="bike" onclick="window.setFuelCat('bike')" class="py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200">🏍️ Bike</button>
+          <button type="button" data-cat="car" onclick="window.setFuelCat('car')" class="py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200">🚗 Car</button>
+        </div>
+        <select id="ptFuelCategorySelect" class="hidden"><option value="scooty">scooty</option><option value="bike">bike</option><option value="car">car</option></select>
+      `;
+      compSel.parentElement.insertBefore(wrap, compSel);
+      window.setFuelCat = (cat) => {
+        const sel = document.getElementById('ptFuelCategorySelect');
+        if (sel) sel.value = cat;
+        document.querySelectorAll('#ptFuelCatPills button').forEach(b => {
+          const active = b.dataset.cat === cat;
+          b.className = active
+            ? 'py-2 rounded-xl text-xs font-bold border border-amber-400/60 bg-amber-500/25 text-amber-200'
+            : 'py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200';
+        });
+        window.onFuelCategoryChange(cat);
+      };
+      window.setFuelCat(savedCat);
+    }
+
+    if (!compSel.dataset.ptBound) {
+      compSel.dataset.ptBound = '1';
+      compSel.addEventListener('change', populateFuelModelsForCompany);
+    }
+  };
+
+  setInterval(() => {
+    if (document.getElementById('fuelCompanySelect') && !document.getElementById('ptHydFuelBanner')) {
+      window.renderFuelBanner();
+    }
+  }, 600);
 })();
