@@ -1,0 +1,59 @@
+name: Update Hyderabad Fuel Rates
+on:
+  schedule:
+    - cron: '45 0 * * *' # 06:15 AM IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch latest Hyderabad Petrol & Diesel rates
+        run: |
+          python3 - << 'EOF'
+          import json, os, re, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          ist = timezone(timedelta(hours=5, minutes=30))
+          today = datetime.now(ist).strftime('%d %b %Y')
+          data = {
+              "petrol": 116.15,
+              "diesel": 104.23,
+              "cng": 115.00,
+              "date": today,
+              "source": "Hyderabad Retail (6 AM IST)"
+          }
+
+          def fetch_price(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              html = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "ignore")
+              m = re.search(r'(?:₹|Rs\.?)\s*([1-9]\d{1,2}\.\d{2})', html)
+              return float(m.group(1)) if m else None
+
+          try:
+              p = fetch_price("https://www.cardekho.com/petrol-price-in-hyderabad-city")
+              d = fetch_price("https://www.cardekho.com/diesel-price-in-hyderabad-city")
+              if p and 80 < p < 150: data["petrol"] = p
+              if d and 70 < d < 140: data["diesel"] = d
+          except Exception as e:
+              print("Fallback to existing:", e)
+
+          os.makedirs("data", exist_ok=True)
+          with open("data/fuel-rates.json", "w") as f:
+              json.dump(data, f, indent=2)
+          print("Saved:", data)
+          EOF
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/fuel-rates.json
+          git diff --staged --quiet || git commit -m "chore: update Hyderabad fuel rates"
+          git push
