@@ -13248,7 +13248,9 @@ window.syncAdminV2Hub = async (btnEl) => {
         const subEl = document.getElementById('homeGreetingSub');
         const cleanTithiEnd = String(p.tithiEndStr || '').replace(/\s*[•·]?\s*Smarta Udaya Rule/gi, '').trim();
         const cleanTithi = String(p.tithi || '').replace(/\s*[•·]?\s*Smarta Udaya Rule/gi, '').trim();
-        if (subEl) subEl.textContent = `You are currently in ${cleanTithi} (${cleanTithiEnd}) • ${p.nakshatra}`;
+        const normEnd = cleanTithiEnd.replace(/^\(+|\)+$/g, '').replace(/\s*\(+$/g, '').trim();
+        const parenPart = normEnd ? ` (${normEnd})` : '';
+        if (subEl) subEl.textContent = `You are currently in ${cleanTithi}${parenPart} • ${p.nakshatra}`;
         const dmEl = document.getElementById('homeDateMasamLine');
         if (dmEl) dmEl.textContent = `${dateStr} • ${p.teluguMonth} • ${p.paksha}`;
         const samEl = document.getElementById('homeSamvatsaramLine');
@@ -13257,7 +13259,7 @@ window.syncAdminV2Hub = async (btnEl) => {
         if (pillEl) pillEl.textContent = p.paksha;
         const pSum = document.getElementById('homePanchSummary');
         if (pSum) {
-          pSum.innerHTML = `<div><span class="text-amber-300 font-bold">Tithi:</span> ${p.tithi} • ${p.tithiEndStr}</div>` +
+          pSum.innerHTML = `<div><span class="text-amber-300 font-bold">Tithi:</span> ${p.tithi} • ${String(p.tithiEndStr || '').replace(/\)\)+/g, ')')}</div>` +
             `<div><span class="text-amber-300 font-bold">Nakshatram:</span> ${p.nakshatra} • ${p.nakEndStr}</div>` +
             `<div><span class="text-amber-300 font-bold">Yogam:</span> ${p.yoga} • <span class="text-amber-300 font-bold">Karana:</span> ${p.karana}</div>`;
         }
