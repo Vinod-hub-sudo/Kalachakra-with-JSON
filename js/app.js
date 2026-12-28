@@ -13301,12 +13301,11 @@ window.syncAdminV2Hub = async (btnEl) => {
             sunOrb.setAttribute('opacity', '1');
           }
           if (sunProg) {
-            const sweep = frac > 0.5 ? 1 : 0;
-            sunProg.setAttribute('d', frac <= 0.005 ? 'M 55 130 L 55 130' : `M 55 130 A 125 106 0 ${sweep} 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
+            sunProg.setAttribute('d', frac <= 0.005 ? 'M 55 130 L 55 130' : `M 55 130 A 125 106 0 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
             sunProg.setAttribute('opacity', '1');
           }
           if (moonOrb) {
-            moonOrb.setAttribute('transform', 'translate(278,48)');
+            moonOrb.setAttribute('transform', 'translate(318,32)');
             moonOrb.setAttribute('opacity', '0.72');
           }
           if (moonProg) moonProg.setAttribute('opacity', '0');
@@ -13323,8 +13322,7 @@ window.syncAdminV2Hub = async (btnEl) => {
             moonOrb.setAttribute('opacity', '1');
           }
           if (moonProg) {
-            const mSweep = mFrac > 0.5 ? 1 : 0;
-            moonProg.setAttribute('d', `M 55 130 A 125 106 0 ${mSweep} 1 ${mx.toFixed(1)} ${my.toFixed(1)}`);
+            moonProg.setAttribute('d', mFrac <= 0.005 ? 'M 55 130 L 55 130' : `M 55 130 A 125 106 0 0 1 ${mx.toFixed(1)} ${my.toFixed(1)}`);
             moonProg.setAttribute('opacity', '0.85');
           }
           if (sunOrb) sunOrb.setAttribute('opacity', '0.35');
