@@ -13320,8 +13320,12 @@ window.syncAdminV2Hub = async (btnEl) => {
           if (moonProg) moonProg.setAttribute('opacity', '0');
           const lblL = document.getElementById('homeArcLeftLabel');
           const lblR = document.getElementById('homeArcRightLabel');
+          const apexLbl = document.getElementById('homeArcApexLabel');
+          const apexTime = document.getElementById('homeArcApexTime');
           if (lblL) { lblL.textContent = 'Sunrise'; lblL.setAttribute('fill', '#fdba74'); }
           if (lblR) { lblR.textContent = 'Sunset'; lblR.setAttribute('fill', '#fda4af'); }
+          if (apexLbl) { apexLbl.textContent = 'Madhyahna'; apexLbl.setAttribute('fill', '#fcd34d'); }
+          if (apexTime && nnEl) apexTime.textContent = nnEl.textContent;
         } else {
           // Night / post-sunset: compute lunar arc fraction from sunset to next sunrise (~13h)
           const nightSpan = Math.max(240, (24 * 60 - ssMin) + srMin);
@@ -13341,8 +13345,19 @@ window.syncAdminV2Hub = async (btnEl) => {
           if (sunOrb) sunOrb.setAttribute('opacity', '0.35');
           const lblL = document.getElementById('homeArcLeftLabel');
           const lblR = document.getElementById('homeArcRightLabel');
+          const apexLbl = document.getElementById('homeArcApexLabel');
+          const apexTime = document.getElementById('homeArcApexTime');
           if (lblL) { lblL.textContent = 'Moonrise'; lblL.setAttribute('fill', '#cbd5e1'); }
           if (lblR) { lblR.textContent = 'Moonset'; lblR.setAttribute('fill', '#94a3b8'); }
+          if (apexLbl) { apexLbl.textContent = 'Nishitha / Lunar Peak'; apexLbl.setAttribute('fill', '#cbd5e1'); }
+          if (apexTime) {
+            const midMin = Math.round((ssMin + nightSpan / 2) % (24 * 60));
+            const mh = Math.floor(midMin / 60);
+            const mm = midMin % 60;
+            const ap = mh >= 12 ? 'PM' : 'AM';
+            const h12 = mh % 12 === 0 ? 12 : mh % 12;
+            apexTime.textContent = `${String(h12).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${ap}`;
+          }
           if (sunProg) sunProg.setAttribute('opacity', '0.22');
         }
       }
