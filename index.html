@@ -48,6 +48,20 @@
     }
   </style>
 
+<style id="pt-balance-fix">
+  #balanceEditorPanel, [id*="balanceEditor" i], [id*="BalanceEditor" i] {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  #balanceEditorPanel .flex, [id*="balanceEditor" i] .flex {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  #balanceEditorPanel button, [id*="balanceEditor" i] button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+</style>
 </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
 

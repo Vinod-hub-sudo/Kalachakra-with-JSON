@@ -13590,6 +13590,18 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       compSel.addEventListener('change', populateFuelModelsForCompany);
     }
 
+    
+  if (typeof window.setToolsSubTab === 'function' && !window.setToolsSubTab.__ptBannerHooked) {
+    const __origSetToolsSubTab = window.setToolsSubTab;
+    window.setToolsSubTab = function (subTab) {
+      const res = __origSetToolsSubTab.apply(this, arguments);
+      const banner = document.getElementById('ptHydFuelBanner');
+      if (banner) banner.classList.toggle('hidden', subTab !== 'fuel');
+      return res;
+    };
+    window.setToolsSubTab.__ptBannerHooked = true;
+  }
+
     setTimeout(window.syncFuelBannerVisibility, 30);
   };
 
