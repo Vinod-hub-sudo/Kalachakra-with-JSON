@@ -13182,16 +13182,37 @@ window.syncAdminV2Hub = async (btnEl) => {
       })
       .catch(() => {
         if (timer) clearTimeout(timer);
-        let usedCache = false;
-        try {
-          const cached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null');
-          if (cached && typeof cached.temp === 'number') {
-            renderHomeWeatherObj(cached, 'Offline • Tap to retry');
-            usedCache = true;
-          }
-        } catch (e) {}
-        if (!usedCache && descEl) descEl.textContent = `${name} • Tap to retry`;
-        __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
+        fetch(`https://wttr.in/${lat.toFixed(4)},${lon.toFixed(4)}?format=j1`)
+          .then(r => r.ok ? r.json() : null)
+          .then(w => {
+            const cur = w && w.current_condition && w.current_condition[0];
+            if (!cur) throw new Error('No wttr');
+            const payload = {
+              key,
+              name,
+              icon: '🌤️',
+              label: (cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value) || 'Clear',
+              temp: Number(cur.temp_C),
+              humidity: Number(cur.humidity),
+              wind: Number(cur.windspeedKmph),
+              ts: Date.now()
+            };
+            try { localStorage.setItem(HOME_WEATHER_LS_KEY, JSON.stringify(payload)); } catch (e) {}
+            renderHomeWeatherObj(payload);
+            __homeWeatherCache = { key, ts: Date.now(), ok: true, inflight: false };
+          })
+          .catch(() => {
+            let usedCache = false;
+            try {
+              const cached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null');
+              if (cached && typeof cached.temp === 'number') {
+                renderHomeWeatherObj(cached, 'Offline • Tap to retry');
+                usedCache = true;
+              }
+            } catch (e) {}
+            if (!usedCache && descEl) descEl.textContent = `${name} • Tap to retry`;
+            __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
+          });
       });
   }
 
@@ -13267,7 +13288,7 @@ window.syncAdminV2Hub = async (btnEl) => {
         const frac = Math.max(0, Math.min(1, (curMin - srMin) / Math.max(60, ssMin - srMin)));
         const angle = Math.PI * (1 - frac);
         const sx = 180 + 125 * Math.cos(angle);
-        const sy = 130 - 110 * Math.sin(angle);
+        const sy = 130 - 106 * Math.sin(angle);
         const isNight = curMin > ssMin || curMin < srMin;
         const sunOrb = document.getElementById('homeSunOrbGroup');
         const sunProg = document.getElementById('homeSunProgressArc');
@@ -13281,7 +13302,7 @@ window.syncAdminV2Hub = async (btnEl) => {
           }
           if (sunProg) {
             const sweep = frac > 0.5 ? 1 : 0;
-            sunProg.setAttribute('d', `M 55 130 A 125 106 0 ${sweep} 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
+            sunProg.setAttribute('d', frac <= 0.005 ? 'M 55 130 L 55 130' : `M 55 130 A 125 106 0 ${sweep} 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
             sunProg.setAttribute('opacity', '1');
           }
           if (moonOrb) {
