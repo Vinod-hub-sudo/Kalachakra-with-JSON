@@ -243,7 +243,7 @@
     <!-- TAB 1: WORLD CLOCK & SOLAR ARC -->
     <section id="tab-home" class="space-y-3.5 pb-8">
       <!-- HERO: Location + Greeting + Live Time + Vedic Sun & Moon Transit Arc -->
-      <div class="glass gold-border rounded-3xl p-4 sm:p-5 relative overflow-hidden bg-gradient-to-b from-slate-900/95 via-[#0f172a]/95 to-slate-950/95 border border-amber-400/25 shadow-2xl">
+      <div class="glass gold-border rounded-3xl p-4 sm:p-5 relative overflow-hidden bg-gradient-to-b from-slate-900/80 via-[#0f172a]/75 to-slate-950/80 border border-amber-400/30 shadow-2xl">
         <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
         <div class="relative z-10 text-center space-y-1.5">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-amber-200 font-medium">
@@ -320,7 +320,7 @@
       </div>
 
       <!-- LIVE WEATHER CARD (Selected Location) -->
-      <div class="rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-slate-900/90 to-indigo-950/55 shadow-lg flex items-center justify-between gap-3">
+      <div class="rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/30 to-slate-900/65 shadow-lg flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="homeWeatherIcon" class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl shrink-0">🌤️</div>
           <div class="min-w-0">
@@ -336,7 +336,7 @@
       </div>
 
       <!-- TODAY'S PANCHANGAM CARD (Enlarged) -->
-      <div class="rounded-2xl p-4 border border-amber-400/40 bg-gradient-to-br from-amber-950/65 via-amber-900/35 to-slate-900/90 space-y-2.5 shadow-lg">
+      <div class="rounded-2xl p-4 border border-amber-400/40 bg-gradient-to-br from-amber-950/65 via-amber-900/30 to-slate-900/65 space-y-2.5 shadow-lg">
         <div class="flex items-center justify-between gap-2">
           <div class="text-sm font-extrabold text-amber-200 flex items-center gap-2">
             <span>🗓️</span> <span>Today's Panchangam</span>
@@ -363,7 +363,7 @@
           <button type="button" onclick="window.openToolsSection && window.openToolsSection('money')" class="text-[11px] font-bold text-amber-300 hover:underline">Open Tools →</button>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div onclick="window.openToolsSection && window.openToolsSection('money')" class="cursor-pointer rounded-2xl p-4 border border-emerald-400/35 bg-gradient-to-br from-emerald-950/75 via-emerald-900/35 to-slate-900/90 hover:border-emerald-300/60 transition space-y-2 shadow-md">
+          <div onclick="window.openToolsSection && window.openToolsSection('money')" class="cursor-pointer rounded-2xl p-4 border border-emerald-400/35 bg-gradient-to-br from-emerald-950/65 via-emerald-900/30 to-slate-900/65 hover:border-emerald-300/60 transition space-y-2 shadow-md">
             <div class="flex items-center justify-between">
               <span class="text-2xl">💰</span>
               <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-bold uppercase">Tool</span>
@@ -376,7 +376,7 @@
             <div class="text-[11px] font-bold text-emerald-300 pt-0.5">+ Expense / Income →</div>
           </div>
 
-          <div onclick="window.openToolsSection && window.openToolsSection('fuel')" class="cursor-pointer rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/75 via-sky-900/35 to-slate-900/90 hover:border-sky-300/60 transition space-y-2 shadow-md">
+          <div onclick="window.openToolsSection && window.openToolsSection('fuel')" class="cursor-pointer rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/30 to-slate-900/65 hover:border-sky-300/60 transition space-y-2 shadow-md">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🛵</span>
               <span class="text-[9px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-bold uppercase">Tool</span>
@@ -397,18 +397,18 @@
           <span>ॐ</span> <span>Sacred Features &amp; Discovery</span>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <button type="button" onclick="switchTab('jyothishyam')" class="text-left rounded-2xl p-4 border border-purple-400/35 bg-slate-900/90 hover:border-purple-300/60 transition space-y-1.5 shadow-md">
+          <button type="button" onclick="switchTab('jyothishyam')" class="text-left rounded-2xl p-4 border border-purple-400/35 bg-gradient-to-br from-purple-950/60 via-purple-900/25 to-slate-900/65 hover:border-purple-300/60 backdrop-blur-[2px] transition space-y-1.5 shadow-md">
             <span class="text-2xl block">🔮</span>
             <div class="text-sm font-extrabold text-amber-200">Jyothishyam</div>
             <div class="text-[11px] text-slate-300 leading-snug">Rashi Phalalu, Jathakam &amp; Kundali</div>
           </button>
-          <button type="button" onclick="switchTab('temples')" class="text-left rounded-2xl p-4 border border-orange-400/35 bg-slate-900/90 hover:border-orange-300/60 transition space-y-1.5 shadow-md">
+          <button type="button" onclick="switchTab('temples')" class="text-left rounded-2xl p-4 border border-orange-400/35 bg-gradient-to-br from-orange-950/60 via-orange-900/25 to-slate-900/65 hover:border-orange-300/60 backdrop-blur-[2px] transition space-y-1.5 shadow-md">
             <span class="text-2xl block">🛕</span>
             <div class="text-sm font-extrabold text-amber-200">Sacred Temples</div>
             <div class="text-[11px] text-slate-300 leading-snug">Darshan timings &amp; routes nearby</div>
           </button>
         </div>
-        <button type="button" onclick="switchTab('events')" class="w-full text-left rounded-2xl p-4 border border-white/15 bg-slate-900/90 hover:border-amber-400/45 transition flex items-center justify-between gap-3 shadow-md">
+        <button type="button" onclick="switchTab('events')" class="w-full text-left rounded-2xl p-4 border border-white/15 bg-gradient-to-br from-rose-950/55 via-amber-900/25 to-slate-900/65 hover:border-amber-400/45 backdrop-blur-[2px] transition flex items-center justify-between gap-3 shadow-md">
           <div class="flex items-center gap-3 min-w-0">
             <span class="text-2xl shrink-0">🗓️</span>
             <div class="min-w-0">

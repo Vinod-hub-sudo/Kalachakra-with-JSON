@@ -13097,34 +13097,44 @@ window.syncAdminV2Hub = async (btnEl) => {
   }
 
 
-  let __homeWeatherCache = { key: '', ts: 0 };
+  let __homeWeatherCache = { key: '', ts: 0, ok: false };
   function updateHomeWeather(city) {
     const tempEl = document.getElementById('homeWeatherTemp');
     const descEl = document.getElementById('homeWeatherDesc');
     const metaEl = document.getElementById('homeWeatherMeta');
     const iconEl = document.getElementById('homeWeatherIcon');
-    if (!tempEl || !city) return;
-    const key = `${Number(city.lat).toFixed(2)},${Number(city.lon).toFixed(2)}`;
-    if (__homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 60 * 1000) return;
-    __homeWeatherCache = { key, ts: Date.now() };
+    if (!tempEl) return;
+    const lat = Number((city && city.lat) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lat) || 17.5043);
+    const lon = Number((city && city.lon) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lon) || 78.5426);
+    const name = (city && city.name) || 'Secunderabad';
+    const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+    if (__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 60 * 1000) return;
+    if (!__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 1000) return;
+    __homeWeatherCache = { key, ts: Date.now(), ok: false };
+
     const codeMap = {
       0: ['☀️', 'Clear sky'], 1: ['🌤️', 'Mostly clear'], 2: ['⛅', 'Partly cloudy'], 3: ['☁️', 'Overcast'],
-      45: ['🌫️', 'Foggy'], 51: ['🌦️', 'Light drizzle'], 61: ['🌧️', 'Light rain'], 63: ['🌧️', 'Moderate rain'],
-      65: ['⛈️', 'Heavy rain'], 80: ['🌦️', 'Rain showers'], 95: ['⛈️', 'Thunderstorm']
+      45: ['🌫️', 'Foggy'], 48: ['🌫️', 'Hazy'], 51: ['🌦️', 'Light drizzle'], 53: ['🌦️', 'Drizzle'],
+      61: ['🌧️', 'Light rain'], 63: ['🌧️', 'Moderate rain'], 65: ['⛈️', 'Heavy rain'],
+      80: ['🌦️', 'Rain showers'], 95: ['⛈️', 'Thunderstorm']
     };
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`)
-      .then(r => r.ok ? r.json() : null)
+
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
+    fetch(url)
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(d => {
-        if (!d || !d.current) return;
+        if (!d || !d.current) throw new Error('No current');
         const c = d.current;
-        const [ic, label] = codeMap[c.weather_code] || ['🌤️', 'Clear / Sunny'];
+        const [ic, label] = codeMap[c.weather_code] || ['🌤️', 'Mostly sunny'];
         if (iconEl) iconEl.textContent = ic;
         tempEl.textContent = `${Math.round(c.temperature_2m)}°C`;
-        if (descEl) descEl.textContent = `${label} • ${city.name}`;
+        if (descEl) descEl.textContent = `${label} • ${name}`;
         if (metaEl) metaEl.innerHTML = `<div>Humidity: ${Math.round(c.relative_humidity_2m)}%</div><div>Wind: ${Math.round(c.wind_speed_10m)} km/h</div>`;
+        __homeWeatherCache = { key, ts: Date.now(), ok: true };
       })
       .catch(() => {
-        if (descEl) descEl.textContent = `${city.name} • Offline`;
+        if (descEl) descEl.textContent = `${name} • Offline / Tap to retry`;
+        __homeWeatherCache = { key, ts: Date.now(), ok: false };
       });
   }
 
@@ -13192,8 +13202,12 @@ window.syncAdminV2Hub = async (btnEl) => {
         const parts = new Intl.DateTimeFormat('en-GB', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
         const hNow = parseInt((parts.find(x => x.type === 'hour') || {}).value || '0', 10);
         const mNow = parseInt((parts.find(x => x.type === 'minute') || {}).value || '0', 10);
-        const curHr = hNow + mNow / 60;
-        const frac = Math.max(0, Math.min(1, (curHr - sun.sr.total) / Math.max(1, sun.ss.total - sun.sr.total)));
+        const curMin = hNow * 60 + mNow;
+        const srVal = Number(sun.sr && sun.sr.total || 0);
+        const ssVal = Number(sun.ss && sun.ss.total || 0);
+        const srMin = srVal > 24 ? srVal : srVal * 60;
+        const ssMin = ssVal > 24 ? ssVal : ssVal * 60;
+        const frac = Math.max(0, Math.min(1, (curMin - srMin) / Math.max(60, ssMin - srMin)));
         const angle = Math.PI * (1 - frac);
         const sx = 180 + 125 * Math.cos(angle);
         const sy = 130 - 110 * Math.sin(angle);
