@@ -516,8 +516,8 @@
     for (const tx of ledger) {
       if (tx.type === 'income' || tx.bucket === 'debt_given_received') inc += tx.paise;
       else if (tx.type === 'investment') inv += tx.paise;
-      else if (tx.type === 'credit_card') { if (tx.bucket !== 'cc_bill_payment') ccSpend += tx.paise; else exp += tx.paise; }
-      else if (tx.type === 'debt') { if (tx.bucket !== 'debt_payable_pending') { exp += tx.paise; debtOut += tx.paise; } }
+      else if (tx.type === 'credit_card') { if (tx.bucket !== 'cc_bill_payment') ccSpend += tx.paise; }
+      else if (tx.type === 'debt') { if (tx.bucket === 'debt_payable_paid') debtOut += tx.paise; }
       else {
         exp += tx.paise;
         if (tx.bucket === 'wants') wants += tx.paise;
@@ -558,12 +558,19 @@
       const getIsoWeekKey = (dateStr) => {
         const d = new Date(dateStr + 'T00:00:00');
         if (Number.isNaN(d.getTime())) return 'Unknown Week';
-        const day = (d.getDay() + 6) % 7;
-        const thu = new Date(d);
-        thu.setDate(d.getDate() - day + 3);
-        const firstThu = new Date(thu.getFullYear(), 0, 4);
-        const wk = 1 + Math.round(((thu - firstThu) / 86400000 - 3 + ((firstThu.getDay() + 6) % 7)) / 7);
-        return `${thu.getFullYear()}-W${String(wk).padStart(2, '0')}`;
+        const day = (d.getDay() + 6) % 7; // Mon=0..Sun=6
+        const mon = new Date(d);
+        mon.setDate(d.getDate() - day);
+        const sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+        const fmt = (dt, withYear) => dt.toLocaleDateString('en-IN', withYear
+          ? { day: '2-digit', month: 'short', year: 'numeric' }
+          : { day: '2-digit', month: 'short' });
+        const sameMonth = mon.getMonth() === sun.getMonth() && mon.getFullYear() === sun.getFullYear();
+        if (sameMonth) {
+          return `${String(mon.getDate()).padStart(2, '0')}–${String(sun.getDate()).padStart(2, '0')} ${sun.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}`;
+        }
+        return `${fmt(mon, mon.getFullYear() !== sun.getFullYear())} – ${fmt(sun, true)}`;
       };
       const getPeriodKey = (tx) => {
         const ds = String(tx.date || '');
