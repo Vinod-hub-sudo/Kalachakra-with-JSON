@@ -2071,10 +2071,17 @@
             <option value="investment">Investment</option>
             <option value="debt">Debt</option>
           </select>
-          <div class="flex items-center bg-slate-900 border border-white/15 rounded-lg p-0.5 text-[10px]">
-            <button type="button" data-period="week" onclick="window.setLedgerPeriod && window.setLedgerPeriod('week')" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">Week</button>
-            <button type="button" data-period="month" onclick="window.setLedgerPeriod && window.setLedgerPeriod('month')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Month</button>
-            <button type="button" data-period="year" onclick="window.setLedgerPeriod && window.setLedgerPeriod('year')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Year</button>
+          <div class="flex items-center gap-1 bg-slate-900 border border-white/15 rounded-full p-0.5 text-[10px] overflow-x-auto max-w-full">
+            <button type="button" data-period="all" onclick="window.setLedgerPeriod && window.setLedgerPeriod('all')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">All</button>
+            <button type="button" data-period="day" onclick="window.setLedgerPeriod && window.setLedgerPeriod('day')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">Daily</button>
+            <button type="button" data-period="week" onclick="window.setLedgerPeriod && window.setLedgerPeriod('week')" class="px-2.5 py-0.5 rounded-full bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Weekly</button>
+            <button type="button" data-period="month" onclick="window.setLedgerPeriod && window.setLedgerPeriod('month')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">Monthly</button>
+            <button type="button" data-period="year" onclick="window.setLedgerPeriod && window.setLedgerPeriod('year')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">Yearly</button>
+          </div>
+          <div id="moneyPassbookNav" class="w-full flex items-center justify-between bg-slate-800/90 border border-white/10 rounded-lg px-2 py-1 text-[11px] font-semibold text-white mt-1">
+            <button type="button" onclick="window.shiftLedgerPeriod && window.shiftLedgerPeriod(-1)" class="px-2 py-0.5 rounded hover:bg-white/10 text-base leading-none">‹</button>
+            <span id="moneyPassbookLabel" class="truncate px-2">This Week</span>
+            <button type="button" onclick="window.shiftLedgerPeriod && window.shiftLedgerPeriod(1)" class="px-2 py-0.5 rounded hover:bg-white/10 text-base leading-none">›</button>
           </div>
         </div>
         

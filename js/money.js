@@ -1127,3 +1127,210 @@
     setTimeout(boot, 120);
   }
 })();
+
+
+/* ===== Passbook View (v1.3.91) — All / Daily / Weekly (Mon–Sun) / Monthly / Yearly ===== */
+(() => {
+  const LEDGER_KEY = 'panchtattva_money_ledger_v1';
+  const BAL_KEY = 'panchtattva_opening_balances_v1';
+  const fmtMoney = (paise) => {
+    const neg = paise < 0;
+    const val = (Math.abs(Number(paise || 0)) / 100);
+    return (neg ? '-' : '') + '₹' + val.toLocaleString('en-IN', { minimumFractionDigits: val % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+  };
+  const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const fmtShort = (d) => d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  window._ptLedgerPeriod = window._ptLedgerPeriod || 'all';
+  window._ptLedgerOffset = window._ptLedgerOffset || 0;
+
+  window.setLedgerPeriod = (p) => {
+    window._ptLedgerPeriod = p;
+    window._ptLedgerOffset = 0;
+    document.querySelectorAll('[data-period]').forEach(btn => {
+      const active = btn.dataset.period === p;
+      btn.className = active
+        ? 'px-2.5 py-0.5 rounded-full bg-sky-500 text-slate-950 font-bold whitespace-nowrap'
+        : 'px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap';
+    });
+    window.renderPassbook();
+  };
+
+  window.shiftLedgerPeriod = (delta) => {
+    window._ptLedgerOffset = (window._ptLedgerOffset || 0) + delta;
+    window.renderPassbook();
+  };
+
+  function getPeriodRange(mode, offset) {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    if (mode === 'all') return { start: null, end: null, label: 'All Transactions' };
+    if (mode === 'day') {
+      const d = new Date(now);
+      d.setDate(d.getDate() + offset);
+      const label = offset === 0 ? 'Today' : (offset === -1 ? 'Yesterday' : fmtShort(d));
+      return { start: isoDate(d), end: isoDate(d), label };
+    }
+    if (mode === 'week') {
+      // Monday to Sunday
+      const day = (now.getDay() + 6) % 7; // Mon=0..Sun=6
+      const mon = new Date(now);
+      mon.setDate(now.getDate() - day + offset * 7);
+      const sun = new Date(mon);
+      sun.setDate(mon.getDate() + 6);
+      return { start: isoDate(mon), end: isoDate(sun), label: `${fmtShort(mon)} → ${fmtShort(sun)}` };
+    }
+    if (mode === 'month') {
+      const start = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+      const end = new Date(now.getFullYear(), now.getMonth() + offset + 1, 0);
+      return { start: isoDate(start), end: isoDate(end), label: `${fmtShort(start)} → ${fmtShort(end)}` };
+    }
+    const y = now.getFullYear() + offset;
+    return { start: `${y}-01-01`, end: `${y}-12-31`, label: `01 Jan ${y} → 31 Dec ${y}` };
+  }
+
+  function txSignedPaise(tx) {
+    if (tx.bucket === 'debt_payable_pending') return 0;
+    if (tx.type === 'income' || tx.bucket === 'debt_given_received') return Number(tx.paise || 0);
+    if (tx.type === 'expense' || tx.type === 'investment' || tx.bucket === 'debt_given_out' || tx.bucket === 'debt_payable_paid' || tx.bucket === 'cc_bill_payment') {
+      return -Number(tx.paise || 0);
+    }
+    return 0;
+  }
+
+  window.renderPassbook = () => {
+    const listEl = document.getElementById('moneyLedgerList');
+    if (!listEl) return;
+    let allLedger = [];
+    let opening = { bankPaise: 0, cashPaise: 0 };
+    try { allLedger = JSON.parse(localStorage.getItem(LEDGER_KEY) || '[]'); } catch (e) {}
+    try { opening = JSON.parse(localStorage.getItem(BAL_KEY) || '{"bankPaise":0,"cashPaise":0}'); } catch (e) {}
+
+    const typeFilter = document.getElementById('moneyListTypeFilter')?.value || 'all';
+    const mode = window._ptLedgerPeriod || 'all';
+    const range = getPeriodRange(mode, window._ptLedgerOffset || 0);
+
+    const lbl = document.getElementById('moneyPassbookLabel');
+    const nav = document.getElementById('moneyPassbookNav');
+    if (lbl) lbl.textContent = range.label;
+    if (nav) nav.classList.toggle('hidden', mode === 'all');
+
+    const asc = allLedger
+      .slice()
+      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || (Number(a.id || 0) - Number(b.id || 0)));
+
+    let runBal = Number(opening.bankPaise || 0) + Number(opening.cashPaise || 0);
+    let prevBal = runBal;
+    const enriched = [];
+    for (const tx of asc) {
+      const signed = txSignedPaise(tx);
+      const ds = String(tx.date || '');
+      if (range.start && ds < range.start) {
+        runBal += signed;
+        prevBal = runBal;
+        continue;
+      }
+      runBal += signed;
+      if (range.end && ds > range.end) continue;
+      if (typeFilter !== 'all' && tx.type !== typeFilter) continue;
+      enriched.push(Object.assign({}, tx, { _signed: signed, _runBal: runBal }));
+    }
+
+    const totalInc = enriched.filter(x => x._signed > 0).reduce((s, x) => s + x._signed, 0);
+    const totalExp = enriched.filter(x => x._signed < 0).reduce((s, x) => s + Math.abs(x._signed), 0);
+    const closingBal = prevBal + totalInc - totalExp;
+
+    const countEl = document.getElementById('moneyEntryCount');
+    if (countEl) countEl.textContent = `${enriched.length} ${enriched.length === 1 ? 'entry' : 'entries'}`;
+
+    const rowsDesc = enriched.slice().reverse();
+    const accLabel = (a) => a === 'cash' ? 'Cash' : (a === 'card' ? 'Card' : 'UPI / Bank');
+    const iconFor = (t) => t === 'income' ? '↙' : (t === 'expense' ? '↗' : (t === 'investment' ? '📈' : (t === 'debt' ? '🤝' : '💳')));
+
+    let html = `
+      <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 border-b border-white/10 pb-1.5 mb-2">
+        <span>Category</span>
+        <div class="flex items-center gap-4">
+          <span class="text-emerald-400">Income</span>
+          <span class="text-rose-400">Expense</span>
+        </div>
+      </div>
+      ${mode !== 'all' ? `<div class="flex items-center justify-between text-xs font-mono bg-slate-900/70 border border-white/10 rounded-lg px-2.5 py-1.5 mb-2">
+        <span class="italic text-slate-300">Previous Balance</span>
+        <span class="font-bold text-emerald-300">${fmtMoney(prevBal)}</span>
+      </div>` : ''}
+    `;
+
+    if (!rowsDesc.length) {
+      html += `<div class="text-center text-slate-400 text-xs py-6">No transactions in this period.</div>`;
+    } else {
+      html += rowsDesc.map(r => {
+        const isInc = r._signed > 0;
+        const amtCls = isInc ? 'text-emerald-400' : (r._signed < 0 ? 'text-rose-400' : 'text-slate-400');
+        const amtTxt = r._signed === 0 ? fmtMoney(r.paise) : fmtMoney(Math.abs(r._signed));
+        const dObj = r.date ? new Date(r.date + 'T00:00:00') : null;
+        const dNice = (dObj && !Number.isNaN(dObj.getTime()))
+          ? dObj.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })
+          : (r.date || '');
+        return `
+          <div class="rounded-xl bg-slate-900/85 border border-white/10 p-3 mb-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs shrink-0">${iconFor(r.type)}</span>
+                <span class="font-bold text-sm text-white truncate">${r.bucket || r.type || 'Entry'}</span>
+              </div>
+              <span class="font-mono font-bold text-sm shrink-0 ${amtCls}">${amtTxt}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-1.5">
+              <span class="px-2 py-0.5 rounded border border-white/25 text-[10px] font-semibold text-slate-200">${accLabel(r.account)}</span>
+              <span class="text-[11px] font-mono text-slate-400">Balance ${fmtMoney(r._runBal)}</span>
+            </div>
+            <div class="text-xs text-slate-200 mt-1.5">${r.title || ''}</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-[11px] text-slate-400">${dNice}</span>
+              <button type="button" onclick="window.deleteMoneyEntry && window.deleteMoneyEntry(${r.id})" class="text-[10px] text-slate-500 hover:text-rose-400 px-1">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    html += `
+      <div class="mt-3 rounded-xl overflow-hidden border border-white/15 bg-slate-950/95">
+        <div class="grid grid-cols-3 text-center divide-x divide-white/10 text-xs py-2">
+          <div>
+            <div class="text-[10px] text-emerald-400 font-semibold">Total Income</div>
+            <div class="font-mono font-bold text-emerald-300 mt-0.5">${fmtMoney(totalInc)}</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-rose-400 font-semibold">Total Expense</div>
+            <div class="font-mono font-bold text-rose-300 mt-0.5">${fmtMoney(totalExp)}</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-300 font-semibold">Balance</div>
+            <div class="font-mono font-bold text-white mt-0.5">${fmtMoney(totalInc - totalExp)}</div>
+          </div>
+        </div>
+        ${mode !== 'all' ? `<div class="border-t border-white/10 px-3 py-1.5 flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-300">Previous Balance</span>
+          <span class="text-emerald-300 font-bold">${fmtMoney(prevBal)}</span>
+        </div>` : ''}
+        <div class="border-t border-white/10 px-3 py-1.5 flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-200 font-bold">Balance</span>
+          <span class="text-emerald-400 font-bold">${fmtMoney(closingBal)}</span>
+        </div>
+      </div>`;
+
+    listEl.innerHTML = html;
+  };
+
+  if (typeof window.renderMoneyHub === 'function' && !window.renderMoneyHub.__ptPassbookHooked) {
+    const _origRender = window.renderMoneyHub;
+    window.renderMoneyHub = function () {
+      const res = _origRender.apply(this, arguments);
+      setTimeout(window.renderPassbook, 0);
+      return res;
+    };
+    window.renderMoneyHub.__ptPassbookHooked = true;
+  }
+  setTimeout(() => { window.setLedgerPeriod(window._ptLedgerPeriod || 'all'); }, 80);
+})();
