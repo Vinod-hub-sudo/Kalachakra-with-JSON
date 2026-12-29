@@ -1,5 +1,6 @@
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { onValueCreated } = require('firebase-functions/v2/database');
+const { defineSecret } = require('firebase-functions/params');
 const { initializeApp } = require('firebase-admin/app');
 const { getDatabase } = require('firebase-admin/database');
 const webpush = require('web-push');
@@ -7,10 +8,15 @@ const webpush = require('web-push');
 initializeApp();
 
 const VAPID_PUBLIC_KEY = 'BMUFxTPPCYS_H5csrknpmW40myo0cshIlZ74TziGaWs7BYs8hxNzhuplkNdK9gC8pBP2utEz7Z9q9CkLADTOYNU';
-const VAPID_PRIVATE_KEY = 'JkD9CZuOOsjx96FeIH2bVRwl7Kb2dVXunoSyv4K_24E';
+const VAPID_PRIVATE_KEY_SECRET = defineSecret('VAPID_PRIVATE_KEY');
 const VAPID_SUBJECT = 'mailto:vinodsandiri@gmail.com';
 
-webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+let vapidConfigured = false;
+function ensureVapidConfigured() {
+  if (vapidConfigured) return;
+  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY_SECRET.value());
+  vapidConfigured = true;
+}
 
 const APP_LINK = 'https://vinod-hub-sudo.github.io/Kalachakra-with-JSON/';
 
@@ -38,6 +44,7 @@ function isEventDue(ev, targetIso, targetMmDd) {
 }
 
 async function dispatchReminders(windowType) {
+  ensureVapidConfigured();
   const db = getDatabase();
   const snap = await db.ref('users').get();
   if (!snap.exists()) return;
@@ -100,9 +107,10 @@ exports.sendEveEventReminders = onSchedule(
   {
     schedule: '0 18 * * *',
     timeZone: 'Asia/Kolkata',
-    region: 'asia-south1',
+    region: 'asia-southeast1',
     maxInstances: 1,
     timeoutSeconds: 120,
+    secrets: [VAPID_PRIVATE_KEY_SECRET],
   },
   () => dispatchReminders('eve')
 );
@@ -111,9 +119,10 @@ exports.sendMorningEventReminders = onSchedule(
   {
     schedule: '0 6 * * *',
     timeZone: 'Asia/Kolkata',
-    region: 'asia-south1',
+    region: 'asia-southeast1',
     maxInstances: 1,
     timeoutSeconds: 120,
+    secrets: [VAPID_PRIVATE_KEY_SECRET],
   },
   () => dispatchReminders('morning')
 );
@@ -218,11 +227,13 @@ exports.sendMorningPanchangCard = onSchedule(
   {
     schedule: "0 6 * * *",
     timeZone: "Asia/Kolkata",
-    region: "asia-south1",
+    region: "asia-southeast1",
     maxInstances: 1,
     timeoutSeconds: 120,
+    secrets: [VAPID_PRIVATE_KEY_SECRET],
   },
   async () => {
+    ensureVapidConfigured();
     const db = getDatabase();
     const snap = await db.ref("users").get();
     if (!snap.exists()) return;
@@ -230,6 +241,7 @@ exports.sendMorningPanchangCard = onSchedule(
     const { dow } = istDateInfo(0);
     const todayKey = istDateKey(0);
     const users = snap.val() || {};
+    const sharedPanchangSnap = await db.ref("sharedPanchang").get();
 
     for (const [uid, user] of Object.entries(users)) {
       if (!user || typeof user !== "object") continue;
@@ -288,11 +300,13 @@ function normalizeWebPushSubscription(tObj) {
 
 exports.onAdminBroadcastCreated = onValueCreated(
   {
-    ref: '/adminBroadcasts/{broadcastId}',
+    ref: '/adminBroadcasts/{msgId}',
     region: 'asia-southeast1',
     instance: 'panchtattva1510-default-rtdb',
+    secrets: [VAPID_PRIVATE_KEY_SECRET],
   },
   async (event) => {
+    ensureVapidConfigured();
     const snap = event.data;
     if (!snap) return;
     const broadcast = snap.val();
