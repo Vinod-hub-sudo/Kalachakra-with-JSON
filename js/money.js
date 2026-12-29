@@ -326,27 +326,57 @@
     target.settled = !target.settled;
     saveJson(DEBT_KEY, debts);
 
+    const ledger = loadJson(LEDGER_KEY, []);
+    const isGiven = (target.kind || (target.dtype === 'lent' ? 'given' : 'payable')) === 'given';
+    const settleBucket = isGiven ? 'debt_given_received' : 'debt_payable_paid';
+    const settleTitle = isGiven ? `Received back from ${target.name}` : `Paid debt to ${target.name}`;
+
     if (target.settled) {
-      const ledger = loadJson(LEDGER_KEY, []);
-      const isGiven = (target.kind || (target.dtype === 'lent' ? 'given' : 'payable')) === 'given';
       const today = new Date().toISOString().slice(0, 10);
+      const settleTxId = 'tx_ds_' + Date.now();
+      target.settlementTxId = settleTxId;
+      saveJson(DEBT_KEY, debts);
       ledger.unshift({
-        id: 'tx_ds_' + Date.now(),
+        id: settleTxId,
         date: today,
         month: today.slice(0, 7),
         type: isGiven ? 'income' : 'debt',
-        bucket: isGiven ? 'debt_given_received' : 'debt_payable_paid',
+        bucket: settleBucket,
         account: target.account || 'bank',
-        title: isGiven ? `Received back from ${target.name}` : `Paid debt to ${target.name}`,
-        paise: target.paise
+        title: settleTitle,
+        paise: target.paise,
+        linkedDebtId: target.id,
+        isSettlement: true
       });
       saveJson(LEDGER_KEY, ledger);
+    } else {
+      // Undo: remove the settlement transaction so Bank/Cash/Totals revert cleanly
+      const filtered = ledger.filter(tx => {
+        if (target.settlementTxId && tx.id === target.settlementTxId) return false;
+        if (tx.linkedDebtId === target.id && (tx.isSettlement || tx.bucket === 'debt_given_received' || tx.bucket === 'debt_payable_paid')) return false;
+        // Legacy fallback for settlements created before v1.3.92
+        if (!tx.linkedDebtId && tx.bucket === settleBucket && tx.title === settleTitle && Number(tx.paise || 0) === Number(target.paise || 0)) return false;
+        return true;
+      });
+      delete target.settlementTxId;
+      saveJson(DEBT_KEY, debts);
+      saveJson(LEDGER_KEY, filtered);
     }
     window.renderMoneyHub();
   };
 
   window.deleteDebtEntry = (id) => {
-    saveJson(DEBT_KEY, loadJson(DEBT_KEY, []).filter(d => d.id !== id));
+    const debts = loadJson(DEBT_KEY, []);
+    const target = debts.find(d => d.id === id);
+    saveJson(DEBT_KEY, debts.filter(d => d.id !== id));
+    if (target) {
+      const ledger = loadJson(LEDGER_KEY, []).filter(tx => {
+        if (tx.linkedDebtId === id) return false;
+        if (target.settlementTxId && tx.id === target.settlementTxId) return false;
+        return true;
+      });
+      saveJson(LEDGER_KEY, ledger);
+    }
     window.renderMoneyHub();
   };
 
