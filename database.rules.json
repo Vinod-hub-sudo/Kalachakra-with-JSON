@@ -1,0 +1,70 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true))",
+        ".write": "auth != null && (auth.uid === $uid || (auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true))",
+        "pushAlertsEnabled": {
+          ".validate": "newData.isBoolean()"
+        },
+        "pushTokens": {
+          "$tokenId": {
+            ".validate": "newData.hasChildren(['token', 'lang']) && newData.child('token').isString() && newData.child('token').val().length <= 1024 && newData.child('lang').isString() && newData.child('lang').val().length <= 8"
+          }
+        }
+      }
+    },
+    "sharedPanchang": {
+      ".read": "auth != null",
+      "$cityKey": {
+        "$dateKey": {
+          ".write": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+          ".validate": "newData.hasChildren(['cityKey', 'updatedAt']) && newData.child('cityKey').isString() && newData.child('cityKey').val().length <= 64 && newData.child('updatedAt').isNumber()"
+        }
+      }
+    },
+    "adminBroadcasts": {
+      ".read": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      "$msgId": {
+        ".validate": "newData.hasChildren(['status']) && newData.child('status').isString() && newData.child('status').val().length <= 20"
+      }
+    },
+    "adminEventExports": {
+      ".read": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      "$exportId": {
+        ".validate": "newData.hasChildren(['status']) && newData.child('status').isString() && newData.child('status').val().length <= 20"
+      }
+    },
+    "telemetry": {
+      ".read": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      "users": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || (auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true))",
+          ".write": "auth != null && (auth.uid === $uid || (auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true))"
+        }
+      },
+      "guests": {
+        ".read": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true"
+      }
+    },
+    "config": {
+      ".read": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth != null && auth.token.email === 'vinodsandiri@gmail.com' && auth.token.email_verified === true",
+      "announcement": {
+        ".read": true
+      },
+      "pushBroadcast": {
+        ".read": true
+      },
+      "tirumalaLive": {
+        ".read": true
+      },
+      "deityGrantham": {
+        ".read": true
+      }
+    }
+  }
+}
