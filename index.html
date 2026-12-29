@@ -75,7 +75,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.99</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.100</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -2444,22 +2444,22 @@
   <!-- Bottom 6-Tab Navigation -->
   <nav role="tablist" aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 px-1 py-1.5 grid grid-cols-6 gap-0.5 items-center" style="padding-bottom: max(6px, env(safe-area-inset-bottom));">
     <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-amber-400 min-w-0">
-      <span class="text-[17px] leading-none">🏠</span><span id="nav-lbl-home" class="text-[9px] font-semibold mt-1 truncate max-w-full">Home</span>
+      <img src="./assets/icons/home.svg" alt="Home" class="pt-ico pt-ico-nav" /><span id="nav-lbl-home" class="text-[9px] font-semibold mt-1 truncate max-w-full">Home</span>
     </button>
     <button type="button" data-tab="clock" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <span class="text-[17px] leading-none">🌐</span><span id="nav-lbl-clock" data-i18n="nav.clock" class="text-[9px] font-semibold mt-1 truncate max-w-full">Clock</span>
+      <img src="./assets/icons/globe.svg" alt="Clock" class="pt-ico pt-ico-nav" /><span id="nav-lbl-clock" data-i18n="nav.clock" class="text-[9px] font-semibold mt-1 truncate max-w-full">Clock</span>
     </button>
     <button type="button" data-tab="panchangam" onclick="switchTab('panchangam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <span class="text-[17px] leading-none">🪔</span><span id="nav-lbl-panchangam" data-i18n="nav.panchangam" class="text-[9px] font-semibold mt-1 truncate max-w-full">Panchang</span>
+      <img src="./assets/icons/diya.svg" alt="Panchang" class="pt-ico pt-ico-nav" /><span id="nav-lbl-panchangam" data-i18n="nav.panchangam" class="text-[9px] font-semibold mt-1 truncate max-w-full">Panchang</span>
     </button>
     <button type="button" data-tab="jyothishyam" onclick="switchTab('jyothishyam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <span class="text-[17px] leading-none">🔮</span><span id="nav-lbl-jyothishyam" data-i18n="nav.jyothishyam" class="text-[9px] font-semibold mt-1 truncate max-w-full">Jyothish</span>
+      <img src="./assets/icons/crystal.svg" alt="Jyothish" class="pt-ico pt-ico-nav" /><span id="nav-lbl-jyothishyam" data-i18n="nav.jyothishyam" class="text-[9px] font-semibold mt-1 truncate max-w-full">Jyothish</span>
     </button>
     <button type="button" data-tab="temples" onclick="switchTab('temples')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <span class="text-[17px] leading-none">🛕</span><span id="nav-lbl-temples" data-i18n="nav.temples" class="text-[9px] font-semibold mt-1 truncate max-w-full">Temples</span>
+      <img src="./assets/icons/temple.svg" alt="Temples" class="pt-ico pt-ico-nav" /><span id="nav-lbl-temples" data-i18n="nav.temples" class="text-[9px] font-semibold mt-1 truncate max-w-full">Temples</span>
     </button>
     <button type="button" data-tab="festivals" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <span class="text-[17px] leading-none">🗓️</span><span id="nav-lbl-festivals" data-i18n="nav.festivals" class="text-[9px] font-semibold mt-1 truncate max-w-full">Festivals</span>
+      <img src="./assets/icons/calendar.svg" alt="Festivals" class="pt-ico pt-ico-nav" /><span id="nav-lbl-festivals" data-i18n="nav.festivals" class="text-[9px] font-semibold mt-1 truncate max-w-full">Festivals</span>
     </button>
   </nav>
 
@@ -2475,6 +2475,7 @@
   <script src="./js/app.js"></script>
   <script src="./js/i18n.js"></script>
   <script src="./js/money.js"></script>
+  <script src="./js/icons.js"></script>
 
 <div id="ptPushAlertBox" style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.35);">
   <button id="ptEnablePushBtn" type="button" onclick="window.ptHandleEnablePushClick && window.ptHandleEnablePushClick()" style="width:100%;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-weight:700;cursor:pointer;">

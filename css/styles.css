@@ -51,6 +51,32 @@
     .hidden { display: none !important; }
     button, select, input { font-family: inherit; }
     button, a, select { cursor: pointer; }
+    .pt-ico {
+      width: 1.18em;
+      height: 1.18em;
+      display: inline-block;
+      vertical-align: -0.2em;
+      object-fit: contain;
+      flex-shrink: 0;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.28));
+    }
+    .pt-ico-nav {
+      width: 21px;
+      height: 21px;
+      vertical-align: middle;
+    }
+    .pt-ico-lg {
+      width: 26px;
+      height: 26px;
+      vertical-align: middle;
+    }
+    .pt-ico-card {
+      width: 22px;
+      height: 22px;
+      vertical-align: middle;
+    }
 
 /* High-Contrast Light Mode Overrides with Temple Rainbow Backdrop & Transparent Side */
 html.theme-light-active,

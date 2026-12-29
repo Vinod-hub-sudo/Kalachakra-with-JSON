@@ -1598,42 +1598,117 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return false;
     }
 
-    async function fetchBatchTemperatures(coordsList) {
+    const PT_WEATHER_TTL_MS = 30 * 60 * 1000;
+    const PT_WEATHER_COOLDOWN_KEY = 'panchtattva_openmeteo_429_until';
+    const PT_WEATHER_COOLDOWN_MS = 5 * 60 * 1000;
+    const PT_WEATHER_PT_CACHE_KEY = 'panchtattva_weather_pts_v1';
+
+    function ptGetOpenMeteoCooldownSec() {
+      try {
+        const until = Number(localStorage.getItem(PT_WEATHER_COOLDOWN_KEY) || '0');
+        const rem = Math.ceil((until - Date.now()) / 1000);
+        return rem > 0 ? rem : 0;
+      } catch (e) { return 0; }
+    }
+    function ptSetOpenMeteoCooldown(ms = PT_WEATHER_COOLDOWN_MS) {
+      try { localStorage.setItem(PT_WEATHER_COOLDOWN_KEY, String(Date.now() + ms)); } catch (e) {}
+    }
+    function ptClearOpenMeteoCooldown() {
+      try { localStorage.removeItem(PT_WEATHER_COOLDOWN_KEY); } catch (e) {}
+    }
+    function ptLoadWeatherPtCache() {
+      try { return JSON.parse(localStorage.getItem(PT_WEATHER_PT_CACHE_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function ptGetCachedWeatherPt(lat, lon) {
+      const k = `${Number(lat).toFixed(2)},${Number(lon).toFixed(2)}`;
+      const entry = ptLoadWeatherPtCache()[k];
+      if (!entry || typeof entry.temp !== 'number') return null;
+      return entry;
+    }
+    function ptSaveCachedWeatherPt(lat, lon, temp, wCode = null) {
+      try {
+        const k = `${Number(lat).toFixed(2)},${Number(lon).toFixed(2)}`;
+        const map = ptLoadWeatherPtCache();
+        map[k] = { temp: Math.round(Number(temp) * 10) / 10, wCode: wCode ?? null, ts: Date.now() };
+        const keys = Object.keys(map);
+        if (keys.length > 120) {
+          keys.sort((a, b) => (map[a].ts || 0) - (map[b].ts || 0)).slice(0, keys.length - 120).forEach(old => delete map[old]);
+        }
+        localStorage.setItem(PT_WEATHER_PT_CACHE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+    window.ptGetOpenMeteoCooldownSec = ptGetOpenMeteoCooldownSec;
+    window.ptSetOpenMeteoCooldown = ptSetOpenMeteoCooldown;
+    window.ptClearOpenMeteoCooldown = ptClearOpenMeteoCooldown;
+    window.ptGetCachedWeatherPt = ptGetCachedWeatherPt;
+    window.ptSaveCachedWeatherPt = ptSaveCachedWeatherPt;
+
+    // Immediately hydrate city caches from persistent 30m cache on boot
+    (function hydrateWeatherFromCache() {
+      const map = ptLoadWeatherPtCache();
+      Object.entries(map).forEach(([k, v]) => {
+        if (v && typeof v.temp === 'number') {
+          cityTempCache[k] = `${v.temp.toFixed(1)}°C`;
+          if (v.wCode !== null && v.wCode !== undefined) cityWeatherCodeCache[k] = v.wCode;
+        }
+      });
+    })();
+
+    async function fetchBatchTemperatures(coordsList, force = false) {
       if (!coordsList.length) return false;
       let anyLive = false;
+      const now = Date.now();
+      const stale = [];
+      coordsList.forEach((pt) => {
+        const cached = ptGetCachedWeatherPt(pt.lat, pt.lon);
+        if (cached) {
+          storeUnifiedTemp(pt.lat, pt.lon, cached.temp, cached.wCode);
+          if (!force && (now - (cached.ts || 0)) < PT_WEATHER_TTL_MS) {
+            anyLive = true;
+            return;
+          }
+        }
+        stale.push(pt);
+      });
+      if (!stale.length) return anyLive;
+      if (!force && ptGetOpenMeteoCooldownSec() > 0) return anyLive;
+
       const chunkSize = 10;
       const chunks = [];
-      for (let i = 0; i < coordsList.length; i += chunkSize) {
-        chunks.push(coordsList.slice(i, i + chunkSize));
+      for (let i = 0; i < stale.length; i += chunkSize) {
+        chunks.push(stale.slice(i, i + chunkSize));
       }
-      await Promise.all(chunks.map(async (chunk) => {
+      for (const chunk of chunks) {
+        if (ptGetOpenMeteoCooldownSec() > 0) break;
         const lats = chunk.map(p => Number(p.lat).toFixed(4)).join(',');
         const lons = chunk.map(p => Number(p.lon).toFixed(4)).join(',');
         try {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&hourly=temperature_2m&forecast_days=1&timezone=auto&_=${Date.now()}`;
-          const res = await fetch(url, { cache: 'no-store' });
-          if (!res.ok) return;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&forecast_days=1&timezone=auto`;
+          const res = await fetch(url);
+          if (res.status === 429) {
+            ptSetOpenMeteoCooldown();
+            break;
+          }
+          if (!res.ok) continue;
+          ptClearOpenMeteoCooldown();
           const data = await res.json();
           const arr = Array.isArray(data) ? data : [data];
           chunk.forEach((pt, idx) => {
             const item = arr[idx];
-            let temp = item?.current?.temperature_2m;
+            const temp = item?.current?.temperature_2m;
             const wCode = item?.current?.weather_code ?? null;
-            if ((typeof temp !== 'number' || Number.isNaN(temp)) && Array.isArray(item?.hourly?.temperature_2m)) {
-              const hrIdx = Math.min(23, Math.max(0, new Date().getHours()));
-              temp = item.hourly.temperature_2m[hrIdx];
-            }
             if (typeof temp === 'number' && !Number.isNaN(temp)) {
               storeUnifiedTemp(pt.lat, pt.lon, temp, wCode);
+              ptSaveCachedWeatherPt(pt.lat, pt.lon, temp, wCode);
               anyLive = true;
             }
           });
         } catch (e) {}
-      }));
+      }
       return anyLive;
     }
 
-    async function fetchCityTemperatures() {
+    async function fetchCityTemperatures(force = false) {
       const uniquePts = [];
       const seen = new Set();
       (cities || []).forEach(c => {
@@ -1646,21 +1721,22 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
 
       if (!uniquePts.length) return;
-      let gotLive = await fetchBatchTemperatures(uniquePts);
-      if (!gotLive && uniquePts.length) {
-        // Secondary live fallback via wttr.in for primary active city
+      let gotLive = await fetchBatchTemperatures(uniquePts, force);
+      if (!gotLive && uniquePts.length && !ptGetCachedWeatherPt(uniquePts[0].lat, uniquePts[0].lon)) {
+        // Secondary live fallback via wttr.in only when no cached value exists
         gotLive = await fetchSingleWttrFallback(uniquePts[0]);
       }
       lastWeatherSyncStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
       const syncBadge = document.getElementById('weatherSyncBadge');
       if (syncBadge) {
-        syncBadge.textContent = gotLive
-          ? `Live Sync • ${lastWeatherSyncStr}`
-          : `Offline/Blocked • Diurnal Est.`;
+        syncBadge.textContent = ptGetOpenMeteoCooldownSec() > 0
+          ? `Rate-Limited • Cached`
+          : (gotLive ? `Live Sync • ${lastWeatherSyncStr}` : `Offline/Blocked • Diurnal Est.`);
       }
       if (typeof refreshAllLiveTempBadges === 'function') refreshAllLiveTempBadges();
       tickClocks();
-      if (typeof renderTemples === 'function') renderTemples();
+      const tTab = document.getElementById('tab-temples');
+      if (tTab && !tTab.classList.contains('hidden') && typeof renderTemples === 'function') renderTemples();
     }
 
     function getCityTempLabel(c) {
@@ -7096,17 +7172,38 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return getDiurnalFallbackTemp(lat, 78.5, 'Asia/Kolkata');
     }
 
-    async function fetchBatchOpenMeteo(points) {
+    async function fetchBatchOpenMeteo(points, force = false) {
       if (!points || !points.length) return;
-      const chunkSize = 30;
-      for (let i = 0; i < points.length; i += chunkSize) {
-        const chunk = points.slice(i, i + chunkSize);
+      const now = Date.now();
+      const stale = [];
+      for (const pt of points) {
+        const cached = typeof ptGetCachedWeatherPt === 'function' ? ptGetCachedWeatherPt(pt.lat, pt.lon) : null;
+        if (cached) {
+          const wInfo = getWeatherBadgeInfo(cached.wCode);
+          liveTempCache[pt.key] = { temp: cached.temp, icon: wInfo.icon, cond: wInfo.text, live: true };
+          if (!force && (now - (cached.ts || 0)) < PT_WEATHER_TTL_MS) continue;
+        }
+        stale.push(pt);
+      }
+      if (!stale.length || (!force && typeof ptGetOpenMeteoCooldownSec === 'function' && ptGetOpenMeteoCooldownSec() > 0)) {
+        refreshAllLiveTempBadges();
+        return;
+      }
+      const chunkSize = 15;
+      for (let i = 0; i < stale.length; i += chunkSize) {
+        if (typeof ptGetOpenMeteoCooldownSec === 'function' && ptGetOpenMeteoCooldownSec() > 0) break;
+        const chunk = stale.slice(i, i + chunkSize);
         try {
           const lats = chunk.map(p => Number(p.lat).toFixed(4)).join(',');
           const lons = chunk.map(p => Number(p.lon).toFixed(4)).join(',');
           const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&timezone=auto`;
           const res = await fetch(url);
+          if (res.status === 429) {
+            if (typeof ptSetOpenMeteoCooldown === 'function') ptSetOpenMeteoCooldown();
+            break;
+          }
           if (!res.ok) continue;
+          if (typeof ptClearOpenMeteoCooldown === 'function') ptClearOpenMeteoCooldown();
           const data = await res.json();
           const arr = Array.isArray(data) ? data : [data];
           chunk.forEach((pt, idx) => {
@@ -7120,6 +7217,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                 cond: wInfo.text,
                 live: true
               };
+              if (typeof ptSaveCachedWeatherPt === 'function') ptSaveCachedWeatherPt(pt.lat, pt.lon, tVal, cur.weather_code);
             }
           });
         } catch (e) {}
@@ -7173,6 +7271,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     function fetchTempsForVisibleTemples(templesList) {
+      const tTab = document.getElementById('tab-temples');
+      if (!tTab || tTab.classList.contains('hidden')) return;
       const pts = templesList.map(t => ({
         lat: t.lat,
         lon: t.lon,
@@ -8296,8 +8396,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (currentLang === "te") enforcePureTeluguDom();
       renderSelectedDateInspector();
       renderFestivals();
-      fetchOriginLiveTemp();
-      renderTemples();
+      const _tTab = document.getElementById('tab-temples');
+      if (_tTab && !_tTab.classList.contains('hidden')) renderTemples();
       }
 
     ['input', 'change'].forEach(evtName => datePicker.addEventListener(evtName, () => {
@@ -8385,7 +8485,7 @@ setAppLanguage(currentLang);
     fetchCityTemperatures();
     tickClocks();
     setInterval(tickClocks, 1000);
-    setInterval(fetchCityTemperatures, 600000);
+    setInterval(fetchCityTemperatures, 30 * 60 * 1000);
     setInterval(() => {
       if (datePicker.value === todayStr) {
         const pTab = document.getElementById('tab-panchangam');
@@ -12760,7 +12860,7 @@ const p = typeof getPanchangam === "function"
   const PT_ENV_ELEV_KEY = 'panchtattva_openmeteo_elev_cache_v1';
   const PT_ENV_COOLDOWN_KEY = 'panchtattva_openmeteo_429_until';
   const PT_ENV_TTL_MS = 30 * 60 * 1000; // 30m cache to respect free-tier limits
-  const PT_ENV_COOLDOWN_MS = 3 * 60 * 1000; // 3m pause on HTTP 429
+  const PT_ENV_COOLDOWN_MS = 5 * 60 * 1000; // 5m pause on HTTP 429
   const PT_ENV_TIMEOUT_MS = 10000;
 
   // Pre-seeded elevations (meters) so key Clock cities never show blank during HTTP 429
@@ -13216,20 +13316,20 @@ const p = typeof getPanchangam === "function"
     const wttrUrl = `https://wttr.in/${lat},${lon}?format=j1`;
 
     const cooldownSec = getCooldownRemainingSec();
-    const skipOpenMeteoForecast = !force && cooldownSec > 0;
+    const skipOpenMeteo = !force && cooldownSec > 0;
 
     try {
       const [fRes, aRes] = await Promise.all([
-        skipOpenMeteoForecast ? Promise.resolve({ data: null, status: 429, err: `HTTP 429` }) : fetchJsonDiag(forecastUrl),
-        fetchJsonDiag(aqiUrl)
+        skipOpenMeteo ? Promise.resolve({ data: null, status: 429, err: `HTTP 429` }) : fetchJsonDiag(forecastUrl),
+        skipOpenMeteo ? Promise.resolve({ data: null, status: 429, err: `HTTP 429` }) : fetchJsonDiag(aqiUrl)
       ]);
       if (reqId !== __ptEnvReqId) return;
 
       let forecast = fRes.data;
       let fErr = fRes.err;
 
-      if (fRes.status === 429) {
-        if (!skipOpenMeteoForecast) setCooldown();
+      if (fRes.status === 429 || aRes.status === 429) {
+        if (!skipOpenMeteo) setCooldown();
       } else if (fRes.data) {
         clearCooldown();
       }
@@ -13258,8 +13358,8 @@ const p = typeof getPanchangam === "function"
       };
 
       const errs = [];
-      if (fErr && !merged.forecast) errs.push(fRes.status === 429 ? 'Forecast: HTTP 429 (paused 3m)' : `Forecast: ${fErr}`);
-      if (aRes.err && !merged.aqi) errs.push(`AQI: ${aRes.err}`);
+      if (fErr && !merged.forecast) errs.push(fRes.status === 429 ? 'Forecast: HTTP 429 (paused 5m)' : `Forecast: ${fErr}`);
+      if (aRes.err && !merged.aqi) errs.push(aRes.status === 429 ? 'AQI: HTTP 429 (paused 5m)' : `AQI: ${aRes.err}`);
 
       if (merged.forecast || merged.aqi || elevation !== null) {
         if (merged.forecast && merged.forecast.current && merged.forecast.daily) {
@@ -13713,21 +13813,30 @@ window.syncAdminV2Hub = async (btnEl) => {
     const lon = Number((city && city.lon) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lon) || 78.5426);
     const name = (city && city.name) || 'Secunderabad';
     const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+    const HOME_TTL_MS = 30 * 60 * 1000;
+    const HOME_ERR_BACKOFF_MS = 5 * 60 * 1000;
+
+    let lsCached = null;
+    try { lsCached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null'); } catch (e) {}
+    const hasFreshLs = !!(lsCached && lsCached.key === key && typeof lsCached.temp === 'number' && (Date.now() - (lsCached.ts || 0)) < HOME_TTL_MS);
 
     // Immediately hydrate from localStorage cache if we haven't painted yet
-    if (tempEl.textContent === '--°C') {
-      try {
-        const cached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null');
-        if (cached && cached.key === key && typeof cached.temp === 'number') {
-          renderHomeWeatherObj(cached, `${cached.name} (cached)`);
-        }
-      } catch (e) {}
+    if (tempEl.textContent === '--°C' && lsCached && lsCached.key === key && typeof lsCached.temp === 'number') {
+      renderHomeWeatherObj(lsCached, hasFreshLs ? lsCached.name : `${lsCached.name} (cached)`);
     }
 
     if (!force) {
       if (__homeWeatherCache.inflight && __homeWeatherCache.key === key) return;
-      if (__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 60 * 1000) return;
-      if (!__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < 15 * 1000) return;
+      if (__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < HOME_TTL_MS) return;
+      if (!__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < HOME_ERR_BACKOFF_MS) return;
+      if (hasFreshLs) {
+        __homeWeatherCache = { key, ts: lsCached.ts || Date.now(), ok: true, inflight: false };
+        return;
+      }
+      if (typeof window.ptGetOpenMeteoCooldownSec === 'function' && window.ptGetOpenMeteoCooldownSec() > 0) {
+        __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
+        return;
+      }
     }
 
     __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: true };
@@ -13744,7 +13853,12 @@ window.syncAdminV2Hub = async (btnEl) => {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
 
     fetch(url, controller ? { signal: controller.signal } : {})
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(r => {
+        if (r.status === 429 && typeof window.ptSetOpenMeteoCooldown === 'function') window.ptSetOpenMeteoCooldown();
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (typeof window.ptClearOpenMeteoCooldown === 'function') window.ptClearOpenMeteoCooldown();
+        return r.json();
+      })
       .then(d => {
         if (timer) clearTimeout(timer);
         if (!d || !d.current) throw new Error('No current');
@@ -13761,6 +13875,7 @@ window.syncAdminV2Hub = async (btnEl) => {
           ts: Date.now()
         };
         try { localStorage.setItem(HOME_WEATHER_LS_KEY, JSON.stringify(payload)); } catch (e) {}
+        if (typeof window.ptSaveCachedWeatherPt === 'function') window.ptSaveCachedWeatherPt(lat, lon, payload.temp, c.weather_code);
         renderHomeWeatherObj(payload);
         __homeWeatherCache = { key, ts: Date.now(), ok: true, inflight: false };
       })
