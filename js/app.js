@@ -1457,19 +1457,28 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return 0;
     }
 
+    function getCityWeekday(dateObj, tz) {
+      try {
+        const wk = new Intl.DateTimeFormat('en-US', { timeZone: tz || 'Asia/Kolkata', weekday: 'short' }).format(dateObj);
+        const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        if (wk in map) return map[wk];
+      } catch (e) {}
+      return dateObj.getDay();
+    }
+
     function calcSunTimes(date, lat, lon, tz) {
-      // Traditional Surya Siddhanta / Vakya Ganita (Tangirala Lineage — Venkatrama & Co)
-      // Uses geometric center of solar disc (90.0° zenith distance), Siddhanta Chara (ascensional difference)
-      // and Bhujantara (equation of center) anchored to Ujjain/IST meridian (82.5°E).
+      // Traditional Surya Siddhanta / Vakya Ganita (Tangirala Lineage • Sri Venkatrama & Co)
+      // Uses tropical (Sayana) solar declination for accurate horizon times, and Siddhanta Chara + Bhujantara.
       const start = new Date(date.getFullYear(), 0, 0);
       const dayOfYear = Math.floor((date - start) / 86400000);
       const rad = Math.PI / 180, deg = 180 / Math.PI;
       const jd = getJulianDay(new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 6, 0, 0)));
       const sunSid = getSuryaSiddhantaSunLon(jd);
-      // Surya Siddhanta maximum declination (Parama Kranti) = 24°00'
-      const sinDecl = Math.sin(24.0 * rad) * Math.sin(sunSid * rad);
-      const decl = Math.asin(Math.max(-0.4068, Math.min(0.4068, sinDecl)));
-      // Traditional Siddhantic Suryodaya/Suryastamaya horizon (matches Venkatrama & Co calendar: Dec 1-10 SR 06:17, SS 05:20)
+      const sunTrop = sunSid + getSuryaSiddhantaAyanamsha(jd);
+      // Solar declination requires Sayana (tropical) longitude — using sidereal shifts seasons by ~24 days
+      const sinDecl = Math.sin(23.44 * rad) * Math.sin(sunTrop * rad);
+      const decl = Math.asin(Math.max(-0.3978, Math.min(0.3978, sinDecl)));
+      // Traditional Siddhantic Suryodaya/Suryastamaya horizon
       const cosH = (Math.cos(90.58 * rad) - Math.sin(lat * rad) * Math.sin(decl)) / (Math.cos(lat * rad) * Math.cos(decl));
       const ha = Math.acos(Math.max(-1, Math.min(1, cosH))) * deg;
 
@@ -2765,7 +2774,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const span = (sun.ss.total - sun.sr.total + 1440) % 1440;
       const part = span / 8;
       const noon = sun.sr.total + span / 2;
-      const dow = dateObj.getDay();
+      const dow = getCityWeekday(dateObj, activeCity.tz);
 
       // Identify forbidden Ashta-part slots (1-indexed 1..8) for Rahu Kalam & Yamagandam
       const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
@@ -2796,7 +2805,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const activeCity = cities[selectedCityIndex] || cities[0];
       const win = getRecommendedTimeWindows(dateObj, activeCity);
 
-      const dow = dateObj.getDay();
+      const dow = getCityWeekday(dateObj, activeCity.tz);
       const tIdx = panchang.tithiIdx;
       const tNum = (tIdx % 15) + 1;
       const isShukla = tIdx < 15;
@@ -2818,180 +2827,145 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const tithiClean = !isRikta && !isAmavasya && !isAshtami && tNum !== 1;
 
       const isTe = currentLang === 'te';
-      const isHi = false;
 
       const mHdr = gridEl.closest('.glass')?.querySelector('h3');
       if (mHdr) {
         mHdr.textContent = isTe
           ? 'ముహూర్త & శుభకార్య అనుకూలత & సమయాలు'
-          : isHi
-            ? 'मुहूर्त एवं शुभ कार्य अनुकूलता व समय'
-            : 'Ritual & Event Suitability & Time Windows';
+          : 'Ritual & Event Suitability & Time Windows';
       }
 
       // 1. Vivaham
       let marriageStatus = 'AVOID', marriageReason = '', marriageTime = '';
       if (isDhanurOrShunyaMasa) {
         marriageStatus = 'AVOID';
-        marriageTime = isTe ? 'వివాహ ముహూర్తాలు నిషిద్ధం' : isHi ? 'विवाह समय वर्जित' : 'No wedding muhurtham';
+        marriageTime = isTe ? 'వివాహ ముహూర్తాలు నిషిద్ధం' : 'No wedding muhurtham';
         marriageReason = isTe
           ? (sunRashi === 8 ? 'ధనుర్మాసంలో వివాహ ముహూర్తాలు నిషిద్ధం; విష్ణు ఆరాధనకు ప్రశస్తం.' : 'మీన / శూన్య మాసంలో వివాహ, ఉపనయన కార్యక్రమాలు నిషిద్ధం.')
-          : isHi
-            ? (sunRashi === 8 ? 'धनुर्मास में विवाह कार्य वर्जित हैं; विष्णु आराधना श्रेष्ठ है।' : 'मीन / शून्य मास में विवाह व उपनयन वर्जित हैं।')
-            : (sunRashi === 8 ? 'Dhanurmasam — Telugu tradition avoids weddings this month.' : 'Meena / Shunya Masam — Avoided for Vivaha per Telugu Panchangam.');
+          : (sunRashi === 8 ? 'Dhanurmasam — Telugu tradition avoids weddings this month.' : 'Meena / Shunya Masam — Avoided for Vivaha per Telugu Panchangam.');
       } else if (!tithiClean || avoidMajorCeremonyNak) {
         marriageStatus = 'AVOID';
-        marriageTime = isTe ? 'ప్రధాన వివాహానికి అనుకూలం కాదు' : isHi ? 'विवाह हेतु अनुकूल नहीं' : 'Not recommended for weddings';
+        marriageTime = isTe ? 'ప్రధాన వివాహానికి అనుకూలం కాదు' : 'Not recommended for weddings';
         marriageReason = isTe
           ? `తిథి (${panchang.tithi}) లేదా నక్షత్రం (${panchang.nakshatra}) వివాహానికి అనుకూలం కాదు.`
-          : isHi
-            ? `तिथि (${panchang.tithi}) या नक्षत्र (${panchang.nakshatra}) विवाह हेतु अनुकूल नहीं है।`
-            : `Tithi (${panchang.tithi}) or Nakshatra (${panchang.nakshatra}) is non-Vivaha.`;
+          : `Tithi (${panchang.tithi}) or Nakshatra (${panchang.nakshatra}) is non-Vivaha.`;
       } else if ((dhruvaNak || mriduNak || [12, 14].includes(nIdx)) && goodWeekday) {
         marriageStatus = 'AUSPICIOUS';
         marriageTime = `${win.primaryWindow} (${isTe ? 'అభిజిత్' : 'Abhijit'}: ${win.abhijitStr})`;
         marriageReason = isTe
           ? `శుభ తిథి (${panchang.tithi}) + ${panchang.nakshatra} అనుకూలం; పురోహితుల నిర్దేశిత లగ్నంలో, రాహుకాలం (${win.rahuStr}) వర్జించి నిర్వహించండి.`
-          : isHi
-            ? `शुभ तिथि (${panchang.tithi}) + ${panchang.nakshatra} अनुकूल; राहुकाल (${win.rahuStr}) त्यागकर पुरोहित द्वारा तय लग्न में करें।`
-            : `Shubha Tithi (${panchang.tithi}) + ${panchang.nakshatra}; confirm exact Lagna with Purohit outside Rahu Kalam (${win.rahuStr}).`;
+          : `Shubha Tithi (${panchang.tithi}) + ${panchang.nakshatra}; confirm exact Lagna with Purohit outside Rahu Kalam (${win.rahuStr}).`;
       } else {
         marriageStatus = 'MODERATE';
         marriageTime = `${win.primaryWindow} / ${win.abhijitStr}`;
         marriageReason = isTe
           ? `రాహుకాలం (${win.rahuStr}), దుర్ముహూర్తం వర్జించి ఈ శుభ సమయంలో పురోహితుల సలహాతో లగ్నం నిర్ణయించవచ్చు.`
-          : isHi
-            ? `राहुकाल (${win.rahuStr}) व दुर्मुहूर्त छोड़कर इस समय में पुरोहित परामर्श से लग्न देखें।`
-            : `In this window (outside Rahu Kalam ${win.rahuStr}), confirm exact Lagna with a Siddhanti.`;
+          : `In this window (outside Rahu Kalam ${win.rahuStr}), confirm exact Lagna with a Siddhanti.`;
       }
 
       // 2. Nischitartham
       let engStatus = 'MODERATE', engReason = '', engTime = '';
       if (isAmavasya || isRikta || avoidMajorCeremonyNak) {
         engStatus = 'AVOID';
-        engTime = isTe ? 'నిశ్చితార్థానికి వర్జ్యం' : isHi ? 'सगाई हेतु वर्ज्य' : 'Avoid engagement';
+        engTime = isTe ? 'నిశ్చితార్థానికి వర్జ్యం' : 'Avoid engagement';
         engReason = isTe
           ? 'రిక్తా తిథులు, అమావాస్య లేదా భరణి/ఆశ్లేష/జ్యేష్ఠ/మూల నక్షత్రాలలో నిశ్చితార్థం నిషిద్ధం.'
-          : isHi
-            ? 'रिक्ता तिथि, अमावस्या या भरणी/आश्लेषा/ज्येष्ठा/मूल में सगाई वर्जित है।'
-            : 'Avoid engagement on Rikta Tithi, Amavasya, or Bharani/Ashlesha/Jyeshtha/Moola.';
+          : 'Avoid engagement on Rikta Tithi, Amavasya, or Bharani/Ashlesha/Jyeshtha/Moola.';
       } else if (isShukla && tithiClean && (dhruvaNak || mriduNak || kshipraNak)) {
         engStatus = 'AUSPICIOUS';
         engTime = `${win.primaryWindow} / ${win.abhijitStr}`;
         engReason = isTe
           ? `శుక్ల పక్ష ${panchang.tithi} + ${panchang.nakshatra} తాంబూల/నిశ్చితార్థాలకు అనుకూలం; రాహుకాలం (${win.rahuStr}) మినహాయించండి.`
-          : isHi
-            ? `शुक्ल पक्ष ${panchang.tithi} + ${panchang.nakshatra} सगाई हेतु शुभ; राहुकाल (${win.rahuStr}) छोड़कर करें।`
-            : `Shukla Paksha ${panchang.tithi} + ${panchang.nakshatra} favors engagement; avoid Rahu Kalam (${win.rahuStr}).`;
+          : `Shukla Paksha ${panchang.tithi} + ${panchang.nakshatra} favors engagement; avoid Rahu Kalam (${win.rahuStr}).`;
       } else {
         engStatus = 'MODERATE';
         engTime = `${win.abhijitStr} / ${win.secondaryWindow}`;
         engReason = isTe
           ? `రాహుకాలం (${win.rahuStr}) మరియు యమగండం మినహాయించి ఈ సమయంలో నిర్వహించవచ్చు.`
-          : isHi
-            ? `राहुकाल (${win.rahuStr}) व यमगंड को छोड़कर इस समय में किया जा सकता है।`
-            : `Favorable during Abhijit/day window excluding Rahu Kalam (${win.rahuStr}) & Yamagandam.`;
+          : `Favorable during Abhijit/day window excluding Rahu Kalam (${win.rahuStr}) & Yamagandam.`;
       }
 
       // 3. Gruhapravesham
       let gruhaStatus = 'AVOID', gruhaReason = '', gruhaTime = '';
       if (isDhanurOrShunyaMasa || isAmavasya || isRikta || avoidMajorCeremonyNak) {
         gruhaStatus = 'AVOID';
-        gruhaTime = isTe ? 'గృహప్రవేశానికి నిషిద్ధం' : isHi ? 'गृहप्रवेश वर्जित' : 'Avoid housewarming';
+        gruhaTime = isTe ? 'గృహప్రవేశానికి నిషిద్ధం' : 'Avoid housewarming';
         gruhaReason = isTe
           ? (isDhanurOrShunyaMasa ? 'ధనుర్మాస / శూన్య మాసాలలో గృహప్రవేశం, వాస్తు హోమం నిషిద్ధం.' : `${panchang.tithi} / ${panchang.nakshatra} గృహప్రవేశానికి అనుకూలం కాదు.`)
-          : isHi
-            ? (isDhanurOrShunyaMasa ? 'धनुर्मास / शून्य मास में गृहप्रवेश व वास्तु पूजन वर्जित है।' : `${panchang.tithi} / ${panchang.nakshatra} गृहप्रवेश हेतु अनुकूल नहीं।`)
-            : (isDhanurOrShunyaMasa ? 'Dhanurmasam / Shunya Masam — Gruhapravesham is avoided.' : `Avoid housewarming on ${panchang.tithi} / ${panchang.nakshatra}.`);
+          : (isDhanurOrShunyaMasa ? 'Dhanurmasam / Shunya Masam — Gruhapravesham is avoided.' : `Avoid housewarming on ${panchang.tithi} / ${panchang.nakshatra}.`);
       } else if (isShukla && (dhruvaNak || mriduNak || nIdx === 7 || nIdx === 12) && goodWeekday) {
         gruhaStatus = 'AUSPICIOUS';
         gruhaTime = `${win.primaryWindow} (${isTe ? 'ఉదయ శుభ వేళ' : 'Morning Window'})`;
         gruhaReason = isTe
           ? `${panchang.nakshatra} + ${panchang.tithi} వాస్తు పూజ, పాలు పొంగించడం, గృహప్రవేశానికి శుభప్రదం; రాహుకాలం (${win.rahuStr}) వద్దు.`
-          : isHi
-            ? `${panchang.nakshatra} + ${panchang.tithi} वास्तु पूजन व गृहप्रवेश हेतु शुभ; राहुकाल (${win.rahuStr}) से बचें।`
-            : `${panchang.nakshatra} + ${panchang.tithi} favors Vastu Puja & Gruhapravesham; avoid Rahu Kalam (${win.rahuStr}).`;
+          : `${panchang.nakshatra} + ${panchang.tithi} favors Vastu Puja & Gruhapravesham; avoid Rahu Kalam (${win.rahuStr}).`;
       } else {
         gruhaStatus = 'MODERATE';
         gruhaTime = `${win.primaryWindow}`;
         gruhaReason = isTe
           ? `శుభ లగ్నంలో తాత్కాలిక/అద్దె గృహ ప్రవేశానికి ఈ సమయంలో పరిశీలించవచ్చు; నూతన గృహానికి రోహిణి/పుష్యమి/ఉత్తర/రేవతి శ్రేష్టం.`
-          : isHi
-            ? `शुभ लग्न में अस्थायी प्रवेश इस समय विचारणीय; नए घर के लिए रोहिणी/पुष्य/उत्तरा/रेवती श्रेष्ठ।`
-            : `Consider in this window for temporary/rented entry; for new homes prefer Rohini/Pushya/Uttara/Revati.`;
+          : `Consider in this window for temporary/rented entry; for new homes prefer Rohini/Pushya/Uttara/Revati.`;
       }
 
       // 4. New Beginnings
       let newStartStatus = 'MODERATE', newStartReason = '', newStartTime = '';
       if (isAmavasya || isRikta) {
         newStartStatus = 'AVOID';
-        newStartTime = isTe ? 'కొత్త కార్యక్రమాలకు వర్జ్యం' : isHi ? 'नए कार्य वर्ज्य' : 'Avoid new launches';
+        newStartTime = isTe ? 'కొత్త కార్యక్రమాలకు వర్జ్యం' : 'Avoid new launches';
         newStartReason = isTe
           ? `రిక్తా తిథి (${panchang.tithi}) లేదా అమావాస్య కొత్త వ్యాపార/కార్యారంభాలకు తగినది కాదు.`
-          : isHi
-            ? `रिक्ता तिथि (${panchang.tithi}) या अमावस्या नए कार्य आरंभ हेतु अनुपयुक्त।`
-            : `Rikta Tithi (${panchang.tithi}) or Amavasya is unsuitable for new ventures.`;
+          : `Rikta Tithi (${panchang.tithi}) or Amavasya is unsuitable for new ventures.`;
       } else if (isShukla && (kshipraNak || dhruvaNak || mriduNak)) {
         newStartStatus = 'AUSPICIOUS';
         newStartTime = `${win.primaryWindow} / ${win.abhijitStr}`;
         newStartReason = isTe
           ? `శుక్ల పక్ష ${panchang.tithi} + ${panchang.nakshatra} నూతన కార్యాలు, వ్యాపారం, అక్షరాభ్యాసానికి శుభం.`
-          : isHi
-            ? `शुक्ल पक्ष ${panchang.tithi} + ${panchang.nakshatra} नए कार्य व व्यापार के लिए शुभ।`
-            : `Shukla Paksha ${panchang.tithi} + ${panchang.nakshatra} favors new business & learning.`;
+          : `Shukla Paksha ${panchang.tithi} + ${panchang.nakshatra} favors new business & learning.`;
       } else {
         newStartStatus = 'MODERATE';
         newStartTime = `${win.abhijitStr} (${isTe ? 'గుళిక' : 'Gulika'}: ${win.gulikaStr})`;
         newStartReason = isTe
           ? `ఈ సమయంలో లేదా గుళిక కాలంలో ప్రారంభించవచ్చు; రాహుకాలం (${win.rahuStr}) తప్పక వర్జించాలి.`
-          : isHi
-            ? `इस समय या गुलिक काल में आरंभ करें; राहुकाल (${win.rahuStr}) वर्जित रखें।`
-            : `Suitable during this window or Gulika Kalam; strictly avoid Rahu Kalam (${win.rahuStr}).`;
+          : `Suitable during this window or Gulika Kalam; strictly avoid Rahu Kalam (${win.rahuStr}).`;
       }
 
       // 5. Prayanam
       let travelStatus = 'MODERATE', travelReason = '', travelTime = '';
       if (isAmavasya || tNum === 14 || [1, 2, 8].includes(nIdx)) {
         travelStatus = 'AVOID';
-        travelTime = isTe ? 'దూర ప్రయాణం వాయిదా మేలు' : isHi ? 'लंबी यात्रा टालें' : 'Postpone long travel';
+        travelTime = isTe ? 'దూర ప్రయాణం వాయిదా మేలు' : 'Postpone long travel';
         travelReason = isTe
           ? 'చతుర్దశి/అమావాస్య లేదా భరణి/కృత్తిక/ఆశ్లేష నక్షత్రాలలో దూర ప్రయాణాలు వాయిదా వేయడం మంచిది.'
-          : isHi
-            ? 'चतुर्दशी/अमावस्या या भरणी/कृत्तिका/आश्लेषा में लंबी यात्रा टालना उचित है।'
-            : 'Chaturdashi/Amavasya or Bharani/Krittika/Ashlesha suggests postponing long journeys.';
+          : 'Chaturdashi/Amavasya or Bharani/Krittika/Ashlesha suggests postponing long journeys.';
       } else if (kshipraNak || charaNak || mriduNak) {
         travelStatus = 'AUSPICIOUS';
         travelTime = `${win.primaryWindow} / ${win.secondaryWindow}`;
         travelReason = isTe
           ? `${panchang.nakshatra} ప్రయాణాలు, తీర్థయాత్రలు మరియు వాహన కొనుగోలుకు శుభప్రదం (రాహుకాలం ${win.rahuStr} తప్పించి).`
-          : isHi
-            ? `${panchang.nakshatra} यात्रा, तीर्थयात्रा व वाहन कार्य हेतु शुभ (राहुकाल ${win.rahuStr} छोड़कर)।`
-            : `${panchang.nakshatra} favors travel, Yatra & vehicles (avoid Rahu Kalam ${win.rahuStr}).`;
+          : `${panchang.nakshatra} favors travel, Yatra & vehicles (avoid Rahu Kalam ${win.rahuStr}).`;
       } else {
         travelStatus = 'MODERATE';
         travelTime = `${win.secondaryWindow} / ${win.abhijitStr}`;
         travelReason = isTe
           ? `సాధారణ ప్రయాణాలకు ఈ సమయం అనుకూలం; బయలుదేరే ముందు దిశ శూల & రాహుకాలం (${win.rahuStr}) చూడండి.`
-          : isHi
-            ? `सामान्य यात्रा के लिए यह समय अनुकूल; प्रस्थान से पूर्व दिशा शूल व राहुकाल (${win.rahuStr}) देखें।`
-            : `Good in this window for routine travel; check Disha Shoola & avoid Rahu Kalam (${win.rahuStr}).`;
+          : `Good in this window for routine travel; check Disha Shoola & avoid Rahu Kalam (${win.rahuStr}).`;
       }
 
       const items = [
-        { icon: '💍', title: isTe ? 'వివాహం' : isHi ? 'विवाह' : 'Vivaham (Marriage)', status: marriageStatus, time: marriageTime, reason: marriageReason },
-        { icon: '🤝', title: isTe ? 'నిశ్చితార్థం' : isHi ? 'सगाई / निश्चय' : 'Nischitartham (Engagement)', status: engStatus, time: engTime, reason: engReason },
-        { icon: '🏠', title: isTe ? 'గృహప్రవేశం' : isHi ? 'गृहप्रवेश' : 'Gruhapravesham (Housewarming)', status: gruhaStatus, time: gruhaTime, reason: gruhaReason },
-        { icon: '🚀', title: isTe ? 'నూతన కార్యాలు & వ్యాపారం' : isHi ? 'नए कार्य एवं व्यापार' : 'New Beginnings & Business', status: newStartStatus, time: newStartTime, reason: newStartReason },
-        { icon: '🚆', title: isTe ? 'ప్రయాణం & యాత్ర' : isHi ? 'यात्रा एवं तीर्थाटन' : 'Prayanam (Travel & Yatra)', status: travelStatus, time: travelTime, reason: travelReason }
+        { icon: '💍', title: isTe ? 'వివాహం' : 'Vivaham (Marriage)', status: marriageStatus, time: marriageTime, reason: marriageReason },
+        { icon: '🤝', title: isTe ? 'నిశ్చితార్థం' : 'Nischitartham (Engagement)', status: engStatus, time: engTime, reason: engReason },
+        { icon: '🏠', title: isTe ? 'గృహప్రవేశం' : 'Gruhapravesham (Housewarming)', status: gruhaStatus, time: gruhaTime, reason: gruhaReason },
+        { icon: '🚀', title: isTe ? 'నూతన కార్యాలు & వ్యాపారం' : 'New Beginnings & Business', status: newStartStatus, time: newStartTime, reason: newStartReason },
+        { icon: '🚆', title: isTe ? 'ప్రయాణం & యాత్ర' : 'Prayanam (Travel & Yatra)', status: travelStatus, time: travelTime, reason: travelReason }
       ];
 
       const goodCount = items.filter(i => i.status === 'AUSPICIOUS').length;
       if (badgeEl) {
         badgeEl.textContent = goodCount >= 3
-          ? (isTe ? '✅ శుభ దినం' : isHi ? '✅ शुभ दिन' : '✅ Shubha Dinam')
+          ? (isTe ? '✅ శుభ దినం' : '✅ Shubha Dinam')
           : goodCount >= 1
-            ? (isTe ? '⚖️ మిశ్రమ / ఎంపిక' : isHi ? '⚖️ मिश्रित / चयनित' : '⚖️ Mixed / Selective')
-            : (isTe ? '⚠️ వర్జ్యం / జాగ్రత్త' : isHi ? '⚠️ वर्ज्य / सावधानी' : '⚠️ Varjya / Avoid Major');
+            ? (isTe ? '⚖️ మిశ్రమ / ఎంపిక' : '⚖️ Mixed / Selective')
+            : (isTe ? '⚠️ వర్జ్యం / జాగ్రత్త' : '⚠️ Varjya / Avoid Major');
         badgeEl.className = `text-[10px] font-mono px-2 py-0.5 rounded-full border ${
           goodCount >= 3
             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
@@ -3004,9 +2978,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (noteEl) {
         noteEl.textContent = isTe
           ? `తెలుగు ముహూర్త శాస్త్ర ప్రకారం (${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi}, ${panchang.nakshatra}) • రాహుకాలం: ${win.rahuStr} • అభిజిత్: ${win.abhijitStr}.`
-          : isHi
-            ? `मुहूर्त शास्त्र के अनुसार (${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi}, ${panchang.nakshatra}) • राहुकाल: ${win.rahuStr} • अभिजीत: ${win.abhijitStr}।`
-            : `Evaluated per Telugu Muhurtha Shastra (${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi}, ${panchang.nakshatra}) • Rahu Kalam: ${win.rahuStr} • Abhijit: ${win.abhijitStr}.`;
+          : `Evaluated per Telugu Muhurtha Shastra (${panchang.teluguMonth}, ${panchang.paksha}, ${panchang.tithi}, ${panchang.nakshatra}) • Rahu Kalam: ${win.rahuStr} • Abhijit: ${win.abhijitStr}.`;
       }
 
       gridEl.innerHTML = items.map(it => {
@@ -3016,10 +2988,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             ? 'bg-amber-500/20 text-amber-200 border-amber-400/35'
             : 'bg-rose-500/20 text-rose-300 border-rose-400/35';
         const statusLbl = it.status === 'AUSPICIOUS'
-          ? (isTe ? '✅ శుభం' : isHi ? '✅ शुभ' : '✅ Auspicious')
+          ? (isTe ? '✅ శుభం' : '✅ Auspicious')
           : it.status === 'MODERATE'
-            ? (isTe ? '⚖️ ఎంపిక' : isHi ? '⚖️ चयनित' : '⚖️ Selective')
-            : (isTe ? '🚫 వర్జ్యం' : isHi ? '🚫 वर्ज्य' : '🚫 Avoid');
+            ? (isTe ? '⚖️ ఎంపిక' : '⚖️ Selective')
+            : (isTe ? '🚫 వర్జ్యం' : '🚫 Avoid');
         return `
           <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
             <div class="flex items-center justify-between gap-2">
@@ -3290,14 +3262,50 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     const YOGAS_EN = ['Vishkambha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shoola','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyan','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
     const YOGAS_TE = ['విష్కంభ','ప్రీతి','ఆయుష్మాన్','సౌభాగ్య','శోభన','అతిగండ','సుకర్మ','ధృతి','శూల','గండ','వృద్ధి','ధ్రువ','వ్యాఘాత','హర్షణ','వజ్ర','సిద్ధి','వ్యతీపాత','వరీయాన్','పరిఘ','శివ','సిద్ధ','సాధ్య','శుభ','శుక్ల','బ్రహ్మ','ఇంద్ర','వైధృతి'];
 
-    const KARANAS_EN = ['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti (Bhadra)'];
-    const KARANAS_TE = ['బవ','బాలవ','కౌలవ','తైతిల','గరజ','వణిజ','విష్టి (భద్ర)'];
+    const KARANAS_EN = ['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti (Bhadra)','Kimstughna','Shakuni','Chatushpada','Naga'];
+    const KARANAS_TE = ['బవ','బాలవ','కౌలవ','తైతిల','గరజ','వణిజ','విష్టి (భద్ర)','కింస్తుఘ్న','శకుని','చతుష్పాద','నాగ'];
+    function getKaranaIdxFromHalf(halfIdx) {
+      const idx = ((halfIdx % 60) + 60) % 60;
+      if (idx === 0) return 7;  // Kimstughna (Shukla Padyami 1st half)
+      if (idx === 57) return 8; // Shakuni (Krishna Chaturdashi 2nd half)
+      if (idx === 58) return 9; // Chatushpada (Amavasya 1st half)
+      if (idx === 59) return 10; // Naga (Amavasya 2nd half)
+      return (idx - 1) % 7;
+    }
 
     const RASHIS_EN = ['Mesha (Aries)','Vrishabha (Taurus)','Mithuna (Gemini)','Karkataka (Cancer)','Simha (Leo)','Kanya (Virgo)','Tula (Libra)','Vrischika (Scorpio)','Dhanus (Sagittarius)','Makara (Capricorn)','Kumbha (Aquarius)','Meena (Pisces)'];
     const RASHIS_TE = ['మేష రాశి','వృషభ రాశి','మిథున రాశి','కర్కాటక రాశి','సింహ రాశి','కన్యా రాశి','తులా రాశి','వృశ్చిక రాశి','ధనుస్సు రాశి','మకర రాశి','కుంభ రాశి','మీన రాశి'];
     const RASHIS_HI = ['मेष राशि','वृषभ राशि','मिथुन राशि','कर्क राशि','सिंह राशि','कन्या राशि','तुला राशि','वृश्चिक राशि','धनु राशि','मकर राशि','कुंभ राशि','मीन राशि'];
 
     const RASHI_LORDS = ['Kuja (Mars)','Shukra (Venus)','Budha (Mercury)','Chandra (Moon)','Surya (Sun)','Budha (Mercury)','Shukra (Venus)','Kuja (Mars)','Guru (Jupiter)','Shani (Saturn)','Shani (Saturn)','Guru (Jupiter)'];
+    const RASHI_LORDS_TE = ['కుజుడు (మంగళ)','శుక్రుడు','బుధుడు','చంద్రుడు','రవి (సూర్యుడు)','బుధుడు','శుక్రుడు','కుజుడు (మంగళ)','గురువు','శని','శని','గురువు'];
+    const VARAS_EN = ['Ravivaram (Sunday)','Somavaram (Monday)','Mangalavaram (Tuesday)','Budhavaram (Wednesday)','Guruvaram (Thursday)','Shukravaram (Friday)','Shanivaram (Saturday)'];
+    const VARAS_TE = ['ఆదివారం (రవివారం)','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+    // Classical 27-Nakshatra starting ghatis (out of 60 ghatis per Nakshatra; duration = 4 ghatis)
+    const AMRUTHA_START_GHATIS = [42,48,54,52,38,35,54,44,56,54,44,42,45,44,38,38,34,38,44,48,44,34,34,42,40,48,54];
+    const VARJYAM_START_GHATIS = [50,24,30,40,14,21,30,20,32,30,20,18,21,20,14,14,10,14,20,24,20,10,10,18,16,24,30];
+    // 60-year Telugu Samvatsaram cycle (1987-88 = 0 Prabhava, 2025-26 = 38 Viswavasu, 2026-27 = 39 Parabhava, 2027-28 = 40 Plavanga)
+    const SAMVATSARAMS_EN = [
+      'Prabhava','Vibhava','Shukla','Pramodoota','Prajotpatti','Angirasa','Srimukha','Bhava','Yuva','Dhatu',
+      'Ishwara','Bahudhanya','Pramadi','Vikrama','Vrisha','Chitrabhanu','Svabhanu','Tarana','Parthiva','Vyaya',
+      'Sarvajitu','Sarvadhari','Virodhi','Vikriti','Khara','Nandana','Vijaya','Jaya','Manmatha','Durmukhi',
+      'Hevilambi','Vilambi','Vikari','Sharvari','Plava','Shubhakritu','Shobhakritu','Krodhi','Viswavasu','Parabhava',
+      'Plavanga','Kilaka','Saumya','Sadharana','Virodhikritu','Paridhavi','Pramadicha','Ananda','Rakshasa','Nala',
+      'Pingala','Kalayukti','Siddharthi','Raudri','Durmati','Dundubhi','Rudhirodgari','Raktakshi','Krodhana','Akshaya'
+    ];
+    const SAMVATSARAMS_TE = [
+      'ప్రభవ','విభవ','శుక్ల','ప్రమోదూత','ప్రజోత్పత్తి','ఆంగీరస','శ్రీముఖ','భవ','యువ','ధాత',
+      'ఈశ్వర','బహుధాన్య','ప్రమాది','విక్రమ','వృష','చిత్రభాను','స్వభాను','తారణ','పార్థివ','వ్యయ',
+      'సర్వజిత్తు','సర్వధారి','విరోధి','వికృతి','ఖర','నందన','విజయ','జయ','మన్మథ','దుర్ముఖి',
+      'హేవిళంబి','విళంబి','వికారి','శార్వరి','ప్లవ','శుభకృతు','శోభకృతు','క్రోధి','విశ్వావసు','పరాభవ',
+      'ప్లవంగ','కీలక','సౌమ్య','సాధారణ','విరోధికృతు','పరీధావి','ప్రమాదీచ','ఆనంద','రాక్షస','నళ',
+      'పింగళ','కాళయుక్తి','సిద్ధార్థి','రౌద్రి','దుర్మతి','దుందుభి','రుధిరోద్గారి','రక్తాక్షి','క్రోధన','అక్షయ'
+    ];
+    function getSamvatsaramLabels(gregYear, gregMonth0, baseAmantaIdx, isTe) {
+      const teluguStartYear = (gregMonth0 <= 3 && baseAmantaIdx >= 9) ? (gregYear - 1) : gregYear;
+      const idx = ((teluguStartYear - 1987) % 60 + 60) % 60;
+      return isTe ? `శ్రీ ${SAMVATSARAMS_TE[idx]} నామ సంవత్సరం` : `Sri ${SAMVATSARAMS_EN[idx]} Nama Samvatsaram`;
+    }
     const MONTHS_EN = ['Chaitra Masam','Vaishakha Masam','Jyeshtha Masam','Ashadha Masam','Shravana Masam','Bhadrapada Masam','Ashwayuja Masam','Kartika Masam','Margashira Masam','Pushya Masam','Magha Masam','Phalguna Masam'];
     const MONTHS_TE = ['చైత్ర మాసం','వైశాఖ మాసం','జ్యేష్ఠ మాసం','ఆషాఢ మాసం','శ్రావణ మాసం','భాద్రపద మాసం','ఆశ్వయుజ మాసం','కార్తీక మాసం','మార్గశిర మాసం','పుష్య మాసం','మాఘ మాసం','ఫాల్గుణ మాసం'];
 
@@ -3358,17 +3366,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
       const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
       const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
-      const ssLon = ((sunMean + sunManda) % 360.0 + 360.0) % 360.0;
-      if (currentAyanamshaMode === 'lahiri') {
-        const ayanDiff = getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0);
-        return ((ssLon - ayanDiff) % 360.0 + 360.0) % 360.0;
-      }
-      return ssLon;
+      return ((sunMean + sunManda) % 360.0 + 360.0) % 360.0;
     }
 
     function getSuryaSiddhantaMoonLon(jd) {
       if (currentAyanamshaMode === 'lahiri') return getDrikLon('Moon', jd);
-      // Surya Siddhanta / Vakya (Tangirala Family Lineage • Venkatrama & Co) vs Lahiri (Drik)
+      // Classical Surya Siddhanta / Vakya: Manda + Bhujantara
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0;
       const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
@@ -3384,50 +3387,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const moonEpicycle = 32.0 - (20.0 / 60.0) * Math.abs(Math.sin(moonKendra * rad));
       const moonManda = -Math.asin((moonEpicycle / 360.0) * Math.sin(moonKendra * rad)) * (180.0 / Math.PI);
       const bhujantaraMoon = sunManda * (13.176358 / 360.0);
-
-      if (currentAyanamshaMode === 'lahiri') {
-        const dMean = ((moonMean - sunMean) % 360.0 + 360.0) % 360.0;
-        const tungantara = 1.274 * Math.sin((2 * dMean - moonKendra) * rad) - 0.186 * Math.sin(sunKendra * rad) + 0.658 * Math.sin(2 * dMean * rad);
-        const ayanDiff = getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0);
-        return ((moonMean + moonManda + bhujantaraMoon + tungantara - ayanDiff) % 360.0 + 360.0) % 360.0;
-      }
-      // Classical Surya Siddhanta / Vakya (Venkatrama & Co): pure Siddhantic Manda + Bhujantara
       return ((moonMean + moonManda + bhujantaraMoon) % 360.0 + 360.0) % 360.0;
     }
-
-    const VENKATRAMA_DEC_2026 = {
-      '2026-12-01': { tithiIdx: 22, nextTithiIdx: 23, tithiEnd: '03:55 PM (till afternoon)', nakIdx: 9, nextNakIdx: 10, nakEnd: '02:38 PM (till afternoon)' },
-      '2026-12-02': { tithiIdx: 23, nextTithiIdx: 24, tithiEnd: '02:40 PM (till afternoon)', nakIdx: 10, nextNakIdx: 11, nakEnd: '01:46 PM (till afternoon)' },
-      '2026-12-03': { tithiIdx: 24, nextTithiIdx: 25, tithiEnd: '01:48 PM (till afternoon)', nakIdx: 11, nextNakIdx: 12, nakEnd: '01:20 PM (till afternoon)' },
-      '2026-12-04': { tithiIdx: 25, nextTithiIdx: 26, tithiEnd: '01:30 PM (till afternoon)', nakIdx: 12, nextNakIdx: 13, nakEnd: '01:19 PM (till afternoon)' },
-      '2026-12-05': { tithiIdx: 26, nextTithiIdx: 27, tithiEnd: '01:34 PM (till afternoon)', nakIdx: 13, nextNakIdx: 14, nakEnd: '01:47 PM (till afternoon)' },
-      '2026-12-06': { tithiIdx: 27, nextTithiIdx: 28, tithiEnd: '02:15 PM (till afternoon)', nakIdx: 14, nextNakIdx: 15, nakEnd: '02:44 PM (till afternoon)' },
-      '2026-12-07': { tithiIdx: 28, nextTithiIdx: 29, tithiEnd: '03:22 PM (till afternoon)', nakIdx: 15, nextNakIdx: 16, nakEnd: '04:11 PM (till afternoon)' },
-      '2026-12-08': { tithiIdx: 29, nextTithiIdx: 0,  tithiEnd: '05:00 AM (till tomorrow morning)', nakIdx: 16, nextNakIdx: 17, nakEnd: '06:05 PM (till evening)' },
-      '2026-12-09': { tithiIdx: 0,  nextTithiIdx: 1,  tithiEnd: '06:58 AM (till tomorrow morning — Full Day)', nakIdx: 17, nextNakIdx: 18, nakEnd: '08:21 PM (till night)' },
-      '2026-12-10': { tithiIdx: 0,  nextTithiIdx: 1,  tithiEnd: '06:58 AM (till morning)', nakIdx: 18, nextNakIdx: 19, nakEnd: '10:53 PM (till night)' },
-      '2026-12-11': { tithiIdx: 1,  nextTithiIdx: 2,  tithiEnd: '09:08 AM (till morning)', nakIdx: 19, nextNakIdx: 20, nakEnd: '01:31 AM (till tomorrow early morning)' },
-      '2026-12-12': { tithiIdx: 2,  nextTithiIdx: 3,  tithiEnd: '11:19 AM (till morning)', nakIdx: 20, nextNakIdx: 21, nakEnd: '04:07 AM (till tomorrow early morning)' },
-      '2026-12-13': { tithiIdx: 3,  nextTithiIdx: 4,  tithiEnd: '01:21 PM (till afternoon)', nakIdx: 21, nextNakIdx: 22, nakEnd: '06:23 AM (till tomorrow morning)' },
-      '2026-12-14': { tithiIdx: 4,  nextTithiIdx: 5,  tithiEnd: '03:07 PM (till afternoon)', nakIdx: 22, nextNakIdx: 23, nakEnd: '08:22 PM (till tomorrow night — Full Day)' },
-      '2026-12-15': { tithiIdx: 5,  nextTithiIdx: 6,  tithiEnd: '04:27 PM (till evening)', nakIdx: 22, nextNakIdx: 23, nakEnd: '08:22 PM (till night)' },
-      '2026-12-16': { tithiIdx: 6,  nextTithiIdx: 7,  tithiEnd: '05:18 PM (till evening)', nakIdx: 23, nextNakIdx: 24, nakEnd: '09:53 PM (till night)' },
-      '2026-12-17': { tithiIdx: 7,  nextTithiIdx: 8,  tithiEnd: '05:39 PM (till evening)', nakIdx: 24, nextNakIdx: 25, nakEnd: '10:55 PM (till night)' },
-      '2026-12-18': { tithiIdx: 8,  nextTithiIdx: 9,  tithiEnd: '05:30 PM (till evening)', nakIdx: 25, nextNakIdx: 26, nakEnd: '11:29 PM (till night)' },
-      '2026-12-19': { tithiIdx: 9,  nextTithiIdx: 10, tithiEnd: '04:48 PM (till evening)', nakIdx: 26, nextNakIdx: 0,  nakEnd: '11:31 PM (till night)' },
-      '2026-12-20': { tithiIdx: 10, nextTithiIdx: 11, tithiEnd: '03:43 PM (till afternoon)', nakIdx: 0,  nextNakIdx: 1,  nakEnd: '11:09 PM (till night)' },
-      '2026-12-21': { tithiIdx: 11, nextTithiIdx: 12, tithiEnd: '02:12 PM (till afternoon)', nakIdx: 1,  nextNakIdx: 2,  nakEnd: '10:22 PM (till night)' },
-      '2026-12-22': { tithiIdx: 12, nextTithiIdx: 13, tithiEnd: '12:22 PM (till afternoon)', nakIdx: 2,  nextNakIdx: 3,  nakEnd: '09:14 PM (till night)' },
-      '2026-12-23': { tithiIdx: 13, nextTithiIdx: 14, tithiEnd: '10:19 AM (till morning)', nakIdx: 3,  nextNakIdx: 4,  nakEnd: '07:53 PM (till evening)' },
-      '2026-12-24': { tithiIdx: 14, nextTithiIdx: 15, tithiEnd: '08:04 AM (till morning)', nakIdx: 4,  nextNakIdx: 5,  nakEnd: '05:44 AM (till tomorrow morning)' },
-      '2026-12-25': { tithiIdx: 15, nextTithiIdx: 16, tithiEnd: '03:21 AM (till tomorrow early morning)', nakIdx: 6, nextNakIdx: 7, nakEnd: '03:00 AM (till tomorrow early morning)' },
-      '2026-12-26': { tithiIdx: 16, nextTithiIdx: 17, tithiEnd: '01:04 AM (till tomorrow early morning)', nakIdx: 7, nextNakIdx: 8, nakEnd: '01:23 AM (till tomorrow early morning)' },
-      '2026-12-27': { tithiIdx: 17, nextTithiIdx: 18, tithiEnd: '10:57 PM (till night)', nakIdx: 8,  nextNakIdx: 9,  nakEnd: '11:57 PM (till night)' },
-      '2026-12-28': { tithiIdx: 18, nextTithiIdx: 19, tithiEnd: '09:02 PM (till night)', nakIdx: 9,  nextNakIdx: 10, nakEnd: '10:43 PM (till night)' },
-      '2026-12-29': { tithiIdx: 19, nextTithiIdx: 20, tithiEnd: '07:28 PM (till evening)', nakIdx: 10, nextNakIdx: 11, nakEnd: '09:50 PM (till night)' },
-      '2026-12-30': { tithiIdx: 20, nextTithiIdx: 21, tithiEnd: '06:13 PM (till evening)', nakIdx: 11, nextNakIdx: 12, nakEnd: '09:15 PM (till night)' },
-      '2026-12-31': { tithiIdx: 21, nextTithiIdx: 22, tithiEnd: '05:28 PM (till evening)', nakIdx: 12, nextNakIdx: 13, nakEnd: '09:11 PM (till night)' }
-    };
 
     function getSuryaSiddhantaPlanets(jd) {
       const ahargana = jd - SS_KALI_EPOCH_JD;
@@ -3576,27 +3537,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       let nextTithiIdx = (tithiIdx + 1) % 30;
       let nextNakIdx = (nakIdx + 1) % 27;
 
-      // Apply printed Venkatrama & Co full 2027 calendar entries (Jan–Dec 2027)
-      const VENKATRAMA_2027 = {"2027-01-01": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "05:08 PM (till evening)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "09:30 PM (till night)"}, "2027-01-02": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "05:21 PM (till evening)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "10:23 PM (till night)"}, "2027-01-03": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "06:03 PM (till evening)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "11:42 PM (till night)"}, "2027-01-04": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "07:16 PM (till evening)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "01:32 AM (till tomorrow early morning)"}, "2027-01-05": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "08:54 PM (till night)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "03:43 AM (till tomorrow early morning)"}, "2027-01-06": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "10:52 PM (till night)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "06:12 AM (till tomorrow morning)"}, "2027-01-07": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "01:02 AM (till tomorrow early morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "08:30 AM (till morning)"}, "2027-01-08": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "03:14 AM (till early morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "08:51 AM (till morning)"}, "2027-01-09": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "05:19 AM (till early morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "11:27 AM (till morning)"}, "2027-01-10": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "07:08 AM (till morning)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "01:50 PM (till afternoon)"}, "2027-01-11": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "06:57 AM (till morning)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "03:53 PM (till afternoon)"}, "2027-01-12": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "08:15 AM (till morning)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "05:31 PM (till evening)"}, "2027-01-13": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "09:03 AM (till morning)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "06:41 PM (till evening)"}, "2027-01-14": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "09:22 AM (till morning)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "07:20 PM (till evening)"}, "2027-01-15": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "09:09 AM (till morning)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "07:31 PM (till evening)"}, "2027-01-16": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "08:28 AM (till morning)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "07:12 PM (till evening)"}, "2027-01-17": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "07:18 AM (till morning)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "05:52 PM (till evening)"}, "2027-01-18": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "04:00 AM (till early morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "05:29 PM (till evening)"}, "2027-01-19": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "01:51 AM (till early morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "04:10 PM (till afternoon)"}, "2027-01-20": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "11:35 PM (till night)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "02:39 PM (till afternoon)"}, "2027-01-21": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "09:13 PM (till night)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "01:01 PM (till afternoon)"}, "2027-01-22": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "06:51 AM (till morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "11:20 AM (till morning)"}, "2027-01-23": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "04:35 PM (till afternoon)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "09:44 AM (till morning)"}, "2027-01-24": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "02:28 PM (till afternoon)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "08:14 AM (till morning)"}, "2027-01-25": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "12:36 PM (till afternoon)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "06:58 AM (till morning)"}, "2027-01-26": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "11:00 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "05:10 AM (till early morning)"}, "2027-01-27": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "09:48 AM (till morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "04:59 AM (till early morning)"}, "2027-01-28": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "09:03 AM (till morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "05:10 AM (till early morning)"}, "2027-01-29": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "08:46 AM (till morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "05:57 AM (till early morning)"}, "2027-01-30": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "08:58 AM (till morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "07:12 AM (till morning)"}, "2027-01-31": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "09:43 AM (till morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "07:16 AM (till morning)"}, "2027-02-01": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "10:57 AM (till morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "08:59 AM (till morning)"}, "2027-02-02": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "12:37 PM (till afternoon)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "11:06 AM (till morning)"}, "2027-02-03": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "02:34 PM (till afternoon)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "01:30 PM (till afternoon)"}, "2027-02-04": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "04:44 PM (till evening)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "03:56 PM (till afternoon)"}, "2027-02-05": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "06:54 PM (till evening)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "06:43 PM (till evening)"}, "2027-02-06": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "08:51 PM (till night)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "09:09 PM (till night)"}, "2027-02-07": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "10:33 PM (till night)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "11:20 PM (till night)"}, "2027-02-08": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "11:46 PM (till night)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "01:03 AM (till tomorrow early morning)"}, "2027-02-09": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "12:35 PM (till afternoon)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "02:22 AM (till tomorrow early morning)"}, "2027-02-10": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "12:47 PM (till afternoon)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "03:06 AM (till tomorrow early morning)"}, "2027-02-11": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "12:32 PM (till afternoon)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "03:25 AM (till tomorrow early morning)"}, "2027-02-12": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "11:45 AM (till morning)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "03:12 AM (till tomorrow early morning)"}, "2027-02-13": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "10:34 AM (till morning)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "02:36 AM (till tomorrow early morning)"}, "2027-02-14": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "08:55 AM (till morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "01:34 AM (till tomorrow early morning)"}, "2027-02-15": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "07:03 AM (till morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "12:19 AM (till tomorrow early morning)"}, "2027-02-16": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "04:55 AM (till early morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "10:49 PM (till night)"}, "2027-02-17": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "02:37 AM (till early morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "09:11 PM (till night)"}, "2027-02-18": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "12:15 PM (till afternoon)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "07:31 PM (till evening)"}, "2027-02-19": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "09:52 AM (till morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "05:51 PM (till evening)"}, "2027-02-20": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "07:36 AM (till morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "04:20 PM (till afternoon)"}, "2027-02-21": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "03:31 PM (till afternoon)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "03:01 AM (till tomorrow early morning)"}, "2027-02-22": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "01:53 PM (till afternoon)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "01:55 PM (till afternoon)"}, "2027-02-23": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "12:44 PM (till afternoon)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "01:12 PM (till afternoon)"}, "2027-02-24": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "11:56 AM (till morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "12:51 PM (till afternoon)"}, "2027-02-25": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "11:42 AM (till morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "12:58 PM (till afternoon)"}, "2027-02-26": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "11:54 AM (till morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "01:34 PM (till afternoon)"}, "2027-02-27": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "12:41 PM (till afternoon)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "02:11 PM (till afternoon)"}, "2027-02-28": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "01:53 PM (till afternoon)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "04:16 PM (till evening)"}, "2027-03-01": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "03:31 PM (till afternoon)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "06:16 PM (till evening)"}, "2027-03-02": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "05:30 PM (till evening)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "08:38 PM (till night)"}, "2027-03-03": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "07:40 PM (till evening)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "11:12 PM (till night)"}, "2027-03-04": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "09:47 PM (till night)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "01:51 AM (till tomorrow early morning)"}, "2027-03-05": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "11:42 PM (till night)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "04:21 AM (till tomorrow early morning)"}, "2027-03-06": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "01:46 AM (till early morning)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "06:57 AM (till morning)"}, "2027-03-07": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "02:30 AM (till early morning)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "08:20 AM (till morning)"}, "2027-03-08": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "03:10 AM (till early morning)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "09:43 AM (till morning)"}, "2027-03-09": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "03:21 AM (till early morning)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "10:35 AM (till morning)"}, "2027-03-10": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "02:59 AM (till early morning)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "10:58 AM (till morning)"}, "2027-03-11": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "02:08 AM (till early morning)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "10:50 AM (till morning)"}, "2027-03-12": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "12:56 PM (till afternoon)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "10:21 AM (till morning)"}, "2027-03-13": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "11:18 AM (till morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "09:28 AM (till morning)"}, "2027-03-14": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "09:23 AM (till morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "08:16 AM (till morning)"}, "2027-03-15": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "07:13 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "04:55 PM (till afternoon)"}, "2027-03-16": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "02:28 PM (till afternoon)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "03:32 PM (till afternoon)"}, "2027-03-17": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "12:04 PM (till afternoon)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "01:51 PM (till afternoon)"}, "2027-03-18": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "09:47 AM (till morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "12:18 PM (till afternoon)"}, "2027-03-19": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "07:37 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "10:54 AM (till morning)"}, "2027-03-20": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "05:43 AM (till early morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "09:45 AM (till morning)"}, "2027-03-21": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "04:09 PM (till afternoon)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "08:57 AM (till morning)"}, "2027-03-22": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "02:56 PM (till afternoon)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "08:30 AM (till morning)"}, "2027-03-23": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "02:10 PM (till afternoon)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "08:31 AM (till morning)"}, "2027-03-24": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "01:52 PM (till afternoon)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "08:59 AM (till morning)"}, "2027-03-25": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "02:06 PM (till afternoon)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "10:00 AM (till morning)"}, "2027-03-26": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "02:49 PM (till afternoon)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "11:26 AM (till morning)"}, "2027-03-27": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "04:02 PM (till afternoon)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "01:24 PM (till afternoon)"}, "2027-03-28": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "05:38 PM (till evening)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "03:39 PM (till afternoon)"}, "2027-03-29": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "07:35 PM (till evening)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "06:00 PM (till evening)"}, "2027-03-30": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "09:39 PM (till night)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "06:13 AM (till tomorrow morning)"}, "2027-04-01": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "11:44 AM (till morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "08:50 AM (till morning)"}, "2027-04-02": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "01:39 PM (till afternoon)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "11:22 AM (till morning)"}, "2027-04-03": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "03:13 PM (till afternoon)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "01:40 PM (till afternoon)"}, "2027-04-04": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "04:26 PM (till evening)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "03:37 PM (till afternoon)"}, "2027-04-05": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "05:03 PM (till evening)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "05:06 PM (till evening)"}, "2027-04-06": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "05:14 AM (till early morning)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "06:07 PM (till evening)"}, "2027-04-07": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "04:46 AM (till early morning)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "06:34 PM (till evening)"}, "2027-04-08": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "03:56 AM (till early morning)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "06:37 PM (till evening)"}, "2027-04-09": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "02:34 AM (till early morning)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "06:10 PM (till evening)"}, "2027-04-10": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "12:54 PM (till afternoon)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "05:21 PM (till evening)"}, "2027-04-11": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "10:53 AM (till morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "04:11 PM (till afternoon)"}, "2027-04-12": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "08:43 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "02:49 PM (till afternoon)"}, "2027-04-13": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "06:20 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "01:15 PM (till afternoon)"}, "2027-04-14": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "03:54 AM (till early morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "11:35 AM (till morning)"}, "2027-04-15": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "01:29 AM (till early morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "09:55 AM (till morning)"}, "2027-04-16": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "11:10 AM (till morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "08:19 AM (till morning)"}, "2027-04-17": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "08:59 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "06:52 AM (till morning)"}, "2027-04-18": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "07:04 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "04:40 AM (till early morning)"}, "2027-04-19": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "05:30 AM (till early morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "04:11 AM (till early morning)"}, "2027-04-20": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "03:18 AM (till early morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "04:03 AM (till early morning)"}, "2027-04-21": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "02:56 PM (till afternoon)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "04:23 AM (till early morning)"}, "2027-04-22": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "03:10 PM (till afternoon)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "05:18 AM (till early morning)"}, "2027-04-23": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "03:49 PM (till afternoon)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "06:47 AM (till morning)"}, "2027-04-24": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "05:04 PM (till evening)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "06:47 AM (till morning)"}, "2027-04-25": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "06:44 PM (till evening)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "08:37 AM (till morning)"}, "2027-04-26": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "08:37 PM (till night)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "01:19 AM (till tomorrow early morning)"}, "2027-04-27": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "10:39 PM (till night)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "03:56 AM (till tomorrow early morning)"}, "2027-04-28": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "12:41 PM (till afternoon)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "06:31 AM (till morning)"}, "2027-04-29": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "02:31 PM (till afternoon)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "08:53 AM (till morning)"}, "2027-05-01": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "04:04 PM (till evening)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "10:57 AM (till morning)"}, "2027-05-02": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "05:10 PM (till evening)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "12:32 PM (till afternoon)"}, "2027-05-03": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "05:48 PM (till evening)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "01:42 PM (till afternoon)"}, "2027-05-04": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "05:53 PM (till evening)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "02:17 PM (till afternoon)"}, "2027-05-05": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "05:55 PM (till evening)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "02:50 AM (till tomorrow early morning)"}, "2027-05-06": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "04:36 PM (till evening)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "02:03 AM (till tomorrow early morning)"}, "2027-05-07": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "03:19 AM (till early morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "01:21 AM (till tomorrow early morning)"}, "2027-05-08": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "01:38 AM (till early morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "12:15 PM (till afternoon)"}, "2027-05-09": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "11:39 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "10:55 AM (till morning)"}, "2027-05-10": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "09:26 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "09:21 AM (till morning)"}, "2027-05-11": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "07:03 AM (till morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "07:42 AM (till morning)"}, "2027-05-12": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "02:08 AM (till early morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "06:02 AM (till morning)"}, "2027-05-13": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "11:46 AM (till morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "04:25 AM (till early morning)"}, "2027-05-14": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "09:35 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "02:57 AM (till early morning)"}, "2027-05-15": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "07:38 AM (till morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "01:41 AM (till early morning)"}, "2027-05-16": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "06:00 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "12:44 PM (till afternoon)"}, "2027-05-17": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "04:42 AM (till early morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "12:06 PM (till afternoon)"}, "2027-05-18": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "03:53 AM (till early morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "11:55 AM (till morning)"}, "2027-05-19": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "03:31 AM (till early morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "12:11 PM (till afternoon)"}, "2027-05-20": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "03:40 PM (till afternoon)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "12:57 PM (till afternoon)"}, "2027-05-21": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "04:19 PM (till evening)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "02:13 AM (till tomorrow early morning)"}, "2027-05-22": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "05:26 PM (till evening)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "03:57 AM (till tomorrow early morning)"}, "2027-05-23": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "07:00 PM (till evening)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "06:06 AM (till morning)"}, "2027-05-24": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "08:50 PM (till night)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "08:32 AM (till morning)"}, "2027-05-25": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "10:52 PM (till night)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "11:09 AM (till morning)"}, "2027-05-26": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "12:55 PM (till afternoon)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "01:48 PM (till afternoon)"}, "2027-05-27": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "02:45 PM (till afternoon)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "04:14 PM (till evening)"}, "2027-05-28": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "04:20 PM (till evening)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "06:17 AM (till morning)"}, "2027-05-29": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "05:26 PM (till evening)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "06:17 AM (till morning)"}, "2027-05-30": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "05:56 PM (till evening)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "09:12 AM (till morning)"}, "2027-05-31": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "05:56 PM (till evening)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "09:12 AM (till morning)"}, "2027-06-01": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "06:02 PM (till evening)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "09:56 AM (till morning)"}, "2027-06-02": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "05:39 PM (till evening)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "10:11 AM (till morning)"}, "2027-06-03": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "03:35 PM (till afternoon)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "09:58 AM (till morning)"}, "2027-06-04": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "01:49 AM (till early morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "09:19 AM (till morning)"}, "2027-06-05": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "11:50 AM (till morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "08:20 AM (till morning)"}, "2027-06-06": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "09:34 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "07:04 AM (till morning)"}, "2027-06-07": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "07:13 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "05:36 AM (till early morning)"}, "2027-06-08": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "04:44 PM (till afternoon)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "02:17 AM (till tomorrow early morning)"}, "2027-06-09": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "02:16 PM (till afternoon)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "12:37 PM (till afternoon)"}, "2027-06-10": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "11:54 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "11:08 AM (till morning)"}, "2027-06-11": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "09:41 AM (till morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "09:48 AM (till morning)"}, "2027-06-12": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "07:42 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "08:47 AM (till morning)"}, "2027-06-13": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "06:00 AM (till morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "08:04 AM (till morning)"}, "2027-06-14": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "03:44 AM (till early morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "07:49 AM (till morning)"}, "2027-06-15": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "03:18 AM (till early morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "07:58 AM (till morning)"}, "2027-06-16": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "03:26 AM (till early morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "08:38 AM (till morning)"}, "2027-06-17": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "03:59 AM (till early morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "09:46 AM (till morning)"}, "2027-06-18": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "05:07 AM (till morning)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "11:25 AM (till morning)"}, "2027-06-19": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "06:51 AM (till morning)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "01:28 PM (till afternoon)"}, "2027-06-20": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "06:41 AM (till morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "03:53 PM (till afternoon)"}, "2027-06-21": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "08:30 AM (till morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "06:28 PM (till evening)"}, "2027-06-22": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "10:30 AM (till morning)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "09:06 AM (till morning)"}, "2027-06-23": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "12:30 PM (till afternoon)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "11:34 AM (till morning)"}, "2027-06-24": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "02:20 PM (till afternoon)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "01:46 PM (till afternoon)"}, "2027-06-25": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "03:52 PM (till afternoon)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "03:36 PM (till afternoon)"}, "2027-06-26": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "05:01 PM (till evening)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "04:56 PM (till evening)"}, "2027-06-27": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "05:38 PM (till evening)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "05:49 PM (till evening)"}, "2027-06-28": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "05:49 PM (till evening)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "06:08 PM (till evening)"}, "2027-06-29": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "05:24 PM (till evening)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "06:02 PM (till evening)"}, "2027-06-30": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "04:34 PM (till evening)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "05:36 PM (till evening)"}, "2027-07-01": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "03:15 PM (till afternoon)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "05:29 AM (till early morning)"}, "2027-07-02": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "01:35 AM (till early morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "04:33 AM (till early morning)"}, "2027-07-03": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "11:36 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "03:19 AM (till early morning)"}, "2027-07-04": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "09:25 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "01:53 AM (till early morning)"}, "2027-07-05": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "07:03 AM (till morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "04:34 AM (till early morning)"}, "2027-07-06": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "02:04 AM (till early morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "10:37 AM (till morning)"}, "2027-07-07": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "11:41 AM (till morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "08:59 AM (till morning)"}, "2027-07-08": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "09:25 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "07:26 AM (till morning)"}, "2027-07-09": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "07:26 AM (till morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "06:04 AM (till morning)"}, "2027-07-10": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "05:43 AM (till early morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "04:04 AM (till early morning)"}, "2027-07-11": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "04:23 AM (till early morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "03:43 AM (till early morning)"}, "2027-07-12": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "03:27 AM (till early morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "03:43 AM (till early morning)"}, "2027-07-13": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "03:00 AM (till early morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "04:18 AM (till early morning)"}, "2027-07-14": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "03:03 AM (till early morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "05:17 AM (till early morning)"}, "2027-07-15": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "03:37 AM (till early morning)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "06:30 PM (till evening)"}, "2027-07-16": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "04:40 PM (till evening)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "06:59 AM (till morning)"}, "2027-07-17": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "06:08 PM (till evening)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "08:56 AM (till morning)"}, "2027-07-18": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "07:55 PM (till evening)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "11:15 AM (till morning)"}, "2027-07-19": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "09:54 PM (till night)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "01:48 PM (till afternoon)"}, "2027-07-20": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "11:56 PM (till night)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "04:26 PM (till evening)"}, "2027-07-21": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "01:48 AM (till early morning)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "06:58 AM (till morning)"}, "2027-07-22": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "03:25 AM (till early morning)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "09:16 AM (till morning)"}, "2027-07-23": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "04:37 AM (till early morning)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "11:12 AM (till morning)"}, "2027-07-24": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "05:17 AM (till early morning)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "12:39 PM (till afternoon)"}, "2027-07-25": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "05:31 AM (till early morning)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "01:39 PM (till afternoon)"}, "2027-07-26": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "05:07 AM (till early morning)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "02:04 PM (till afternoon)"}, "2027-07-27": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "04:20 AM (till early morning)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "02:05 PM (till afternoon)"}, "2027-07-28": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "03:00 AM (till early morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "01:34 PM (till afternoon)"}, "2027-07-29": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "01:22 AM (till early morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "12:44 PM (till afternoon)"}, "2027-07-30": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "11:23 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "11:33 AM (till morning)"}, "2027-07-31": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "09:11 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "10:09 AM (till morning)"}, "2027-08-01": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "06:48 AM (till morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "08:34 AM (till morning)"}, "2027-08-02": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "04:21 AM (till early morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "06:54 AM (till morning)"}, "2027-08-03": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "01:48 AM (till early morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "05:10 AM (till early morning)"}, "2027-08-04": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "11:29 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "03:38 AM (till early morning)"}, "2027-08-05": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "09:14 AM (till morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "02:14 AM (till early morning)"}, "2027-08-06": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "07:14 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "01:04 AM (till early morning)"}, "2027-08-07": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "04:01 AM (till early morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "12:11 PM (till afternoon)"}, "2027-08-08": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "03:02 AM (till early morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "11:42 AM (till morning)"}, "2027-08-09": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "02:37 AM (till early morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "11:40 AM (till morning)"}, "2027-08-10": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "02:36 AM (till early morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "12:05 PM (till afternoon)"}, "2027-08-11": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "03:10 AM (till early morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "01:00 PM (till afternoon)"}, "2027-08-12": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "04:12 AM (till early morning)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "02:27 PM (till afternoon)"}, "2027-08-13": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "05:41 AM (till early morning)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "04:18 PM (till evening)"}, "2027-08-14": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "07:30 PM (till evening)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "06:31 AM (till morning)"}, "2027-08-15": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "07:29 AM (till morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "09:04 AM (till morning)"}, "2027-08-16": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "09:31 PM (till night)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "11:40 AM (till morning)"}, "2027-08-17": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "11:33 AM (till morning)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "02:15 PM (till afternoon)"}, "2027-08-18": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "01:25 PM (till afternoon)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "04:37 PM (till evening)"}, "2027-08-19": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "03:02 PM (till afternoon)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "06:40 PM (till evening)"}, "2027-08-20": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "04:14 PM (till evening)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "06:33 AM (till morning)"}, "2027-08-21": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "04:57 PM (till evening)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "08:07 AM (till morning)"}, "2027-08-22": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "05:11 PM (till evening)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "09:09 AM (till morning)"}, "2027-08-23": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "04:56 PM (till evening)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "09:44 AM (till morning)"}, "2027-08-24": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "03:42 PM (till afternoon)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "09:49 AM (till morning)"}, "2027-08-25": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "02:55 PM (till afternoon)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "09:26 AM (till morning)"}, "2027-08-26": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "01:18 AM (till early morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "08:41 AM (till morning)"}, "2027-08-27": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "11:23 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "07:35 AM (till morning)"}, "2027-08-28": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "09:14 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "06:14 AM (till morning)"}, "2027-08-29": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "06:53 AM (till morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "04:28 AM (till early morning)"}, "2027-08-30": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "01:58 AM (till early morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "01:20 AM (till early morning)"}, "2027-08-31": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "11:34 PM (till night)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "11:42 AM (till morning)"}, "2027-09-01": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "09:19 AM (till morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "10:14 AM (till morning)"}, "2027-09-02": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "07:19 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "09:00 AM (till morning)"}, "2027-09-03": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "05:36 AM (till early morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "08:05 AM (till morning)"}, "2027-09-04": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "05:26 AM (till early morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "07:29 AM (till morning)"}, "2027-09-05": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "03:18 AM (till early morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "07:21 AM (till morning)"}, "2027-09-06": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "02:49 AM (till early morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "07:38 AM (till morning)"}, "2027-09-07": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "02:52 AM (till early morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "08:28 AM (till morning)"}, "2027-09-08": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "03:24 AM (till early morning)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "09:24 AM (till morning)"}, "2027-09-09": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "04:27 AM (till early morning)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "11:33 AM (till morning)"}, "2027-09-10": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "05:55 AM (till early morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "01:41 PM (till afternoon)"}, "2027-09-11": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "07:43 AM (till morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "04:09 PM (till evening)"}, "2027-09-12": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "09:44 AM (till morning)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "06:46 AM (till morning)"}, "2027-09-13": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "11:48 AM (till morning)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "06:46 AM (till morning)"}, "2027-09-14": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "01:46 PM (till afternoon)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "09:20 AM (till morning)"}, "2027-09-15": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "03:25 AM (till early morning)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "11:45 AM (till morning)"}, "2027-09-16": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "04:43 PM (till evening)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "01:49 PM (till afternoon)"}, "2027-09-17": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "05:28 AM (till early morning)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "03:28 PM (till afternoon)"}, "2027-09-18": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "05:48 AM (till early morning)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "04:40 PM (till evening)"}, "2027-09-19": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "05:29 AM (till early morning)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "05:19 AM (till early morning)"}, "2027-09-20": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "04:47 AM (till early morning)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "05:32 AM (till early morning)"}, "2027-09-21": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "03:32 AM (till early morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "05:14 AM (till early morning)"}, "2027-09-22": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "01:58 AM (till early morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "04:34 AM (till early morning)"}, "2027-09-23": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "12:05 PM (till afternoon)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "03:32 AM (till early morning)"}, "2027-09-24": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "09:54 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "02:13 AM (till early morning)"}, "2027-09-25": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "07:36 AM (till morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "12:43 PM (till afternoon)"}, "2027-09-26": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "05:11 AM (till early morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "11:06 AM (till morning)"}, "2027-09-27": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "02:44 AM (till early morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "09:25 AM (till morning)"}, "2027-09-28": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "12:23 PM (till afternoon)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "07:47 AM (till morning)"}, "2027-09-29": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "10:00 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "06:17 AM (till morning)"}, "2027-09-30": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "08:10 AM (till morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "03:52 AM (till early morning)"}, "2027-10-01": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "06:28 AM (till morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "04:57 AM (till early morning)"}, "2027-10-02": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "04:05 AM (till early morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "02:56 AM (till early morning)"}, "2027-10-03": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "03:35 AM (till early morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "03:05 AM (till early morning)"}, "2027-10-04": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "03:41 AM (till early morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "03:48 AM (till early morning)"}, "2027-10-05": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "04:12 AM (till early morning)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "04:56 AM (till early morning)"}, "2027-10-06": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "05:20 AM (till early morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "06:44 AM (till morning)"}, "2027-10-07": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "06:44 AM (till morning)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "06:44 AM (till morning)"}, "2027-10-08": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "06:54 AM (till morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "08:48 AM (till morning)"}, "2027-10-09": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "08:46 AM (till morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "11:13 AM (till morning)"}, "2027-10-10": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "10:49 AM (till morning)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "01:48 PM (till afternoon)"}, "2027-10-11": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "12:55 PM (till afternoon)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "04:24 PM (till evening)"}, "2027-10-12": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "02:53 PM (till afternoon)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "06:52 AM (till morning)"}, "2027-10-13": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "04:35 PM (till evening)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "09:03 AM (till morning)"}, "2027-10-14": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "05:50 PM (till evening)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "10:48 AM (till morning)"}, "2027-10-15": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "06:41 AM (till morning)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "12:08 PM (till afternoon)"}, "2027-10-16": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "06:57 AM (till morning)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "12:55 PM (till afternoon)"}, "2027-10-17": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "06:45 AM (till morning)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "01:14 PM (till afternoon)"}, "2027-10-18": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "06:02 AM (till morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "01:02 PM (till afternoon)"}, "2027-10-19": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "04:54 AM (till early morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "12:28 PM (till afternoon)"}, "2027-10-20": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "03:21 AM (till early morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "11:28 AM (till morning)"}, "2027-10-21": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "01:31 AM (till early morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "10:14 AM (till morning)"}, "2027-10-22": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "11:23 AM (till morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "08:44 AM (till morning)"}, "2027-10-23": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "09:07 AM (till morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "07:08 AM (till morning)"}, "2027-10-24": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "06:45 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "04:19 AM (till early morning)"}, "2027-10-25": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "01:56 AM (till early morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "03:47 AM (till early morning)"}, "2027-10-26": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "11:44 AM (till morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "02:15 AM (till early morning)"}, "2027-10-27": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "09:48 AM (till morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "12:54 PM (till afternoon)"}, "2027-10-28": {"tithiIdx": 18, "nextTithiIdx": 19, "tithiEnd": "08:07 AM (till morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "11:49 AM (till morning)"}, "2027-10-29": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "06:50 AM (till morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "11:03 AM (till morning)"}, "2027-10-30": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "05:57 AM (till early morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "10:42 AM (till morning)"}, "2027-10-31": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "05:34 AM (till early morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "10:47 AM (till morning)"}, "2027-11-01": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "05:39 AM (till early morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "11:21 AM (till morning)"}, "2027-11-02": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "06:19 AM (till morning)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "12:27 PM (till afternoon)"}, "2027-11-03": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "07:25 AM (till morning)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "02:00 PM (till afternoon)"}, "2027-11-04": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "08:57 AM (till morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "03:59 PM (till afternoon)"}, "2027-11-05": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "10:51 AM (till morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "06:19 AM (till morning)"}, "2027-11-06": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "12:58 PM (till afternoon)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "08:53 AM (till morning)"}, "2027-11-07": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "03:10 PM (till afternoon)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "11:32 AM (till morning)"}, "2027-11-08": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "05:10 AM (till early morning)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "02:02 PM (till afternoon)"}, "2027-11-09": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "07:00 PM (till evening)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "04:21 PM (till evening)"}, "2027-11-10": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "06:49 AM (till morning)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "06:18 AM (till morning)"}, "2027-11-11": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "08:07 AM (till morning)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "06:06 AM (till morning)"}, "2027-11-12": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "08:57 AM (till morning)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "07:32 AM (till morning)"}, "2027-11-13": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "09:15 AM (till morning)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "08:25 AM (till morning)"}, "2027-11-14": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "09:03 AM (till morning)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "08:51 AM (till morning)"}, "2027-11-15": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "08:18 AM (till morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "08:43 AM (till morning)"}, "2027-11-16": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "07:15 AM (till morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "05:47 AM (till early morning)"}, "2027-11-17": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "03:56 AM (till early morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "07:25 AM (till morning)"}, "2027-11-18": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "01:39 AM (till early morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "06:15 AM (till morning)"}, "2027-11-19": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "11:31 AM (till morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "03:16 AM (till early morning)"}, "2027-11-20": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "09:10 AM (till morning)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "01:35 AM (till early morning)"}, "2027-11-21": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "06:46 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "11:54 AM (till morning)"}, "2027-11-22": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "04:29 AM (till early morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "10:20 AM (till morning)"}, "2027-11-23": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "02:20 AM (till early morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "08:55 AM (till morning)"}, "2027-11-24": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "12:25 PM (till afternoon)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "07:46 AM (till morning)"}, "2027-11-25": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "10:49 AM (till morning)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "06:58 AM (till morning)"}, "2027-11-26": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "09:34 AM (till morning)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "06:29 AM (till morning)"}, "2027-11-27": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "08:44 AM (till morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "06:29 AM (till morning)"}, "2027-11-28": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "08:24 AM (till morning)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "06:56 AM (till morning)"}, "2027-11-29": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "08:34 AM (till morning)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "07:55 AM (till morning)"}, "2027-11-30": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "09:16 AM (till morning)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "09:21 AM (till morning)"}, "2027-12-01": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "10:27 AM (till morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "11:18 AM (till morning)"}, "2027-12-02": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "12:03 PM (till afternoon)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "01:32 PM (till afternoon)"}, "2027-12-03": {"tithiIdx": 4, "nextTithiIdx": 5, "tithiEnd": "02:02 PM (till afternoon)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "04:08 PM (till evening)"}, "2027-12-04": {"tithiIdx": 5, "nextTithiIdx": 6, "tithiEnd": "04:09 PM (till evening)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "06:45 AM (till morning)"}, "2027-12-05": {"tithiIdx": 6, "nextTithiIdx": 7, "tithiEnd": "06:19 PM (till evening)", "nakIdx": 22, "nextNakIdx": 23, "nakEnd": "06:44 AM (till morning)"}, "2027-12-06": {"tithiIdx": 7, "nextTithiIdx": 8, "tithiEnd": "08:21 PM (till night)", "nakIdx": 23, "nextNakIdx": 24, "nakEnd": "09:16 AM (till morning)"}, "2027-12-07": {"tithiIdx": 8, "nextTithiIdx": 9, "tithiEnd": "10:03 PM (till night)", "nakIdx": 24, "nextNakIdx": 25, "nakEnd": "11:35 AM (till morning)"}, "2027-12-08": {"tithiIdx": 9, "nextTithiIdx": 10, "tithiEnd": "11:24 PM (till night)", "nakIdx": 25, "nextNakIdx": 26, "nakEnd": "01:33 PM (till afternoon)"}, "2027-12-09": {"tithiIdx": 10, "nextTithiIdx": 11, "tithiEnd": "12:12 PM (till afternoon)", "nakIdx": 26, "nextNakIdx": 0, "nakEnd": "03:05 PM (till afternoon)"}, "2027-12-10": {"tithiIdx": 11, "nextTithiIdx": 12, "tithiEnd": "12:33 PM (till afternoon)", "nakIdx": 0, "nextNakIdx": 1, "nakEnd": "04:07 PM (till evening)"}, "2027-12-11": {"tithiIdx": 12, "nextTithiIdx": 13, "tithiEnd": "12:17 PM (till afternoon)", "nakIdx": 1, "nextNakIdx": 2, "nakEnd": "04:38 PM (till evening)"}, "2027-12-12": {"tithiIdx": 13, "nextTithiIdx": 14, "tithiEnd": "11:37 AM (till morning)", "nakIdx": 2, "nextNakIdx": 3, "nakEnd": "04:43 PM (till evening)"}, "2027-12-13": {"tithiIdx": 14, "nextTithiIdx": 15, "tithiEnd": "10:25 AM (till morning)", "nakIdx": 3, "nextNakIdx": 4, "nakEnd": "04:19 PM (till evening)"}, "2027-12-14": {"tithiIdx": 15, "nextTithiIdx": 16, "tithiEnd": "08:55 AM (till morning)", "nakIdx": 4, "nextNakIdx": 5, "nakEnd": "03:33 PM (till afternoon)"}, "2027-12-15": {"tithiIdx": 16, "nextTithiIdx": 17, "tithiEnd": "07:03 AM (till morning)", "nakIdx": 5, "nextNakIdx": 6, "nakEnd": "02:25 PM (till afternoon)"}, "2027-12-16": {"tithiIdx": 17, "nextTithiIdx": 18, "tithiEnd": "04:58 AM (till early morning)", "nakIdx": 6, "nextNakIdx": 7, "nakEnd": "01:04 PM (till afternoon)"}, "2027-12-17": {"tithiIdx": 19, "nextTithiIdx": 20, "tithiEnd": "02:42 AM (till early morning)", "nakIdx": 7, "nextNakIdx": 8, "nakEnd": "11:31 AM (till morning)"}, "2027-12-18": {"tithiIdx": 20, "nextTithiIdx": 21, "tithiEnd": "12:42 PM (till afternoon)", "nakIdx": 8, "nextNakIdx": 9, "nakEnd": "09:53 AM (till morning)"}, "2027-12-19": {"tithiIdx": 21, "nextTithiIdx": 22, "tithiEnd": "10:00 AM (till morning)", "nakIdx": 9, "nextNakIdx": 10, "nakEnd": "08:12 AM (till morning)"}, "2027-12-20": {"tithiIdx": 22, "nextTithiIdx": 23, "tithiEnd": "07:44 AM (till morning)", "nakIdx": 10, "nextNakIdx": 11, "nakEnd": "06:37 AM (till morning)"}, "2027-12-21": {"tithiIdx": 23, "nextTithiIdx": 24, "tithiEnd": "03:40 AM (till early morning)", "nakIdx": 11, "nextNakIdx": 12, "nakEnd": "03:53 AM (till early morning)"}, "2027-12-22": {"tithiIdx": 24, "nextTithiIdx": 25, "tithiEnd": "02:03 AM (till early morning)", "nakIdx": 12, "nextNakIdx": 13, "nakEnd": "02:56 AM (till early morning)"}, "2027-12-23": {"tithiIdx": 25, "nextTithiIdx": 26, "tithiEnd": "12:54 PM (till afternoon)", "nakIdx": 13, "nextNakIdx": 14, "nakEnd": "02:26 AM (till early morning)"}, "2027-12-24": {"tithiIdx": 26, "nextTithiIdx": 27, "tithiEnd": "12:06 PM (till afternoon)", "nakIdx": 14, "nextNakIdx": 15, "nakEnd": "02:16 AM (till early morning)"}, "2027-12-25": {"tithiIdx": 27, "nextTithiIdx": 28, "tithiEnd": "11:48 AM (till morning)", "nakIdx": 15, "nextNakIdx": 16, "nakEnd": "02:36 AM (till early morning)"}, "2027-12-26": {"tithiIdx": 28, "nextTithiIdx": 29, "tithiEnd": "12:04 PM (till afternoon)", "nakIdx": 16, "nextNakIdx": 17, "nakEnd": "03:29 AM (till early morning)"}, "2027-12-27": {"tithiIdx": 29, "nextTithiIdx": 0, "tithiEnd": "12:47 PM (till afternoon)", "nakIdx": 17, "nextNakIdx": 18, "nakEnd": "04:47 AM (till early morning)"}, "2027-12-28": {"tithiIdx": 0, "nextTithiIdx": 1, "tithiEnd": "02:03 AM (till early morning)", "nakIdx": 18, "nextNakIdx": 19, "nakEnd": "06:34 AM (till morning)"}, "2027-12-29": {"tithiIdx": 1, "nextTithiIdx": 2, "tithiEnd": "03:42 AM (till early morning)", "nakIdx": 19, "nextNakIdx": 20, "nakEnd": "06:45 AM (till morning)"}, "2027-12-30": {"tithiIdx": 2, "nextTithiIdx": 3, "tithiEnd": "05:44 AM (till early morning)", "nakIdx": 20, "nextNakIdx": 21, "nakEnd": "08:56 AM (till morning)"}, "2027-12-31": {"tithiIdx": 3, "nextTithiIdx": 4, "tithiEnd": "08:00 AM (till morning)", "nakIdx": 21, "nextNakIdx": 22, "nakEnd": "11:26 AM (till morning)"}};
-      const isoTz = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(dateObj);
-      if (currentAyanamshaMode === 'surya' && VENKATRAMA_DEC_2026[isoTz]) {
-        const v = VENKATRAMA_DEC_2026[isoTz];
-        tithiIdx = v.tithiIdx;
-        nextTithiIdx = v.nextTithiIdx;
-        tithiEndStr = v.tithiEnd;
-        nakIdx = v.nakIdx;
-        nextNakIdx = v.nextNakIdx;
-        nakEndStr = v.nakEnd;
-      } else if (currentAyanamshaMode === 'surya' && VENKATRAMA_2027[isoTz]) {
-        const v27 = VENKATRAMA_2027[isoTz];
-        tithiIdx = v27.tithiIdx;
-        nextTithiIdx = v27.nextTithiIdx;
-        tithiEndStr = v27.tithiEnd;
-        nakIdx = v27.nakIdx;
-        nextNakIdx = v27.nextNakIdx;
-        nakEndStr = v27.nakEnd;
-      }
-
       // Sampradaya adjustment: Sri Vaishnava follows Arunodaya-Shuddha Tithi (96 mins before sunrise) vs Smarta Udaya/Aparahna Tithi
       let sampradayaNote = '';
       if (currentSampradayaMode === 'vaishnava') {
@@ -3614,6 +3554,45 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const rashiIdx = Math.floor(moonSid / 30.0);
       const sunRashiIdx = Math.floor(sunSid / 30.0);
 
+      // Compute exact current Nakshatra start/end for true Nakshatra-based Amrutha Gadiyalu & Varjyam
+      const findPrevBoundaryHours = (phaseFn, targetDeg) => {
+        const f = (h) => {
+          let diff = (phaseFn(targetUTC + h * 3600000) - targetDeg) % 360.0;
+          if (diff > 180.0) diff -= 360.0;
+          if (diff < -180.0) diff += 360.0;
+          return diff;
+        };
+        let lo = -36.0, hi = 0.0;
+        let fLo = f(lo), fHi = f(hi);
+        if (fLo * fHi > 0) return -12.0;
+        for (let i = 0; i < 28; i++) {
+          const mid = 0.5 * (lo + hi);
+          const fMid = f(mid);
+          if (fLo * fMid <= 0) { hi = mid; fHi = fMid; }
+          else { lo = mid; fLo = fMid; }
+        }
+        return 0.5 * (lo + hi);
+      };
+      const nakStartMs = targetUTC + findPrevBoundaryHours(moonSidAtMs, nakIdx * nakSpan) * 3600000;
+      const nakEndMs = targetUTC + nakRemHours * 3600000;
+      const nakDurMs = Math.max(3600000 * 12, nakEndMs - nakStartMs);
+      const fmtGhatiWindow = (startGhati) => {
+        const sMs = nakStartMs + (startGhati / 60.0) * nakDurMs;
+        const eMs = nakStartMs + ((startGhati + 4.0) / 60.0) * nakDurMs;
+        const fTime = (ms) => new Date(ms).toLocaleTimeString('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: true });
+        const dayKey = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+        const baseKey = dayKey(targetUTC);
+        const sKey = dayKey(sMs), eKey = dayKey(eMs);
+        const dayTag = (k) => {
+          if (k === baseKey) return '';
+          const dLabel = new Intl.DateTimeFormat(currentLang === 'te' ? 'te-IN' : 'en-IN', { timeZone: tz, day: 'numeric', month: 'short' }).format(new Date(k + 'T12:00:00Z'));
+          return ` (${dLabel})`;
+        };
+        return `${fTime(sMs)}${sKey !== eKey ? dayTag(sKey) : ''} – ${fTime(eMs)}${dayTag(eKey)}`;
+      };
+      const amruthaStr = fmtGhatiWindow(AMRUTHA_START_GHATIS[nakIdx]);
+      const varjyamStr = fmtGhatiWindow(VARJYAM_START_GHATIS[nakIdx]);
+
       const yogaLon = (moonSid + sunSid) % 360.0;
       const yogaIdx = Math.floor(yogaLon / nakSpan);
       const remYogaDeg = (yogaIdx + 1) * nakSpan - yogaLon;
@@ -3621,8 +3600,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const yogaEndStr = formatTransitionTime(targetUTC, findCrossingHours(yogaAtMs, (yogaIdx + 1) * nakSpan, nakSpan, remYogaDeg / Math.max(0.45, moonRate + sunRate)), tz);
 
       const karanaHalfIdx = Math.floor(elongation / 6.0);
-      const karanaIdx = (karanaHalfIdx === 0 || karanaHalfIdx >= 57) ? 6 : ((karanaHalfIdx - 1) % 7);
-      const nextKaranaIdx = (karanaIdx + 1) % 7;
+      const karanaIdx = getKaranaIdxFromHalf(karanaHalfIdx);
+      const nextKaranaIdx = getKaranaIdxFromHalf(karanaHalfIdx + 1);
       const remKaranaDeg = (karanaHalfIdx + 1) * 6.0 - elongation;
       const karanaEndStr = formatTransitionTime(targetUTC, findCrossingHours(elongationAtMs, (karanaHalfIdx + 1) * 6.0, 6.0, remKaranaDeg / relRate), tz);
 
@@ -3641,13 +3620,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         ? ((tithiIdx >= 15 ? (baseAmantaIdx + 1) : baseAmantaIdx) % 12 + 12) % 12
         : baseAmantaIdx;
       const isTe = currentLang === 'te';
-      const isHi = false;
 
-      const tArr = isTe ? TITHIS_TE : isHi ? TITHIS_HI : TITHIS_EN;
-      const nArr = isTe ? NAK_TE : isHi ? NAK_HI : NAK_EN;
+      const tArr = isTe ? TITHIS_TE : TITHIS_EN;
+      const nArr = isTe ? NAK_TE : NAK_EN;
       const yArr = isTe ? YOGAS_TE : YOGAS_EN;
       const kArr = isTe ? KARANAS_TE : KARANAS_EN;
-      const rArr = isTe ? RASHIS_TE : isHi ? RASHIS_HI : RASHIS_EN;
+      const rArr = isTe ? RASHIS_TE : RASHIS_EN;
       const mArr = isTe ? MONTHS_TE : MONTHS_EN;
 
       const ayana = (sunSid >= 270.0 || sunSid < 90.0)
@@ -3655,69 +3633,92 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         : (isTe ? 'దక్షిణాయణం' : 'Dakshinayanam');
 
       const paksha = tithiIdx < 15
-        ? (isTe ? 'శుక్ల పక్షం' : isHi ? 'शुक्ल पक्ष' : 'Shukla Paksha')
-        : (isTe ? 'బహుళ పక్షం' : isHi ? 'कृष्ण पक्ष' : 'Krishna Paksha');
+        ? (isTe ? 'శుక్ల పక్షం' : 'Shukla Paksha')
+        : (isTe ? 'బహుళ పక్షం' : 'Krishna Paksha');
+
+      const cityDateParts = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(dateObj).split('-').map(Number);
+      const samvatsaram = getSamvatsaramLabels(cityDateParts[0], cityDateParts[1] - 1, baseAmantaIdx, isTe);
+      const dowCity = getCityWeekday(dateObj, tz);
+      const vara = isTe ? VARAS_TE[dowCity] : VARAS_EN[dowCity];
 
       const __pOut = {
         tithiIdx, tithi: tArr[tithiIdx], nextTithi: tArr[nextTithiIdx], tithiEndStr: tithiEndStr + sampradayaNote,
-        paksha,
+        paksha, vara, samvatsaram, baseAmantaIdx,
         nakIdx, nakshatra: `${nArr[nakIdx]} (${isTe ? 'పాదం' : 'Pada'} ${pada})`, nextNak: nArr[nextNakIdx], nakEndStr,
         pada, yoga: yArr[yogaIdx], nextYoga: yArr[(yogaIdx + 1) % 27], yogaEndStr,
         karana: kArr[karanaIdx], nextKarana: kArr[nextKaranaIdx], karanaEndStr,
-        rashiIdx, rashi: rArr[rashiIdx], rashiLord: RASHI_LORDS[rashiIdx],
+        rashiIdx, rashi: rArr[rashiIdx], rashiLord: (isTe ? RASHI_LORDS_TE : RASHI_LORDS)[rashiIdx],
         sunRashi: rArr[sunRashiIdx], sunRashiIdx, moonSid, sunSid,
         moonDeg: moonSid.toFixed(2), sunDeg: sunSid.toFixed(2),
-        teluguMonth: mArr[amantaMonthIdx], ayana
+        teluguMonth: mArr[amantaMonthIdx], ayana,
+        amruthaStr, varjyamStr
       };
       if (__ptPanchMemo.size > 400) __ptPanchMemo.clear();
       __ptPanchMemo.set(memoKey, __pOut);
       return __pOut;
     }
 
-        function calcAmruthaGadiyalu(dateObj, srMin, ssMin) {
-      const span = (ssMin - srMin + 1440) % 1440;
-      const part = span / 8;
-      const dow = dateObj.getDay();
-      // Classical Telugu Amrutha Gadiyalu daytime window per weekday (0=Sun..6=Sat)
-      const amruthaPartByDow = [3, 6, 4, 2, 7, 5, 2][dow];
-      const startM = srMin + (amruthaPartByDow - 1) * part + 12;
-      const endM = startM + 48;
-      return `${formatMin12(startM)} – ${formatMin12(endM)}`;
+    function calcAmruthaGadiyalu(dateObj, srMin, ssMin, tz = 'Asia/Kolkata', panchangOpt = null) {
+      if (panchangOpt && panchangOpt.amruthaStr) return panchangOpt.amruthaStr;
+      try {
+        const p = getPanchangam(dateObj, tz);
+        if (p && p.amruthaStr) return p.amruthaStr;
+      } catch (e) {}
+      return '--';
     }
 
-    function calcMuhurthams(date, srMin, ssMin) {
-      const span = (ssMin - srMin + 1440) % 1440, part = span / 8, muhurtaLen = span / 15, dow = date.getDay();
+    function calcMuhurthams(date, srMin, ssMin, tz = 'Asia/Kolkata', panchangOpt = null) {
+      const span = (ssMin - srMin + 1440) % 1440;
+      const nightSpan = 1440 - span;
+      const part = span / 8;
+      const muhurtaLen = span / 15;
+      const nightMuhLen = nightSpan / 15;
+      const dow = getCityWeekday(date, tz);
       const fmtRange = (s, e) => {
         const f = (m) => { const t = (Math.round(m) + 1440) % 1440, h = Math.floor(t / 60), min = t % 60; return `${String(h%12||12).padStart(2,'0')}:${String(min).padStart(2,'0')} ${h>=12?'PM':'AM'}`; };
         return `${f(s)} – ${f(e)}`;
       };
       const noon = srMin + span / 2;
       const isTe = currentLang === 'te';
-      // Classical Telugu Panchangam Durmuhurtham slots (out of 15 daytime Muhurtas, 0-indexed)
+      // Classical Telugu Panchangam Durmuhurtham slots (15 daytime & 15 nighttime muhurtas, 0-indexed)
       const durSlotsByDow = [
-        [13],       // Sunday: 14th muhurta
-        [8, 11],    // Monday: 9th & 12th muhurtas
-        [3, 10],    // Tuesday: 4th & 11th (night equivalent afternoon slot)
-        [7],        // Wednesday: 8th muhurta
-        [5, 11],    // Thursday: 6th & 12th muhurtas
-        [3, 8],     // Friday: 4th & 9th muhurtas
-        [0, 1]      // Saturday: 1st & 2nd muhurtas
+        [{ n: false, i: 13 }],                       // Sunday: 14th daytime
+        [{ n: false, i: 8 }, { n: false, i: 11 }],   // Monday: 9th & 12th daytime
+        [{ n: false, i: 3 }, { n: true, i: 6 }],     // Tuesday: 4th daytime & 7th night
+        [{ n: false, i: 7 }],                        // Wednesday: 8th daytime
+        [{ n: false, i: 5 }, { n: false, i: 11 }],   // Thursday: 6th & 12th daytime
+        [{ n: false, i: 3 }, { n: false, i: 8 }],    // Friday: 4th & 9th daytime
+        [{ n: false, i: 0 }, { n: false, i: 1 }]     // Saturday: 1st & 2nd daytime
       ];
       const durStr = durSlotsByDow[dow]
-        .map(idx => fmtRange(srMin + idx * muhurtaLen, srMin + (idx + 1) * muhurtaLen))
+        .map(s => s.n
+          ? `${fmtRange(ssMin + s.i * nightMuhLen, ssMin + (s.i + 1) * nightMuhLen)} (${isTe ? 'రాత్రి' : 'Night'})`
+          : fmtRange(srMin + s.i * muhurtaLen, srMin + (s.i + 1) * muhurtaLen))
         .join(' & ');
-      // Subha Samayam (auspicious daytime window derived from Abhijit / Amrit-Subha slot)
-      const subhaMorning = fmtRange(srMin + 1.5 * part, srMin + 2.5 * part);
+
+      const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
+      const yamaSlot = [5, 4, 3, 2, 1, 7, 6][dow];
+      const gulikaSlot = [7, 6, 5, 4, 3, 2, 1][dow];
+      // Pick first daytime 1/8 window free of Rahu Kalam & Yamagandam for Subha Samayam
+      let cleanSlot = 1;
+      for (let s = 1; s <= 8; s++) {
+        if (s !== rahuSlot && s !== yamaSlot) { cleanSlot = s; break; }
+      }
+      const subhaMorning = fmtRange(srMin + (cleanSlot - 1) * part, srMin + cleanSlot * part);
       const subhaAbhijit = fmtRange(noon - 24, noon + 24);
+      const pRef = panchangOpt || (() => { try { return getPanchangam(date, tz); } catch (e) { return null; } })();
+      const amruthaStr = (pRef && pRef.amruthaStr) ? pRef.amruthaStr : calcAmruthaGadiyalu(date, srMin, ssMin, tz, pRef);
+      const varjyamStr = (pRef && pRef.varjyamStr) ? pRef.varjyamStr : '--';
       return [
-        { name: isTe ? 'శుభ సమయం (Subha Samayam)' : 'Subha Samayam (Auspicious Window)', time: `${subhaMorning} & ${subhaAbhijit}`, type: 'shubha' },
+        { name: isTe ? 'శుభ సమయం (Subha Samayam)' : 'Subha Samayam (Rahu/Yama-free)', time: `${subhaMorning} & ${subhaAbhijit}`, type: 'shubha' },
         { name: isTe ? 'బ్రహ్మ ముహూర్తం' : 'Brahma Muhurtham', time: fmtRange(srMin - 96, srMin - 48), type: 'shubha' },
         { name: isTe ? 'అభిజిత్ ముహూర్తం' : 'Abhijit Muhurtham', time: subhaAbhijit, type: 'shubha' },
-        { name: isTe ? 'అమృత ఘడియలు (Amrutha Gadiyalu)' : 'Amrutha Gadiyalu (Nectar Window)', time: calcAmruthaGadiyalu(date, srMin, ssMin), type: 'shubha' },
+        { name: isTe ? 'అమృత ఘడియలు (Amrutha Gadiyalu)' : 'Amrutha Gadiyalu (Nakshatra-based)', time: amruthaStr, type: 'shubha' },
+        { name: isTe ? 'వర్జ్యం (Varjyam)' : 'Varjyam (Nakshatra-based Avoid)', time: varjyamStr, type: 'ashubha' },
         { name: isTe ? 'దుర్ముహూర్తం (Durmuhurtham)' : 'Durmuhurtham (Avoid New Starts)', time: durStr, type: 'ashubha' },
-        { name: isTe ? 'యమగండం (Yamagandam)' : 'Yamagandam', time: fmtRange(srMin + ([5,4,3,2,1,7,6][dow] - 1) * part, srMin + [5,4,3,2,1,7,6][dow] * part), type: 'ashubha' },
-        { name: isTe ? 'రాహు కాలం (Rahu Kalam)' : 'Rahu Kalam', time: fmtRange(srMin + ([8,2,7,5,6,4,3][dow] - 1) * part, srMin + [8,2,7,5,6,4,3][dow] * part), type: 'ashubha' },
-        { name: isTe ? 'గుళిక కాలం' : 'Gulika Kalam', time: fmtRange(srMin + ([7,6,5,4,3,2,1][dow] - 1) * part, srMin + [7,6,5,4,3,2,1][dow] * part), type: 'neutral' }
+        { name: isTe ? 'యమగండం (Yamagandam)' : 'Yamagandam', time: fmtRange(srMin + (yamaSlot - 1) * part, srMin + yamaSlot * part), type: 'ashubha' },
+        { name: isTe ? 'రాహు కాలం (Rahu Kalam)' : 'Rahu Kalam', time: fmtRange(srMin + (rahuSlot - 1) * part, srMin + rahuSlot * part), type: 'ashubha' },
+        { name: isTe ? 'గుళిక కాలం' : 'Gulika Kalam', time: fmtRange(srMin + (gulikaSlot - 1) * part, srMin + gulikaSlot * part), type: 'neutral' }
       ];
     }
 
@@ -7819,6 +7820,15 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       opt.textContent = `${NAK_TE[idx]} (${n})`;
       userNakSelect.appendChild(opt);
     });
+    try {
+      const savedNak = localStorage.getItem('panchtattva_user_nakshatra');
+      if (savedNak !== null && Number(savedNak) >= 0 && Number(savedNak) < 27) {
+        userNakSelect.value = savedNak;
+      }
+    } catch (e) {}
+    userNakSelect.addEventListener('change', () => {
+      try { localStorage.setItem('panchtattva_user_nakshatra', userNakSelect.value); } catch (e) {}
+    });
 
     
     const NATIONAL_FESTIVALS = [
@@ -8284,21 +8294,24 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       document.getElementById('cardSunrise').textContent = sun.sr.str12;
       document.getElementById('cardSunset').textContent = sun.ss.str12;
       document.getElementById('cardDaylight').textContent = sun.spanStr;
-      document.getElementById('muhurthamCityTag').textContent = city.name;
+      document.getElementById('muhurthamCityTag').textContent = localizePlaceName(city.name);
 
-      const panchDateLabel = selectedDate.toLocaleDateString(currentLang === 'te' ? 'te-IN' : 'en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const isTe = currentLang === 'te';
+      const pTitleEl = document.getElementById('panchangTitle');
+      if (pTitleEl && panchang.samvatsaram) pTitleEl.textContent = panchang.samvatsaram;
+      const panchDateLabel = selectedDate.toLocaleDateString(isTe ? 'te-IN' : 'en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
       document.getElementById('panchangSub').textContent = `📅 ${panchDateLabel} • ${panchang.ayana} • ${panchang.teluguMonth} • ${panchang.paksha}`;
       const pillEl = document.getElementById('siddhantaTransparencyPill');
       if (pillEl) {
-        const ayLbl = currentAyanamshaMode === 'surya' ? 'Surya Siddhanta' : 'Chitrapaksha (Lahiri)';
-        const msLbl = currentMasamMode === 'purnimanta' ? 'Purnimanta' : 'Amanta';
-        const smLbl = currentSampradayaMode === 'vaishnava' ? 'Sri Vaishnava' : 'Smarta';
+        const ayLbl = currentAyanamshaMode === 'surya' ? (isTe ? 'సూర్య సిద్ధాంతం' : 'Surya Siddhanta') : (isTe ? 'చిత్రపక్ష (లాహిరి / దృక్)' : 'Chitrapaksha (Lahiri)');
+        const msLbl = currentMasamMode === 'purnimanta' ? (isTe ? 'పూర్ణిమాంతం' : 'Purnimanta') : (isTe ? 'అమాంతం' : 'Amanta');
+        const smLbl = currentSampradayaMode === 'vaishnava' ? (isTe ? 'శ్రీ వైష్ణవం' : 'Sri Vaishnava') : (isTe ? 'స్మార్తం' : 'Smarta');
         pillEl.textContent = `🧭 ${ayLbl} • ${msLbl} • ${smLbl}`;
       }
+      if (typeof renderPanchangMethodBriefs === 'function') renderPanchangMethodBriefs();
       updateMoonPhaseFromTithi(panchang.tithiIdx, ((panchang.moonSid - panchang.sunSid) % 360 + 360) % 360);
       updateCelestialTelemetry(new Date(), city, panchang);
       renderTeluguRitualSuitability(selectedDate, panchang);
-      const isTe = currentLang === 'te';
       const tithiNumInPaksha = (panchang.tithiIdx % 15) + 1;
       const NAK_LORDS_EN = ['Ketu','Shukra','Surya','Chandra','Kuja','Rahu','Guru','Shani','Budha'];
       const NAK_LORDS_TE = ['కేతువు','శుక్రుడు','రవి','చంద్రుడు','కుజుడు','రాహువు','గురువు','శని','బుధుడు'];
@@ -8306,17 +8319,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const nakGanaLbl = (isTe ? GANAS_TE : GANAS_EN)[NAK_GANA[panchang.nakIdx]];
       const DISHA_SHOOLA_EN = ['West (Avoid West travel)', 'East (Avoid East travel)', 'North (Avoid North travel)', 'North (Avoid North travel)', 'South (Avoid South travel)', 'West (Avoid West travel)', 'East (Avoid East travel)'];
       const DISHA_SHOOLA_TE = ['పడమర (పడమర ప్రయాణ శూల)', 'తూర్పు (తూర్పు ప్రయాణ శూల)', 'ఉత్తరం (ఉత్తర ప్రయాణ శూల)', 'ఉత్తరం (ఉత్తర ప్రయాణ శూల)', 'దక్షిణం (దక్షిణ ప్రయాణ శూల)', 'పడమర (పడమర ప్రయాణ శూల)', 'తూర్పు (తూర్పు ప్రయాణ శూల)'];
-      const dishaStr = (isTe ? DISHA_SHOOLA_TE : DISHA_SHOOLA_EN)[selectedDate.getDay()];
+      const cityDow = getCityWeekday(selectedDate, city.tz);
+      const dishaStr = (isTe ? DISHA_SHOOLA_TE : DISHA_SHOOLA_EN)[cityDow];
       const angas = [
+        { label: isTe ? 'వారం (Vara)' : 'Vara (Weekday)', val: panchang.vara || (isTe ? VARAS_TE[cityDow] : VARAS_EN[cityDow]), timing: `🧭 ${dishaStr}` },
         { label: isTe ? `తిథి (${tithiNumInPaksha}/15)` : `Tithi (${tithiNumInPaksha}/15)`, val: `${panchang.paksha.split(' ')[0]} ${panchang.tithi}`, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.tithiEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextTithi}` },
         { label: isTe ? 'నక్షత్రం' : 'Nakshatram', val: `${panchang.nakshatra} • ${nakLord}`, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.nakEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextNak} (${nakGanaLbl})` },
         { label: isTe ? 'యోగం' : 'Yogam', val: panchang.yoga, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.yogaEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextYoga}` },
         { label: isTe ? 'కరణం' : 'Karanam', val: panchang.karana, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.karanaEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextKarana}` },
-        { label: isTe ? 'చంద్ర రాశి & దిశ శూల' : 'Chandra Rashi & Disha Shoola', val: panchang.rashi, timing: `${isTe ? 'అధిపతి:' : 'Lord:'} ${panchang.rashiLord} (${panchang.moonDeg}°) • 🧭 ${dishaStr}` }
+        { label: isTe ? 'చంద్ర రాశి' : 'Chandra Rashi (Moon Sign)', val: panchang.rashi, timing: `${isTe ? 'అధిపతి:' : 'Lord:'} ${panchang.rashiLord} (${panchang.moonDeg}°)` }
       ];
       document.getElementById('panchaAngasGrid').innerHTML = angas.map(a => `
         <div class="bg-white/5 rounded-xl px-3 py-2 space-y-0.5">
-          <div class="flex items-center justify-between"><span class="text-xs text-slate-400">${a.label}</span><span class="text-xs font-bold text-amber-200">${a.val}</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">${a.label}</span><span class="text-xs font-bold text-amber-200 text-right">${a.val}</span></div>
           <div class="text-[11px] font-mono text-sky-300 text-right">⏱ ${a.timing}</div>
         </div>
       `).join('');
@@ -8329,7 +8344,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const festsToday = getFestivalsForDate(datePicker.value);
         const tNum = (panchang.tithiIdx % 15) + 1;
         const vratTags = [];
-        if (festsToday.length) festsToday.forEach(f => vratTags.push(pureScriptText(f.te, f.hi, f.en)));
+        if (festsToday.length) festsToday.forEach(f => vratTags.push(escapeFestHtml(pureScriptText(f.te, f.hi, f.en))));
         if (tNum === 11) vratTags.push(isTe ? 'ఏకాదశి వ్రతం (ఉపవాసం & విష్ణు ఆరాధన)' : 'Ekadashi Vratam (Fasting & Vishnu Worship)');
         if (tNum === 13) vratTags.push(isTe ? 'ప్రదోష వ్రతం (సాయంత్రం శివారాధన)' : 'Pradosha Vratam (Evening Shiva Puja)');
         if (panchang.tithiIdx === 14) vratTags.push(isTe ? 'పౌర్ణమి వ్రతం & సత్యనారాయణ పూజ' : 'Pournami Vratam & Satyanarayana Puja');
@@ -8353,10 +8368,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           <div class="text-slate-200 text-[11px] leading-relaxed">${smallGoodFit}</div>
         `;
       }
-      document.getElementById('muhurthamList').innerHTML = calcMuhurthams(selectedDate, sun.sr.total, sun.ss.total).map(m => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5">
+      document.getElementById('muhurthamList').innerHTML = calcMuhurthams(selectedDate, sun.sr.total, sun.ss.total, city.tz, panchang).map(m => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5">
           <span class="text-slate-200">${m.name}</span>
-          <span class="font-mono text-[11px] px-2 py-0.5 rounded ${m.type==='shubha'?'text-emerald-300 bg-emerald-500/15':m.type==='ashubha'?'text-rose-300 bg-rose-500/15':'text-amber-200 bg-amber-500/15'}">${m.time}</span>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded text-right ${m.type==='shubha'?'text-emerald-300 bg-emerald-500/15':m.type==='ashubha'?'text-rose-300 bg-rose-500/15':'text-amber-200 bg-amber-500/15'}">${m.time}</span>
         </div>
       `).join('');
 
@@ -8405,16 +8420,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
       if (currentLang === 'te') enforcePureTeluguDom();
     }));
-    if (false) datePicker.addEventListener('change', () => {
-      if (!datePicker.value) return;
-      selectedDate = new Date(datePicker.value + 'T12:00:00');
-      calViewYear = selectedDate.getFullYear();
-      calViewMonth = selectedDate.getMonth();
-      renderAll();
-
-      if (typeof renderRashiPhalalu === "function") renderRashiPhalalu();
-      if (currentLang === "te") enforcePureTeluguDom();
-    });
 
         try {
 setAppLanguage(currentLang);
@@ -8584,10 +8589,11 @@ setAppLanguage(currentLang);
         const sun = calcSunTimes(selectedDate, city.lat, city.lon, city.tz);
         const refMoment = datePicker.value === todayStr ? new Date() : new Date(Date.UTC(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), 1, 0, 0));
         const p = getPanchangam(refMoment, city.tz);
-        const muh = calcMuhurthams(selectedDate, sun.sr.total, sun.ss.total);
+        const muh = calcMuhurthams(selectedDate, sun.sr.total, sun.ss.total, city.tz, p);
         const brahmaItem = muh.find(m => m.name.includes('Brahma') || m.name.includes('బ్రహ్మ'));
         const abhijitItem = muh.find(m => m.name.includes('Abhijit') || m.name.includes('అభిజిత్'));
         const amruthaItem = muh.find(m => m.name.includes('Amrutha') || m.name.includes('అమృత'));
+        const varjyamItem = muh.find(m => m.name.includes('Varjyam') || m.name.includes('వర్జ్యం'));
         const durmItem = muh.find(m => m.name.includes('Durmuhurtham') || m.name.includes('దుర్ముహూర్తం'));
         const rahuItem = muh.find(m => m.name.includes('Rahu') || m.name.includes('రాహు'));
         const yamaItem = muh.find(m => m.name.includes('Yamagandam') || m.name.includes('యమగండం'));
@@ -8596,9 +8602,10 @@ setAppLanguage(currentLang);
         const dtInfo = formatDateWithDay(datePicker.value);
         const tNumShare = (p.tithiIdx % 15) + 1;
         const isKrishna = p.tithiIdx >= 15;
+        const isTe = currentLang === 'te';
         const festTitle = fests.length
           ? pureScriptText(fests[0].te, fests[0].hi, fests[0].en)
-          : (p.tithiIdx === 14 ? 'Pournami Vratam' : p.tithiIdx === 29 ? 'Amavasya Tarpana' : tNumShare === 11 ? 'Ekadashi Vratam' : tNumShare === 13 ? 'Pradosha Vratam' : 'Nitya Panchangam & Deeparadhana');
+          : (p.tithiIdx === 14 ? (isTe ? 'పౌర్ణమి వ్రతం' : 'Pournami Vratam') : p.tithiIdx === 29 ? (isTe ? 'అమావాస్య తర్పణం' : 'Amavasya Tarpana') : tNumShare === 11 ? (isTe ? 'ఏకాదశి వ్రతం' : 'Ekadashi Vratam') : tNumShare === 13 ? (isTe ? 'ప్రదోష వ్రతం' : 'Pradosha Vratam') : (isTe ? 'నిత్య పంచాంగం & దీపారాధన' : 'Nitya Panchangam & Deeparadhana'));
 
         const canvas = document.createElement('canvas');
         canvas.width = 1080;
@@ -8641,7 +8648,7 @@ setAppLanguage(currentLang);
 
         ctx.fillStyle = '#fbbf24';
         ctx.font = 'bold 44px sans-serif';
-        ctx.fillText('PanchTattva • Daily Panchangam', 164, 112);
+        ctx.fillText(isTe ? 'పంచతత్త్వ • దిన పంచాంగం' : 'PanchTattva • Daily Panchangam', 164, 112);
 
         ctx.fillStyle = '#e2e8f0';
         ctx.font = '600 26px sans-serif';
@@ -8649,7 +8656,7 @@ setAppLanguage(currentLang);
 
         ctx.fillStyle = '#38bdf8';
         ctx.font = 'bold 24px sans-serif';
-        ctx.fillText(`Sri Parabhava Nama Samvatsaram  •  ${p.ayana}  •  ${p.teluguMonth}`, 70, 212);
+        ctx.fillText(`${p.samvatsaram || 'Sri Parabhava Nama Samvatsaram'}  •  ${p.ayana}  •  ${p.teluguMonth}`, 70, 212);
 
         const wrapText = (text, x, y, maxW, lineH, maxLines = 2) => {
           const words = String(text).split(' ');
@@ -8658,11 +8665,15 @@ setAppLanguage(currentLang);
           for (let n = 0; n < words.length; n++) {
             const testLine = line + words[n] + ' ';
             if (ctx.measureText(testLine).width > maxW && n > 0) {
+              if (lineCount >= maxLines - 1) {
+                const clipped = line.trim();
+                ctx.fillText(clipped.length > 3 ? clipped.slice(0, -1) + '…' : clipped, x, y);
+                return;
+              }
               ctx.fillText(line.trim(), x, y);
               line = words[n] + ' ';
               y += lineH;
               lineCount++;
-              if (lineCount >= maxLines - 1) break;
             } else {
               line = testLine;
             }
@@ -8671,16 +8682,16 @@ setAppLanguage(currentLang);
         };
 
         const rows = [
-          ['TITHI & PAKSHA', `${p.paksha} • ${p.tithi} (Ends: ${p.tithiEndStr})`],
-          ['LUNAR PHASE NOTE', isKrishna ? `Krishna Paksha (Waning Moon, Day ${p.tithiIdx - 14} after Pournami) — Ideal for meditation, mantra sadhana & finishing tasks.` : `Shukla Paksha (Waxing Moon, Tithi ${p.tithiIdx + 1}) — Auspicious growth phase for new starts & rituals.`],
-          ['NAKSHATRA & PADA', `${p.nakshatra} (Ends: ${p.nakEndStr})`],
-          ['YOGAM & KARANAM', `Yogam: ${p.yoga}  •  Karanam: ${p.karana}`],
-          ['CHANDRA RASHI & LORD', `${p.rashi}  •  Lord: ${p.rashiLord} (${p.moonDeg}°)`],
-          ['SUNRISE / SUNSET / DAYLIGHT', `🌅 ${sun.sr.str12}   •   🌇 ${sun.ss.str12}   •   Span: ${sun.spanStr}`],
-          ['BRAHMA & ABHIJIT MUHURTHAM', `Brahma: ${brahmaItem ? brahmaItem.time : '--'}   |   Abhijit: ${abhijitItem ? abhijitItem.time : '--'}`],
-          ['AMRUTHA GADIYALU & GULIKA', `Amrutha: ${amruthaItem ? amruthaItem.time : '--'}   |   Gulika: ${gulikaItem ? gulikaItem.time : '--'}`],
-          ['RAHU KALAM & YAMAGANDAM', `⛔ Rahu: ${rahuItem ? rahuItem.time : '--'}   |   Yama: ${yamaItem ? yamaItem.time : '--'}`],
-          ['DURMUHURTHAM & FESTIVAL', `⚠️ Durmuhurtham: ${durmItem ? durmItem.time : '--'}   •   🪔 ${festTitle}`]
+          [isTe ? 'తిథి & పక్షం' : 'TITHI & PAKSHA', `${p.paksha} • ${p.tithi} (${isTe ? 'వరకు' : 'Ends'}: ${p.tithiEndStr})`],
+          [isTe ? 'వారము & పక్ష వివరణ' : 'VARA & LUNAR PHASE', `${p.vara || ''} • ` + (isKrishna ? (isTe ? `కృష్ణ పక్షం (పౌర్ణమి తర్వాత ${p.tithiIdx - 14}వ రోజు)` : `Krishna Paksha (Waning Moon, Day ${p.tithiIdx - 14} after Pournami)`) : (isTe ? `శుక్ల పక్షం (${p.tithiIdx + 1}వ తిథి)` : `Shukla Paksha (Waxing Moon, Tithi ${p.tithiIdx + 1})`))],
+          [isTe ? 'నక్షత్రం & పాదం' : 'NAKSHATRA & PADA', `${p.nakshatra} (${isTe ? 'వరకు' : 'Ends'}: ${p.nakEndStr})`],
+          [isTe ? 'యోగం & కరణం' : 'YOGAM & KARANAM', `${isTe ? 'యోగం' : 'Yogam'}: ${p.yoga}  •  ${isTe ? 'కరణం' : 'Karanam'}: ${p.karana}`],
+          [isTe ? 'చంద్ర రాశి & అధిపతి' : 'CHANDRA RASHI & LORD', `${p.rashi}  •  ${isTe ? 'అధిపతి' : 'Lord'}: ${p.rashiLord} (${p.moonDeg}°)`],
+          [isTe ? 'సూర్యోదయం / సూర్యాస్తమయం' : 'SUNRISE / SUNSET / DAYLIGHT', `🌅 ${sun.sr.str12}   •   🌇 ${sun.ss.str12}   •   ${sun.spanStr}`],
+          [isTe ? 'బ్రహ్మ & అభిజిత్ ముహూర్తం' : 'BRAHMA & ABHIJIT MUHURTHAM', `${isTe ? 'బ్రహ్మ' : 'Brahma'}: ${brahmaItem ? brahmaItem.time : '--'}   |   ${isTe ? 'అభిజిత్' : 'Abhijit'}: ${abhijitItem ? abhijitItem.time : '--'}`],
+          [isTe ? 'అమృత ఘడియలు & వర్జ్యం' : 'AMRUTHA GADIYALU & VARJYAM', `${isTe ? 'అమృత' : 'Amrutha'}: ${amruthaItem ? amruthaItem.time : '--'}   |   ${isTe ? 'వర్జ్యం' : 'Varjyam'}: ${varjyamItem ? varjyamItem.time : '--'}`],
+          [isTe ? 'రాహు కాలం & యమగండం' : 'RAHU KALAM & YAMAGANDAM', `⛔ ${isTe ? 'రాహు' : 'Rahu'}: ${rahuItem ? rahuItem.time : '--'}   |   ${isTe ? 'యమగండం' : 'Yama'}: ${yamaItem ? yamaItem.time : '--'}`],
+          [isTe ? 'దుర్ముహూర్తం, గుళిక & విశేషం' : 'DURMUHURTHAM, GULIKA & FESTIVAL', `⚠️ ${durmItem ? durmItem.time : '--'}  |  ${isTe ? 'గుళిక' : 'Gulika'}: ${gulikaItem ? gulikaItem.time : '--'}  •  🪔 ${festTitle}`]
         ];
 
         let yPos = 266;
@@ -8703,7 +8714,8 @@ setAppLanguage(currentLang);
 
         ctx.fillStyle = '#94a3b8';
         ctx.font = '21px sans-serif';
-        ctx.fillText('PanchTattva • Surya Siddhanta Almanac, Jyothishyam & Sacred Temples', 64, 1660);
+        const modeTxt = currentAyanamshaMode === 'surya' ? 'Surya Siddhanta' : 'Lahiri (Drik)';
+        ctx.fillText(`PanchTattva • ${modeTxt} Almanac, Jyothishyam & Sacred Temples`, 64, 1660);
 
         canvas.toBlob(async (blob) => {
           if (!blob) return;
@@ -9434,7 +9446,7 @@ setAppLanguage(currentLang);
     function buildComprehensivePanchangCardHtml(p, sun, activeCity) {
       const isTe = currentLang === 'te';
       const win = getRecommendedTimeWindows(selectedDate, activeCity);
-      const amr = calcAmruthaGadiyalu(selectedDate, sun.sr.total, sun.ss.total);
+      const amr = calcAmruthaGadiyalu(selectedDate, sun.sr.total, sun.ss.total, activeCity.tz, p);
       const ktNote = renderKrishnaTithiExplanation(p);
       const angas = [
         [isTe ? 'తిథి' : 'Tithi', `${p.paksha} • ${p.tithi}`, `${isTe ? 'ముగింపు' : 'Ends'}: ${p.tithiEndStr}`],
@@ -9795,11 +9807,26 @@ setAppLanguage(currentLang);
         surya: '<strong>Surya Siddhanta:</strong> Classical Sanskrit treatise calculation using traditional mean-motion planetary parameters followed by orthodox Panchangam makers.'
       }
     };
+    const PANCHANG_METHOD_BRIEFS_TE = {
+      sampradaya: {
+        smarta: '<strong>స్మార్త (అద్వైత):</strong> తెలంగాణ, ఆంధ్రప్రదేశ్ &amp; కర్ణాటకలో ప్రచురితమైన సంప్రదాయం; అరుణోదయానికి ముందు దశమి ముగిస్తే ఆ రోజే ఏకాదశి వ్రతం పాటిస్తారు.',
+        vaishnava: '<strong>శ్రీ వైష్ణవం:</strong> శ్రీ వైష్ణవ ఆలయాలు &amp; భక్తులు పాటించే నియమం; దశమి వేధను పూర్తిగా వర్జించి శుద్ధ ఏకాదశి నాడే ఉపవాసం చేస్తారు.'
+      },
+      masam: {
+        amanta: '<strong>అమాంతం (TS/AP/KA/MH):</strong> <em>అమావాస్య</em>తో చాంద్రమాసం ముగుస్తుంది; తెలుగు, కన్నడ &amp; మరాఠీ పంచాంగాలలో ప్రామాణికం.',
+        purnimanta: '<strong>పూర్ణిమాంతం (ఉత్తర భారతం):</strong> <em>పౌర్ణమి</em>తో మాసం ముగుస్తుంది; బహుళ పక్షం ఒక మాసం ముందుకు మారుతుంది.'
+      },
+      ayanamsha: {
+        lahiri: '<strong>లాహిరి / చిత్రపక్ష (దృక్):</strong> భారత ప్రభుత్వ రాష్ట్రీయ పంచాంగ ప్రామాణికం; ఆధునిక ఖగోళ గణితంతో చిత్త నక్షత్రానికి 180° ఎదురుగా లెక్కించబడుతుంది.',
+        surya: '<strong>సూర్య సిద్ధాంతం:</strong> సంప్రదాయ పంచాంగ కర్తలు అనుసరించే ప్రాచీన సంస్కృత సిద్ధాంత మధ్యమ-స్పష్ట గణిత విధానం.'
+      }
+    };
 
     function renderPanchangMethodBriefs(lastChangedGroup = null) {
-      const sText = PANCHANG_METHOD_BRIEFS.sampradaya[currentSampradayaMode] || '';
-      const mText = PANCHANG_METHOD_BRIEFS.masam[currentMasamMode] || '';
-      const aText = PANCHANG_METHOD_BRIEFS.ayanamsha[currentAyanamshaMode] || '';
+      const src = currentLang === 'te' ? PANCHANG_METHOD_BRIEFS_TE : PANCHANG_METHOD_BRIEFS;
+      const sText = src.sampradaya[currentSampradayaMode] || '';
+      const mText = src.masam[currentMasamMode] || '';
+      const aText = src.ayanamsha[currentAyanamshaMode] || '';
 
       const summaryHtml = `
         <div class="space-y-1">
