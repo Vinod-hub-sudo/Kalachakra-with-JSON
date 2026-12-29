@@ -12,6 +12,7 @@
     }
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       background: transparent !important;
       color: #f8fafc;
       padding-top: env(safe-area-inset-top);
@@ -142,5 +143,144 @@ body.te-font-lg .font-telugu {
   }
   .glass {
     border-radius: 16px;
+  }
+}
+
+/* Mobile viewport, safe-area and touch-target fixes */
+#swUpdateBanner,
+#welcomeGateModal,
+#personalEventEditModal,
+#moneyEditPanel,
+#fuelEditPanel,
+#templeModal {
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+#swUpdateBanner,
+#welcomeGateModal {
+  overflow-y: auto;
+}
+
+#ptNavDrawer {
+  height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+nav[role="tablist"] {
+  min-height: calc(58px + env(safe-area-inset-bottom));
+}
+
+nav[role="tablist"] .nav-btn {
+  min-height: 44px;
+}
+
+#jumpToBottomBanner {
+  bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 480px) {
+  header {
+    padding-top: calc(6px + env(safe-area-inset-top));
+  }
+
+  header h1,
+  header #appSubtitle {
+    display: none;
+  }
+
+  header button,
+  header select,
+  header label {
+    min-height: 44px;
+  }
+
+  header button,
+  header label {
+    min-width: 44px;
+  }
+
+  header #headerAuthBtn {
+    max-width: 72px;
+  }
+
+  header #headerAuthLabel {
+    display: none;
+  }
+
+  nav[role="tablist"] {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  nav[role="tablist"] [id^="nav-lbl-"] {
+    max-width: 52px;
+    font-size: 10px;
+  }
+
+  #swUpdateBanner,
+  #welcomeGateModal,
+  #personalEventEditModal,
+  #moneyEditPanel,
+  #fuelEditPanel,
+  #templeModal {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  #swUpdateBanner > div,
+  #welcomeGateModal > div,
+  #personalEventEditModal > div,
+  #moneyEditPanel > div,
+  #fuelEditPanel > div,
+  #templeModal > div {
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  #personalEventEditModal button,
+  #moneyEditPanel button,
+  #fuelEditPanel button,
+  #templeModal button,
+  #welcomeGateModal button,
+  #swUpdateBanner button {
+    min-height: 44px;
+  }
+
+  #personalEventEditModal button.w-7,
+  #moneyEditPanel button.w-7,
+  #fuelEditPanel button.w-7,
+  #templeModal #closeModalBtn {
+    min-width: 44px;
+  }
+
+  .pt-modal-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .pt-modal-grid > [class*="col-span-"] {
+    grid-column: 1 / -1;
+  }
+
+  .pt-modal-grid input,
+  .pt-modal-grid select {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  header #langSwitcher {
+    max-width: 58px;
+  }
+
+  header #headerAuthBtn {
+    max-width: 36px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  nav[role="tablist"] [id^="nav-lbl-"] {
+    max-width: 48px;
+    font-size: 9px;
   }
 }

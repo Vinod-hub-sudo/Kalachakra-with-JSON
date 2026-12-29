@@ -57,7 +57,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     // 2. Language State (Default EN, zero Telugu mixing in EN mode!)
     let currentLang = 'en';
     try {
-      const savedL = localStorage.getItem('kalachakra_lang_v15');
+      const savedL = localStorage.getItem('panchtattva_lang') || localStorage.getItem('kalachakra_lang_v15');
       if (savedL && ['en', 'te'].includes(savedL)) currentLang = savedL;
     } catch (e) {}
 
@@ -230,8 +230,199 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     
     
     const TE_PHRASE_MAP = [
-      // App Brand & Top Bar
+      // Home Dashboard (#tab-home)
       ['World Clock • Panchangam • Jyothishyam • Sacred Temples', 'ప్రపంచ గడియారం • పంచాంగం • జ్యోతిష్యం • క్షేత్ర దర్శిని'],
+      ['Loading live Tithi & Nakshatram...', 'ప్రస్తుత తిథి & నక్షత్రం లోడ్ అవుతోంది...'],
+      ['Loading forecast for selected location...', 'ఎంచుకున్న ప్రదేశానికి వాతావరణ సమాచారం లోడ్ అవుతోంది...'],
+      ["Loading today's Tithi, Nakshatram, Yoga & Karana...", 'నేటి తిథి, నక్షత్రం, యోగం & కరణం లోడ్ అవుతోంది...'],
+      ['Personal Calendar • Vratams & Reminders', 'వ్యక్తిగత క్యాలెండర్ • వ్రతాలు & రిమైండర్లు'],
+      ['Sacred Features & Discovery', 'పవిత్ర విభాగాలు & అన్వేషణ'],
+      ['Rashi Phalalu, Jathakam & Kundali', 'రాశి ఫలాలు, జాతకం & కుండలి'],
+      ['Darshan timings & routes nearby', 'సమీప ఆలయ దర్శన సమయాలు & మార్గాలు'],
+      ['Vedic Sun &', 'వేద సూర్య &'],
+      ['Moon Transit Arc', 'చంద్ర గమన పథం'],
+      ['View Full Panchangam', 'పూర్తి పంచాంగం చూడండి'],
+      ["Today's Panchangam", 'నేటి పంచాంగం'],
+      ['Daily finance & vehicle logs', 'రోజువారీ ఆర్థిక & వాహన లాగ్‌లు'],
+      ['Tracker Tools', 'ట్రాకర్ సాధనాలు'],
+      ['Open Tools →', 'సాధనాలు తెరవండి →'],
+      ['+ Expense / Income →', '+ ఖర్చు / ఆదాయం →'],
+      ['+ Save Fuel Log →', '+ ఇంధన లాగ్ సేవ్ →'],
+      ['Events & Festivals', 'కార్యక్రమాలు & పండుగలు'],
+      ['Sacred Temples', 'పవిత్ర ఆలయాలు'],
+      ['Money Tracker', 'ఆర్థిక ట్రాకర్'],
+      ['Fuel Tracker', 'ఇంధన ట్రాకర్'],
+      ['Live Weather', 'ప్రత్యక్ష వాతావరణం'],
+      ['Avg Mileage:', 'సగటు మైలేజ్:'],
+      ['Latest Fill:', 'చివరి నింపు:'],
+      ['Tap to refresh weather', 'వాతావరణం రిఫ్రెష్ చేయడానికి నొక్కండి'],
+      ['Scooty & Bike logs', 'స్కూటీ & బైక్ లాగ్‌లు'],
+      ['Tap to add first fill', 'మొదటి ఇంధన లాగ్ జోడించడానికి నొక్కండి'],
+      ['Madhyahna', 'మధ్యాహ్నం'],
+      ['Humidity:', 'తేమ:'],
+      ['Wind:', 'గాలి:'],
+      ['Namaste', 'నమస్తే'],
+
+      // Open-Meteo Environment, Elevation, AQI & 7-Day Hub
+      ['ENVIRONMENT • ALTITUDE • AQI', 'వాతావరణం • ఎత్తు • వాయు నాణ్యత'],
+      ['7-DAY FORECAST & RAIN', '7-రోజుల వాతావరణం & వర్ష సూచన'],
+      ['AIR QUALITY & DUST', 'వాయు నాణ్యత & ధూళి'],
+      ['Active location', 'ప్రస్తుత ప్రదేశం'],
+      ['Feels Like', 'అనిపించే ఉష్ణోగ్రత'],
+      ['Wind & Gusts', 'గాలి & వీచు వేగం'],
+      ['Daylight / Sun', 'పగటి వెలుగు / సూర్యుడు'],
+      ['Copernicus DEM', 'కోపర్నికస్ DEM'],
+      ['UV Index', 'UV సూచిక'],
+      ['Solar peak', 'సూర్య గరిష్టం'],
+      ['Humidity', 'తేమ'],
+      ['Elevation', 'ఎత్తు'],
+      ['Pressure', 'వాయు పీడనం'],
+      ['Visibility', 'దృశ్యమానత'],
+      ['Cached 15m', '15 నిమి. క్యాష్'],
+      ['Free non-commercial tier', 'ఉచిత నాన్-కమర్షియల్ ప్లాన్'],
+      ['Loading…', 'లోడ్ అవుతోంది…'],
+      ['Loading...', 'లోడ్ అవుతోంది...'],
+
+      // Money, Balances, Debts, Visual Analytics & Fuel Tracker (#tab-money)
+      ['Money & Mobility Ledger', 'ఆర్థిక & వాహన ఖాతా'],
+      ['Bank & Cash balance • Debts • Access 125 fuel', 'బ్యాంక్ & నగదు నిల్వ • అప్పులు • ఇంధన లాగ్'],
+      ['Set Current Balance (Auto-Adjusts Offset)', 'ప్రస్తుత నిల్వను సెట్ చేయండి (స్వయంగా సరిచేయబడుతుంది)'],
+      ['Opening offset auto-calculated', 'ప్రారంభ తేడా స్వయంగా లెక్కించబడుతుంది'],
+      ['Directly reflected in your Current Balance & Net Position', 'మీ ప్రస్తుత నిల్వ & నికర స్థితిలో నేరుగా ప్రతిబింబిస్తుంది'],
+      ['Mini-tab per entry type • Bars, trend graph & 28-day heat map', 'రకం వారీగా మినీ-ట్యాబ్ • బార్స్, ట్రెండ్ గ్రాఫ్ & 28-రోజుల హీట్‌మ్యాప్'],
+      ['Select bike/scooty company & model for reference mileage', 'రిఫరెన్స్ మైలేజ్ కోసం బైక్/స్కూటీ కంపెనీ & మోడల్ ఎంచుకోండి'],
+      ['No fuel logs saved yet. Add a fill-up above to start tracking.', 'ఇంకా ఇంధన లాగ్‌లు సేవ్ చేయలేదు. ట్రాకింగ్ ప్రారంభించడానికి పైన జోడించండి.'],
+      ['No entries found for the selected type.', 'ఎంచుకున్న రకానికి ఎంట్రీలు లేవు.'],
+      ['No transactions in this period.', 'ఈ కాలంలో లావాదేవీలు లేవు.'],
+      ['No debts given yet.', 'ఇంకా ఇచ్చిన అప్పులు లేవు.'],
+      ['No payable debts yet.', 'ఇంకా చెల్లించాల్సిన అప్పులు లేవు.'],
+      ['No 14-day activity yet', 'గత 14 రోజుల్లో కార్యకలాపాలు లేవు'],
+      ['No entries in the last 14 days', 'గత 14 రోజుల్లో ఎంట్రీలు లేవు'],
+      ['Tap any point to see date & amount', 'తేదీ & మొత్తం చూడడానికి ఏదైనా బిందువును నొక్కండి'],
+      ['Activity Heat Map (28 Days)', 'కార్యకలాప హీట్‌మ్యాప్ (28 రోజులు)'],
+      ['Trend Graph (Last 14 Days)', 'ట్రెండ్ గ్రాఫ్ (గత 14 రోజులు)'],
+      ['Category Bars', 'వర్గాల వారీ బార్స్'],
+      ['Visual Analytics & Heat Map', 'విజువల్ అనలిటిక్స్ & హీట్‌మ్యాప్'],
+      ['Recent Entries (By Type)', 'ఇటీవలి ఎంట్రీలు (రకం వారీగా)'],
+      ['1. Debt I Gave (To Receive)', '1. నేను ఇచ్చిన అప్పులు (రావాల్సినవి)'],
+      ['2. Debt I Should Pay (Payable)', '2. నేను చెల్లించాల్సిన అప్పులు (చెల్లించాల్సినవి)'],
+      ['Needs • Wants • Card • Fuel • Debt • SIP', 'అవసరాలు • కోరికలు • కార్డ్ • ఇంధనం • అప్పు • SIP'],
+      ['Debts (Given & To Pay)', 'అప్పులు (ఇచ్చినవి & చెల్లించాల్సినవి)'],
+      ['Given (To Receive)', 'ఇచ్చినవి (రావాల్సినవి)'],
+      ['To Pay (Payable)', 'చెల్లించాల్సినవి (అప్పు)'],
+      ['Date Given / Taken', 'ఇచ్చిన / తీసుకున్న తేదీ'],
+      ['Account (Bank / Cash)', 'ఖాతా (బ్యాంక్ / నగదు)'],
+      ['+ Save Debt Record', '+ అప్పు రికార్డు సేవ్ చేయండి'],
+      ['Quick Entry (Paise-Exact)', 'త్వరిత ఎంట్రీ (ఖచ్చితమైన పైసలు)'],
+      ['Edit Money Transaction', 'ఆర్థిక లావాదేవీ సవరించండి'],
+      ['Edit Fuel Transaction', 'ఇంధన లావాదేవీ సవరించండి'],
+      ['Save Fuel Transaction', 'ఇంధన లావాదేవీ సేవ్ చేయండి'],
+      ['Full tank (auto-cut)', 'ఫుల్ ట్యాంక్ (ఆటో-కట్)'],
+      ['Vehicle Mileage Tracker', 'వాహన మైలేజ్ ట్రాకర్'],
+      ['Hyderabad Daily Fuel Rates', 'హైదరాబాద్ రోజువారీ ఇంధన ధరలు'],
+      ['Hyderabad Retail (6 AM IST)', 'హైదరాబాద్ రిటైల్ (ఉ. 6 IST)'],
+      ['Fuel Log History', 'ఇంధన లాగ్ చరిత్ర'],
+      ['Save Balances', 'నిల్వలు సేవ్ చేయండి'],
+      ['Save Changes', 'మార్పులు సేవ్ చేయండి'],
+      ['Reset Logs', 'లాగ్‌లు రీసెట్'],
+      ['Edit Rate', 'ధర సవరించు'],
+      ['Edit Bank', 'బ్యాంక్ సవరించు'],
+      ['Edit Cash', 'నగదు సవరించు'],
+      ['Current Balance', 'ప్రస్తుత నిల్వ'],
+      ['Bank Accounts (₹)', 'బ్యాంక్ ఖాతాలు (₹)'],
+      ['Physical Cash (₹)', 'నగదు (₹)'],
+      ['Bank Accounts', 'బ్యాంక్ ఖాతాలు'],
+      ['Physical Cash', 'నగదు'],
+      ['Bank + Cash', 'బ్యాంక్ + నగదు'],
+      ['Net Position', 'నికర స్థితి'],
+      ['(Excl. Inv., −CC)', '(పెట్టుబడులు మినహా, −CC)'],
+      ['(Incl. Inv., −CC)', '(పెట్టుబడులతో కలిపి, −CC)'],
+      ['Previous Balance', 'మునుపటి నిల్వ'],
+      ['Total Income', 'మొత్తం ఆదాయం'],
+      ['Total Expense', 'మొత్తం ఖర్చు'],
+      ['All Transactions', 'అన్ని లావాదేవీలు'],
+      ['This Week', 'ఈ వారం'],
+      ['Latest km/L', 'తాజా km/L'],
+      ['Rolling Avg', 'సగటు km/L'],
+      ['Cost / km', 'ఖర్చు / km'],
+      ['Full-tank exact', 'ఫుల్-ట్యాంక్ ఖచ్చితం'],
+      ['Est. (partial)', 'అంచనా (పాక్షికం)'],
+      ['Partial top-up', 'పాక్షిక నింపు'],
+      ['Full tank', 'ఫుల్ ట్యాంక్'],
+      ['1. Vehicle Type', '1. వాహన రకం'],
+      ['per litre', 'లీటరుకు'],
+      ['per kg', 'కిలోకు'],
+      ['Mark Received', 'వసూలైందిగా గుర్తించు'],
+      ['Mark Paid', 'చెల్లించినట్లు గుర్తించు'],
+      ['Description / Title', 'వివరణ / శీర్షిక'],
+      ['Odometer (km)', 'ఓడోమీటర్ (km)'],
+      ['Amount (₹)', 'మొత్తం (₹)'],
+      ['Rate (₹/L)', 'ధర (₹/L)'],
+      ['No runs', 'ఇంకా లేవు'],
+      ['Low → High', 'తక్కువ → ఎక్కువ'],
+      ['Daily', 'రోజువారీ'],
+      ['Weekly', 'వారపు'],
+      ['Monthly', 'మాస'],
+      ['Yearly', 'వార్షిక'],
+      ['Income', 'ఆదాయం'],
+      ['Expense', 'ఖర్చు'],
+      ['Spend', 'ఖర్చు'],
+      ['Credit Card', 'క్రెడిట్ కార్డ్'],
+      ['Invested', 'పెట్టుబడి'],
+      ['Investment', 'పెట్టుబడి'],
+      ['Surplus', 'మిగులు'],
+      ['Money', 'ఆర్థికం'],
+      ['Analytics', 'విశ్లేషణ'],
+      ['Fuel', 'ఇంధనం'],
+      ['Petrol', 'పెట్రోల్'],
+      ['Diesel', 'డీజిల్'],
+
+      // Background Push Alert Box & Personal Events Modal
+      ['Tap to receive event reminders even when phone is sleeping.', 'ఫోన్ స్లీప్‌లో ఉన్నా కార్యక్రమాల రిమైండర్లు పొందడానికి నొక్కండి.'],
+      ['Enable Background Alerts', 'బ్యాక్‌గ్రౌండ్ అలర్ట్‌లను ప్రారంభించండి'],
+      ['Manage birthdays, anniversaries & reminders', 'పుట్టినరోజులు, వార్షికోత్సవాలు & రిమైండర్లను నిర్వహించండి'],
+      ['Select signed-in user...', 'సైన్ ఇన్ అయిన వినియోగదారుని ఎంచుకోండి...'],
+      ['Personal Events', 'వ్యక్తిగత కార్యక్రమాలు'],
+      ['Edit Personal Event', 'వ్యక్తిగత కార్యక్రమాన్ని సవరించండి'],
+      ['Name / Event', 'పేరు / కార్యక్రమం'],
+      ['+ Add Event', '+ కార్యక్రమం జోడించు'],
+      ['Daily Notifications', 'రోజువారీ నోటిఫికేషన్లు'],
+      ['Notes', 'గమనికలు'],
+      ['← Home', '← హోమ్'],
+
+      // Admin 2.0 Hub, INR Cost Estimator & Push Controls
+      ['Admin 2.0 • Telemetry & Visuals', 'అడ్మిన్ 2.0 • టెలిమెట్రీ & విజువల్స్'],
+      ['Live SW cache, trend sparklines & tab engagement', 'లైవ్ SW క్యాష్, ట్రెండ్ స్పార్క్‌లైన్లు & ట్యాబ్ వినియోగం'],
+      ['Estimates use client telemetry + free-tier buffers. Verify actual invoices in Cloud Billing.', 'అంచనాలు క్లయింట్ టెలిమెట్రీపై ఆధారపడి ఉంటాయి. అసలు బిల్లులను క్లౌడ్ బిల్లింగ్‌లో చూడండి.'],
+      ['Delivers a system notification to all signed-in devices when active or resumed.', 'సైన్ ఇన్ అయిన అన్ని పరికరాలకు సిస్టమ్ నోటిఫికేషన్ పంపుతుంది.'],
+      ['Domain / Hosting Add-on (₹/mo)', 'డొమైన్ / హోస్టింగ్ అదనపు ఖర్చు (₹/నెల)'],
+      ['External Paid APIs (₹/mo)', 'బాహ్య పెయిడ్ APIలు (₹/నెల)'],
+      ['PUSH NOTIFICATION TO ALL DEVICES', 'అన్ని పరికరాలకు పుష్ నోటిఫికేషన్'],
+      ['EXPORT SELECTED EVENTS TO USER', 'ఎంచుకున్న కార్యక్రమాలను వినియోగదారుకు పంపండి'],
+      ['Export Selected Events', 'ఎంచుకున్న కార్యక్రమాలను పంపు'],
+      ['USERS & GUESTS ACTIVITY', 'వినియోగదారులు & అతిథుల కార్యకలాపాలు'],
+      ['Within Free Tier', 'ఉచిత పరిమితిలోనే'],
+      ['₹ INR COST & RUNWAY', '₹ INR ఖర్చు & అంచనా'],
+      ['Cache & Source Mix', 'క్యాష్ & సోర్స్ మిక్స్'],
+      ['Tab Engagement Funnel', 'ట్యాబ్ వినియోగ ఫన్నెల్'],
+      ['Activity Heatmap', 'కార్యకలాప హీట్‌మ్యాప్'],
+      ['4 blocks × Sun–Sat', '4 భాగాలు × ఆది–శని'],
+      ['Test only (my UID)', 'టెస్ట్ మాత్రమే (నా UID)'],
+      ['Send Push', 'పుష్ పంపు'],
+      ['Test Self', 'నాకు టెస్ట్'],
+      ['Import JSON', 'JSON దిగుమతి'],
+      ['Sync Lists', 'జాబితాలు సింక్'],
+      ['Proj. / Month', 'నెల అంచనా'],
+      ['Est. Today', 'నేటి అంచనా'],
+      ['Headroom', 'మిగిలిన సామర్థ్యం'],
+      ['Cache Hit', 'క్యాష్ హిట్'],
+      ['Meteo', 'మెటియో'],
+      ['Cities', 'నగరాలు'],
+      ['Ready', 'సిద్ధం'],
+      ['High', 'ఎక్కువ'],
+      ['Low', 'తక్కువ'],
+
+      // Common App Brand & Top Bar
       ['PanchTattva — World Clock, Panchangam, Jyothishyam & Temples', 'పంచతత్వ — ప్రపంచ గడియారం, పంచాంగం, జ్యోతిష్యం & ఆలయాలు'],
       ['PanchTattva Menu', 'పంచతత్వ మెనూ'],
       ['PanchTattva', 'పంచతత్వ'],
@@ -534,10 +725,6 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       ['Yesterday', 'నిన్న'],
       ['Clear', 'తొలగించు'],
       ['All', 'అన్నీ'],
-      ['Daily', 'రోజువారీ'],
-      ['Monthly', 'మాస'],
-      ['Quarterly', 'త్రైమాసిక'],
-      ['Yearly', 'వార్షిక'],
       ['Date', 'తేదీ']
     ];
 
@@ -727,14 +914,67 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       'Chandra': 'చంద్రుడు',
       'Kuja': 'కుజుడు',
       'Budha': 'బుధుడు',
-      'Shukra': 'శుక్రుడు'
+      'Shukra': 'శుక్రుడు',
+      'Balance': 'నిల్వ',
+      'Bank': 'బ్యాంక్',
+      'Cash': 'నగదు',
+      'Category': 'వర్గం',
+      'Account': 'ఖాతా',
+      'Type': 'రకం',
+      'Title': 'శీర్షిక',
+      'Amount': 'మొత్తం',
+      'Pending': 'పెండింగ్',
+      'Settled': 'పరిష్కరించబడింది',
+      'Paid': 'చెల్లించబడింది',
+      'Received': 'స్వీకరించబడింది',
+      'Undo': 'వెనక్కి',
+      'Week': 'వారం',
+      'Month': 'నెల',
+      'Year': 'సంవత్సరం',
+      'Entries': 'ఎంట్రీలు',
+      'Entry': 'ఎంట్రీ',
+      'Logs': 'లాగ్‌లు',
+      'Log': 'లాగ్',
+      'Fills': 'నింపులు',
+      'Fill': 'నింపు',
+      'Cloud': 'క్లౌడ్',
+      'Dew': 'మంచుబిందువు',
+      'Rain': 'వర్షం',
+      'Wind': 'గాలి',
+      'Peak': 'గరిష్టం',
+      'Tools': 'సాధనాలు',
+      'Tool': 'సాధనం',
+      'Views': 'వీక్షణలు',
+      'Yes': 'అవును',
+      'No': 'కాదు',
+      'Saved': 'ఆదా',
+      'Total': 'మొత్తం',
+      'Latest': 'తాజా',
+      'Avg': 'సగటు',
+      'Cost': 'ఖర్చు',
+      'Error': 'లోపం',
+      'Updated': 'అప్‌డేట్ అయింది',
+      'Loading': 'లోడ్ అవుతోంది',
+      'Offline': 'ఆఫ్‌లైన్',
+      'Online': 'ఆన్‌లైన్',
+      'Debt': 'అప్పు',
+      'Debts': 'అప్పులు',
+      'Scooty': 'స్కూటీ',
+      'Bike': 'బైక్',
+      'Car': 'కారు',
+      'Quarterly': 'త్రైమాసిక'
     };
+
+    const TE_PHRASE_MAP_SORTED = [...TE_PHRASE_MAP]
+      .sort((a, b) => b[0].length - a[0].length)
+      .map(([en, te]) => [en, te, /^[A-Za-z]+$/.test(en) ? new RegExp(`\\b${en}\\b`, 'g') : null]);
 
     function translateTextToTelugu(str) {
       if (!str || currentLang !== 'te') return str;
       let out = str;
-      for (const [en, te] of TE_PHRASE_MAP) {
-        if (out.includes(en)) out = out.split(en).join(te);
+      for (const [en, te, wordRe] of TE_PHRASE_MAP_SORTED) {
+        if (!out.includes(en)) continue;
+        out = wordRe ? out.replace(wordRe, te) : out.split(en).join(te);
       }
       // Strip English parenthetical glosses while preserving numeric values (time, degrees, km, counts)
       out = out.replace(/\s*\([A-Za-z0-9\s\-–—/&.,']+\)/g, (m) => {
@@ -761,18 +1001,27 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     let isApplyingTeluguDom = false;
     let ptTeluguObserver = null;
+    const ptEnTextNodeMap = new WeakMap();
+    const ptEnTextNodes = new Set();
+
+    function shouldSkipTeluguNode(parent) {
+      if (!parent) return true;
+      const tag = parent.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') return true;
+      if (parent.closest('#langSwitcher')) return true;
+      if (parent.closest('[data-i18n]')) return true;
+      return false;
+    }
 
     function snapshotEnglishDom() {
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
-        if (!parent) continue;
-        const tag = parent.tagName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
-        if (parent.closest('#langSwitcher')) continue;
-        if (!parent.dataset.ptEnText && node.nodeValue && node.nodeValue.trim()) {
-          parent.dataset.ptEnText = node.nodeValue;
+        if (shouldSkipTeluguNode(parent)) continue;
+        if (!ptEnTextNodeMap.has(node) && node.nodeValue && node.nodeValue.trim()) {
+          ptEnTextNodeMap.set(node, node.nodeValue);
+          ptEnTextNodes.add(node);
         }
       }
       document.querySelectorAll('option, optgroup').forEach(el => {
@@ -785,6 +1034,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         }
       });
       document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
+        if (inp.closest('[data-i18n-placeholder]')) return;
         if (!inp.dataset.ptEnPlaceholder) {
           inp.dataset.ptEnPlaceholder = inp.getAttribute('placeholder') || '';
         }
@@ -794,18 +1044,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function restoreEnglishDomImmediate() {
       isApplyingTeluguDom = true;
       try {
-        document.querySelectorAll('[data-pt-en-text]').forEach(el => {
-          const origEn = el.dataset.ptEnText;
-          if (!origEn) return;
-          for (const child of el.childNodes) {
-            if (child.nodeType === Node.TEXT_NODE && child.nodeValue && child.nodeValue.trim()) {
-              child.nodeValue = origEn;
-              break;
-            }
+        for (const node of ptEnTextNodes) {
+          if (!node.isConnected) {
+            ptEnTextNodes.delete(node);
+            continue;
           }
-        });
+          const origEn = ptEnTextNodeMap.get(node);
+          if (origEn !== undefined && node.nodeValue !== origEn) {
+            node.nodeValue = origEn;
+          }
+        }
         document.querySelectorAll('option[data-pt-en-opt]').forEach(opt => {
           opt.text = opt.dataset.ptEnOpt;
+          delete opt.dataset.ptCuratedLang;
         });
         document.querySelectorAll('optgroup[data-pt-en-og]').forEach(og => {
           og.label = og.dataset.ptEnOg;
@@ -827,14 +1078,14 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       isApplyingTeluguDom = true;
       try {
         snapshotEnglishDom();
+        if (typeof localizeSelectsAndAdminTab === 'function') {
+          localizeSelectsAndAdminTab();
+        }
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walker.nextNode())) {
           const parent = node.parentElement;
-          if (!parent) continue;
-          const tag = parent.tagName;
-          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
-          if (parent.closest('#langSwitcher')) continue;
+          if (shouldSkipTeluguNode(parent)) continue;
           const orig = node.nodeValue || '';
           if (/[A-Za-z]/.test(orig)) {
             const translated = translateTextToTelugu(orig);
@@ -843,26 +1094,29 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             }
           }
         }
-        if (window.__ptTranslateSelectOptionsOnce) {
-          window.__ptTranslateSelectOptionsOnce = false;
-          document.querySelectorAll('option').forEach(opt => {
-            if (opt.closest('#langSwitcher')) return;
-            const orig = opt.dataset.ptEnOpt || opt.text || '';
+        document.querySelectorAll('option').forEach(opt => {
+          if (opt.closest('#langSwitcher')) return;
+          if (opt.dataset.ptCuratedLang === 'te') return;
+          const orig = opt.dataset.ptEnOpt || opt.text || '';
+          if (/[A-Za-z]/.test(orig)) {
             const nextVal = translateTextToTelugu(orig);
             if (nextVal && opt.text !== nextVal) {
               opt.text = nextVal;
             }
-          });
-          document.querySelectorAll('optgroup').forEach(og => {
-            if (og.closest('#langSwitcher')) return;
-            const orig = og.dataset.ptEnOg || og.label || '';
+          }
+        });
+        document.querySelectorAll('optgroup').forEach(og => {
+          if (og.closest('#langSwitcher')) return;
+          const orig = og.dataset.ptEnOg || og.label || '';
+          if (/[A-Za-z]/.test(orig)) {
             const nextLbl = translateTextToTelugu(orig);
             if (nextLbl && og.label !== nextLbl) {
               og.label = nextLbl;
             }
-          });
-        }
+          }
+        });
         document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
+          if (inp.closest('[data-i18n-placeholder]')) return;
           const ph = inp.dataset.ptEnPlaceholder || inp.getAttribute('placeholder') || '';
           if (/[A-Za-z]/.test(ph)) {
             inp.setAttribute('placeholder', translateTextToTelugu(ph));
@@ -872,6 +1126,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         isApplyingTeluguDom = false;
       }
     }
+    window.applyTeluguDomPass = () => {
+      if (currentLang === 'te') {
+        ensureTeluguMutationObserver();
+        enforcePureTeluguDom();
+      }
+    };
 
     function ensureTeluguMutationObserver() {
       if (ptTeluguObserver || typeof MutationObserver === 'undefined') return;
@@ -901,7 +1161,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     window.setAppLanguage = (lang) => {
       currentLang = (lang === 'te' || lang === 'తెలుగు') ? 'te' : 'en';
-      try { localStorage.setItem('kalachakra_lang_v15', currentLang); } catch (e) {}
+      try {
+        localStorage.setItem('panchtattva_lang', currentLang);
+        localStorage.setItem('kalachakra_lang_v15', currentLang);
+      } catch (e) {}
       const sw = document.getElementById('langSwitcher');
       if (sw) sw.value = currentLang;
 
@@ -950,16 +1213,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
       if (typeof syncSettingsUi === 'function') syncSettingsUi();
       if (typeof renderAll === 'function') renderAll();
+      if (typeof localizeSelectsAndAdminTab === 'function') localizeSelectsAndAdminTab();
 
       if (currentLang === 'te') {
-        window.__ptTranslateSelectOptionsOnce = true;
         ensureTeluguMutationObserver();
         enforcePureTeluguDom();
         setTimeout(enforcePureTeluguDom, 60);
         setTimeout(enforcePureTeluguDom, 250);
       } else {
         restoreEnglishDomImmediate();
-        setTimeout(restoreEnglishDomImmediate, 60);
+        setTimeout(() => {
+          restoreEnglishDomImmediate();
+          if (typeof localizeSelectsAndAdminTab === 'function') localizeSelectsAndAdminTab();
+        }, 60);
       }
     };
 
@@ -2765,6 +3031,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       mandSel.innerHTML = `<option value="ALL">🌿 All Mandals (${sortedMand.length})</option>` +
         sortedMand.map(m => `<option value="${m}">${m}</option>`).join('');
       mandSel.value = sortedMand.includes(prevMand) ? prevMand : 'ALL';
+      if (currentLang === 'te' && typeof window.applyTeluguDomPass === 'function') {
+        window.applyTeluguDomPass();
+      }
     }
 
     window.onStateFilterChange = () => {
@@ -10899,6 +11168,9 @@ setAppLanguage(currentLang);
         '<option value="">Select signed-in user...</option>' +
         users.map(u => `<option value="${escapeHtml(u.uid)}">${escapeHtml(u.email)} (${escapeHtml(u.uid.slice(0, 8))}…)</option>`).join('');
       if (prevUid) userSel.value = prevUid;
+      if (currentLang === 'te' && typeof window.localizeSelectsAndAdminTab === 'function') {
+        window.localizeSelectsAndAdminTab();
+      }
 
       const myEvents = (typeof getSavedPersonalEvents === 'function' ? getSavedPersonalEvents() : [])
         .slice()
@@ -11933,6 +12205,34 @@ setAppLanguage(currentLang);
     })();
 
 
+    const PT_BUCKET_TE_MAP = {
+      'Needs (Bills & Groceries)': 'అవసరాలు (బిల్లులు & సరుకులు)',
+      'Wants (Dining & Travel)': 'కోరికలు (భోజనం & ప్రయాణం)',
+      'Mobility / Fuel': 'వాహనం / ఇంధనం',
+      'Medical & Family': 'వైద్యం & కుటుంబం',
+      'Other Expense': 'ఇతర ఖర్చు',
+      'Salary': 'జీతం',
+      'Freelance / Consulting': 'ఫ్రీలాన్స్ / కన్సల్టింగ్',
+      'Interest & Dividends': 'వడ్డీ & డివిడెండ్లు',
+      'Refund / Cashback': 'రీఫండ్ / క్యాష్‌బ్యాక్',
+      'Other Income': 'ఇతర ఆదాయం',
+      'SIP / Mutual Funds': 'SIP / మ్యూచువల్ ఫండ్స్',
+      'Gold / Silver ETF': 'బంగారం / వెండి ETF',
+      'PPF / EPF': 'PPF / EPF',
+      'Equities / Stocks': 'షేర్లు / స్టాక్స్',
+      'Shopping & Online': 'షాపింగ్ & ఆన్‌లైన్',
+      'Dining & Food': 'భోజనం & ఆహారం',
+      'Bills & Utilities': 'బిల్లులు & యుటిలిటీలు',
+      'Travel & Fuel': 'ప్రయాణం & ఇంధనం',
+      'EMI / Card Fee': 'EMI / కార్డ్ ఫీజు',
+      'Card Bill Payment (Bank→CC)': 'కార్డ్ బిల్లు చెల్లింపు (బ్యాంక్→CC)',
+      'Other Card Spend': 'ఇతర కార్డ్ ఖర్చు',
+      'Debt Given (Outflow)': 'ఇచ్చిన అప్పు (వ్యయం)',
+      'Debt Recovered (Inflow)': 'వసూలైన అప్పు (ఆదాయం)',
+      'Debt / EMI Paid (Outflow)': 'చెల్లించిన అప్పు / EMI',
+      'Payable (Pending)': 'చెల్లించాల్సింది (పెండింగ్)'
+    };
+
     const PT_SELECT_OPTION_LABELS = {
       te: {
         'sampradayaSelect': { 'Smarta (Advaita)': 'స్మార్త (అద్వైతం)', 'Sri Vaishnava': 'శ్రీ వైష్ణవం' },
@@ -11944,6 +12244,8 @@ setAppLanguage(currentLang);
         'peCategoryInput': {
           '🎂 Birthday (Annual)': '🎂 పుట్టినరోజు (వార్షికం)',
           '💍 Anniversary (Annual)': '💍 వివాహ వార్షికోత్సవం (వార్షికం)',
+          '🪔 Vratam / Puja': '🪔 వ్రతం / పూజ',
+          '🔔 Personal Reminder': '🔔 వ్యక్తిగత రిమైండర్',
           '🪔 Personal Vratam / Puja': '🪔 వ్యక్తిగత వ్రతం / పూజ',
           '📌 Custom Event': '📌 ప్రత్యేక కార్యక్రమం'
         },
@@ -11951,11 +12253,70 @@ setAppLanguage(currentLang);
           '🚆 All 4 Hyd Terminals': '🚆 హైదరాబాద్ 4 టెర్మినల్స్',
           'Secunderabad Jn (SC)': 'సికింద్రాబాద్ జంక్షన్ (SC)',
           'Hyderabad Deccan (HYB)': 'హైదరాబాద్ దక్కన్ (HYB)',
-          'Kacheguda (KCG)': 'కాచిగూడ (KCG)'
+          'Kacheguda (KCG)': 'కాచిగూడ (KCG)',
+          'Charlapalli Terminal (CHZ)': 'చర్లపల్లి టెర్మినల్ (CHZ)'
         },
         'stateFilter': { '🗺️ All States': '🗺️ అన్ని రాష్ట్రాలు' },
         'districtFilter': { '🏛️ All Districts': '🏛️ అన్ని జిల్లాలు' },
-        'mandalFilter': { '🌿 All Mandals': '🌿 అన్ని మండలాలు' }
+        'mandalFilter': { '🌿 All Mandals': '🌿 అన్ని మండలాలు' },
+        'adminPushLangSelect': {
+          'All languages': 'అన్ని భాషలు',
+          'English (en)': 'ఇంగ్లీష్ (en)',
+          'Telugu (te)': 'తెలుగు (te)',
+          'Hindi (hi)': 'హిందీ (hi)'
+        },
+        'adminExportTargetUser': { 'Select signed-in user...': 'సైన్ ఇన్ అయిన వినియోగదారుని ఎంచుకోండి...' },
+        'moneyTxType': {
+          'Expense': 'ఖర్చు',
+          'Credit Card': 'క్రెడిట్ కార్డ్',
+          'Income': 'ఆదాయం',
+          'Investment (SIP/ETF/PPF)': 'పెట్టుబడి (SIP/ETF/PPF)',
+          'Debt Settlement': 'అప్పు పరిష్కారం'
+        },
+        'moneyTxBucket': PT_BUCKET_TE_MAP,
+        'editTxBucket': PT_BUCKET_TE_MAP,
+        'moneyTxAccount': {
+          '🏦 Bank Account / UPI': '🏦 బ్యాంక్ ఖాతా / UPI',
+          '💵 Physical Cash': '💵 నగదు'
+        },
+        'debtKind': {
+          'I Gave Debt (To Receive)': 'నేను ఇచ్చిన అప్పు (రావాల్సినవి)',
+          'I Need to Pay (Payable)': 'నేను చెల్లించాల్సిన అప్పు'
+        },
+        'debtAccount': {
+          '🏦 Bank / UPI': '🏦 బ్యాంక్ / UPI',
+          '💵 Physical Cash': '💵 నగదు'
+        },
+        'fuelAccount': {
+          'Bank/UPI': 'బ్యాంక్/UPI',
+          'Cash': 'నగదు'
+        },
+        'fuelCompanySelect': { 'Select Company': 'కంపెనీ ఎంచుకోండి' },
+        'fuelModelSelect': { 'Select Model': 'మోడల్ ఎంచుకోండి' },
+        'moneyListTypeFilter': {
+          'All Types': 'అన్ని రకాలు',
+          'Income': 'ఆదాయం',
+          'Expense': 'ఖర్చు',
+          'Credit Card': 'క్రెడిట్ కార్డ్',
+          'Investment': 'పెట్టుబడి',
+          'Debt': 'అప్పు'
+        },
+        'editTxType': {
+          'Expense': 'ఖర్చు',
+          'Credit Card': 'క్రెడిట్ కార్డ్',
+          'Income': 'ఆదాయం',
+          'Investment': 'పెట్టుబడి',
+          'Debt': 'అప్పు'
+        },
+        'editTxAccount': {
+          '🏦 Bank / UPI': '🏦 బ్యాంక్ / UPI',
+          '💵 Physical Cash': '💵 నగదు',
+          '💳 Credit Card': '💳 క్రెడిట్ కార్డ్'
+        },
+        'editFuelAccount': {
+          '🏦 Bank / UPI': '🏦 బ్యాంక్ / UPI',
+          '💵 Physical Cash': '💵 నగదు'
+        }
       },
       hi: {
         'sampradayaSelect': { 'Smarta (Advaita)': 'स्मार्त (अद्वैत)', 'Sri Vaishnava': 'श्री वैष्णव' },
@@ -11964,8 +12325,8 @@ setAppLanguage(currentLang);
         'peCategoryInput': {
           '🎂 Birthday (Annual)': '🎂 जन्मदिन (वार्षिक)',
           '💍 Anniversary (Annual)': '💍 वर्षगांठ (वार्षिक)',
-          '🪔 Personal Vratam / Puja': '🪔 व्यक्तिगत व्रत / पूजा',
-          '📌 Custom Event': '📌 विशेष कार्यक्रम'
+          '🪔 Vratam / Puja': '🪔 व्रत / पूजा',
+          '🔔 Personal Reminder': '🔔 व्यक्तिगत रिमाइंडर'
         }
       }
     };
@@ -11976,13 +12337,27 @@ setAppLanguage(currentLang);
       if (typeof ptObserverPaused !== 'undefined') ptObserverPaused = true;
       try {
         const dict = PT_SELECT_OPTION_LABELS[lang] || {};
-        Object.keys(dict).forEach((selectId) => {
+        // Restore or translate all selects covered by PT_SELECT_OPTION_LABELS
+        const allIds = new Set([
+          ...Object.keys(PT_SELECT_OPTION_LABELS.te || {}),
+          ...Object.keys(PT_SELECT_OPTION_LABELS.hi || {})
+        ]);
+        allIds.forEach((selectId) => {
           const sel = document.getElementById(selectId);
           if (!sel) return;
-          const map = dict[selectId];
+          const map = dict[selectId] || {};
           Array.from(sel.options || []).forEach((opt) => {
-            if (!opt.dataset.ptOrigText) opt.dataset.ptOrigText = opt.textContent;
-            opt.textContent = (lang === 'en') ? opt.dataset.ptOrigText : (map[opt.dataset.ptOrigText] || opt.dataset.ptOrigText);
+            if (!opt.dataset.ptEnOpt) {
+              opt.dataset.ptEnOpt = opt.dataset.ptOrigText || opt.textContent;
+            }
+            const orig = opt.dataset.ptEnOpt;
+            if (lang === 'en') {
+              opt.textContent = orig;
+              delete opt.dataset.ptCuratedLang;
+            } else if (map[orig]) {
+              opt.textContent = map[orig];
+              opt.dataset.ptCuratedLang = lang;
+            }
           });
         });
         const adminTab = document.getElementById('tab-admin');
@@ -12007,6 +12382,7 @@ setAppLanguage(currentLang);
         setTimeout(() => { ptObserverPaused = prevPaused; }, 80);
       }
     }
+    window.localizeSelectsAndAdminTab = localizeSelectsAndAdminTab;
 
     (function hookFullLocalizationSweep() {
       const origSetLang = window.setLanguage;

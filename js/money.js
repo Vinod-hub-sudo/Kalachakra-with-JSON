@@ -161,6 +161,7 @@
     if (!typeEl || !bucketEl) return;
     const opts = BUCKET_OPTIONS[typeEl.value] || BUCKET_OPTIONS.expense;
     bucketEl.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+    if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
   };
 
   window.addMoneyEntry = () => {
@@ -224,6 +225,7 @@
     const opts = BUCKET_OPTIONS[typeEl.value] || BUCKET_OPTIONS.expense;
     bucketEl.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
     if (selectedVal && opts.some(o => o.value === selectedVal)) bucketEl.value = selectedVal;
+    if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
   };
 
   window.openEditMoneyEntry = (id) => {
@@ -858,6 +860,8 @@
     if (fBtn) fBtn.className = mode === 'fuel' ? 'py-2 rounded-xl text-[11px] font-bold bg-sky-500/25 border border-sky-400/40 text-sky-200 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
     if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
     if (mode === 'analytics' && typeof window.renderMoneyVisuals === 'function') window.renderMoneyVisuals();
+    if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
+    if (typeof window.applyTeluguDomPass === 'function') window.applyTeluguDomPass();
   };
 
   window.openTool = (tool) => {
@@ -1078,6 +1082,7 @@
     modEl.innerHTML = '<option value="">Select Model</option>' + models.map(m => `<option value="${m.model}" data-kmpl="${m.refKmpl}">${m.model}</option>`).join('');
     if (presetModel) modEl.value = presetModel;
     window.saveFuelVehiclePref();
+    if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
   };
 
   window.saveFuelVehiclePref = () => {
@@ -1412,6 +1417,7 @@
       </div>`;
 
     listEl.innerHTML = html;
+    if (typeof window.applyTeluguDomPass === 'function') window.applyTeluguDomPass();
   };
 
   if (typeof window.renderMoneyHub === 'function' && !window.renderMoneyHub.__ptPassbookHooked) {

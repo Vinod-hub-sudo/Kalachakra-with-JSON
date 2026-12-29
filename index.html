@@ -66,7 +66,7 @@
 <body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
 
   <!-- FULL-SCREEN MANDATORY UPDATE POPUP OVERLAY -->
-  <div id="swUpdateBanner" role="dialog" aria-modal="true" aria-labelledby="swUpdateTitle" class="hidden fixed inset-0 z-[999] w-screen h-screen bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
+  <div id="swUpdateBanner" role="dialog" aria-modal="true" aria-labelledby="swUpdateTitle" class="hidden fixed inset-0 z-[999] w-screen h-[100dvh] bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900/95 to-indigo-950/90 border border-amber-400/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-6 text-center space-y-5 text-white">
       <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-400 flex items-center justify-center text-2xl shadow-lg">
         ✨
@@ -126,7 +126,7 @@
 
   <!-- WELCOME / GMAIL SIGN-IN VS GUEST BIG POPUP (SHOWN WHEN NOT SIGNED IN) -->
   <div id="welcomeGateModal" class="fixed inset-0 z-[850] hidden bg-slate-950/75 backdrop-blur-md p-4 flex items-center justify-center">
-    <div class="w-full max-w-md rounded-3xl bg-gradient-to-br from-slate-900 via-[#0d142d] to-indigo-950 border border-amber-400/45 shadow-2xl p-5 space-y-4 text-white">
+    <div class="w-full max-w-md max-h-[calc(100dvh-24px)] overflow-y-auto rounded-3xl bg-gradient-to-br from-slate-900 via-[#0d142d] to-indigo-950 border border-amber-400/45 shadow-2xl p-5 space-y-4 text-white">
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-telugu font-bold text-2xl shadow-lg shrink-0">ఓం</div>
         <div>
@@ -1447,7 +1447,7 @@
             <span id="peModalTitle" class="text-xs font-bold text-amber-300 uppercase tracking-wider">✎ Edit Personal Event</span>
             <button type="button" onclick="window.cancelEditPersonalEvent && window.cancelEditPersonalEvent()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
           </div>
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="pt-modal-grid grid grid-cols-2 gap-2.5 text-xs">
             <input id="peEditIdInput" type="hidden" value="" />
             <div class="col-span-2 space-y-1">
               <label for="peTitleInput" class="text-[10px] text-slate-400 pl-0.5">Name / Event</label>
@@ -2130,7 +2130,7 @@
               <button type="button" onclick="window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
             </div>
             <input id="editTxId" type="hidden" />
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="pt-modal-grid grid grid-cols-2 gap-2.5 text-xs">
               <div class="space-y-1">
                 <label for="editTxType" class="text-[10px] text-slate-400 pl-0.5">Type</label>
                 <select id="editTxType" onchange="window.syncEditBucketOptions && window.syncEditBucketOptions()" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white">
@@ -2181,7 +2181,7 @@
               <button type="button" onclick="window.cancelEditFuelLog && window.cancelEditFuelLog()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
             </div>
             <input id="editFuelId" type="hidden" />
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="pt-modal-grid grid grid-cols-2 gap-2.5 text-xs">
               <div class="space-y-1">
                 <label for="editFuelDate" class="text-[10px] text-slate-400 pl-0.5">Date</label>
                 <input id="editFuelDate" type="date" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 font-mono text-[11px]" />

@@ -2,7 +2,7 @@
   "nav.clock": "గడియారం",
   "nav.panchangam": "పంచాంగం",
   "nav.jyothishyam": "జ్యోతిష్యం",
-  "nav.temples": "దేవాలయాలు",
+  "nav.temples": "ఆలయాలు",
   "nav.festivals": "పండుగలు",
   "admin.title": "అడ్మిన్ 2.0 • టెలిమెట్రీ & విజువల్స్",
   "admin.subtitle": "లైవ్ SW క్యాష్, ట్రెండ్ స్పార్క్‌లైన్లు & ట్యాబ్ వినియోగం",
@@ -23,10 +23,10 @@
   "common.refresh": "రిఫ్రెష్",
   "nav.money": "ఆర్థికం",
   "money.title": "ఆర్థిక & వాహన ఖాతా",
-  "money.subtitle": "INR పైసా లెడ్జర్ • బ్యాంక్, నగదు, కార్డ్ & అప్పులు",
-  "money.add_tx": "+ ఎంట్రీ",
+  "money.subtitle": "బ్యాంక్ & నగదు నిల్వ • అప్పులు • ఇంధన లాగ్",
+  "money.add_tx": "+ ఎంట్రీ జోడించు",
   "money.add_fuel": "+ ఇంధన లాగ్",
   "money.export_csv": "CSV ఎగుమతి",
   "money.compliance_title": "భారత & తెలంగాణ నిబంధనలు (MoRTH / CMVR)",
-  "money.debts_title": "💳 అప్పులు & EMIలు"
+  "money.debts_title": "💳 అప్పులు (ఇచ్చినవి & చెల్లించాల్సినవి)"
 }
