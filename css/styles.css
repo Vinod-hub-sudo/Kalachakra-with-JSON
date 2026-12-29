@@ -77,6 +77,16 @@
       height: 22px;
       vertical-align: middle;
     }
+    .pt-ico-deity {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      vertical-align: middle;
+      display: inline-block;
+      flex-shrink: 0;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.45));
+    }
 
 /* High-Contrast Light Mode Overrides with Temple Rainbow Backdrop & Transparent Side */
 html.theme-light-active,

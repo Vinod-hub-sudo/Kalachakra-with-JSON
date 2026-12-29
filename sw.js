@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panchtattva-v1.3.102';
+const CACHE_NAME = 'panchtattva-v1.3.103';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,19 @@ const PRECACHE_ASSETS = [
   './assets/icons/clock.svg',
   './assets/icons/cloud.svg',
   './assets/icons/crystal.svg',
+  './assets/icons/deity-dattatreya.svg',
+  './assets/icons/deity-durga.svg',
+  './assets/icons/deity-ganesha.svg',
+  './assets/icons/deity-hanuman.svg',
+  './assets/icons/deity-krishna.svg',
+  './assets/icons/deity-lakshmi.svg',
+  './assets/icons/deity-narasimha.svg',
+  './assets/icons/deity-rama.svg',
+  './assets/icons/deity-saraswati.svg',
+  './assets/icons/deity-shiva.svg',
+  './assets/icons/deity-subrahmanya.svg',
+  './assets/icons/deity-surya.svg',
+  './assets/icons/deity-vishnu.svg',
   './assets/icons/diya.svg',
   './assets/icons/edit.svg',
   './assets/icons/export.svg',

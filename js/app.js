@@ -1010,6 +1010,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') return true;
       if (parent.closest('#langSwitcher')) return true;
       if (parent.closest('[data-i18n]')) return true;
+      if (parent.closest('#heroTime, #heroDate, #heroCityTemp, #homeBigClock, #homeCardClock, #clockModeLabel, #clockMode12Label, #homeGreetingTitle, #homeGreetingSub, #homeDateMasamLine, #homeSamvatsaramLine, #homePanchSummary, #homeSunSpanLine, #homeMuhurthamLine, #homeLocationLabel, #homePanchPakshaPill, #homeArcMoonLabel, #cityList, [data-no-te-obs]')) return true;
       return false;
     }
 
@@ -1119,7 +1120,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           if (inp.closest('[data-i18n-placeholder]')) return;
           const ph = inp.dataset.ptEnPlaceholder || inp.getAttribute('placeholder') || '';
           if (/[A-Za-z]/.test(ph)) {
-            inp.setAttribute('placeholder', translateTextToTelugu(ph));
+            const nextPh = translateTextToTelugu(ph);
+            if (nextPh && inp.getAttribute('placeholder') !== nextPh) {
+              inp.setAttribute('placeholder', nextPh);
+            }
           }
         });
       } finally {
@@ -1136,12 +1140,28 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function ensureTeluguMutationObserver() {
       if (ptTeluguObserver || typeof MutationObserver === 'undefined') return;
       let timer = null;
-      ptTeluguObserver = new MutationObserver(() => {
+      ptTeluguObserver = new MutationObserver((mutations) => {
         if (currentLang !== 'te' || isApplyingTeluguDom) return;
+        let needsPass = false;
+        for (const m of mutations) {
+          if (m.type !== 'childList' || !m.addedNodes.length) continue;
+          const tgt = m.target && m.target.nodeType === 1 ? m.target : (m.target ? m.target.parentElement : null);
+          if (shouldSkipTeluguNode(tgt)) continue;
+          for (const n of m.addedNodes) {
+            if (n.nodeType === 1) {
+              if (n.tagName === 'IMG' && n.classList && n.classList.contains('pt-ico')) continue;
+              if (/[A-Za-z]/.test(n.textContent || '')) { needsPass = true; break; }
+            } else if (n.nodeType === 3) {
+              if (/[A-Za-z]/.test(n.nodeValue || '')) { needsPass = true; break; }
+            }
+          }
+          if (needsPass) break;
+        }
+        if (!needsPass) return;
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
           enforcePureTeluguDom();
-        }, 40);
+        }, 120);
       });
       if (document.body) {
         ptTeluguObserver.observe(document.body, { childList: true, subtree: true });
@@ -3155,6 +3175,36 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    const FESTIVAL_DEITY_ICON_RULES = [
+      ['subrahmanya', /subrahmanya|skanda|naga_panchami|naga panchami|nagula_chavithi|nagula chavithi|karthikeya/i],
+      ['ganesha', /vinayaka|ganesh|ganapati|sankatahara/i],
+      ['shiva', /shivaratri|shiva|rudra|pradosh|somavaram|karthika_pournami|karthika pournami/i],
+      ['rama', /rama_navami|rama navami|sri rama|ramanuja|sita rama/i],
+      ['krishna', /janmashtami|krishna|gokulashtami|govardhan|rukmini/i],
+      ['hanuman', /hanuman|anjaneya|hanumat/i],
+      ['narasimha', /narasimha|nrusimha/i],
+      ['vishnu', /ekadashi|vaikuntha|dhanurmasam|akshaya_tritiya|akshaya tritiya|vishnu|venkateswara|srivari|brahmotsav/i],
+      ['lakshmi', /varalakshmi|deepavali|diwali|lakshmi|dhanteras/i],
+      ['durga', /vijaya_dashami|vijaya dashami|dasara|dussehra|bathukamma|bonalu|atla_tadde|atla tadde|navaratri|durga|mahankali|gauri|devi|lalitha/i],
+      ['saraswati', /vasant_panchami|vasant panchami|saraswati|aksharabhyas/i],
+      ['surya', /sankranti|ratha_saptami|ratha saptami|surya|pongal/i],
+      ['dattatreya', /datta_jayanti|datta jayanti|dattatreya|guru_purnima|guru purnima/i]
+    ];
+    function getFestivalDeityIcon(keyOrText) {
+      const hay = String(keyOrText || '');
+      for (const [deity, re] of FESTIVAL_DEITY_ICON_RULES) {
+        if (re.test(hay)) return `deity-${deity}`;
+      }
+      return null;
+    }
+    function renderFestivalIconHtml(key, title, fallbackEmoji = '🪔', sizeCls = 'pt-ico-deity') {
+      const icon = getFestivalDeityIcon(`${key || ''} ${title || ''}`);
+      if (icon) {
+        return `<img src="./assets/icons/${icon}.svg" alt="${escapeFestHtml(title || icon)}" class="${sizeCls}" loading="lazy" decoding="async" />`;
+      }
+      return `<span class="text-base shrink-0 leading-none">${fallbackEmoji}</span>`;
+    }
+
     function renderFiftyYearArchive() {
       const btnGrid = document.getElementById('fiftyYearButtonsGrid');
       const panel = document.getElementById('fiftyYearFestivalsPanel');
@@ -3183,10 +3233,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const dtInfo = formatDateWithDay(item.date);
         const label = pureScriptText(meta.te, meta.hi, meta.en);
         const fEmoji = meta.emoji || (meta.category === 'national' ? '🇮🇳' : '🪔');
+        const iconHtml = renderFestivalIconHtml(item.key, meta.en || label, fEmoji, 'pt-ico-deity');
         return `
           <div onclick="jumpToFestivalDate('${item.date}')" class="cursor-pointer flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-white/5 to-orange-500/10 hover:from-amber-500/20 hover:to-orange-500/20 border border-amber-400/20 text-xs">
-            <div class="min-w-0 truncate flex items-center gap-1.5">
-              <span class="text-base shrink-0">${fEmoji}</span>
+            <div class="min-w-0 truncate flex items-center gap-2">
+              ${iconHtml}
               <span class="font-sans font-bold text-white truncate">${escapeFestHtml(formatFestivalDisplayTitle(label))}</span>
             </div>
             <div class="text-right font-mono shrink-0">
@@ -3235,19 +3286,26 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       try { updateGoldenHourAndOverlap(now, activeCity, sun); } catch (e) {}
       try { const pNow = getPanchangam(now, activeCity.tz); updateMoonPhaseFromTithi(pNow.tithiIdx, ((pNow.moonSid - pNow.sunSid) % 360 + 360) % 360); updateCelestialTelemetry(now, activeCity, pNow); } catch (e) {}
 
-      document.getElementById('cityList').innerHTML = cities.map((c, idx) => `
-        <div onclick="pickCity(${idx})" class="${idx===selectedCityIndex?'gold-border bg-amber-500/10':'glass'} rounded-2xl p-3 cursor-pointer relative">
-          <div class="flex items-center justify-between gap-1">
-            <div class="text-xs font-bold text-white truncate">${localizePlaceName(c.name)}</div>
-            ${cities.length > 1 ? `<button type="button" onclick="deleteCity(event, ${idx})" title="Remove city" class="w-5 h-5 rounded-full bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 text-[10px] flex items-center justify-center shrink-0">✕</button>` : ''}
+      const cityListEl = document.getElementById('cityList');
+      if (cityListEl) {
+        const nextCityHtml = cities.map((c, idx) => `
+          <div onclick="pickCity(${idx})" class="${idx===selectedCityIndex?'gold-border bg-amber-500/10':'glass'} rounded-2xl p-3 cursor-pointer relative">
+            <div class="flex items-center justify-between gap-1">
+              <div class="text-xs font-bold text-white truncate">${localizePlaceName(c.name)}</div>
+              ${cities.length > 1 ? `<button type="button" onclick="deleteCity(event, ${idx})" title="Remove city" class="w-5 h-5 rounded-full bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 text-[10px] flex items-center justify-center shrink-0">✕</button>` : ''}
+            </div>
+            <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-bold text-amber-300">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
+            <div class="mt-1.5 space-y-1">
+              <div class="text-[10px] text-slate-400 truncate">${currentLang === 'te' ? c.label.replace('IST • Home', 'భారత సమయం • స్వస్థానం').replace('Selected Location', 'ఎంచుకున్న ప్రదేశం') : c.label}</div>
+              <div class="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-200 leading-snug break-words">${getCityTempLabel(c)}</div>
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-bold text-amber-300">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
-          <div class="mt-1.5 space-y-1">
-            <div class="text-[10px] text-slate-400 truncate">${currentLang === 'te' ? c.label.replace('IST • Home', 'భారత సమయం • స్వస్థానం').replace('Selected Location', 'ఎంచుకున్న ప్రదేశం') : c.label}</div>
-            <div class="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-200 leading-snug break-words">${getCityTempLabel(c)}</div>
-          </div>
-        </div>
-      `).join('');
+        `).join('');
+        if (window.__ptLastCityListHtml !== nextCityHtml) {
+          window.__ptLastCityListHtml = nextCityHtml;
+          cityListEl.innerHTML = nextCityHtml;
+        }
+      }
     }
 
     // 4. TRADITIONAL VAKYA / SURYA SIDDHANTA PANCHANGAM ENGINE (Tangirala Family Lineage • Sri Venkatrama & Co)
@@ -3334,7 +3392,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function getActiveAyanamsha(jd) {
       if (currentAyanamshaMode === 'surya') {
         const yearsSinceZeroAyan = (jd - 1903396.8) / 365.25875648;
-        return yearsSinceZeroAyan * (54.0 / 3600.0) - 1.35;
+        return yearsSinceZeroAyan * (54.0 / 3600.0);
       }
       // Chitrapaksha (Lahiri • Drik Siddhanta): 23°51'25.5" at J2000.0 + 50.288"/year
       const yearsFromJ2000 = (jd - 2451545.0) / 365.25;
@@ -3354,15 +3412,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     function getSuryaSiddhantaSunLon(jd) {
       if (currentAyanamshaMode === 'lahiri') return getDrikLon('Sun', jd);
-      // True Surya Siddhanta Sphuta Ravi (Tangirala Family Lineage • Sri Venkatrama & Co)
+      // True Surya Siddhanta Sphuta Ravi (387 mandocca revolutions per Kalpa = 1000 Mahayugas)
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0;
-      const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
-      const centuriesKali = ahargana / 36525.0;
-      const raviBija = -0.0317 * centuriesKali;
-      const sunMean = ((sunMeanRaw + raviBija) % 360.0 + 360.0) % 360.0;
-
-      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunMean = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / (SS_MAHAYUGA_DAYS * 1000.0))) % 360.0 + 360.0) % 360.0;
       const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
       const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
       const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
@@ -3374,9 +3428,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       // Classical Surya Siddhanta / Vakya: Manda + Bhujantara
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0;
-      const sunMeanRaw = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
-      const sunMean = ((sunMeanRaw - 0.0317 * (ahargana / 36525.0)) % 360.0 + 360.0) % 360.0;
-      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const sunMean = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
+      const raviMandocca = ((77.283333 + ahargana * (387.0 * 360.0 / (SS_MAHAYUGA_DAYS * 1000.0))) % 360.0 + 360.0) % 360.0;
       const sunKendra = ((sunMean - raviMandocca) % 360.0 + 360.0) % 360.0;
       const sunEpicycle = 14.0 - (20.0 / 60.0) * Math.abs(Math.sin(sunKendra * rad));
       const sunManda = -Math.asin((sunEpicycle / 360.0) * Math.sin(sunKendra * rad)) * (180.0 / Math.PI);
@@ -3393,7 +3446,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     function getSuryaSiddhantaPlanets(jd) {
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0, deg = 180.0 / Math.PI;
-      const sunMean = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS) - 0.0317 * (ahargana / 36525.0)) % 360.0 + 360.0) % 360.0;
+      const sunMean = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
       const ayanDiff = currentAyanamshaMode === 'lahiri'
         ? (getActiveAyanamsha(jd) - ((jd - 1903396.8) / 365.25875648) * (54.0 / 3600.0))
         : 0.0;
@@ -7980,12 +8033,12 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!festList.length) {
         const specialNote = pObj.tithiIdx === 14 ? '🌕 Pournami (Full Moon Vratam & Satyanarayana Puja)' :
                             pObj.tithiIdx === 29 ? '🌑 Amavasya (Pitru Tarpana & Sacred Observance)' :
-                            (pObj.tithiIdx === 10 || pObj.tithiIdx === 25) ? '🪔 Ekadashi Vratam (Fasting & Maha Vishnu Archana)' :
-                            (pObj.tithiIdx === 12 || pObj.tithiIdx === 27) ? '🔱 Pradosham (Evening Shiva Abhishekam)' :
+                            (pObj.tithiIdx === 10 || pObj.tithiIdx === 25) ? '<img src="./assets/icons/deity-vishnu.svg" alt="Vishnu" class="pt-ico-deity" /> Ekadashi Vratam (Fasting & Maha Vishnu Archana)' :
+                            (pObj.tithiIdx === 12 || pObj.tithiIdx === 27) ? '<img src="./assets/icons/deity-shiva.svg" alt="Shiva" class="pt-ico-deity" /> Pradosham (Evening Shiva Abhishekam)' :
                             'Regular Nitya Panchangam & Daily Puja Day';
         return `
-          <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
-            <span class="text-amber-300 font-semibold">🪔 ${dtInfo.full}:</span> ${specialNote}
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center gap-2 flex-wrap">
+            <span class="text-amber-300 font-semibold">🪔 ${dtInfo.full}:</span> <span>${specialNote}</span>
           </div>
         `;
       }
@@ -7993,15 +8046,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const fDt = formatDateWithDay(f.date);
         const isNat = f.category === 'national';
         const storyParas = (currentLang === 'te' && f.teStory) ? f.teStory : (f.story || [f.desc]);
+        const iconHtml = renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'pt-ico-deity');
         return `
           <div class="p-4 rounded-2xl ${isNat ? 'bg-sky-950/35 border border-sky-400/45' : 'bg-amber-950/30 border border-amber-400/40'} space-y-2.5">
             <div class="flex items-start justify-between gap-2">
-              <div>
+              <div class="min-w-0">
                 <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded ${isNat ? 'bg-sky-500/20 text-sky-300' : 'bg-amber-500/20 text-amber-300'} font-bold">
                   ${currentLang === 'te' ? (isNat ? '🇮🇳 జాతీయ పండుగ' : '🎉 పండుగ & వ్రతం') : (isNat ? '🇮🇳 NATIONAL FESTIVAL' : '🎉 RELIGIOUS FESTIVAL & VRATAM')}
                 </span>
-                <h4 class="text-base font-bold text-white mt-1">${escapeFestHtml(pureScriptText(f.te, f.hi, f.en))}</h4>
-                ${currentLang === 'en' ? `<div class="text-xs text-amber-200">${escapeFestHtml(f.te)}</div>` : ''}
+                <h4 class="text-base font-bold text-white mt-1.5 flex items-center gap-2">${iconHtml}<span>${escapeFestHtml(pureScriptText(f.te, f.hi, f.en))}</span></h4>
+                ${currentLang === 'en' ? `<div class="text-xs text-amber-200 mt-0.5">${escapeFestHtml(f.te)}</div>` : ''}
               </div>
               <div class="text-right shrink-0">
                 <div class="text-[11px] font-mono px-2 py-1 rounded ${isNat ? 'bg-sky-400 text-slate-950' : 'bg-amber-500 text-slate-950'} font-bold">${fDt.datePart}</div>
@@ -8235,7 +8289,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                   </span>
                   <span class="text-[11px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
                 </div>
-                <div class="text-sm font-sans font-bold text-amber-100 leading-snug mt-1">${f.emoji || (isNat ? '🇮🇳' : '🪔')} ${escapeFestHtml(formatFestivalDisplayTitle(pureScriptText(f.te, f.hi, f.en)))}</div>
+                <div class="text-sm font-sans font-bold text-amber-100 leading-snug mt-1.5 flex items-center gap-2">${renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'pt-ico-deity')}<span>${escapeFestHtml(formatFestivalDisplayTitle(pureScriptText(f.te, f.hi, f.en)))}</span></div>
                 ${currentLang === 'en' ? `<div class="text-xs text-slate-400">${escapeFestHtml(f.te)}</div>` : ''}
               </div>
               <div class="text-right shrink-0">
@@ -9084,6 +9138,8 @@ setAppLanguage(currentLang);
             totalMatches++;
             if (matches.length < 25) {
               matches.push({
+                key: item.key,
+                en: meta.en || '',
                 date: item.date,
                 emoji: meta.emoji || (meta.category === 'national' ? '🇮🇳' : '🪔'),
                 label: (isTe ? meta.te : meta.en) || meta.en || item.key,
@@ -9102,10 +9158,11 @@ setAppLanguage(currentLang);
         const safeDate = escapeFestHtml(m.date);
         const safeLabel = escapeFestHtml(m.label);
         const safeDesc = escapeFestHtml(m.desc);
+        const iconHtml = renderFestivalIconHtml(m.key, m.en || m.label, m.emoji, 'pt-ico-deity');
         return `
         <div onclick="jumpToFestivalDate('${safeDate}')" class="cursor-pointer flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 hover:bg-indigo-500/20 border border-white/10 text-[11px]">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="shrink-0 text-sm leading-none">${m.emoji}</span>
+            ${iconHtml}
             <div class="min-w-0">
               <div class="font-bold text-white truncate">${safeLabel}</div>
               ${m.desc ? `<div class="text-[10px] text-slate-400 truncate">${safeDesc}</div>` : ''}
@@ -10716,50 +10773,51 @@ setAppLanguage(currentLang);
     }
 
     function getEventJanmaRashiLabel(ev) {
-      const rawTime = String((ev && ev.time) || '08:30').trim();
+      if (!ev || ev.category !== 'birthday' || !ev.date) return '';
+      const rawTime = String(ev.time || '08:30').trim();
       const normTime = /^\d{1,2}:\d{2}$/.test(rawTime)
         ? rawTime.padStart(5, '0') + ':00'
         : '08:30:00';
-      const birthP = getPanchangam(new Date(`${ev.date}T${normTime}+05:30`), 'Asia/Kolkata');
-      const rArr = currentLang === 'te' ? RASHIS_TE : RASHIS_EN;
+      const dt = new Date(`${ev.date}T${normTime}+05:30`);
+      if (isNaN(dt.getTime())) return '';
+      const birthP = getPanchangam(dt, 'Asia/Kolkata');
+      const isTe = currentLang === 'te';
+      const rArr = isTe ? RASHIS_TE : RASHIS_EN;
       const rashiName = (typeof birthP.rashiIdx === 'number' && rArr[birthP.rashiIdx])
         ? rArr[birthP.rashiIdx]
         : (birthP.rashi || '');
-      const isBirthday = ev && ev.category === 'birthday';
-      if (isBirthday) {
-        const monthLabel = currentLang === 'te'
-          ? `${birthP.teluguMonth} మాసంలో జన్మించారు`
-          : `Born in ${birthP.teluguMonth}`;
-        return `${rashiName} • ${monthLabel} • ${birthP.tithi}`;
-      }
-      return `${rashiName} • ${birthP.teluguMonth} • ${birthP.tithi}`;
+      const nakLabel = birthP.nakshatra || '';
+      const monthLabel = isTe
+        ? `${birthP.teluguMonth} మాసంలో జన్మించారు`
+        : `Born in ${birthP.teluguMonth}`;
+      return [rashiName, nakLabel, monthLabel, birthP.tithi].filter(Boolean).join(' • ');
     }
 
     function renderPersonalCalDayDetail(isoStr) {
       const detailBox = document.getElementById('personalCalDayDetail');
       if (!detailBox) return;
       const items = getPersonalEventsForIsoDate(isoStr);
-      const p = getPanchangam(new Date(isoStr + 'T08:30:00'), 'Asia/Kolkata');
-      const rArr = currentLang === 'te' ? RASHIS_TE : RASHIS_EN;
-      const dayRashi = (typeof p.rashiIdx === 'number' && rArr[p.rashiIdx]) ? rArr[p.rashiIdx] : (p.rashi || '');
+      const isTe = currentLang === 'te';
       if (!items.length) {
-        const selLbl = currentLang === 'te' ? 'ఎంచుకున్న తేదీ' : (currentLang === 'hi' ? 'चयनित तिथि' : 'Selected date');
-        const noneLbl = currentLang === 'te' ? 'ఈ రోజు వ్యక్తిగత కార్యక్రమాలు లేవు.' : (currentLang === 'hi' ? 'इस दिन कोई व्यक्तिगत कार्यक्रम नहीं है।' : 'No personal events on this day.');
-        detailBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white/5 text-[11px] text-slate-400">${selLbl}: <strong class="text-white font-mono">${isoStr}</strong> (${dayRashi} • ${p.tithi}) — ${noneLbl}</div>`;
+        const selLbl = isTe ? 'ఎంచుకున్న తేదీ' : 'Selected date';
+        const noneLbl = isTe ? 'ఈ రోజు వ్యక్తిగత కార్యక్రమాలు లేవు.' : 'No personal events on this day.';
+        detailBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white/5 text-[11px] text-slate-400">${selLbl}: <strong class="text-white font-mono">${isoStr}</strong> — ${noneLbl}</div>`;
         return;
       }
       detailBox.innerHTML = `
         <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 space-y-1.5">
-          <div class="text-[10px] font-mono text-emerald-300 font-bold">🗓️ ${isoStr} • ${dayRashi} • ${p.tithi}</div>
+          <div class="text-[10px] font-mono text-emerald-300 font-bold">🗓️ ${isoStr}</div>
           ${items.map(ev => {
             const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
             const stats = computeEventCountdownAndAge(ev, isoStr);
             const timeBadge = ev.time ? ` • 🕒 ${ev.time}` : '';
             const metaLine = [stats.daysText, stats.ageText, stats.turningText].filter(Boolean).join(' • ');
+            const janmaLine = ev.category === 'birthday' ? getEventJanmaRashiLabel(ev) : '';
             return `
               <div class="space-y-0.5">
                 <div class="font-bold text-white">${icon} ${escapeHtml(ev.title)}${timeBadge}</div>
                 ${metaLine ? `<div class="text-[10px] font-mono text-amber-200">${metaLine}</div>` : ''}
+                ${janmaLine ? `<div class="text-[10px] text-sky-200">🔮 ${janmaLine}</div>` : ''}
               </div>
             `;
           }).join('')}
@@ -10972,7 +11030,7 @@ setAppLanguage(currentLang);
 
       const renderCard = (ev) => {
         const icon = ev.category === 'birthday' ? '🎂' : ev.category === 'anniversary' ? '💍' : ev.category === 'vratam' ? '🪔' : '📌';
-        const rashiLine = getEventJanmaRashiLabel(ev);
+        const rashiLine = ev.category === 'birthday' ? getEventJanmaRashiLabel(ev) : '';
         const thisYrIso = `${pcalYear}-${ev.date.slice(5, 10)}`;
         const stats = computeEventCountdownAndAge(ev);
         return `
@@ -10993,9 +11051,7 @@ setAppLanguage(currentLang);
               ${stats.ageText ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono">${stats.ageText}</span>` : ''}
               ${stats.turningText ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono">${stats.turningText}</span>` : ''}
             </div>
-            <div class="text-[11px] text-slate-300 border-t border-white/10 pt-1.5">
-              🔮 ${rashiLine}
-            </div>
+            ${rashiLine ? `<div class="text-[11px] text-slate-300 border-t border-white/10 pt-1.5">🔮 ${rashiLine}</div>` : ''}
           </div>
         `;
       };
@@ -12308,12 +12364,16 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.27';
+    const PT_APP_VERSION_LABEL = 'v1.3.103';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
           el.textContent = PT_APP_VERSION_LABEL;
         });
+        const badge = document.getElementById('drawerVersionBadge');
+        if (badge) badge.textContent = PT_APP_VERSION_LABEL;
+        const swBadge = document.getElementById('swUpdateVersionBadge');
+        if (swBadge) swBadge.textContent = PT_APP_VERSION_LABEL;
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walker.nextNode())) {
@@ -12333,6 +12393,13 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.103': [
+        'Fixed Surya Siddhanta raviMandocca (Kalpa divisor), raviBija, and ayanamsha offset',
+        'Events tab now computes and shows Rashi & Nakshatra only for birthdays',
+        'Stopped continuous Telugu text jitter/bounce by eliminating 1-second Home & Clock observer loops',
+        'Synced Menu drawer and update modal version badges to v1.3.103',
+        'Added bespoke God & Goddess face SVG icons for deity-specific festivals'
+      ],
       'v1.3.27': [
         'Synced menu and update-modal version badges to v1.3.27',
         'Added updateViaCache: none and controllerchange auto-reload for SW updates',
@@ -13962,10 +14029,24 @@ window.syncAdminV2Hub = async (btnEl) => {
 
   window.renderHomeDashboard = () => {
     try {
+      const setTxt = (el, val) => {
+        if (!el) return;
+        const s = String(val ?? '');
+        if (el.textContent !== s) el.textContent = s;
+      };
+      const setHtml = (el, html) => {
+        if (!el) return;
+        const s = String(html ?? '');
+        if (el.dataset.ptLastHtml !== s) {
+          el.dataset.ptLastHtml = s;
+          el.innerHTML = s;
+        }
+      };
+      const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
       const now = new Date();
       const city = (typeof cities !== 'undefined' && cities[selectedCityIndex]) || { name: 'Secunderabad', lat: 17.4399, lon: 78.4983, tz: 'Asia/Kolkata' };
-      const locEl = document.getElementById('homeLocationLabel');
-      if (locEl) locEl.textContent = `${city.name}, Telangana • India`;
+      const cityNameDisp = typeof localizePlaceName === 'function' ? localizePlaceName(city.name) : city.name;
+      setTxt(document.getElementById('homeLocationLabel'), isTe ? `${cityNameDisp}, తెలంగాణ • భారతదేశం` : `${city.name}, Telangana • India`);
 
       // Greeting using signed-in profile name (or fallback)
       let userName = '';
@@ -13977,38 +14058,36 @@ window.syncAdminV2Hub = async (btnEl) => {
           if (authCache && authCache.displayName) userName = authCache.displayName.trim();
         }
       } catch (e) {}
-      const greetEl = document.getElementById('homeGreetingTitle');
-      if (greetEl) greetEl.textContent = userName ? `Namaste ${userName} 🙏` : 'Namaste 🙏';
+      const greetTxt = isTe ? (userName ? `నమస్తే ${userName}` : 'నమస్తే') : (userName ? `Namaste ${userName}` : 'Namaste');
+      setHtml(document.getElementById('homeGreetingTitle'), `${greetTxt} <img src="./assets/icons/namaste.svg" alt="🙏" class="pt-ico" />`);
 
       const timeStr12 = now.toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-      const dateStr = now.toLocaleDateString('en-IN', { timeZone: city.tz, weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
-      const bigClock = document.getElementById('homeBigClock');
-      const cardClock = document.getElementById('homeCardClock');
-      if (bigClock) bigClock.textContent = timeStr12;
-      if (cardClock) cardClock.textContent = `${timeStr12} IST`;
+      const dateStr = now.toLocaleDateString(isTe ? 'te-IN' : 'en-IN', { timeZone: city.tz, weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
+      setTxt(document.getElementById('homeBigClock'), timeStr12);
+      setTxt(document.getElementById('homeCardClock'), `${timeStr12} ${city.tz === 'Asia/Kolkata' ? 'IST' : ''}`.trim());
 
       if (typeof getPanchangam === 'function') {
         const p = getPanchangam(now, city.tz);
-        const subEl = document.getElementById('homeGreetingSub');
-        const cleanTithiEnd = String(p.tithiEndStr || '').replace(/\s*[•·]?\s*Smarta Udaya Rule/gi, '').trim();
-        const cleanTithi = String(p.tithi || '').replace(/\s*[•·]?\s*Smarta Udaya Rule/gi, '').trim();
+        const cleanTithiEnd = String(p.tithiEndStr || '').replace(/\s*[•·]?\s*(Smarta Udaya Rule|స్మార్త ఉదయ తిథి)/gi, '').trim();
+        const cleanTithi = String(p.tithi || '').replace(/\s*[•·]?\s*(Smarta Udaya Rule|స్మార్త ఉదయ తిథి)/gi, '').trim();
         const normEnd = cleanTithiEnd.replace(/^\(+|\)+$/g, '').replace(/\s*\(+$/g, '').trim();
         const parenPart = normEnd ? ` (${normEnd})` : '';
-        if (subEl) subEl.textContent = `You are currently in ${cleanTithi}${parenPart} • ${p.nakshatra}`;
-        const dmEl = document.getElementById('homeDateMasamLine');
-        if (dmEl) dmEl.textContent = `${dateStr} • ${p.teluguMonth} • ${p.paksha}`;
-        const samEl = document.getElementById('homeSamvatsaramLine');
-        if (samEl) samEl.textContent = `${p.samvatsaram || 'Sri Parabhava Nama Samvatsaram'} • ${p.ayana || ''}`;
-        const pillEl = document.getElementById('homePanchPakshaPill');
-        if (pillEl) pillEl.textContent = p.paksha;
+        setTxt(document.getElementById('homeGreetingSub'), isTe ? `ప్రస్తుతం ${cleanTithi}${parenPart} • ${p.nakshatra}` : `You are currently in ${cleanTithi}${parenPart} • ${p.nakshatra}`);
+        setTxt(document.getElementById('homeDateMasamLine'), `${dateStr} • ${p.teluguMonth} • ${p.paksha}`);
+        setTxt(document.getElementById('homeSamvatsaramLine'), `${p.samvatsaram || (isTe ? 'శ్రీ పరాభవ నామ సంవత్సరం' : 'Sri Parabhava Nama Samvatsaram')} • ${p.ayana || ''}`);
+        setTxt(document.getElementById('homePanchPakshaPill'), p.paksha);
         const pSum = document.getElementById('homePanchSummary');
         if (pSum) {
-          pSum.innerHTML = `<div><span class="text-amber-300 font-bold">Tithi:</span> ${p.tithi} • ${String(p.tithiEndStr || '').replace(/\)\)+/g, ')')}</div>` +
-            `<div><span class="text-amber-300 font-bold">Nakshatram:</span> ${p.nakshatra} • ${p.nakEndStr}</div>` +
-            `<div><span class="text-amber-300 font-bold">Yogam:</span> ${p.yoga} • <span class="text-amber-300 font-bold">Karana:</span> ${p.karana}</div>`;
+          const sumHtml = isTe
+            ? `<div><span class="text-amber-300 font-bold">తిథి:</span> ${p.tithi} • ${String(p.tithiEndStr || '').replace(/\)\)+/g, ')')}</div>` +
+              `<div><span class="text-amber-300 font-bold">నక్షత్రం:</span> ${p.nakshatra} • ${p.nakEndStr}</div>` +
+              `<div><span class="text-amber-300 font-bold">యోగం:</span> ${p.yoga} • <span class="text-amber-300 font-bold">కరణం:</span> ${p.karana}</div>`
+            : `<div><span class="text-amber-300 font-bold">Tithi:</span> ${p.tithi} • ${String(p.tithiEndStr || '').replace(/\)\)+/g, ')')}</div>` +
+              `<div><span class="text-amber-300 font-bold">Nakshatram:</span> ${p.nakshatra} • ${p.nakEndStr}</div>` +
+              `<div><span class="text-amber-300 font-bold">Yogam:</span> ${p.yoga} • <span class="text-amber-300 font-bold">Karana:</span> ${p.karana}</div>`;
+          setHtml(pSum, sumHtml);
         }
-        const arcMoon = document.getElementById('homeArcMoonLabel');
-        if (arcMoon) arcMoon.textContent = p.tithi;
+        setTxt(document.getElementById('homeArcMoonLabel'), p.tithi);
       }
 
       if (typeof calcSunTimes === 'function') {
@@ -14017,10 +14096,10 @@ window.syncAdminV2Hub = async (btnEl) => {
         const ssEl = document.getElementById('homeArcSunset');
         const nnEl = document.getElementById('homeArcApexTime') || document.getElementById('homeArcNoon');
         const spEl = document.getElementById('homeSunSpanLine');
-        if (srEl) srEl.textContent = sun.sr.str12;
-        if (ssEl) ssEl.textContent = sun.ss.str12;
-        if (nnEl) nnEl.textContent = sun.nn.str12;
-        if (spEl) spEl.textContent = `🌅 ${sun.sr.str12} • 🌇 ${sun.ss.str12} • ⏳ ${sun.spanStr}`;
+        setTxt(srEl, sun.sr.str12);
+        setTxt(ssEl, sun.ss.str12);
+        setTxt(nnEl, sun.nn.str12);
+        setHtml(spEl, `<img src="./assets/icons/sunrise.svg" alt="🌅" class="pt-ico" /> ${sun.sr.str12} • <img src="./assets/icons/sunset.svg" alt="🌇" class="pt-ico" /> ${sun.ss.str12} • ⏳ ${sun.spanStr}`);
 
         // Update sun orb position along arc
         const parts = new Intl.DateTimeFormat('en-GB', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
@@ -14059,12 +14138,11 @@ window.syncAdminV2Hub = async (btnEl) => {
           const lblR = document.getElementById('homeArcRightLabel');
           const apexLbl = document.getElementById('homeArcApexLabel');
           const apexTime = document.getElementById('homeArcApexTime');
-          if (lblL) { lblL.textContent = 'Sunrise'; lblL.setAttribute('fill', '#fdba74'); }
-          if (lblR) { lblR.textContent = 'Sunset'; lblR.setAttribute('fill', '#fda4af'); }
-          if (apexLbl) { apexLbl.textContent = 'Madhyahna'; apexLbl.setAttribute('fill', '#fcd34d'); }
-          if (apexTime && nnEl) apexTime.textContent = nnEl.textContent;
+          if (lblL) { setTxt(lblL, isTe ? 'సూర్యోదయం' : 'Sunrise'); lblL.setAttribute('fill', '#fdba74'); }
+          if (lblR) { setTxt(lblR, isTe ? 'సూర్యాస్తమయం' : 'Sunset'); lblR.setAttribute('fill', '#fda4af'); }
+          if (apexLbl) { setTxt(apexLbl, isTe ? 'మధ్యాహ్నం' : 'Madhyahna'); apexLbl.setAttribute('fill', '#fcd34d'); }
+          if (apexTime && nnEl) setTxt(apexTime, nnEl.textContent);
         } else {
-          // Night / post-sunset: compute lunar arc fraction from sunset to next sunrise (~13h)
           const nightSpan = Math.max(240, (24 * 60 - ssMin) + srMin);
           const elapsedNight = curMin >= ssMin ? (curMin - ssMin) : ((24 * 60 - ssMin) + curMin);
           const mFrac = Math.max(0, Math.min(1, elapsedNight / nightSpan));
@@ -14084,16 +14162,16 @@ window.syncAdminV2Hub = async (btnEl) => {
           const lblR = document.getElementById('homeArcRightLabel');
           const apexLbl = document.getElementById('homeArcApexLabel');
           const apexTime = document.getElementById('homeArcApexTime');
-          if (lblL) { lblL.textContent = 'Moonrise'; lblL.setAttribute('fill', '#cbd5e1'); }
-          if (lblR) { lblR.textContent = 'Moonset'; lblR.setAttribute('fill', '#94a3b8'); }
-          if (apexLbl) { apexLbl.textContent = 'Nishitha / Lunar Peak'; apexLbl.setAttribute('fill', '#cbd5e1'); }
+          if (lblL) { setTxt(lblL, isTe ? 'చంద్రోదయం' : 'Moonrise'); lblL.setAttribute('fill', '#cbd5e1'); }
+          if (lblR) { setTxt(lblR, isTe ? 'చంద్రాస్తమయం' : 'Moonset'); lblR.setAttribute('fill', '#94a3b8'); }
+          if (apexLbl) { setTxt(apexLbl, isTe ? 'నిశీథ / చంద్ర' : 'Nishitha / Lunar Peak'); apexLbl.setAttribute('fill', '#cbd5e1'); }
           if (apexTime) {
             const midMin = Math.round((ssMin + nightSpan / 2) % (24 * 60));
             const mh = Math.floor(midMin / 60);
             const mm = midMin % 60;
             const ap = mh >= 12 ? 'PM' : 'AM';
             const h12 = mh % 12 === 0 ? 12 : mh % 12;
-            apexTime.textContent = `${String(h12).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${ap}`;
+            setTxt(apexTime, `${String(h12).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${ap}`);
           }
           if (sunProg) sunProg.setAttribute('opacity', '0.22');
         }
@@ -14102,7 +14180,9 @@ window.syncAdminV2Hub = async (btnEl) => {
       if (typeof getRecommendedTimeWindows === 'function') {
         const win = getRecommendedTimeWindows(now, city);
         const mEl = document.getElementById('homeMuhurthamLine');
-        if (mEl) mEl.innerHTML = `🍯 <strong>Subha:</strong> ${win.abhijitStr || win.primaryWindow} &nbsp;•&nbsp; 🚫 <strong>Rahu:</strong> ${win.rahuStr}`;
+        setHtml(mEl, isTe
+          ? `<img src="./assets/icons/sparkles.svg" alt="✨" class="pt-ico" /> <strong>శుభ:</strong> ${win.abhijitStr || win.primaryWindow} &nbsp;•&nbsp; <img src="./assets/icons/block.svg" alt="🚫" class="pt-ico" /> <strong>రాహు:</strong> ${win.rahuStr}`
+          : `<img src="./assets/icons/sparkles.svg" alt="✨" class="pt-ico" /> <strong>Subha:</strong> ${win.abhijitStr || win.primaryWindow} &nbsp;•&nbsp; <img src="./assets/icons/block.svg" alt="🚫" class="pt-ico" /> <strong>Rahu:</strong> ${win.rahuStr}`);
       }
 
       updateHomeMetricsFromStorage();
