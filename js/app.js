@@ -13278,7 +13278,7 @@ window.syncAdminV2Hub = async (btnEl) => {
         const sun = calcSunTimes(now, city.lat, city.lon, city.tz);
         const srEl = document.getElementById('homeArcSunrise');
         const ssEl = document.getElementById('homeArcSunset');
-        const nnEl = document.getElementById('homeArcNoon');
+        const nnEl = document.getElementById('homeArcApexTime') || document.getElementById('homeArcNoon');
         const spEl = document.getElementById('homeSunSpanLine');
         if (srEl) srEl.textContent = sun.sr.str12;
         if (ssEl) ssEl.textContent = sun.ss.str12;
@@ -13441,7 +13441,7 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     petrol: 116.15,
     diesel: 104.23,
     cng: 115.00,
-    date: '28 Dec 2026',
+    date: '29 Dec 2026',
     source: 'Hyderabad Retail (6 AM IST)'
   };
 
@@ -13470,6 +13470,8 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     return `${company} ${model} • Log full-tank fills for actual km/L`;
   };
 
+  const todayIsoKey = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
   function getFuelRates() {
     try {
       const saved = JSON.parse(localStorage.getItem(FUEL_RATES_KEY) || 'null');
@@ -13478,6 +13480,23 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       }
     } catch (e) {}
     return Object.assign({}, DEFAULT_RATES);
+  }
+
+  function syncRepoFuelRatesOnce() {
+    if (window.__ptFuelRepoSynced) return;
+    window.__ptFuelRepoSynced = true;
+    fetch('./data/fuel-rates.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || typeof data.petrol !== 'number' || typeof data.diesel !== 'number') return;
+        const cur = getFuelRates();
+        const isManualToday = cur.source === 'Updated by User' && cur.savedDay === todayIsoKey();
+        if (isManualToday) return;
+        const merged = Object.assign({}, DEFAULT_RATES, data, { syncedDay: todayIsoKey() });
+        try { localStorage.setItem(FUEL_RATES_KEY, JSON.stringify(merged)); } catch (e) {}
+        if (typeof window.renderFuelBanner === 'function') window.renderFuelBanner();
+      })
+      .catch(() => {});
   }
 
   window.syncFuelBannerVisibility = () => {
@@ -13501,7 +13520,8 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
         diesel: Number(dn.toFixed(2)),
         cng: cur.cng,
         date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
-        source: 'Updated by User'
+        source: 'Updated by User',
+        savedDay: todayIsoKey()
       };
       try { localStorage.setItem(FUEL_RATES_KEY, JSON.stringify(next)); } catch (e) {}
       window.renderFuelBanner();
@@ -13538,6 +13558,7 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     const host = compSel.closest('section, div[class*="glass"], form') || compSel.parentElement;
     if (!host || !host.parentElement) return;
 
+    syncRepoFuelRatesOnce();
     const rates = getFuelRates();
     let banner = document.getElementById('ptHydFuelBanner');
     if (banner && banner.closest('button')) banner.remove(), banner = null;
