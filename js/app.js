@@ -11411,13 +11411,13 @@ setAppLanguage(currentLang);
 
         const quotas = [
           {
-            provider: '⏰ Cloud Scheduler Jobs (Hard Cap for ₹0)',
-            detail: 'sendEve, sendMorning, sendMorningPanchangCard (do NOT add a 4th job!)',
-            used: 3,
+            provider: '⏰ Cloud Scheduler Jobs (₹0 Free Tier)',
+            detail: 'masterPanchtattvaScheduler (hourly • 2 free slots remaining!)',
+            used: 1,
             limit: 3,
             unit: 'jobs / billing acct',
-            color: 'from-amber-400 to-rose-500',
-            textCol: 'text-amber-300'
+            color: 'from-emerald-400 to-sky-500',
+            textCol: 'text-emerald-300'
           },
           {
             provider: '🔐 Secret Manager (Free Tier)',
@@ -12634,7 +12634,8 @@ const p = typeof getPanchangam === "function"
 
       setIfClean("tithi", p && (p.tithiFormatted || (p.paksha && p.tithi ? `${p.paksha} ${p.tithi}` : p.tithi)));
       setIfClean("nakshatra", p && (p.nakshatraName || p.nakshatra));
-      setIfClean("padam", p && (p.padam || p.pada || p.nakPada));
+      const _rawPad = p && (p.padam ?? p.pada ?? p.nakPada);
+      setIfClean("padam", _rawPad !== undefined && _rawPad !== null && _rawPad !== "" ? (/pada|padam/i.test(String(_rawPad)) ? String(_rawPad) : `Pada ${_rawPad}`) : "");
       setIfClean("amrit", amrText);
       setIfClean("durmuhurta", durmEntry && (durmEntry.time || durmEntry.range || durmEntry.text));
       setIfClean("yama", (yamaEntry && (yamaEntry.time || yamaEntry.range)) || (win && win.yamaStr));

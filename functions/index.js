@@ -35,31 +35,43 @@ function istDateParts(offsetDays = 0) {
   };
 }
 
+const PUSH_OPTIONS = { TTL: 21600, urgency: 'high' };
+
 function isEventDue(ev, targetIso, targetMmDd) {
   if (!ev || typeof ev !== 'object') return false;
-  if (typeof ev.date === 'string' && (ev.date === targetIso || ev.date.slice(5) === targetMmDd)) {
-    return true;
+  const cat = String(ev.category || '').trim().toLowerCase();
+  const isAnnual = !cat || cat === 'birthday' || cat === 'anniversary' || ev.recurring === true;
+  if (typeof ev.date === 'string') {
+    if (ev.date === targetIso) return true;
+    if (isAnnual && ev.date.length >= 10 && ev.date.slice(5, 10) === targetMmDd) return true;
   }
-  return typeof ev.mmdd === 'string' && ev.mmdd === targetMmDd;
+  return isAnnual && typeof ev.mmdd === 'string' && ev.mmdd === targetMmDd;
 }
 
-async function dispatchReminders(windowType) {
+async function dispatchReminders(windowType, usersObj = null, dbInstance = null) {
   ensureVapidConfigured();
-  const db = getDatabase();
-  const snap = await db.ref('users').get();
-  if (!snap.exists()) return;
+  const db = dbInstance || getDatabase();
+  let users = usersObj;
+  if (!users) {
+    const snap = await db.ref('users').get();
+    if (!snap.exists()) return;
+    users = snap.val() || {};
+  }
 
   const target = windowType === 'eve' ? istDateParts(1) : istDateParts(0);
-  const users = snap.val() || {};
+  const updates = {};
 
   for (const [uid, user] of Object.entries(users)) {
     if (!user || typeof user !== 'object') continue;
+    if (user.pushAlertsEnabled === false) continue;
+
     const tokensObj = user.pushTokens || {};
     const eventsObj = user.events || user.personalEvents || {};
 
     const due = Object.values(eventsObj).filter(ev => isEventDue(ev, target.iso, target.mmdd));
     console.log({
       uid,
+      windowType,
       target,
       totalEvents: Object.keys(eventsObj).length,
       dueCount: due.length,
@@ -72,60 +84,43 @@ async function dispatchReminders(windowType) {
     console.log({ uid, tokenCount: entries.length });
     if (!entries.length) continue;
 
-    const lang = entries[0][1].lang || 'en';
-    const title = due[0].title || 'PanchTattva Reminder';
-    const body = lang === 'te'
-      ? (windowType === 'eve' ? 'రేపు కార్యక్రమం ఉంది' : 'ఈరోజు కార్యక్రమం ఉంది')
-      : (windowType === 'eve' ? 'Upcoming event tomorrow' : 'Event scheduled today');
+    const titles = due.map(ev => String(ev.title || 'Event').trim()).filter(Boolean);
 
-    const payload = JSON.stringify({
-      title,
-      body,
-      url: APP_LINK,
-      tab: 'festivals',
-    });
-
-    const updates = {};
     for (const [tokenId, entry] of entries) {
+      const lang = entry.lang || 'en';
+      const title = due.length === 1
+        ? (titles[0] || 'PanchTattva Reminder')
+        : (lang === 'te'
+            ? (windowType === 'eve' ? `రేపు ${due.length} కార్యక్రమాలు ఉన్నాయి` : `ఈరోజు ${due.length} కార్యక్రమాలు ఉన్నాయి`)
+            : (windowType === 'eve' ? `${due.length} Events Tomorrow` : `${due.length} Events Today`));
+      const body = due.length === 1
+        ? (lang === 'te'
+            ? (windowType === 'eve' ? 'రేపు కార్యక్రమం ఉంది' : 'ఈరోజు కార్యక్రమం ఉంది')
+            : (windowType === 'eve' ? 'Upcoming event tomorrow' : 'Event scheduled today'))
+        : titles.slice(0, 5).join(' • ');
+
+      const payload = JSON.stringify({
+        title,
+        body,
+        url: `${APP_LINK}?tab=events#events`,
+        tab: 'events',
+      });
+
       try {
-        await webpush.sendNotification(entry.subscription, payload);
+        await webpush.sendNotification(entry.subscription, payload, PUSH_OPTIONS);
       } catch (err) {
-        console.error('PUSH_ERR', err.statusCode, err.body || err.message);
+        console.error('PUSH_ERR', uid, tokenId, err.statusCode, err.body || err.message);
         if (err && (err.statusCode === 404 || err.statusCode === 410)) {
           updates[`users/${uid}/pushTokens/${tokenId}`] = null;
         }
       }
     }
+  }
 
-    if (Object.keys(updates).length) {
-      await db.ref().update(updates);
-    }
+  if (Object.keys(updates).length) {
+    await db.ref().update(updates);
   }
 }
-
-exports.sendEveEventReminders = onSchedule(
-  {
-    schedule: '0 18 * * *',
-    timeZone: 'Asia/Kolkata',
-    region: 'asia-southeast1',
-    maxInstances: 1,
-    timeoutSeconds: 120,
-    secrets: [VAPID_PRIVATE_KEY_SECRET],
-  },
-  () => dispatchReminders('eve')
-);
-
-exports.sendMorningEventReminders = onSchedule(
-  {
-    schedule: '0 6 * * *',
-    timeZone: 'Asia/Kolkata',
-    region: 'asia-southeast1',
-    maxInstances: 1,
-    timeoutSeconds: 120,
-    secrets: [VAPID_PRIVATE_KEY_SECRET],
-  },
-  () => dispatchReminders('morning')
-);
 
 function istDateInfo(offsetDays = 0) {
   const nowIst = new Date(Date.now() + offsetDays * 86400000 + 330 * 60000);
@@ -190,7 +185,8 @@ function buildMorningPanchangCard(dow, lang = "en", cached = null) {
 
   const tithiVal = cleanCardVal(cached && cached.tithi);
   const nakBase = cleanCardVal(cached && cached.nakshatra);
-  const padVal = cleanCardVal(cached && (cached.padam || cached.pada));
+  const rawPad = cached && (cached.padam ?? cached.pada);
+  const padVal = typeof rawPad === "number" ? `Pada ${rawPad}` : cleanCardVal(rawPad);
   const nakVal = nakBase
     ? (padVal && !/padam|pada/i.test(nakBase) ? `${nakBase} • ${padVal}` : nakBase)
     : "";
@@ -223,63 +219,144 @@ function buildMorningPanchangCard(dow, lang = "en", cached = null) {
   return { title: `🌅 Morning Panchangam • ${daysEn[dow]}`, body: lines.join("\n") };
 }
 
-exports.sendMorningPanchangCard = onSchedule(
+async function dispatchMorningPanchangCard(usersObj = null, sharedRootObj = null, dbInstance = null) {
+  ensureVapidConfigured();
+  const db = dbInstance || getDatabase();
+  let users = usersObj;
+  if (!users) {
+    const snap = await db.ref("users").get();
+    if (!snap.exists()) return;
+    users = snap.val() || {};
+  }
+
+  let sharedRoot = sharedRootObj;
+  if (!sharedRoot) {
+    const sharedPanchangSnap = await db.ref("sharedPanchang").get();
+    sharedRoot = (sharedPanchangSnap && sharedPanchangSnap.val()) || {};
+  }
+
+  const { dow } = istDateInfo(0);
+  const todayKey = istDateKey(0);
+  const updates = {};
+
+  for (const [uid, user] of Object.entries(users)) {
+    if (!user || typeof user !== "object") continue;
+    if (user.pushAlertsEnabled === false) continue;
+
+    const tokensObj = user.pushTokens || {};
+    const entries = Object.entries(tokensObj).filter(
+      ([, v]) => v && v.subscription && v.subscription.endpoint
+    );
+    if (!entries.length) continue;
+
+    const userCityKey = String((user && (user.cityKey || user.city)) || "hyderabad")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_|_$/g, "") || "hyderabad";
+    const sharedToday =
+      (sharedRoot[userCityKey] && sharedRoot[userCityKey][todayKey]) ||
+      (sharedRoot.hyderabad && sharedRoot.hyderabad[todayKey]) ||
+      null;
+    const userCached = (user.panchangCache && user.panchangCache[todayKey]) || null;
+    const cachedToday = Object.assign({}, sharedToday || {}, userCached || {});
+
+    for (const [tokenId, entry] of entries) {
+      const card = buildMorningPanchangCard(dow, entry.lang || "en", cachedToday);
+      const payload = JSON.stringify({
+        title: card.title,
+        body: card.body,
+        url: `${APP_LINK}?tab=panchangam#panchangam`,
+        tab: "panchangam",
+      });
+      try {
+        await webpush.sendNotification(entry.subscription, payload, PUSH_OPTIONS);
+      } catch (err) {
+        console.error("PANCH_PUSH_ERR", uid, tokenId, err.statusCode, err.body || err.message);
+        if (err && (err.statusCode === 404 || err.statusCode === 410)) {
+          updates[`users/${uid}/pushTokens/${tokenId}`] = null;
+        }
+      }
+    }
+  }
+
+  if (Object.keys(updates).length) {
+    await db.ref().update(updates);
+  }
+}
+
+function getIstHourAndDateKey() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  const hour = Number(map.hour === "24" ? "0" : map.hour);
+  const dateKey = `${map.year}-${map.month}-${map.day}`;
+  return { hour, dateKey };
+}
+
+// Single master hourly scheduler (1 / 3 free Cloud Scheduler jobs; ₹0/mo).
+// Add future hourly tasks (e.g., Vratam alerts, user-chosen times, diaspora mornings) here.
+exports.masterPanchtattvaScheduler = onSchedule(
   {
-    schedule: "0 6 * * *",
+    schedule: "0 * * * *",
     timeZone: "Asia/Kolkata",
     region: "asia-southeast1",
     maxInstances: 1,
-    timeoutSeconds: 120,
+    timeoutSeconds: 180,
     secrets: [VAPID_PRIVATE_KEY_SECRET],
   },
   async () => {
+    const { hour, dateKey } = getIstHourAndDateKey();
+
+    // Fast exit on idle hours — zero RTDB reads
+    if (hour !== 6 && hour !== 18) {
+      return;
+    }
+
     ensureVapidConfigured();
     const db = getDatabase();
-    const snap = await db.ref("users").get();
-    if (!snap.exists()) return;
+    const runKey = hour === 6 ? `morning_${dateKey}` : `eve_${dateKey}`;
+    const runRef = db.ref(`meta/schedulerRuns/${runKey}`);
+    const alreadyRan = await runRef.get();
+    if (alreadyRan.exists()) {
+      console.log(`Skipping duplicate run for ${runKey}`);
+      return;
+    }
 
-    const { dow } = istDateInfo(0);
-    const todayKey = istDateKey(0);
-    const users = snap.val() || {};
-    const sharedPanchangSnap = await db.ref("sharedPanchang").get();
+    const usersSnap = await db.ref("users").get();
+    if (!usersSnap.exists()) {
+      await runRef.set(Date.now());
+      return;
+    }
+    const users = usersSnap.val() || {};
 
-    for (const [uid, user] of Object.entries(users)) {
-      if (!user || typeof user !== "object") continue;
-      if (user.pushAlertsEnabled === false) continue;
-
-      const tokensObj = user.pushTokens || {};
-      const entries = Object.entries(tokensObj).filter(
-        ([, v]) => v && v.subscription && v.subscription.endpoint
-      );
-      if (!entries.length) continue;
-
-      const sharedRoot = (sharedPanchangSnap && sharedPanchangSnap.val()) || {};
-      const userCityKey = String((user && (user.cityKey || user.city)) || "hyderabad").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "hyderabad";
-      const sharedToday = (sharedRoot[userCityKey] && sharedRoot[userCityKey][todayKey]) || (sharedRoot.hyderabad && sharedRoot.hyderabad[todayKey]) || null;
-      const userCached = (user.panchangCache && user.panchangCache[todayKey]) || null;
-      const cachedToday = Object.assign({}, sharedToday || {}, userCached || {});
-      const updates = {};
-      for (const [tokenId, entry] of entries) {
-        const card = buildMorningPanchangCard(dow, entry.lang || "en", cachedToday);
-        const payload = JSON.stringify({
-          title: card.title,
-          body: card.body,
-          url: `${APP_LINK}?tab=panchangam#panchangam`,
-          tab: "panchangam",
-        });
-        try {
-          await webpush.sendNotification(entry.subscription, payload);
-        } catch (err) {
-          console.error("PANCH_PUSH_ERR", uid, tokenId, err.statusCode, err.body || err.message);
-          if (err && (err.statusCode === 404 || err.statusCode === 410)) {
-            updates[`users/${uid}/pushTokens/${tokenId}`] = null;
-          }
-        }
+    if (hour === 6) {
+      try {
+        await dispatchReminders("morning", users, db);
+      } catch (err) {
+        console.error("MASTER_MORNING_EVENTS_ERR", err);
       }
-      if (Object.keys(updates).length) {
-        await db.ref().update(updates);
+      try {
+        const sharedPanchangSnap = await db.ref("sharedPanchang").get();
+        const sharedRoot = (sharedPanchangSnap && sharedPanchangSnap.val()) || {};
+        await dispatchMorningPanchangCard(users, sharedRoot, db);
+      } catch (err) {
+        console.error("MASTER_MORNING_PANCHANG_ERR", err);
+      }
+    } else if (hour === 18) {
+      try {
+        await dispatchReminders("eve", users, db);
+      } catch (err) {
+        console.error("MASTER_EVE_EVENTS_ERR", err);
       }
     }
+
+    await runRef.set(Date.now());
   }
 );
 
@@ -359,7 +436,7 @@ exports.onAdminBroadcastCreated = onValueCreated(
         }
 
         try {
-          await webpush.sendNotification(sub, payload);
+          await webpush.sendNotification(sub, payload, PUSH_OPTIONS);
           sent++;
         } catch (err) {
           failed++;
