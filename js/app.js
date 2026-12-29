@@ -1218,13 +1218,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (currentLang === 'te') {
         ensureTeluguMutationObserver();
         enforcePureTeluguDom();
-        setTimeout(enforcePureTeluguDom, 60);
+        if (typeof updateJumpToBottomBanner === 'function') updateJumpToBottomBanner();
+        setTimeout(() => {
+          enforcePureTeluguDom();
+          if (typeof updateJumpToBottomBanner === 'function') updateJumpToBottomBanner();
+        }, 60);
         setTimeout(enforcePureTeluguDom, 250);
       } else {
         restoreEnglishDomImmediate();
+        if (typeof updateJumpToBottomBanner === 'function') updateJumpToBottomBanner();
         setTimeout(() => {
           restoreEnglishDomImmediate();
           if (typeof localizeSelectsAndAdminTab === 'function') localizeSelectsAndAdminTab();
+          if (typeof updateJumpToBottomBanner === 'function') updateJumpToBottomBanner();
         }, 60);
       }
     };
@@ -9967,7 +9973,7 @@ setAppLanguage(currentLang);
         if (hdrLbl) hdrLbl.textContent = firstName;
         if (hdrBtn) {
           hdrBtn.title = `Signed in as ${user.email || firstName}`;
-          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[76px] sm:max-w-[130px] overflow-hidden';
+          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center justify-center gap-1.5 max-w-[76px] sm:max-w-[130px] overflow-hidden';
         }
         if (dTitle) dTitle.textContent = user.displayName || firstName;
         if (dSub) dSub.textContent = user.email || 'Synced with Firebase Cloud';
@@ -9991,7 +9997,7 @@ setAppLanguage(currentLang);
         if (hdrLbl) hdrLbl.textContent = 'Sign In';
         if (hdrBtn) {
           hdrBtn.title = 'Sign in with Google';
-          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center gap-1.5 max-w-[76px] sm:max-w-[130px] overflow-hidden';
+          hdrBtn.className = 'px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[10px] sm:text-[11px] text-emerald-200 font-bold leading-tight shrink-0 inline-flex items-center justify-center gap-1.5 max-w-[76px] sm:max-w-[130px] overflow-hidden';
         }
         if (dTitle) dTitle.textContent = 'Guest Mode (Local Only)';
         if (dSub) dSub.textContent = 'Sign in with Gmail for cloud sync & push alerts';

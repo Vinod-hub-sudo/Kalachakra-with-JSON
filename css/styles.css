@@ -183,30 +183,71 @@ nav[role="tablist"] .nav-btn {
 @media (max-width: 480px) {
   header {
     padding-top: calc(6px + env(safe-area-inset-top));
+    padding-left: 8px;
+    padding-right: 8px;
+    gap: 6px;
   }
 
-  header h1,
   header #appSubtitle {
     display: none;
+  }
+
+  header h1 {
+    display: block;
+    font-size: 13px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   header button,
   header select,
   header label {
-    min-height: 44px;
+    min-height: 38px;
   }
 
-  header button,
-  header label {
-    min-width: 44px;
+  header #menuDrawerBtn,
+  header label[for="datePicker"] {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
   }
 
   header #headerAuthBtn {
-    max-width: 72px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    max-width: 38px;
+    padding: 0 !important;
+    gap: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  header #headerAuthAvatar:not(.hidden) {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    border-radius: 9999px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
 
   header #headerAuthLabel {
     display: none;
+  }
+
+  header #langSwitcher {
+    height: 38px;
+    padding-left: 6px;
+    padding-right: 4px;
   }
 
   nav[role="tablist"] {
@@ -269,14 +310,12 @@ nav[role="tablist"] .nav-btn {
 }
 
 @media (max-width: 360px) {
-  header #langSwitcher {
-    max-width: 58px;
+  header h1 {
+    font-size: 12px;
   }
 
-  header #headerAuthBtn {
-    max-width: 36px;
-    padding-left: 8px;
-    padding-right: 8px;
+  header #langSwitcher {
+    max-width: 58px;
   }
 
   nav[role="tablist"] [id^="nav-lbl-"] {
