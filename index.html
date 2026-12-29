@@ -75,7 +75,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.100</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.101</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -1336,7 +1336,7 @@
         <div class="flex items-center justify-between mb-2">
           <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs">◀</button>
           <div class="flex items-center gap-1.5">
-            <h2 id="calMonthLabel" class="text-sm font-bold text-amber-300">November</h2>
+            <h2 id="calMonthLabel" class="text-sm font-bold text-amber-300">January</h2>
             <select id="calYearJump" onchange="jumpCalendarYear(this.value)" title="Select Year (2026–2075)" class="bg-slate-900 border border-amber-400/40 rounded-lg px-2 py-0.5 text-xs font-mono font-bold text-amber-200"></select>
           </div>
           <div class="flex items-center gap-1">
@@ -1365,7 +1365,7 @@
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <h3 id="lblFestivalList" class="text-xs font-bold uppercase tracking-wider text-amber-300">Complete Pandugalu & Vratams (Full Puranic Stories)</h3>
         </div>
-        <input id="festivalSearchInput" type="text" oninput="renderFestivals()" placeholder="Search festival, vratam, deity or month (e.g. Ugadi, Ekadashi, Karthika)..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+        <input id="festivalSearchInput" type="search" oninput="renderFestivals()" placeholder="Filter 2026–27 featured festivals &amp; Puranic stories (e.g. Ugadi, Deepavali)..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
         <!-- 50-YEAR ACCURATE FESTIVAL EXPLORER (2026–2075) -->
         
       <!-- MOON PHASE & 50-YEAR FESTIVAL / VRATAM QUICK-SEARCH (2026–2075) -->
@@ -1381,7 +1381,7 @@
           <span id="moonWidgetIllum" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">--%</span>
         </div>
         <div class="flex gap-1.5">
-          <input id="fiftyYearFestSearchInput" type="search" oninput="renderFiftyYearSearchResults(this.value)" placeholder="Search any festival or Vratam (2026–2075): Bonalu, Bathukamma, Ugadi, Christmas, Ekadashi..." class="w-full bg-slate-950/85 border border-indigo-400/35 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400" />
+          <input id="fiftyYearFestSearchInput" type="search" oninput="renderFiftyYearSearchResults(this.value)" placeholder="Search 50-year archive (2026–2075): Bonalu, Bathukamma, Ugadi, Ekadashi..." class="w-full bg-slate-950/85 border border-indigo-400/35 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400" />
         </div>
         <div id="fiftyYearSearchResults" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
       </div>
