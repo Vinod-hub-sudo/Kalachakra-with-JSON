@@ -38,10 +38,17 @@
     debt: [
       { value: 'debt_given_out', label: 'Debt Given (Outflow)' },
       { value: 'debt_given_received', label: 'Debt Recovered (Inflow)' },
-      { value: 'debt_payable_paid', label: 'Debt / EMI Paid (Outflow)' }
+      { value: 'debt_payable_paid', label: 'Debt / EMI Paid (Outflow)' },
+      { value: 'debt_payable_pending', label: 'Payable (Pending)' }
     ]
   };
 
+  const localIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const isInflowTx = (tx) => tx.type === 'income' || tx.bucket === 'debt_given_received';
+  const isCardTx = (tx) => (tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment' && tx.bucket !== 'debt_payable_pending';
+  // Fuel ledger row belonging to a fuel log (falls back to matching for older entries)
+  const isFuelTxFor = (tx, log) => tx.linkedFuelId === log.id || (!tx.linkedFuelId && String(tx.id).startsWith('tx_fl_') && tx.date === log.date && tx.paise === log.paise && String(tx.title).includes(`@ ${log.odo}km`));
   const toPaise = (inr) => Math.round((Number(inr) || 0) * 100);
   const fromPaise = (p) => (Number(p) || 0) / 100;
   const fmtInr = (p) => {
@@ -165,10 +172,12 @@
     if (!(amt > 0)) return;
     const ledger = loadJson(LEDGER_KEY, []);
     const now = new Date();
+    const ym = currentMonth();
+    const date = localIso(now).startsWith(ym) ? localIso(now) : `${ym}-01`;
     ledger.unshift({
       id: 'tx_' + Date.now(),
-      date: now.toISOString().slice(0, 10),
-      month: currentMonth(),
+      date,
+      month: ym,
       type,
       bucket,
       account,
@@ -180,13 +189,31 @@
     const aEl = document.getElementById('moneyTxAmount');
     if (tEl) tEl.value = '';
     if (aEl) aEl.value = '';
-    showToast('moneyEntryToast', `Saved ${fmtInr(toPaise(amt))} (${account})`);
+    showToast('moneyEntryToast', `Saved ${fmtInr(toPaise(amt))} (${account}, ${date})`);
     window.renderMoneyHub();
   };
 
   window.deleteMoneyEntry = (id) => {
-    const ledger = loadJson(LEDGER_KEY, []).filter(x => x.id !== id);
-    saveJson(LEDGER_KEY, ledger);
+    let ledger = loadJson(LEDGER_KEY, []);
+    const tx = ledger.find(x => x.id === id);
+    if (!tx) return;
+    if (tx.linkedDebtId) {
+      const debts = loadJson(DEBT_KEY, []);
+      const debt = debts.find(d => d.id === tx.linkedDebtId);
+      if (debt && (tx.isSettlement || debt.settlementTxId === tx.id)) {
+        debt.settled = false;
+        debt.paid = false;
+        delete debt.settlementTxId;
+        saveJson(DEBT_KEY, debts);
+      } else if (debt) {
+        if (!confirm('This also deletes the debt record and its settlement. Continue?')) return;
+        saveJson(DEBT_KEY, debts.filter(d => d.id !== debt.id));
+        ledger = ledger.filter(x => x.linkedDebtId !== debt.id);
+      }
+    }
+    const logs = loadJson(FUEL_KEY, []);
+    saveJson(FUEL_KEY, logs.filter(l => !isFuelTxFor(tx, l)));
+    saveJson(LEDGER_KEY, ledger.filter(x => x.id !== id));
     window.renderMoneyHub();
   };
 
@@ -213,7 +240,7 @@
     window.syncEditBucketOptions(tx.bucket || '');
     setV('editTxTitle', tx.title || '');
     setV('editTxAmount', fromPaise(tx.paise || 0).toFixed(2).replace(/\.00$/, ''));
-    setV('editTxDate', tx.date || new Date().toISOString().slice(0, 10));
+    setV('editTxDate', tx.date || localIso());
     setV('editTxAccount', tx.account || (tx.type === 'credit_card' ? 'card' : 'bank'));
     
   };
@@ -237,13 +264,31 @@
     const newDate = document.getElementById('editTxDate')?.value || tx.date;
     const newAccount = document.getElementById('editTxAccount')?.value || tx.account || 'bank';
     if (!(newAmt > 0)) return;
-    tx.type = newType;
-    tx.bucket = newBucket;
+    const logs = loadJson(FUEL_KEY, []);
+    const log = logs.find(l => isFuelTxFor(tx, l));
+    if (!tx.linkedDebtId && !log) {
+      tx.type = newType;
+      tx.bucket = newBucket;
+    }
     tx.title = newTitle;
     tx.paise = toPaise(newAmt);
     tx.date = newDate;
     tx.month = newDate.slice(0, 7);
     tx.account = newAccount;
+    if (log) {
+      tx.linkedFuelId = log.id;
+      if (log.paise) log.liters = Number((log.liters * tx.paise / log.paise).toFixed(3));
+      Object.assign(log, { paise: tx.paise, date: newDate, account: newAccount });
+      saveJson(FUEL_KEY, logs);
+    }
+    if (tx.linkedDebtId && !tx.isSettlement) {
+      const debts = loadJson(DEBT_KEY, []);
+      const debt = debts.find(d => d.id === tx.linkedDebtId);
+      if (debt && debt.settlementTxId !== tx.id) {
+        Object.assign(debt, { paise: tx.paise, givenDate: newDate, account: newAccount });
+        saveJson(DEBT_KEY, debts);
+      }
+    }
     saveJson(LEDGER_KEY, ledger);
     window.cancelEditMoneyEntry();
     showToast('moneyEntryToast', `Updated ${newTitle}`);
@@ -254,7 +299,7 @@
     const kindRaw = document.getElementById('debtKind')?.value || 'given';
     const name = (document.getElementById('debtName')?.value || '').trim();
     const amt = Number(document.getElementById('debtAmount')?.value || 0);
-    const givenDate = document.getElementById('debtGivenDate')?.value || new Date().toISOString().slice(0, 10);
+    const givenDate = document.getElementById('debtGivenDate')?.value || localIso();
     const account = document.getElementById('debtAccount')?.value || 'bank';
     if (!name) {
       showToast('debtStatusMsg', '⚠ Enter person / lender name first.');
@@ -332,7 +377,7 @@
     const settleTitle = isGiven ? `Received back from ${target.name}` : `Paid debt to ${target.name}`;
 
     if (target.settled) {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = localIso();
       const settleTxId = 'tx_ds_' + Date.now();
       target.settlementTxId = settleTxId;
       saveJson(DEBT_KEY, debts);
@@ -389,8 +434,9 @@
     if (!(odo > 0 && amt > 0 && price > 0)) return;
     const liters = Number((amt / price).toFixed(3));
     const logs = loadJson(FUEL_KEY, []);
-    const iso = (document.getElementById('fuelDate')?.value || new Date().toISOString().slice(0, 10));
-    logs.push({ id: 'fl_' + Date.now(), date: iso, odo, liters, paise: toPaise(amt), isFullTank });
+    const logId = 'fl_' + Date.now();
+    const iso = (document.getElementById('fuelDate')?.value || localIso());
+    logs.push({ id: logId, date: iso, odo, liters, paise: toPaise(amt), isFullTank, account });
     logs.sort((a, b) => a.odo - b.odo);
     saveJson(FUEL_KEY, logs);
 
@@ -401,6 +447,7 @@
       month: iso.slice(0, 7),
       type: 'expense',
       bucket: 'fuel',
+      linkedFuelId: logId,
       account,
       title: `${getFuelVehicleLabel()} Fuel (${liters.toFixed(2)}L @ ${odo}km${isFullTank ? ' • Full' : ' • Partial'})`,
       paise: toPaise(amt)
@@ -418,16 +465,18 @@
   function computeMileageStats(logs) {
     const runs = [];
     let pendingLiters = 0;
+    let pendingPaise = 0;
     let lastFull = null;
     for (const entry of logs) {
-      if (!entry.isFullTank) { pendingLiters += Number(entry.liters || 0); continue; }
+      if (!entry.isFullTank) { pendingLiters += Number(entry.liters || 0); pendingPaise += Number(entry.paise || 0); continue; }
       if (lastFull) {
         const dist = Number(entry.odo) - Number(lastFull.odo);
         const fuelUsed = pendingLiters + Number(entry.liters || 0);
-        if (dist > 0 && fuelUsed > 0) runs.push({ date: entry.date, kmpl: dist / fuelUsed, dist, paise: entry.paise });
+        if (dist > 0 && fuelUsed > 0) runs.push({ date: entry.date, kmpl: dist / fuelUsed, dist, paise: pendingPaise + Number(entry.paise || 0) });
       }
       lastFull = entry;
       pendingLiters = 0;
+      pendingPaise = 0;
     }
     let estKmpl = null, totalSpanDist = 0;
     if (logs.length >= 2) {
@@ -438,10 +487,10 @@
     const latest = runs.length ? runs[runs.length - 1].kmpl : null;
     const recent = runs.slice(-5);
     const avg = recent.length ? recent.reduce((s, r) => s + r.kmpl, 0) / recent.length : null;
-    const totalPaise = logs.reduce((s, l) => s + (l.paise || 0), 0);
     const exactDist = runs.reduce((s, r) => s + r.dist, 0);
     const distForCost = exactDist > 0 ? exactDist : totalSpanDist;
-    const costPerKm = distForCost > 0 ? fromPaise(totalPaise) / distForCost : null;
+    const costPaise = exactDist > 0 ? runs.reduce((s, r) => s + r.paise, 0) : logs.slice(1).reduce((s, l) => s + Number(l.paise || 0), 0);
+    const costPerKm = distForCost > 0 ? fromPaise(costPaise) / distForCost : null;
     return { runs, latest, avg, estKmpl, pendingLiters, totalDist: distForCost, costPerKm };
   }
 
@@ -453,7 +502,7 @@
       const kind = d.kind || (d.dtype === 'lent' ? 'given' : 'payable');
       const hasLinked = allLedger.some(tx => tx.linkedDebtId === d.id);
       if (!hasLinked) {
-        const dt = d.givenDate || d.createdAt || d.dueDate || new Date().toISOString().slice(0, 10);
+        const dt = d.givenDate || d.createdAt || d.dueDate || localIso();
         allLedger.unshift({
           id: 'tx_sync_' + d.id,
           date: dt,
@@ -502,10 +551,8 @@
     // Unpaid Credit Card debt = cumulative CC spends minus CC bill payments
     let ccUnpaidPaise = 0;
     for (const tx of allLedger) {
-      if (tx.type === 'credit_card') {
-        if (tx.bucket === 'cc_bill_payment') ccUnpaidPaise -= Number(tx.paise || 0);
-        else ccUnpaidPaise += Number(tx.paise || 0);
-      }
+      if (tx.bucket === 'cc_bill_payment') ccUnpaidPaise -= Number(tx.paise || 0);
+      else if (isCardTx(tx)) ccUnpaidPaise += (isInflowTx(tx) ? -1 : 1) * Number(tx.paise || 0);
     }
     ccUnpaidPaise = Math.max(0, ccUnpaidPaise);
     const netExInv = liquidTotal + givenOpen - payOpen - ccUnpaidPaise;
@@ -524,7 +571,7 @@
     const renderDebtRow = (d, isGiven) => `
       <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10 ${d.settled ? 'opacity-55' : ''}">
         <div class="min-w-0">
-          <div class="font-semibold text-slate-100 truncate ${d.settled ? 'line-through' : ''}">${d.name}</div>
+          <div class="font-semibold text-slate-100 truncate ${d.settled ? 'line-through' : ''}">${esc(d.name)}</div>
           <div class="text-[10px] text-slate-400">${d.givenDate ? d.givenDate + ' • ' : ''}${(d.account || 'bank') === 'cash' ? 'Cash' : 'Bank'}</div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -544,10 +591,11 @@
     const ledger = allLedger.filter(x => x.month === ym);
     let inc = 0, exp = 0, inv = 0, ccSpend = 0, needs = 0, wants = 0, fuel = 0, debtOut = 0;
     for (const tx of ledger) {
-      if (tx.type === 'income' || tx.bucket === 'debt_given_received') inc += tx.paise;
+      if (tx.bucket === 'debt_given_received' || tx.bucket === 'cc_bill_payment') continue;
+      if (tx.type === 'income') { if (tx.account === 'card') ccSpend -= tx.paise; else inc += tx.paise; }
       else if (tx.type === 'investment') inv += tx.paise;
-      else if (tx.type === 'credit_card') { if (tx.bucket !== 'cc_bill_payment') ccSpend += tx.paise; }
       else if (tx.type === 'debt') { if (tx.bucket === 'debt_payable_paid') debtOut += tx.paise; }
+      else if (isCardTx(tx)) ccSpend += tx.paise;
       else {
         exp += tx.paise;
         if (tx.bucket === 'wants') wants += tx.paise;
@@ -559,7 +607,7 @@
     setT('moneyKpiSpend', fmtInr(exp));
     setT('moneyKpiCc', fmtInr(ccSpend));
     setT('moneyKpiInvest', fmtInr(inv));
-    setT('moneyKpiSurplus', fmtInr(inc - exp - inv - ccSpend));
+    setT('moneyKpiSurplus', fmtInr(inc - exp - inv - ccSpend - debtOut));
     setT('moneyEntryCount', `${ledger.length} ${ledger.length === 1 ? 'entry' : 'entries'}`);
 
     const totalOut = Math.max(1, needs + wants + ccSpend + fuel + debtOut + inv);
@@ -574,7 +622,7 @@
         `<div class="bg-emerald-400/80 h-full" style="width:${(inv/totalOut*100).toFixed(1)}%"></div>`
       ].join('');
     }
-    const rate = inc > 0 ? Math.max(0, Math.round(((inc - exp) / inc) * 100)) : 0;
+    const rate = inc > 0 ? Math.max(0, Math.round(((inc - exp - ccSpend - debtOut) / inc) * 100)) : 0;
     setT('moneySavingsRate', `${rate}% saved`);
 
     const listEl = document.getElementById('moneyLedgerList');
@@ -652,7 +700,7 @@
                 return `
                 <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
                   <div class="min-w-0">
-                    <div class="font-semibold text-slate-100 truncate">${acc} ${tx.title}</div>
+                    <div class="font-semibold text-slate-100 truncate">${acc} ${esc(tx.title)}</div>
                     <div class="text-[10px] text-slate-400">${tx.date} • ${String(tx.bucket || '').replace(/_/g, ' ')}</div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
@@ -884,7 +932,7 @@
       for (let i = 13; i >= 0; i--) {
         const d = new Date(now);
         d.setDate(now.getDate() - i);
-        const key = d.toISOString().slice(0, 10);
+        const key = localIso(d);
         const sum = allLedger
           .filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' || r.type === vizType))
           .reduce((s, r) => s + Number(r.paise || 0), 0);
@@ -951,7 +999,7 @@
       for (let i = 27; i >= 0; i--) {
         const d = new Date(now);
         d.setDate(now.getDate() - i);
-        const key = d.toISOString().slice(0, 10);
+        const key = localIso(d);
         const sum = allLedger
           .filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' || r.type === vizType))
           .reduce((s, r) => s + Number(r.paise || 0), 0);
@@ -1060,8 +1108,11 @@
   };
 
   window.deleteFuelLog = (id) => {
-    const logs = loadJson(FUEL_KEY, []).filter(x => x.id !== id);
-    saveJson(FUEL_KEY, logs);
+    const logs = loadJson(FUEL_KEY, []);
+    const row = logs.find(x => x.id === id);
+    if (!row) return;
+    saveJson(FUEL_KEY, logs.filter(x => x.id !== id));
+    saveJson(LEDGER_KEY, loadJson(LEDGER_KEY, []).filter(t => !isFuelTxFor(t, row)));
     showToast('fuelStatusMsg', 'Fuel log deleted');
     window.renderMoneyHub();
   };
@@ -1079,11 +1130,11 @@
     const amtInr = fromPaise(row.paise || 0);
     const derivedPrice = (row.liters && row.liters > 0) ? (amtInr / row.liters) : 116.15;
     setV('editFuelId', row.id);
-    setV('editFuelDate', row.date || new Date().toISOString().slice(0, 10));
+    setV('editFuelDate', row.date || localIso());
     setV('editFuelOdo', row.odo || '');
     setV('editFuelAmount', amtInr.toFixed(2).replace(/\.00$/, ''));
     setV('editFuelPrice', derivedPrice.toFixed(2));
-    setV('editFuelAccount', row.account || 'bank');
+    setV('editFuelAccount', row.account || loadJson(LEDGER_KEY, []).find(t => isFuelTxFor(t, row))?.account || 'bank');
     const chk = document.getElementById('editFuelFullTank');
     if (chk) chk.checked = Boolean(row.isFullTank);
   };
@@ -1108,6 +1159,13 @@
     const isFullTank = Boolean(document.getElementById('editFuelFullTank')?.checked);
     if (!(odo > 0 && amt > 0 && price > 0)) return;
     const liters = Number((amt / price).toFixed(3));
+    const ledger = loadJson(LEDGER_KEY, []);
+    const tx = ledger.find(t => isFuelTxFor(t, row));
+    if (tx) {
+      Object.assign(tx, { linkedFuelId: row.id, date, month: date.slice(0, 7), paise: toPaise(amt), account,
+        title: `${getFuelVehicleLabel()} Fuel (${liters.toFixed(2)}L @ ${odo}km${isFullTank ? ' • Full' : ' • Partial'})` });
+      saveJson(LEDGER_KEY, ledger);
+    }
     row.date = date;
     row.odo = odo;
     row.liters = liters;
@@ -1145,9 +1203,9 @@
     const inp = document.getElementById('moneyMonthInput');
     if (inp && !inp.value) inp.value = defaultMonthStr();
     const dInp = document.getElementById('debtGivenDate');
-    if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+    if (dInp && !dInp.value) dInp.value = localIso();
     const fInp = document.getElementById('fuelDate');
-    if (fInp && !fInp.value) fInp.value = new Date().toISOString().slice(0, 10);
+    if (fInp && !fInp.value) fInp.value = localIso();
     window.syncMoneyBucketOptions();
     window.renderMoneyHub();
   };
@@ -1169,6 +1227,7 @@
     return (neg ? '-' : '') + '₹' + val.toLocaleString('en-IN', { minimumFractionDigits: val % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
   };
   const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtShort = (d) => d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
   window._ptLedgerPeriod = window._ptLedgerPeriod || 'all';
@@ -1221,6 +1280,7 @@
 
   function txSignedPaise(tx) {
     if (tx.bucket === 'debt_payable_pending') return 0;
+    if ((tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment') return 0;
     if (tx.type === 'income' || tx.bucket === 'debt_given_received') return Number(tx.paise || 0);
     if (tx.type === 'expense' || tx.type === 'investment' || tx.bucket === 'debt_given_out' || tx.bucket === 'debt_payable_paid' || tx.bucket === 'cc_bill_payment') {
       return -Number(tx.paise || 0);
@@ -1247,7 +1307,8 @@
 
     const asc = allLedger
       .slice()
-      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || (Number(a.id || 0) - Number(b.id || 0)));
+      .reverse() // stored newest-first, so same-day entries run oldest-first
+      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 
     let runBal = Number(opening.bankPaise || 0) + Number(opening.cashPaise || 0);
     let prevBal = runBal;
@@ -1260,15 +1321,15 @@
         prevBal = runBal;
         continue;
       }
-      runBal += signed;
       if (range.end && ds > range.end) continue;
+      runBal += signed;
       if (typeFilter !== 'all' && tx.type !== typeFilter) continue;
       enriched.push(Object.assign({}, tx, { _signed: signed, _runBal: runBal }));
     }
 
     const totalInc = enriched.filter(x => x._signed > 0).reduce((s, x) => s + x._signed, 0);
     const totalExp = enriched.filter(x => x._signed < 0).reduce((s, x) => s + Math.abs(x._signed), 0);
-    const closingBal = prevBal + totalInc - totalExp;
+    const closingBal = runBal; // real balance, independent of the type filter
 
     const countEl = document.getElementById('moneyEntryCount');
     if (countEl) countEl.textContent = `${enriched.length} ${enriched.length === 1 ? 'entry' : 'entries'}`;
@@ -1307,7 +1368,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs shrink-0">${iconFor(r.type)}</span>
-                <span class="font-bold text-sm text-white truncate">${r.bucket || r.type || 'Entry'}</span>
+                <span class="font-bold text-sm text-white truncate">${esc(r.bucket || r.type || 'Entry')}</span>
               </div>
               <span class="font-mono font-bold text-sm shrink-0 ${amtCls}">${amtTxt}</span>
             </div>
@@ -1315,10 +1376,10 @@
               <span class="px-2 py-0.5 rounded border border-white/25 text-[10px] font-semibold text-slate-200">${accLabel(r.account)}</span>
               <span class="text-[11px] font-mono text-slate-400">Balance ${fmtMoney(r._runBal)}</span>
             </div>
-            <div class="text-xs text-slate-200 mt-1.5">${r.title || ''}</div>
+            <div class="text-xs text-slate-200 mt-1.5">${esc(r.title)}</div>
             <div class="flex items-center justify-between mt-1">
               <span class="text-[11px] text-slate-400">${dNice}</span>
-              <button type="button" onclick="window.deleteMoneyEntry && window.deleteMoneyEntry(${r.id})" class="text-[10px] text-slate-500 hover:text-rose-400 px-1">✕</button>
+              <button type="button" onclick="window.deleteMoneyEntry && window.deleteMoneyEntry('${r.id}')" class="text-[10px] text-slate-500 hover:text-rose-400 px-1">✕</button>
             </div>
           </div>`;
       }).join('');
