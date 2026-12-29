@@ -11385,15 +11385,15 @@ setAppLanguage(currentLang);
       if (kpiGrid) {
         kpiGrid.innerHTML = `
           <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-[10px] text-sky-300 font-semibold">Calls Today</div>
+            <div class="text-[10px] text-sky-300 font-semibold">Local Calls Today</div>
             <div class="text-base font-mono font-bold text-white mt-0.5">${totalCallsToday}</div>
           </div>
           <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-[10px] text-emerald-300 font-semibold">Avg Response</div>
+            <div class="text-[10px] text-emerald-300 font-semibold">Local Avg ms</div>
             <div class="text-base font-mono font-bold text-emerald-300 mt-0.5">${avgLatencyMs} ms</div>
           </div>
           <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-[10px] text-amber-300 font-semibold">Feature Actions</div>
+            <div class="text-[10px] text-amber-300 font-semibold">Local Actions</div>
             <div class="text-base font-mono font-bold text-amber-300 mt-0.5">${totalFeatureUses}</div>
           </div>
         `;
@@ -11411,17 +11411,35 @@ setAppLanguage(currentLang);
 
         const quotas = [
           {
-            provider: '🔥 Firebase Spark Plan (Free Tier)',
-            detail: '100 Simultaneous Connections • 1 GB Storage • 10 GB/mo Download',
+            provider: '⏰ Cloud Scheduler Jobs (Hard Cap for ₹0)',
+            detail: 'sendEve, sendMorning, sendMorningPanchangCard (do NOT add a 4th job!)',
+            used: 3,
+            limit: 3,
+            unit: 'jobs / billing acct',
+            color: 'from-amber-400 to-rose-500',
+            textCol: 'text-amber-300'
+          },
+          {
+            provider: '🔐 Secret Manager (Free Tier)',
+            detail: 'Active secret versions: VAPID_PRIVATE_KEY (v1)',
+            used: 1,
+            limit: 6,
+            unit: 'active versions/mo',
+            color: 'from-emerald-400 to-teal-500',
+            textCol: 'text-emerald-300'
+          },
+          {
+            provider: '🔥 Firebase RTDB (Blaze Free Tier)',
+            detail: '100 Simultaneous • 1 GB Storage • 10 GB/mo Download (local writes only; WS reads untracked)',
             used: fbOpsUsed,
             limit: 50000,
-            unit: 'daily RTDB ops est.',
+            unit: 'daily ops est.',
             color: 'from-amber-400 to-orange-500',
             textCol: 'text-amber-300'
           },
           {
-            provider: '☁️ Google Cloud / Maps Places ($200/mo Free Credit)',
-            detail: 'Auth Free Tier (50K MAU) • Places API (~28,500 req/mo free credit)',
+            provider: '☁️ Google Maps / Places (Per-SKU Free Caps)',
+            detail: 'Mar 2025+ per-SKU monthly free usage (not flat $200 credit) • local calls only',
             used: googleApiCalls,
             limit: 950,
             unit: 'daily safe budget',
@@ -11430,7 +11448,7 @@ setAppLanguage(currentLang);
           },
           {
             provider: '🐙 GitHub Pages (Public Repo Free Hosting)',
-            detail: '100 GB/mo Soft Bandwidth • 10 Builds/hr • Unlimited Static Reads',
+            detail: '100 GB/mo Soft Bandwidth • 10 Builds/hr • local asset loads',
             used: ghStaticLoads,
             limit: 10000,
             unit: 'daily asset loads',
@@ -11438,8 +11456,8 @@ setAppLanguage(currentLang);
             textCol: 'text-emerald-300'
           },
           {
-            provider: '🌐 Open-Meteo / OSRM / OSM (Free Community APIs)',
-            detail: 'Open-Meteo 10,000 calls/day free • OSRM & Nominatim public endpoints',
+            provider: '🌐 Open-Meteo / OSRM / OSM (Free Community)',
+            detail: 'Open-Meteo 10,000 calls/day non-commercial • local calls only',
             used: extMapWeatherCalls,
             limit: 10000,
             unit: 'daily free calls',
@@ -11639,22 +11657,120 @@ setAppLanguage(currentLang);
       }
     };
 
-    function listenAdminBroadcastPush() {
-      if (!ptFirebaseDb || window.__ptBroadcastListenerAttached) return;
-      window.__ptBroadcastListenerAttached = true;
-      try {
-        ptFirebaseDb.ref('config/pushBroadcast').on('value', (snap) => {
-          const val = snap.val();
-          if (!val || !val.id || !val.body) return;
-          if (!signedInPushEnabled || !window.PT_AUTH_USER) return;
-          const seenId = localStorage.getItem('pt_last_broadcast_seen_v1') || '';
-          if (seenId === val.id) return;
-          localStorage.setItem('pt_last_broadcast_seen_v1', val.id);
-          triggerBrowserPushNotification(val.title || '🪔 PanchTattva Alert', val.body, val.id, 'panchangam');
-        }, () => {});
-      } catch (e) {}
+    // Dead /config/pushBroadcast listener removed — broadcasts now flow via /adminBroadcasts/{msgId} Cloud Function.
+
+    window.__ptAdminLiveAgg = window.__ptAdminLiveAgg || {
+      usersCount: 0,
+      activeToday: 0,
+      active7d: 0,
+      pushDevices: 0,
+      totalEvents: 0,
+      totalProfiles: 0,
+      broadcastsCount: null,
+      exportsCount: null,
+      tabCounts: {},
+      updatedAt: ''
+    };
+
+    function renderAdminMultiUserTotals() {
+      const grid = document.getElementById('adminMultiUserGrid');
+      const upd = document.getElementById('adminMultiUserUpdated');
+      if (!grid) return;
+      const a = window.__ptAdminLiveAgg || {};
+      const bc = a.broadcastsCount === null || a.broadcastsCount === undefined ? '—' : a.broadcastsCount;
+      const ex = a.exportsCount === null || a.exportsCount === undefined ? '—' : a.exportsCount;
+      grid.innerHTML = `
+        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-[9px] text-slate-400 uppercase">Signed-In Users</div>
+          <div class="text-sm font-mono font-bold text-white mt-0.5">${a.usersCount || 0}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-[9px] text-slate-400 uppercase">Active Today / 7d</div>
+          <div class="text-sm font-mono font-bold text-emerald-300 mt-0.5">${a.activeToday || 0} / ${a.active7d || 0}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-[9px] text-slate-400 uppercase">Push Devices</div>
+          <div class="text-sm font-mono font-bold text-sky-300 mt-0.5">${a.pushDevices || 0}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-[9px] text-slate-400 uppercase">Saved Events</div>
+          <div class="text-sm font-mono font-bold text-amber-200 mt-0.5">${a.totalEvents || 0}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-[9px] text-slate-400 uppercase">Kundali Profiles</div>
+          <div class="text-sm font-mono font-bold text-purple-200 mt-0.5">${a.totalProfiles || 0}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-[9px] text-slate-400 uppercase">Broadcast / Export</div>
+          <div class="text-sm font-mono font-bold text-rose-200 mt-0.5">${bc} / ${ex}</div>
+        </div>
+      `;
+      if (upd && a.updatedAt) upd.textContent = a.updatedAt;
     }
-    setTimeout(listenAdminBroadcastPush, 600);
+
+    function recomputeAdminLiveAgg(allUsersObj, telemetryUsersObj) {
+      const allUsers = allUsersObj && typeof allUsersObj === 'object' ? allUsersObj : {};
+      const tUsers = telemetryUsersObj && typeof telemetryUsersObj === 'object' ? telemetryUsersObj : {};
+      const uids = new Set([...Object.keys(allUsers), ...Object.keys(tUsers)]);
+      const now = Date.now();
+      const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
+      const todayMs = startOfToday.getTime();
+      const sevenDaysMs = now - 7 * 86400000;
+
+      let activeToday = 0, active7d = 0, pushDevices = 0, totalEvents = 0, totalProfiles = 0;
+      const tabCounts = {};
+      const countItems = (val) => Array.isArray(val) ? val.filter(Boolean).length : (val && typeof val === 'object' ? Object.keys(val).length : 0);
+
+      uids.forEach((uid) => {
+        const uNode = allUsers[uid] || {};
+        const tNode = tUsers[uid] || uNode.telemetry || {};
+        const lastTs = Number(tNode.lastSeenTs || 0);
+        if (lastTs >= todayMs) activeToday++;
+        if (lastTs >= sevenDaysMs) active7d++;
+
+        pushDevices += countItems(uNode.pushTokens);
+        totalEvents += countItems(uNode.events || uNode.personalEvents);
+        totalProfiles += countItems(uNode.kundaliProfiles);
+
+        if (Array.isArray(tNode.tabHistory)) {
+          tNode.tabHistory.forEach((h) => {
+            const tid = h && typeof h.tab === 'string' ? h.tab.trim().toLowerCase() : '';
+            if (tid) tabCounts[tid] = (tabCounts[tid] || 0) + 1;
+          });
+        }
+      });
+
+      window.__ptAdminLiveAgg = {
+        ...window.__ptAdminLiveAgg,
+        usersCount: uids.size,
+        activeToday,
+        active7d,
+        pushDevices,
+        totalEvents,
+        totalProfiles,
+        tabCounts,
+        updatedAt: 'Live ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      renderAdminMultiUserTotals();
+      if (typeof window.renderAdminV2Hub === 'function') window.renderAdminV2Hub();
+    }
+
+    function refreshAdminQueueCountsOnce() {
+      if (!ptFirebaseDb || !isPtAdminUser()) return;
+      const now = Date.now();
+      if (window.__ptAdminQueueFetchTs && now - window.__ptAdminQueueFetchTs < 60000) return;
+      window.__ptAdminQueueFetchTs = now;
+      Promise.all([
+        ptFirebaseDb.ref('adminBroadcasts').once('value').catch(() => null),
+        ptFirebaseDb.ref('adminEventExports').once('value').catch(() => null)
+      ]).then(([bSnap, eSnap]) => {
+        const bVal = bSnap && bSnap.val();
+        const eVal = eSnap && eSnap.val();
+        window.__ptAdminLiveAgg.broadcastsCount = bVal && typeof bVal === 'object' ? Object.keys(bVal).length : 0;
+        window.__ptAdminLiveAgg.exportsCount = eVal && typeof eVal === 'object' ? Object.keys(eVal).length : 0;
+        renderAdminMultiUserTotals();
+      }).catch(() => {});
+    }
 
     (function attachAdminUsersGuestsRender() {
       const origRender = window.renderAdminDashboard;
@@ -11664,22 +11780,29 @@ setAppLanguage(currentLang);
         const st = loadPtTelemetry();
         const usersList = Object.values(st.users || {});
         const guestsList = Object.values(st.guests || {});
+        renderAdminMultiUserTotals();
+        refreshAdminQueueCountsOnce();
 
         if (ptFirebaseDb && !window.__ptAdminTelemetryLiveListener) {
           window.__ptAdminTelemetryLiveListener = true;
+          window.__ptAdminAllUsersCache = {};
+          window.__ptAdminTelUsersCache = {};
           try {
             ptFirebaseDb.ref('telemetry').on('value', (snap) => {
               const remote = snap.val() || {};
+              window.__ptAdminTelUsersCache = remote.users || {};
               const curSt = loadPtTelemetry();
               curSt.users = { ...(curSt.users || {}), ...(remote.users || {}) };
               curSt.guests = { ...(curSt.guests || {}), ...(remote.guests || {}) };
               savePtTelemetry(curSt);
+              recomputeAdminLiveAgg(window.__ptAdminAllUsersCache, window.__ptAdminTelUsersCache);
               if (!document.getElementById('tab-admin')?.classList.contains('hidden')) {
                 window.renderAdminDashboard();
               }
             }, () => {});
             ptFirebaseDb.ref('users').on('value', (snap) => {
               const allUsers = snap.val() || {};
+              window.__ptAdminAllUsersCache = allUsers;
               const curSt = loadPtTelemetry();
               if (!curSt.users) curSt.users = {};
               Object.entries(allUsers).forEach(([uid, node]) => {
@@ -11688,6 +11811,7 @@ setAppLanguage(currentLang);
                 }
               });
               savePtTelemetry(curSt);
+              recomputeAdminLiveAgg(window.__ptAdminAllUsersCache, window.__ptAdminTelUsersCache);
               if (!document.getElementById('tab-admin')?.classList.contains('hidden')) {
                 window.renderAdminDashboard();
               }
@@ -13203,15 +13327,21 @@ const p = typeof getPanchangam === "function"
 })();
 
 
-/* ===== Admin Dashboard 2.0 Visual Telemetry Hub (v1.3.51) ===== */
+/* ===== Admin Dashboard 2.0 Visual Telemetry Hub (Real Metrics Only) ===== */
 (() => {
   const PT_ADM_USAGE_KEY = 'panchtattva_admin_v2_usage_v1';
   const TABS = [
+    { id: 'home', label: 'Home', color: 'bg-amber-300' },
     { id: 'clock', label: 'Clock', color: 'bg-sky-400' },
     { id: 'panchangam', label: 'Panchangam', color: 'bg-amber-400' },
     { id: 'jyothishyam', label: 'Jyothishyam', color: 'bg-purple-400' },
     { id: 'temples', label: 'Temples', color: 'bg-orange-400' },
     { id: 'festivals', label: 'Festivals', color: 'bg-emerald-400' },
+    { id: 'events', label: 'Events', color: 'bg-teal-400' },
+    { id: 'money', label: 'Money', color: 'bg-emerald-300' },
+    { id: 'mantras', label: 'Mantras', color: 'bg-yellow-400' },
+    { id: 'settings', label: 'Settings', color: 'bg-slate-400' },
+    { id: 'about', label: 'About', color: 'bg-indigo-400' },
     { id: 'admin', label: 'Admin', color: 'bg-rose-400' }
   ];
 
@@ -13220,11 +13350,10 @@ const p = typeof getPanchangam === "function"
       const d = JSON.parse(localStorage.getItem(PT_ADM_USAGE_KEY) || '{}');
       return {
         tabs: (d && typeof d.tabs === 'object') ? d.tabs : {},
-        heat: Array.isArray(d.heat) && d.heat.length === 28 ? d.heat : new Array(28).fill(0),
-        series: Array.isArray(d.series) && d.series.length >= 6 ? d.series.slice(-10) : [2, 4, 3, 6, 5, 8, 7, 9]
+        heat: Array.isArray(d.heat) && d.heat.length === 28 ? d.heat : new Array(28).fill(0)
       };
     } catch (_) {
-      return { tabs: {}, heat: new Array(28).fill(0), series: [2, 4, 3, 6, 5, 8, 7, 9] };
+      return { tabs: {}, heat: new Array(28).fill(0) };
     }
   }
 
@@ -13241,31 +13370,31 @@ const p = typeof getPanchangam === "function"
     const slot = Math.min(3, Math.floor(now.getHours() / 6));
     const idx = slot * 7 + dow;
     u.heat[idx] = (u.heat[idx] || 0) + 1;
-    const total = Object.values(u.tabs).reduce((a, b) => a + Number(b || 0), 0);
-    u.series = [...(u.series || []).slice(-9), Math.max(1, total % 15 + 3)];
     saveUsage(u);
   }
 
   function renderSparkline(svgId, values, strokeHex) {
     const svg = document.getElementById(svgId);
-    if (!svg || !Array.isArray(values) || values.length < 2) return;
-    const maxV = Math.max(1, ...values);
-    const minV = Math.min(...values);
+    if (!svg) return;
+    const arr = Array.isArray(values) && values.length >= 2 ? values : [0, 0];
+    const maxV = Math.max(1, ...arr);
+    const minV = Math.min(...arr);
     const span = Math.max(1, maxV - minV);
     const w = 80, h = 20;
-    const pts = values.map((v, i) => {
-      const x = (i / (values.length - 1)) * w;
-      const y = h - 3 - ((v - minV) / span) * (h - 6);
+    const allZero = arr.every(v => !v);
+    const pts = arr.map((v, i) => {
+      const x = (i / (arr.length - 1)) * w;
+      const y = allZero ? (h - 4) : (h - 3 - ((v - minV) / span) * (h - 6));
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     }).join(' ');
-    svg.innerHTML = `<polyline fill="none" stroke="${strokeHex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
+    svg.innerHTML = `<polyline fill="none" stroke="${strokeHex}" stroke-width="${allZero ? '1.2' : '2'}" stroke-dasharray="${allZero ? '2 2' : 'none'}" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
   }
 
   async function detectSwCacheName() {
     if (!('caches' in window)) return null;
     try {
       const keys = await caches.keys();
-      const pt = keys.find(k => k.includes('panchtattva')) || keys[0] || null;
+      const pt = keys.filter(k => k.includes('panchtattva')).sort().pop() || keys[0] || null;
       return pt;
     } catch (_) {
       return null;
@@ -13277,6 +13406,11 @@ const p = typeof getPanchangam === "function"
     if (!hub) return;
 
     const u = loadUsage();
+    const st = typeof loadPtTelemetry === 'function' ? loadPtTelemetry() : { daily: {} };
+    const todayKey = typeof getPtTodayKey === 'function' ? getPtTodayKey() : '';
+    const dayObj = (st.daily && st.daily[todayKey]) || { totalCalls: 0, apis: {} };
+    const agg = window.__ptAdminLiveAgg || {};
+
     let cachedCities = 0;
     try {
       const raw = JSON.parse(localStorage.getItem('panchtattva_openmeteo_env_cache_v4') || '{}');
@@ -13287,10 +13421,9 @@ const p = typeof getPanchangam === "function"
     const elSw = document.getElementById('adminV2SwVersion');
     const elHit = document.getElementById('adminV2CacheHitPct');
     const elCities = document.getElementById('adminV2CachedCities');
-    if (elSw) elSw.textContent = swName ? swName.replace('panchtattva-', '') : 'v1.3.51';
+    if (elSw) elSw.textContent = swName ? swName.replace('panchtattva-', '') : 'No SW';
+    if (elHit) elHit.textContent = `${agg.pushDevices || 0} dev`;
     if (elCities) elCities.textContent = String(cachedCities);
-    const hitPct = swName ? Math.min(99, 78 + cachedCities * 3) : (cachedCities > 0 ? 60 : 0);
-    if (elHit) elHit.textContent = hitPct > 0 ? `${hitPct}%` : '—';
 
     let remSec = 0;
     try {
@@ -13305,34 +13438,62 @@ const p = typeof getPanchangam === "function"
     }
     if (elMc) elMc.textContent = remSec > 0 ? `${remSec}s` : 'Ready';
 
-    renderSparkline('adminV2SparkCache', u.series, '#34d399');
-    renderSparkline('adminV2SparkMeteo', remSec > 0 ? [9, 8, 7, 6, 5, 4, 3, 2] : [3, 3, 4, 3, 4, 4, 3, 4], remSec > 0 ? '#fb7185' : '#fbbf24');
-    renderSparkline('adminV2SparkCities', [1, 1, 2, 2, Math.max(2, cachedCities), Math.max(2, cachedCities), cachedCities, cachedCities], '#38bdf8');
-
-    const stacked = document.getElementById('adminV2StackedBar');
-    const swSeg = swName ? 55 : 25;
-    const omSeg = remSec > 0 ? 15 : 35;
-    const wtSeg = 100 - swSeg - omSeg;
-    if (stacked) {
-      stacked.innerHTML = `
-        <div class="bg-emerald-400/80 h-full" style="width:${swSeg}%" title="SW Cache ${swSeg}%"></div>
-        <div class="bg-sky-400/80 h-full" style="width:${omSeg}%" title="Open-Meteo ${omSeg}%"></div>
-        <div class="bg-amber-400/80 h-full" style="width:${wtSeg}%" title="wttr.in backup ${wtSeg}%"></div>
-      `;
+    // Real 7-day call trends from local telemetry history (no synthetic numbers)
+    const last7Keys = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      last7Keys.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
     }
-    const sumEl = document.getElementById('adminV2SourceSummary');
-    if (sumEl) sumEl.textContent = `SW ${swSeg}% • Meteo ${omSeg}% • wttr ${wtSeg}%`;
+    const totalTrend = last7Keys.map(k => (st.daily?.[k]?.totalCalls) || 0);
+    const weatherTrend = last7Keys.map(k => (st.daily?.[k]?.apis?.['Weather Telemetry API']?.count) || 0);
+    const mapsTrend = last7Keys.map(k => {
+      const ap = st.daily?.[k]?.apis || {};
+      return (ap['OSRM Road Routing API']?.count || 0) + (ap['Nominatim Reverse Geocode']?.count || 0) + (ap['Overpass Temple Discovery']?.count || 0);
+    });
+    renderSparkline('adminV2SparkCache', totalTrend, '#34d399');
+    renderSparkline('adminV2SparkMeteo', weatherTrend, remSec > 0 ? '#fb7185' : '#fbbf24');
+    renderSparkline('adminV2SparkCities', mapsTrend, '#38bdf8');
 
-    const total = TABS.reduce((s, t) => s + (u.tabs[t.id] || 0), 0);
-    const maxVal = Math.max(1, ...TABS.map(t => u.tabs[t.id] || 0));
+    // Real API Source Mix from today's logged fetch/RTDB-write calls
+    const apis = dayObj.apis || {};
+    const fbCount = (apis['Firebase RTDB Write']?.count || 0) + (apis['Firebase RTDB Read']?.count || 0) + (apis['Firebase / Google Cloud']?.count || 0);
+    const wxCount = apis['Weather Telemetry API']?.count || 0;
+    const mapCount = (apis['OSRM Road Routing API']?.count || 0) + (apis['Nominatim Reverse Geocode']?.count || 0) + (apis['Overpass Temple Discovery']?.count || 0);
+    const stCount = apis['App Static Data (JSON)']?.count || 0;
+    const mixSum = fbCount + wxCount + mapCount + stCount;
+    const stacked = document.getElementById('adminV2StackedBar');
+    const sumEl = document.getElementById('adminV2SourceSummary');
+    if (stacked && sumEl) {
+      if (mixSum <= 0) {
+        stacked.innerHTML = `<div class="bg-white/5 h-full w-full"></div>`;
+        sumEl.textContent = 'No calls recorded today (local)';
+      } else {
+        const pct = (n) => Math.round((n / mixSum) * 100);
+        stacked.innerHTML = [
+          fbCount ? `<div class="bg-amber-400/85 h-full" style="width:${(fbCount / mixSum * 100).toFixed(1)}%" title="Firebase/Cloud ${fbCount}"></div>` : '',
+          wxCount ? `<div class="bg-sky-400/85 h-full" style="width:${(wxCount / mixSum * 100).toFixed(1)}%" title="Weather ${wxCount}"></div>` : '',
+          mapCount ? `<div class="bg-purple-400/85 h-full" style="width:${(mapCount / mixSum * 100).toFixed(1)}%" title="Maps/OSM ${mapCount}"></div>` : '',
+          stCount ? `<div class="bg-emerald-400/85 h-full" style="width:${(stCount / mixSum * 100).toFixed(1)}%" title="Static JSON ${stCount}"></div>` : ''
+        ].join('');
+        sumEl.textContent = `FB ${pct(fbCount)}% • Wx ${pct(wxCount)}% • Maps ${pct(mapCount)}% • JSON ${pct(stCount)}%`;
+      }
+    }
+
+    // Prefer real multi-user tab counts aggregated from Firebase telemetry/users/*/tabHistory
+    const remoteTabCounts = agg.tabCounts && typeof agg.tabCounts === 'object' ? agg.tabCounts : {};
+    const remoteTotal = Object.values(remoteTabCounts).reduce((s, v) => s + Number(v || 0), 0);
+    const activeTabCounts = remoteTotal > 0 ? remoteTabCounts : (u.tabs || {});
+    const total = TABS.reduce((s, t) => s + (activeTabCounts[t.id] || 0), 0);
+    const maxVal = Math.max(1, ...TABS.map(t => activeTabCounts[t.id] || 0));
     const elTot = document.getElementById('adminV2TotalViews');
-    if (elTot) elTot.textContent = `${total} views`;
+    if (elTot) elTot.textContent = `${total} views (${remoteTotal > 0 ? 'All Users' : 'Local'})`;
 
     const funnel = document.getElementById('adminV2FunnelBars');
     if (funnel) {
       funnel.innerHTML = TABS.map(t => {
-        const c = u.tabs[t.id] || 0;
-        const w = c > 0 ? Math.max(12, Math.round((c / maxVal) * 100)) : 4;
+        const c = activeTabCounts[t.id] || 0;
+        const w = c > 0 ? Math.max(10, Math.round((c / maxVal) * 100)) : 3;
         return `
           <div class="flex items-center gap-2 text-[10px]">
             <span class="w-20 text-slate-300 truncate">${t.label}</span>
@@ -13362,13 +13523,12 @@ const p = typeof getPanchangam === "function"
     }
   };
 
-  // Hook renderAdminInrCostCard so Admin 2.0 always refreshes with Admin tab
+  // Refresh Admin 2.0 when Cost Card renders WITHOUT inflating admin tab views!
   if (typeof renderAdminInrCostCard === 'function') {
     const origCostCard = renderAdminInrCostCard;
     renderAdminInrCostCard = function (...args) {
       const res = origCostCard.apply(this, args);
       setTimeout(() => {
-        recordTabVisit('admin');
         window.renderAdminV2Hub && window.renderAdminV2Hub();
       }, 40);
       return res;
