@@ -1235,35 +1235,35 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
     };
 
-    (function ensureFreshStartOnClockTab() {
+    (function ensureFreshStartOnHomeTab() {
       try {
         const params = new URLSearchParams(window.location.search || '');
         const reqTab = (params.get('tab') || (window.location.hash || '').replace(/^#/, '')).trim();
-        const deepTabs = ['panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'about', 'admin', 'mantras'];
-        if (deepTabs.includes(reqTab)) {
+        const deepTabs = ['home', 'clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'money'];
+        if (deepTabs.includes(reqTab) && (params.has('tab') || (window.location.hash && reqTab !== 'home'))) {
           localStorage.setItem('panchtattva_active_tab', reqTab);
           window.addEventListener('DOMContentLoaded', () => {
-            if (typeof switchTab === 'function') switchTab(reqTab);
+            if (typeof switchTab === 'function') switchTab(reqTab, false, true);
           });
           setTimeout(() => {
-            if (typeof switchTab === 'function') switchTab(reqTab);
+            if (typeof switchTab === 'function') switchTab(reqTab, false, true);
           }, 120);
           return;
         }
         var navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
         var isReload = (navEntries.length && navEntries[0].type === 'reload') || (window.performance && performance.navigation && performance.navigation.type === 1);
         if (!isReload) {
-          localStorage.setItem('panchtattva_active_tab', 'clock');
-          sessionStorage.removeItem('panchtattva_scroll_clock');
-          localStorage.removeItem('panchtattva_scroll_clock');
-          if (window.location.hash) history.replaceState(null, '', '#clock');
+          localStorage.setItem('panchtattva_active_tab', 'home');
+          sessionStorage.removeItem('panchtattva_scroll_home');
+          localStorage.removeItem('panchtattva_scroll_home');
+          if (window.location.hash) history.replaceState(null, '', '#home');
           window.scrollTo(0, 0);
         }
       } catch (e) {}
     })();
     
     const VALID_TABS = ['home', 'clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'money'];
-    const ptTabStack = ['clock'];
+    const ptTabStack = ['home'];
     let ptHandlingPop = false;
 
     function pushPtTabHistory(tabId) {
@@ -1276,8 +1276,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     (function initPtBackGuard() {
       if (!window.history || !window.history.pushState) return;
       try {
-        window.history.replaceState({ ptTab: 'clock', ptGuard: true }, '', window.location.hash || '#clock');
-        window.history.pushState({ ptTab: 'clock', ptGuard: true }, '', window.location.hash || '#clock');
+        window.history.replaceState({ ptTab: 'home', ptGuard: true }, '', window.location.hash || '#home');
+        window.history.pushState({ ptTab: 'home', ptGuard: true }, '', window.location.hash || '#home');
       } catch (e) {}
     })();
 
@@ -1288,17 +1288,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const dr = document.getElementById('ptNavDrawer');
         if (dr && !dr.classList.contains('-translate-x-full')) {
           closeDrawerUiSilently();
-          pushPtTabHistory(ptTabStack[ptTabStack.length - 1] || 'clock');
+          pushPtTabHistory(ptTabStack[ptTabStack.length - 1] || 'home');
           return;
         }
         if (ptTabStack.length > 1) {
           ptTabStack.pop();
-          const prevTab = ptTabStack[ptTabStack.length - 1] || 'clock';
+          const prevTab = ptTabStack[ptTabStack.length - 1] || 'home';
           window.switchTab(prevTab, false, true);
           pushPtTabHistory(prevTab);
         } else {
-          window.switchTab('clock', false, true);
-          pushPtTabHistory('clock');
+          window.switchTab('home', false, true);
+          pushPtTabHistory('home');
         }
       } finally {
         setTimeout(() => { ptHandlingPop = false; }, 30);
@@ -8323,14 +8323,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         try {
 setAppLanguage(currentLang);
     (function restoreLastActiveTabAndScroll() {
-      let targetTab = 'clock';
+      let targetTab = 'home';
       let isReload = false;
       try {
+        const params = new URLSearchParams(window.location.search || '');
+        const reqTab = (params.get('tab') || (window.location.hash || '').replace('#', '')).trim();
         const navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
         isReload = (navEntries.length && navEntries[0].type === 'reload') || (window.performance && performance.navigation && performance.navigation.type === 1);
         const hashTab = (window.location.hash || '').replace('#', '').trim();
         const savedTab = localStorage.getItem('panchtattva_active_tab') || '';
-        if (isReload && VALID_TABS.includes(hashTab)) targetTab = hashTab;
+        if (VALID_TABS.includes(reqTab) && (params.has('tab') || (window.location.hash && reqTab !== 'home'))) targetTab = reqTab;
+        else if (isReload && VALID_TABS.includes(hashTab)) targetTab = hashTab;
         else if (isReload && VALID_TABS.includes(savedTab)) targetTab = savedTab;
       } catch (e) {}
       switchTab(targetTab, true);
@@ -8351,7 +8354,7 @@ setAppLanguage(currentLang);
     (function setupBackgroundStatePersistence() {
       const saveScrollPos = () => {
         try {
-          const curTab = localStorage.getItem('panchtattva_active_tab') || 'clock';
+          const curTab = localStorage.getItem('panchtattva_active_tab') || 'home';
           const y = Math.round(window.scrollY || window.pageYOffset || 0);
           sessionStorage.setItem('panchtattva_scroll_' + curTab, String(y));
           localStorage.setItem('panchtattva_scroll_' + curTab, String(y));
@@ -8372,7 +8375,7 @@ setAppLanguage(currentLang);
           saveScrollPos();
         } else {
           try {
-            const curTab = localStorage.getItem('panchtattva_active_tab') || 'clock';
+            const curTab = localStorage.getItem('panchtattva_active_tab') || 'home';
             const el = document.getElementById('tab-' + curTab);
             if (el && el.classList.contains('hidden')) switchTab(curTab, true);
           } catch (e) {}
@@ -9512,7 +9515,7 @@ setAppLanguage(currentLang);
       } else {
         closeDrawerUiSilently();
         if (!isClosed && !fromPopState && window.history && window.history.state && window.history.state.ptDrawer) {
-          try { history.replaceState(null, '', window.location.hash || '#clock'); } catch (e) {}
+          try { history.replaceState(null, '', window.location.hash || '#home'); } catch (e) {}
         }
       }
     };
@@ -13611,23 +13614,18 @@ window.syncAdminV2Hub = async (btnEl) => {
 // =========================================================================
 (function () {
   window.openToolsSection = (subTab = 'money') => {
-    if (typeof window.openTool === 'function' && subTab === 'fuel') {
-      window.openTool('fuel');
-      setTimeout(() => {
-        if (typeof window.renderFuelBanner === 'function') window.renderFuelBanner();
-      }, 120);
-      return;
-    }
     if (typeof window.switchTab === 'function') window.switchTab('money');
     setTimeout(() => {
-      if (typeof window.setToolsSubTab === 'function') window.setToolsSubTab(subTab);
+      if (typeof window.setMoneyToolTab === 'function') window.setMoneyToolTab(subTab);
       else if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
-    }, 80);
+      if (subTab === 'fuel' && typeof window.renderFuelBanner === 'function') window.renderFuelBanner();
+      if (typeof window.syncFuelBannerVisibility === 'function') window.syncFuelBannerVisibility();
+    }, 60);
   };
 
   function safeInr(paise) {
     const val = Math.round((Number(paise) || 0) / 100);
-    return '₹' + val.toLocaleString('en-IN');
+    return (val < 0 ? '-' : '') + '₹' + Math.abs(val).toLocaleString('en-IN');
   }
 
   function updateHomeMetricsFromStorage() {
@@ -13636,17 +13634,30 @@ window.syncAdminV2Hub = async (btnEl) => {
       try {
         const ledger = JSON.parse(localStorage.getItem('panchtattva_money_ledger_v1') || '[]');
         const debts = JSON.parse(localStorage.getItem('panchtattva_debts_v1') || '[]');
-        const bal = JSON.parse(localStorage.getItem('panchtattva_opening_balances_v1') || '{"bank":0,"cash":0}');
-        let inc = 0, exp = 0;
+        const bal = JSON.parse(localStorage.getItem('panchtattva_opening_balances_v1') || '{"bankPaise":0,"cashPaise":0}');
+        let liquid = Number(bal.bankPaise ?? bal.bank ?? 0) + Number(bal.cashPaise ?? bal.cash ?? 0);
+        let ccUnpaid = 0;
         ledger.forEach(t => {
           const p = Number(t.paise || 0);
-          if (t.type === 'income') inc += p;
-          else if (t.type === 'expense' || t.type === 'credit_card') exp += p;
+          const isInflow = t.type === 'income' || t.bucket === 'debt_given_received';
+          const isCard = (t.type === 'credit_card' || t.account === 'card') && t.bucket !== 'cc_bill_payment' && t.bucket !== 'debt_payable_pending';
+          if (t.bucket === 'cc_bill_payment') ccUnpaid -= p;
+          else if (isCard) ccUnpaid += (isInflow ? -1 : 1) * p;
+          if (t.bucket === 'debt_payable_pending') return;
+          if ((t.type === 'credit_card' || t.account === 'card') && t.bucket !== 'cc_bill_payment') return;
+          liquid += isInflow ? p : -p;
         });
-        const totalBal = Number(bal.bank || 0) + Number(bal.cash || 0) + inc - exp;
-        const ccDebt = debts.reduce((s, d) => s + (d.kind === 'credit_card' || d.type === 'owed' ? Number(d.paise || 0) : 0), 0);
-        const surplus = totalBal - ccDebt;
-        moneyEl.innerHTML = `<div>Total: <span class="font-bold text-white font-mono">${safeInr(totalBal)}</span></div><div>Surplus: <span class="font-bold ${surplus >= 0 ? 'text-emerald-300' : 'text-rose-300'} font-mono">${safeInr(surplus)}</span></div>`;
+        ccUnpaid = Math.max(0, ccUnpaid);
+        let givenOpen = 0, payOpen = 0;
+        debts.forEach(d => {
+          const settled = Boolean(d.settled ?? d.paid);
+          if (settled) return;
+          const kind = d.kind || (d.dtype === 'lent' ? 'given' : 'payable');
+          if (kind === 'given') givenOpen += Number(d.paise || 0);
+          else payOpen += Number(d.paise || 0);
+        });
+        const netExInv = liquid + givenOpen - payOpen - ccUnpaid;
+        moneyEl.innerHTML = `<div>Balance: <span class="font-bold text-white font-mono">${safeInr(liquid)}</span></div><div>Net: <span class="font-bold ${netExInv >= 0 ? 'text-emerald-300' : 'text-rose-300'} font-mono">${safeInr(netExInv)}</span></div>`;
       } catch (e) {}
     }
 
@@ -13948,14 +13959,12 @@ window.syncAdminV2Hub = async (btnEl) => {
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
-      window.switchTab && window.switchTab('home', true, true);
       window.renderHomeDashboard();
-    }, 150));
+    }, 120));
   } else {
     setTimeout(() => {
-      window.switchTab && window.switchTab('home', true, true);
       window.renderHomeDashboard();
-    }, 150);
+    }, 120);
   }
 })();
 
@@ -14047,6 +14056,23 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     } catch (e) {}
     return Object.assign({}, DEFAULT_RATES);
   }
+  window.getHydFuelRates = getFuelRates;
+
+  function syncFuelRateInputs(rates) {
+    if (!rates || typeof rates.petrol !== 'number') return;
+    const badge = document.getElementById('fuelRefPriceBadge');
+    if (badge) badge.textContent = `Hyd Ref: ₹${rates.petrol.toFixed(2)}/L`;
+    const priceInp = document.getElementById('fuelPrice');
+    if (priceInp) {
+      if (!priceInp.dataset.ptBound) {
+        priceInp.dataset.ptBound = '1';
+        priceInp.addEventListener('input', () => { priceInp.dataset.ptUserEdited = '1'; });
+      }
+      if (!priceInp.dataset.ptUserEdited) {
+        priceInp.value = rates.petrol.toFixed(2);
+      }
+    }
+  }
 
   function syncRepoFuelRatesOnce() {
     if (window.__ptFuelRepoSynced) return;
@@ -14060,6 +14086,7 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
         if (isManualToday) return;
         const merged = Object.assign({}, DEFAULT_RATES, data, { syncedDay: todayIsoKey() });
         try { localStorage.setItem(FUEL_RATES_KEY, JSON.stringify(merged)); } catch (e) {}
+        syncFuelRateInputs(merged);
         if (typeof window.renderFuelBanner === 'function') window.renderFuelBanner();
       })
       .catch(() => {});
@@ -14090,6 +14117,9 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
         savedDay: todayIsoKey()
       };
       try { localStorage.setItem(FUEL_RATES_KEY, JSON.stringify(next)); } catch (e) {}
+      const priceInp = document.getElementById('fuelPrice');
+      if (priceInp) delete priceInp.dataset.ptUserEdited;
+      syncFuelRateInputs(next);
       window.renderFuelBanner();
     }
   };
@@ -14106,18 +14136,6 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     if (typeof window.onFuelVehicleChange === 'function') window.onFuelVehicleChange();
   };
 
-  function populateFuelModelsForCompany() {
-    const catSel = document.getElementById('ptFuelCategorySelect');
-    const compSel = document.getElementById('fuelCompanySelect');
-    const modelSel = document.getElementById('fuelModelSelect');
-    if (!catSel || !compSel || !modelSel || !window.PANCHTATTVA_VEHICLES) return;
-    const brands = window.PANCHTATTVA_VEHICLES[catSel.value] || {};
-    const models = brands[compSel.value] || [];
-    if (models.length) {
-      modelSel.innerHTML = '<option value="">Select Model</option>' + models.map(m => `<option value="${m}">${m}</option>`).join('');
-    }
-  }
-
   window.renderFuelBanner = () => {
     const compSel = document.getElementById('fuelCompanySelect');
     if (!compSel) return;
@@ -14126,6 +14144,7 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
 
     syncRepoFuelRatesOnce();
     const rates = getFuelRates();
+    syncFuelRateInputs(rates);
     let banner = document.getElementById('ptHydFuelBanner');
     if (banner && banner.closest('button')) banner.remove(), banner = null;
     if (!banner) {
@@ -14201,50 +14220,34 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       window.setFuelCat(savedCat);
     }
 
-    if (!compSel.dataset.ptBound) {
-      compSel.dataset.ptBound = '1';
-      compSel.addEventListener('change', populateFuelModelsForCompany);
+    if (typeof window.setToolsSubTab === 'function' && !window.setToolsSubTab.__ptBannerHooked) {
+      const __origSetToolsSubTab = window.setToolsSubTab;
+      window.setToolsSubTab = function (subTab) {
+        const res = __origSetToolsSubTab.apply(this, arguments);
+        const banner = document.getElementById('ptHydFuelBanner');
+        if (banner) banner.classList.toggle('hidden', subTab !== 'fuel');
+        return res;
+      };
+      window.setToolsSubTab.__ptBannerHooked = true;
     }
 
-    
-  if (typeof window.setToolsSubTab === 'function' && !window.setToolsSubTab.__ptBannerHooked) {
-    const __origSetToolsSubTab = window.setToolsSubTab;
-    window.setToolsSubTab = function (subTab) {
-      const res = __origSetToolsSubTab.apply(this, arguments);
-      const banner = document.getElementById('ptHydFuelBanner');
-      if (banner) banner.classList.toggle('hidden', subTab !== 'fuel');
-      return res;
-    };
-    window.setToolsSubTab.__ptBannerHooked = true;
-  }
-
-    
-  if (typeof window.setMoneyToolTab === 'function' && !window.setMoneyToolTab.__ptBannerHooked) {
-    const __origSetMoneyToolTab = window.setMoneyToolTab;
-    window.setMoneyToolTab = function (subTab) {
-      const res = __origSetMoneyToolTab.apply(this, arguments);
-      const banner = document.getElementById('ptHydFuelBanner');
-      if (banner) banner.classList.toggle('hidden', subTab !== 'fuel');
-      return res;
-    };
-    window.setMoneyToolTab.__ptBannerHooked = true;
-  }
+    if (typeof window.setMoneyToolTab === 'function' && !window.setMoneyToolTab.__ptBannerHooked) {
+      const __origSetMoneyToolTab = window.setMoneyToolTab;
+      window.setMoneyToolTab = function (subTab) {
+        const res = __origSetMoneyToolTab.apply(this, arguments);
+        const banner = document.getElementById('ptHydFuelBanner');
+        if (banner) banner.classList.toggle('hidden', subTab !== 'fuel');
+        return res;
+      };
+      window.setMoneyToolTab.__ptBannerHooked = true;
+    }
 
     setTimeout(window.syncFuelBannerVisibility, 30);
   };
 
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (btn && /money|analytics|fuel/i.test(btn.textContent || '')) {
-      setTimeout(window.syncFuelBannerVisibility, 50);
-    }
-  });
-
-  setInterval(() => {
-    if (document.getElementById('fuelCompanySelect') && !document.getElementById('ptHydFuelBanner')) {
-      window.renderFuelBanner();
-    } else {
-      window.syncFuelBannerVisibility();
-    }
-  }, 600);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(window.renderFuelBanner, 150));
+  } else {
+    setTimeout(window.renderFuelBanner, 150);
+  }
 })();

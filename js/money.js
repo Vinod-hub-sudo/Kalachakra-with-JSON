@@ -51,6 +51,14 @@
   const isFuelTxFor = (tx, log) => tx.linkedFuelId === log.id || (!tx.linkedFuelId && String(tx.id).startsWith('tx_fl_') && tx.date === log.date && tx.paise === log.paise && String(tx.title).includes(`@ ${log.odo}km`));
   const toPaise = (inr) => Math.round((Number(inr) || 0) * 100);
   const fromPaise = (p) => (Number(p) || 0) / 100;
+  const makeId = (prefix) => `${prefix}${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const getDefaultFuelRate = () => {
+    try {
+      const r = typeof window.getHydFuelRates === 'function' ? window.getHydFuelRates() : null;
+      if (r && typeof r.petrol === 'number' && r.petrol > 50) return r.petrol;
+    } catch (_) {}
+    return 116.15;
+  };
   const fmtInr = (p) => {
     const val = fromPaise(p);
     const sign = val < 0 ? '-' : '';
@@ -142,13 +150,6 @@
     const panel = document.getElementById('balEditorPanel');
     if (panel) { panel.classList.add('hidden'); panel.style.display = 'none'; }
     showToast('moneyEntryToast', `Updated Bank ${fmtInr(targetBankPaise)} • Cash ${fmtInr(targetCashPaise)}`);
-    try {
-      const v = JSON.parse(localStorage.getItem(VEHICLE_KEY) || '{}');
-      const cEl = document.getElementById('fuelCompanySelect');
-      if (cEl && v.company) { cEl.value = v.company; window.onFuelVehicleChange(v.model || ''); }
-      else window.saveFuelVehiclePref();
-    } catch (_) {}
-    window.setMoneyToolTab('money');
     window.renderMoneyHub();
     window.renderMoneyVisuals && window.renderMoneyVisuals();
   };
@@ -158,16 +159,23 @@
   window.syncMoneyBucketOptions = () => {
     const typeEl = document.getElementById('moneyTxType');
     const bucketEl = document.getElementById('moneyTxBucket');
+    const accEl = document.getElementById('moneyTxAccount');
     if (!typeEl || !bucketEl) return;
     const opts = BUCKET_OPTIONS[typeEl.value] || BUCKET_OPTIONS.expense;
     bucketEl.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+    if (accEl) {
+      if (typeEl.value === 'credit_card') accEl.value = 'card';
+      else if (accEl.value === 'card') accEl.value = 'bank';
+    }
     if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
   };
 
   window.addMoneyEntry = () => {
     const type = document.getElementById('moneyTxType')?.value || 'expense';
     const bucket = document.getElementById('moneyTxBucket')?.value || 'needs';
-    const account = document.getElementById('moneyTxAccount')?.value || 'bank';
+    let account = document.getElementById('moneyTxAccount')?.value || 'bank';
+    if (bucket === 'cc_bill_payment' && account === 'card') account = 'bank';
+    else if (type === 'credit_card' && bucket !== 'cc_bill_payment') account = 'card';
     const title = (document.getElementById('moneyTxTitle')?.value || '').trim() || bucket.replace(/_/g, ' ');
     const amt = Number(document.getElementById('moneyTxAmount')?.value || 0);
     if (!(amt > 0)) return;
@@ -176,7 +184,7 @@
     const ym = currentMonth();
     const date = localIso(now).startsWith(ym) ? localIso(now) : `${ym}-01`;
     ledger.unshift({
-      id: 'tx_' + Date.now(),
+      id: makeId('tx_'),
       date,
       month: ym,
       type,
@@ -213,7 +221,9 @@
       }
     }
     const logs = loadJson(FUEL_KEY, []);
-    saveJson(FUEL_KEY, logs.filter(l => !isFuelTxFor(tx, l)));
+    const linkedFuelLogs = logs.filter(l => isFuelTxFor(tx, l));
+    if (linkedFuelLogs.length && !confirm('This also deletes the linked fuel log and updates mileage. Continue?')) return;
+    if (linkedFuelLogs.length) saveJson(FUEL_KEY, logs.filter(l => !isFuelTxFor(tx, l)));
     saveJson(LEDGER_KEY, ledger.filter(x => x.id !== id));
     window.renderMoneyHub();
   };
@@ -281,6 +291,7 @@
       tx.linkedFuelId = log.id;
       if (log.paise) log.liters = Number((log.liters * tx.paise / log.paise).toFixed(3));
       Object.assign(log, { paise: tx.paise, date: newDate, account: newAccount });
+      tx.title = `${getFuelVehicleLabel()} Fuel (${Number(log.liters || 0).toFixed(2)}L @ ${log.odo}km${log.isFullTank ? ' • Full' : ' • Partial'})`;
       saveJson(FUEL_KEY, logs);
     }
     if (tx.linkedDebtId && !tx.isSettlement) {
@@ -293,7 +304,7 @@
     }
     saveJson(LEDGER_KEY, ledger);
     window.cancelEditMoneyEntry();
-    showToast('moneyEntryToast', `Updated ${newTitle}`);
+    showToast('moneyEntryToast', `Updated ${tx.title}`);
     window.renderMoneyHub();
   };
 
@@ -316,7 +327,7 @@
 
     const debts = loadJson(DEBT_KEY, []);
     const paise = toPaise(amt);
-    const debtId = 'db_' + Date.now();
+    const debtId = makeId('db_');
     debts.unshift({
       id: debtId,
       kind: kindRaw, // 'given' or 'payable'
@@ -332,7 +343,7 @@
     if (kindRaw === 'given') {
       // Giving debt deducts from Bank/Cash balance immediately in the ledger
       ledger.unshift({
-        id: 'tx_dg_' + Date.now(),
+        id: makeId('tx_dg_'),
         date: givenDate,
         month: givenDate.slice(0, 7),
         type: 'debt',
@@ -345,7 +356,7 @@
     } else {
       // Payable debt shows up in Recent Entries -> Debt as Pending (does NOT deduct Bank/Cash until paid)
       ledger.unshift({
-        id: 'tx_dp_' + Date.now(),
+        id: makeId('tx_dp_'),
         date: givenDate,
         month: givenDate.slice(0, 7),
         type: 'debt',
@@ -380,7 +391,7 @@
 
     if (target.settled) {
       const today = localIso();
-      const settleTxId = 'tx_ds_' + Date.now();
+      const settleTxId = makeId('tx_ds_');
       target.settlementTxId = settleTxId;
       saveJson(DEBT_KEY, debts);
       ledger.unshift({
@@ -430,13 +441,13 @@
   window.addFuelLog = () => {
     const odo = Number(document.getElementById('fuelOdo')?.value || 0);
     const amt = Number(document.getElementById('fuelAmount')?.value || 0);
-    const price = Number(document.getElementById('fuelPrice')?.value || 116.15);
+    const price = Number(document.getElementById('fuelPrice')?.value || getDefaultFuelRate());
     const account = document.getElementById('fuelAccount')?.value || 'bank';
     const isFullTank = Boolean(document.getElementById('fuelFullTank')?.checked);
     if (!(odo > 0 && amt > 0 && price > 0)) return;
     const liters = Number((amt / price).toFixed(3));
     const logs = loadJson(FUEL_KEY, []);
-    const logId = 'fl_' + Date.now();
+    const logId = makeId('fl_');
     const iso = (document.getElementById('fuelDate')?.value || localIso());
     logs.push({ id: logId, date: iso, odo, liters, paise: toPaise(amt), isFullTank, account });
     logs.sort((a, b) => a.odo - b.odo);
@@ -444,7 +455,7 @@
 
     const ledger = loadJson(LEDGER_KEY, []);
     ledger.unshift({
-      id: 'tx_fl_' + Date.now(),
+      id: makeId('tx_fl_'),
       date: iso,
       month: iso.slice(0, 7),
       type: 'expense',
@@ -827,17 +838,7 @@
   };
 
 
-  window._ptLedgerPeriod = 'week';
-  window.setLedgerPeriod = (period) => {
-    window._ptLedgerPeriod = period;
-    document.querySelectorAll('[data-period]').forEach(btn => {
-      const active = btn.getAttribute('data-period') === period;
-      btn.className = active
-        ? 'px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold'
-        : 'px-2 py-0.5 rounded text-slate-300 font-semibold';
-    });
-    window.renderMoneyHub();
-  };
+  window._ptLedgerPeriod = window._ptLedgerPeriod || 'week';
 
   window.setMoneyToolTab = (tool) => {
     const mode = (tool === 'fuel' || tool === 'analytics') ? tool : 'money';
@@ -845,19 +846,13 @@
       const show = el.getAttribute('data-tool-panel') === mode;
       el.classList.toggle('hidden', !show);
     });
-    const styleBtn = (id, activeCls) => {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      btn.className = btn.id === activeCls
-        ? 'py-2 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition'
-        : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
-    };
     const mBtn = document.getElementById('toolTabMoney');
     const aBtn = document.getElementById('toolTabAnalytics');
     const fBtn = document.getElementById('toolTabFuel');
     if (mBtn) mBtn.className = mode === 'money' ? 'py-2 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
     if (aBtn) aBtn.className = mode === 'analytics' ? 'py-2 rounded-xl text-[11px] font-bold bg-indigo-500/30 border border-indigo-400/50 text-indigo-100 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
     if (fBtn) fBtn.className = mode === 'fuel' ? 'py-2 rounded-xl text-[11px] font-bold bg-sky-500/25 border border-sky-400/40 text-sky-200 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    if (typeof window.syncFuelBannerVisibility === 'function') window.syncFuelBannerVisibility();
     if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
     if (mode === 'analytics' && typeof window.renderMoneyVisuals === 'function') window.renderMoneyVisuals();
     if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
@@ -916,7 +911,7 @@
       barBox.innerHTML = entries.length ? entries.map(([label, val]) => `
         <div class="space-y-0.5">
           <div class="flex justify-between text-[10px] font-mono">
-            <span class="text-slate-200 capitalize">${label}</span>
+            <span class="text-slate-200 capitalize">${esc(label)}</span>
             <span class="text-indigo-200">${fmtInr(val)}</span>
           </div>
           <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
@@ -1078,8 +1073,14 @@
     const compEl = document.getElementById('fuelCompanySelect');
     const modEl = document.getElementById('fuelModelSelect');
     if (!compEl || !modEl) return;
-    const models = VEHICLE_MODELS[compEl.value] || [];
-    modEl.innerHTML = '<option value="">Select Model</option>' + models.map(m => `<option value="${m.model}" data-kmpl="${m.refKmpl}">${m.model}</option>`).join('');
+    const catKey = (document.getElementById('ptFuelCategorySelect')?.value) || localStorage.getItem('pt_fuel_category_v1') || 'scooty';
+    const catModels = window.PANCHTATTVA_VEHICLES && window.PANCHTATTVA_VEHICLES[catKey] && window.PANCHTATTVA_VEHICLES[catKey][compEl.value];
+    if (Array.isArray(catModels) && catModels.length) {
+      modEl.innerHTML = '<option value="">Select Model</option>' + catModels.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+    } else {
+      const models = VEHICLE_MODELS[compEl.value] || [];
+      modEl.innerHTML = '<option value="">Select Model</option>' + models.map(m => `<option value="${esc(m.model)}" data-kmpl="${m.refKmpl}">${esc(m.model)}</option>`).join('');
+    }
     if (presetModel) modEl.value = presetModel;
     window.saveFuelVehiclePref();
     if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
@@ -1133,7 +1134,7 @@
     
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     const amtInr = fromPaise(row.paise || 0);
-    const derivedPrice = (row.liters && row.liters > 0) ? (amtInr / row.liters) : 116.15;
+    const derivedPrice = (row.liters && row.liters > 0) ? (amtInr / row.liters) : getDefaultFuelRate();
     setV('editFuelId', row.id);
     setV('editFuelDate', row.date || localIso());
     setV('editFuelOdo', row.odo || '');
@@ -1159,7 +1160,7 @@
     const date = document.getElementById('editFuelDate')?.value || row.date;
     const odo = Number(document.getElementById('editFuelOdo')?.value || 0);
     const amt = Number(document.getElementById('editFuelAmount')?.value || 0);
-    const price = Number(document.getElementById('editFuelPrice')?.value || 116.15);
+    const price = Number(document.getElementById('editFuelPrice')?.value || getDefaultFuelRate());
     const account = document.getElementById('editFuelAccount')?.value || 'bank';
     const isFullTank = Boolean(document.getElementById('editFuelFullTank')?.checked);
     if (!(odo > 0 && amt > 0 && price > 0)) return;
@@ -1187,7 +1188,7 @@
   window.clearAllFuelLogs = () => {
     if (!confirm('Clear all saved fuel logs so mileage resets to 0?')) return;
     saveJson(FUEL_KEY, []);
-    const ledger = loadJson(LEDGER_KEY, []).filter(tx => !(tx.bucket === 'fuel' && String(tx.id || '').startsWith('tx_fl_')));
+    const ledger = loadJson(LEDGER_KEY, []).filter(tx => !(tx.linkedFuelId || (tx.bucket === 'fuel' && String(tx.id || '').startsWith('tx_fl_'))));
     saveJson(LEDGER_KEY, ledger);
     showToast('fuelStatusMsg', 'All fuel logs cleared (0)');
     window.renderMoneyHub();
@@ -1373,7 +1374,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs shrink-0">${iconFor(r.type)}</span>
-                <span class="font-bold text-sm text-white truncate">${esc(r.bucket || r.type || 'Entry')}</span>
+                <span class="font-bold text-sm text-white truncate capitalize">${esc(String(r.bucket || r.type || 'Entry').replace(/_/g, ' '))}</span>
               </div>
               <span class="font-mono font-bold text-sm shrink-0 ${amtCls}">${amtTxt}</span>
             </div>
@@ -1384,25 +1385,29 @@
             <div class="text-xs text-slate-200 mt-1.5">${esc(r.title)}</div>
             <div class="flex items-center justify-between mt-1">
               <span class="text-[11px] text-slate-400">${dNice}</span>
-              <button type="button" onclick="window.deleteMoneyEntry && window.deleteMoneyEntry('${r.id}')" class="text-[10px] text-slate-500 hover:text-rose-400 px-1">✕</button>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="window.openEditMoneyEntry && window.openEditMoneyEntry('${esc(r.id)}')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1.5 py-0.5" title="Edit">✎</button>
+                <button type="button" onclick="window.deleteMoneyEntry && window.deleteMoneyEntry('${esc(r.id)}')" class="text-[11px] text-slate-500 hover:text-rose-400 px-1.5 py-0.5" title="Delete">✕</button>
+              </div>
             </div>
           </div>`;
       }).join('');
     }
 
+    const filterNote = typeFilter !== 'all' ? ' (Filtered)' : '';
     html += `
       <div class="mt-3 rounded-xl overflow-hidden border border-white/15 bg-slate-950/95">
         <div class="grid grid-cols-3 text-center divide-x divide-white/10 text-xs py-2">
           <div>
-            <div class="text-[10px] text-emerald-400 font-semibold">Total Income</div>
+            <div class="text-[10px] text-emerald-400 font-semibold">Total Income${filterNote}</div>
             <div class="font-mono font-bold text-emerald-300 mt-0.5">${fmtMoney(totalInc)}</div>
           </div>
           <div>
-            <div class="text-[10px] text-rose-400 font-semibold">Total Expense</div>
+            <div class="text-[10px] text-rose-400 font-semibold">Total Expense${filterNote}</div>
             <div class="font-mono font-bold text-rose-300 mt-0.5">${fmtMoney(totalExp)}</div>
           </div>
           <div>
-            <div class="text-[10px] text-slate-300 font-semibold">Balance</div>
+            <div class="text-[10px] text-slate-300 font-semibold">Net${filterNote}</div>
             <div class="font-mono font-bold text-white mt-0.5">${fmtMoney(totalInc - totalExp)}</div>
           </div>
         </div>
@@ -1429,5 +1434,5 @@
     };
     window.renderMoneyHub.__ptPassbookHooked = true;
   }
-  setTimeout(() => { window.setLedgerPeriod(window._ptLedgerPeriod || 'all'); }, 80);
+  setTimeout(() => { window.setLedgerPeriod(window._ptLedgerPeriod || 'week'); }, 80);
 })();
