@@ -1093,3 +1093,139 @@ body.theme-light #matchResultBox .text-rose-300 { color: #be123c !important; }
 body.theme-light #matchResultBox .text-sky-200,
 body.theme-light #matchResultBox .text-sky-300 { color: #0369a1 !important; }
 body.theme-light #matchResultBox .text-pink-300 { color: #be185d !important; }
+
+/* =====================================================================
+ * PHASE A (v1.3.113): GRANTHAM FULL-SCREEN READER & JAPA MALA THEMES
+ * ===================================================================== */
+#granthamReaderModal.gr-theme-cosmic {
+  background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #070b1a 60%, #040610 100%);
+  color: #f8fafc;
+}
+#granthamReaderModal.gr-theme-cosmic .gr-header,
+#granthamReaderModal.gr-theme-cosmic .gr-toolbar {
+  background: rgba(7, 11, 26, 0.92);
+  border-color: rgba(251, 191, 36, 0.20);
+}
+#granthamReaderModal.gr-theme-cosmic .gr-verse-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+}
+#granthamReaderModal.gr-theme-cosmic .gr-verse-pill {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+}
+#granthamReaderModal.gr-theme-cosmic .gr-verse-text { color: #fffdf7; }
+#granthamReaderModal.gr-theme-cosmic .gr-verse-meaning { color: #cbd5e1; }
+#granthamReaderModal.gr-theme-cosmic .gr-verse-hint { color: #bae6fd; }
+
+/* Warm Temple Parchment (Sepia) */
+#granthamReaderModal.gr-theme-sepia {
+  background: linear-gradient(180deg, #f8f0dc 0%, #efe2c4 100%);
+  color: #3b2610;
+}
+#granthamReaderModal.gr-theme-sepia .gr-header,
+#granthamReaderModal.gr-theme-sepia .gr-toolbar {
+  background: rgba(245, 234, 208, 0.96);
+  border-color: rgba(146, 64, 14, 0.22);
+  color: #3b2610;
+}
+#granthamReaderModal.gr-theme-sepia #grReaderTitle,
+#granthamReaderModal.gr-theme-sepia #grReaderDeity { color: #451a03 !important; }
+#granthamReaderModal.gr-theme-sepia #grReaderSub,
+#granthamReaderModal.gr-theme-sepia #grReaderIntro,
+#granthamReaderModal.gr-theme-sepia #grReaderProgress { color: #78350f !important; }
+#granthamReaderModal.gr-theme-sepia .gr-verse-card {
+  background: rgba(255, 251, 240, 0.88);
+  border: 1px solid rgba(180, 83, 9, 0.24);
+  box-shadow: 0 2px 10px rgba(92, 52, 18, 0.06);
+}
+#granthamReaderModal.gr-theme-sepia .gr-verse-pill {
+  background: rgba(180, 83, 9, 0.14);
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.28);
+}
+#granthamReaderModal.gr-theme-sepia .gr-verse-text { color: #2d1807; }
+#granthamReaderModal.gr-theme-sepia .gr-verse-meaning { color: #5c3a1a; }
+#granthamReaderModal.gr-theme-sepia .gr-verse-hint { color: #7c2d12; }
+#granthamReaderModal.gr-theme-sepia button.gr-script-btn:not(.bg-amber-400),
+#granthamReaderModal.gr-theme-sepia .gr-ctrl-btn {
+  background: rgba(120, 53, 15, 0.10) !important;
+  color: #451a03 !important;
+  border-color: rgba(120, 53, 15, 0.22) !important;
+}
+
+/* Crisp Daylight White */
+#granthamReaderModal.gr-theme-daylight {
+  background: #f8fafc;
+  color: #0f172a;
+}
+#granthamReaderModal.gr-theme-daylight .gr-header,
+#granthamReaderModal.gr-theme-daylight .gr-toolbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+#granthamReaderModal.gr-theme-daylight #grReaderTitle { color: #0f172a !important; }
+#granthamReaderModal.gr-theme-daylight #grReaderSub,
+#granthamReaderModal.gr-theme-daylight #grReaderIntro,
+#granthamReaderModal.gr-theme-daylight #grReaderProgress { color: #475569 !important; }
+#granthamReaderModal.gr-theme-daylight .gr-verse-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+#granthamReaderModal.gr-theme-daylight .gr-verse-pill {
+  background: rgba(217, 119, 6, 0.12);
+  color: #92400e;
+  border: 1px solid rgba(217, 119, 6, 0.30);
+}
+#granthamReaderModal.gr-theme-daylight .gr-verse-text { color: #0f172a; }
+#granthamReaderModal.gr-theme-daylight .gr-verse-meaning { color: #334155; }
+#granthamReaderModal.gr-theme-daylight .gr-verse-hint { color: #0369a1; }
+#granthamReaderModal.gr-theme-daylight button.gr-script-btn:not(.bg-amber-400),
+#granthamReaderModal.gr-theme-daylight .gr-ctrl-btn {
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+/* Light Mode polish for new Mantras tab controls */
+body.theme-light #tab-mantras .gr-script-btn:not(.bg-amber-400) {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #1e293b !important;
+}
+body.theme-light #tab-mantras #mantraTodayBanner button {
+  background-image: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(255, 237, 213, 0.88)) !important;
+  border-color: rgba(217, 119, 6, 0.38) !important;
+}
+body.theme-light #tab-mantras #mantraTodayBanner .text-amber-300 { color: #b45309 !important; }
+body.theme-light #tab-mantras #mantraTodayBanner .text-white { color: #0f172a !important; }
+body.theme-light #tab-mantras #mantraContinueCard button {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+body.theme-light #tab-mantras #mantraContinueCard .text-white { color: #0f172a !important; }
+body.theme-light #tab-mantras #mantraContinueCard .text-sky-300 { color: #0369a1 !important; }
+body.theme-light #tab-mantras #mantraContinueCard .text-amber-300 { color: #b45309 !important; }
+body.theme-light #tab-mantras #mantraJapaStatChip { color: #475569 !important; }
+body.theme-light #tab-mantras .text-amber-200\/80,
+body.theme-light #tab-mantras .text-amber-300 { color: #b45309 !important; }
+body.theme-light #tab-mantras .text-emerald-200 { color: #047857 !important; }
+body.theme-light #tab-mantras #fullMantraContentBox .text-slate-300 { color: #334155 !important; }
+body.theme-light #japaMalaModal {
+  background: radial-gradient(circle at 50% 20%, #fef3c7 0%, #f8fafc 70%) !important;
+  color: #0f172a !important;
+}
+body.theme-light #japaMalaModal .japa-surface {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-color: rgba(217, 119, 6, 0.30) !important;
+  color: #0f172a !important;
+}
+body.theme-light #japaMalaModal .text-white { color: #0f172a !important; }
+body.theme-light #japaMalaModal .text-amber-200,
+body.theme-light #japaMalaModal .text-amber-300 { color: #b45309 !important; }
+body.theme-light #japaMalaModal .text-slate-200,
+body.theme-light #japaMalaModal .text-slate-300 { color: #334155 !important; }
+
