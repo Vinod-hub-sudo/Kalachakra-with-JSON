@@ -70,6 +70,7 @@
 
   // Runtime state
   let _deityCache = {}; // deityId -> full JSON
+  let _localLoaded = {}; // deityId -> true once bundled ./data/grantham/<id>.json resolved
   let _deityInFlight = {};
   let _allLoaded = false;
   let _selectedDeityId = 'venkateswara';
@@ -328,20 +329,39 @@
   /* =========================================================================
    * 2. SINGLE-SOURCE LAZY LOADER (./data/grantham/<deityId>.json)
    * ========================================================================= */
+  function countCompleteWorks(d) {
+    return (d && Array.isArray(d.items)) ? d.items.filter(x => x && x.complete).length : 0;
+  }
+  function countTotalVerses(d) {
+    return (d && Array.isArray(d.items)) ? d.items.reduce((s, x) => s + ((x && x.entries) ? x.entries.length : 0), 0) : 0;
+  }
+  function shouldPreferCandidate(existing, candidate) {
+    if (!candidate || !Array.isArray(candidate.items)) return false;
+    if (!existing || !Array.isArray(existing.items)) return true;
+    const exComplete = countCompleteWorks(existing);
+    const caComplete = countCompleteWorks(candidate);
+    if (caComplete !== exComplete) return caComplete > exComplete;
+    return countTotalVerses(candidate) > countTotalVerses(existing);
+  }
+
   window.ptLoadDeityGrantham = async function (deityId, forceRender) {
-    if (_deityCache[deityId]) return _deityCache[deityId];
+    if (_localLoaded[deityId] && _deityCache[deityId]) return _deityCache[deityId];
     if (_deityInFlight[deityId]) return _deityInFlight[deityId];
     const p = fetch(`./data/grantham/${deityId}.json`)
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data && data.id && Array.isArray(data.items)) {
-          _deityCache[deityId] = data;
+          _localLoaded[deityId] = true;
+          const prev = _deityCache[deityId];
+          if (!prev || !shouldPreferCandidate(data, prev)) {
+            _deityCache[deityId] = data;
+          }
           syncLegacyArray();
           if (forceRender) window.renderDeityMantrasTab();
         }
-        return data;
+        return _deityCache[deityId] || data;
       })
-      .catch(() => null)
+      .catch(() => _deityCache[deityId] || null)
       .finally(() => { delete _deityInFlight[deityId]; });
     _deityInFlight[deityId] = p;
     return p;
@@ -361,19 +381,23 @@
     window.DEITY_MANTRAS_LIBRARY = arr;
   }
 
-  // Safely merge remote Firebase updates WITHOUT downgrading complete local texts
+  // Safely merge remote Firebase updates WITHOUT ever blocking or downgrading bundled local texts
   window.ptMergeRemoteDeity = function (rd) {
     if (!rd || !rd.id || !Array.isArray(rd.items)) return;
-    const local = _deityCache[rd.id];
-    if (local && Array.isArray(local.items)) {
-      const localCompleteCount = local.items.filter(x => x.complete).length;
-      const remoteCompleteCount = rd.items.filter(x => x.complete).length;
-      const localVerses = local.items.reduce((s, x) => s + ((x.entries || []).length), 0);
-      const remoteVerses = rd.items.reduce((s, x) => s + ((x.entries || []).length), 0);
-      if (localCompleteCount > remoteCompleteCount || localVerses >= remoteVerses) return;
+    const applyIfBetter = (local) => {
+      if (shouldPreferCandidate(local, rd)) {
+        _deityCache[rd.id] = rd;
+        syncLegacyArray();
+        if (document.getElementById('tab-mantras') && !document.getElementById('tab-mantras').classList.contains('hidden')) {
+          window.renderDeityMantrasTab();
+        }
+      }
+    };
+    if (_localLoaded[rd.id]) {
+      applyIfBetter(_deityCache[rd.id]);
+    } else {
+      window.ptLoadDeityGrantham(rd.id, false).then(local => applyIfBetter(local));
     }
-    _deityCache[rd.id] = rd;
-    syncLegacyArray();
   };
 
   /* =========================================================================
@@ -400,12 +424,12 @@
       return { deityId: 'ganesha', badge: 'Chaturthi Path', titleEn: 'Chaturthi — Sankata Nashana Ganesha Stotram', titleTe: 'చవితి — సంకట నాశన గణేశ స్తోత్రం' };
     }
     const BY_DAY = [
-      { deityId: 'navagrahas', badge: 'Sunday • Surya', titleEn: 'Sunday — Navagraha & Surya Narayana Stotram', titleTe: 'ఆదివారం — సూర్య & నవగ్రహ స్తోత్రాలు' },
-      { deityId: 'shiva', badge: 'Monday • Shiva', titleEn: 'Monday — Mahamrityunjaya & Shiva Panchakshari', titleTe: 'సోమవారం — మహామృత్యుంజయ & శివ పంచాక్షరి' },
+      { deityId: 'navagrahas', badge: 'Sunday • Surya', titleEn: 'Sunday — Complete Aditya Hrudayam & Navagraha Stotrams', titleTe: 'ఆదివారం — సంపూర్ణ ఆదిత్య హృదయం & నవగ్రహ స్తోత్రాలు' },
+      { deityId: 'shiva', badge: 'Monday • Shiva', titleEn: 'Monday — Shiva Tandava, Lingashtakam & Panchakshari', titleTe: 'సోమవారం — శివ తాండవం, లింగాష్టకం & పంచాక్షరి' },
       { deityId: 'hanuman', badge: 'Tuesday • Hanuman', titleEn: 'Tuesday — Complete Sri Hanuman Chalisa', titleTe: 'మంగళవారం — సంపూర్ణ హనుమాన్ చాలీసా' },
-      { deityId: 'ganesha', badge: 'Wednesday • Ganesha', titleEn: 'Wednesday — Ganesha Pancharatnam & Vishnu', titleTe: 'బుధవారం — గణేశ పంచరత్నం & విష్ణు స్తుతి' },
+      { deityId: 'ganesha', badge: 'Wednesday • Ganesha', titleEn: 'Wednesday — Ganesha Pancharatnam & Sankata Nashana', titleTe: 'బుధవారం — గణేశ పంచరత్నం & సంకట నాశనం' },
       { deityId: 'raghavendra_datta', badge: 'Thursday • Guru', titleEn: 'Thursday — Guru Raghavendra, Datta & Sai Baba', titleTe: 'గురువారం — గురు రాఘవేంద్ర, దత్త & సాయిబాబా' },
-      { deityId: 'mahalakshmi_padmavathi', badge: 'Friday • Devi', titleEn: 'Friday — Mahalakshmi, Kanakadhara & Durga', titleTe: 'శుక్రవారం — మహాలక్ష్మి, కనకధారా & దుర్గాదేవి' },
+      { deityId: 'mahalakshmi_padmavathi', badge: 'Friday • Devi', titleEn: 'Friday — Kanakadhara, Mahalakshmi & Aigiri Nandini', titleTe: 'శుక్రవారం — కనకధారా, మహాలక్ష్మి & మహిషాసుర మర్దిని' },
       { deityId: 'venkateswara', badge: 'Saturday • Srinivasa', titleEn: 'Saturday — Sri Venkateswara Suprabhatham & Hanuman Chalisa', titleTe: 'శనివారం — శ్రీ వేంకటేశ్వర సుప్రభాతం & హనుమాన్ చాలీసా' }
     ];
     return BY_DAY[day] || BY_DAY[6];
@@ -464,7 +488,7 @@
     if (_selectedCat === 'SAVED') _selectedCat = 'ALL';
     syncCatPills();
     window.renderDeityMantrasTab();
-    if (!_deityCache[deityId]) {
+    if (!_localLoaded[deityId]) {
       window.ptLoadDeityGrantham(deityId, true);
     }
   };

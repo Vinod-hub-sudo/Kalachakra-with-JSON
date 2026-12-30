@@ -5,6 +5,74 @@
   "emoji": "🦚",
   "items": [
     {
+      "cat": "POEM",
+      "complete": true,
+      "author": "Sri Vallabhacharya",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Madhurashtakam (Complete Unabridged — All 8 Verses)",
+      "titleTe": "శ్రీ మధురాష్టకం (సంపూర్ణ 8 శ్లోకాలు — అధరం మధురం)",
+      "meaningEn": "Sweetest eight-verse composition by Sri Vallabhacharya celebrating every aspect of Lord Sri Krishna's divine sweetness.",
+      "meaningTe": "శ్రీ మద్వల్లభాచార్యులు రచించిన శ్రీకృష్ణుని సర్వాంగ మాధుర్యాన్ని కీర్తించే సంపూర్ణ మధురాష్టకం.",
+      "entries": [
+        {
+          "label": "Verse 1",
+          "te": "అధరం మధురం వదనం మధురం\nనయనం మధురం హసితం మధురమ్ ।\nహృదయం మధురం గమనం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 1 ॥",
+          "sa": "अधरं मधुरं वदनं मधुरं\nनयनं मधुरं हसितं मधुरम् ।\nहृदयं मधुरं गमनं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 1 ॥",
+          "en": "adharam madhuram vadanam madhuram\nnayanam madhuram hasitam madhuram |\nhridayam madhuram gamanam madhuram\nmadhuraadhipaterakhilam madhuram || 1 ||",
+          "meaningEn": "Sweet are His lips, face, eyes, smile, heart, and gait—everything about the Lord of Mathura is sweet!"
+        },
+        {
+          "label": "Verse 2",
+          "te": "వచనం మధురం చరితం మధురం\nవసనం మధురం వలితం మధురమ్ ।\nచలితం మధురం భ్రమితం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 2 ॥",
+          "sa": "वचनं मधुरं चरितं मधुरं\nवसनं मधुरं वलितं मधुरम् ।\nचलितं मधुरं भ्रमितं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 2 ॥",
+          "en": "vachanam madhuram charitam madhuram\nvasanam madhuram valitam madhuram |\nchalitam madhuram bhramitam madhuram\nmadhuraadhipaterakhilam madhuram || 2 ||",
+          "meaningEn": "Sweet are His words, deeds, garments, graceful posture, movements, and wanderings—everything about Him is sweet!"
+        },
+        {
+          "label": "Verse 3",
+          "te": "వేణు-ర్మధురో రేణు-ర్మధురః\nపాణి-ర్మధురః పాదౌ మధురౌ ।\nనృత్యం మధురం సఖ్యం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 3 ॥",
+          "sa": "वेणु-र्मधुरो रेणु-र्मधुरः\nपाणि-र्मधुरः पादौ मधुरौ ।\nनृत्यं मधुरं सख्यं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 3 ॥",
+          "en": "venu-rmadhuro renu-rmadhurah\npaani-rmadhurah paadau madhurau |\nnrityam madhuram sakhyam madhuram\nmadhuraadhipaterakhilam madhuram || 3 ||",
+          "meaningEn": "Sweet is His flute, the dust of His feet, His hands, His feet, His dance, and His friendship—everything about Him is sweet!"
+        },
+        {
+          "label": "Verse 4",
+          "te": "గీతం మధురం పీతం మధురం\nభుక్తం మధురం సుప్తం మధురమ్ ।\nరూపం మధురం తిలకం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 4 ॥",
+          "sa": "गीतं मधुरं पीतं मधुरं\nभुक्तं मधुरं सुप्तं मधुरम् ।\nरूपं मधुरं तिलकं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 4 ॥",
+          "en": "geetam madhuram peetam madhuram\nbhuktam madhuram suptam madhuram |\nroopam madhuram tilakam madhuram\nmadhuraadhipaterakhilam madhuram || 4 ||",
+          "meaningEn": "Sweet is His song, His yellow silk, what He tastes, His rest, His beauty, and His tilak—everything about Him is sweet!"
+        },
+        {
+          "label": "Verse 5",
+          "te": "కరణం మధురం తరణం మధురం\nహరణం మధురం స్మరణం మధురమ్ ।\nవమితం మధురం శమితం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 5 ॥",
+          "sa": "करणं मधुरं तरणं मधुरं\nहरणं मधुरं स्मरणं मधुरम् ।\nवमितं मधुरं शमितं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 5 ॥",
+          "en": "karanam madhuram taranam madhuram\nharanam madhuram smaranam madhuram |\nvamitam madhuram shamitam madhuram\nmadhuraadhipaterakhilam madhuram || 5 ||",
+          "meaningEn": "Sweet are His actions, His saving grace, His stealing of hearts, remembrance of Him, His offerings, and His calming peace!"
+        },
+        {
+          "label": "Verse 6",
+          "te": "గుంజా మధురా మాలా మధురా\nయమునా మధురా వీచీ మధురా ।\nసలిలం మధురం కమలం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 6 ॥",
+          "sa": "गुंजा मधुरा माला मधुरा\nयमुना मधुरा वीची मधुरा ।\nसलिलं मधुरं कमलं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 6 ॥",
+          "en": "gumjaa madhuraa maalaa madhuraa\nyamunaa madhuraa veechee madhuraa |\nsalilam madhuram kamalam madhuram\nmadhuraadhipaterakhilam madhuram || 6 ||",
+          "meaningEn": "Sweet are the gunja berries, His garland, the Yamuna river, its waves, its waters, and its lotuses!"
+        },
+        {
+          "label": "Verse 7",
+          "te": "గోపీ మధురా లీలా మధురా\nయుక్తం మధురం ముక్తం మధురమ్ ।\nదృష్టం మధురం శిష్టం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 7 ॥",
+          "sa": "गोपी मधुरा लीला मधुरा\nयुक्तं मधुरं मुक्तं मधुरम् ।\nदृष्टं मधुरं शिष्टं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 7 ॥",
+          "en": "gopee madhuraa leelaa madhuraa\nyuktam madhuram muktam madhuram |\ndrishtam madhuram shishtam madhuram\nmadhuraadhipaterakhilam madhuram || 7 ||",
+          "meaningEn": "Sweet are the Gopis, His divine plays, union with Him, liberation in Him, His gaze, and His gentle etiquette!"
+        },
+        {
+          "label": "Verse 8",
+          "te": "గోపా మధురా గావో మధురా\nయష్టి ర్మధురా సృష్టి ర్మధురా ।\nదలితం మధురం ఫలితం మధురం\nమధురాధిపతేరఖిలం మధురమ్ ॥ 8 ॥\n॥ ఇతి శ్రీమద్వల్లభాచార్యవిరచితం మధురాష్టకం సంపూర్ణమ్ ॥",
+          "sa": "गोपा मधुरा गावो मधुरा\nयष्टि र्मधुरा सृष्टि र्मधुरा ।\nदलितं मधुरं फलितं मधुरं\nमधुराधिपतेरखिलं मधुरम् ॥ 8 ॥\n॥ इति श्रीमद्वल्लभाचार्यविरचितं मधुराष्टकं संपूर्णम् ॥",
+          "en": "gopaa madhuraa gaavo madhuraa\nyashti rmadhuraa srishti rmadhuraa |\ndalitam madhuram phalitam madhuram\nmadhuraadhipaterakhilam madhuram || 8 ||\n|| iti shreemadvallabhaachaaryavirachitam madhuraashtakam sampoornam ||",
+          "meaningEn": "Sweet are the cowherds, the cows, His herding staff, His creation, His crushing of evil, and His blessings—all of Him is sweet!"
+        }
+      ]
+    },
+    {
       "cat": "SLOKA",
       "titleEn": "Vasudeva Sutam Devam & Bhagavad Gita Core Slokas",
       "titleTe": "వసుదేవ సుతం దేవం & భగవద్గీత శ్లోకాలు",
@@ -22,27 +90,6 @@
         {
           "te": "యదా యదా హి ధర్మస్య గ్లానిర్భవతి భారత | అభ్యుత్థానమధర్మస్య తదాత్మానం సృజామ్యహమ్ ||",
           "en": "Yada Yada Hi Dharmasya Glanir-Bhavati Bharata | Abhyutthanam-Adharmasya Tadatmanam Srijamyaham ||"
-        }
-      ]
-    },
-    {
-      "cat": "POEM",
-      "titleEn": "Madhurashtakam (All Core Stanzas) & Bammera Potana Bhagavatam",
-      "titleTe": "మధురాష్టకం & బమ్మెర పోతన భాగవత పద్యాలు",
-      "meaningEn": "Vallabhacharya's Madhurashtakam celebrating Sri Krishna's sweetness and Potana's Telugu Bhagavatam.",
-      "meaningTe": "శ్రీకృష్ణుని దివ్య మాధుర్యాన్ని వర్ణించే మధురాష్టకం మరియు పోతన భాగవత పద్య రత్నాలు.",
-      "entries": [
-        {
-          "te": "అధరం మధురం వదనం మధురం నయనం మధురం హసితం మధురమ్ | హృదయం మధురం గమనం మధురం మధురాధిపతేరఖిలం మధురమ్ ||",
-          "en": "Adharam Madhuram Vadanam Madhuram Nayanam Madhuram Hasitam Madhuram | Hridayam Madhuram Gamanam Madhuram Madhuradhipater-Akhilam Madhuram ||"
-        },
-        {
-          "te": "వచనం మధురం చరితం మధురం వసనం మధురం వలితం మధురమ్ | చలితం మధురం భ్రమితం మధురం మధురాధిపతేరఖిలం మధురమ్ ||",
-          "en": "Vachanam Madhuram Charitam Madhuram Vasanam Madhuram Valitam Madhuram | Chalitam Madhuram Bhramitam Madhuram Madhuradhipater-Akhilam Madhuram ||"
-        },
-        {
-          "te": "కలడందురు దీనులయెడ కలడందురు పరమయోగి గణముల పాలన్ ||",
-          "en": "He dwells wherever the humble call in sincere devotion — Bammera Potana's Srimad Bhagavatam."
         }
       ]
     },

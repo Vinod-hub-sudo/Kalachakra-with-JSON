@@ -5,6 +5,165 @@
   "emoji": "🌺",
   "items": [
     {
+      "cat": "POEM",
+      "complete": true,
+      "author": "Adi Shankaracharya (Attributed)",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Mahishasura Mardini Stotram (Complete — All 21 Stanzas)",
+      "titleTe": "శ్రీ మహిషాసుర మర్దినీ స్తోత్రం (సంపూర్ణ 21 శ్లోకాలు — అయిగిరి నందిని)",
+      "meaningEn": "All 21 electrifying stanzas praising Mother Durga, slayer of Mahishasura, embodiment of courage, wisdom, and fierce grace.",
+      "meaningTe": "మహిషాసురుని సంహరించిన ఆదిపరాశక్తి వైభవాన్ని కీర్తించే సంపూర్ణ 21 శ్లోకాల అయిగిరి నందిని స్తోత్రం.",
+      "entries": [
+        {
+          "label": "Stanza 1",
+          "te": "అయి గిరినందిని నందితమేదిని విశ్వవినోదిని నందినుతే\nగిరివరవింధ్యశిరోధినివాసిని విష్ణువిలాసిని జిష్ణునుతే ।\nభగవతి హే శితికంఠకుటుంబిని భూరికుటుంబిని భూరికృతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 1 ॥",
+          "sa": "अयि गिरिनंदिनि नंदितमेदिनि विश्वविनोदिनि नंदिनुते\nगिरिवरविंध्यशिरोधिनिवासिनि विष्णुविलासिनि जिष्णुनुते ।\nभगवति हे शितिकंठकुटुंबिनि भूरिकुटुंबिनि भूरिकृते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 1 ॥",
+          "en": "ayi girinamdini namditamedini vishvavinodini namdinute\ngirivaravimdhyashirodhinivaasini vishnuvilaasini jishnunute |\nbhagavati he shitikamthakutumbini bhoorikutumbini bhoorikrite\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 1 ||",
+          "meaningEn": "O Daughter of the mountain who delights the earth and universe, dwelling atop the Vindhyas, consort of Shiva—victory to You, Mahishasura Mardini!"
+        },
+        {
+          "label": "Stanza 2",
+          "te": "సురవరవర్షిణి దుర్ధరధర్షిణి దుర్ముఖమర్షిణి హర్షరతే\nత్రిభువనపోషిణి శంకరతోషిణి కల్మషమోషిణి ఘోరరతే ।\nదనుజనిరోషిణి దితిసుతరోషిణి దుర్మదశోషిణి సింధుసుతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 2 ॥",
+          "sa": "सुरवरवर्षिणि दुर्धरधर्षिणि दुर्मुखमर्षिणि हर्षरते\nत्रिभुवनपोषिणि शंकरतोषिणि कल्मषमोषिणि घोररते ।\nदनुजनिरोषिणि दितिसुतरोषिणि दुर्मदशोषिणि सिंधुसुते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 2 ॥",
+          "en": "suravaravarshini durdharadharshini durmukhamarshini harsharate\ntribhuvanaposhini shamkaratoshini kalmashamoshini ghorarate |\ndanujaniroshini ditisutaroshini durmadashoshini simdhusute\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 2 ||",
+          "meaningEn": "Showering boons upon the gods, subduing the arrogant, nourishing all three worlds and removing impurity—victory to You, Mahishasura Mardini!"
+        },
+        {
+          "label": "Stanza 3",
+          "te": "అయి జగదంబ మదంబ కదంబవనప్రియవాసిని హాసరతే\nశిఖరి శిరోమణి తుంగహిమాలయ శృంగనిజాలయ మధ్యగతే ।\nమధుమధురే మధుకైటభగంజిని కైటభభంజిని రాసరతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 3 ॥",
+          "sa": "अयि जगदंब मदंब कदंबवनप्रियवासिनि हासरते\nशिखरि शिरोमणि तुंगहिमालय शृंगनिजालय मध्यगते ।\nमधुमधुरे मधुकैटभगंजिनि कैटभभंजिनि रासरते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 3 ॥",
+          "en": "ayi jagadamba madamba kadambavanapriyavaasini haasarate\nshikhari shiromani tumgahimaalaya shrimganijaalaya madhyagate |\nmadhumadhure madhukaitabhagamjini kaitabhabhamjini raasarate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 3 ||",
+          "meaningEn": "O Mother of the world dwelling in the Kadamba forest and lofty Himalayan peaks, slayer of Madhu and Kaitabha—victory to You!"
+        },
+        {
+          "label": "Stanza 4",
+          "te": "అయి శతఖండ విఖండితరుండ వితుండితశుండ గజాధిపతే\nరిపుగజగండ విదారణచండ పరాక్రమశుండ మృగాధిపతే ।\nనిజభుజదండ నిపాతితఖండ విపాతితముండ భటాధిపతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 4 ॥",
+          "sa": "अयि शतखंड विखंडितरुंड वितुंडितशुंड गजाधिपते\nरिपुगजगंड विदारणचंड पराक्रमशुंड मृगाधिपते ।\nनिजभुजदंड निपातितखंड विपातितमुंड भटाधिपते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 4 ॥",
+          "en": "ayi shatakhamda vikhamditarumda vitumditashumda gajaadhipate\nripugajagamda vidaaranachamda paraakramashumda mrigaadhipate |\nnijabhujadamda nipaatitakhamda vipaatitamumda bhataadhipate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 4 ||",
+          "meaningEn": "Rider of the fierce lion, vanquisher of demonic armies with Your mighty arms—victory to You, Mahishasura Mardini!"
+        },
+        {
+          "label": "Stanza 5",
+          "te": "అయి రణదుర్మద శత్రువధోదిత దుర్ధరనిర్జర శక్తిభృతే\nచతురవిచారధురీణ మహాశివ దూతకృత ప్రమథాధిపతే ।\nదురితదురీహ దురాశయ దుర్మతి దానవదూత కృతాంతమతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 5 ॥",
+          "sa": "अयि रणदुर्मद शत्रुवधोदित दुर्धरनिर्जर शक्तिभृते\nचतुरविचारधुरीण महाशिव दूतकृत प्रमथाधिपते ।\nदुरितदुरीह दुराशय दुर्मति दानवदूत कृतांतमते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 5 ॥",
+          "en": "ayi ranadurmada shatruvadhodita durdharanirjara shaktibhrite\nchaturavichaaradhureena mahaashiva dootakrita pramathaadhipate |\nduritadureeha duraashaya durmati daanavadoota kritaamtamate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 5 ||",
+          "meaningEn": "Holding the supreme invincible power of all gods in battle, wise strategist making Shiva Her envoy—victory to You!"
+        },
+        {
+          "label": "Stanza 6",
+          "te": "అయి శరణాగత వైరివధూవర వీరవరాభయదాయకరే\nత్రిభువన మస్తక శూలవిరోధి శిరోధికృతామల శూలకరే ।\nదుమిదుమితామర దుందుభినాద మహో ముఖరీకృత తిగ్మకరే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 6 ॥",
+          "sa": "अयि शरणागत वैरिवधूवर वीरवराभयदायकरे\nत्रिभुवन मस्तक शूलविरोधि शिरोधिकृतामल शूलकरे ।\nदुमिदुमितामर दुंदुभिनाद महो मुखरीकृत तिग्मकरे\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 6 ॥",
+          "en": "ayi sharanaagata vairivadhoovara veeravaraabhayadaayakare\ntribhuvana mastaka shoolavirodhi shirodhikritaamala shoolakare |\ndumidumitaamara dumdubhinaada maho mukhareekrita tigmakare\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 6 ||",
+          "meaningEn": "Granting fearlessness even to surrendered foes, wielding the spotless trident as celestial drums echo—victory to You!"
+        },
+        {
+          "label": "Stanza 7",
+          "te": "అయి నిజహుంకృతిమాత్ర నిరాకృత ధూమ్రవిలోచన ధూమ్రశతే\nసమరవిశోషిత శోణితబీజ సముద్భవశోణిత బీజలతే ।\nశివ శివ శుంభ నిశుంభ మహాహవ తర్పిత భూత పిశాచరతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 7 ॥",
+          "sa": "अयि निजहुंकृतिमात्र निराकृत धूम्रविलोचन धूम्रशते\nसमरविशोषित शोणितबीज समुद्भवशोणित बीजलते ।\nशिव शिव शुंभ निशुंभ महाहव तर्पित भूत पिशाचरते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 7 ॥",
+          "en": "ayi nijahumkritimaatra niraakrita dhoomravilochana dhoomrashate\nsamaravishoshita shonitabeeja samudbhavashonita beejalate |\nshiva shiva shumbha nishumbha mahaahava tarpita bhoota pishaacharate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 7 ||",
+          "meaningEn": "With a single roar You vanquished Dhumralochana, dried up Raktabija, and defeated Shumbha and Nishumbha—victory to You!"
+        },
+        {
+          "label": "Stanza 8",
+          "te": "ధనురనుసంగ రణక్షణసంగ పరిస్ఫురదంగ నటత్కటకే\nకనక పిశంగ పృషత్కనిషంగరసద్భట శృంగ హతావటుకే ।\nకృతచతురంగ బలక్షితిరంగ ఘటద్బహురంగ రటద్బటుకే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 8 ॥",
+          "sa": "धनुरनुसंग रणक्षणसंग परिस्फुरदंग नटत्कटके\nकनक पिशंग पृषत्कनिषंगरसद्भट शृंग हतावटुके ।\nकृतचतुरंग बलक्षितिरंग घटद्बहुरंग रटद्बटुके\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 8 ॥",
+          "en": "dhanuranusamga ranakshanasamga parisphuradamga natatkatake\nkanaka pishamga prishatkanishamgarasadbhata shrimga hataavatuke |\nkritachaturamga balakshitiramga ghatadbahuramga ratadbatuke\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 8 ||",
+          "meaningEn": "With gleaming bow, golden quiver, and bracelets dancing in the heat of battle—victory to You, Mahishasura Mardini!"
+        },
+        {
+          "label": "Stanza 9",
+          "te": "సురలలనా తతథేయి తథేయి కృతాభినయోదర నృత్యరతే\nకృత కుకుథః కుకుథో గడదాదికతాల కుతూహల గానరతే ।\nధుధుకుట ధుక్కుట ధింధిమిత ధ్వని ధీర మృదంగ నినాదరతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 9 ॥",
+          "sa": "सुरललना ततथेयि तथेयि कृताभिनयोदर नृत्यरते\nकृत कुकुथः कुकुथो गडदादिकताल कुतूहल गानरते ।\nधुधुकुट धुक्कुट धिंधिमित ध्वनि धीर मृदंग निनादरते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 9 ॥",
+          "en": "suralalanaa tatatheyi tatheyi kritaabhinayodara nrityarate\nkrita kukuthah kukutho gadadaadikataala kutoohala gaanarate |\ndhudhukuta dhukkuta dhimdhimita dhvani dheera mridamga ninaadarate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 9 ||",
+          "meaningEn": "Delighting in celestial dance to the rhythmic beats of mridanga and musical talas—victory to You!"
+        },
+        {
+          "label": "Stanza 10",
+          "te": "జయ జయ జప్య జయే జయ శబ్దపరస్తుతి తత్పర విశ్వనుతే\nభణ భణ భింజిమి భింకృతనూపుర సింజితమోహిత భూతపతే ।\nనటితనటార్ధ నటీనటనాయక నాటితనాట్య సుగానరతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 10 ॥",
+          "sa": "जय जय जप्य जये जय शब्दपरस्तुति तत्पर विश्वनुते\nभण भण भिंजिमि भिंकृतनूपुर सिंजितमोहित भूतपते ।\nनटितनटार्ध नटीनटनायक नाटितनाट्य सुगानरते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 10 ॥",
+          "en": "jaya jaya japya jaye jaya shabdaparastuti tatpara vishvanute\nbhana bhana bhimjimi bhimkritanoopura simjitamohita bhootapate |\nnatitanataardha nateenatanaayaka naatitanaatya sugaanarate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 10 ||",
+          "meaningEn": "Praised by the universe with cries of Jaya-Jaya, enchanting Lord Shiva with the chiming of Your anklets—victory to You!"
+        },
+        {
+          "label": "Stanza 11",
+          "te": "అయి సుమనః సుమనః సుమనః సుమనః సుమనోహర కాంతియుతే\nశ్రిత రజనీ రజనీ రజనీ రజనీ రజనీకర వక్త్రవృతే ।\nసునయన విభ్రమర భ్రమర భ్రమర భ్రమర భ్రమరాధిపతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 11 ॥",
+          "sa": "अयि सुमनः सुमनः सुमनः सुमनः सुमनोहर कांतियुते\nश्रित रजनी रजनी रजनी रजनी रजनीकर वक्त्रवृते ।\nसुनयन विभ्रमर भ्रमर भ्रमर भ्रमर भ्रमराधिपते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 11 ॥",
+          "en": "ayi sumanah sumanah sumanah sumanah sumanohara kaamtiyute\nshrita rajanee rajanee rajanee rajanee rajaneekara vaktravrite |\nsunayana vibhramara bhramara bhramara bhramara bhramaraadhipate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 11 ||",
+          "meaningEn": "Radiant with the beauty of pure blossoms and cool moonlight, with lovely eyes dark as hovering bees—victory to You!"
+        },
+        {
+          "label": "Stanza 12",
+          "te": "సహిత మహాహవ మల్లమ తల్లిక మల్లిత రల్లక మల్లరతే\nవిరచిత వల్లిక పల్లిక మల్లిక భిల్లిక భిల్లిక వర్గ వృతే ।\nసితకృత ఫుల్లసముల్లసితారుణ తల్లజ పల్లవ సల్లలితే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 12 ॥",
+          "sa": "सहित महाहव मल्लम तल्लिक मल्लित रल्लक मल्लरते\nविरचित वल्लिक पल्लिक मल्लिक भिल्लिक भिल्लिक वर्ग वृते ।\nसितकृत फुल्लसमुल्लसितारुण तल्लज पल्लव सल्ललिते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 12 ॥",
+          "en": "sahita mahaahava mallama tallika mallita rallaka mallarate\nvirachita vallika pallika mallika bhillika bhillika varga vrite |\nsitakrita phullasamullasitaaruna tallaja pallava sallalite\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 12 ||",
+          "meaningEn": "Honored by heroes and forest dwellers alike, graceful as blooming crimson sprouts—victory to You!"
+        },
+        {
+          "label": "Stanza 13",
+          "te": "అవిరలగండగలన్మదమేదుర మత్తమతంగజ రాజపతే\nత్రిభువనభూషణ భూతకలానిధి రూపపయోనిధి రాజసుతే ।\nఅయి సుదతీజన లాలసమానస మోహనమన్మథ రాజసుతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 13 ॥",
+          "sa": "अविरलगंडगलन्मदमेदुर मत्तमतंगज राजपते\nत्रिभुवनभूषण भूतकलानिधि रूपपयोनिधि राजसुते ।\nअयि सुदतीजन लालसमानस मोहनमन्मथ राजसुते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 13 ॥",
+          "en": "aviralagamdagalanmadamedura mattamatamgaja raajapate\ntribhuvanabhooshana bhootakalaanidhi roopapayonidhi raajasute |\nayi sudateejana laalasamaanasa mohanamanmatha raajasute\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 13 ||",
+          "meaningEn": "Ornament of the three worlds, ocean of beauty and artistry, sovereign daughter of the Himalayan king—victory to You!"
+        },
+        {
+          "label": "Stanza 14",
+          "te": "కమలదలామల కోమలకాంతి కలాకలితామల భాలలతే\nసకలవిలాస కళానిలయ క్రమకేలిచలత్కలహంసకులే ।\nఅలికుల సంకుల కువలయ మండల మౌలిమిలద్బకులాలి కులే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 14 ॥",
+          "sa": "कमलदलामल कोमलकांति कलाकलितामल भाललते\nसकलविलास कळानिलय क्रमकेलिचलत्कलहंसकुले ।\nअलिकुल संकुल कुवलय मंडल मौलिमिलद्बकुलालि कुले\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 14 ॥",
+          "en": "kamaladalaamala komalakaamti kalaakalitaamala bhaalalate\nsakalavilaasa kalaanilaya kramakelichalatkalahamsakule |\nalikula samkula kuvalaya mamdala maulimiladbakulaali kule\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 14 ||",
+          "meaningEn": "Tender and pure as lotus petals, source of all graceful arts, adored by serene swan-like sages—victory to You!"
+        },
+        {
+          "label": "Stanza 15",
+          "te": "కరమురళీరవ వీజిత కూజిత లజ్జితకోకిల మంజుమతే\nమిలిత పులింద మనోహర గుంజిత రంజితశైల నికుంజగతే ।\nనిజగుణభూత మహాశబరీగణ సద్గుణసంభృత కేళితలే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 15 ॥",
+          "sa": "करमुरळीरव वीजित कूजित लज्जितकोकिल मंजुमते\nमिलित पुलिंद मनोहर गुंजित रंजितशैल निकुंजगते ।\nनिजगुणभूत महाशबरीगण सद्गुणसंभृत केळितले\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 15 ॥",
+          "en": "karamuraleerava veejita koojita lajjitakokila mamjumate\nmilita pulimda manohara gumjita ramjitashaila nikumjagate |\nnijagunabhoota mahaashabareegana sadgunasambhrita kelitale\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 15 ||",
+          "meaningEn": "Whose flute-sweet voice puts nightingales to shame, gracing mountain groves cherished by pure-hearted devotees—victory to You!"
+        },
+        {
+          "label": "Stanza 16",
+          "te": "కటితటపీత దుకూలవిచిత్ర మయూఖతిరస్కృత చంద్రరుచే\nప్రణతసురాసుర మౌళిమణిస్ఫుర దంశులసన్నఖ చంద్రరుచే ।\nజితకనకాచల మౌళిపదోర్జిత నిర్భరకుంజర కుంభకుచే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 16 ॥",
+          "sa": "कटितटपीत दुकूलविचित्र मयूखतिरस्कृत चंद्ररुचे\nप्रणतसुरासुर मौळिमणिस्फुर दंशुलसन्नख चंद्ररुचे ।\nजितकनकाचल मौळिपदोर्जित निर्भरकुंजर कुंभकुचे\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 16 ॥",
+          "en": "katitatapeeta dukoolavichitra mayookhatiraskrita chamdraruche\npranatasuraasura maulimanisphura damshulasannakha chamdraruche |\njitakanakaachala maulipadorjita nirbharakumjara kumbhakuche\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 16 ||",
+          "meaningEn": "Clad in radiant golden silk outshining the moon, with toe-nails glowing from jewels on bowing crowns—victory to You!"
+        },
+        {
+          "label": "Stanza 17",
+          "te": "విజిత సహస్రకరైక సహస్రకరైక సహస్రకరైకనుతే\nకృత సురతారక సంగరతారక సంగరతారక సూనుసుతే ।\nసురథసమాధి సమానసమాధి సమాధి సమాధి సుజాతరతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 17 ॥",
+          "sa": "विजित सहस्रकरैक सहस्रकरैक सहस्रकरैकनुते\nकृत सुरतारक संगरतारक संगरतारक सूनुसुते ।\nसुरथसमाधि समानसमाधि समाधि समाधि सुजातरते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 17 ॥",
+          "en": "vijita sahasrakaraika sahasrakaraika sahasrakaraikanute\nkrita surataaraka samgarataaraka samgarataaraka soonusute |\nsurathasamaadhi samaanasamaadhi samaadhi samaadhi sujaatarate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 17 ||",
+          "meaningEn": "Praised by the thousand-rayed Sun, Mother of Skanda who freed the gods, worshipped in deep samadhi by King Suratha—victory to You!"
+        },
+        {
+          "label": "Stanza 18",
+          "te": "పదకమలం కరుణానిలయే వరివస్యతి యోఽనుదినం స శివే\nఅయి కమలే కమలానిలయే కమలానిలయః స కథం న భవేత్ ।\nతవ పదమేవ పరంపదమిత్యనుశీలయతో మమ కిం న శివే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 18 ॥",
+          "sa": "पदकमलं करुणानिलये वरिवस्यति योऽनुदिनं स शिवे\nअयि कमले कमलानिलये कमलानिलयः स कथं न भवेत् ।\nतव पदमेव परंपदमित्यनुशीलयतो मम किं न शिवे\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 18 ॥",
+          "en": "padakamalam karunaanilaye varivasyati yo'nudinam sa shive\nayi kamale kamalaanilaye kamalaanilayah sa katham na bhavet |\ntava padameva parampadamityanusheelayato mama kim na shive\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 18 ||",
+          "meaningEn": "O abode of mercy, whoever serves Your lotus feet daily surely becomes blessed with abundance and supreme grace!"
+        },
+        {
+          "label": "Stanza 19",
+          "te": "కనకలసత్కల సింధుజలైరనుసించినుతే గుణరంగభువం\nభజతి స కిం న శచీకుచకుంభ తటీపరిరంభ సుఖానుభవమ్ ।\nతవ చరణం శరణం కరవాణి నతామరవాణి నివాసి శివం\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 19 ॥",
+          "sa": "कनकलसत्कल सिंधुजलैरनुसिंचिनुते गुणरंगभुवं\nभजति स किं न शचीकुचकुंभ तटीपरिरंभ सुखानुभवम् ।\nतव चरणं शरणं करवाणि नतामरवाणि निवासि शिवं\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 19 ॥",
+          "en": "kanakalasatkala simdhujalairanusimchinute gunaramgabhuvam\nbhajati sa kim na shacheekuchakumbha tateeparirambha sukhaanubhavam |\ntava charanam sharanam karavaani nataamaravaani nivaasi shivam\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 19 ||",
+          "meaningEn": "I take complete refuge at Your sacred feet, O Devi adored by celestial speech—grant us enduring auspiciousness!"
+        },
+        {
+          "label": "Stanza 20",
+          "te": "తవ విమలేందుకులం వదనేందుమలం సకలం నను కూలయతే\nకిము పురుహూత పురీందుముఖీ సుముఖీభిరసౌ విముఖీక్రియతే ।\nమమ తు మతం శివనామధనే భవతీ కృపయా కిముత క్రియతే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 20 ॥",
+          "sa": "तव विमलेंदुकुलं वदनेंदुमलं सकलं ननु कूलयते\nकिमु पुरुहूत पुरींदुमुखी सुमुखीभिरसौ विमुखीक्रियते ।\nमम तु मतं शिवनामधने भवती कृपया किमुत क्रियते\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 20 ॥",
+          "en": "tava vimalemdukulam vadanemdumalam sakalam nanu koolayate\nkimu puruhoota pureemdumukhee sumukheebhirasau vimukheekriyate |\nmama tu matam shivanaamadhane bhavatee kripayaa kimuta kriyate\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 20 ||",
+          "meaningEn": "Your serene moon-like face fills every heart with harmony; by Your grace, O consort of Shiva, what blessing cannot unfold?"
+        },
+        {
+          "label": "Stanza 21",
+          "te": "అయి మయి దీనదయాలుతయా కృపయైవ త్వయా భవితవ్యముమే\nఅయి జగతో జననీ కృపయాసి యథాసి తథాఽనుమితాసిరతే ।\nయదుచితమత్ర భవత్యురరీ కురుతాదురుతాపమపాకురు మే\nజయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ॥ 21 ॥\nఇతి శ్రీ మహిషాసురమర్దిని స్తోత్రమ్ ॥",
+          "sa": "अयि मयि दीनदयालुतया कृपयैव त्वया भवितव्यमुमे\nअयि जगतो जननी कृपयासि यथासि तथाऽनुमितासिरते ।\nयदुचितमत्र भवत्युररी कुरुतादुरुतापमपाकुरु मे\nजय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ 21 ॥\nइति श्री महिषासुरमर्दिनि स्तोत्रम् ॥",
+          "en": "ayi mayi deenadayaalutayaa kripayaiva tvayaa bhavitavyamume\nayi jagato jananee kripayaasi yathaasi tathaa'numitaasirate |\nyaduchitamatra bhavatyuraree kurutaadurutaapamapaakuru me\njaya jaya he mahishaasuramardini ramyakapardini shailasute || 21 ||\niti shree mahishaasuramardini stotram ||",
+          "meaningEn": "O compassionate Mother Uma, look kindly upon this humble devotee, accept what is right, and lift away all deep sorrow—victory to You!"
+        }
+      ]
+    },
+    {
       "cat": "SLOKA",
       "titleEn": "Sarva Mangala Mangalye & Sri Lalitha Dhyana Slokas",
       "titleTe": "సర్వ మంగళ మాంగళ్యే & శ్రీ లలితా ధ్యాన శ్లోకాలు",
@@ -22,23 +181,6 @@
         {
           "te": "సిందూరారుణ విగ్రహాం త్రినయనాం మాణిక్యమౌళిస్ఫురత్ తారానాయక శేఖరాం స్మితముఖీం ఆపీనవక్షోరుహామ్ ||",
           "en": "Sinduraruna Vigraham Trinayanam Manikya-Mauli-Sphurat Tara-Nayaka Shekharam Smita-Mukhim Apina-Vakshoruham ||"
-        }
-      ]
-    },
-    {
-      "cat": "POEM",
-      "titleEn": "Aigiri Nandini (Mahishasura Mardini Stotram)",
-      "titleTe": "అయిగిరి నందిని (మహిషాసుర మర్దిని స్తోత్రం)",
-      "meaningEn": "Classical stotram celebrating Mother Adi Shakti vanquishing Mahishasura.",
-      "meaningTe": "మహిషాసురుని సంహరించిన ఆదిశక్తి వైభవాన్ని కీర్తించే స్తోత్ర పంక్తులు.",
-      "entries": [
-        {
-          "te": "అయి గిరినందిని నందితమేదిని విశ్వవినోదిని నందినుతే | గిరివరవింధ్యశిరోధినివాసిని విష్ణువిలాసిని జిష్ణునుతే ||",
-          "en": "Ayi Giri-Nandini Nandita-Medini Vishva-Vinodini Nandinute | Giri-Vara-Vindhya-Shirodhi-Nivasini Vishnu-Vilasini Jishnunute ||"
-        },
-        {
-          "te": "భగవతి హే శితికంఠకుటుంబిని భూరికుటుంబిని భూరికృతే | జయ జయ హే మహిషాసురమర్దిని రమ్యకపర్దిని శైలసుతే ||",
-          "en": "Bhagavati He Shiti-Kantha-Kutumbini Bhuri-Kutumbini Bhuri-Krite | Jaya Jaya He Mahishasura-Mardini Ramya-Kapardini Shaila-Sute ||"
         }
       ]
     },

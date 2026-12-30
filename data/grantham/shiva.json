@@ -6,55 +6,452 @@
   "items": [
     {
       "cat": "SLOKA",
-      "titleEn": "Mahamrityunjaya Mantra & Full Shiva Panchakshari Stotram (5 Verses)",
-      "titleTe": "మహామృత్యుంజయ మంత్రం & సంపూర్ణ శివ పంచాక్షరి స్తోత్రం",
-      "meaningEn": "Vedic Tryambakam invocation and all five verses of Adi Shankaracharya's Shiva Panchakshari Stotram.",
-      "meaningTe": "త్రయంబక మహామృత్యుంజయ మంత్రం మరియు ఆదిశంకరుల ఐదు పంచాక్షరి శ్లోకాలు.",
+      "complete": true,
+      "author": "Adi Shankaracharya",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Shiva Panchakshara Stotram (Complete — Nagendra Haraya)",
+      "titleTe": "శ్రీ శివ పంచాక్షరి స్తోత్రం (సంపూర్ణం — నాగేంద్రహారాయ)",
+      "meaningEn": "Revered five-syllable hymn by Adi Shankaracharya glorifying Na-Ma-Shi-Va-Ya with opening invocation and Phalashruti.",
+      "meaningTe": "ఆది శంకరాచార్యులు రచించిన పవిత్ర పంచాక్షరీ మంత్ర (న-మ-శి-వా-య) స్వరూప స్తోత్రం.",
       "entries": [
         {
-          "te": "ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||",
-          "en": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam | Urvarukamiva Bandhanan Mrityor-Mukshiya Ma-Amritat ||"
+          "label": "Invocation",
+          "te": "ఓం నమః శివాయ శివాయ నమః ఓం\nఓం నమః శివాయ శివాయ నమః ఓం",
+          "sa": "ॐ नमः शिवाय शिवाय नमः ॐ\nॐ नमः शिवाय शिवाय नमः ॐ",
+          "en": "om namah shivaaya shivaaya namah om\nom namah shivaaya shivaaya namah om",
+          "meaningEn": "Salutations to Lord Shiva, the auspicious Supreme Consciousness."
         },
         {
-          "te": "నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ | నిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై 'న' కారాయ నమః శివాయ ||",
-          "en": "Nagendraharaya Trilochanaya Bhasmangaragaya Maheshvaraya | Nityaya Shuddhaya Digambaraya Tasmai 'Na' Karaya Namah Shivaya ||"
+          "label": "Verse 1 (Na)",
+          "te": "నాగేంద్రహారాయ త్రిలోచనాయ\nభస్మాంగరాగాయ మహేశ్వరాయ ।\nనిత్యాయ శుద్ధాయ దిగంబరాయ\nతస్మై \"న\" కారాయ నమః శివాయ ॥ 1 ॥",
+          "sa": "नागेंद्रहाराय त्रिलोचनाय\nभस्मांगरागाय महेश्वराय ।\nनित्याय शुद्धाय दिगंबराय\nतस्मै \"न\" काराय नमः शिवाय ॥ 1 ॥",
+          "en": "naagemdrahaaraaya trilochanaaya\nbhasmaamgaraagaaya maheshvaraaya |\nnityaaya shuddhaaya digambaraaya\ntasmai \"na\" kaaraaya namah shivaaya || 1 ||",
+          "meaningEn": "To Him who wears the king of serpents as garland, has three eyes, is smeared with sacred ash, is eternal, pure, and sky-clad—salutations to the syllable \"Na\"."
         },
         {
-          "te": "మందాకినీ సలిల చందన చర్చితాయ నందీశ్వర ప్రమథనాథ మహేశ్వరాయ | మందార పుష్ప బహుపుష్ప సుపూజితాయ తస్మై 'మ' కారాయ నమః శివాయ ||",
-          "en": "Mandakini Salila Chandana Charchitaya Nandishvara Pramathanatha Maheshvaraya | Mandara Pushpa Bahupushpa Supujitaya Tasmai 'Ma' Karaya Namah Shivaya ||"
+          "label": "Verse 2 (Ma)",
+          "te": "మందాకినీ సలిల చందన చర్చితాయ\nనందీశ్వర ప్రమథనాథ మహేశ్వరాయ ।\nమందార ముఖ్య బహుపుష్ప సుపూజితాయ\nతస్మై \"మ\" కారాయ నమః శివాయ ॥ 2 ॥",
+          "sa": "मंदाकिनी सलिल चंदन चर्चिताय\nनंदीश्वर प्रमथनाथ महेश्वराय ।\nमंदार मुख्य बहुपुष्प सुपूजिताय\nतस्मै \"म\" काराय नमः शिवाय ॥ 2 ॥",
+          "en": "mamdaakinee salila chamdana charchitaaya\nnamdeeshvara pramathanaatha maheshvaraaya |\nmamdaara mukhya bahupushpa supoojitaaya\ntasmai \"ma\" kaaraaya namah shivaaya || 2 ||",
+          "meaningEn": "Bathed in Ganga waters and sandal paste, Lord of Nandi and the Pramatha hosts, worshipped with divine Mandara flowers—salutations to the syllable \"Ma\"."
         },
         {
-          "te": "శివాయ గౌరీవదనాబ్జబృంద సూర్యాయ దక్షాధ్వరనాశకాయ | శ్రీనీలకంఠాయ వృషధ్వజాయ తస్మై 'శి' కారాయ నమః శివాయ ||",
-          "en": "Shivaya Gaurivadanabja-Vrinda Suryaya Dakshadhvara-Nashakaya | Sri-Nilakanthaya Vrishadhvajaya Tasmai 'Shi' Karaya Namah Shivaya ||"
+          "label": "Verse 3 (Shi)",
+          "te": "శివాయ గౌరీ వదనాబ్జ బృంద\nసూర్యాయ దక్షాధ్వర నాశకాయ ।\nశ్రీ నీలకంఠాయ వృషధ్వజాయ\nతస్మై \"శి\" కారాయ నమః శివాయ ॥ 3 ॥",
+          "sa": "शिवाय गौरी वदनाब्ज बृंद\nसूर्याय दक्षाध्वर नाशकाय ।\nश्री नीलकंठाय वृषध्वजाय\nतस्मै \"शि\" काराय नमः शिवाय ॥ 3 ॥",
+          "en": "shivaaya gauree vadanaabja brimda\nsooryaaya dakshaadhvara naashakaaya |\nshree neelakamthaaya vrishadhvajaaya\ntasmai \"shi\" kaaraaya namah shivaaya || 3 ||",
+          "meaningEn": "The auspicious sun making Gauri's lotus face bloom, destroyer of Daksha's arrogant sacrifice, blue-throated Lord with the bull banner—salutations to \"Shi\"."
         },
         {
-          "te": "వశిష్ఠ కుంభోద్భవ గౌతమార్య మునీంద్ర దేవార్చిత శేఖరాయ | చంద్రార్క వైశ్వానర లోచనాయ తస్మై 'వ' కారాయ నమః శివాయ ||",
-          "en": "Vashishtha Kumbhodbhava Gautama-Arya Munindra Devarchita Shekharaya | Chandrarka Vaishvanara Lochanaya Tasmai 'Va' Karaya Namah Shivaya ||"
+          "label": "Verse 4 (Va)",
+          "te": "వసిష్ఠ కుంభోద్భవ గౌతమార్య\nమునీంద్ర దేవార్చిత శేఖరాయ ।\nచంద్రార్క వైశ్వానర లోచనాయ\nతస్మై \"వ\" కారాయ నమః శివాయ ॥ 4 ॥",
+          "sa": "वसिष्ठ कुंभोद्भव गौतमार्य\nमुनींद्र देवार्चित शेखराय ।\nचंद्रार्क वैश्वानर लोचनाय\nतस्मै \"व\" काराय नमः शिवाय ॥ 4 ॥",
+          "en": "vasishtha kumbhodbhava gautamaarya\nmuneemdra devaarchita shekharaaya |\nchamdraarka vaishvaanara lochanaaya\ntasmai \"va\" kaaraaya namah shivaaya || 4 ||",
+          "meaningEn": "Whose crown is worshipped by great sages Vasishtha, Agastya, Gautama, and the gods, whose three eyes are Moon, Sun, and Fire—salutations to \"Va\"."
         },
         {
-          "te": "యజ్ఞస్వరూపాయ జటాధరాయ పినాకహస్తాయ సనాతనాయ | దివ్యాయ దేవాయ దిగంబరాయ తస్మై 'య' కారాయ నమః శివాయ ||",
-          "en": "Yajna-Svarupaya Jatadharaya Pinaka-Hastaya Satanataya | Divyaya Devaya Digambaraya Tasmai 'Ya' Karaya Namah Shivaya ||"
+          "label": "Verse 5 (Ya)",
+          "te": "యజ్ఞ-స్వరూపాయ జటాధరాయ\nపినాక హస్తాయ సనాతనాయ ।\nదివ్యాయ దేవాయ దిగంబరాయ\nతస్మై \"య\" కారాయ నమః శివాయ ॥ 5 ॥",
+          "sa": "यज्ञ-स्वरूपाय जटाधराय\nपिनाक हस्ताय सनातनाय ।\nदिव्याय देवाय दिगंबराय\nतस्मै \"य\" काराय नमः शिवाय ॥ 5 ॥",
+          "en": "yajnya-svaroopaaya jataadharaaya\npinaaka hastaaya sanaatanaaya |\ndivyaaya devaaya digambaraaya\ntasmai \"ya\" kaaraaya namah shivaaya || 5 ||",
+          "meaningEn": "Embodiment of sacred sacrifice, bearer of matted locks and the Pinaka bow, eternal, divine, and sky-clad—salutations to \"Ya\"."
+        },
+        {
+          "label": "Phalashruti",
+          "te": "పంచాక్షరమిదం పుణ్యం యః పఠేచ్ఛివ సన్నిధౌ ।\nశివలోకమవాప్నోతి శివేన సహ మోదతే ॥",
+          "sa": "पंचाक्षरमिदं पुण्यं यः पठेच्छिव सन्निधौ ।\nशिवलोकमवाप्नोति शिवेन सह मोदते ॥",
+          "en": "pamchaaksharamidam punyam yah pathechchhiva sannidhau |\nshivalokamavaapnoti shivena saha modate ||",
+          "meaningEn": "Whoever recites this sacred Panchakshara hymn in the presence of Shiva attains Shivaloka and rejoices in eternal union with Lord Shiva."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
+      "complete": true,
+      "author": "Vedic & Puranic Tradition",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Lingashtakam (Complete — 8 Verses + Phalashruti)",
+      "titleTe": "శ్రీ లింగాష్టకం (సంపూర్ణ 8 శ్లోకాలు + ఫలశ్రుతి)",
+      "meaningEn": "Iconic eight-verse hymn adoring the sacred Shiva Lingam as the cosmic source beyond sorrow and dualities.",
+      "meaningTe": "సదాశివ లింగాన్ని ఆరాధిస్తూ జన్మదుఃఖ వినాశనం, పాపహరణం కోరే సంపూర్ణ లింగాష్టకం.",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "బ్రహ్మమురారి సురార్చిత లింగం\nనిర్మలభాసిత శోభిత లింగమ్ ।\nజన్మజ దుఃఖ వినాశక లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 1 ॥",
+          "sa": "ब्रह्ममुरारि सुरार्चित लिंगं\nनिर्मलभासित शोभित लिंगम् ।\nजन्मज दुःख विनाशक लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 1 ॥",
+          "en": "brahmamuraari suraarchita limgam\nnirmalabhaasita shobhita limgam |\njanmaja duhkha vinaashaka limgam\ntatpranamaami sadaashiva limgam || 1 ||",
+          "meaningEn": "I bow to the eternal Sadashiva Lingam worshipped by Brahma, Vishnu, and the gods, shining purely and destroying sorrows of birth."
+        },
+        {
+          "label": "Sloka 2",
+          "te": "దేవముని ప్రవరార్చిత లింగం\nకామదహన కరుణాకర లింగమ్ ।\nరావణ దర్ప వినాశన లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 2 ॥",
+          "sa": "देवमुनि प्रवरार्चित लिंगं\nकामदहन करुणाकर लिंगम् ।\nरावण दर्प विनाशन लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 2 ॥",
+          "en": "devamuni pravaraarchita limgam\nkaamadahana karunaakara limgam |\nraavana darpa vinaashana limgam\ntatpranamaami sadaashiva limgam || 2 ||",
+          "meaningEn": "Worshipped by foremost gods and sages, burner of desire, ocean of mercy, and humbler of Ravana's pride—I bow to Sadashiva Lingam."
+        },
+        {
+          "label": "Sloka 3",
+          "te": "సర్వ సుగంధ సులేపిత లింగం\nబుద్ధి వివర్ధన కారణ లింగమ్ ।\nసిద్ధ సురాసుర వందిత లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 3 ॥",
+          "sa": "सर्व सुगंध सुलेपित लिंगं\nबुद्धि विवर्धन कारण लिंगम् ।\nसिद्ध सुरासुर वंदित लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 3 ॥",
+          "en": "sarva sugamdha sulepita limgam\nbuddhi vivardhana kaarana limgam |\nsiddha suraasura vamdita limgam\ntatpranamaami sadaashiva limgam || 3 ||",
+          "meaningEn": "Anointed with fragrant unguents, awakeners of higher intellect, revered by siddhas, devas, and asuras—I bow to Sadashiva Lingam."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "కనక మహామణి భూషిత లింగం\nఫణిపతి వేష్టిత శోభిత లింగమ్ ।\nదక్షసుయజ్ఞ వినాశన లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 4 ॥",
+          "sa": "कनक महामणि भूषित लिंगं\nफणिपति वेष्टित शोभित लिंगम् ।\nदक्षसुयज्ञ विनाशन लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 4 ॥",
+          "en": "kanaka mahaamani bhooshita limgam\nphanipati veshtita shobhita limgam |\ndakshasuyajnya vinaashana limgam\ntatpranamaami sadaashiva limgam || 4 ||",
+          "meaningEn": "Adorned with gold and gems, encircled by the serpent king Vasuki, destroyer of Daksha's egoistic yajna—I bow to Sadashiva Lingam."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "కుంకుమ చందన లేపిత లింగం\nపంకజ హార సుశోభిత లింగమ్ ।\nసంచిత పాప వినాశన లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 5 ॥",
+          "sa": "कुंकुम चंदन लेपित लिंगं\nपंकज हार सुशोभित लिंगम् ।\nसंचित पाप विनाशन लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 5 ॥",
+          "en": "kumkuma chamdana lepita limgam\npamkaja haara sushobhita limgam |\nsamchita paapa vinaashana limgam\ntatpranamaami sadaashiva limgam || 5 ||",
+          "meaningEn": "Smeared with kumkum and sandalwood paste, graced with lotus garlands, dissolving accumulated sins—I bow to Sadashiva Lingam."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "దేవగణార్చిత సేవిత లింగం\nభావై-ర్భక్తిభిరేవ చ లింగమ్ ।\nదినకర కోటి ప్రభాకర లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 6 ॥",
+          "sa": "देवगणार्चित सेवित लिंगं\nभावै-र्भक्तिभिरेव च लिंगम् ।\nदिनकर कोटि प्रभाकर लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 6 ॥",
+          "en": "devaganaarchita sevita limgam\nbhaavai-rbhaktibhireva cha limgam |\ndinakara koti prabhaakara limgam\ntatpranamaami sadaashiva limgam || 6 ||",
+          "meaningEn": "Served by hosts of gods with pure devotion and feeling, radiant as a crore suns—I bow to Sadashiva Lingam."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "అష్టదళోపరివేష్టిత లింగం\nసర్వసముద్భవ కారణ లింగమ్ ।\nఅష్టదరిద్ర వినాశన లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 7 ॥",
+          "sa": "अष्टदळोपरिवेष्टित लिंगं\nसर्वसमुद्भव कारण लिंगम् ।\nअष्टदरिद्र विनाशन लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 7 ॥",
+          "en": "ashtadalopariveshtita limgam\nsarvasamudbhava kaarana limgam |\nashtadaridra vinaashana limgam\ntatpranamaami sadaashiva limgam || 7 ||",
+          "meaningEn": "Surrounded by the eight-petalled lotus, cause of all creation, dispeller of the eight kinds of poverty—I bow to Sadashiva Lingam."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "సురగురు సురవర పూజిత లింగం\nసురవన పుష్ప సదార్చిత లింగమ్ ।\nపరాత్పరం పరమాత్మక లింగం\nతత్ప్రణమామి సదాశివ లింగమ్ ॥ 8 ॥",
+          "sa": "सुरगुरु सुरवर पूजित लिंगं\nसुरवन पुष्प सदार्चित लिंगम् ।\nपरात्परं परमात्मक लिंगं\nतत्प्रणमामि सदाशिव लिंगम् ॥ 8 ॥",
+          "en": "suraguru suravara poojita limgam\nsuravana pushpa sadaarchita limgam |\nparaatparam paramaatmaka limgam\ntatpranamaami sadaashiva limgam || 8 ||",
+          "meaningEn": "Worshipped by Brihaspati and the gods with celestial flowers, supreme beyond the highest—I bow to Sadashiva Lingam."
+        },
+        {
+          "label": "Phalashruti",
+          "te": "లింగాష్టకమిదం పుణ్యం యః పఠేశ్శివ సన్నిధౌ ।\nశివలోకమవాప్నోతి శివేన సహ మోదతే ॥",
+          "sa": "लिंगाष्टकमिदं पुण्यं यः पठेश्शिव सन्निधौ ।\nशिवलोकमवाप्नोति शिवेन सह मोदते ॥",
+          "en": "limgaashtakamidam punyam yah patheshshiva sannidhau |\nshivalokamavaapnoti shivena saha modate ||",
+          "meaningEn": "Whoever recites this sacred Lingashtakam in Shiva's presence attains Shivaloka and eternal bliss with Lord Shiva."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
+      "complete": true,
+      "author": "Puranic Tradition",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Bilvaashtakam (Complete — Tridalam Trigunakaram)",
+      "titleTe": "శ్రీ బిల్వాష్టకం (సంపూర్ణం — త్రిదళం త్రిగుణాకారం)",
+      "meaningEn": "Devotional hymn chanted while offering sacred three-leaved Bilva (Bel) leaves to Lord Shiva.",
+      "meaningTe": "పరమశివునికి పవిత్ర బిల్వదళాన్ని సమర్పిస్తూ పఠించే సంపూర్ణ బిల్వాష్టకం.",
+      "entries": [
+        {
+          "label": "Verse 1",
+          "te": "త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ ।\nత్రిజన్మ పాపసంహారం ఏకబిల్వం శివార్పణమ్ ॥ 1 ॥",
+          "sa": "त्रिदळं त्रिगुणाकारं त्रिनेत्रं च त्रियायुधम् ।\nत्रिजन्म पापसंहारं एकबिल्वं शिवार्पणम् ॥ 1 ॥",
+          "en": "tridalam trigunaakaaram trinetram cha triyaayudham |\ntrijanma paapasamhaaram ekabilvam shivaarpanam || 1 ||",
+          "meaningEn": "I offer this single three-leaved Bilva—symbolizing the three gunas, three eyes, and trident—that destroys sins of three lifetimes."
+        },
+        {
+          "label": "Verse 2",
+          "te": "త్రిశాఖైః బిల్వపత్రైశ్చ అచ్ఛిద్రైః కోమలైః శుభైః ।\nతవపూజాం కరిష్యామి ఏకబిల్వం శివార్పణమ్ ॥ 2 ॥",
+          "sa": "त्रिशाखैः बिल्वपत्रैश्च अच्छिद्रैः कोमलैः शुभैः ।\nतवपूजां करिष्यामि एकबिल्वं शिवार्पणम् ॥ 2 ॥",
+          "en": "trishaakhaih bilvapatraishcha achchhidraih komalaih shubhaih |\ntavapoojaam karishyaami ekabilvam shivaarpanam || 2 ||",
+          "meaningEn": "With tender, unblemished, auspicious three-petalled Bilva leaves, I worship You, O Shiva—this single Bilva is offered unto You."
+        },
+        {
+          "label": "Verse 3",
+          "te": "కోటి కన్యా మహాదానం తిలపర్వత కోటయః ।\nకాంచనం శైలదానేన ఏకబిల్వం శివార్పణమ్ ॥ 3 ॥",
+          "sa": "कोटि कन्या महादानं तिलपर्वत कोटयः ।\nकांचनं शैलदानेन एकबिल्वं शिवार्पणम् ॥ 3 ॥",
+          "en": "koti kanyaa mahaadaanam tilaparvata kotayah |\nkaamchanam shailadaanena ekabilvam shivaarpanam || 3 ||",
+          "meaningEn": "Equal in merit to gifting crores of gold mountains and vast sacred charities—I offer one Bilva leaf unto Lord Shiva."
+        },
+        {
+          "label": "Verse 4",
+          "te": "కాశీక్షేత్ర నివాసం చ కాలభైరవ దర్శనమ్ ।\nప్రయాగే మాధవం దృష్ట్వా ఏకబిల్వం శివార్పణమ్ ॥ 4 ॥",
+          "sa": "काशीक्षेत्र निवासं च कालभैरव दर्शनम् ।\nप्रयागे माधवं दृष्ट्वा एकबिल्वं शिवार्पणम् ॥ 4 ॥",
+          "en": "kaasheekshetra nivaasam cha kaalabhairava darshanam |\nprayaage maadhavam drishtvaa ekabilvam shivaarpanam || 4 ||",
+          "meaningEn": "Equivalent to dwelling in sacred Kashi, beholding Kalabhairava, and seeing Madhava at Prayaga—one Bilva offered to Shiva."
+        },
+        {
+          "label": "Verse 5",
+          "te": "ఇందువారే వ్రతం స్థిత్వా నిరాహారో మహేశ్వరాః ।\nనక్తం హౌష్యామి దేవేశ ఏకబిల్వం శివార్పణమ్ ॥ 5 ॥",
+          "sa": "इंदुवारे व्रतं स्थित्वा निराहारो महेश्वराः ।\nनक्तं हौष्यामि देवेश एकबिल्वं शिवार्पणम् ॥ 5 ॥",
+          "en": "imduvaare vratam sthitvaa niraahaaro maheshvaraah |\nnaktam haushyaami devesha ekabilvam shivaarpanam || 5 ||",
+          "meaningEn": "Observing the Monday fast with devotion and night worship, I offer this one Bilva leaf unto Maheshvara."
+        },
+        {
+          "label": "Verse 6",
+          "te": "రామలింగ ప్రతిష్ఠా చ వైవాహిక కృతం తథా ।\nతటాకానిచ సంధానం ఏకబిల్వం శివార్పణమ్ ॥ 6 ॥",
+          "sa": "रामलिंग प्रतिष्ठा च वैवाहिक कृतं तथा ।\nतटाकानिच संधानं एकबिल्वं शिवार्पणम् ॥ 6 ॥",
+          "en": "raamalimga pratishthaa cha vaivaahika kritam tathaa |\ntataakaanicha samdhaanam ekabilvam shivaarpanam || 6 ||",
+          "meaningEn": "As meritorious as consecrating a Rama Linga, sponsoring sacred vows, and building water tanks—one Bilva offered to Shiva."
+        },
+        {
+          "label": "Verse 7",
+          "te": "అఖండ బిల్వపత్రం చ ఆయుతం శివపూజనమ్ ।\nకృతం నామ సహస్రేణ ఏకబిల్వం శివార్పణమ్ ॥ 7 ॥",
+          "sa": "अखंड बिल्वपत्रं च आयुतं शिवपूजनम् ।\nकृतं नाम सहस्रेण एकबिल्वं शिवार्पणम् ॥ 7 ॥",
+          "en": "akhamda bilvapatram cha aayutam shivapoojanam |\nkritam naama sahasrena ekabilvam shivaarpanam || 7 ||",
+          "meaningEn": "Performing ten thousand pujas with unbroken Bilva leaves and chanting the thousand names—one Bilva offered to Shiva."
+        },
+        {
+          "label": "Verse 8",
+          "te": "ఉమయా సహదేవేశ నంది వాహనమేవ చ ।\nభస్మలేపన సర్వాంగం ఏకబిల్వం శివార్పణమ్ ॥ 8 ॥",
+          "sa": "उमया सहदेवेश नंदि वाहनमेव च ।\nभस्मलेपन सर्वांगं एकबिल्वं शिवार्पणम् ॥ 8 ॥",
+          "en": "umayaa sahadevesha namdi vaahanameva cha |\nbhasmalepana sarvaamgam ekabilvam shivaarpanam || 8 ||",
+          "meaningEn": "To the Lord seated with Uma on Nandi, smeared all over with sacred vibhuti ash—this one Bilva leaf I offer."
+        },
+        {
+          "label": "Verse 9",
+          "te": "సాలగ్రామేషు విప్రాణాం తటాకం దశకూపయోః ।\nయజ్ఞకోటి సహస్రస్య ఏకబిల్వం శివార్పణమ్ ॥ 9 ॥",
+          "sa": "सालग्रामेषु विप्राणां तटाकं दशकूपयोः ।\nयज्ञकोटि सहस्रस्य एकबिल्वं शिवार्पणम् ॥ 9 ॥",
+          "en": "saalagraameshu vipraanaam tataakam dashakoopayoh |\nyajnyakoti sahasrasya ekabilvam shivaarpanam || 9 ||",
+          "meaningEn": "Greater than gifts at Shalagrama, wells, lakes, and crores of yajnas—I offer one Bilva leaf unto Shiva."
+        },
+        {
+          "label": "Verse 10",
+          "te": "దంతి కోటి సహస్రేషు అశ్వమేధశతక్రతౌ ।\nకోటికన్యా మహాదానం ఏకబిల్వం శివార్పణమ్ ॥ 10 ॥",
+          "sa": "दंति कोटि सहस्रेषु अश्वमेधशतक्रतौ ।\nकोटिकन्या महादानं एकबिल्वं शिवार्पणम् ॥ 10 ॥",
+          "en": "damti koti sahasreshu ashvamedhashatakratau |\nkotikanyaa mahaadaanam ekabilvam shivaarpanam || 10 ||",
+          "meaningEn": "Beyond gifting elephants and performing a hundred Ashvamedha sacrifices—this one Bilva leaf I offer to Shiva."
+        },
+        {
+          "label": "Verse 11",
+          "te": "బిల్వాణాం దర్శనం పుణ్యం స్పర్శనం పాపనాశనమ్ ।\nఅఘోర పాపసంహారం ఏకబిల్వం శివార్పణమ్ ॥ 11 ॥",
+          "sa": "बिल्वाणां दर्शनं पुण्यं स्पर्शनं पापनाशनम् ।\nअघोर पापसंहारं एकबिल्वं शिवार्पणम् ॥ 11 ॥",
+          "en": "bilvaanaam darshanam punyam sparshanam paapanaashanam |\naghora paapasamhaaram ekabilvam shivaarpanam || 11 ||",
+          "meaningEn": "Beholding the Bilva tree is auspicious, touching it removes sins, and offering it destroys even grave karmas."
+        },
+        {
+          "label": "Verse 12",
+          "te": "సహస్రవేద పాటేషు బ్రహ్మస్తాపనముచ్యతే ।\nఅనేకవ్రత కోటీనాం ఏకబిల్వం శివార్పణమ్ ॥ 12 ॥",
+          "sa": "सहस्रवेद पाटेषु ब्रह्मस्तापनमुच्यते ।\nअनेकव्रत कोटीनां एकबिल्वं शिवार्पणम् ॥ 12 ॥",
+          "en": "sahasraveda paateshu brahmastaapanamuchyate |\nanekavrata koteenaam ekabilvam shivaarpanam || 12 ||",
+          "meaningEn": "Equal to a thousand Vedic recitations and countless sacred vows—I offer one Bilva leaf to Shiva."
+        },
+        {
+          "label": "Verse 13",
+          "te": "అన్నదాన సహస్రేషు సహస్రోపనయనం తధా ।\nఅనేక జన్మపాపాని ఏకబిల్వం శివార్పణమ్ ॥ 13 ॥",
+          "sa": "अन्नदान सहस्रेषु सहस्रोपनयनं तधा ।\nअनेक जन्मपापानि एकबिल्वं शिवार्पणम् ॥ 13 ॥",
+          "en": "annadaana sahasreshu sahasropanayanam tadhaa |\naneka janmapaapaani ekabilvam shivaarpanam || 13 ||",
+          "meaningEn": "Equal to thousands of food-offerings and sacred thread rites, cleansing past lifetimes—one Bilva offered to Shiva."
+        },
+        {
+          "label": "Phalashruti",
+          "te": "బిల్వాష్టకమిదం పుణ్యం యః పఠేశ్శివ సన్నిధౌ ।\nశివలోకమవాప్నోతి ఏకబిల్వం శివార్పణమ్ ॥",
+          "sa": "बिल्वाष्टकमिदं पुण्यं यः पठेश्शिव सन्निधौ ।\nशिवलोकमवाप्नोति एकबिल्वं शिवार्पणम् ॥",
+          "en": "bilvaashtakamidam punyam yah patheshshiva sannidhau |\nshivalokamavaapnoti ekabilvam shivaarpanam ||",
+          "meaningEn": "Whoever recites this sacred Bilvaashtakam before Lord Shiva attains Shivaloka—this one Bilva leaf is offered unto You."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
+      "complete": true,
+      "author": "Adi Shankaracharya",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Kalabhairava Ashtakam (Complete — 8 Verses + Phalashruti)",
+      "titleTe": "శ్రీ కాలభైరవాష్టకం (సంపూర్ణ 8 శ్లోకాలు + ఫలశ్రుతి)",
+      "meaningEn": "Powerful eight-verse hymn composed by Adi Shankaracharya honoring Sri Kalabhairava, guardian of Kashi and Lord of Time.",
+      "meaningTe": "కాశీ క్షేత్ర పాలకుడు, కాలస్వరూపుడైన శ్రీ కాలభైరవునిపై ఆది శంకరాచార్యులు రచించిన సంపూర్ణ అష్టకం.",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "దేవరాజ-సేవ్యమాన-పావనాంఘ్రి-పంకజం\nవ్యాళయజ్ఞ-సూత్రమిందు-శేఖరం కృపాకరమ్ ।\nనారదాది-యోగిబృంద-వందితం దిగంబరం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 1 ॥",
+          "sa": "देवराज-सेव्यमान-पावनांघ्रि-पंकजं\nव्याळयज्ञ-सूत्रमिंदु-शेखरं कृपाकरम् ।\nनारदादि-योगिबृंद-वंदितं दिगंबरं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 1 ॥",
+          "en": "devaraaja-sevyamaana-paavanaamghri-pamkajam\nvyaalayajnya-sootramimdu-shekharam kripaakaram |\nnaaradaadi-yogibrimda-vamditam digambaram\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 1 ||",
+          "meaningEn": "I adore Kalabhairava, Lord of Kashi, whose lotus feet Indra serves, wearing the serpent sacred thread and crescent moon, praised by Narada and yogis."
+        },
+        {
+          "label": "Sloka 2",
+          "te": "భానుకోటి-భాస్వరం భవాబ్ధితారకం పరం\nనీలకంఠ-మీప్సితార్థ-దాయకం త్రిలోచనమ్ ।\nకాలకాల-మంబుజాక్ష-మక్షశూల-మక్షరం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 2 ॥",
+          "sa": "भानुकोटि-भास्वरं भवाब्धितारकं परं\nनीलकंठ-मीप्सितार्थ-दायकं त्रिलोचनम् ।\nकालकाल-मंबुजाक्ष-मक्षशूल-मक्षरं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 2 ॥",
+          "en": "bhaanukoti-bhaasvaram bhavaabdhitaarakam param\nneelakamtha-meepsitaartha-daayakam trilochanam |\nkaalakaala-mambujaaksha-makshashoola-maksharam\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 2 ||",
+          "meaningEn": "Radiant as a crore suns, ferry across samsara, blue-throated three-eyed Lord, conqueror of Time itself—I adore Kalabhairava."
+        },
+        {
+          "label": "Sloka 3",
+          "te": "శూలటంక-పాశదండ-పాణిమాది-కారణం\nశ్యామకాయ-మాదిదేవ-మక్షరం నిరామయమ్ ।\nభీమవిక్రమం ప్రభుం విచిత్ర తాండవ ప్రియం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 3 ॥",
+          "sa": "शूलटंक-पाशदंड-पाणिमादि-कारणं\nश्यामकाय-मादिदेव-मक्षरं निरामयम् ।\nभीमविक्रमं प्रभुं विचित्र तांडव प्रियं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 3 ॥",
+          "en": "shoolatamka-paashadamda-paanimaadi-kaaranam\nshyaamakaaya-maadideva-maksharam niraamayam |\nbheemavikramam prabhum vichitra taamdava priyam\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 3 ||",
+          "meaningEn": "Holding trident, axe, noose, and staff, primal Lord of cosmic dance, mighty and free from all decay—I adore Kalabhairava."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "భుక్తి-ముక్తి-దాయకం ప్రశస్తచారు-విగ్రహం\nభక్తవత్సలం స్థిరం సమస్తలోక-విగ్రహమ్ ।\nనిక్వణన్-మనోజ్ఞ-హేమ-కింకిణీ-లసత్కటిం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 4 ॥",
+          "sa": "भुक्ति-मुक्ति-दायकं प्रशस्तचारु-विग्रहं\nभक्तवत्सलं स्थिरं समस्तलोक-विग्रहम् ।\nनिक्वणन्-मनोज्ञ-हेम-किंकिणी-लसत्कटिं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 4 ॥",
+          "en": "bhukti-mukti-daayakam prashastachaaru-vigraham\nbhaktavatsalam sthiram samastaloka-vigraham |\nnikvanan-manojnya-hema-kimkinee-lasatkatim\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 4 ||",
+          "meaningEn": "Bestower of both worldly joy and liberation, loving His devotees, adorned with ringing golden waist-bells—I adore Kalabhairava."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "ధర్మసేతు-పాలకం త్వధర్మమార్గ నాశకం\nకర్మపాశ-మోచకం సుశర్మ-దాయకం విభుమ్ ।\nస్వర్ణవర్ణ-కేశపాశ-శోభితాంగ-నిర్మలం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 5 ॥",
+          "sa": "धर्मसेतु-पालकं त्वधर्ममार्ग नाशकं\nकर्मपाश-मोचकं सुशर्म-दायकं विभुम् ।\nस्वर्णवर्ण-केशपाश-शोभितांग-निर्मलं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 5 ॥",
+          "en": "dharmasetu-paalakam tvadharmamaarga naashakam\nkarmapaasha-mochakam susharma-daayakam vibhum |\nsvarnavarna-keshapaasha-shobhitaamga-nirmalam\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 5 ||",
+          "meaningEn": "Guardian of the bridge of Dharma, destroyer of unrighteousness, liberator from karmic bonds, golden-locked and pure—I adore Kalabhairava."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "రత్న-పాదుకా-ప్రభాభిరామ-పాదయుగ్మకం\nనిత్య-మద్వితీయ-మిష్ట-దైవతం నిరంజనమ్ ।\nమృత్యుదర్ప-నాశనం కరాళదంష్ట్ర-భూషణం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 6 ॥",
+          "sa": "रत्न-पादुका-प्रभाभिराम-पादयुग्मकं\nनित्य-मद्वितीय-मिष्ट-दैवतं निरंजनम् ।\nमृत्युदर्प-नाशनं कराळदंष्ट्र-भूषणं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 6 ॥",
+          "en": "ratna-paadukaa-prabhaabhiraama-paadayugmakam\nnitya-madviteeya-mishta-daivatam niramjanam |\nmrityudarpa-naashanam karaaladamshtra-bhooshanam\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 6 ||",
+          "meaningEn": "Wearing gem-studded sandals, eternal and spotless beloved deity, crushing the pride of Death—I adore Kalabhairava."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "అట్టహాస-భిన్న-పద్మజాండకోశ-సంతతిం\nదృష్టిపాత-నష్టపాప-జాలముగ్ర-శాసనమ్ ।\nఅష్టసిద్ధి-దాయకం కపాలమాలికా-ధరం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 7 ॥",
+          "sa": "अट्टहास-भिन्न-पद्मजांडकोश-संततिं\nदृष्टिपात-नष्टपाप-जालमुग्र-शासनम् ।\nअष्टसिद्धि-दायकं कपालमालिका-धरं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 7 ॥",
+          "en": "attahaasa-bhinna-padmajaamdakosha-samtatim\ndrishtipaata-nashtapaapa-jaalamugra-shaasanam |\nashtasiddhi-daayakam kapaalamaalikaa-dharam\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 7 ||",
+          "meaningEn": "Whose thunderous laughter shakes universes, whose mere glance burns away sins, bestower of the eight siddhis—I adore Kalabhairava."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "భూతసంఘ-నాయకం విశాలకీర్తి-దాయకం\nకాశివాసి-లోక-పుణ్యపాప-శోధకం విభుమ్ ।\nనీతిమార్గ-కోవిదం పురాతనం జగత్పతిం\nకాశికాపురాధినాథ కాలభైరవం భజే ॥ 8 ॥",
+          "sa": "भूतसंघ-नायकं विशालकीर्ति-दायकं\nकाशिवासि-लोक-पुण्यपाप-शोधकं विभुम् ।\nनीतिमार्ग-कोविदं पुरातनं जगत्पतिं\nकाशिकापुराधिनाथ कालभैरवं भजे ॥ 8 ॥",
+          "en": "bhootasamgha-naayakam vishaalakeerti-daayakam\nkaashivaasi-loka-punyapaapa-shodhakam vibhum |\nneetimaarga-kovidam puraatanam jagatpatim\nkaashikaapuraadhinaatha kaalabhairavam bhaje || 8 ||",
+          "meaningEn": "Leader of elemental hosts, giver of wide renown, purifier of Kashi dwellers' karma, ancient Lord of righteous ethics—I adore Kalabhairava."
+        },
+        {
+          "label": "Phalashruti",
+          "te": "కాలభైరవాష్టకం పఠంతి యే మనోహరం\nజ్ఞానముక్తి-సాధనం విచిత్ర-పుణ్య-వర్ధనమ్ ।\nశోకమోహ-లోభదైన్య-కోపతాప-నాశనం\nతే ప్రయాంతి కాలభైరవాంఘ్రి-సన్నిధిం ధ్రువమ్ ॥",
+          "sa": "कालभैरवाष्टकं पठंति ये मनोहरं\nज्ञानमुक्ति-साधनं विचित्र-पुण्य-वर्धनम् ।\nशोकमोह-लोभदैन्य-कोपताप-नाशनं\nते प्रयांति कालभैरवांघ्रि-सन्निधिं ध्रुवम् ॥",
+          "en": "kaalabhairavaashtakam pathamti ye manoharam\njnyaanamukti-saadhanam vichitra-punya-vardhanam |\nshokamoha-lobhadainya-kopataapa-naashanam\nte prayaamti kaalabhairavaamghri-sannidhim dhruvam ||",
+          "meaningEn": "Those who recite this enchanting hymn—which awakens wisdom, freedom, and merit while destroying grief, delusion, greed, anger, and distress—surely reach Kalabhairava's lotus feet."
         }
       ]
     },
     {
       "cat": "POEM",
-      "titleEn": "Lingashtakam & Bilvashtakam Devotional Verses",
-      "titleTe": "లింగాష్టకం & బిల్వాష్టకం భక్తి శ్లోకాలు",
-      "meaningEn": "Classical verses honoring the Jyotirlinga form and sacred three-leafed Bilva offering.",
-      "meaningTe": "జ్యోతిర్లింగ స్వరూపాన్ని, త్రిదళ బిల్వార్చన మహత్యాన్ని కొనియాడే లింగాష్టక, బిల్వాష్టక పంక్తులు.",
+      "complete": true,
+      "author": "Ravana (Puranic Tradition)",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Shiva Tandava Stotram (Complete Unabridged — 15 Verses)",
+      "titleTe": "శ్రీ శివ తాండవ స్తోత్రం (సంపూర్ణ 15 శ్లోకాలు)",
+      "meaningEn": "The majestic rhythmic hymn describing Lord Shiva's cosmic Tandava dance of creation, preservation, and dissolution.",
+      "meaningTe": "పరమశివుని మహా తాండవ వైభవాన్ని వర్ణించే అత్యంత శక్తివంతమైన సంపూర్ణ 15 శ్లోకాల శివ తాండవ స్తోత్రం.",
       "entries": [
         {
-          "te": "బ్రహ్మమురారి సురార్చిత లింగం నిర్మలభాసిత శోభిత లింగమ్ | జన్మజ దుఃఖ వినాశక లింగం తత్ప్రణమామి సదాశివ లింగమ్ ||",
-          "en": "Brahma-Murari Surarchita Lingam Nirmala-Bhasita Shobhita Lingam | Janmaja Duhkha Vinashaka Lingam Tat-Pranamami Sadashiva Lingam ||"
+          "label": "Sloka 1",
+          "te": "జటాటవీగలజ్జలప్రవాహపావితస్థలే\nగలేవలంబ్య లంబితాం భుజంగతుంగమాలికామ్ ।\nడమడ్డమడ్డమడ్డమన్నినాదవడ్డమర్వయం\nచకార చండతాండవం తనోతు నః శివః శివమ్ ॥ 1 ॥",
+          "sa": "जटाटवीगलज्जलप्रवाहपावितस्थले\nगलेवलंब्य लंबितां भुजंगतुंगमालिकाम् ।\nडमड्डमड्डमड्डमन्निनादवड्डमर्वयं\nचकार चंडतांडवं तनोतु नः शिवः शिवम् ॥ 1 ॥",
+          "en": "jataataveegalajjalapravaahapaavitasthale\ngalevalambya lambitaam bhujamgatumgamaalikaam |\ndamaddamaddamaddamanninaadavaddamarvayam\nchakaara chamdataamdavam tanotu nah shivah shivam || 1 ||",
+          "meaningEn": "With sacred Ganga flowing from matted locks, serpent garland draped on His neck, and damaru sounding damad-damad—may Lord Shiva performing the cosmic Tandava grant us auspiciousness."
         },
         {
-          "te": "త్రిదళం త్రిగుణాకారం త్రినేత్రం చ త్రియాయుధమ్ | త్రిజన్మ పాపసంహారకం ఏకబిల్వం శివార్పణమ్ ||",
-          "en": "Tridalam Trigunakaram Trinetram Cha Triyayudham | Trijanma Papa-Samharakam Eka-Bilvam Shivarpannam ||"
+          "label": "Sloka 2",
+          "te": "జటాకటాహసంభ్రమభ్రమన్నిలింపనిర్ఝరీ-\n-విలోలవీచివల్లరీవిరాజమానమూర్ధని ।\nధగద్ధగద్ధగజ్జ్వలల్లలాటపట్టపావకే\nకిశోరచంద్రశేఖరే రతిః ప్రతిక్షణం మమ ॥ 2 ॥",
+          "sa": "जटाकटाहसंभ्रमभ्रमन्निलिंपनिर्झरी-\n-विलोलवीचिवल्लरीविराजमानमूर्धनि ।\nधगद्धगद्धगज्ज्वलल्ललाटपट्टपावके\nकिशोरचंद्रशेखरे रतिः प्रतिक्षणं मम ॥ 2 ॥",
+          "en": "jataakataahasambhramabhramannilimpanirjharee-\n-vilolaveechivallareeviraajamaanamoordhani |\ndhagaddhagaddhagajjvalallalaatapattapaavake\nkishorachamdrashekhare ratih pratikshanam mama || 2 ||",
+          "meaningEn": "May my heart find constant devotion in the crescent-crowned Lord whose head shines with whirling Ganga waves and blazing forehead fire."
         },
         {
-          "te": "అఖండ బిల్వపత్రం చ పూజితం నందికేశ్వరే | శుద్ధం హి పాపనాశనం తత్ప్రణమామి సదాశివ లింగమ్ ||",
-          "en": "Akhanda Bilva-Patram Cha Pujitam Nandikeshvare | Shuddham Hi Papa-Nashanam Tat-Pranamami Sadashiva Lingam ||"
+          "label": "Sloka 3",
+          "te": "ధరాధరేంద్రనందినీవిలాసబంధుబంధుర\nస్ఫురద్దిగంతసంతతిప్రమోదమానమానసే ।\nకృపాకటాక్షధోరణీనిరుద్ధదుర్ధరాపది\nక్వచిద్దిగంబరే మనో వినోదమేతు వస్తుని ॥ 3 ॥",
+          "sa": "धराधरेंद्रनंदिनीविलासबंधुबंधुर\nस्फुरद्दिगंतसंततिप्रमोदमानमानसे ।\nकृपाकटाक्षधोरणीनिरुद्धदुर्धरापदि\nक्वचिद्दिगंबरे मनो विनोदमेतु वस्तुनि ॥ 3 ॥",
+          "en": "dharaadharemdranamdineevilaasabamdhubamdhura\nsphuraddigamtasamtatipramodamaanamaanase |\nkripaakataakshadhoraneeniruddhadurdharaapadi\nkvachiddigambare mano vinodametu vastuni || 3 ||",
+          "meaningEn": "May my mind delight in the sky-clad Lord whose compassionate glance removes severe calamities and whose heart rejoices alongside Parvati."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "జటాభుజంగపింగళస్ఫురత్ఫణామణిప్రభా\nకదంబకుంకుమద్రవప్రలిప్తదిగ్వధూముఖే ।\nమదాంధసింధురస్ఫురత్త్వగుత్తరీయమేదురే\nమనో వినోదమద్భుతం బిభర్తు భూతభర్తరి ॥ 4 ॥",
+          "sa": "जटाभुजंगपिंगळस्फुरत्फणामणिप्रभा\nकदंबकुंकुमद्रवप्रलिप्तदिग्वधूमुखे ।\nमदांधसिंधुरस्फुरत्त्वगुत्तरीयमेदुरे\nमनो विनोदमद्भुतं बिभर्तु भूतभर्तरि ॥ 4 ॥",
+          "en": "jataabhujamgapimgalasphuratphanaamaniprabhaa\nkadambakumkumadravapraliptadigvadhoomukhe |\nmadaamdhasimdhurasphurattvaguttareeyamedure\nmano vinodamadbhutam bibhartu bhootabhartari || 4 ||",
+          "meaningEn": "May my mind rejoice in the Lord of all beings, illuminated by tawny jewels of serpents in His locks and draped in elephant hide."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "సహస్రలోచనప్రభృత్యశేషలేఖశేఖర\nప్రసూనధూళిధోరణీ విధూసరాంఘ్రిపీఠభూః ।\nభుజంగరాజమాలయా నిబద్ధజాటజూటకః\nశ్రియై చిరాయ జాయతాం చకోరబంధుశేఖరః ॥ 5 ॥",
+          "sa": "सहस्रलोचनप्रभृत्यशेषलेखशेखर\nप्रसूनधूळिधोरणी विधूसरांघ्रिपीठभूः ।\nभुजंगराजमालया निबद्धजाटजूटकः\nश्रियै चिराय जायतां चकोरबंधुशेखरः ॥ 5 ॥",
+          "en": "sahasralochanaprabhrityasheshalekhashekhara\nprasoonadhoolidhoranee vidhoosaraamghripeethabhooh |\nbhujamgaraajamaalayaa nibaddhajaatajootakah\nshriyai chiraaya jaayataam chakorabamdhushekharah || 5 ||",
+          "meaningEn": "Whose footstool is dusted with flower pollen from the crowns of Indra and all gods, locks bound by the serpent king—may the Moon-crowned Lord bless us with lasting grace."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "లలాటచత్వరజ్వలద్ధనంజయస్ఫులింగభా-\n-నిపీతపంచసాయకం నమన్నిలింపనాయకమ్ ।\nసుధామయూఖలేఖయా విరాజమానశేఖరం\nమహాకపాలిసంపదేశిరోజటాలమస్తు నః ॥ 6 ॥",
+          "sa": "ललाटचत्वरज्वलद्धनंजयस्फुलिंगभा-\n-निपीतपंचसायकं नमन्निलिंपनायकम् ।\nसुधामयूखलेखया विराजमानशेखरं\nमहाकपालिसंपदेशिरोजटालमस्तु नः ॥ 6 ॥",
+          "en": "lalaatachatvarajvaladdhanamjayasphulimgabhaa-\n-nipeetapamchasaayakam namannilimpanaayakam |\nsudhaamayookhalekhayaa viraajamaanashekharam\nmahaakapaalisampadeshirojataalamastu nah || 6 ||",
+          "meaningEn": "He who consumed Manmatha with the spark of His forehead fire, crowned with the nectar-rayed crescent moon—may He enrich us with spiritual wealth."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "కరాలఫాలపట్టికాధగద్ధగద్ధగజ్జ్వల-\nద్ధనంజయాధరీకృతప్రచండపంచసాయకే ।\nధరాధరేంద్రనందినీకుచాగ్రచిత్రపత్రక-\n-ప్రకల్పనైకశిల్పిని త్రిలోచనే మతిర్మమ ॥ 7 ॥",
+          "sa": "करालफालपट्टिकाधगद्धगद्धगज्ज्वल-\nद्धनंजयाधरीकृतप्रचंडपंचसायके ।\nधराधरेंद्रनंदिनीकुचाग्रचित्रपत्रक-\n-प्रकल्पनैकशिल्पिनि त्रिलोचने मतिर्मम ॥ 7 ॥",
+          "en": "karaalaphaalapattikaadhagaddhagaddhagajjvala-\nddhanamjayaadhareekritaprachamdapamchasaayake |\ndharaadharemdranamdineekuchaagrachitrapatraka-\n-prakalpanaikashilpini trilochane matirmama || 7 ||",
+          "meaningEn": "May my mind remain fixed on the three-eyed Lord who balances fierce cosmic fire with tender devotion to Parvati."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "నవీనమేఘమండలీ నిరుద్ధదుర్ధరస్ఫురత్-\nకుహూనిశీథినీతమః ప్రబంధబంధుకంధరః ।\nనిలింపనిర్ఝరీధరస్తనోతు కృత్తిసింధురః\nకళానిధానబంధురః శ్రియం జగద్ధురంధరః ॥ 8 ॥",
+          "sa": "नवीनमेघमंडली निरुद्धदुर्धरस्फुरत्-\nकुहूनिशीथिनीतमः प्रबंधबंधुकंधरः ।\nनिलिंपनिर्झरीधरस्तनोतु कृत्तिसिंधुरः\nकळानिधानबंधुरः श्रियं जगद्धुरंधरः ॥ 8 ॥",
+          "en": "naveenameghamamdalee niruddhadurdharasphurat-\nkuhoonisheethineetamah prabamdhabamdhukamdharah |\nnilimpanirjhareedharastanotu krittisimdhurah\nkalaanidhaanabamdhurah shriyam jagaddhuramdharah || 8 ||",
+          "meaningEn": "Dark-necked like new-moon rainclouds, bearing the celestial Ganga and crescent moon—may the sustainer of the universe grant us welfare."
+        },
+        {
+          "label": "Sloka 9",
+          "te": "ప్రఫుల్లనీలపంకజప్రపంచకాలిమప్రభా-\n-విలంబికంఠకందలీరుచిప్రబద్ధకంధరమ్ ।\nస్మరచ్ఛిదం పురచ్ఛిదం భవచ్ఛిదం మఖచ్ఛిదం\nగజచ్ఛిదాంధకచ్ఛిదం తమంతకచ్ఛిదం భజే ॥ 9 ॥",
+          "sa": "प्रफुल्लनीलपंकजप्रपंचकालिमप्रभा-\n-विलंबिकंठकंदलीरुचिप्रबद्धकंधरम् ।\nस्मरच्छिदं पुरच्छिदं भवच्छिदं मखच्छिदं\nगजच्छिदांधकच्छिदं तमंतकच्छिदं भजे ॥ 9 ॥",
+          "en": "praphullaneelapamkajaprapamchakaalimaprabhaa-\n-vilambikamthakamdaleeruchiprabaddhakamdharam |\nsmarachchhidam purachchhidam bhavachchhidam makhachchhidam\ngajachchhidaamdhakachchhidam tamamtakachchhidam bhaje || 9 ||",
+          "meaningEn": "I adore the blue-throated Lord who vanquished Kama, Tripura, worldly bondage, arrogant sacrifice, Gajasura, Andhaka, and Death itself."
+        },
+        {
+          "label": "Sloka 10",
+          "te": "అగర్వసర్వమంగళాకళాకదంబమంజరీ\nరసప్రవాహమాధురీ విజృంభణామధువ్రతమ్ ।\nస్మరాంతకం పురాంతకం భవాంతకం మఖాంతకం\nగజాంతకాంధకాంతకం తమంతకాంతకం భజే ॥ 10 ॥",
+          "sa": "अगर्वसर्वमंगळाकळाकदंबमंजरी\nरसप्रवाहमाधुरी विजृंभणामधुव्रतम् ।\nस्मरांतकं पुरांतकं भवांतकं मखांतकं\nगजांतकांधकांतकं तमंतकांतकं भजे ॥ 10 ॥",
+          "en": "agarvasarvamamgalaakalaakadambamamjaree\nrasapravaahamaadhuree vijrimbhanaamadhuvratam |\nsmaraamtakam puraamtakam bhavaamtakam makhaamtakam\ngajaamtakaamdhakaamtakam tamamtakaamtakam bhaje || 10 ||",
+          "meaningEn": "Like a honeybee drawn to the sweetness of Goddess Parvati's grace—I adore the destroyer of illusion, Tripura, samsara, and Death."
+        },
+        {
+          "label": "Sloka 11",
+          "te": "జయత్వదభ్రవిభ్రమభ్రమద్భుజంగమశ్వస-\n-ద్వినిర్గమత్క్రమస్ఫురత్కరాలఫాలహవ్యవాట్ ।\nధిమిద్ధిమిద్ధిమిధ్వనన్మృదంగతుంగమంగళ\nధ్వనిక్రమప్రవర్తిత ప్రచండతాండవః శివః ॥ 11 ॥",
+          "sa": "जयत्वदभ्रविभ्रमभ्रमद्भुजंगमश्वस-\n-द्विनिर्गमत्क्रमस्फुरत्करालफालहव्यवाट् ।\nधिमिद्धिमिद्धिमिध्वनन्मृदंगतुंगमंगळ\nध्वनिक्रमप्रवर्तित प्रचंडतांडवः शिवः ॥ 11 ॥",
+          "en": "jayatvadabhravibhramabhramadbhujamgamashvasa-\n-dvinirgamatkramasphuratkaraalaphaalahavyavaat |\ndhimiddhimiddhimidhvananmridamgatumgamamgala\ndhvanikramapravartita prachamdataamdavah shivah || 11 ||",
+          "meaningEn": "Victory to Shiva whose blazing third eye flares to the rhythm of dhimi-dhimi mridanga beats as His fierce, auspicious Tandava unfolds!"
+        },
+        {
+          "label": "Sloka 12",
+          "te": "దృషద్విచిత్రతల్పయోర్భుజంగమౌక్తికస్రజోర్-\n-గరిష్ఠరత్నలోష్ఠయోః సుహృద్విపక్షపక్షయోః ।\nతృణారవిందచక్షుషోః ప్రజామహీమహేంద్రయోః\nసమం ప్రవర్తయన్మనః కదా సదాశివం భజే ॥ 12 ॥",
+          "sa": "दृषद्विचित्रतल्पयोर्भुजंगमौक्तिकस्रजोर्-\n-गरिष्ठरत्नलोष्ठयोः सुहृद्विपक्षपक्षयोः ।\nतृणारविंदचक्षुषोः प्रजामहीमहेंद्रयोः\nसमं प्रवर्तयन्मनः कदा सदाशिवं भजे ॥ 12 ॥",
+          "en": "drishadvichitratalpayorbhujamgamauktikasrajor-\n-garishtharatnaloshthayoh suhridvipakshapakshayoh |\ntrinaaravimdachakshushoh prajaamaheemahemdrayoh\nsamam pravartayanmanah kadaa sadaashivam bhaje || 12 ||",
+          "meaningEn": "When shall I worship Sadashiva with an equal mind toward stone or soft bed, serpent or pearl necklace, gem or clod, friend or foe, blade of grass or lotus-eyed beauty?"
+        },
+        {
+          "label": "Sloka 13",
+          "te": "కదా నిలింపనిర్ఝరీనికుంజకోటరే వసన్\nవిముక్తదుర్మతిః సదా శిరఃస్థమంజలిం వహన్ ।\nవిముక్తలోలలోచనో లలాటఫాలలగ్నకః\nశివేతి మంత్రముచ్చరన్ సదా సుఖీ భవామ్యహమ్ ॥ 13 ॥",
+          "sa": "कदा निलिंपनिर्झरीनिकुंजकोटरे वसन्\nविमुक्तदुर्मतिः सदा शिरःस्थमंजलिं वहन् ।\nविमुक्तलोललोचनो ललाटफाललग्नकः\nशिवेति मंत्रमुच्चरन् सदा सुखी भवाम्यहम् ॥ 13 ॥",
+          "en": "kadaa nilimpanirjhareenikumjakotare vasan\nvimuktadurmatih sadaa shirahsthamamjalim vahan |\nvimuktalolalochano lalaataphaalalagnakah\nshiveti mamtramuchcharan sadaa sukhee bhavaamyaham || 13 ||",
+          "meaningEn": "When shall I dwell by the Ganga's groves, free of restless thoughts, palms folded atop my head, chanting \"Shiva\" in lasting peace?"
+        },
+        {
+          "label": "Sloka 14",
+          "te": "ఇమం హి నిత్యమేవముక్తముత్తమోత్తమం స్తవం\nపఠన్స్మరన్బ్రువన్నరో విశుద్ధిమేతిసంతతమ్ ।\nహరే గురౌ సుభక్తిమాశు యాతి నాన్యథా గతిం\nవిమోహనం హి దేహినాం సుశంకరస్య చింతనమ్ ॥ 14 ॥",
+          "sa": "इमं हि नित्यमेवमुक्तमुत्तमोत्तमं स्तवं\nपठन्स्मरन्ब्रुवन्नरो विशुद्धिमेतिसंततम् ।\nहरे गुरौ सुभक्तिमाशु याति नान्यथा गतिं\nविमोहनं हि देहिनां सुशंकरस्य चिंतनम् ॥ 14 ॥",
+          "en": "imam hi nityamevamuktamuttamottamam stavam\npathansmaranbruvannaro vishuddhimetisamtatam |\nhare gurau subhaktimaashu yaati naanyathaa gatim\nvimohanam hi dehinaam sushamkarasya chimtanam || 14 ||",
+          "meaningEn": "Whoever daily reads, remembers, or recites this supreme hymn becomes pure and attains unwavering devotion to Lord Shankara."
+        },
+        {
+          "label": "Sloka 15 (Phalashruti)",
+          "te": "పూజావసానసమయే దశవక్త్రగీతం యః\nశంభుపూజనపరం పఠతి ప్రదోషే ।\nతస్య స్థిరాం రథగజేంద్రతురంగయుక్తాం\nలక్ష్మీం సదైవ సుముఖీం ప్రదదాతి శంభుః ॥ 15 ॥",
+          "sa": "पूजावसानसमये दशवक्त्रगीतं यः\nशंभुपूजनपरं पठति प्रदोषे ।\nतस्य स्थिरां रथगजेंद्रतुरंगयुक्तां\nलक्ष्मीं सदैव सुमुखीं प्रददाति शंभुः ॥ 15 ॥",
+          "en": "poojaavasaanasamaye dashavaktrageetam yah\nshambhupoojanaparam pathati pradoshe |\ntasya sthiraam rathagajemdraturamgayuktaam\nlakshmeem sadaiva sumukheem pradadaati shambhuh || 15 ||",
+          "meaningEn": "To whoever recites this hymn at the close of evening Pradosha worship, Lord Shambhu grants steady, gracious prosperity."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
+      "titleEn": "Mahamrityunjaya Mantra (Tryambakam Yajamahe)",
+      "titleTe": "మహామృత్యుంజయ మంత్రం (త్ర్యంబకం యజామహే)",
+      "meaningEn": "Vedic healing and longevity prayer from the Rigveda invoking Lord Tryambaka (Shiva).",
+      "meaningTe": "ఆరోగ్యం, దీర్ఘాయుష్షు, రక్షణ కోసం జపించే ఋగ్వేద మహామృత్యుంజయ మంత్రం.",
+      "entries": [
+        {
+          "te": "ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | ఉర్వారుకమివ బంధనాన్ మృత్యోర్ముక్షీయ మామృతాత్ ||",
+          "en": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam | Urvarukamiva Bandhanan Mrityor-Mukshiya Ma-Amritat ||"
         }
       ]
     },

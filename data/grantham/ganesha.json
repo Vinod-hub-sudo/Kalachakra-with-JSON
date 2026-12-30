@@ -6,35 +6,123 @@
   "items": [
     {
       "cat": "SLOKA",
-      "titleEn": "Vakratunda Mahakaya & Sankata Nashana Ganesha Stotram",
-      "titleTe": "వక్రతుండ మహాకాయ & సంకట నాశన గణేశ స్తోత్రం",
-      "meaningEn": "Obstacle-removing invocations to Lord Ganesha and Kanipakam Varasiddhi Vinayaka.",
-      "meaningTe": "విఘ్న నివారణ కోసం పఠించే గణపతి శ్లోకాలు మరియు సంకట నాశన గణేశ స్తోత్రం.",
+      "complete": true,
+      "author": "Adi Shankaracharya",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Maha Ganesha Pancharatnam (Complete — Mudakaratta Modakam)",
+      "titleTe": "శ్రీ మహాగణేశ పంచరత్నం (సంపూర్ణం — ముదాకరాత్త మోదకం)",
+      "meaningEn": "Five jewel-like verses by Adi Shankaracharya celebrating Sri Vinayaka, remover of obstacles, with Phalashruti.",
+      "meaningTe": "ఆది శంకరాచార్యులు రచించిన విఘ్ననివారణ శ్రీ మహాగణేశ పంచరత్న స్తోత్రం.",
       "entries": [
         {
-          "te": "వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||",
-          "en": "Vakratunda Mahakaya Surya-Koti Samaprabha | Nirvighnam Kuru Me Deva Sarva-Karyeshu Sarvada ||"
+          "label": "Verse 1",
+          "te": "ముదాకరాత్త మోదకం సదా విముక్తి సాధకమ్ ।\nకళాధరావతంసకం విలాసిలోక రక్షకమ్ ।\nఅనాయకైక నాయకం వినాశితేభ దైత్యకమ్ ।\nనతాశుభాశు నాశకం నమామి తం వినాయకమ్ ॥ 1 ॥",
+          "sa": "मुदाकरात्त मोदकं सदा विमुक्ति साधकम् ।\nकळाधरावतंसकं विलासिलोक रक्षकम् ।\nअनायकैक नायकं विनाशितेभ दैत्यकम् ।\nनताशुभाशु नाशकं नमामि तं विनायकम् ॥ 1 ॥",
+          "en": "mudaakaraatta modakam sadaa vimukti saadhakam |\nkalaadharaavatamsakam vilaasiloka rakshakam |\nanaayakaika naayakam vinaashitebha daityakam |\nnataashubhaashu naashakam namaami tam vinaayakam || 1 ||",
+          "meaningEn": "Joyfully holding a modaka, grantor of liberation, crowned with the crescent moon, protector of worlds and sole refuge of the helpless—I bow to Vinayaka."
         },
         {
-          "te": "ప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ | భక్తావాసం స్మరేన్నిత్యం ఆయుష్కామార్థ సిద్ధయే ||",
-          "en": "Pranamya Shirasa Devam Gauriputram Vinayakam | Bhaktavasam Smaren-Nityam Ayuh-Kamartha Siddhaye ||"
+          "label": "Verse 2",
+          "te": "నతేతరాతి భీకరం నవోదితార్క భాస్వరమ్ ।\nనమత్సురారి నిర్జరం నతాధికాపదుద్ధరమ్ ।\nసురేశ్వరం నిధీశ్వరం గజేశ్వరం గణేశ్వరమ్ ।\nమహేశ్వరం తమాశ్రయే పరాత్పరం నిరంతరమ్ ॥ 2 ॥",
+          "sa": "नतेतराति भीकरं नवोदितार्क भास्वरम् ।\nनमत्सुरारि निर्जरं नताधिकापदुद्धरम् ।\nसुरेश्वरं निधीश्वरं गजेश्वरं गणेश्वरम् ।\nमहेश्वरं तमाश्रये परात्परं निरंतरम् ॥ 2 ॥",
+          "en": "natetaraati bheekaram navoditaarka bhaasvaram |\nnamatsuraari nirjaram nataadhikaapaduddharam |\nsureshvaram nidheeshvaram gajeshvaram ganeshvaram |\nmaheshvaram tamaashraye paraatparam niramtaram || 2 ||",
+          "meaningEn": "Radiant as the rising sun, lifting devotees from deep adversity, Lord of gods, treasures, and Ganas—I ever seek refuge in Ganesha."
+        },
+        {
+          "label": "Verse 3",
+          "te": "సమస్త లోక శంకరం నిరస్త దైత్య కుంజరమ్ ।\nదరేతరోదరం వరం వరేభ వక్త్రమక్షరమ్ ।\nకృపాకరం క్షమాకరం ముదాకరం యశస్కరమ్ ।\nమనస్కరం నమస్కృతాం నమస్కరోమి భాస్వరమ్ ॥ 3 ॥",
+          "sa": "समस्त लोक शंकरं निरस्त दैत्य कुंजरम् ।\nदरेतरोदरं वरं वरेभ वक्त्रमक्षरम् ।\nकृपाकरं क्षमाकरं मुदाकरं यशस्करम् ।\nमनस्करं नमस्कृतां नमस्करोमि भास्वरम् ॥ 3 ॥",
+          "en": "samasta loka shamkaram nirasta daitya kumjaram |\ndaretarodaram varam varebha vaktramaksharam |\nkripaakaram kshamaakaram mudaakaram yashaskaram |\nmanaskaram namaskritaam namaskaromi bhaasvaram || 3 ||",
+          "meaningEn": "Benefactor of all worlds, elephant-faced eternal Lord, ocean of compassion, forgiveness, joy, and glory—I bow to the luminous One."
+        },
+        {
+          "label": "Verse 4",
+          "te": "అకించనార్తి మార్జనం చిరంతనోక్తి భాజనమ్ ।\nపురారి పూర్వ నందనం సురారి గర్వ చర్వణమ్ ।\nప్రపంచ నాశ భీషణం ధనంజయాది భూషణమ్ ।\nకపోల దానవారణం భజే పురాణ వారణమ్ ॥ 4 ॥",
+          "sa": "अकिंचनार्ति मार्जनं चिरंतनोक्ति भाजनम् ।\nपुरारि पूर्व नंदनं सुरारि गर्व चर्वणम् ।\nप्रपंच नाश भीषणं धनंजयादि भूषणम् ।\nकपोल दानवारणं भजे पुराण वारणम् ॥ 4 ॥",
+          "en": "akimchanaarti maarjanam chiramtanokti bhaajanam |\npuraari poorva namdanam suraari garva charvanam |\nprapamcha naasha bheeshanam dhanamjayaadi bhooshanam |\nkapola daanavaaranam bhaje puraana vaaranam || 4 ||",
+          "meaningEn": "Healer of the humble's sorrow, celebrated by eternal scriptures, eldest son of Shiva—I adore the ancient Elephant-faced Lord."
+        },
+        {
+          "label": "Verse 5",
+          "te": "నితాంత కాంత దంత కాంతి-మంతకాంతకాత్మజమ్ ।\nఅచింత్య రూప-మంత హీన-మంతరాయ కృంతనమ్ ।\nహృదంతరే నిరంతరం వసంతమేవ యోగినామ్ ।\nతమేకదంతమేవ తం విచింతయామి సంతతమ్ ॥ 5 ॥",
+          "sa": "नितांत कांत दंत कांति-मंतकांतकात्मजम् ।\nअचिंत्य रूप-मंत हीन-मंतराय कृंतनम् ।\nहृदंतरे निरंतरं वसंतमेव योगिनाम् ।\nतमेकदंतमेव तं विचिंतयामि संततम् ॥ 5 ॥",
+          "en": "nitaamta kaamta damta kaamti-mamtakaamtakaatmajam |\nachimtya roopa-mamta heena-mamtaraaya krimtanam |\nhridamtare niramtaram vasamtameva yoginaam |\ntamekadamtameva tam vichimtayaami samtatam || 5 ||",
+          "meaningEn": "Gleaming with the radiance of His single tusk, infinite and inconceivable, cutting away all obstacles, dwelling forever in yogis' hearts—I meditate upon Ekadanta."
+        },
+        {
+          "label": "Phalashruti",
+          "te": "మహాగణేశ పంచరత్నమాదరేణ యోఽన్వహమ్ ।\nప్రజల్పతి ప్రభాతకే హృది స్మరణ్ గణేశ్వరమ్ ।\nఅరోగతామదోషతాం సుసాహితీం సుపుత్రతామ్ ।\nసమాహితాయు-రష్టభూతి-మభ్యుపైతి సోఽచిరాత్ ॥",
+          "sa": "महागणेश पंचरत्नमादरेण योऽन्वहम् ।\nप्रजल्पति प्रभातके हृदि स्मरण् गणेश्वरम् ।\nअरोगतामदोषतां सुसाहितीं सुपुत्रताम् ।\nसमाहितायु-रष्टभूति-मभ्युपैति सोऽचिरात् ॥",
+          "en": "mahaaganesha pamcharatnamaadarena yo'nvaham |\nprajalpati prabhaatake hridi smaran ganeshvaram |\narogataamadoshataam susaahiteem suputrataam |\nsamaahitaayu-rashtabhooti-mabhyupaiti so'chiraat ||",
+          "meaningEn": "One who recites this Pancharatnam respectfully every morning attains good health, purity, eloquence, noble progeny, long life, and eightfold prosperity."
         }
       ]
     },
     {
-      "cat": "POEM",
-      "titleEn": "Ganesha Pancharatnam (Mudakaratta Modakam)",
-      "titleTe": "గణేశ పంచరత్నం (ముదాకరాత్త మోదకం)",
-      "meaningEn": "Adi Shankaracharya's joyful hymn to Lord Ganesha.",
-      "meaningTe": "ఆదిశంకరులు రచించిన శ్రీ గణేశ పంచరత్న స్తోత్ర పంక్తులు.",
+      "cat": "SLOKA",
+      "complete": true,
+      "author": "Narada Purana",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sankata Nashana Ganesha Stotram (Complete — 12 Sacred Names)",
+      "titleTe": "సంకట నాశన గణేశ స్తోత్రం (సంపూర్ణ ద్వాదశ నామాలు)",
+      "meaningEn": "The classic Narada Purana prayer naming the twelve auspicious forms of Lord Ganesha to dissolve every obstacle.",
+      "meaningTe": "నారద పురాణంలోని విఘ్ననివారణ ద్వాదశ నామ సంకట నాశన గణేశ స్తోత్రం.",
       "entries": [
         {
-          "te": "ముదాకరాత్త మోదకం సదా విముక్తి సాధకమ్ | కలాధరావతంసకం విలాసిలోక రక్షకమ్ ||",
-          "en": "Mudakaratta Modakam Sada Vimukti Sadhakam | Kaladharavatamsakam Vilasiloka Rakshakam ||"
+          "label": "Sloka 1",
+          "te": "నారద ఉవాచ ।\nప్రణమ్య శిరసా దేవం గౌరీపుత్రం వినాయకమ్ ।\nభక్తావాసం స్మరేన్నిత్యమాయుష్కామార్థసిద్ధయే ॥ 1 ॥",
+          "sa": "नारद उवाच ।\nप्रणम्य शिरसा देवं गौरीपुत्रं विनायकम् ।\nभक्तावासं स्मरेन्नित्यमायुष्कामार्थसिद्धये ॥ 1 ॥",
+          "en": "naarada uvaacha |\npranamya shirasaa devam gaureeputram vinaayakam |\nbhaktaavaasam smarennityamaayushkaamaarthasiddhaye || 1 ||",
+          "meaningEn": "Bowing the head to Vinayaka, son of Gauri and refuge of devotees, one should remember Him daily for longevity, fulfillment, and success."
         },
         {
-          "te": "అనాదితాపహారకం అచింత్యరూపమద్వయమ్ | భక్తి ప్రియం గణేశ్వరం వినాయకం నమామ్యహమ్ ||",
-          "en": "Anaditapa-Harakam Achintya-Rupam-Advayam | Bhakti Priyam Ganeshvaram Vinayakam Namamyaham ||"
+          "label": "Sloka 2",
+          "te": "ప్రథమం వక్రతుండం చ, ఏకదంతం ద్వితీయకమ్ ।\nతృతీయం కృష్ణపింగాక్షం, గజవక్త్రం చతుర్థకమ్ ॥ 2 ॥",
+          "sa": "प्रथमं वक्रतुंडं च, एकदंतं द्वितीयकम् ।\nतृतीयं कृष्णपिंगाक्षं, गजवक्त्रं चतुर्थकम् ॥ 2 ॥",
+          "en": "prathamam vakratumdam cha, ekadamtam dviteeyakam |\ntriteeyam krishnapimgaaksham, gajavaktram chaturthakam || 2 ||",
+          "meaningEn": "First Vakratunda (curved trunk), second Ekadanta (single-tusked), third Krishnapingaksha (dark-golden eyes), fourth Gajavaktra (elephant-faced)."
+        },
+        {
+          "label": "Sloka 3",
+          "te": "లంబోదరం పంచమం చ, షష్ఠం వికటమేవ చ ।\nసప్తమం విఘ్నరాజం చ, ధూమ్రవర్ణం తథాష్టమమ్ ॥ 3 ॥",
+          "sa": "लंबोदरं पंचमं च, षष्ठं विकटमेव च ।\nसप्तमं विघ्नराजं च, धूम्रवर्णं तथाष्टमम् ॥ 3 ॥",
+          "en": "lambodaram pamchamam cha, shashtham vikatameva cha |\nsaptamam vighnaraajam cha, dhoomravarnam tathaashtamam || 3 ||",
+          "meaningEn": "Fifth Lambodara, sixth Vikata, seventh Vighnaraja (Lord of obstacles), eighth Dhumravarna (smoke-hued)."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "నవమం భాలచంద్రం చ, దశమం తు వినాయకమ్ ।\nఏకాదశం గణపతిం, ద్వాదశం తు గజాననమ్ ॥ 4 ॥",
+          "sa": "नवमं भालचंद्रं च, दशमं तु विनायकम् ।\nएकादशं गणपतिं, द्वादशं तु गजाननम् ॥ 4 ॥",
+          "en": "navamam bhaalachamdram cha, dashamam tu vinaayakam |\nekaadasham ganapatim, dvaadasham tu gajaananam || 4 ||",
+          "meaningEn": "Ninth Bhalachandra (moon-crested), tenth Vinayaka, eleventh Ganapati, twelfth Gajanana."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "ద్వాదశైతాని నామాని త్రిసంధ్యం యః పఠేన్నరః ।\nన చ విఘ్నభయం తస్య సర్వసిద్ధికరం పరమ్ ॥ 5 ॥",
+          "sa": "द्वादशैतानि नामानि त्रिसंध्यं यः पठेन्नरः ।\nन च विघ्नभयं तस्य सर्वसिद्धिकरं परम् ॥ 5 ॥",
+          "en": "dvaadashaitaani naamaani trisamdhyam yah pathennarah |\nna cha vighnabhayam tasya sarvasiddhikaram param || 5 ||",
+          "meaningEn": "Whoever chants these twelve sacred names at dawn, noon, and dusk faces no fear of obstacles and achieves supreme success."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "విద్యార్థీ లభతే విద్యాం ధనార్థీ లభతే ధనమ్ ।\nపుత్రార్థీ లభతే పుత్రాన్మోక్షార్థీ లభతే గతిమ్ ॥ 6 ॥",
+          "sa": "विद्यार्थी लभते विद्यां धनार्थी लभते धनम् ।\nपुत्रार्थी लभते पुत्रान्मोक्षार्थी लभते गतिम् ॥ 6 ॥",
+          "en": "vidyaarthee labhate vidyaam dhanaarthee labhate dhanam |\nputraarthee labhate putraanmokshaarthee labhate gatim || 6 ||",
+          "meaningEn": "The seeker of knowledge gains wisdom; of wealth, prosperity; of children, progeny; and of liberation, the highest goal."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "జపేద్గణపతిస్తోత్రం షడ్భిర్మాసైః ఫలం లభేత్ ।\nసంవత్సరేణ సిద్ధిం చ లభతే నాత్ర సంశయః ॥ 7 ॥",
+          "sa": "जपेद्गणपतिस्तोत्रं षड्भिर्मासैः फलं लभेत् ।\nसंवत्सरेण सिद्धिं च लभते नात्र संशयः ॥ 7 ॥",
+          "en": "japedganapatistotram shadbhirmaasaih phalam labhet |\nsamvatsarena siddhim cha labhate naatra samshayah || 7 ||",
+          "meaningEn": "Reciting this hymn brings visible fruits in six months and assured spiritual accomplishment within a year."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "అష్టభ్యో బ్రాహ్మణేభ్యశ్చ లిఖిత్వా యః సమర్పయేత్ ।\nతస్య విద్యా భవేత్సర్వా గణేశస్య ప్రసాదతః ॥ 8 ॥\nఇతి శ్రీనారదపురాణే సంకష్టనాశనం నామ గణేశ స్తోత్రమ్ ।",
+          "sa": "अष्टभ्यो ब्राह्मणेभ्यश्च लिखित्वा यः समर्पयेत् ।\nतस्य विद्या भवेत्सर्वा गणेशस्य प्रसादतः ॥ 8 ॥\nइति श्रीनारदपुराणे संकष्टनाशनं नाम गणेश स्तोत्रम् ।",
+          "en": "ashtabhyo braahmanebhyashcha likhitvaa yah samarpayet |\ntasya vidyaa bhavetsarvaa ganeshasya prasaadatah || 8 ||\niti shreenaaradapuraane samkashtanaashanam naama ganesha stotram |",
+          "meaningEn": "Sharing this sacred hymn with eight worthy seekers blesses one with complete learning by Lord Ganesha's grace."
         }
       ]
     },

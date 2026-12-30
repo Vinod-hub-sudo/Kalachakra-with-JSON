@@ -12593,7 +12593,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.113';
+    const PT_APP_VERSION_LABEL = 'v1.3.114';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12622,6 +12622,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.114': [
+        'Pan-India Devotional Grantham Phase B: Added 12 unabridged Tier 1 classics (14 complete works total, 215+ verified verses) across Shiva, Ganesha, Krishna, Durga/Lalitha, Mahalakshmi & Navagrahas',
+        'Shiva: Complete Panchakshara Stotram (7), Lingashtakam (9), Bilvaashtakam (14), Kalabhairava Ashtakam (9) & Shiva Tandava Stotram (15) with curated English meanings & 6-script offline transliteration',
+        'Ganesha, Krishna, Devi & Surya: Ganesha Pancharatnam (6), Sankata Nashana (8), Madhurashtakam (8), Mahishasura Mardini / Aigiri Nandini (21), Mahalakshmi Ashtakam (11), Kanakadhara Stotram (23) & Aditya Hrudayam (32)'
+      ],
       'v1.3.113': [
         'Pan-India Devotional Grantham Phase A: Full-screen serene reader modal (Cosmic Dark, Temple Parchment Sepia & Daylight White), Screen Wake Lock, verse jump chips, meanings toggle, bookmarks & last-read memory',
         '6-Script offline Indic converter (Telugu, Devanagari, English, Kannada, Tamil & Malayalam) plus built-in 108-bead Digital Japa Mala counter with temple bell chime, Om drone & streak tracker',

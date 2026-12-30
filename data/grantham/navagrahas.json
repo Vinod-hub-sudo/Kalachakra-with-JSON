@@ -6,6 +6,242 @@
   "items": [
     {
       "cat": "SLOKA",
+      "complete": true,
+      "author": "Sage Agastya (Valmiki Ramayana, Yuddha Kanda)",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Aditya Hrudayam (Complete Unabridged — Dhyanam + 31 Slokas)",
+      "titleTe": "శ్రీ ఆదిత్య హృదయం (సంపూర్ణ 31 శ్లోకాలు — అగస్త్య మహర్షి)",
+      "meaningEn": "The victory hymn taught by Sage Agastya to Sri Rama before the decisive battle, awakening inner radiance, health, and courage.",
+      "meaningTe": "యుద్ధకాండలో శ్రీరామునికి అగస్త్య మహర్షి ఉపదేశించిన ఆరోగ్య, తేజస్సు, విజయప్రద సంపూర్ణ శ్రీ ఆదిత్య హృదయం.",
+      "entries": [
+        {
+          "label": "Dhyanam",
+          "te": "నమస్సవిత్రే జగదేక చక్షుషే\nజగత్ప్రసూతి స్థితి నాశహేతవే\nత్రయీమయాయ త్రిగుణాత్మ ధారిణే\nవిరించి నారాయణ శంకరాత్మనే",
+          "sa": "नमस्सवित्रे जगदेक चक्षुषे\nजगत्प्रसूति स्थिति नाशहेतवे\nत्रयीमयाय त्रिगुणात्म धारिणे\nविरिंचि नारायण शंकरात्मने",
+          "en": "namassavitre jagadeka chakshushe\njagatprasooti sthiti naashahetave\ntrayeemayaaya trigunaatma dhaarine\nvirimchi naaraayana shamkaraatmane",
+          "meaningEn": "Salutations to Surya, sole eye of the universe, cause of creation, sustenance, and dissolution, embodying Brahma, Vishnu, and Shiva."
+        },
+        {
+          "label": "Sloka 1",
+          "te": "తతో యుద్ధ పరిశ్రాంతం సమరే చింతయాస్థితమ్ ।\nరావణం చాగ్రతో దృష్ట్వా యుద్ధాయ సముపస్థితమ్ ॥ 1 ॥",
+          "sa": "ततो युद्ध परिश्रांतं समरे चिंतयास्थितम् ।\nरावणं चाग्रतो दृष्ट्वा युद्धाय समुपस्थितम् ॥ 1 ॥",
+          "en": "tato yuddha parishraamtam samare chimtayaasthitam |\nraavanam chaagrato drishtvaa yuddhaaya samupasthitam || 1 ||",
+          "meaningEn": "Beholding Sri Rama exhausted and thoughtful in battle as Ravana stood ready to fight—"
+        },
+        {
+          "label": "Sloka 2",
+          "te": "దైవతైశ్చ సమాగమ్య ద్రష్టుమభ్యాగతో రణమ్ ।\nఉపాగమ్యాబ్రవీద్రామం అగస్త్యో భగవాన్ ఋషిః ॥ 2 ॥",
+          "sa": "दैवतैश्च समागम्य द्रष्टुमभ्यागतो रणम् ।\nउपागम्याब्रवीद्रामं अगस्त्यो भगवान् ऋषिः ॥ 2 ॥",
+          "en": "daivataishcha samaagamya drashtumabhyaagato ranam |\nupaagamyaabraveedraamam agastyo bhagavaan rishih || 2 ||",
+          "meaningEn": "Sage Agastya, arriving with the gods to watch the conflict, approached Sri Rama and spoke:"
+        },
+        {
+          "label": "Sloka 3",
+          "te": "రామ రామ మహాబాహో శృణు గుహ్యం సనాతనమ్ ।\nయేన సర్వానరీన్ వత్స సమరే విజయిష్యసి ॥ 3 ॥",
+          "sa": "राम राम महाबाहो शृणु गुह्यं सनातनम् ।\nयेन सर्वानरीन् वत्स समरे विजयिष्यसि ॥ 3 ॥",
+          "en": "raama raama mahaabaaho shrinu guhyam sanaatanam |\nyena sarvaanareen vatsa samare vijayishyasi || 3 ||",
+          "meaningEn": "O mighty-armed Rama, hear this eternal secret hymn through which you shall conquer every adversary!"
+        },
+        {
+          "label": "Sloka 4",
+          "te": "ఆదిత్యహృదయం పుణ్యం సర్వశత్రు-వినాశనమ్ ।\nజయావహం జపేన్నిత్యం అక్షయ్యం పరమం శివమ్ ॥ 4 ॥",
+          "sa": "आदित्यहृदयं पुण्यं सर्वशत्रु-विनाशनम् ।\nजयावहं जपेन्नित्यं अक्षय्यं परमं शिवम् ॥ 4 ॥",
+          "en": "aadityahridayam punyam sarvashatru-vinaashanam |\njayaavaham japennityam akshayyam paramam shivam || 4 ||",
+          "meaningEn": "Recite the sacred Aditya Hrudayam daily—it destroys all foes, brings victory, and bestows supreme, undying good."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "సర్వమంగళ-మాంగళ్యం సర్వపాప-ప్రణాశనమ్ ।\nచింతాశోక-ప్రశమనం ఆయుర్వర్ధనముత్తమమ్ ॥ 5 ॥",
+          "sa": "सर्वमंगळ-मांगळ्यं सर्वपाप-प्रणाशनम् ।\nचिंताशोक-प्रशमनं आयुर्वर्धनमुत्तमम् ॥ 5 ॥",
+          "en": "sarvamamgala-maamgalyam sarvapaapa-pranaashanam |\nchimtaashoka-prashamanam aayurvardhanamuttamam || 5 ||",
+          "meaningEn": "Most auspicious of all auspicious prayers, dissolving sins, calming worry and grief, and lengthening life."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "రశ్మిమంతం సముద్యంతం దేవాసుర నమస్కృతమ్ ।\nపూజయస్వ వివస్వంతం భాస్కరం భువనేశ్వరమ్ ॥ 6 ॥",
+          "sa": "रश्मिमंतं समुद्यंतं देवासुर नमस्कृतम् ।\nपूजयस्व विवस्वंतं भास्करं भुवनेश्वरम् ॥ 6 ॥",
+          "en": "rashmimamtam samudyamtam devaasura namaskritam |\npoojayasva vivasvamtam bhaaskaram bhuvaneshvaram || 6 ||",
+          "meaningEn": "Worship the radiant rising Sun, bowed to by both gods and titans, illuminator and Lord of the worlds!"
+        },
+        {
+          "label": "Sloka 7",
+          "te": "సర్వదేవాత్మకో హ్యేష తేజస్వీ రశ్మిభావనః ।\nఏష దేవాసుర-గణాన్ లోకాన్ పాతి గభస్తిభిః ॥ 7 ॥",
+          "sa": "सर्वदेवात्मको ह्येष तेजस्वी रश्मिभावनः ।\nएष देवासुर-गणान् लोकान् पाति गभस्तिभिः ॥ 7 ॥",
+          "en": "sarvadevaatmako hyesha tejasvee rashmibhaavanah |\nesha devaasura-ganaan lokaan paati gabhastibhih || 7 ||",
+          "meaningEn": "Embodying all deities, shining with self-luminous rays, He nourishes and guards all worlds and beings."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "ఏష బ్రహ్మా చ విష్ణుశ్చ శివః స్కందః ప్రజాపతిః ।\nమహేంద్రో ధనదః కాలో యమః సోమో హ్యపాం పతిః ॥ 8 ॥",
+          "sa": "एष ब्रह्मा च विष्णुश्च शिवः स्कंदः प्रजापतिः ।\nमहेंद्रो धनदः कालो यमः सोमो ह्यपां पतिः ॥ 8 ॥",
+          "en": "esha brahmaa cha vishnushcha shivah skamdah prajaapatih |\nmahemdro dhanadah kaalo yamah somo hyapaam patih || 8 ||",
+          "meaningEn": "He is Brahma, Vishnu, Shiva, Skanda, Prajapati, Indra, Kubera, Time, Yama, Soma, and Varuna."
+        },
+        {
+          "label": "Sloka 9",
+          "te": "పితరో వసవః సాధ్యా హ్యశ్వినౌ మరుతో మనుః ।\nవాయుర్వహ్నిః ప్రజాప్రాణః ఋతుకర్తా ప్రభాకరః ॥ 9 ॥",
+          "sa": "पितरो वसवः साध्या ह्यश्विनौ मरुतो मनुः ।\nवायुर्वह्निः प्रजाप्राणः ऋतुकर्ता प्रभाकरः ॥ 9 ॥",
+          "en": "pitaro vasavah saadhyaa hyashvinau maruto manuh |\nvaayurvahnih prajaapraanah ritukartaa prabhaakarah || 9 ||",
+          "meaningEn": "He is the ancestors, Vasus, Ashvins, Maruts, Manu, Wind, Fire, life-breath of beings, maker of seasons, and source of light."
+        },
+        {
+          "label": "Sloka 10",
+          "te": "ఆదిత్యః సవితా సూర్యః ఖగః పూషా గభస్తిమాన్ ।\nసువర్ణసదృశో భానుః హిరణ్యరేతా దివాకరః ॥ 10 ॥",
+          "sa": "आदित्यः सविता सूर्यः खगः पूषा गभस्तिमान् ।\nसुवर्णसदृशो भानुः हिरण्यरेता दिवाकरः ॥ 10 ॥",
+          "en": "aadityah savitaa sooryah khagah pooshaa gabhastimaan |\nsuvarnasadrisho bhaanuh hiranyaretaa divaakarah || 10 ||",
+          "meaningEn": "Aditya, Savita, Surya, Khaga, Pusha, Gabhastiman, golden Bhanu, Hiranyareta, and Divakara."
+        },
+        {
+          "label": "Sloka 11",
+          "te": "హరిదశ్వః సహస్రార్చిః సప్తసప్తి-ర్మరీచిమాన్ ।\nతిమిరోన్మథనః శంభుః త్వష్టా మార్తాండకోంఽశుమాన్ ॥ 11 ॥",
+          "sa": "हरिदश्वः सहस्रार्चिः सप्तसप्ति-र्मरीचिमान् ।\nतिमिरोन्मथनः शंभुः त्वष्टा मार्तांडकोंऽशुमान् ॥ 11 ॥",
+          "en": "haridashvah sahasraarchih saptasapti-rmareechimaan |\ntimironmathanah shambhuh tvashtaa maartaamdakom'shumaan || 11 ||",
+          "meaningEn": "Thousand-rayed Lord with seven steeds, dispeller of darkness, bestower of joy, Martanda, and Amshuman."
+        },
+        {
+          "label": "Sloka 12",
+          "te": "హిరణ్యగర్భః శిశిరః తపనో భాస్కరో రవిః ।\nఅగ్నిగర్భోఽదితేః పుత్రః శంఖః శిశిరనాశనః ॥ 12 ॥",
+          "sa": "हिरण्यगर्भः शिशिरः तपनो भास्करो रविः ।\nअग्निगर्भोऽदितेः पुत्रः शंखः शिशिरनाशनः ॥ 12 ॥",
+          "en": "hiranyagarbhah shishirah tapano bhaaskaro ravih |\nagnigarbho'diteh putrah shamkhah shishiranaashanah || 12 ||",
+          "meaningEn": "Hiranyagarbha, radiant Tapana, Bhaskara, Ravi, son of Aditi, remover of winter's chill."
+        },
+        {
+          "label": "Sloka 13",
+          "te": "వ్యోమనాథ-స్తమోభేదీ ఋగ్యజుఃసామ-పారగః ।\nఘనావృష్టిరపాం మిత్రః వింధ్యవీథీ ప్లవంగమః ॥ 13 ॥",
+          "sa": "व्योमनाथ-स्तमोभेदी ऋग्यजुःसाम-पारगः ।\nघनावृष्टिरपां मित्रः विंध्यवीथी प्लवंगमः ॥ 13 ॥",
+          "en": "vyomanaatha-stamobhedee rigyajuhsaama-paaragah |\nghanaavrishtirapaam mitrah vimdhyaveethee plavamgamah || 13 ||",
+          "meaningEn": "Lord of the sky, piercer of darkness, master of Rig-Yajur-Sama Vedas, giver of rains, swift traveller across the heavens."
+        },
+        {
+          "label": "Sloka 14",
+          "te": "ఆతపీ మండలీ మృత్యుః పింగళః సర్వతాపనః ।\nకవిర్విశ్వో మహాతేజా రక్తః సర్వభవోద్భవః ॥ 14 ॥",
+          "sa": "आतपी मंडली मृत्युः पिंगळः सर्वतापनः ।\nकविर्विश्वो महातेजा रक्तः सर्वभवोद्भवः ॥ 14 ॥",
+          "en": "aatapee mamdalee mrityuh pimgalah sarvataapanah |\nkavirvishvo mahaatejaa raktah sarvabhavodbhavah || 14 ||",
+          "meaningEn": "Warming orb of golden-red brilliance, omniscient poet of the cosmos, source of all creation."
+        },
+        {
+          "label": "Sloka 15",
+          "te": "నక్షత్ర గ్రహ తారాణాం అధిపో విశ్వభావనః ।\nతేజసామపి తేజస్వీ ద్వాదశాత్మ-న్నమోఽస్తు తే ॥ 15 ॥",
+          "sa": "नक्षत्र ग्रह ताराणां अधिपो विश्वभावनः ।\nतेजसामपि तेजस्वी द्वादशात्म-न्नमोऽस्तु ते ॥ 15 ॥",
+          "en": "nakshatra graha taaraanaam adhipo vishvabhaavanah |\ntejasaamapi tejasvee dvaadashaatma-nnamo'stu te || 15 ||",
+          "meaningEn": "Lord of stars, planets, and constellations, brightest of all lights, twelve-formed Sun—salutations to You!"
+        },
+        {
+          "label": "Sloka 16",
+          "te": "నమః పూర్వాయ గిరయే పశ్చిమాయాద్రయే నమః ।\nజ్యోతిర్గణానాం పతయే దినాధిపతయే నమః ॥ 16 ॥",
+          "sa": "नमः पूर्वाय गिरये पश्चिमायाद्रये नमः ।\nज्योतिर्गणानां पतये दिनाधिपतये नमः ॥ 16 ॥",
+          "en": "namah poorvaaya giraye pashchimaayaadraye namah |\njyotirganaanaam pataye dinaadhipataye namah || 16 ||",
+          "meaningEn": "Salutations to You rising on the eastern mount and setting in the west, sovereign of celestial lights and Lord of the day!"
+        },
+        {
+          "label": "Sloka 17",
+          "te": "జయాయ జయభద్రాయ హర్యశ్వాయ నమో నమః ।\nనమో నమః సహస్రాంశో ఆదిత్యాయ నమో నమః ॥ 17 ॥",
+          "sa": "जयाय जयभद्राय हर्यश्वाय नमो नमः ।\nनमो नमः सहस्रांशो आदित्याय नमो नमः ॥ 17 ॥",
+          "en": "jayaaya jayabhadraaya haryashvaaya namo namah |\nnamo namah sahasraamsho aadityaaya namo namah || 17 ||",
+          "meaningEn": "Salutations to Victory, auspicious victor, thousand-rayed Aditya!"
+        },
+        {
+          "label": "Sloka 18",
+          "te": "నమ ఉగ్రాయ వీరాయ సారంగాయ నమో నమః ।\nనమః పద్మప్రబోధాయ మార్తాండాయ నమో నమః ॥ 18 ॥",
+          "sa": "नम उग्राय वीराय सारंगाय नमो नमः ।\nनमः पद्मप्रबोधाय मार्तांडाय नमो नमः ॥ 18 ॥",
+          "en": "nama ugraaya veeraaya saaramgaaya namo namah |\nnamah padmaprabodhaaya maartaamdaaya namo namah || 18 ||",
+          "meaningEn": "Salutations to the fierce hero, awakener of lotuses, Martanda!"
+        },
+        {
+          "label": "Sloka 19",
+          "te": "బ్రహ్మేశానాచ్యుతేశాయ సూర్యాయాదిత్య-వర్చసే ।\nభాస్వతే సర్వభక్షాయ రౌద్రాయ వపుషే నమః ॥ 19 ॥",
+          "sa": "ब्रह्मेशानाच्युतेशाय सूर्यायादित्य-वर्चसे ।\nभास्वते सर्वभक्षाय रौद्राय वपुषे नमः ॥ 19 ॥",
+          "en": "brahmeshaanaachyuteshaaya sooryaayaaditya-varchase |\nbhaasvate sarvabhakshaaya raudraaya vapushe namah || 19 ||",
+          "meaningEn": "Salutations to the Lord of Brahma, Shiva, and Vishnu, blazing with solar splendor."
+        },
+        {
+          "label": "Sloka 20",
+          "te": "తమోఘ్నాయ హిమఘ్నాయ శత్రుఘ్నా-యామితాత్మనే ।\nకృతఘ్నఘ్నాయ దేవాయ జ్యోతిషాం పతయే నమః ॥ 20 ॥",
+          "sa": "तमोघ्नाय हिमघ्नाय शत्रुघ्ना-यामितात्मने ।\nकृतघ्नघ्नाय देवाय ज्योतिषां पतये नमः ॥ 20 ॥",
+          "en": "tamoghnaaya himaghnaaya shatrughnaa-yaamitaatmane |\nkritaghnaghnaaya devaaya jyotishaam pataye namah || 20 ||",
+          "meaningEn": "Destroyer of darkness, frost, hostility, and ingratitude, infinite Lord of lights—salutations!"
+        },
+        {
+          "label": "Sloka 21",
+          "te": "తప్త చామీకరాభాయ వహ్నయే విశ్వకర్మణే ।\nనమ-స్తమోఽభినిఘ్నాయ రవయే లోకసాక్షిణే ॥ 21 ॥",
+          "sa": "तप्त चामीकराभाय वह्नये विश्वकर्मणे ।\nनम-स्तमोऽभिनिघ्नाय रवये लोकसाक्षिणे ॥ 21 ॥",
+          "en": "tapta chaameekaraabhaaya vahnaye vishvakarmane |\nnama-stamo'bhinighnaaya ravaye lokasaakshine || 21 ||",
+          "meaningEn": "Glowing like molten gold, architect of the universe, witness of all worlds—salutations to Ravi!"
+        },
+        {
+          "label": "Sloka 22",
+          "te": "నాశయత్యేష వై భూతం తదేవ సృజతి ప్రభుః ।\nపాయత్యేష తపత్యేష వర్షత్యేష గభస్తిభిః ॥ 22 ॥",
+          "sa": "नाशयत्येष वै भूतं तदेव सृजति प्रभुः ।\nपायत्येष तपत्येष वर्षत्येष गभस्तिभिः ॥ 22 ॥",
+          "en": "naashayatyesha vai bhootam tadeva srijati prabhuh |\npaayatyesha tapatyesha varshatyesha gabhastibhih || 22 ||",
+          "meaningEn": "He dissolves and re-creates, draws up water, radiates warmth, and sends life-giving rain."
+        },
+        {
+          "label": "Sloka 23",
+          "te": "ఏష సుప్తేషు జాగర్తి భూతేషు పరినిష్ఠితః ।\nఏష ఏవాగ్నిహోత్రం చ ఫలం చైవాగ్నిహోత్రిణామ్ ॥ 23 ॥",
+          "sa": "एष सुप्तेषु जागर्ति भूतेषु परिनिष्ठितः ।\nएष एवाग्निहोत्रं च फलं चैवाग्निहोत्रिणाम् ॥ 23 ॥",
+          "en": "esha supteshu jaagarti bhooteshu parinishthitah |\nesha evaagnihotram cha phalam chaivaagnihotrinaam || 23 ||",
+          "meaningEn": "He stays awake within all sleeping beings; He is both the sacred fire-ritual and its fruit."
+        },
+        {
+          "label": "Sloka 24",
+          "te": "వేదాశ్చ క్రతవశ్చైవ క్రతూనాం ఫలమేవ చ ।\nయాని కృత్యాని లోకేషు సర్వ ఏష రవిః ప్రభుః ॥ 24 ॥",
+          "sa": "वेदाश्च क्रतवश्चैव क्रतूनां फलमेव च ।\nयानि कृत्यानि लोकेषु सर्व एष रविः प्रभुः ॥ 24 ॥",
+          "en": "vedaashcha kratavashchaiva kratoonaam phalameva cha |\nyaani krityaani lokeshu sarva esha ravih prabhuh || 24 ||",
+          "meaningEn": "He is the Vedas, the sacrifices, their rewards, and every righteous action performed in the worlds."
+        },
+        {
+          "label": "Sloka 25 (Phalashruti)",
+          "te": "ఏన-మాపత్సు కృచ్ఛ్రేషు కాంతారేషు భయేషు చ ।\nకీర్తయన్ పురుషః కశ్చిన్నావసీదతి రాఘవ ॥ 25 ॥",
+          "sa": "एन-मापत्सु कृच्छ्रेषु कांतारेषु भयेषु च ।\nकीर्तयन् पुरुषः कश्चिन्नावसीदति राघव ॥ 25 ॥",
+          "en": "ena-maapatsu krichchhreshu kaamtaareshu bhayeshu cha |\nkeertayan purushah kashchinnaavaseedati raaghava || 25 ||",
+          "meaningEn": "O Raghava, whoever sings His praise in peril, hardship, lonely forests, or fear never despairs!"
+        },
+        {
+          "label": "Sloka 26",
+          "te": "పూజయస్వైన-మేకాగ్రః దేవదేవం జగత్పతిమ్ ।\nఏతత్ త్రిగుణితం జప్త్వా యుద్ధేషు విజయిష్యసి ॥ 26 ॥",
+          "sa": "पूजयस्वैन-मेकाग्रः देवदेवं जगत्पतिम् ।\nएतत् त्रिगुणितं जप्त्वा युद्धेषु विजयिष्यसि ॥ 26 ॥",
+          "en": "poojayasvaina-mekaagrah devadevam jagatpatim |\netat trigunitam japtvaa yuddheshu vijayishyasi || 26 ||",
+          "meaningEn": "Worship Him single-mindedly; chanting this hymn thrice, you shall triumph in battle."
+        },
+        {
+          "label": "Sloka 27",
+          "te": "అస్మిన్ క్షణే మహాబాహో రావణం త్వం వధిష్యసి ।\nఏవముక్త్వా తదాగస్త్యో జగామ చ యథాగతమ్ ॥ 27 ॥",
+          "sa": "अस्मिन् क्षणे महाबाहो रावणं त्वं वधिष्यसि ।\nएवमुक्त्वा तदागस्त्यो जगाम च यथागतम् ॥ 27 ॥",
+          "en": "asmin kshane mahaabaaho raavanam tvam vadhishyasi |\nevamuktvaa tadaagastyo jagaama cha yathaagatam || 27 ||",
+          "meaningEn": "\"This very moment you will overcome Ravana.\" So saying, Sage Agastya departed."
+        },
+        {
+          "label": "Sloka 28",
+          "te": "ఏతచ్ఛ్రుత్వా మహాతేజాః నష్టశోకోఽభవత్తదా ।\nధారయామాస సుప్రీతః రాఘవః ప్రయతాత్మవాన్ ॥ 28 ॥",
+          "sa": "एतच्छ्रुत्वा महातेजाः नष्टशोकोऽभवत्तदा ।\nधारयामास सुप्रीतः राघवः प्रयतात्मवान् ॥ 28 ॥",
+          "en": "etachchhrutvaa mahaatejaah nashtashoko'bhavattadaa |\ndhaarayaamaasa supreetah raaghavah prayataatmavaan || 28 ||",
+          "meaningEn": "Hearing these words, radiant Rama shed all grief and held the sacred hymn joyfully in heart."
+        },
+        {
+          "label": "Sloka 29",
+          "te": "ఆదిత్యం ప్రేక్ష్య జప్త్వా తు పరం హర్షమవాప్తవాన్ ।\nత్రిరాచమ్య శుచిర్భూత్వా ధనురాదాయ వీర్యవాన్ ॥ 29 ॥",
+          "sa": "आदित्यं प्रेक्ष्य जप्त्वा तु परं हर्षमवाप्तवान् ।\nत्रिराचम्य शुचिर्भूत्वा धनुरादाय वीर्यवान् ॥ 29 ॥",
+          "en": "aadityam prekshya japtvaa tu param harshamavaaptavaan |\ntriraachamya shuchirbhootvaa dhanuraadaaya veeryavaan || 29 ||",
+          "meaningEn": "Gazing upon the Sun and reciting the hymn, Sri Rama performed achamana and lifted His mighty bow."
+        },
+        {
+          "label": "Sloka 30",
+          "te": "రావణం ప్రేక్ష్య హృష్టాత్మా యుద్ధాయ సముపాగమత్ ।\nసర్వయత్నేన మహతా వధే తస్య ధృతోఽభవత్ ॥ 30 ॥",
+          "sa": "रावणं प्रेक्ष्य हृष्टात्मा युद्धाय समुपागमत् ।\nसर्वयत्नेन महता वधे तस्य धृतोऽभवत् ॥ 30 ॥",
+          "en": "raavanam prekshya hrishtaatmaa yuddhaaya samupaagamat |\nsarvayatnena mahataa vadhe tasya dhrito'bhavat || 30 ||",
+          "meaningEn": "With cheerful resolve, He advanced toward Ravana, steadfastly committed to victory for dharma."
+        },
+        {
+          "label": "Sloka 31",
+          "te": "అథ రవిరవదన్నిరీక్ష్య రామం ముదితమనాః పరమం ప్రహృష్యమాణః ।\nనిశిచరపతి సంక్షయం విదిత్వా సురగణ మధ్యగతో వచస్త్వరేతి ॥ 31 ॥\nఇత్యార్షే శ్రీమద్రామాయణే వాల్మికీయే ఆదికావ్యే యుద్ధకాండే పంచాధిక శతతమః సర్గః ॥",
+          "sa": "अथ रविरवदन्निरीक्ष्य रामं मुदितमनाः परमं प्रहृष्यमाणः ।\nनिशिचरपति संक्षयं विदित्वा सुरगण मध्यगतो वचस्त्वरेति ॥ 31 ॥\nइत्यार्षे श्रीमद्रामायणे वाल्मिकीये आदिकाव्ये युद्धकांडे पंचाधिक शततमः सर्गः ॥",
+          "en": "atha raviravadannireekshya raamam muditamanaah paramam prahrishyamaanah |\nnishicharapati samkshayam viditvaa suragana madhyagato vachastvareti || 31 ||\nityaarshe shreemadraamaayane vaalmikeeye aadikaavye yuddhakaamde pamchaadhika shatatamah sargah ||",
+          "meaningEn": "Then Surya, beholding Rama with supreme delight among the gods and knowing Ravana's fall was near, urged: \"Make haste!\""
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Complete 9 Navagraha Mantras & Dhyana Slokas (1. Surya, 2. Chandra, 3. Mangala, 4. Budha, 5. Brihaspati/Guru, 6. Shukra, 7. Shani, 8. Rahu, 9. Ketu)",
       "titleTe": "సంపూర్ణ 9 నవగ్రహ మంత్రాలు & ధ్యాన శ్లోకాలు (సూర్య, చంద్ర, కుజ, బుధ, గురు, శుక్ర, శని, రాహు, కేతు)",
       "meaningEn": "All nine planetary mantras and traditional invocations—not just Surya—with Telugu and English text.",
