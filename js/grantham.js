@@ -38,15 +38,15 @@
     kanaka_durga_lalitha: './assets/icons/deity-durga.svg',
     mahalakshmi_padmavathi: './assets/icons/deity-lakshmi.svg',
     saraswati: './assets/icons/deity-saraswati.svg',
-    grama_devatas: './assets/icons/diya.svg',
+    grama_devatas: './assets/icons/deity-gramadevata.svg',
     ganesha: './assets/icons/deity-ganesha.svg',
     subramanya: './assets/icons/deity-subrahmanya.svg',
-    ayyappa: './assets/icons/temple.svg',
+    ayyappa: './assets/icons/deity-ayyappa.svg',
     hanuman: './assets/icons/deity-hanuman.svg',
     navagrahas: './assets/icons/deity-surya.svg',
     raghavendra_datta: './assets/icons/deity-dattatreya.svg',
-    sai_baba: './assets/icons/diya.svg',
-    sacred_rivers_tulasi: './assets/icons/sparkles.svg'
+    sai_baba: './assets/icons/deity-saibaba.svg',
+    sacred_rivers_tulasi: './assets/icons/deity-rivers-tulasi.svg'
   };
 
   window.PT_DEITY_CATALOG = [
@@ -180,6 +180,7 @@
   function detectSourceBase(text) {
     for (let i = 0; i < text.length; i++) {
       const c = text.charCodeAt(i);
+      if (c === 0x0964 || c === 0x0965) continue;
       if (c >= 0x0900 && c <= 0x097F) return 0x0900;
       if (c >= 0x0C00 && c <= 0x0C7F) return 0x0C00;
       if (c >= 0x0C80 && c <= 0x0CFF) return 0x0C80;
@@ -676,7 +677,7 @@
     saveJson(STORAGE_ARCHANA, st);
   }
   function isArchanaWork(it) {
-    return !!it && (it.cat === 'ASHTOTTARA' || ((it.entries || []).length >= 100 && /ashtottara|namavali|sahasra/i.test(it.titleEn || '')));
+    return !!it && (it.cat === 'ASHTOTTARA' || ((it.entries || []).length >= 100 && /ashtottara|namavali/i.test(it.titleEn || '')));
   }
   function playSoftArchanaTick() {
     try {
@@ -809,7 +810,7 @@
     // Build jump chunks for long works (e.g., 29 Suprabhatham verses, 43 Chalisa entries, or 108 Ashtottara names)
     let visible = entries.map((e, idx) => ({ e, idx }));
     if (entries.length > 10 && chunksEl) {
-      const step = entries.length >= 90 ? 18 : 10;
+      const step = entries.length >= 140 ? 25 : entries.length >= 90 ? 18 : 10;
       const ranges = [{ key: 'ALL', label: `All (${entries.length})` }];
       for (let s = 0; s < entries.length; s += step) {
         const end = Math.min(entries.length, s + step);

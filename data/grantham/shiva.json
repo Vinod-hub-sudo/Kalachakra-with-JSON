@@ -1147,6 +1147,102 @@
     },
     {
       "cat": "HARATHI",
+      "titleEn": "Om Jai Shiv Omkara (Complete — 12 Couplets & Refrain)",
+      "titleTe": "ఓం జయ శివ ఓంకారా — ఆరతి (సంపూర్ణం)",
+      "author": "Swami Shivananda (Traditional)",
+      "sourceLang": "Hindi",
+      "complete": true,
+      "meaningEn": "The complete Shiva aarti honoring Omkara — the unity of Brahma, Vishnu, and Sadashiva — sung every Monday and on Maha Shivaratri.",
+      "meaningTe": "సోమవారాలు మరియు మహాశివరాత్రి పూజలలో పాడే సంపూర్ణ శ్రీ శివ ఆరతి.",
+      "entries": [
+        {
+          "label": "Verse 1",
+          "te": "ఓం జయ శివ ఓంకారా, స్వామీ జయ శివ ఓంకారా |\nబ్రహ్మా, విష్ణు, సదాశివ, అర్ద్ధాంగీ ధారా ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा ।\nब्रह्मा, विष्णु, सदाशिव, अर्द्धांगी धारा ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "Om jaya śiva oṃkārā, svāmī jaya śiva oṃkārā |\nbrahmā, viṣṇu, sadāśiva, arddhāṃgī dhārā ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Om, victory to Shiva Omkara! Brahma, Vishnu, and Sadashiva shine together, bearing Parvati as His half."
+        },
+        {
+          "label": "Verse 2",
+          "te": "ఏకానన చతురానన పఞ్చానన రాజే |\nహంసాసన గరూడాసన వృషవాహన సాజే ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "एकानन चतुरानन पञ्चानन राजे ।\nहंसासन गरूड़ासन वृषवाहन साजे ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "ekānana caturānana pañcānana rāje |\nhaṃsāsana garūṛāsana vṛṣavāhana sāje ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Shining with one, four, and five faces — seated on the swan, Garuda, and sacred bull Nandi."
+        },
+        {
+          "label": "Verse 3",
+          "te": "దో భుజ చార చతుర్భుజ దసభుజ అతి సోహే |\nత్రిగుణ రూప నిరఖతే త్రిభువన జన మోహే ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "दो भुज चार चतुर्भुज दसभुज अति सोहे ।\nत्रिगुण रूप निरखते त्रिभुवन जन मोहे ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "do bhuja cāra caturbhuja dasabhuja ati sohe |\ntriguṇa rūpa nirakhate tribhuvana jana mohe ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Two, four, and ten arms look radiant; beholding His threefold form enchants all beings of the three worlds."
+        },
+        {
+          "label": "Verse 4",
+          "te": "అక్షమాలా వనమాలా ముణ్డమాలా ధారీ |\nత్రిపురారీ కంసారీ కర మాలా ధారీ ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "अक्षमाला वनमाला मुण्डमाला धारी ।\nत्रिपुरारी कंसारी कर माला धारी ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "akṣamālā vanamālā muṇḍamālā dhārī |\ntripurārī kaṃsārī kara mālā dhārī ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Wearing rosaries, forest garlands, and skull garlands — Destroyer of Tripura, slayer of Kamsa, holding sacred beads."
+        },
+        {
+          "label": "Verse 5",
+          "te": "శ్వేతామ్బర పీతామ్బర బాఘమ్బర అంగే |\nసనకాదిక గరుణాదిక భూతాదిక సంగే ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "श्वेताम्बर पीताम्बर बाघम्बर अंगे ।\nसनकादिक गरुणादिक भूतादिक संगे ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "śvetāmbara pītāmbara bāghambara aṃge |\nsanakādika garuṇādika bhūtādika saṃge ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Clad in white silk, yellow silk, and tiger skin, accompanied by Sanaka and sages, Garuda, and attendants."
+        },
+        {
+          "label": "Verse 6",
+          "te": "కర కే మధ్య కమణ్డలు చక్ర త్రిశూలధారీ |\nసుఖకారీ దుఖహారీ జగపాలన కారీ ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "कर के मध्य कमण्डलु चक्र त्रिशूलधारी ।\nसुखकारी दुखहारी जगपालन कारी ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "kara ke madhya kamaṇḍalu cakra triśūladhārī |\nsukhakārī dukhahārī jagapālana kārī ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Holding kamandalu, discus, and trident — bestower of happiness, remover of sorrow, and protector of the world."
+        },
+        {
+          "label": "Verse 7",
+          "te": "బ్రహ్మా విష్ణు సదాశివ జానత అవివేకా |\nప్రణవాక్షర మధ్యే యే తీనోం ఏకా ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "ब्रह्मा विष्णु सदाशिव जानत अविवेका ।\nप्रणवाक्षर मध्ये ये तीनों एका ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "brahmā viṣṇu sadāśiva jānata avivekā |\npraṇavākṣara madhye ye tīnoṃ ekā ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Only the unwise see Brahma, Vishnu, and Sadashiva as separate; within the sacred syllable Om all three are one."
+        },
+        {
+          "label": "Verse 8",
+          "te": "లక్ష్మీ వ సావిత్రీ పార్వతీ సంగా |\nపార్వతీ అర్ద్ధాంగీ, శివలహరీ గంగా ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "लक्ष्मी व सावित्री पार्वती संगा ।\nपार्वती अर्द्धांगी, शिवलहरी गंगा ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "lakṣmī va sāvitrī pārvatī saṃgā |\npārvatī arddhāṃgī, śivalaharī gaṃgā ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Joined by Lakshmi, Savitri, and Parvati; Parvati forms His half, and Ganga flows in shimmering waves."
+        },
+        {
+          "label": "Verse 9",
+          "te": "పర్వత సోహైం పార్వతీ, శంకర కైలాసా |\nభాంగ ధతూర కా భోజన, భస్మీ మేం వాసా ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "पर्वत सोहैं पार्वती, शंकर कैलासा ।\nभांग धतूर का भोजन, भस्मी में वासा ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "parvata sohaiṃ pārvatī, śaṃkara kailāsā |\nbhāṃga dhatūra kā bhojana, bhasmī meṃ vāsā ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Parvati and Shankara grace Mount Kailasha, accepting simple offerings and dwelling smeared in sacred ash."
+        },
+        {
+          "label": "Verse 10",
+          "te": "జటా మేం గంగా బహత హై, గల ముణ్డన మాలా |\nశేష నాగ లిపటావత, ఓఢత మృగఛాలా ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "जटा में गंगा बहत है, गल मुण्डन माला ।\nशेष नाग लिपटावत, ओढ़त मृगछाला ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "jaṭā meṃ gaṃgā bahata hai, gala muṇḍana mālā |\nśeṣa nāga lipaṭāvata, oṛhata mṛgachālā ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Ganga streams through His matted locks, serpent Shesha coils about Him, and He wears deerskin as His garment."
+        },
+        {
+          "label": "Verse 11",
+          "te": "కాశీ మేం విరాజే విశ్వనాథ, నన్దీ బ్రహ్మచారీ |\nనిత ఉఠ దర్శన పావత, మహిమా అతి భారీ ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "काशी में विराजे विश्वनाथ, नन्दी ब्रह्मचारी ।\nनित उठ दर्शन पावत, महिमा अति भारी ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "kāśī meṃ virāje viśvanātha, nandī brahmacārī |\nnita uṭha darśana pāvata, mahimā ati bhārī ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Seated in Kashi as Vishwanatha with Nandi, His daily darshan carries boundless glory."
+        },
+        {
+          "label": "Verse 12",
+          "te": "త్రిగుణస్వామీ జీ కీ ఆరతీ జో కోఈ నర గావే |\nకహత శివానన్ద స్వామీ, మనవాంఛిత ఫల పావే ||\nఓం జయ శివ ఓంకారా ||",
+          "sa": "त्रिगुणस्वामी जी की आरती जो कोई नर गावे ।\nकहत शिवानन्द स्वामी, मनवांछित फल पावे ॥\nॐ जय शिव ओंकारा ॥",
+          "en": "triguṇasvāmī jī kī āratī jo koī nara gāve |\nkahata śivānanda svāmī, manavāṃchita phala pāve ||\nOm jaya śiva oṃkārā ||",
+          "meaningEn": "Swami Shivananda declares: whoever sings this aarti of the Lord of the three gunas attains their heart’s cherished wish."
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
       "titleEn": "Karpura Gauram & Shiva Mangala Harathi",
       "titleTe": "కర్పూర గౌరం & శివ మంగళ హారతి",
       "meaningEn": "Traditional camphor lamp invocation uniting Shiva and Parvati.",

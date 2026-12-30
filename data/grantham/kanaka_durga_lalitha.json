@@ -825,6 +825,1320 @@
     },
     {
       "cat": "SLOKA",
+      "titleEn": "Sri Lalitha Sahasranama Stotram (Complete Unabridged — 183 Slokas)",
+      "titleTe": "శ్రీ లలితా సహస్రనామ స్తోత్రం (సంపూర్ణం — 183 శ్లోకాలు)",
+      "author": "Vashinyadi Vagdevatas (Brahmanda Purana)",
+      "sourceLang": "Sanskrit",
+      "complete": true,
+      "meaningEn": "The complete, unabridged Sri Lalitha Sahasranama Stotram from the Brahmanda Purana — including Sankalpa, Nyasa, 4 Dhyana slokas, Panchapuja, all 183 slokas containing 1,000 sacred names of Sri Lalita Tripurasundari, and colophon.",
+      "meaningTe": "బ్రహ్మాండ పురాణంలోని సంపూర్ణ శ్రీ లలితా సహస్రనామ స్తోత్రం — న్యాసం, ధ్యానం, పంచపూజ, 183 మూల శ్లోకాలు మరియు సమాప్తి వాక్యంతో.",
+      "entries": [
+        {
+          "label": "Sankalpa & Nyasa",
+          "te": "ఓమ్ ॥\nఅస్య శ్రీ లలితా దివ్య సహస్రనామ స్తోత్ర మహామంత్రస్య, వశిన్యాది వాగ్దేవతా ఋషయః, అనుష్టుప్ ఛందః, శ్రీ లలితా పరాభట్టారికా మహా త్రిపుర సుందరీ దేవతా, ఐం బీజం, క్లీం శక్తిః, సౌః కీలకం, మమ ధర్మార్థ కామ మోక్ష చతుర్విధ ఫలపురుషార్థ సిద్ధ్యర్థే లలితా త్రిపురసుందరీ పరాభట్టారికా సహస్ర నామ జపే వినియోగః ॥\n\nకరన్యాసః: ఐం అంగుష్ఠాభ్యాం నమః, క్లీం తర్జనీభ్యాం నమః, సౌః మధ్యమాభ్యాం నమః, సౌః అనామికాభ్యాం నమః, క్లీం కనిష్ఠికాభ్యాం నమః, ఐం కరతల కరపృష్ఠాభ్యాం నమః ।\nఅంగన్యాసః: ఐం హృదయాయ నమః, క్లీం శిరసే స్వాహా, సౌః శిఖాయై వషట్, సౌః కవచాయ హుం, క్లీం నేత్రత్రయాయ వౌషట్, ఐం అస్త్రాయ ఫట్, భూర్భువస్సువరోమితి దిగ్బంధః ॥",
+          "sa": "ओम् ॥\nअस्य श्री ललिता दिव्य सहस्रनाम स्तोत्र महामंत्रस्य, वशिन्यादि वाग्देवता ऋषयः, अनुष्टुप् छंदः, श्री ललिता पराभट्टारिका महा त्रिपुर सुंदरी देवता, ऐं बीजं, क्लीं शक्तिः, सौः कीलकं, मम धर्मार्थ काम मोक्ष चतुर्विध फलपुरुषार्थ सिद्ध्यर्थे ललिता त्रिपुरसुंदरी पराभट्टारिका सहस्र नाम जपे विनियोगः ॥\n\nकरन्यासः: ऐं अंगुष्ठाभ्यां नमः, क्लीं तर्जनीभ्यां नमः, सौः मध्यमाभ्यां नमः, सौः अनामिकाभ्यां नमः, क्लीं कनिष्ठिकाभ्यां नमः, ऐं करतल करपृष्ठाभ्यां नमः ।\nअंगन्यासः: ऐं हृदयाय नमः, क्लीं शिरसे स्वाहा, सौः शिखायै वषट्, सौः कवचाय हुं, क्लीं नेत्रत्रयाय वौषट्, ऐं अस्त्राय फट्, भूर्भुवस्सुवरोमिति दिग्बंधः ॥",
+          "en": "om ||\nasya shree lalitaa divya sahasranaama stotra mahaamamtrasya, vashinyaadi vaagdevataa rishayah, anushtup chhamdah, shree lalitaa paraabhattaarikaa mahaa tripura sumdaree devataa, aim beejam, kleem shaktih, sauh keelakam, mama dharmaartha kaama moksha chaturvidha phalapurushaartha siddhyarthe lalitaa tripurasumdaree paraabhattaarikaa sahasra naama jape viniyogah ||\n\nkaranyaasah: aim amgushthaabhyaam namah, kleem tarjaneebhyaam namah, sauh madhyamaabhyaam namah, sauh anaamikaabhyaam namah, kleem kanishthikaabhyaam namah, aim karatala karaprishthaabhyaam namah |\namganyaasah: aim hridayaaya namah, kleem shirase svaahaa, sauh shikhaayai vashat, sauh kavachaaya hum, kleem netratrayaaya vaushat, aim astraaya phat, bhoorbhuvassuvaromiti digbamdhah ||",
+          "meaningEn": "Opening sankalpa honoring the Vashinyadi Vagdevatas as sages, Anushtup meter, and Sri Lalita Maha Tripurasundari as presiding deity."
+        },
+        {
+          "label": "Dhyanam, Panchapuja & Guru Vandanam",
+          "te": "అరుణాం కరుణా తరంగితాక్షీం ధృతపాశాంకుశ పుష్పబాణచాపామ్ ।\nఅణిమాదిభి రావృతాం మయూఖైః అహమిత్యేవ విభావయే భవానీమ్ ॥ 1 ॥\nధ్యాయేత్ పద్మాసనస్థాం వికసితవదనాం పద్మ పత్రాయతాక్షీం\nహేమాభాం పీతవస్త్రాం కరకలిత లసద్ధేమపద్మాం వరాంగీమ్ ।\nసర్వాలంకారయుక్తాం సతతమభయదాం భక్తనమ్రాం భవానీం\nశ్రీ విద్యాం శాంతమూర్తిం సకల సురనుతాం సర్వసంపత్-ప్రదాత్రీమ్ ॥ 2 ॥\nసకుంకుమ విలేపనా మళికచుంబి కస్తూరికాం\nసమంద హసితేక్షణాం సశరచాప పాశాంకుశామ్ ।\nఅశేష జనమోహినీ మరుణమాల్య భూషోజ్జ్వలాం\nజపాకుసుమ భాసురాం జపవిధౌ స్మరే దంబికామ్ ॥ 3 ॥\nసింధూరారుణ విగ్రహాం త్రిణయనాం మాణిక్య మౌళిస్ఫుర-\nత్తారానాయక శేఖరాం స్మితముఖీ మాపీన వక్షోరుహామ్ ।\nపాణిభ్యా మలిపూర్ణ రత్న చషకం రక్తోత్పలం బిభ్రతీం\nసౌమ్యాం రత్నఘటస్థ రక్త చరణాం ధ్యాయేత్పరామంబికామ్ ॥ 4 ॥\n\nపంచపూజ: లం పృథివీ తత్త్వాత్మికాయై శ్రీ లలితాదేవ్యై గంధం పరికల్పయామి । హం ఆకాశ తత్త్వాత్మికాయై పుష్పం పరికల్పయామి । యం వాయు తత్త్వాత్మికాయై ధూపం పరికల్పయామి । రం వహ్ని తత్త్వాత్మికాయై దీపం పరికల్పయామి । వం అమృత తత్త్వాత్మికాయై అమృత నైవేద్యం పరికల్పయామి । సం సర్వ తత్త్వాత్మికాయై తాంబూలాది సర్వోపచారాన్ పరికల్పయామి ॥\n\nగురుర్బ్రహ్మా గురుర్విష్ణుః గురుర్దేవో మహేశ్వరః ।\nగురుస్సాక్షాత్ పరబ్రహ్మ తస్మై శ్రీ గురవే నమః ॥",
+          "sa": "अरुणां करुणा तरंगिताक्षीं धृतपाशांकुश पुष्पबाणचापाम् ।\nअणिमादिभि रावृतां मयूखैः अहमित्येव विभावये भवानीम् ॥ 1 ॥\nध्यायेत् पद्मासनस्थां विकसितवदनां पद्म पत्रायताक्षीं\nहेमाभां पीतवस्त्रां करकलित लसद्धेमपद्मां वरांगीम् ।\nसर्वालंकारयुक्तां सततमभयदां भक्तनम्रां भवानीं\nश्री विद्यां शांतमूर्तिं सकल सुरनुतां सर्वसंपत्-प्रदात्रीम् ॥ 2 ॥\nसकुंकुम विलेपना मळिकचुंबि कस्तूरिकां\nसमंद हसितेक्षणां सशरचाप पाशांकुशाम् ।\nअशेष जनमोहिनी मरुणमाल्य भूषोज्ज्वलां\nजपाकुसुम भासुरां जपविधौ स्मरे दंबिकाम् ॥ 3 ॥\nसिंधूरारुण विग्रहां त्रिणयनां माणिक्य मौळिस्फुर-\nत्तारानायक शेखरां स्मितमुखी मापीन वक्षोरुहाम् ।\nपाणिभ्या मलिपूर्ण रत्न चषकं रक्तोत्पलं बिभ्रतीं\nसौम्यां रत्नघटस्थ रक्त चरणां ध्यायेत्परामंबिकाम् ॥ 4 ॥\n\nपंचपूज: लं पृथिवी तत्त्वात्मिकायै श्री ललितादेव्यै गंधं परिकल्पयामि । हं आकाश तत्त्वात्मिकायै पुष्पं परिकल्पयामि । यं वायु तत्त्वात्मिकायै धूपं परिकल्पयामि । रं वह्नि तत्त्वात्मिकायै दीपं परिकल्पयामि । वं अमृत तत्त्वात्मिकायै अमृत नैवेद्यं परिकल्पयामि । सं सर्व तत्त्वात्मिकायै तांबूलादि सर्वोपचारान् परिकल्पयामि ॥\n\nगुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।\nगुरुस्साक्षात् परब्रह्म तस्मै श्री गुरवे नमः ॥",
+          "en": "arunaam karunaa taramgitaaksheem dhritapaashaamkusha pushpabaanachaapaam |\nanimaadibhi raavritaam mayookhaih ahamityeva vibhaavaye bhavaaneem || 1 ||\ndhyaayet padmaasanasthaam vikasitavadanaam padma patraayataaksheem\nhemaabhaam peetavastraam karakalita lasaddhemapadmaam varaamgeem |\nsarvaalamkaarayuktaam satatamabhayadaam bhaktanamraam bhavaaneem\nshree vidyaam shaamtamoortim sakala suranutaam sarvasampat-pradaatreem || 2 ||\nsakumkuma vilepanaa malikachumbi kastoorikaam\nsamamda hasitekshanaam sasharachaapa paashaamkushaam |\nashesha janamohinee marunamaalya bhooshojjvalaam\njapaakusuma bhaasuraam japavidhau smare dambikaam || 3 ||\nsimdhooraaruna vigrahaam trinayanaam maanikya maulisphura-\nttaaraanaayaka shekharaam smitamukhee maapeena vakshoruhaam |\npaanibhyaa malipoorna ratna chashakam raktotpalam bibhrateem\nsaumyaam ratnaghatastha rakta charanaam dhyaayetparaamambikaam || 4 ||\n\npamchapooja: lam prithivee tattvaatmikaayai shree lalitaadevyai gamdham parikalpayaami | ham aakaasha tattvaatmikaayai pushpam parikalpayaami | yam vaayu tattvaatmikaayai dhoopam parikalpayaami | ram vahni tattvaatmikaayai deepam parikalpayaami | vam amrita tattvaatmikaayai amrita naivedyam parikalpayaami | sam sarva tattvaatmikaayai taamboolaadi sarvopachaaraan parikalpayaami ||\n\ngururbrahmaa gururvishnuh gururdevo maheshvarah |\ngurussaakshaat parabrahma tasmai shree gurave namah ||",
+          "meaningEn": "All 4 Dhyana slokas meditating on Mother Lalita Tripurasundari, mental Panchapuja, and Guru salutation."
+        },
+        {
+          "label": "Sloka 1",
+          "te": "హరిః ఓం\nశ్రీమాతా, శ్రీమహారాజ్ఞీ, శ్రీమత్-సింహాసనేశ్వరీ ।\nచిదగ్ని-కుండ-సంభూతా, దేవకార్య-సముద్యతా ॥ 1 ॥",
+          "sa": "हरिः ॐ\nश्रीमाता, श्रीमहाराज्ञी, श्रीमत्-सिंहासनेश्वरी ।\nचिदग्नि-कुंड-संभूता, देवकार्य-समुद्यता ॥ 1 ॥",
+          "en": "harih om\nshreemaataa, shreemahaaraajnyee, shreemat-simhaasaneshvaree |\nchidagni-kumda-sambhootaa, devakaarya-samudyataa || 1 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 2",
+          "te": "ఉద్యద్భాను-సహస్రాభా, చతుర్బాహు-సమన్వితా ।\nరాగస్వరూప-పాశాఢ్యా, క్రోధాకారాంకుశోజ్జ్వలా ॥ 2 ॥",
+          "sa": "उद्यद्भानु-सहस्राभा, चतुर्बाहु-समन्विता ।\nरागस्वरूप-पाशाढ्या, क्रोधाकारांकुशोज्ज्वला ॥ 2 ॥",
+          "en": "udyadbhaanu-sahasraabhaa, chaturbaahu-samanvitaa |\nraagasvaroopa-paashaadhyaa, krodhaakaaraamkushojjvalaa || 2 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 3",
+          "te": "మనోరూపేక్షు-కోదండా, పంచతన్మాత్ర-సాయకా ।\nనిజారుణ ప్రభాపూర మజ్జద్-బ్రహ్మాండమండలా ॥ 3 ॥",
+          "sa": "मनोरूपेक्षु-कोदंडा, पंचतन्मात्र-सायका ।\nनिजारुण प्रभापूर मज्जद्-ब्रह्मांडमंडला ॥ 3 ॥",
+          "en": "manoroopekshu-kodamdaa, pamchatanmaatra-saayakaa |\nnijaaruna prabhaapoora majjad-brahmaamdamamdalaa || 3 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 4",
+          "te": "చంపకాశోక పున్నాగ సౌగంధిక లసత్కచా ।\nకురువింద మణిశ్రేణీ కనత్కోటీర మండితా ॥ 4 ॥",
+          "sa": "चंपकाशोक पुन्नाग सौगंधिक लसत्कचा ।\nकुरुविंद मणिश्रेणी कनत्कोटीर मंडिता ॥ 4 ॥",
+          "en": "champakaashoka punnaaga saugamdhika lasatkachaa |\nkuruvimda manishrenee kanatkoteera mamditaa || 4 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 5",
+          "te": "అష్టమీ చంద్ర విభ్రాజ దళికస్థల శోభితా ।\nముఖచంద్ర కళంకాభ మృగనాభి విశేషకా ॥ 5 ॥",
+          "sa": "अष्टमी चंद्र विभ्राज दळिकस्थल शोभिता ।\nमुखचंद्र कळंकाभ मृगनाभि विशेषका ॥ 5 ॥",
+          "en": "ashtamee chamdra vibhraaja dalikasthala shobhitaa |\nmukhachamdra kalamkaabha mriganaabhi visheshakaa || 5 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 6",
+          "te": "వదనస్మర మాంగల్య గృహతోరణ చిల్లికా ।\nవక్త్రలక్ష్మీ పరీవాహ చలన్మీనాభ లోచనా ॥ 6 ॥",
+          "sa": "वदनस्मर मांगल्य गृहतोरण चिल्लिका ।\nवक्त्रलक्ष्मी परीवाह चलन्मीनाभ लोचना ॥ 6 ॥",
+          "en": "vadanasmara maamgalya grihatorana chillikaa |\nvaktralakshmee pareevaaha chalanmeenaabha lochanaa || 6 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 7",
+          "te": "నవచంపక పుష్పాభ నాసాదండ విరాజితా ।\nతారాకాంతి తిరస్కారి నాసాభరణ భాసురా ॥ 7 ॥",
+          "sa": "नवचंपक पुष्पाभ नासादंड विराजिता ।\nताराकांति तिरस्कारि नासाभरण भासुरा ॥ 7 ॥",
+          "en": "navachampaka pushpaabha naasaadamda viraajitaa |\ntaaraakaamti tiraskaari naasaabharana bhaasuraa || 7 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 8",
+          "te": "కదంబ మంజరీకౢప్త కర్ణపూర మనోహరా ।\nతాటంక యుగళీభూత తపనోడుప మండలా ॥ 8 ॥",
+          "sa": "कदंब मंजरीकप्त कर्णपूर मनोहरा ।\nताटंक युगळीभूत तपनोडुप मंडला ॥ 8 ॥",
+          "en": "kadamba mamjareekapta karnapoora manoharaa |\ntaatamka yugaleebhoota tapanodupa mamdalaa || 8 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 9",
+          "te": "పద్మరాగ శిలాదర్శ పరిభావి కపోలభూః ।\nనవవిద్రుమ బింబశ్రీ న్యక్కారి రదనచ్ఛదా ॥ 9 ॥",
+          "sa": "पद्मराग शिलादर्श परिभावि कपोलभूः ।\nनवविद्रुम बिंबश्री न्यक्कारि रदनच्छदा ॥ 9 ॥",
+          "en": "padmaraaga shilaadarsha paribhaavi kapolabhooh |\nnavavidruma bimbashree nyakkaari radanachchhadaa || 9 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 10",
+          "te": "శుద్ధ విద్యాంకురాకార ద్విజపంక్తి ద్వయోజ్జ్వలా ।\nకర్పూరవీటి కామోద సమాకర్షద్దిగంతరా ॥ 10 ॥",
+          "sa": "शुद्ध विद्यांकुराकार द्विजपंक्ति द्वयोज्ज्वला ।\nकर्पूरवीटि कामोद समाकर्षद्दिगंतरा ॥ 10 ॥",
+          "en": "shuddha vidyaamkuraakaara dvijapamkti dvayojjvalaa |\nkarpooraveeti kaamoda samaakarshaddigamtaraa || 10 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 11",
+          "te": "నిజసల్లాప మాధుర్య వినిర్భర్త్సిత కచ్ఛపీ ।\nమందస్మిత ప్రభాపూర మజ్జత్-కామేశ మానసా ॥ 11 ॥",
+          "sa": "निजसल्लाप माधुर्य विनिर्भर्त्सित कच्छपी ।\nमंदस्मित प्रभापूर मज्जत्-कामेश मानसा ॥ 11 ॥",
+          "en": "nijasallaapa maadhurya vinirbhartsita kachchhapee |\nmamdasmita prabhaapoora majjat-kaamesha maanasaa || 11 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 12",
+          "te": "అనాకలిత సాదృశ్య చుబుక శ్రీ విరాజితా ।\nకామేశబద్ధ మాంగల్య సూత్రశోభిత కంధరా ॥ 12 ॥",
+          "sa": "अनाकलित सादृश्य चुबुक श्री विराजिता ।\nकामेशबद्ध मांगल्य सूत्रशोभित कंधरा ॥ 12 ॥",
+          "en": "anaakalita saadrishya chubuka shree viraajitaa |\nkaameshabaddha maamgalya sootrashobhita kamdharaa || 12 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 13",
+          "te": "కనకాంగద కేయూర కమనీయ భుజాన్వితా ।\nరత్నగ్రైవేయ చింతాక లోలముక్తా ఫలాన్వితా ॥ 13 ॥",
+          "sa": "कनकांगद केयूर कमनीय भुजान्विता ।\nरत्नग्रैवेय चिंताक लोलमुक्ता फलान्विता ॥ 13 ॥",
+          "en": "kanakaamgada keyoora kamaneeya bhujaanvitaa |\nratnagraiveya chimtaaka lolamuktaa phalaanvitaa || 13 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 14",
+          "te": "కామేశ్వర ప్రేమరత్న మణి ప్రతిపణస్తనీ ।\nనాభ్యాలవాల రోమాళి లతాఫల కుచద్వయీ ॥ 14 ॥",
+          "sa": "कामेश्वर प्रेमरत्न मणि प्रतिपणस्तनी ।\nनाभ्यालवाल रोमाळि लताफल कुचद्वयी ॥ 14 ॥",
+          "en": "kaameshvara premaratna mani pratipanastanee |\nnaabhyaalavaala romaali lataaphala kuchadvayee || 14 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 15",
+          "te": "లక్ష్యరోమలతా ధారతా సమున్నేయ మధ్యమా ।\nస్తనభార దళన్-మధ్య పట్టబంధ వళిత్రయా ॥ 15 ॥",
+          "sa": "लक्ष्यरोमलता धारता समुन्नेय मध्यमा ।\nस्तनभार दळन्-मध्य पट्टबंध वळित्रया ॥ 15 ॥",
+          "en": "lakshyaromalataa dhaarataa samunneya madhyamaa |\nstanabhaara dalan-madhya pattabamdha valitrayaa || 15 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 16",
+          "te": "అరుణారుణ కౌసుంభ వస్త్ర భాస్వత్-కటీతటీ ।\nరత్నకింకిణి కారమ్య రశనాదామ భూషితా ॥ 16 ॥",
+          "sa": "अरुणारुण कौसुंभ वस्त्र भास्वत्-कटीतटी ।\nरत्नकिंकिणि कारम्य रशनादाम भूषिता ॥ 16 ॥",
+          "en": "arunaaruna kausumbha vastra bhaasvat-kateetatee |\nratnakimkini kaaramya rashanaadaama bhooshitaa || 16 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 17",
+          "te": "కామేశ జ్ఞాత సౌభాగ్య మార్దవోరు ద్వయాన్వితా ।\nమాణిక్య మకుటాకార జానుద్వయ విరాజితా ॥ 17 ॥",
+          "sa": "कामेश ज्ञात सौभाग्य मार्दवोरु द्वयान्विता ।\nमाणिक्य मकुटाकार जानुद्वय विराजिता ॥ 17 ॥",
+          "en": "kaamesha jnyaata saubhaagya maardavoru dvayaanvitaa |\nmaanikya makutaakaara jaanudvaya viraajitaa || 17 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 18",
+          "te": "ఇంద్రగోప పరిక్షిప్త స్మర తూణాభ జంఘికా ।\nగూఢగుల్ఫా కూర్మపృష్ఠ జయిష్ణు ప్రపదాన్వితా ॥ 18 ॥",
+          "sa": "इंद्रगोप परिक्षिप्त स्मर तूणाभ जंघिका ।\nगूढगुल्फा कूर्मपृष्ठ जयिष्णु प्रपदान्विता ॥ 18 ॥",
+          "en": "imdragopa parikshipta smara toonaabha jamghikaa |\ngoodhagulphaa koormaprishtha jayishnu prapadaanvitaa || 18 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 19",
+          "te": "నఖదీధితి సంఛన్న నమజ్జన తమోగుణా ।\nపదద్వయ ప్రభాజాల పరాకృత సరోరుహా ॥ 19 ॥",
+          "sa": "नखदीधिति संछन्न नमज्जन तमोगुणा ।\nपदद्वय प्रभाजाल पराकृत सरोरुहा ॥ 19 ॥",
+          "en": "nakhadeedhiti samchhanna namajjana tamogunaa |\npadadvaya prabhaajaala paraakrita saroruhaa || 19 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 20",
+          "te": "శింజాన మణిమంజీర మండిత శ్రీ పదాంబుజా ।\nమరాళీ మందగమనా, మహాలావణ్య శేవధిః ॥ 20 ॥",
+          "sa": "शिंजान मणिमंजीर मंडित श्री पदांबुजा ।\nमराळी मंदगमना, महालावण्य शेवधिः ॥ 20 ॥",
+          "en": "shimjaana manimamjeera mamdita shree padaambujaa |\nmaraalee mamdagamanaa, mahaalaavanya shevadhih || 20 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 21",
+          "te": "సర్వారుణాఽనవద్యాంగీ సర్వాభరణ భూషితా ।\nశివకామేశ్వరాంకస్థా, శివా, స్వాధీన వల్లభా ॥ 21 ॥",
+          "sa": "सर्वारुणाऽनवद्यांगी सर्वाभरण भूषिता ।\nशिवकामेश्वरांकस्था, शिवा, स्वाधीन वल्लभा ॥ 21 ॥",
+          "en": "sarvaarunaa'navadyaamgee sarvaabharana bhooshitaa |\nshivakaameshvaraamkasthaa, shivaa, svaadheena vallabhaa || 21 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 22",
+          "te": "సుమేరు మధ్యశృంగస్థా, శ్రీమన్నగర నాయికా ।\nచింతామణి గృహాంతస్థా, పంచబ్రహ్మాసనస్థితా ॥ 22 ॥",
+          "sa": "सुमेरु मध्यशृंगस्था, श्रीमन्नगर नायिका ।\nचिंतामणि गृहांतस्था, पंचब्रह्मासनस्थिता ॥ 22 ॥",
+          "en": "sumeru madhyashrimgasthaa, shreemannagara naayikaa |\nchimtaamani grihaamtasthaa, pamchabrahmaasanasthitaa || 22 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 23",
+          "te": "మహాపద్మాటవీ సంస్థా, కదంబ వనవాసినీ ।\nసుధాసాగర మధ్యస్థా, కామాక్షీ, కామదాయినీ ॥ 23 ॥",
+          "sa": "महापद्माटवी संस्था, कदंब वनवासिनी ।\nसुधासागर मध्यस्था, कामाक्षी, कामदायिनी ॥ 23 ॥",
+          "en": "mahaapadmaatavee samsthaa, kadamba vanavaasinee |\nsudhaasaagara madhyasthaa, kaamaakshee, kaamadaayinee || 23 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 24",
+          "te": "దేవర్షి గణసంఘాత స్తూయమానాత్మ వైభవా ।\nభండాసుర వధోద్యుక్త శక్తిసేనా సమన్వితా ॥ 24 ॥",
+          "sa": "देवर्षि गणसंघात स्तूयमानात्म वैभवा ।\nभंडासुर वधोद्युक्त शक्तिसेना समन्विता ॥ 24 ॥",
+          "en": "devarshi ganasamghaata stooyamaanaatma vaibhavaa |\nbhamdaasura vadhodyukta shaktisenaa samanvitaa || 24 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 25",
+          "te": "సంపత్కరీ సమారూఢ సింధుర వ్రజసేవితా ।\nఅశ్వారూఢాధిష్ఠితాశ్వ కోటికోటి భిరావృతా ॥ 25 ॥",
+          "sa": "संपत्करी समारूढ सिंधुर व्रजसेविता ।\nअश्वारूढाधिष्ठिताश्व कोटिकोटि भिरावृता ॥ 25 ॥",
+          "en": "sampatkaree samaaroodha simdhura vrajasevitaa |\nashvaaroodhaadhishthitaashva kotikoti bhiraavritaa || 25 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 26",
+          "te": "చక్రరాజ రథారూఢ సర్వాయుధ పరిష్కృతా ।\nగేయచక్ర రథారూఢ మంత్రిణీ పరిసేవితా ॥ 26 ॥",
+          "sa": "चक्रराज रथारूढ सर्वायुध परिष्कृता ।\nगेयचक्र रथारूढ मंत्रिणी परिसेविता ॥ 26 ॥",
+          "en": "chakraraaja rathaaroodha sarvaayudha parishkritaa |\ngeyachakra rathaaroodha mamtrinee parisevitaa || 26 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 27",
+          "te": "కిరిచక్ర రథారూఢ దండనాథా పురస్కృతా ।\nజ్వాలామాలిని కాక్షిప్త వహ్నిప్రాకార మధ్యగా ॥ 27 ॥",
+          "sa": "किरिचक्र रथारूढ दंडनाथा पुरस्कृता ।\nज्वालामालिनि काक्षिप्त वह्निप्राकार मध्यगा ॥ 27 ॥",
+          "en": "kirichakra rathaaroodha damdanaathaa puraskritaa |\njvaalaamaalini kaakshipta vahnipraakaara madhyagaa || 27 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 28",
+          "te": "భండసైన్య వధోద్యుక్త శక్తి విక్రమహర్షితా ।\nనిత్యా పరాక్రమాటోప నిరీక్షణ సముత్సుకా ॥ 28 ॥",
+          "sa": "भंडसैन्य वधोद्युक्त शक्ति विक्रमहर्षिता ।\nनित्या पराक्रमाटोप निरीक्षण समुत्सुका ॥ 28 ॥",
+          "en": "bhamdasainya vadhodyukta shakti vikramaharshitaa |\nnityaa paraakramaatopa nireekshana samutsukaa || 28 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 29",
+          "te": "భండపుత్ర వధోద్యుక్త బాలావిక్రమ నందితా ।\nమంత్రిణ్యంబా విరచిత విషంగ వధతోషితా ॥ 29 ॥",
+          "sa": "भंडपुत्र वधोद्युक्त बालाविक्रम नंदिता ।\nमंत्रिण्यंबा विरचित विषंग वधतोषिता ॥ 29 ॥",
+          "en": "bhamdaputra vadhodyukta baalaavikrama namditaa |\nmamtrinyambaa virachita vishamga vadhatoshitaa || 29 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 30",
+          "te": "విశుక్ర ప్రాణహరణ వారాహీ వీర్యనందితా ।\nకామేశ్వర ముఖాలోక కల్పిత శ్రీ గణేశ్వరా ॥ 30 ॥",
+          "sa": "विशुक्र प्राणहरण वाराही वीर्यनंदिता ।\nकामेश्वर मुखालोक कल्पित श्री गणेश्वरा ॥ 30 ॥",
+          "en": "vishukra praanaharana vaaraahee veeryanamditaa |\nkaameshvara mukhaaloka kalpita shree ganeshvaraa || 30 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 31",
+          "te": "మహాగణేశ నిర్భిన్న విఘ్నయంత్ర ప్రహర్షితా ।\nభండాసురేంద్ర నిర్ముక్త శస్త్ర ప్రత్యస్త్ర వర్షిణీ ॥ 31 ॥",
+          "sa": "महागणेश निर्भिन्न विघ्नयंत्र प्रहर्षिता ।\nभंडासुरेंद्र निर्मुक्त शस्त्र प्रत्यस्त्र वर्षिणी ॥ 31 ॥",
+          "en": "mahaaganesha nirbhinna vighnayamtra praharshitaa |\nbhamdaasuremdra nirmukta shastra pratyastra varshinee || 31 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 32",
+          "te": "కరాంగుళి నఖోత్పన్న నారాయణ దశాకృతిః ।\nమహాపాశుపతాస్త్రాగ్ని నిర్దగ్ధాసుర సైనికా ॥ 32 ॥",
+          "sa": "करांगुळि नखोत्पन्न नारायण दशाकृतिः ।\nमहापाशुपतास्त्राग्नि निर्दग्धासुर सैनिका ॥ 32 ॥",
+          "en": "karaamguli nakhotpanna naaraayana dashaakritih |\nmahaapaashupataastraagni nirdagdhaasura sainikaa || 32 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 33",
+          "te": "కామేశ్వరాస్త్ర నిర్దగ్ధ సభండాసుర శూన్యకా ।\nబ్రహ్మోపేంద్ర మహేంద్రాది దేవసంస్తుత వైభవా ॥ 33 ॥",
+          "sa": "कामेश्वरास्त्र निर्दग्ध सभंडासुर शून्यका ।\nब्रह्मोपेंद्र महेंद्रादि देवसंस्तुत वैभवा ॥ 33 ॥",
+          "en": "kaameshvaraastra nirdagdha sabhamdaasura shoonyakaa |\nbrahmopemdra mahemdraadi devasamstuta vaibhavaa || 33 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 34",
+          "te": "హరనేత్రాగ్ని సందగ్ధ కామ సంజీవనౌషధిః ।\nశ్రీమద్వాగ్భవ కూటైక స్వరూప ముఖపంకజా ॥ 34 ॥",
+          "sa": "हरनेत्राग्नि संदग्ध काम संजीवनौषधिः ।\nश्रीमद्वाग्भव कूटैक स्वरूप मुखपंकजा ॥ 34 ॥",
+          "en": "haranetraagni samdagdha kaama samjeevanaushadhih |\nshreemadvaagbhava kootaika svaroopa mukhapamkajaa || 34 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 35",
+          "te": "కంఠాధః కటిపర్యంత మధ్యకూట స్వరూపిణీ ।\nశక్తికూటైక తాపన్న కట్యధోభాగ ధారిణీ ॥ 35 ॥",
+          "sa": "कंठाधः कटिपर्यंत मध्यकूट स्वरूपिणी ।\nशक्तिकूटैक तापन्न कट्यधोभाग धारिणी ॥ 35 ॥",
+          "en": "kamthaadhah katiparyamta madhyakoota svaroopinee |\nshaktikootaika taapanna katyadhobhaaga dhaarinee || 35 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 36",
+          "te": "మూలమంత్రాత్మికా, మూలకూట త్రయ కళేవరా ।\nకుళామృతైక రసికా, కుళసంకేత పాలినీ ॥ 36 ॥",
+          "sa": "मूलमंत्रात्मिका, मूलकूट त्रय कळेवरा ।\nकुळामृतैक रसिका, कुळसंकेत पालिनी ॥ 36 ॥",
+          "en": "moolamamtraatmikaa, moolakoota traya kalevaraa |\nkulaamritaika rasikaa, kulasamketa paalinee || 36 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 37",
+          "te": "కుళాంగనా, కుళాంతఃస్థా, కౌళినీ, కుళయోగినీ ।\nఅకుళా, సమయాంతఃస్థా, సమయాచార తత్పరా ॥ 37 ॥",
+          "sa": "कुळांगना, कुळांतःस्था, कौळिनी, कुळयोगिनी ।\nअकुळा, समयांतःस्था, समयाचार तत्परा ॥ 37 ॥",
+          "en": "kulaamganaa, kulaamtahsthaa, kaulinee, kulayoginee |\nakulaa, samayaamtahsthaa, samayaachaara tatparaa || 37 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 38",
+          "te": "మూలాధారైక నిలయా, బ్రహ్మగ్రంథి విభేదినీ ।\nమణిపూరాంత రుదితా, విష్ణుగ్రంథి విభేదినీ ॥ 38 ॥",
+          "sa": "मूलाधारैक निलया, ब्रह्मग्रंथि विभेदिनी ।\nमणिपूरांत रुदिता, विष्णुग्रंथि विभेदिनी ॥ 38 ॥",
+          "en": "moolaadhaaraika nilayaa, brahmagramthi vibhedinee |\nmanipooraamta ruditaa, vishnugramthi vibhedinee || 38 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 39",
+          "te": "ఆజ్ఞా చక్రాంతరాళస్థా, రుద్రగ్రంథి విభేదినీ ।\nసహస్రారాంబుజా రూఢా, సుధాసారాభి వర్షిణీ ॥ 39 ॥",
+          "sa": "आज्ञा चक्रांतराळस्था, रुद्रग्रंथि विभेदिनी ।\nसहस्रारांबुजा रूढा, सुधासाराभि वर्षिणी ॥ 39 ॥",
+          "en": "aajnyaa chakraamtaraalasthaa, rudragramthi vibhedinee |\nsahasraaraambujaa roodhaa, sudhaasaaraabhi varshinee || 39 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 40",
+          "te": "తటిల్లతా సమరుచిః, షట్-చక్రోపరి సంస్థితా ।\nమహాశక్తిః, కుండలినీ, బిసతంతు తనీయసీ ॥ 40 ॥",
+          "sa": "तटिल्लता समरुचिः, षट्-चक्रोपरि संस्थिता ।\nमहाशक्तिः, कुंडलिनी, बिसतंतु तनीयसी ॥ 40 ॥",
+          "en": "tatillataa samaruchih, shat-chakropari samsthitaa |\nmahaashaktih, kumdalinee, bisatamtu taneeyasee || 40 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 41",
+          "te": "భవానీ, భావనాగమ్యా, భవారణ్య కుఠారికా ।\nభద్రప్రియా, భద్రమూర్తి, ర్భక్తసౌభాగ్య దాయినీ ॥ 41 ॥",
+          "sa": "भवानी, भावनागम्या, भवारण्य कुठारिका ।\nभद्रप्रिया, भद्रमूर्ति, र्भक्तसौभाग्य दायिनी ॥ 41 ॥",
+          "en": "bhavaanee, bhaavanaagamyaa, bhavaaranya kuthaarikaa |\nbhadrapriyaa, bhadramoorti, rbhaktasaubhaagya daayinee || 41 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 42",
+          "te": "భక్తిప్రియా, భక్తిగమ్యా, భక్తివశ్యా, భయాపహా ।\nశాంభవీ, శారదారాధ్యా, శర్వాణీ, శర్మదాయినీ ॥ 42 ॥",
+          "sa": "भक्तिप्रिया, भक्तिगम्या, भक्तिवश्या, भयापहा ।\nशांभवी, शारदाराध्या, शर्वाणी, शर्मदायिनी ॥ 42 ॥",
+          "en": "bhaktipriyaa, bhaktigamyaa, bhaktivashyaa, bhayaapahaa |\nshaambhavee, shaaradaaraadhyaa, sharvaanee, sharmadaayinee || 42 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 43",
+          "te": "శాంకరీ, శ్రీకరీ, సాధ్వీ, శరచ్చంద్రనిభాననా ।\nశాతోదరీ, శాంతిమతీ, నిరాధారా, నిరంజనా ॥ 43 ॥",
+          "sa": "शांकरी, श्रीकरी, साध्वी, शरच्चंद्रनिभानना ।\nशातोदरी, शांतिमती, निराधारा, निरंजना ॥ 43 ॥",
+          "en": "shaamkaree, shreekaree, saadhvee, sharachchamdranibhaananaa |\nshaatodaree, shaamtimatee, niraadhaaraa, niramjanaa || 43 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 44",
+          "te": "నిర్లేపా, నిర్మలా, నిత్యా, నిరాకారా, నిరాకులా ।\nనిర్గుణా, నిష్కళా, శాంతా, నిష్కామా, నిరుపప్లవా ॥ 44 ॥",
+          "sa": "निर्लेपा, निर्मला, नित्या, निराकारा, निराकुला ।\nनिर्गुणा, निष्कळा, शांता, निष्कामा, निरुपप्लवा ॥ 44 ॥",
+          "en": "nirlepaa, nirmalaa, nityaa, niraakaaraa, niraakulaa |\nnirgunaa, nishkalaa, shaamtaa, nishkaamaa, nirupaplavaa || 44 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 45",
+          "te": "నిత్యముక్తా, నిర్వికారా, నిష్ప్రపంచా, నిరాశ్రయా ।\nనిత్యశుద్ధా, నిత్యబుద్ధా, నిరవద్యా, నిరంతరా ॥ 45 ॥",
+          "sa": "नित्यमुक्ता, निर्विकारा, निष्प्रपंचा, निराश्रया ।\nनित्यशुद्धा, नित्यबुद्धा, निरवद्या, निरंतरा ॥ 45 ॥",
+          "en": "nityamuktaa, nirvikaaraa, nishprapamchaa, niraashrayaa |\nnityashuddhaa, nityabuddhaa, niravadyaa, niramtaraa || 45 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 46",
+          "te": "నిష్కారణా, నిష్కళంకా, నిరుపాధి, ర్నిరీశ్వరా ।\nనీరాగా, రాగమథనీ, నిర్మదా, మదనాశినీ ॥ 46 ॥",
+          "sa": "निष्कारणा, निष्कळंका, निरुपाधि, र्निरीश्वरा ।\nनीरागा, रागमथनी, निर्मदा, मदनाशिनी ॥ 46 ॥",
+          "en": "nishkaaranaa, nishkalamkaa, nirupaadhi, rnireeshvaraa |\nneeraagaa, raagamathanee, nirmadaa, madanaashinee || 46 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 47",
+          "te": "నిశ్చింతా, నిరహంకారా, నిర్మోహా, మోహనాశినీ ।\nనిర్మమా, మమతాహంత్రీ, నిష్పాపా, పాపనాశినీ ॥ 47 ॥",
+          "sa": "निश्चिंता, निरहंकारा, निर्मोहा, मोहनाशिनी ।\nनिर्ममा, ममताहंत्री, निष्पापा, पापनाशिनी ॥ 47 ॥",
+          "en": "nishchimtaa, nirahamkaaraa, nirmohaa, mohanaashinee |\nnirmamaa, mamataahamtree, nishpaapaa, paapanaashinee || 47 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 48",
+          "te": "నిష్క్రోధా, క్రోధశమనీ, నిర్లోభా, లోభనాశినీ ।\nనిఃసంశయా, సంశయఘ్నీ, నిర్భవా, భవనాశినీ ॥ 48 ॥",
+          "sa": "निष्क्रोधा, क्रोधशमनी, निर्लोभा, लोभनाशिनी ।\nनिःसंशया, संशयघ्नी, निर्भवा, भवनाशिनी ॥ 48 ॥",
+          "en": "nishkrodhaa, krodhashamanee, nirlobhaa, lobhanaashinee |\nnihsamshayaa, samshayaghnee, nirbhavaa, bhavanaashinee || 48 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 49",
+          "te": "నిర్వికల్పా, నిరాబాధా, నిర్భేదా, భేదనాశినీ ।\nనిర్నాశా, మృత్యుమథనీ, నిష్క్రియా, నిష్పరిగ్రహా ॥ 49 ॥",
+          "sa": "निर्विकल्पा, निराबाधा, निर्भेदा, भेदनाशिनी ।\nनिर्नाशा, मृत्युमथनी, निष्क्रिया, निष्परिग्रहा ॥ 49 ॥",
+          "en": "nirvikalpaa, niraabaadhaa, nirbhedaa, bhedanaashinee |\nnirnaashaa, mrityumathanee, nishkriyaa, nishparigrahaa || 49 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 50",
+          "te": "నిస్తులా, నీలచికురా, నిరపాయా, నిరత్యయా ।\nదుర్లభా, దుర్గమా, దుర్గా, దుఃఖహంత్రీ, సుఖప్రదా ॥ 50 ॥",
+          "sa": "निस्तुला, नीलचिकुरा, निरपाया, निरत्यया ।\nदुर्लभा, दुर्गमा, दुर्गा, दुःखहंत्री, सुखप्रदा ॥ 50 ॥",
+          "en": "nistulaa, neelachikuraa, nirapaayaa, niratyayaa |\ndurlabhaa, durgamaa, durgaa, duhkhahamtree, sukhapradaa || 50 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 51",
+          "te": "దుష్టదూరా, దురాచార శమనీ, దోషవర్జితా ।\nసర్వజ్ఞా, సాంద్రకరుణా, సమానాధికవర్జితా ॥ 51 ॥",
+          "sa": "दुष्टदूरा, दुराचार शमनी, दोषवर्जिता ।\nसर्वज्ञा, सांद्रकरुणा, समानाधिकवर्जिता ॥ 51 ॥",
+          "en": "dushtadooraa, duraachaara shamanee, doshavarjitaa |\nsarvajnyaa, saamdrakarunaa, samaanaadhikavarjitaa || 51 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 52",
+          "te": "సర్వశక్తిమయీ, సర్వమంగళా, సద్గతిప్రదా ।\nసర్వేశ్వరీ, సర్వమయీ, సర్వమంత్ర స్వరూపిణీ ॥ 52 ॥",
+          "sa": "सर्वशक्तिमयी, सर्वमंगळा, सद्गतिप्रदा ।\nसर्वेश्वरी, सर्वमयी, सर्वमंत्र स्वरूपिणी ॥ 52 ॥",
+          "en": "sarvashaktimayee, sarvamamgalaa, sadgatipradaa |\nsarveshvaree, sarvamayee, sarvamamtra svaroopinee || 52 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 53",
+          "te": "సర్వయంత్రాత్మికా, సర్వతంత్రరూపా, మనోన్మనీ ।\nమాహేశ్వరీ, మహాదేవీ, మహాలక్ష్మీ, ర్మృడప్రియా ॥ 53 ॥",
+          "sa": "सर्वयंत्रात्मिका, सर्वतंत्ररूपा, मनोन्मनी ।\nमाहेश्वरी, महादेवी, महालक्ष्मी, र्मृडप्रिया ॥ 53 ॥",
+          "en": "sarvayamtraatmikaa, sarvatamtraroopaa, manonmanee |\nmaaheshvaree, mahaadevee, mahaalakshmee, rmridapriyaa || 53 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 54",
+          "te": "మహారూపా, మహాపూజ్యా, మహాపాతక నాశినీ ।\nమహామాయా, మహాసత్త్వా, మహాశక్తి ర్మహారతిః ॥ 54 ॥",
+          "sa": "महारूपा, महापूज्या, महापातक नाशिनी ।\nमहामाया, महासत्त्वा, महाशक्ति र्महारतिः ॥ 54 ॥",
+          "en": "mahaaroopaa, mahaapoojyaa, mahaapaataka naashinee |\nmahaamaayaa, mahaasattvaa, mahaashakti rmahaaratih || 54 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 55",
+          "te": "మహాభోగా, మహైశ్వర్యా, మహావీర్యా, మహాబలా ।\nమహాబుద్ధి, ర్మహాసిద్ధి, ర్మహాయోగేశ్వరేశ్వరీ ॥ 55 ॥",
+          "sa": "महाभोगा, महैश्वर्या, महावीर्या, महाबला ।\nमहाबुद्धि, र्महासिद्धि, र्महायोगेश्वरेश्वरी ॥ 55 ॥",
+          "en": "mahaabhogaa, mahaishvaryaa, mahaaveeryaa, mahaabalaa |\nmahaabuddhi, rmahaasiddhi, rmahaayogeshvareshvaree || 55 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 56",
+          "te": "మహాతంత్రా, మహామంత్రా, మహాయంత్రా, మహాసనా ।\nమహాయాగ క్రమారాధ్యా, మహాభైరవ పూజితా ॥ 56 ॥",
+          "sa": "महातंत्रा, महामंत्रा, महायंत्रा, महासना ।\nमहायाग क्रमाराध्या, महाभैरव पूजिता ॥ 56 ॥",
+          "en": "mahaatamtraa, mahaamamtraa, mahaayamtraa, mahaasanaa |\nmahaayaaga kramaaraadhyaa, mahaabhairava poojitaa || 56 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 57",
+          "te": "మహేశ్వర మహాకల్ప మహాతాండవ సాక్షిణీ ।\nమహాకామేశ మహిషీ, మహాత్రిపుర సుందరీ ॥ 57 ॥",
+          "sa": "महेश्वर महाकल्प महातांडव साक्षिणी ।\nमहाकामेश महिषी, महात्रिपुर सुंदरी ॥ 57 ॥",
+          "en": "maheshvara mahaakalpa mahaataamdava saakshinee |\nmahaakaamesha mahishee, mahaatripura sumdaree || 57 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 58",
+          "te": "చతుఃషష్ట్యుపచారాఢ్యా, చతుష్షష్టి కళామయీ ।\nమహా చతుష్షష్టి కోటి యోగినీ గణసేవితా ॥ 58 ॥",
+          "sa": "चतुःषष्ट्युपचाराढ्या, चतुष्षष्टि कळामयी ।\nमहा चतुष्षष्टि कोटि योगिनी गणसेविता ॥ 58 ॥",
+          "en": "chatuhshashtyupachaaraadhyaa, chatushshashti kalaamayee |\nmahaa chatushshashti koti yoginee ganasevitaa || 58 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 59",
+          "te": "మనువిద్యా, చంద్రవిద్యా, చంద్రమండలమధ్యగా ।\nచారురూపా, చారుహాసా, చారుచంద్ర కళాధరా ॥ 59 ॥",
+          "sa": "मनुविद्या, चंद्रविद्या, चंद्रमंडलमध्यगा ।\nचारुरूपा, चारुहासा, चारुचंद्र कळाधरा ॥ 59 ॥",
+          "en": "manuvidyaa, chamdravidyaa, chamdramamdalamadhyagaa |\nchaaruroopaa, chaaruhaasaa, chaaruchamdra kalaadharaa || 59 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 60",
+          "te": "చరాచర జగన్నాథా, చక్రరాజ నికేతనా ।\nపార్వతీ, పద్మనయనా, పద్మరాగ సమప్రభా ॥ 60 ॥",
+          "sa": "चराचर जगन्नाथा, चक्रराज निकेतना ।\nपार्वती, पद्मनयना, पद्मराग समप्रभा ॥ 60 ॥",
+          "en": "charaachara jagannaathaa, chakraraaja niketanaa |\npaarvatee, padmanayanaa, padmaraaga samaprabhaa || 60 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 61",
+          "te": "పంచప్రేతాసనాసీనా, పంచబ్రహ్మ స్వరూపిణీ ।\nచిన్మయీ, పరమానందా, విజ్ఞాన ఘనరూపిణీ ॥ 61 ॥",
+          "sa": "पंचप्रेतासनासीना, पंचब्रह्म स्वरूपिणी ।\nचिन्मयी, परमानंदा, विज्ञान घनरूपिणी ॥ 61 ॥",
+          "en": "pamchapretaasanaaseenaa, pamchabrahma svaroopinee |\nchinmayee, paramaanamdaa, vijnyaana ghanaroopinee || 61 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 62",
+          "te": "ధ్యానధ్యాతృ ధ్యేయరూపా, ధర్మాధర్మ వివర్జితా ।\nవిశ్వరూపా, జాగరిణీ, స్వపంతీ, తైజసాత్మికా ॥ 62 ॥",
+          "sa": "ध्यानध्यातृ ध्येयरूपा, धर्माधर्म विवर्जिता ।\nविश्वरूपा, जागरिणी, स्वपंती, तैजसात्मिका ॥ 62 ॥",
+          "en": "dhyaanadhyaatri dhyeyaroopaa, dharmaadharma vivarjitaa |\nvishvaroopaa, jaagarinee, svapamtee, taijasaatmikaa || 62 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 63",
+          "te": "సుప్తా, ప్రాజ్ఞాత్మికా, తుర్యా, సర్వావస్థా వివర్జితా ।\nసృష్టికర్త్రీ, బ్రహ్మరూపా, గోప్త్రీ, గోవిందరూపిణీ ॥ 63 ॥",
+          "sa": "सुप्ता, प्राज्ञात्मिका, तुर्या, सर्वावस्था विवर्जिता ।\nसृष्टिकर्त्री, ब्रह्मरूपा, गोप्त्री, गोविंदरूपिणी ॥ 63 ॥",
+          "en": "suptaa, praajnyaatmikaa, turyaa, sarvaavasthaa vivarjitaa |\nsrishtikartree, brahmaroopaa, goptree, govimdaroopinee || 63 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 64",
+          "te": "సంహారిణీ, రుద్రరూపా, తిరోధానకరీశ్వరీ ।\nసదాశివానుగ్రహదా, పంచకృత్య పరాయణా ॥ 64 ॥",
+          "sa": "संहारिणी, रुद्ररूपा, तिरोधानकरीश्वरी ।\nसदाशिवानुग्रहदा, पंचकृत्य परायणा ॥ 64 ॥",
+          "en": "samhaarinee, rudraroopaa, tirodhaanakareeshvaree |\nsadaashivaanugrahadaa, pamchakritya paraayanaa || 64 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 65",
+          "te": "భానుమండల మధ్యస్థా, భైరవీ, భగమాలినీ ।\nపద్మాసనా, భగవతీ, పద్మనాభ సహోదరీ ॥ 65 ॥",
+          "sa": "भानुमंडल मध्यस्था, भैरवी, भगमालिनी ।\nपद्मासना, भगवती, पद्मनाभ सहोदरी ॥ 65 ॥",
+          "en": "bhaanumamdala madhyasthaa, bhairavee, bhagamaalinee |\npadmaasanaa, bhagavatee, padmanaabha sahodaree || 65 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 66",
+          "te": "ఉన్మేష నిమిషోత్పన్న విపన్న భువనావళిః ।\nసహస్రశీర్షవదనా, సహస్రాక్షీ, సహస్రపాత్ ॥ 66 ॥",
+          "sa": "उन्मेष निमिषोत्पन्न विपन्न भुवनावळिः ।\nसहस्रशीर्षवदना, सहस्राक्षी, सहस्रपात् ॥ 66 ॥",
+          "en": "unmesha nimishotpanna vipanna bhuvanaavalih |\nsahasrasheershavadanaa, sahasraakshee, sahasrapaat || 66 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 67",
+          "te": "ఆబ్రహ్మ కీటజననీ, వర్ణాశ్రమ విధాయినీ ।\nనిజాజ్ఞారూపనిగమా, పుణ్యాపుణ్య ఫలప్రదా ॥ 67 ॥",
+          "sa": "आब्रह्म कीटजननी, वर्णाश्रम विधायिनी ।\nनिजाज्ञारूपनिगमा, पुण्यापुण्य फलप्रदा ॥ 67 ॥",
+          "en": "aabrahma keetajananee, varnaashrama vidhaayinee |\nnijaajnyaaroopanigamaa, punyaapunya phalapradaa || 67 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 68",
+          "te": "శ్రుతి సీమంత సింధూరీకృత పాదాబ్జధూళికా ।\nసకలాగమ సందోహ శుక్తిసంపుట మౌక్తికా ॥ 68 ॥",
+          "sa": "श्रुति सीमंत सिंधूरीकृत पादाब्जधूळिका ।\nसकलागम संदोह शुक्तिसंपुट मौक्तिका ॥ 68 ॥",
+          "en": "shruti seemamta simdhooreekrita paadaabjadhoolikaa |\nsakalaagama samdoha shuktisamputa mauktikaa || 68 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 69",
+          "te": "పురుషార్థప్రదా, పూర్ణా, భోగినీ, భువనేశ్వరీ ।\nఅంబికా,ఽనాది నిధనా, హరిబ్రహ్మేంద్ర సేవితా ॥ 69 ॥",
+          "sa": "पुरुषार्थप्रदा, पूर्णा, भोगिनी, भुवनेश्वरी ।\nअंबिका,ऽनादि निधना, हरिब्रह्मेंद्र सेविता ॥ 69 ॥",
+          "en": "purushaarthapradaa, poornaa, bhoginee, bhuvaneshvaree |\nambikaa,'naadi nidhanaa, haribrahmemdra sevitaa || 69 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 70",
+          "te": "నారాయణీ, నాదరూపా, నామరూప వివర్జితా ।\nహ్రీంకారీ, హ్రీమతీ, హృద్యా, హేయోపాదేయ వర్జితా ॥ 70 ॥",
+          "sa": "नारायणी, नादरूपा, नामरूप विवर्जिता ।\nह्रींकारी, ह्रीमती, हृद्या, हेयोपादेय वर्जिता ॥ 70 ॥",
+          "en": "naaraayanee, naadaroopaa, naamaroopa vivarjitaa |\nhreemkaaree, hreematee, hridyaa, heyopaadeya varjitaa || 70 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 71",
+          "te": "రాజరాజార్చితా, రాజ్ఞీ, రమ్యా, రాజీవలోచనా ।\nరంజనీ, రమణీ, రస్యా, రణత్కింకిణి మేఖలా ॥ 71 ॥",
+          "sa": "राजराजार्चिता, राज्ञी, रम्या, राजीवलोचना ।\nरंजनी, रमणी, रस्या, रणत्किंकिणि मेखला ॥ 71 ॥",
+          "en": "raajaraajaarchitaa, raajnyee, ramyaa, raajeevalochanaa |\nramjanee, ramanee, rasyaa, ranatkimkini mekhalaa || 71 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 72",
+          "te": "రమా, రాకేందువదనా, రతిరూపా, రతిప్రియా ।\nరక్షాకరీ, రాక్షసఘ్నీ, రామా, రమణలంపటా ॥ 72 ॥",
+          "sa": "रमा, राकेंदुवदना, रतिरूपा, रतिप्रिया ।\nरक्षाकरी, राक्षसघ्नी, रामा, रमणलंपटा ॥ 72 ॥",
+          "en": "ramaa, raakemduvadanaa, ratiroopaa, ratipriyaa |\nrakshaakaree, raakshasaghnee, raamaa, ramanalampataa || 72 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 73",
+          "te": "కామ్యా, కామకళారూపా, కదంబ కుసుమప్రియా ।\nకళ్యాణీ, జగతీకందా, కరుణారస సాగరా ॥ 73 ॥",
+          "sa": "काम्या, कामकळारूपा, कदंब कुसुमप्रिया ।\nकळ्याणी, जगतीकंदा, करुणारस सागरा ॥ 73 ॥",
+          "en": "kaamyaa, kaamakalaaroopaa, kadamba kusumapriyaa |\nkalyaanee, jagateekamdaa, karunaarasa saagaraa || 73 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 74",
+          "te": "కళావతీ, కళాలాపా, కాంతా, కాదంబరీప్రియా ।\nవరదా, వామనయనా, వారుణీమదవిహ్వలా ॥ 74 ॥",
+          "sa": "कळावती, कळालापा, कांता, कादंबरीप्रिया ।\nवरदा, वामनयना, वारुणीमदविह्वला ॥ 74 ॥",
+          "en": "kalaavatee, kalaalaapaa, kaamtaa, kaadambareepriyaa |\nvaradaa, vaamanayanaa, vaaruneemadavihvalaa || 74 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 75",
+          "te": "విశ్వాధికా, వేదవేద్యా, వింధ్యాచల నివాసినీ ।\nవిధాత్రీ, వేదజననీ, విష్ణుమాయా, విలాసినీ ॥ 75 ॥",
+          "sa": "विश्वाधिका, वेदवेद्या, विंध्याचल निवासिनी ।\nविधात्री, वेदजननी, विष्णुमाया, विलासिनी ॥ 75 ॥",
+          "en": "vishvaadhikaa, vedavedyaa, vimdhyaachala nivaasinee |\nvidhaatree, vedajananee, vishnumaayaa, vilaasinee || 75 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 76",
+          "te": "క్షేత్రస్వరూపా, క్షేత్రేశీ, క్షేత్ర క్షేత్రజ్ఞ పాలినీ ।\nక్షయవృద్ధి వినిర్ముక్తా, క్షేత్రపాల సమర్చితా ॥ 76 ॥",
+          "sa": "क्षेत्रस्वरूपा, क्षेत्रेशी, क्षेत्र क्षेत्रज्ञ पालिनी ।\nक्षयवृद्धि विनिर्मुक्ता, क्षेत्रपाल समर्चिता ॥ 76 ॥",
+          "en": "kshetrasvaroopaa, kshetreshee, kshetra kshetrajnya paalinee |\nkshayavriddhi vinirmuktaa, kshetrapaala samarchitaa || 76 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 77",
+          "te": "విజయా, విమలా, వంద్యా, వందారు జనవత్సలా ।\nవాగ్వాదినీ, వామకేశీ, వహ్నిమండల వాసినీ ॥ 77 ॥",
+          "sa": "विजया, विमला, वंद्या, वंदारु जनवत्सला ।\nवाग्वादिनी, वामकेशी, वह्निमंडल वासिनी ॥ 77 ॥",
+          "en": "vijayaa, vimalaa, vamdyaa, vamdaaru janavatsalaa |\nvaagvaadinee, vaamakeshee, vahnimamdala vaasinee || 77 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 78",
+          "te": "భక్తిమత్-కల్పలతికా, పశుపాశ విమోచనీ ।\nసంహృతాశేష పాషండా, సదాచార ప్రవర్తికా ॥ 78 ॥",
+          "sa": "भक्तिमत्-कल्पलतिका, पशुपाश विमोचनी ।\nसंहृताशेष पाषंडा, सदाचार प्रवर्तिका ॥ 78 ॥",
+          "en": "bhaktimat-kalpalatikaa, pashupaasha vimochanee |\nsamhritaashesha paashamdaa, sadaachaara pravartikaa || 78 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 79",
+          "te": "తాపత్రయాగ్ని సంతప్త సమాహ్లాదన చంద్రికా ।\nతరుణీ, తాపసారాధ్యా, తనుమధ్యా, తమోఽపహా ॥ 79 ॥",
+          "sa": "तापत्रयाग्नि संतप्त समाह्लादन चंद्रिका ।\nतरुणी, तापसाराध्या, तनुमध्या, तमोऽपहा ॥ 79 ॥",
+          "en": "taapatrayaagni samtapta samaahlaadana chamdrikaa |\ntarunee, taapasaaraadhyaa, tanumadhyaa, tamo'pahaa || 79 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 80",
+          "te": "చితి, స్తత్పదలక్ష్యార్థా, చిదేక రసరూపిణీ ।\nస్వాత్మానందలవీభూత బ్రహ్మాద్యానంద సంతతిః ॥ 80 ॥",
+          "sa": "चिति, स्तत्पदलक्ष्यार्था, चिदेक रसरूपिणी ।\nस्वात्मानंदलवीभूत ब्रह्माद्यानंद संततिः ॥ 80 ॥",
+          "en": "chiti, statpadalakshyaarthaa, chideka rasaroopinee |\nsvaatmaanamdalaveebhoota brahmaadyaanamda samtatih || 80 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 81",
+          "te": "పరా, ప్రత్యక్చితీ రూపా, పశ్యంతీ, పరదేవతా ।\nమధ్యమా, వైఖరీరూపా, భక్తమానస హంసికా ॥ 81 ॥",
+          "sa": "परा, प्रत्यक्चिती रूपा, पश्यंती, परदेवता ।\nमध्यमा, वैखरीरूपा, भक्तमानस हंसिका ॥ 81 ॥",
+          "en": "paraa, pratyakchitee roopaa, pashyamtee, paradevataa |\nmadhyamaa, vaikhareeroopaa, bhaktamaanasa hamsikaa || 81 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 82",
+          "te": "కామేశ్వర ప్రాణనాడీ, కృతజ్ఞా, కామపూజితా ।\nశృంగార రససంపూర్ణా, జయా, జాలంధరస్థితా ॥ 82 ॥",
+          "sa": "कामेश्वर प्राणनाडी, कृतज्ञा, कामपूजिता ।\nशृंगार रससंपूर्णा, जया, जालंधरस्थिता ॥ 82 ॥",
+          "en": "kaameshvara praananaadee, kritajnyaa, kaamapoojitaa |\nshrimgaara rasasampoornaa, jayaa, jaalamdharasthitaa || 82 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 83",
+          "te": "ఓడ్యాణ పీఠనిలయా, బిందుమండల వాసినీ ।\nరహోయాగ క్రమారాధ్యా, రహస్తర్పణ తర్పితా ॥ 83 ॥",
+          "sa": "ओड्याण पीठनिलया, बिंदुमंडल वासिनी ।\nरहोयाग क्रमाराध्या, रहस्तर्पण तर्पिता ॥ 83 ॥",
+          "en": "odyaana peethanilayaa, bimdumamdala vaasinee |\nrahoyaaga kramaaraadhyaa, rahastarpana tarpitaa || 83 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 84",
+          "te": "సద్యః ప్రసాదినీ, విశ్వసాక్షిణీ, సాక్షివర్జితా ।\nషడంగదేవతా యుక్తా, షాడ్గుణ్య పరిపూరితా ॥ 84 ॥",
+          "sa": "सद्यः प्रसादिनी, विश्वसाक्षिणी, साक्षिवर्जिता ।\nषडंगदेवता युक्ता, षाड्गुण्य परिपूरिता ॥ 84 ॥",
+          "en": "sadyah prasaadinee, vishvasaakshinee, saakshivarjitaa |\nshadamgadevataa yuktaa, shaadgunya paripooritaa || 84 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 85",
+          "te": "నిత్యక్లిన్నా, నిరుపమా, నిర్వాణ సుఖదాయినీ ।\nనిత్యా, షోడశికారూపా, శ్రీకంఠార్ధ శరీరిణీ ॥ 85 ॥",
+          "sa": "नित्यक्लिन्ना, निरुपमा, निर्वाण सुखदायिनी ।\nनित्या, षोडशिकारूपा, श्रीकंठार्ध शरीरिणी ॥ 85 ॥",
+          "en": "nityaklinnaa, nirupamaa, nirvaana sukhadaayinee |\nnityaa, shodashikaaroopaa, shreekamthaardha shareerinee || 85 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 86",
+          "te": "ప్రభావతీ, ప్రభారూపా, ప్రసిద్ధా, పరమేశ్వరీ ।\nమూలప్రకృతి రవ్యక్తా, వ్యక్తాఽవ్యక్త స్వరూపిణీ ॥ 86 ॥",
+          "sa": "प्रभावती, प्रभारूपा, प्रसिद्धा, परमेश्वरी ।\nमूलप्रकृति रव्यक्ता, व्यक्ताऽव्यक्त स्वरूपिणी ॥ 86 ॥",
+          "en": "prabhaavatee, prabhaaroopaa, prasiddhaa, parameshvaree |\nmoolaprakriti ravyaktaa, vyaktaa'vyakta svaroopinee || 86 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 87",
+          "te": "వ్యాపినీ, వివిధాకారా, విద్యాఽవిద్యా స్వరూపిణీ ।\nమహాకామేశ నయనా కుముదాహ్లాద కౌముదీ ॥ 87 ॥",
+          "sa": "व्यापिनी, विविधाकारा, विद्याऽविद्या स्वरूपिणी ।\nमहाकामेश नयना कुमुदाह्लाद कौमुदी ॥ 87 ॥",
+          "en": "vyaapinee, vividhaakaaraa, vidyaa'vidyaa svaroopinee |\nmahaakaamesha nayanaa kumudaahlaada kaumudee || 87 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 88",
+          "te": "భక్తహార్ద తమోభేద భానుమద్-భానుసంతతిః ।\nశివదూతీ, శివారాధ్యా, శివమూర్తి, శ్శివంకరీ ॥ 88 ॥",
+          "sa": "भक्तहार्द तमोभेद भानुमद्-भानुसंततिः ।\nशिवदूती, शिवाराध्या, शिवमूर्ति, श्शिवंकरी ॥ 88 ॥",
+          "en": "bhaktahaarda tamobheda bhaanumad-bhaanusamtatih |\nshivadootee, shivaaraadhyaa, shivamoorti, shshivamkaree || 88 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 89",
+          "te": "శివప్రియా, శివపరా, శిష్టేష్టా, శిష్టపూజితా ।\nఅప్రమేయా, స్వప్రకాశా, మనోవాచామ గోచరా ॥ 89 ॥",
+          "sa": "शिवप्रिया, शिवपरा, शिष्टेष्टा, शिष्टपूजिता ।\nअप्रमेया, स्वप्रकाशा, मनोवाचाम गोचरा ॥ 89 ॥",
+          "en": "shivapriyaa, shivaparaa, shishteshtaa, shishtapoojitaa |\naprameyaa, svaprakaashaa, manovaachaama gocharaa || 89 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 90",
+          "te": "చిచ్ఛక్తి, శ్చేతనారూపా, జడశక్తి, ర్జడాత్మికా ।\nగాయత్రీ, వ్యాహృతి, స్సంధ్యా, ద్విజబృంద నిషేవితా ॥ 90 ॥",
+          "sa": "चिच्छक्ति, श्चेतनारूपा, जडशक्ति, र्जडात्मिका ।\nगायत्री, व्याहृति, स्संध्या, द्विजबृंद निषेविता ॥ 90 ॥",
+          "en": "chichchhakti, shchetanaaroopaa, jadashakti, rjadaatmikaa |\ngaayatree, vyaahriti, ssamdhyaa, dvijabrimda nishevitaa || 90 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 91",
+          "te": "తత్త్వాసనా, తత్త్వమయీ, పంచకోశాంతరస్థితా ।\nనిస్సీమమహిమా, నిత్యయౌవనా, మదశాలినీ ॥ 91 ॥",
+          "sa": "तत्त्वासना, तत्त्वमयी, पंचकोशांतरस्थिता ।\nनिस्सीममहिमा, नित्ययौवना, मदशालिनी ॥ 91 ॥",
+          "en": "tattvaasanaa, tattvamayee, pamchakoshaamtarasthitaa |\nnisseemamahimaa, nityayauvanaa, madashaalinee || 91 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 92",
+          "te": "మదఘూర్ణిత రక్తాక్షీ, మదపాటల గండభూః ।\nచందన ద్రవదిగ్ధాంగీ, చాంపేయ కుసుమ ప్రియా ॥ 92 ॥",
+          "sa": "मदघूर्णित रक्ताक्षी, मदपाटल गंडभूः ।\nचंदन द्रवदिग्धांगी, चांपेय कुसुम प्रिया ॥ 92 ॥",
+          "en": "madaghoornita raktaakshee, madapaatala gamdabhooh |\nchamdana dravadigdhaamgee, chaampeya kusuma priyaa || 92 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 93",
+          "te": "కుశలా, కోమలాకారా, కురుకుళ్ళా, కులేశ్వరీ ।\nకుళకుండాలయా, కౌళ మార్గతత్పర సేవితా ॥ 93 ॥",
+          "sa": "कुशला, कोमलाकारा, कुरुकुळ्ळा, कुलेश्वरी ।\nकुळकुंडालया, कौळ मार्गतत्पर सेविता ॥ 93 ॥",
+          "en": "kushalaa, komalaakaaraa, kurukullaa, kuleshvaree |\nkulakumdaalayaa, kaula maargatatpara sevitaa || 93 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 94",
+          "te": "కుమార గణనాథాంబా, తుష్టిః, పుష్టి, ర్మతి, ర్ధృతిః ।\nశాంతిః, స్వస్తిమతీ, కాంతి, ర్నందినీ, విఘ్ననాశినీ ॥ 94 ॥",
+          "sa": "कुमार गणनाथांबा, तुष्टिः, पुष्टि, र्मति, र्धृतिः ।\nशांतिः, स्वस्तिमती, कांति, र्नंदिनी, विघ्ननाशिनी ॥ 94 ॥",
+          "en": "kumaara gananaathaambaa, tushtih, pushti, rmati, rdhritih |\nshaamtih, svastimatee, kaamti, rnamdinee, vighnanaashinee || 94 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 95",
+          "te": "తేజోవతీ, త్రినయనా, లోలాక్షీ కామరూపిణీ ।\nమాలినీ, హంసినీ, మాతా, మలయాచల వాసినీ ॥ 95 ॥",
+          "sa": "तेजोवती, त्रिनयना, लोलाक्षी कामरूपिणी ।\nमालिनी, हंसिनी, माता, मलयाचल वासिनी ॥ 95 ॥",
+          "en": "tejovatee, trinayanaa, lolaakshee kaamaroopinee |\nmaalinee, hamsinee, maataa, malayaachala vaasinee || 95 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 96",
+          "te": "సుముఖీ, నళినీ, సుభ్రూః, శోభనా, సురనాయికా ।\nకాలకంఠీ, కాంతిమతీ, క్షోభిణీ, సూక్ష్మరూపిణీ ॥ 96 ॥",
+          "sa": "सुमुखी, नळिनी, सुभ्रूः, शोभना, सुरनायिका ।\nकालकंठी, कांतिमती, क्षोभिणी, सूक्ष्मरूपिणी ॥ 96 ॥",
+          "en": "sumukhee, nalinee, subhrooh, shobhanaa, suranaayikaa |\nkaalakamthee, kaamtimatee, kshobhinee, sookshmaroopinee || 96 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 97",
+          "te": "వజ్రేశ్వరీ, వామదేవీ, వయోఽవస్థా వివర్జితా ।\nసిద్ధేశ్వరీ, సిద్ధవిద్యా, సిద్ధమాతా, యశస్వినీ ॥ 97 ॥",
+          "sa": "वज्रेश्वरी, वामदेवी, वयोऽवस्था विवर्जिता ।\nसिद्धेश्वरी, सिद्धविद्या, सिद्धमाता, यशस्विनी ॥ 97 ॥",
+          "en": "vajreshvaree, vaamadevee, vayo'vasthaa vivarjitaa |\nsiddheshvaree, siddhavidyaa, siddhamaataa, yashasvinee || 97 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 98",
+          "te": "విశుద్ధి చక్రనిలయా,ఽఽరక్తవర్ణా, త్రిలోచనా ।\nఖట్వాంగాది ప్రహరణా, వదనైక సమన్వితా ॥ 98 ॥",
+          "sa": "विशुद्धि चक्रनिलया,ऽऽरक्तवर्णा, त्रिलोचना ।\nखट्वांगादि प्रहरणा, वदनैक समन्विता ॥ 98 ॥",
+          "en": "vishuddhi chakranilayaa,''raktavarnaa, trilochanaa |\nkhatvaamgaadi praharanaa, vadanaika samanvitaa || 98 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 99",
+          "te": "పాయసాన్నప్రియా, త్వక్‌స్థా, పశులోక భయంకరీ ।\nఅమృతాది మహాశక్తి సంవృతా, డాకినీశ్వరీ ॥ 99 ॥",
+          "sa": "पायसान्नप्रिया, त्वक्‌स्था, पशुलोक भयंकरी ।\nअमृतादि महाशक्ति संवृता, डाकिनीश्वरी ॥ 99 ॥",
+          "en": "paayasaannapriyaa, tvak‌sthaa, pashuloka bhayamkaree |\namritaadi mahaashakti samvritaa, daakineeshvaree || 99 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 100",
+          "te": "అనాహతాబ్జ నిలయా, శ్యామాభా, వదనద్వయా ।\nదంష్ట్రోజ్జ్వలా,ఽక్షమాలాదిధరా, రుధిర సంస్థితా ॥ 100 ॥",
+          "sa": "अनाहताब्ज निलया, श्यामाभा, वदनद्वया ।\nदंष्ट्रोज्ज्वला,ऽक्षमालादिधरा, रुधिर संस्थिता ॥ 100 ॥",
+          "en": "anaahataabja nilayaa, shyaamaabhaa, vadanadvayaa |\ndamshtrojjvalaa,'kshamaalaadidharaa, rudhira samsthitaa || 100 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 101",
+          "te": "కాళరాత్ర్యాది శక్త్యౌఘవృతా, స్నిగ్ధౌదనప్రియా ।\nమహావీరేంద్ర వరదా, రాకిణ్యంబా స్వరూపిణీ ॥ 101 ॥",
+          "sa": "काळरात्र्यादि शक्त्यौघवृता, स्निग्धौदनप्रिया ।\nमहावीरेंद्र वरदा, राकिण्यंबा स्वरूपिणी ॥ 101 ॥",
+          "en": "kaalaraatryaadi shaktyaughavritaa, snigdhaudanapriyaa |\nmahaaveeremdra varadaa, raakinyambaa svaroopinee || 101 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 102",
+          "te": "మణిపూరాబ్జ నిలయా, వదనత్రయ సంయుతా ।\nవజ్రాదికాయుధోపేతా, డామర్యాదిభి రావృతా ॥ 102 ॥",
+          "sa": "मणिपूराब्ज निलया, वदनत्रय संयुता ।\nवज्रादिकायुधोपेता, डामर्यादिभि रावृता ॥ 102 ॥",
+          "en": "manipooraabja nilayaa, vadanatraya samyutaa |\nvajraadikaayudhopetaa, daamaryaadibhi raavritaa || 102 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 103",
+          "te": "రక్తవర్ణా, మాంసనిష్ఠా, గుడాన్న ప్రీతమానసా ।\nసమస్త భక్తసుఖదా, లాకిన్యంబా స్వరూపిణీ ॥ 103 ॥",
+          "sa": "रक्तवर्णा, मांसनिष्ठा, गुडान्न प्रीतमानसा ।\nसमस्त भक्तसुखदा, लाकिन्यंबा स्वरूपिणी ॥ 103 ॥",
+          "en": "raktavarnaa, maamsanishthaa, gudaanna preetamaanasaa |\nsamasta bhaktasukhadaa, laakinyambaa svaroopinee || 103 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 104",
+          "te": "స్వాధిష్ఠానాంబుజగతా, చతుర్వక్త్ర మనోహరా ।\nశూలాద్యాయుధ సంపన్నా, పీతవర్ణా,ఽతిగర్వితా ॥ 104 ॥",
+          "sa": "स्वाधिष्ठानांबुजगता, चतुर्वक्त्र मनोहरा ।\nशूलाद्यायुध संपन्ना, पीतवर्णा,ऽतिगर्विता ॥ 104 ॥",
+          "en": "svaadhishthaanaambujagataa, chaturvaktra manoharaa |\nshoolaadyaayudha sampannaa, peetavarnaa,'tigarvitaa || 104 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 105",
+          "te": "మేదోనిష్ఠా, మధుప్రీతా, బందిన్యాది సమన్వితా ।\nదధ్యన్నాసక్త హృదయా, కాకినీ-రూపధారిణీ ॥ 105 ॥",
+          "sa": "मेदोनिष्ठा, मधुप्रीता, बंदिन्यादि समन्विता ।\nदध्यन्नासक्त हृदया, काकिनी-रूपधारिणी ॥ 105 ॥",
+          "en": "medonishthaa, madhupreetaa, bamdinyaadi samanvitaa |\ndadhyannaasakta hridayaa, kaakinee-roopadhaarinee || 105 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 106",
+          "te": "మూలాధారాంబుజారూఢా, పంచవక్త్రా,ఽస్థిసంస్థితా ।\nఅంకుశాది ప్రహరణా, వరదాది నిషేవితా ॥ 106 ॥",
+          "sa": "मूलाधारांबुजारूढा, पंचवक्त्रा,ऽस्थिसंस्थिता ।\nअंकुशादि प्रहरणा, वरदादि निषेविता ॥ 106 ॥",
+          "en": "moolaadhaaraambujaaroodhaa, pamchavaktraa,'sthisamsthitaa |\namkushaadi praharanaa, varadaadi nishevitaa || 106 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 107",
+          "te": "ముద్గౌదనాసక్త చిత్తా, సాకిన్యంబాస్వరూపిణీ ।\nఆజ్ఞా చక్రాబ్జనిలయా, శుక్లవర్ణా, షడాననా ॥ 107 ॥",
+          "sa": "मुद्गौदनासक्त चित्ता, साकिन्यंबास्वरूपिणी ।\nआज्ञा चक्राब्जनिलया, शुक्लवर्णा, षडानना ॥ 107 ॥",
+          "en": "mudgaudanaasakta chittaa, saakinyambaasvaroopinee |\naajnyaa chakraabjanilayaa, shuklavarnaa, shadaananaa || 107 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 108",
+          "te": "మజ్జాసంస్థా, హంసవతీ-ముఖ్యశక్తి-సమన్వితా ।\nహరిద్రాన్నైక రసికా, హాకినీ-రూపధారిణీ ॥ 108 ॥",
+          "sa": "मज्जासंस्था, हंसवती-मुख्यशक्ति-समन्विता ।\nहरिद्रान्नैक रसिका, हाकिनी-रूपधारिणी ॥ 108 ॥",
+          "en": "majjaasamsthaa, hamsavatee-mukhyashakti-samanvitaa |\nharidraannaika rasikaa, haakinee-roopadhaarinee || 108 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 109",
+          "te": "సహస్రదళ పద్మస్థా, సర్వవర్ణోప శోభితా ।\nసర్వాయుధధరా, శుక్ల సంస్థితా, సర్వతోముఖీ ॥ 109 ॥",
+          "sa": "सहस्रदळ पद्मस्था, सर्ववर्णोप शोभिता ।\nसर्वायुधधरा, शुक्ल संस्थिता, सर्वतोमुखी ॥ 109 ॥",
+          "en": "sahasradala padmasthaa, sarvavarnopa shobhitaa |\nsarvaayudhadharaa, shukla samsthitaa, sarvatomukhee || 109 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 110",
+          "te": "సర్వౌదన ప్రీతచిత్తా, యాకిన్యంబా స్వరూపిణీ ।\nస్వాహా, స్వధా,ఽమతి, ర్మేధా, శ్రుతిః, స్మృతి, రనుత్తమా ॥ 110 ॥",
+          "sa": "सर्वौदन प्रीतचित्ता, याकिन्यंबा स्वरूपिणी ।\nस्वाहा, स्वधा,ऽमति, र्मेधा, श्रुतिः, स्मृति, रनुत्तमा ॥ 110 ॥",
+          "en": "sarvaudana preetachittaa, yaakinyambaa svaroopinee |\nsvaahaa, svadhaa,'mati, rmedhaa, shrutih, smriti, ranuttamaa || 110 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 111",
+          "te": "పుణ్యకీర్తిః, పుణ్యలభ్యా, పుణ్యశ్రవణ కీర్తనా ।\nపులోమజార్చితా, బంధమోచనీ, బంధురాలకా ॥ 111 ॥",
+          "sa": "पुण्यकीर्तिः, पुण्यलभ्या, पुण्यश्रवण कीर्तना ।\nपुलोमजार्चिता, बंधमोचनी, बंधुरालका ॥ 111 ॥",
+          "en": "punyakeertih, punyalabhyaa, punyashravana keertanaa |\npulomajaarchitaa, bamdhamochanee, bamdhuraalakaa || 111 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 112",
+          "te": "విమర్శరూపిణీ, విద్యా, వియదాది జగత్ప్రసూః ।\nసర్వవ్యాధి ప్రశమనీ, సర్వమృత్యు నివారిణీ ॥ 112 ॥",
+          "sa": "विमर्शरूपिणी, विद्या, वियदादि जगत्प्रसूः ।\nसर्वव्याधि प्रशमनी, सर्वमृत्यु निवारिणी ॥ 112 ॥",
+          "en": "vimarsharoopinee, vidyaa, viyadaadi jagatprasooh |\nsarvavyaadhi prashamanee, sarvamrityu nivaarinee || 112 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 113",
+          "te": "అగ్రగణ్యా,ఽచింత్యరూపా, కలికల్మష నాశినీ ।\nకాత్యాయనీ, కాలహంత్రీ, కమలాక్ష నిషేవితా ॥ 113 ॥",
+          "sa": "अग्रगण्या,ऽचिंत्यरूपा, कलिकल्मष नाशिनी ।\nकात्यायनी, कालहंत्री, कमलाक्ष निषेविता ॥ 113 ॥",
+          "en": "agraganyaa,'chimtyaroopaa, kalikalmasha naashinee |\nkaatyaayanee, kaalahamtree, kamalaaksha nishevitaa || 113 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 114",
+          "te": "తాంబూల పూరిత ముఖీ, దాడిమీ కుసుమప్రభా ।\nమృగాక్షీ, మోహినీ, ముఖ్యా, మృడానీ, మిత్రరూపిణీ ॥ 114 ॥",
+          "sa": "तांबूल पूरित मुखी, दाडिमी कुसुमप्रभा ।\nमृगाक्षी, मोहिनी, मुख्या, मृडानी, मित्ररूपिणी ॥ 114 ॥",
+          "en": "taamboola poorita mukhee, daadimee kusumaprabhaa |\nmrigaakshee, mohinee, mukhyaa, mridaanee, mitraroopinee || 114 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 115",
+          "te": "నిత్యతృప్తా, భక్తనిధి, ర్నియంత్రీ, నిఖిలేశ్వరీ ।\nమైత్ర్యాది వాసనాలభ్యా, మహాప్రళయ సాక్షిణీ ॥ 115 ॥",
+          "sa": "नित्यतृप्ता, भक्तनिधि, र्नियंत्री, निखिलेश्वरी ।\nमैत्र्यादि वासनालभ्या, महाप्रळय साक्षिणी ॥ 115 ॥",
+          "en": "nityatriptaa, bhaktanidhi, rniyamtree, nikhileshvaree |\nmaitryaadi vaasanaalabhyaa, mahaapralaya saakshinee || 115 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 116",
+          "te": "పరాశక్తిః, పరానిష్ఠా, ప్రజ్ఞాన ఘనరూపిణీ ।\nమాధ్వీపానాలసా, మత్తా, మాతృకా వర్ణ రూపిణీ ॥ 116 ॥",
+          "sa": "पराशक्तिः, परानिष्ठा, प्रज्ञान घनरूपिणी ।\nमाध्वीपानालसा, मत्ता, मातृका वर्ण रूपिणी ॥ 116 ॥",
+          "en": "paraashaktih, paraanishthaa, prajnyaana ghanaroopinee |\nmaadhveepaanaalasaa, mattaa, maatrikaa varna roopinee || 116 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 117",
+          "te": "మహాకైలాస నిలయా, మృణాల మృదుదోర్లతా ।\nమహనీయా, దయామూర్తి, ర్మహాసామ్రాజ్యశాలినీ ॥ 117 ॥",
+          "sa": "महाकैलास निलया, मृणाल मृदुदोर्लता ।\nमहनीया, दयामूर्ति, र्महासाम्राज्यशालिनी ॥ 117 ॥",
+          "en": "mahaakailaasa nilayaa, mrinaala mridudorlataa |\nmahaneeyaa, dayaamoorti, rmahaasaamraajyashaalinee || 117 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 118",
+          "te": "ఆత్మవిద్యా, మహావిద్యా, శ్రీవిద్యా, కామసేవితా ।\nశ్రీషోడశాక్షరీ విద్యా, త్రికూటా, కామకోటికా ॥ 118 ॥",
+          "sa": "आत्मविद्या, महाविद्या, श्रीविद्या, कामसेविता ।\nश्रीषोडशाक्षरी विद्या, त्रिकूटा, कामकोटिका ॥ 118 ॥",
+          "en": "aatmavidyaa, mahaavidyaa, shreevidyaa, kaamasevitaa |\nshreeshodashaaksharee vidyaa, trikootaa, kaamakotikaa || 118 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 119",
+          "te": "కటాక్షకింకరీ భూత కమలా కోటిసేవితా ।\nశిరఃస్థితా, చంద్రనిభా, ఫాలస్థేంద్ర ధనుఃప్రభా ॥ 119 ॥",
+          "sa": "कटाक्षकिंकरी भूत कमला कोटिसेविता ।\nशिरःस्थिता, चंद्रनिभा, फालस्थेंद्र धनुःप्रभा ॥ 119 ॥",
+          "en": "kataakshakimkaree bhoota kamalaa kotisevitaa |\nshirahsthitaa, chamdranibhaa, phaalasthemdra dhanuhprabhaa || 119 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 120",
+          "te": "హృదయస్థా, రవిప్రఖ్యా, త్రికోణాంతర దీపికా ।\nదాక్షాయణీ, దైత్యహంత్రీ, దక్షయజ్ఞ వినాశినీ ॥ 120 ॥",
+          "sa": "हृदयस्था, रविप्रख्या, त्रिकोणांतर दीपिका ।\nदाक्षायणी, दैत्यहंत्री, दक्षयज्ञ विनाशिनी ॥ 120 ॥",
+          "en": "hridayasthaa, raviprakhyaa, trikonaamtara deepikaa |\ndaakshaayanee, daityahamtree, dakshayajnya vinaashinee || 120 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 121",
+          "te": "దరాందోళిత దీర్ఘాక్షీ, దరహాసోజ్జ్వలన్ముఖీ ।\nగురుమూర్తి, ర్గుణనిధి, ర్గోమాతా, గుహజన్మభూః ॥ 121 ॥",
+          "sa": "दरांदोळित दीर्घाक्षी, दरहासोज्ज्वलन्मुखी ।\nगुरुमूर्ति, र्गुणनिधि, र्गोमाता, गुहजन्मभूः ॥ 121 ॥",
+          "en": "daraamdolita deerghaakshee, darahaasojjvalanmukhee |\ngurumoorti, rgunanidhi, rgomaataa, guhajanmabhooh || 121 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 122",
+          "te": "దేవేశీ, దండనీతిస్థా, దహరాకాశ రూపిణీ ।\nప్రతిపన్ముఖ్య రాకాంత తిథిమండల పూజితా ॥ 122 ॥",
+          "sa": "देवेशी, दंडनीतिस्था, दहराकाश रूपिणी ।\nप्रतिपन्मुख्य राकांत तिथिमंडल पूजिता ॥ 122 ॥",
+          "en": "deveshee, damdaneetisthaa, daharaakaasha roopinee |\npratipanmukhya raakaamta tithimamdala poojitaa || 122 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 123",
+          "te": "కళాత్మికా, కళానాథా, కావ్యాలాప వినోదినీ ।\nసచామర రమావాణీ సవ్యదక్షిణ సేవితా ॥ 123 ॥",
+          "sa": "कळात्मिका, कळानाथा, काव्यालाप विनोदिनी ।\nसचामर रमावाणी सव्यदक्षिण सेविता ॥ 123 ॥",
+          "en": "kalaatmikaa, kalaanaathaa, kaavyaalaapa vinodinee |\nsachaamara ramaavaanee savyadakshina sevitaa || 123 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 124",
+          "te": "ఆదిశక్తి, రమేయా,ఽఽత్మా, పరమా, పావనాకృతిః ।\nఅనేకకోటి బ్రహ్మాండ జననీ, దివ్యవిగ్రహా ॥ 124 ॥",
+          "sa": "आदिशक्ति, रमेया,ऽऽत्मा, परमा, पावनाकृतिः ।\nअनेककोटि ब्रह्मांड जननी, दिव्यविग्रहा ॥ 124 ॥",
+          "en": "aadishakti, rameyaa,''tmaa, paramaa, paavanaakritih |\nanekakoti brahmaamda jananee, divyavigrahaa || 124 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 125",
+          "te": "క్లీంకారీ, కేవలా, గుహ్యా, కైవల్య పదదాయినీ ।\nత్రిపురా, త్రిజగద్వంద్యా, త్రిమూర్తి, స్త్రిదశేశ్వరీ ॥ 125 ॥",
+          "sa": "क्लींकारी, केवला, गुह्या, कैवल्य पददायिनी ।\nत्रिपुरा, त्रिजगद्वंद्या, त्रिमूर्ति, स्त्रिदशेश्वरी ॥ 125 ॥",
+          "en": "kleemkaaree, kevalaa, guhyaa, kaivalya padadaayinee |\ntripuraa, trijagadvamdyaa, trimoorti, stridasheshvaree || 125 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 126",
+          "te": "త్ర్యక్షరీ, దివ్యగంధాఢ్యా, సింధూర తిలకాంచితా ।\nఉమా, శైలేంద్రతనయా, గౌరీ, గంధర్వ సేవితా ॥ 126 ॥",
+          "sa": "त्र्यक्षरी, दिव्यगंधाढ्या, सिंधूर तिलकांचिता ।\nउमा, शैलेंद्रतनया, गौरी, गंधर्व सेविता ॥ 126 ॥",
+          "en": "tryaksharee, divyagamdhaadhyaa, simdhoora tilakaamchitaa |\numaa, shailemdratanayaa, gauree, gamdharva sevitaa || 126 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 127",
+          "te": "విశ్వగర్భా, స్వర్ణగర్భా,ఽవరదా వాగధీశ్వరీ ।\nధ్యానగమ్యా,ఽపరిచ్ఛేద్యా, జ్ఞానదా, జ్ఞానవిగ్రహా ॥ 127 ॥",
+          "sa": "विश्वगर्भा, स्वर्णगर्भा,ऽवरदा वागधीश्वरी ।\nध्यानगम्या,ऽपरिच्छेद्या, ज्ञानदा, ज्ञानविग्रहा ॥ 127 ॥",
+          "en": "vishvagarbhaa, svarnagarbhaa,'varadaa vaagadheeshvaree |\ndhyaanagamyaa,'parichchhedyaa, jnyaanadaa, jnyaanavigrahaa || 127 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 128",
+          "te": "సర్వవేదాంత సంవేద్యా, సత్యానంద స్వరూపిణీ ।\nలోపాముద్రార్చితా, లీలాకౢప్త బ్రహ్మాండమండలా ॥ 128 ॥",
+          "sa": "सर्ववेदांत संवेद्या, सत्यानंद स्वरूपिणी ।\nलोपामुद्रार्चिता, लीलाकप्त ब्रह्मांडमंडला ॥ 128 ॥",
+          "en": "sarvavedaamta samvedyaa, satyaanamda svaroopinee |\nlopaamudraarchitaa, leelaakapta brahmaamdamamdalaa || 128 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 129",
+          "te": "అదృశ్యా, దృశ్యరహితా, విజ్ఞాత్రీ, వేద్యవర్జితా ।\nయోగినీ, యోగదా, యోగ్యా, యోగానందా, యుగంధరా ॥ 129 ॥",
+          "sa": "अदृश्या, दृश्यरहिता, विज्ञात्री, वेद्यवर्जिता ।\nयोगिनी, योगदा, योग्या, योगानंदा, युगंधरा ॥ 129 ॥",
+          "en": "adrishyaa, drishyarahitaa, vijnyaatree, vedyavarjitaa |\nyoginee, yogadaa, yogyaa, yogaanamdaa, yugamdharaa || 129 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 130",
+          "te": "ఇచ్ఛాశక్తి జ్ఞానశక్తి క్రియాశక్తి స్వరూపిణీ ।\nసర్వాధారా, సుప్రతిష్ఠా, సదసద్-రూపధారిణీ ॥ 130 ॥",
+          "sa": "इच्छाशक्ति ज्ञानशक्ति क्रियाशक्ति स्वरूपिणी ।\nसर्वाधारा, सुप्रतिष्ठा, सदसद्-रूपधारिणी ॥ 130 ॥",
+          "en": "ichchhaashakti jnyaanashakti kriyaashakti svaroopinee |\nsarvaadhaaraa, supratishthaa, sadasad-roopadhaarinee || 130 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 131",
+          "te": "అష్టమూర్తి, రజాజైత్రీ, లోకయాత్రా విధాయినీ ।\nఏకాకినీ, భూమరూపా, నిర్ద్వైతా, ద్వైతవర్జితా ॥ 131 ॥",
+          "sa": "अष्टमूर्ति, रजाजैत्री, लोकयात्रा विधायिनी ।\nएकाकिनी, भूमरूपा, निर्द्वैता, द्वैतवर्जिता ॥ 131 ॥",
+          "en": "ashtamoorti, rajaajaitree, lokayaatraa vidhaayinee |\nekaakinee, bhoomaroopaa, nirdvaitaa, dvaitavarjitaa || 131 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 132",
+          "te": "అన్నదా, వసుదా, వృద్ధా, బ్రహ్మాత్మైక్య స్వరూపిణీ ।\nబృహతీ, బ్రాహ్మణీ, బ్రాహ్మీ, బ్రహ్మానందా, బలిప్రియా ॥ 132 ॥",
+          "sa": "अन्नदा, वसुदा, वृद्धा, ब्रह्मात्मैक्य स्वरूपिणी ।\nबृहती, ब्राह्मणी, ब्राह्मी, ब्रह्मानंदा, बलिप्रिया ॥ 132 ॥",
+          "en": "annadaa, vasudaa, vriddhaa, brahmaatmaikya svaroopinee |\nbrihatee, braahmanee, braahmee, brahmaanamdaa, balipriyaa || 132 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 133",
+          "te": "భాషారూపా, బృహత్సేనా, భావాభావ వివర్జితా ।\nసుఖారాధ్యా, శుభకరీ, శోభనా సులభాగతిః ॥ 133 ॥",
+          "sa": "भाषारूपा, बृहत्सेना, भावाभाव विवर्जिता ।\nसुखाराध्या, शुभकरी, शोभना सुलभागतिः ॥ 133 ॥",
+          "en": "bhaashaaroopaa, brihatsenaa, bhaavaabhaava vivarjitaa |\nsukhaaraadhyaa, shubhakaree, shobhanaa sulabhaagatih || 133 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 134",
+          "te": "రాజరాజేశ్వరీ, రాజ్యదాయినీ, రాజ్యవల్లభా ।\nరాజత్-కృపా, రాజపీఠ నివేశిత నిజాశ్రితా ॥ 134 ॥",
+          "sa": "राजराजेश्वरी, राज्यदायिनी, राज्यवल्लभा ।\nराजत्-कृपा, राजपीठ निवेशित निजाश्रिता ॥ 134 ॥",
+          "en": "raajaraajeshvaree, raajyadaayinee, raajyavallabhaa |\nraajat-kripaa, raajapeetha niveshita nijaashritaa || 134 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 135",
+          "te": "రాజ్యలక్ష్మీః, కోశనాథా, చతురంగ బలేశ్వరీ ।\nసామ్రాజ్యదాయినీ, సత్యసంధా, సాగరమేఖలా ॥ 135 ॥",
+          "sa": "राज्यलक्ष्मीः, कोशनाथा, चतुरंग बलेश्वरी ।\nसाम्राज्यदायिनी, सत्यसंधा, सागरमेखला ॥ 135 ॥",
+          "en": "raajyalakshmeeh, koshanaathaa, chaturamga baleshvaree |\nsaamraajyadaayinee, satyasamdhaa, saagaramekhalaa || 135 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 136",
+          "te": "దీక్షితా, దైత్యశమనీ, సర్వలోక వశంకరీ ।\nసర్వార్థదాత్రీ, సావిత్రీ, సచ్చిదానంద రూపిణీ ॥ 136 ॥",
+          "sa": "दीक्षिता, दैत्यशमनी, सर्वलोक वशंकरी ।\nसर्वार्थदात्री, सावित्री, सच्चिदानंद रूपिणी ॥ 136 ॥",
+          "en": "deekshitaa, daityashamanee, sarvaloka vashamkaree |\nsarvaarthadaatree, saavitree, sachchidaanamda roopinee || 136 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 137",
+          "te": "దేశకాలాఽపరిచ్ఛిన్నా, సర్వగా, సర్వమోహినీ ।\nసరస్వతీ, శాస్త్రమయీ, గుహాంబా, గుహ్యరూపిణీ ॥ 137 ॥",
+          "sa": "देशकालाऽपरिच्छिन्ना, सर्वगा, सर्वमोहिनी ।\nसरस्वती, शास्त्रमयी, गुहांबा, गुह्यरूपिणी ॥ 137 ॥",
+          "en": "deshakaalaa'parichchhinnaa, sarvagaa, sarvamohinee |\nsarasvatee, shaastramayee, guhaambaa, guhyaroopinee || 137 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 138",
+          "te": "సర్వోపాధి వినిర్ముక్తా, సదాశివ పతివ్రతా ।\nసంప్రదాయేశ్వరీ, సాధ్వీ, గురుమండల రూపిణీ ॥ 138 ॥",
+          "sa": "सर्वोपाधि विनिर्मुक्ता, सदाशिव पतिव्रता ।\nसंप्रदायेश्वरी, साध्वी, गुरुमंडल रूपिणी ॥ 138 ॥",
+          "en": "sarvopaadhi vinirmuktaa, sadaashiva pativrataa |\nsampradaayeshvaree, saadhvee, gurumamdala roopinee || 138 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 139",
+          "te": "కులోత్తీర్ణా, భగారాధ్యా, మాయా, మధుమతీ, మహీ ।\nగణాంబా, గుహ్యకారాధ్యా, కోమలాంగీ, గురుప్రియా ॥ 139 ॥",
+          "sa": "कुलोत्तीर्णा, भगाराध्या, माया, मधुमती, मही ।\nगणांबा, गुह्यकाराध्या, कोमलांगी, गुरुप्रिया ॥ 139 ॥",
+          "en": "kulotteernaa, bhagaaraadhyaa, maayaa, madhumatee, mahee |\nganaambaa, guhyakaaraadhyaa, komalaamgee, gurupriyaa || 139 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 140",
+          "te": "స్వతంత్రా, సర్వతంత్రేశీ, దక్షిణామూర్తి రూపిణీ ।\nసనకాది సమారాధ్యా, శివజ్ఞాన ప్రదాయినీ ॥ 140 ॥",
+          "sa": "स्वतंत्रा, सर्वतंत्रेशी, दक्षिणामूर्ति रूपिणी ।\nसनकादि समाराध्या, शिवज्ञान प्रदायिनी ॥ 140 ॥",
+          "en": "svatamtraa, sarvatamtreshee, dakshinaamoorti roopinee |\nsanakaadi samaaraadhyaa, shivajnyaana pradaayinee || 140 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 141",
+          "te": "చిత్కళా,ఽఽనందకలికా, ప్రేమరూపా, ప్రియంకరీ ।\nనామపారాయణ ప్రీతా, నందివిద్యా, నటేశ్వరీ ॥ 141 ॥",
+          "sa": "चित्कळा,ऽऽनंदकलिका, प्रेमरूपा, प्रियंकरी ।\nनामपारायण प्रीता, नंदिविद्या, नटेश्वरी ॥ 141 ॥",
+          "en": "chitkalaa,''namdakalikaa, premaroopaa, priyamkaree |\nnaamapaaraayana preetaa, namdividyaa, nateshvaree || 141 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 142",
+          "te": "మిథ్యా జగదధిష్ఠానా ముక్తిదా, ముక్తిరూపిణీ ।\nలాస్యప్రియా, లయకరీ, లజ్జా, రంభాది వందితా ॥ 142 ॥",
+          "sa": "मिथ्या जगदधिष्ठाना मुक्तिदा, मुक्तिरूपिणी ।\nलास्यप्रिया, लयकरी, लज्जा, रंभादि वंदिता ॥ 142 ॥",
+          "en": "mithyaa jagadadhishthaanaa muktidaa, muktiroopinee |\nlaasyapriyaa, layakaree, lajjaa, rambhaadi vamditaa || 142 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 143",
+          "te": "భవదావ సుధావృష్టిః, పాపారణ్య దవానలా ।\nదౌర్భాగ్యతూల వాతూలా, జరాధ్వాంత రవిప్రభా ॥ 143 ॥",
+          "sa": "भवदाव सुधावृष्टिः, पापारण्य दवानला ।\nदौर्भाग्यतूल वातूला, जराध्वांत रविप्रभा ॥ 143 ॥",
+          "en": "bhavadaava sudhaavrishtih, paapaaranya davaanalaa |\ndaurbhaagyatoola vaatoolaa, jaraadhvaamta raviprabhaa || 143 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 144",
+          "te": "భాగ్యాబ్ధిచంద్రికా, భక్తచిత్తకేకి ఘనాఘనా ।\nరోగపర్వత దంభోళి, ర్మృత్యుదారు కుఠారికా ॥ 144 ॥",
+          "sa": "भाग्याब्धिचंद्रिका, भक्तचित्तकेकि घनाघना ।\nरोगपर्वत दंभोळि, र्मृत्युदारु कुठारिका ॥ 144 ॥",
+          "en": "bhaagyaabdhichamdrikaa, bhaktachittakeki ghanaaghanaa |\nrogaparvata dambholi, rmrityudaaru kuthaarikaa || 144 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 145",
+          "te": "మహేశ్వరీ, మహాకాళీ, మహాగ్రాసా, మహాఽశనా ।\nఅపర్ణా, చండికా, చండముండాఽసుర నిషూదినీ ॥ 145 ॥",
+          "sa": "महेश्वरी, महाकाळी, महाग्रासा, महाऽशना ।\nअपर्णा, चंडिका, चंडमुंडाऽसुर निषूदिनी ॥ 145 ॥",
+          "en": "maheshvaree, mahaakaalee, mahaagraasaa, mahaa'shanaa |\naparnaa, chamdikaa, chamdamumdaa'sura nishoodinee || 145 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 146",
+          "te": "క్షరాక్షరాత్మికా, సర్వలోకేశీ, విశ్వధారిణీ ।\nత్రివర్గదాత్రీ, సుభగా, త్ర్యంబకా, త్రిగుణాత్మికా ॥ 146 ॥",
+          "sa": "क्षराक्षरात्मिका, सर्वलोकेशी, विश्वधारिणी ।\nत्रिवर्गदात्री, सुभगा, त्र्यंबका, त्रिगुणात्मिका ॥ 146 ॥",
+          "en": "ksharaaksharaatmikaa, sarvalokeshee, vishvadhaarinee |\ntrivargadaatree, subhagaa, tryambakaa, trigunaatmikaa || 146 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 147",
+          "te": "స్వర్గాపవర్గదా, శుద్ధా, జపాపుష్ప నిభాకృతిః ।\nఓజోవతీ, ద్యుతిధరా, యజ్ఞరూపా, ప్రియవ్రతా ॥ 147 ॥",
+          "sa": "स्वर्गापवर्गदा, शुद्धा, जपापुष्प निभाकृतिः ।\nओजोवती, द्युतिधरा, यज्ञरूपा, प्रियव्रता ॥ 147 ॥",
+          "en": "svargaapavargadaa, shuddhaa, japaapushpa nibhaakritih |\nojovatee, dyutidharaa, yajnyaroopaa, priyavrataa || 147 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 148",
+          "te": "దురారాధ్యా, దురాధర్షా, పాటలీ కుసుమప్రియా ।\nమహతీ, మేరునిలయా, మందార కుసుమప్రియా ॥ 148 ॥",
+          "sa": "दुराराध्या, दुराधर्षा, पाटली कुसुमप्रिया ।\nमहती, मेरुनिलया, मंदार कुसुमप्रिया ॥ 148 ॥",
+          "en": "duraaraadhyaa, duraadharshaa, paatalee kusumapriyaa |\nmahatee, merunilayaa, mamdaara kusumapriyaa || 148 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 149",
+          "te": "వీరారాధ్యా, విరాడ్రూపా, విరజా, విశ్వతోముఖీ ।\nప్రత్యగ్రూపా, పరాకాశా, ప్రాణదా, ప్రాణరూపిణీ ॥ 149 ॥",
+          "sa": "वीराराध्या, विराड्रूपा, विरजा, विश्वतोमुखी ।\nप्रत्यग्रूपा, पराकाशा, प्राणदा, प्राणरूपिणी ॥ 149 ॥",
+          "en": "veeraaraadhyaa, viraadroopaa, virajaa, vishvatomukhee |\npratyagroopaa, paraakaashaa, praanadaa, praanaroopinee || 149 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 150",
+          "te": "మార్తాండ భైరవారాధ్యా, మంత్రిణీ న్యస్తరాజ్యధూః ।\nత్రిపురేశీ, జయత్సేనా, నిస్త్రైగుణ్యా, పరాపరా ॥ 150 ॥",
+          "sa": "मार्तांड भैरवाराध्या, मंत्रिणी न्यस्तराज्यधूः ।\nत्रिपुरेशी, जयत्सेना, निस्त्रैगुण्या, परापरा ॥ 150 ॥",
+          "en": "maartaamda bhairavaaraadhyaa, mamtrinee nyastaraajyadhooh |\ntripureshee, jayatsenaa, nistraigunyaa, paraaparaa || 150 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 151",
+          "te": "సత్యజ్ఞానాఽనందరూపా, సామరస్య పరాయణా ।\nకపర్దినీ, కలామాలా, కామధుక్, కామరూపిణీ ॥ 151 ॥",
+          "sa": "सत्यज्ञानाऽनंदरूपा, सामरस्य परायणा ।\nकपर्दिनी, कलामाला, कामधुक्, कामरूपिणी ॥ 151 ॥",
+          "en": "satyajnyaanaa'namdaroopaa, saamarasya paraayanaa |\nkapardinee, kalaamaalaa, kaamadhuk, kaamaroopinee || 151 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 152",
+          "te": "కళానిధిః, కావ్యకళా, రసజ్ఞా, రసశేవధిః ।\nపుష్టా, పురాతనా, పూజ్యా, పుష్కరా, పుష్కరేక్షణా ॥ 152 ॥",
+          "sa": "कळानिधिः, काव्यकळा, रसज्ञा, रसशेवधिः ।\nपुष्टा, पुरातना, पूज्या, पुष्करा, पुष्करेक्षणा ॥ 152 ॥",
+          "en": "kalaanidhih, kaavyakalaa, rasajnyaa, rasashevadhih |\npushtaa, puraatanaa, poojyaa, pushkaraa, pushkarekshanaa || 152 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 153",
+          "te": "పరంజ్యోతిః, పరంధామ, పరమాణుః, పరాత్పరా ।\nపాశహస్తా, పాశహంత్రీ, పరమంత్ర విభేదినీ ॥ 153 ॥",
+          "sa": "परंज्योतिः, परंधाम, परमाणुः, परात्परा ।\nपाशहस्ता, पाशहंत्री, परमंत्र विभेदिनी ॥ 153 ॥",
+          "en": "paramjyotih, paramdhaama, paramaanuh, paraatparaa |\npaashahastaa, paashahamtree, paramamtra vibhedinee || 153 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 154",
+          "te": "మూర్తా,ఽమూర్తా,ఽనిత్యతృప్తా, ముని మానస హంసికా ।\nసత్యవ్రతా, సత్యరూపా, సర్వాంతర్యామినీ, సతీ ॥ 154 ॥",
+          "sa": "मूर्ता,ऽमूर्ता,ऽनित्यतृप्ता, मुनि मानस हंसिका ।\nसत्यव्रता, सत्यरूपा, सर्वांतर्यामिनी, सती ॥ 154 ॥",
+          "en": "moortaa,'moortaa,'nityatriptaa, muni maanasa hamsikaa |\nsatyavrataa, satyaroopaa, sarvaamtaryaaminee, satee || 154 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 155",
+          "te": "బ్రహ్మాణీ, బ్రహ్మజననీ, బహురూపా, బుధార్చితా ।\nప్రసవిత్రీ, ప్రచండాఽఽజ్ఞా, ప్రతిష్ఠా, ప్రకటాకృతిః ॥ 155 ॥",
+          "sa": "ब्रह्माणी, ब्रह्मजननी, बहुरूपा, बुधार्चिता ।\nप्रसवित्री, प्रचंडाऽऽज्ञा, प्रतिष्ठा, प्रकटाकृतिः ॥ 155 ॥",
+          "en": "brahmaanee, brahmajananee, bahuroopaa, budhaarchitaa |\nprasavitree, prachamdaa''jnyaa, pratishthaa, prakataakritih || 155 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 156",
+          "te": "ప్రాణేశ్వరీ, ప్రాణదాత్రీ, పంచాశత్-పీఠరూపిణీ ।\nవిశృంఖలా, వివిక్తస్థా, వీరమాతా, వియత్ప్రసూః ॥ 156 ॥",
+          "sa": "प्राणेश्वरी, प्राणदात्री, पंचाशत्-पीठरूपिणी ।\nविशृंखला, विविक्तस्था, वीरमाता, वियत्प्रसूः ॥ 156 ॥",
+          "en": "praaneshvaree, praanadaatree, pamchaashat-peetharoopinee |\nvishrimkhalaa, viviktasthaa, veeramaataa, viyatprasooh || 156 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 157",
+          "te": "ముకుందా, ముక్తి నిలయా, మూలవిగ్రహ రూపిణీ ।\nభావజ్ఞా, భవరోగఘ్నీ భవచక్ర ప్రవర్తినీ ॥ 157 ॥",
+          "sa": "मुकुंदा, मुक्ति निलया, मूलविग्रह रूपिणी ।\nभावज्ञा, भवरोगघ्नी भवचक्र प्रवर्तिनी ॥ 157 ॥",
+          "en": "mukumdaa, mukti nilayaa, moolavigraha roopinee |\nbhaavajnyaa, bhavarogaghnee bhavachakra pravartinee || 157 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 158",
+          "te": "ఛందస్సారా, శాస్త్రసారా, మంత్రసారా, తలోదరీ ।\nఉదారకీర్తి, రుద్దామవైభవా, వర్ణరూపిణీ ॥ 158 ॥",
+          "sa": "छंदस्सारा, शास्त्रसारा, मंत्रसारा, तलोदरी ।\nउदारकीर्ति, रुद्दामवैभवा, वर्णरूपिणी ॥ 158 ॥",
+          "en": "chhamdassaaraa, shaastrasaaraa, mamtrasaaraa, talodaree |\nudaarakeerti, ruddaamavaibhavaa, varnaroopinee || 158 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 159",
+          "te": "జన్మమృత్యు జరాతప్త జన విశ్రాంతి దాయినీ ।\nసర్వోపనిష-దుద్ఘుష్టా, శాంత్యతీత కళాత్మికా ॥ 159 ॥",
+          "sa": "जन्ममृत्यु जरातप्त जन विश्रांति दायिनी ।\nसर्वोपनिष-दुद्घुष्टा, शांत्यतीत कळात्मिका ॥ 159 ॥",
+          "en": "janmamrityu jaraatapta jana vishraamti daayinee |\nsarvopanisha-dudghushtaa, shaamtyateeta kalaatmikaa || 159 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 160",
+          "te": "గంభీరా, గగనాంతఃస్థా, గర్వితా, గానలోలుపా ।\nకల్పనారహితా, కాష్ఠా,ఽకాంతా, కాంతార్ధ విగ్రహా ॥ 160 ॥",
+          "sa": "गंभीरा, गगनांतःस्था, गर्विता, गानलोलुपा ।\nकल्पनारहिता, काष्ठा,ऽकांता, कांतार्ध विग्रहा ॥ 160 ॥",
+          "en": "gambheeraa, gaganaamtahsthaa, garvitaa, gaanalolupaa |\nkalpanaarahitaa, kaashthaa,'kaamtaa, kaamtaardha vigrahaa || 160 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 161",
+          "te": "కార్యకారణ నిర్ముక్తా, కామకేళి తరంగితా ।\nకనత్-కనకతాటంకా, లీలావిగ్రహ ధారిణీ ॥ 161 ॥",
+          "sa": "कार्यकारण निर्मुक्ता, कामकेळि तरंगिता ।\nकनत्-कनकताटंका, लीलाविग्रह धारिणी ॥ 161 ॥",
+          "en": "kaaryakaarana nirmuktaa, kaamakeli taramgitaa |\nkanat-kanakataatamkaa, leelaavigraha dhaarinee || 161 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 162",
+          "te": "అజాక్షయ వినిర్ముక్తా, ముగ్ధా క్షిప్రప్రసాదినీ ।\nఅంతర్ముఖ సమారాధ్యా, బహిర్ముఖ సుదుర్లభా ॥ 162 ॥",
+          "sa": "अजाक्षय विनिर्मुक्ता, मुग्धा क्षिप्रप्रसादिनी ।\nअंतर्मुख समाराध्या, बहिर्मुख सुदुर्लभा ॥ 162 ॥",
+          "en": "ajaakshaya vinirmuktaa, mugdhaa kshipraprasaadinee |\namtarmukha samaaraadhyaa, bahirmukha sudurlabhaa || 162 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 163",
+          "te": "త్రయీ, త్రివర్గ నిలయా, త్రిస్థా, త్రిపురమాలినీ ।\nనిరామయా, నిరాలంబా, స్వాత్మారామా, సుధాసృతిః ॥ 163 ॥",
+          "sa": "त्रयी, त्रिवर्ग निलया, त्रिस्था, त्रिपुरमालिनी ।\nनिरामया, निरालंबा, स्वात्मारामा, सुधासृतिः ॥ 163 ॥",
+          "en": "trayee, trivarga nilayaa, tristhaa, tripuramaalinee |\nniraamayaa, niraalambaa, svaatmaaraamaa, sudhaasritih || 163 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 164",
+          "te": "సంసారపంక నిర్మగ్న సముద్ధరణ పండితా ।\nయజ్ఞప్రియా, యజ్ఞకర్త్రీ, యజమాన స్వరూపిణీ ॥ 164 ॥",
+          "sa": "संसारपंक निर्मग्न समुद्धरण पंडिता ।\nयज्ञप्रिया, यज्ञकर्त्री, यजमान स्वरूपिणी ॥ 164 ॥",
+          "en": "samsaarapamka nirmagna samuddharana pamditaa |\nyajnyapriyaa, yajnyakartree, yajamaana svaroopinee || 164 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 165",
+          "te": "ధర్మాధారా, ధనాధ్యక్షా, ధనధాన్య వివర్ధినీ ।\nవిప్రప్రియా, విప్రరూపా, విశ్వభ్రమణ కారిణీ ॥ 165 ॥",
+          "sa": "धर्माधारा, धनाध्यक्षा, धनधान्य विवर्धिनी ।\nविप्रप्रिया, विप्ररूपा, विश्वभ्रमण कारिणी ॥ 165 ॥",
+          "en": "dharmaadhaaraa, dhanaadhyakshaa, dhanadhaanya vivardhinee |\nviprapriyaa, vipraroopaa, vishvabhramana kaarinee || 165 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 166",
+          "te": "విశ్వగ్రాసా, విద్రుమాభా, వైష్ణవీ, విష్ణురూపిణీ ।\nఅయోని, ర్యోనినిలయా, కూటస్థా, కులరూపిణీ ॥ 166 ॥",
+          "sa": "विश्वग्रासा, विद्रुमाभा, वैष्णवी, विष्णुरूपिणी ।\nअयोनि, र्योनिनिलया, कूटस्था, कुलरूपिणी ॥ 166 ॥",
+          "en": "vishvagraasaa, vidrumaabhaa, vaishnavee, vishnuroopinee |\nayoni, ryoninilayaa, kootasthaa, kularoopinee || 166 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 167",
+          "te": "వీరగోష్ఠీప్రియా, వీరా, నైష్కర్మ్యా, నాదరూపిణీ ।\nవిజ్ఞాన కలనా, కల్యా విదగ్ధా, బైందవాసనా ॥ 167 ॥",
+          "sa": "वीरगोष्ठीप्रिया, वीरा, नैष्कर्म्या, नादरूपिणी ।\nविज्ञान कलना, कल्या विदग्धा, बैंदवासना ॥ 167 ॥",
+          "en": "veeragoshtheepriyaa, veeraa, naishkarmyaa, naadaroopinee |\nvijnyaana kalanaa, kalyaa vidagdhaa, baimdavaasanaa || 167 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 168",
+          "te": "తత్త్వాధికా, తత్త్వమయీ, తత్త్వమర్థ స్వరూపిణీ ।\nసామగానప్రియా, సౌమ్యా, సదాశివ కుటుంబినీ ॥ 168 ॥",
+          "sa": "तत्त्वाधिका, तत्त्वमयी, तत्त्वमर्थ स्वरूपिणी ।\nसामगानप्रिया, सौम्या, सदाशिव कुटुंबिनी ॥ 168 ॥",
+          "en": "tattvaadhikaa, tattvamayee, tattvamartha svaroopinee |\nsaamagaanapriyaa, saumyaa, sadaashiva kutumbinee || 168 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 169",
+          "te": "సవ్యాపసవ్య మార్గస్థా, సర్వాపద్వి నివారిణీ ।\nస్వస్థా, స్వభావమధురా, ధీరా, ధీర సమర్చితా ॥ 169 ॥",
+          "sa": "सव्यापसव्य मार्गस्था, सर्वापद्वि निवारिणी ।\nस्वस्था, स्वभावमधुरा, धीरा, धीर समर्चिता ॥ 169 ॥",
+          "en": "savyaapasavya maargasthaa, sarvaapadvi nivaarinee |\nsvasthaa, svabhaavamadhuraa, dheeraa, dheera samarchitaa || 169 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 170",
+          "te": "చైతన్యార్ఘ్య సమారాధ్యా, చైతన్య కుసుమప్రియా ।\nసదోదితా, సదాతుష్టా, తరుణాదిత్య పాటలా ॥ 170 ॥",
+          "sa": "चैतन्यार्घ्य समाराध्या, चैतन्य कुसुमप्रिया ।\nसदोदिता, सदातुष्टा, तरुणादित्य पाटला ॥ 170 ॥",
+          "en": "chaitanyaarghya samaaraadhyaa, chaitanya kusumapriyaa |\nsadoditaa, sadaatushtaa, tarunaaditya paatalaa || 170 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 171",
+          "te": "దక్షిణా, దక్షిణారాధ్యా, దరస్మేర ముఖాంబుజా ।\nకౌళినీ కేవలా,ఽనర్ఘ్యా కైవల్య పదదాయినీ ॥ 171 ॥",
+          "sa": "दक्षिणा, दक्षिणाराध्या, दरस्मेर मुखांबुजा ।\nकौळिनी केवला,ऽनर्घ्या कैवल्य पददायिनी ॥ 171 ॥",
+          "en": "dakshinaa, dakshinaaraadhyaa, darasmera mukhaambujaa |\nkaulinee kevalaa,'narghyaa kaivalya padadaayinee || 171 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 172",
+          "te": "స్తోత్రప్రియా, స్తుతిమతీ, శ్రుతిసంస్తుత వైభవా ।\nమనస్వినీ, మానవతీ, మహేశీ, మంగళాకృతిః ॥ 172 ॥",
+          "sa": "स्तोत्रप्रिया, स्तुतिमती, श्रुतिसंस्तुत वैभवा ।\nमनस्विनी, मानवती, महेशी, मंगळाकृतिः ॥ 172 ॥",
+          "en": "stotrapriyaa, stutimatee, shrutisamstuta vaibhavaa |\nmanasvinee, maanavatee, maheshee, mamgalaakritih || 172 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 173",
+          "te": "విశ్వమాతా, జగద్ధాత్రీ, విశాలాక్షీ, విరాగిణీ ।\nప్రగల్భా, పరమోదారా, పరామోదా, మనోమయీ ॥ 173 ॥",
+          "sa": "विश्वमाता, जगद्धात्री, विशालाक्षी, विरागिणी ।\nप्रगल्भा, परमोदारा, परामोदा, मनोमयी ॥ 173 ॥",
+          "en": "vishvamaataa, jagaddhaatree, vishaalaakshee, viraaginee |\npragalbhaa, paramodaaraa, paraamodaa, manomayee || 173 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 174",
+          "te": "వ్యోమకేశీ, విమానస్థా, వజ్రిణీ, వామకేశ్వరీ ।\nపంచయజ్ఞప్రియా, పంచప్రేత మంచాధిశాయినీ ॥ 174 ॥",
+          "sa": "व्योमकेशी, विमानस्था, वज्रिणी, वामकेश्वरी ।\nपंचयज्ञप्रिया, पंचप्रेत मंचाधिशायिनी ॥ 174 ॥",
+          "en": "vyomakeshee, vimaanasthaa, vajrinee, vaamakeshvaree |\npamchayajnyapriyaa, pamchapreta mamchaadhishaayinee || 174 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 175",
+          "te": "పంచమీ, పంచభూతేశీ, పంచ సంఖ్యోపచారిణీ ।\nశాశ్వతీ, శాశ్వతైశ్వర్యా, శర్మదా, శంభుమోహినీ ॥ 175 ॥",
+          "sa": "पंचमी, पंचभूतेशी, पंच संख्योपचारिणी ।\nशाश्वती, शाश्वतैश्वर्या, शर्मदा, शंभुमोहिनी ॥ 175 ॥",
+          "en": "pamchamee, pamchabhooteshee, pamcha samkhyopachaarinee |\nshaashvatee, shaashvataishvaryaa, sharmadaa, shambhumohinee || 175 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 176",
+          "te": "ధరా, ధరసుతా, ధన్యా, ధర్మిణీ, ధర్మవర్ధినీ ।\nలోకాతీతా, గుణాతీతా, సర్వాతీతా, శమాత్మికా ॥ 176 ॥",
+          "sa": "धरा, धरसुता, धन्या, धर्मिणी, धर्मवर्धिनी ।\nलोकातीता, गुणातीता, सर्वातीता, शमात्मिका ॥ 176 ॥",
+          "en": "dharaa, dharasutaa, dhanyaa, dharminee, dharmavardhinee |\nlokaateetaa, gunaateetaa, sarvaateetaa, shamaatmikaa || 176 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 177",
+          "te": "బంధూక కుసుమ ప్రఖ్యా, బాలా, లీలావినోదినీ ।\nసుమంగళీ, సుఖకరీ, సువేషాఢ్యా, సువాసినీ ॥ 177 ॥",
+          "sa": "बंधूक कुसुम प्रख्या, बाला, लीलाविनोदिनी ।\nसुमंगळी, सुखकरी, सुवेषाढ्या, सुवासिनी ॥ 177 ॥",
+          "en": "bamdhooka kusuma prakhyaa, baalaa, leelaavinodinee |\nsumamgalee, sukhakaree, suveshaadhyaa, suvaasinee || 177 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 178",
+          "te": "సువాసిన్యర్చనప్రీతా,ఽఽశోభనా, శుద్ధ మానసా ।\nబిందు తర్పణ సంతుష్టా, పూర్వజా, త్రిపురాంబికా ॥ 178 ॥",
+          "sa": "सुवासिन्यर्चनप्रीता,ऽऽशोभना, शुद्ध मानसा ।\nबिंदु तर्पण संतुष्टा, पूर्वजा, त्रिपुरांबिका ॥ 178 ॥",
+          "en": "suvaasinyarchanapreetaa,''shobhanaa, shuddha maanasaa |\nbimdu tarpana samtushtaa, poorvajaa, tripuraambikaa || 178 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 179",
+          "te": "దశముద్రా సమారాధ్యా, త్రిపురా శ్రీవశంకరీ ।\nజ్ఞానముద్రా, జ్ఞానగమ్యా, జ్ఞానజ్ఞేయ స్వరూపిణీ ॥ 179 ॥",
+          "sa": "दशमुद्रा समाराध्या, त्रिपुरा श्रीवशंकरी ।\nज्ञानमुद्रा, ज्ञानगम्या, ज्ञानज्ञेय स्वरूपिणी ॥ 179 ॥",
+          "en": "dashamudraa samaaraadhyaa, tripuraa shreevashamkaree |\njnyaanamudraa, jnyaanagamyaa, jnyaanajnyeya svaroopinee || 179 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 180",
+          "te": "యోనిముద్రా, త్రిఖండేశీ, త్రిగుణాంబా, త్రికోణగా ।\nఅనఘాద్భుత చారిత్రా, వాంఛితార్థ ప్రదాయినీ ॥ 180 ॥",
+          "sa": "योनिमुद्रा, त्रिखंडेशी, त्रिगुणांबा, त्रिकोणगा ।\nअनघाद्भुत चारित्रा, वांछितार्थ प्रदायिनी ॥ 180 ॥",
+          "en": "yonimudraa, trikhamdeshee, trigunaambaa, trikonagaa |\nanaghaadbhuta chaaritraa, vaamchhitaartha pradaayinee || 180 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 181",
+          "te": "అభ్యాసాతి శయజ్ఞాతా, షడధ్వాతీత రూపిణీ ।\nఅవ్యాజ కరుణామూర్తి, రజ్ఞానధ్వాంత దీపికా ॥ 181 ॥",
+          "sa": "अभ्यासाति शयज्ञाता, षडध्वातीत रूपिणी ।\nअव्याज करुणामूर्ति, रज्ञानध्वांत दीपिका ॥ 181 ॥",
+          "en": "abhyaasaati shayajnyaataa, shadadhvaateeta roopinee |\navyaaja karunaamoorti, rajnyaanadhvaamta deepikaa || 181 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 182",
+          "te": "ఆబాలగోప విదితా, సర్వానుల్లంఘ్య శాసనా ।\nశ్రీ చక్రరాజనిలయా, శ్రీమత్త్రిపుర సుందరీ ॥ 182 ॥",
+          "sa": "आबालगोप विदिता, सर्वानुल्लंघ्य शासना ।\nश्री चक्रराजनिलया, श्रीमत्त्रिपुर सुंदरी ॥ 182 ॥",
+          "en": "aabaalagopa viditaa, sarvaanullamghya shaasanaa |\nshree chakraraajanilayaa, shreemattripura sumdaree || 182 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 183",
+          "te": "శ్రీ శివా, శివశక్త్యైక్య రూపిణీ, లలితాంబికా ।\nఏవం శ్రీలలితాదేవ్యా నామ్నాం సాహస్రకం జగుః ॥ 183 ॥",
+          "sa": "श्री शिवा, शिवशक्त्यैक्य रूपिणी, ललितांबिका ।\nएवं श्रीललितादेव्या नाम्नां साहस्रकं जगुः ॥ 183 ॥",
+          "en": "shree shivaa, shivashaktyaikya roopinee, lalitaambikaa |\nevam shreelalitaadevyaa naamnaam saahasrakam jaguh || 183 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Colophon",
+          "te": "॥ ఇతి శ్రీ బ్రహ్మాండపురాణే, ఉత్తరఖండే, శ్రీ హయగ్రీవాగస్త్య సంవాదే, శ్రీ లలితా రహస్యనామ సాహస్ర స్తోత్ర కథనం నామ ద్వితీయోఽధ్యాయః ॥\nఓం శ్రీ మాత్రే నమః ॥",
+          "sa": "॥ इति श्री ब्रह्मांडपुराणे, उत्तरखंडे, श्री हयग्रीवागस्त्य संवादे, श्री ललिता रहस्यनाम साहस्र स्तोत्र कथनं नाम द्वितीयोऽध्यायः ॥\nॐ श्री मात्रे नमः ॥",
+          "en": "|| iti shree brahmaamdapuraane, uttarakhamde, shree hayagreevaagastya samvaade, shree lalitaa rahasyanaama saahasra stotra kathanam naama dviteeyo'dhyaayah ||\nom shree maatre namah ||",
+          "meaningEn": "Thus concludes the 1,000-name secret hymn of Sri Lalita Tripurasundari from the Brahmanda Purana, taught by Lord Hayagriva to Sage Agastya."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Sarva Mangala Mangalye & Sri Lalitha Dhyana Slokas",
       "titleTe": "సర్వ మంగళ మాంగళ్యే & శ్రీ లలితా ధ్యాన శ్లోకాలు",
       "meaningEn": "Invocations to Vijayawada Kanaka Durga, Srisailam Bhramaramba, and Sri Lalitha Tripurasundari.",
@@ -867,6 +2181,109 @@
         {
           "te": "ఓం దుం దుర్గాయై నమః • శ్రీ మాత్రే నమః • జై కనకదుర్గా ||",
           "en": "Om Dum Durgayai Namah • Sri Matre Namah • Jai Kanaka Durga ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Om Jai Ambe Gauri (Complete — Refrain & 12 Stanzas)",
+      "titleTe": "ఓం జయ అంబే గౌరీ — దుర్గా ఆరతి (సంపూర్ణం)",
+      "author": "Swami Shivananda (Traditional)",
+      "sourceLang": "Hindi",
+      "complete": true,
+      "meaningEn": "The complete Navratri & Shakti aarti honoring Goddess Durga, Ambe, and Parvati — sung across India at morning and evening puja.",
+      "meaningTe": "నవరాత్రులలో మరియు ప్రతి శుక్రవారం పాడే సంపూర్ణ శ్రీ దుర్గాంబికా ఆరతి.",
+      "entries": [
+        {
+          "label": "Refrain",
+          "te": "ఓం జయ అమ్బే గౌరీ, మైయా జయ శ్యామా గౌరీ |\nతుమకో నిశదిన ధ్యావత, హరి బ్రహ్మా శివరీ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "ॐ जय अम्बे गौरी, मैया जय श्यामा गौरी ।\nतुमको निशदिन ध्यावत, हरि ब्रह्मा शिवरी ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "Om jaya ambe gaurī, maiyā jaya śyāmā gaurī |\ntumako niśadina dhyāvata, hari brahmā śivarī ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Om, victory to Mother Ambe Gauri! Vishnu, Brahma, and Shiva meditate upon You day and night."
+        },
+        {
+          "label": "Stanza 1",
+          "te": "మాంగ సిందూర విరాజత, టీకో మృగమద కో |\nఉజ్జ్వల సే దోఉ నైనా, చంద్రవదన నీకో ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "मांग सिंदूर विराजत, टीको मृगमद को ।\nउज्ज्वल से दोउ नैना, चंद्रवदन नीको ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "māṃga siṃdūra virājata, ṭīko mṛgamada ko |\nujjvala se dou nainā, caṃdravadaṇa nīko ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Vermilion adorns Your parting, musk tilak Your brow; Your two eyes shine bright and Your face glows like the moon."
+        },
+        {
+          "label": "Stanza 2",
+          "te": "కనక సమాన కలేవర, రక్తామ్బర రాజై |\nరక్తపుష్ప గల మాలా, కంఠన పర సాజై ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "कनक समान कलेवर, रक्ताम्बर राजै ।\nरक्तपुष्प गल माला, कंठन पर साजै ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "kanaka samāna kalevara, raktāmbara rājai |\nraktapuṣpa gala mālā, kaṃṭhana para sājai ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Golden-hued in crimson garments, adorned with garlands of radiant red flowers about Your neck."
+        },
+        {
+          "label": "Stanza 3",
+          "te": "కేహరి వాహన రాజత, ఖడ్గ ఖప్పర ధారీ |\nసుర-నర-మునిజన సేవత, తినకే దుఖహారీ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "केहरि वाहन राजत, खड्ग खप्पर धारी ।\nसुर-नर-मुनिजन सेवत, तिनके दुखहारी ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "kehari vāhana rājata, khaḍga khappara dhārī |\nsura-nara-munijana sevata, tinake dukhahārī ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Riding the lion with sword and bowl, served by gods, humans, and sages — remover of all their sorrows."
+        },
+        {
+          "label": "Stanza 4",
+          "te": "కానన కుణ్డల శోభిత, నాసాగ్రే మోతీ |\nకోటిక చంద్ర దివాకర, సమ రాజత జ్యోతీ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "कानन कुण्डल शोभित, नासाग्रे मोती ।\nकोटिक चंद्र दिवाकर, सम राजत ज्योती ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "kānana kuṇḍala śobhita, nāsāgre motī |\nkoṭika caṃdra divākara, sama rājata jyotī ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Earrings gleam and a pearl shines on Your nose; Your radiance rivals millions of suns and moons."
+        },
+        {
+          "label": "Stanza 5",
+          "te": "శుంభ-నిశుంభ బిదారే, మహిషాసుర ఘాతీ |\nధూమ్ర విలోచన నైనా, నిశదిన మదమాతీ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "शुंभ-निशुंभ बिदारे, महिषासुर घाती ।\nधूम्र विलोचन नैना, निशदिन मदमाती ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "śuṃbha-niśuṃbha bidāre, mahiṣāsura ghātī |\ndhūmra vilocana nainā, niśadina madamātī ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Vanquisher of Shumbha, Nishumbha, Mahishasura, and Dhumralochana — fierce protector of dharma."
+        },
+        {
+          "label": "Stanza 6",
+          "te": "చణ్డ-ముణ్డ సంహారే, శోణిత బీజ హరే |\nమధు-కైటభ దోఉ మారే, సుర భయహీన కరే ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "चण्ड-मुण्ड संहारे, शोणित बीज हरे ।\nमधु-कैटभ दोउ मारे, सुर भयहीन करे ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "caṇḍa-muṇḍa saṃhāre, śoṇita bīja hare |\nmadhu-kaiṭabha dou māre, sura bhayahīna kare ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Slayer of Chanda, Munda, Raktabija, Madhu, and Kaitabha — freeing the devas from fear."
+        },
+        {
+          "label": "Stanza 7",
+          "te": "బ్రహ్మాణీ, రుద్రాణీ, తుమ కమలా రానీ |\nఆగమ నిగమ బఖానీ, తుమ శివ పటరానీ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "ब्रह्माणी, रुद्राणी, तुम कमला रानी ।\nआगम निगम बखानी, तुम शिव पटरानी ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "brahmāṇī, rudrāṇī, tuma kamalā rānī |\nāgama nigama bakhānī, tuma śiva paṭarānī ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "You are Brahmani, Rudrani, and Queen Kamala (Lakshmi); extolled by Agamas and Vedas as Shiva’s supreme consort."
+        },
+        {
+          "label": "Stanza 8",
+          "te": "చౌంసఠ యోగినీ మంగల గావత, నృత్య కరత భైరోం |\nబాజత తాల మృదంగా, అరు బాజత డమరూ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "चौंसठ योगिनी मंगल गावत, नृत्य करत भैरों ।\nबाजत ताल मृदंगा, अरु बाजत डमरू ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "cauṃsaṭha yoginī maṃgala gāvata, nṛtya karata bhairoṃ |\nbājata tāla mṛdaṃgā, aru bājata ḍamarū ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Sixty-four Yoginis sing auspicious songs while Bhairava dances to cymbals, mridangam, and damaru."
+        },
+        {
+          "label": "Stanza 9",
+          "te": "తుమ హీ జగ కీ మాతా, తుమ హీ హో భరతా |\nభక్తన కీ దుఖ హరతా, సుఖ సంపతి కరతా ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "तुम ही जग की माता, तुम ही हो भरता ।\nभक्तन की दुख हरता, सुख संपति करता ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "tuma hī jaga kī mātā, tuma hī ho bharatā |\nbhaktana kī dukha haratā, sukha saṃpati karatā ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "You alone are Mother and sustainer of the universe, dispelling devotees’ grief and granting joy and prosperity."
+        },
+        {
+          "label": "Stanza 10",
+          "te": "భుజా చార అతి శోభిత, వర ముద్రా ధారీ |\nమనవాంఛిత ఫల పావత, సేవత నర నారీ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "भुजा चार अति शोभित, वर मुद्रा धारी ।\nमनवांछित फल पावत, सेवत नर नारी ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "bhujā cāra ati śobhita, vara mudrā dhārī |\nmanavāṃchita phala pāvata, sevata nara nārī ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Your four radiant arms bestow blessings; men and women who serve You receive their heart’s desires."
+        },
+        {
+          "label": "Stanza 11",
+          "te": "కంచన థాల విరాజత, అగర కపూర బాతీ |\nశ్రీమాలకేతు మేం రాజత, కోటి రతన జ్యోతీ ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "कंचन थाल विराजत, अगर कपूर बाती ।\nश्रीमालकेतु में राजत, कोटि रतन ज्योती ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "kaṃcana thāla virājata, agara kapūra bātī |\nśrīmālaketu meṃ rājata, koṭi ratana jyotī ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Incense and camphor lamps glow on golden trays, reflecting the brilliance of countless jewels."
+        },
+        {
+          "label": "Stanza 12",
+          "te": "శ్రీ అమ్బేజీ కీ ఆరతి, జో కోఇ నర గావే |\nకహత శివానంద స్వామీ, సుఖ-సంపతి పావే ||\nఓం జయ అమ్బే గౌరీ ||",
+          "sa": "श्री अम्बेजी की आरति, जो कोइ नर गावे ।\nकहत शिवानंद स्वामी, सुख-संपति पावे ॥\nॐ जय अम्बे गौरी ॥",
+          "en": "śrī ambejī kī ārati, jo koi nara gāve |\nkahata śivānanda svāmī, sukha-saṃpati pāve ||\nOm jaya ambe gaurī ||",
+          "meaningEn": "Swami Shivananda says: whoever sings Mother Ambe’s aarti attains lasting happiness and prosperity."
         }
       ]
     },

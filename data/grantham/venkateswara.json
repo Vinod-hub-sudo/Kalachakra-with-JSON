@@ -881,6 +881,830 @@
     },
     {
       "cat": "SLOKA",
+      "titleEn": "Sri Vishnu Sahasranama Stotram (Complete Unabridged — 108 Core Slokas & Peethikas)",
+      "titleTe": "శ్రీ విష్ణు సహస్రనామ స్తోత్రం (సంపూర్ణం — 108 శ్లోకాలు)",
+      "author": "Maharshi Veda Vyasa (Mahabharata)",
+      "sourceLang": "Sanskrit",
+      "complete": true,
+      "meaningEn": "The complete, unabridged Sri Vishnu Sahasranama Stotram from the Mahabharata Anushasana Parva — including Purva Peethika, Nyasa, 8 Dhyana slokas, all 108 core slokas containing 1,000 divine names, full Phalashruti, and Kshama Prarthana.",
+      "meaningTe": "శ్రీమహాభారత అనుశాసన పర్వంలోని సంపూర్ణ శ్రీ విష్ణు సహస్రనామ స్తోత్రం — పూర్వపీఠిక, న్యాసం, ధ్యానం, 108 మూల శ్లోకాలు, ఫలశ్రుతి మరియు క్షమాప్రార్థనతో.",
+      "entries": [
+        {
+          "label": "Purva Peethika — Prarthana",
+          "te": "ఓం శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ ।\nప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ॥ 1 ॥\nయస్యద్విరదవక్త్రాద్యాః పారిషద్యాః పరః శతమ్ ।\nవిఘ్నం నిఘ్నంతి సతతం విష్వక్సేనం తమాశ్రయే ॥ 2 ॥",
+          "sa": "ॐ शुक्लांबरधरं विष्णुं शशिवर्णं चतुर्भुजम् ।\nप्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशांतये ॥ 1 ॥\nयस्यद्विरदवक्त्राद्याः पारिषद्याः परः शतम् ।\nविघ्नं निघ्नंति सततं विष्वक्सेनं तमाश्रये ॥ 2 ॥",
+          "en": "om shuklaambaradharam vishnum shashivarnam chaturbhujam |\nprasannavadanam dhyaayet sarvavighnopashaamtaye || 1 ||\nyasyadviradavaktraadyaah paarishadyaah parah shatam |\nvighnam nighnamti satatam vishvaksenam tamaashraye || 2 ||",
+          "meaningEn": "Opening invocation to Lord Vishnu and Vishvaksena for removal of all obstacles."
+        },
+        {
+          "label": "Purva Peethika — Vyasa & Dialogues",
+          "te": "వ్యాసం వసిష్ఠ నప్తారం శక్తేః పౌత్రమకల్మషమ్ ।\nపరాశరాత్మజం వందే శుకతాతం తపోనిధిమ్ ॥ 3 ॥\nవ్యాసాయ విష్ణు రూపాయ వ్యాసరూపాయ విష్ణవే ।\nనమో వై బ్రహ్మనిధయే వాసిష్ఠాయ నమో నమః ॥ 4 ॥\nఅవికారాయ శుద్ధాయ నిత్యాయ పరమాత్మనే ।\nసదైక రూప రూపాయ విష్ణవే సర్వజిష్ణవే ॥ 5 ॥\nయస్య స్మరణమాత్రేణ జన్మసంసారబంధనాత్ ।\nవిముచ్యతే నమస్తస్మై విష్ణవే ప్రభవిష్ణవే ॥ 6 ॥\nఓం నమో విష్ణవే ప్రభవిష్ణవే ।\nశ్రీ వైశంపాయన ఉవాచ\nశ్రుత్వా ధర్మా నశేషేణ పావనాని చ సర్వశః ।\nయుధిష్ఠిరః శాంతనవం పునరేవాభ్య భాషత ॥ 7 ॥\nయుధిష్ఠిర ఉవాచ\nకిమేకం దైవతం లోకే కిం వాఽప్యేకం పరాయణమ్ ।\nస్తువంతః కం కమర్చంతః ప్రాప్నుయుర్మానవాః శుభమ్ ॥ 8 ॥\nకో ధర్మః సర్వధర్మాణాం భవతః పరమో మతః ।\nకిం జపన్ముచ్యతే జంతుర్జన్మసంసార బంధనాత్ ॥ 9 ॥\nశ్రీ భీష్మ ఉవాచ\nజగత్ప్రభుం దేవదేవ మనంతం పురుషోత్తమమ్ ।\nస్తువన్నామ సహస్రేణ పురుషః సతతోత్థితః ॥ 10 ॥\nతమేవ చార్చయన్నిత్యం భక్త్యా పురుషమవ్యయమ్ ।\nధ్యాయన్ స్తువన్నమస్యంశ్చ యజమానస్తమేవ చ ॥ 11 ॥\nఅనాది నిధనం విష్ణుం సర్వలోక మహేశ్వరమ్ ।\nలోకాధ్యక్షం స్తువన్నిత్యం సర్వ దుఃఖాతిగో భవేత్ ॥ 12 ॥",
+          "sa": "व्यासं वसिष्ठ नप्तारं शक्तेः पौत्रमकल्मषम् ।\nपराशरात्मजं वंदे शुकतातं तपोनिधिम् ॥ 3 ॥\nव्यासाय विष्णु रूपाय व्यासरूपाय विष्णवे ।\nनमो वै ब्रह्मनिधये वासिष्ठाय नमो नमः ॥ 4 ॥\nअविकाराय शुद्धाय नित्याय परमात्मने ।\nसदैक रूप रूपाय विष्णवे सर्वजिष्णवे ॥ 5 ॥\nयस्य स्मरणमात्रेण जन्मसंसारबंधनात् ।\nविमुच्यते नमस्तस्मै विष्णवे प्रभविष्णवे ॥ 6 ॥\nॐ नमो विष्णवे प्रभविष्णवे ।\nश्री वैशंपायन उवाच\nश्रुत्वा धर्मा नशेषेण पावनानि च सर्वशः ।\nयुधिष्ठिरः शांतनवं पुनरेवाभ्य भाषत ॥ 7 ॥\nयुधिष्ठिर उवाच\nकिमेकं दैवतं लोके किं वाऽप्येकं परायणम् ।\nस्तुवंतः कं कमर्चंतः प्राप्नुयुर्मानवाः शुभम् ॥ 8 ॥\nको धर्मः सर्वधर्माणां भवतः परमो मतः ।\nकिं जपन्मुच्यते जंतुर्जन्मसंसार बंधनात् ॥ 9 ॥\nश्री भीष्म उवाच\nजगत्प्रभुं देवदेव मनंतं पुरुषोत्तमम् ।\nस्तुवन्नाम सहस्रेण पुरुषः सततोत्थितः ॥ 10 ॥\nतमेव चार्चयन्नित्यं भक्त्या पुरुषमव्ययम् ।\nध्यायन् स्तुवन्नमस्यंश्च यजमानस्तमेव च ॥ 11 ॥\nअनादि निधनं विष्णुं सर्वलोक महेश्वरम् ।\nलोकाध्यक्षं स्तुवन्नित्यं सर्व दुःखातिगो भवेत् ॥ 12 ॥",
+          "en": "vyaasam vasishtha naptaaram shakteh pautramakalmasham |\nparaasharaatmajam vamde shukataatam taponidhim || 3 ||\nvyaasaaya vishnu roopaaya vyaasaroopaaya vishnave |\nnamo vai brahmanidhaye vaasishthaaya namo namah || 4 ||\navikaaraaya shuddhaaya nityaaya paramaatmane |\nsadaika roopa roopaaya vishnave sarvajishnave || 5 ||\nyasya smaranamaatrena janmasamsaarabamdhanaat |\nvimuchyate namastasmai vishnave prabhavishnave || 6 ||\nom namo vishnave prabhavishnave |\nshree vaishampaayana uvaacha\nshrutvaa dharmaa nasheshena paavanaani cha sarvashah |\nyudhishthirah shaamtanavam punarevaabhya bhaashata || 7 ||\nyudhishthira uvaacha\nkimekam daivatam loke kim vaa'pyekam paraayanam |\nstuvamtah kam kamarchamtah praapnuyurmaanavaah shubham || 8 ||\nko dharmah sarvadharmaanaam bhavatah paramo matah |\nkim japanmuchyate jamturjanmasamsaara bamdhanaat || 9 ||\nshree bheeshma uvaacha\njagatprabhum devadeva manamtam purushottamam |\nstuvannaama sahasrena purushah satatotthitah || 10 ||\ntameva chaarchayannityam bhaktyaa purushamavyayam |\ndhyaayan stuvannamasyamshcha yajamaanastameva cha || 11 ||\nanaadi nidhanam vishnum sarvaloka maheshvaram |\nlokaadhyaksham stuvannityam sarva duhkhaatigo bhavet || 12 ||",
+          "meaningEn": "Salutation to Sage Veda Vyasa and Yudhishthira’s timeless question to Bhishma Pitamaha on the highest dharma."
+        },
+        {
+          "label": "Purva Peethika — Introduction",
+          "te": "బ్రహ్మణ్యం సర్వ ధర్మజ్ఞం లోకానాం కీర్తి వర్ధనమ్ ।\nలోకనాథం మహద్భూతం సర్వభూత భవోద్భవమ్ ॥ 13 ॥\nఏష మే సర్వ ధర్మాణాం ధర్మోఽధిక తమోమతః ।\nయద్భక్త్యా పుండరీకాక్షం స్తవైరర్చేన్నరః సదా ॥ 14 ॥\nపరమం యో మహత్తేజః పరమం యో మహత్తపః ।\nపరమం యో మహద్బ్రహ్మ పరమం యః పరాయణమ్ ॥ 15 ॥\nపవిత్రాణాం పవిత్రం యో మంగళానాం చ మంగళమ్ ।\nదైవతం దేవతానాం చ భూతానాం యోఽవ్యయః పితా ॥ 16 ॥\nయతః సర్వాణి భూతాని భవంత్యాది యుగాగమే ।\nయస్మింశ్చ ప్రళయం యాంతి పునరేవ యుగక్షయే ॥ 17 ॥\nతస్య లోక ప్రధానస్య జగన్నాథస్య భూపతే ।\nవిష్ణోర్నామ సహస్రం మే శృణు పాప భయాపహమ్ ॥ 18 ॥\nయాని నామాని గౌణాని విఖ్యాతాని మహాత్మనః ।\nఋషిభిః పరిగీతాని తాని వక్ష్యామి భూతయే ॥ 19 ॥\nఋషిర్నామ్నాం సహస్రస్య వేదవ్యాసో మహామునిః ।\nఛందోఽనుష్టుప్ తథా దేవో భగవాన్ దేవకీసుతః ॥ 20 ॥\nఅమృతాంశూద్భవో బీజం శక్తిర్దేవకినందనః ।\nత్రిసామా హృదయం తస్య శాంత్యర్థే వినియుజ్యతే ॥ 21 ॥\nవిష్ణుం జిష్ణుం మహావిష్ణుం ప్రభవిష్ణుం మహేశ్వరమ్ ।\nఅనేకరూప దైత్యాంతం నమామి పురుషోత్తమమ్ ॥ 22 ॥",
+          "sa": "ब्रह्मण्यं सर्व धर्मज्ञं लोकानां कीर्ति वर्धनम् ।\nलोकनाथं महद्भूतं सर्वभूत भवोद्भवम् ॥ 13 ॥\nएष मे सर्व धर्माणां धर्मोऽधिक तमोमतः ।\nयद्भक्त्या पुंडरीकाक्षं स्तवैरर्चेन्नरः सदा ॥ 14 ॥\nपरमं यो महत्तेजः परमं यो महत्तपः ।\nपरमं यो महद्ब्रह्म परमं यः परायणम् ॥ 15 ॥\nपवित्राणां पवित्रं यो मंगळानां च मंगळम् ।\nदैवतं देवतानां च भूतानां योऽव्ययः पिता ॥ 16 ॥\nयतः सर्वाणि भूतानि भवंत्यादि युगागमे ।\nयस्मिंश्च प्रळयं यांति पुनरेव युगक्षये ॥ 17 ॥\nतस्य लोक प्रधानस्य जगन्नाथस्य भूपते ।\nविष्णोर्नाम सहस्रं मे शृणु पाप भयापहम् ॥ 18 ॥\nयानि नामानि गौणानि विख्यातानि महात्मनः ।\nऋषिभिः परिगीतानि तानि वक्ष्यामि भूतये ॥ 19 ॥\nऋषिर्नाम्नां सहस्रस्य वेदव्यासो महामुनिः ।\nछंदोऽनुष्टुप् तथा देवो भगवान् देवकीसुतः ॥ 20 ॥\nअमृतांशूद्भवो बीजं शक्तिर्देवकिनंदनः ।\nत्रिसामा हृदयं तस्य शांत्यर्थे विनियुज्यते ॥ 21 ॥\nविष्णुं जिष्णुं महाविष्णुं प्रभविष्णुं महेश्वरम् ।\nअनेकरूप दैत्यांतं नमामि पुरुषोत्तमम् ॥ 22 ॥",
+          "en": "brahmanyam sarva dharmajnyam lokaanaam keerti vardhanam |\nlokanaatham mahadbhootam sarvabhoota bhavodbhavam || 13 ||\nesha me sarva dharmaanaam dharmo'dhika tamomatah |\nyadbhaktyaa pumdareekaaksham stavairarchennarah sadaa || 14 ||\nparamam yo mahattejah paramam yo mahattapah |\nparamam yo mahadbrahma paramam yah paraayanam || 15 ||\npavitraanaam pavitram yo mamgalaanaam cha mamgalam |\ndaivatam devataanaam cha bhootaanaam yo'vyayah pitaa || 16 ||\nyatah sarvaani bhootaani bhavamtyaadi yugaagame |\nyasmimshcha pralayam yaamti punareva yugakshaye || 17 ||\ntasya loka pradhaanasya jagannaathasya bhoopate |\nvishnornaama sahasram me shrinu paapa bhayaapaham || 18 ||\nyaani naamaani gaunaani vikhyaataani mahaatmanah |\nrishibhih parigeetaani taani vakshyaami bhootaye || 19 ||\nrishirnaamnaam sahasrasya vedavyaaso mahaamunih |\nchhamdo'nushtup tathaa devo bhagavaan devakeesutah || 20 ||\namritaamshoodbhavo beejam shaktirdevakinamdanah |\ntrisaamaa hridayam tasya shaamtyarthe viniyujyate || 21 ||\nvishnum jishnum mahaavishnum prabhavishnum maheshvaram |\nanekaroopa daityaamtam namaami purushottamam || 22 ||",
+          "meaningEn": "Bhishma declares loving praise of the lotus-eyed Lord as the highest dharma and introduces the 1,000 names."
+        },
+        {
+          "label": "Purva Nyasa, Karanyasa & Anganyasa",
+          "te": "పూర్వన్యాసః\nఅస్య శ్రీ విష్ణోర్దివ్య సహస్రనామ స్తోత్ర మహామంత్రస్య శ్రీ వేదవ్యాసో భగవాన్ ఋషిః । అనుష్టుప్ ఛందః । శ్రీమహావిష్ణుః పరమాత్మా శ్రీమన్నారాయణో దేవతా । అమృతాంశూద్భవో భానురితి బీజమ్ । దేవకీనందనః స్రష్టేతి శక్తిః । ఉద్భవః క్షోభణో దేవ ఇతి పరమోమంత్రః । శంఖభృన్నందకీ చక్రీతి కీలకమ్ । శార్ఙ్గధన్వా గదాధర ఇత్యస్త్రమ్ । రథాంగపాణి-రక్షోభ్య ఇతి నేత్రమ్ । త్రిసామాసామగః సామేతి కవచమ్ । ఆనందం పరబ్రహ్మేతి యోనిః । ఋతుస్సుదర్శనః కాల ఇతి దిగ్బంధః ॥ శ్రీవిశ్వరూప ఇతి ధ్యానమ్ । శ్రీ మహావిష్ణు ప్రీత్యర్థే సహస్రనామ పారాయణే వినియోగః ।\n\nకరన్యాసః\nవిశ్వం విష్ణుర్వషట్కార ఇత్యంగుష్ఠాభ్యాం నమః । అమృతాంశూద్భవో భానురితి తర్జనీభ్యాం నమః । బ్రహ్మణ్యో బ్రహ్మకృత్ బ్రహ్మేతి మధ్యమాభ్యాం నమః । సువర్ణబిందు-రక్షోభ్య ఇతి అనామికాభ్యాం నమః । నిమిషోఽనిమిషః స్రగ్వీతి కనిష్ఠికాభ్యాం నమః । రథాంగపాణి-రక్షోభ్య ఇతి కరతల కరపృష్ఠాభ్యాం నమః ।\n\nఅంగన్యాసః\nసువ్రతః సుముఖః సూక్ష్మ ఇతి జ్ఞానాయ హృదయాయ నమః । సహస్రమూర్తిః విశ్వాత్మా ఇతి ఐశ్వర్యాయ శిరసే స్వాహా । సహస్రార్చిః సప్తజిహ్వ ఇతి శక్త్యై శిఖాయై వషట్ । త్రిసామా సామగస్సామేతి బలాయ కవచాయ హుం । రథాంగపాణి-రక్షోభ్య ఇతి నేత్రాభ్యాం వౌషట్ । శార్ఙ్గధన్వా గదాధర ఇతి వీర్యాయ అస్త్రాయఫట్ । ఋతుః సుదర్శనః కాల ఇతి దిగ్భంధః ॥",
+          "sa": "पूर्वन्यासः\nअस्य श्री विष्णोर्दिव्य सहस्रनाम स्तोत्र महामंत्रस्य श्री वेदव्यासो भगवान् ऋषिः । अनुष्टुप् छंदः । श्रीमहाविष्णुः परमात्मा श्रीमन्नारायणो देवता । अमृतांशूद्भवो भानुरिति बीजम् । देवकीनंदनः स्रष्टेति शक्तिः । उद्भवः क्षोभणो देव इति परमोमंत्रः । शंखभृन्नंदकी चक्रीति कीलकम् । शार्ङ्गधन्वा गदाधर इत्यस्त्रम् । रथांगपाणि-रक्षोभ्य इति नेत्रम् । त्रिसामासामगः सामेति कवचम् । आनंदं परब्रह्मेति योनिः । ऋतुस्सुदर्शनः काल इति दिग्बंधः ॥ श्रीविश्वरूप इति ध्यानम् । श्री महाविष्णु प्रीत्यर्थे सहस्रनाम पारायणे विनियोगः ।\n\nकरन्यासः\nविश्वं विष्णुर्वषट्कार इत्यंगुष्ठाभ्यां नमः । अमृतांशूद्भवो भानुरिति तर्जनीभ्यां नमः । ब्रह्मण्यो ब्रह्मकृत् ब्रह्मेति मध्यमाभ्यां नमः । सुवर्णबिंदु-रक्षोभ्य इति अनामिकाभ्यां नमः । निमिषोऽनिमिषः स्रग्वीति कनिष्ठिकाभ्यां नमः । रथांगपाणि-रक्षोभ्य इति करतल करपृष्ठाभ्यां नमः ।\n\nअंगन्यासः\nसुव्रतः सुमुखः सूक्ष्म इति ज्ञानाय हृदयाय नमः । सहस्रमूर्तिः विश्वात्मा इति ऐश्वर्याय शिरसे स्वाहा । सहस्रार्चिः सप्तजिह्व इति शक्त्यै शिखायै वषट् । त्रिसामा सामगस्सामेति बलाय कवचाय हुं । रथांगपाणि-रक्षोभ्य इति नेत्राभ्यां वौषट् । शार्ङ्गधन्वा गदाधर इति वीर्याय अस्त्रायफट् । ऋतुः सुदर्शनः काल इति दिग्भंधः ॥",
+          "en": "poorvanyaasah\nasya shree vishnordivya sahasranaama stotra mahaamamtrasya shree vedavyaaso bhagavaan rishih | anushtup chhamdah | shreemahaavishnuh paramaatmaa shreemannaaraayano devataa | amritaamshoodbhavo bhaanuriti beejam | devakeenamdanah srashteti shaktih | udbhavah kshobhano deva iti paramomamtrah | shamkhabhrinnamdakee chakreeti keelakam | shaarnggadhanvaa gadaadhara ityastram | rathaamgapaani-rakshobhya iti netram | trisaamaasaamagah saameti kavacham | aanamdam parabrahmeti yonih | ritussudarshanah kaala iti digbamdhah || shreevishvaroopa iti dhyaanam | shree mahaavishnu preetyarthe sahasranaama paaraayane viniyogah |\n\nkaranyaasah\nvishvam vishnurvashatkaara ityamgushthaabhyaam namah | amritaamshoodbhavo bhaanuriti tarjaneebhyaam namah | brahmanyo brahmakrit brahmeti madhyamaabhyaam namah | suvarnabimdu-rakshobhya iti anaamikaabhyaam namah | nimisho'nimishah sragveeti kanishthikaabhyaam namah | rathaamgapaani-rakshobhya iti karatala karaprishthaabhyaam namah |\n\namganyaasah\nsuvratah sumukhah sookshma iti jnyaanaaya hridayaaya namah | sahasramoortih vishvaatmaa iti aishvaryaaya shirase svaahaa | sahasraarchih saptajihva iti shaktyai shikhaayai vashat | trisaamaa saamagassaameti balaaya kavachaaya hum | rathaamgapaani-rakshobhya iti netraabhyaam vaushat | shaarnggadhanvaa gadaadhara iti veeryaaya astraayaphat | rituh sudarshanah kaala iti digbhamdhah ||",
+          "meaningEn": "Traditional sankalpa, Rishi-Chandas-Devata nyasa, Karanyasa, and Anganyasa before chanting."
+        },
+        {
+          "label": "Dhyanam & Panchapuja",
+          "te": "క్షీరోధన్వత్ప్రదేశే శుచిమణి-విలస-త్సైకతే-మౌక్తికానాం\nమాలా-కౢప్తాసనస్థః స్ఫటిక-మణినిభై-ర్మౌక్తికై-ర్మండితాంగః ।\nశుభ్రై-రభ్రై-రదభ్రై-రుపరివిరచితై-ర్ముక్త పీయూష వర్షైః\nఆనందీ నః పునీయా-దరినలినగదా శంఖపాణి-ర్ముకుందః ॥ 1 ॥\nభూః పాదౌ యస్య నాభిర్వియ-దసుర నిలశ్చంద్ర సూర్యౌ చ నేత్రే\nకర్ణావాశాః శిరోద్యౌర్ముఖమపి దహనో యస్య వాస్తేయమబ్ధిః ।\nఅంతఃస్థం యస్య విశ్వం సుర నరఖగగోభోగి గంధర్వదైత్యైః\nచిత్రం రం రమ్యతే తం త్రిభువన వపుషం విష్ణుమీశం నమామి ॥ 2 ॥\nఓం నమో భగవతే వాసుదేవాయ ।\nశాంతాకారం భుజగశయనం పద్మనాభం సురేశం\nవిశ్వాధారం గగనసదృశం మేఘవర్ణం శుభాంగమ్ ।\nలక్ష్మీకాంతం కమలనయనం యోగిహృద్ధ్యానగమ్యం\nవందే విష్ణుం భవభయహరం సర్వలోకైకనాథమ్ ॥ 3 ॥\nమేఘశ్యామం పీతకౌశేయవాసం\nశ్రీవత్సాంకం కౌస్తుభోద్భాసితాంగమ్ ।\nపుణ్యోపేతం పుండరీకాయతాక్షం\nవిష్ణుం వందే సర్వలోకైకనాథమ్ ॥ 4 ॥\nనమః సమస్త భూతానాం ఆది భూతాయ భూభృతే ।\nఅనేకరూప రూపాయ విష్ణవే ప్రభవిష్ణవే ॥ 5 ॥\nసశంఖచక్రం సకిరీటకుండలం\nసపీతవస్త్రం సరసీరుహేక్షణమ్ ।\nసహార వక్షఃస్థల శోభి కౌస్తుభం\nనమామి విష్ణుం శిరసా చతుర్భుజమ్ ॥ 6 ॥\nఛాయాయాం పారిజాతస్య హేమసింహాసనోపరి\nఆసీనమంబుదశ్యామమాయతాక్షమలంకృతమ్ ॥ 7 ॥\nచంద్రాననం చతుర్బాహుం శ్రీవత్సాంకిత వక్షసం\nరుక్మిణీ సత్యభామాభ్యాం సహితం కృష్ణమాశ్రయే ॥ 8 ॥\n\nపంచపూజ:\nలం పృథివ్యాత్మనే గంధం సమర్పయామి । హం ఆకాశాత్మనే పుష్పైః పూజయామి । యం వాయ్వాత్మనే ధూపమాఘ్రాపయామి । రం అగ్న్యాత్మనే దీపం దర్శయామి । వం అమృతాత్మనే నైవేద్యం నివేదయామి । సం సర్వాత్మనే సర్వోపచార పూజా నమస్కారాన్ సమర్పయామి ॥",
+          "sa": "क्षीरोधन्वत्प्रदेशे शुचिमणि-विलस-त्सैकते-मौक्तिकानां\nमाला-कप्तासनस्थः स्फटिक-मणिनिभै-र्मौक्तिकै-र्मंडितांगः ।\nशुभ्रै-रभ्रै-रदभ्रै-रुपरिविरचितै-र्मुक्त पीयूष वर्षैः\nआनंदी नः पुनीया-दरिनलिनगदा शंखपाणि-र्मुकुंदः ॥ 1 ॥\nभूः पादौ यस्य नाभिर्विय-दसुर निलश्चंद्र सूर्यौ च नेत्रे\nकर्णावाशाः शिरोद्यौर्मुखमपि दहनो यस्य वास्तेयमब्धिः ।\nअंतःस्थं यस्य विश्वं सुर नरखगगोभोगि गंधर्वदैत्यैः\nचित्रं रं रम्यते तं त्रिभुवन वपुषं विष्णुमीशं नमामि ॥ 2 ॥\nॐ नमो भगवते वासुदेवाय ।\nशांताकारं भुजगशयनं पद्मनाभं सुरेशं\nविश्वाधारं गगनसदृशं मेघवर्णं शुभांगम् ।\nलक्ष्मीकांतं कमलनयनं योगिहृद्ध्यानगम्यं\nवंदे विष्णुं भवभयहरं सर्वलोकैकनाथम् ॥ 3 ॥\nमेघश्यामं पीतकौशेयवासं\nश्रीवत्सांकं कौस्तुभोद्भासितांगम् ।\nपुण्योपेतं पुंडरीकायताक्षं\nविष्णुं वंदे सर्वलोकैकनाथम् ॥ 4 ॥\nनमः समस्त भूतानां आदि भूताय भूभृते ।\nअनेकरूप रूपाय विष्णवे प्रभविष्णवे ॥ 5 ॥\nसशंखचक्रं सकिरीटकुंडलं\nसपीतवस्त्रं सरसीरुहेक्षणम् ।\nसहार वक्षःस्थल शोभि कौस्तुभं\nनमामि विष्णुं शिरसा चतुर्भुजम् ॥ 6 ॥\nछायायां पारिजातस्य हेमसिंहासनोपरि\nआसीनमंबुदश्याममायताक्षमलंकृतम् ॥ 7 ॥\nचंद्राननं चतुर्बाहुं श्रीवत्सांकित वक्षसं\nरुक्मिणी सत्यभामाभ्यां सहितं कृष्णमाश्रये ॥ 8 ॥\n\nपंचपूज:\nलं पृथिव्यात्मने गंधं समर्पयामि । हं आकाशात्मने पुष्पैः पूजयामि । यं वाय्वात्मने धूपमाघ्रापयामि । रं अग्न्यात्मने दीपं दर्शयामि । वं अमृतात्मने नैवेद्यं निवेदयामि । सं सर्वात्मने सर्वोपचार पूजा नमस्कारान् समर्पयामि ॥",
+          "en": "ksheerodhanvatpradeshe shuchimani-vilasa-tsaikate-mauktikaanaam\nmaalaa-kaptaasanasthah sphatika-maninibhai-rmauktikai-rmamditaamgah |\nshubhrai-rabhrai-radabhrai-ruparivirachitai-rmukta peeyoosha varshaih\naanamdee nah puneeyaa-darinalinagadaa shamkhapaani-rmukumdah || 1 ||\nbhooh paadau yasya naabhirviya-dasura nilashchamdra sooryau cha netre\nkarnaavaashaah shirodyaurmukhamapi dahano yasya vaasteyamabdhih |\namtahstham yasya vishvam sura narakhagagobhogi gamdharvadaityaih\nchitram ram ramyate tam tribhuvana vapusham vishnumeesham namaami || 2 ||\nom namo bhagavate vaasudevaaya |\nshaamtaakaaram bhujagashayanam padmanaabham suresham\nvishvaadhaaram gaganasadrisham meghavarnam shubhaamgam |\nlakshmeekaamtam kamalanayanam yogihriddhyaanagamyam\nvamde vishnum bhavabhayaharam sarvalokaikanaatham || 3 ||\nmeghashyaamam peetakausheyavaasam\nshreevatsaamkam kaustubhodbhaasitaamgam |\npunyopetam pumdareekaayataaksham\nvishnum vamde sarvalokaikanaatham || 4 ||\nnamah samasta bhootaanaam aadi bhootaaya bhoobhrite |\nanekaroopa roopaaya vishnave prabhavishnave || 5 ||\nsashamkhachakram sakireetakumdalam\nsapeetavastram saraseeruhekshanam |\nsahaara vakshahsthala shobhi kaustubham\nnamaami vishnum shirasaa chaturbhujam || 6 ||\nchhaayaayaam paarijaatasya hemasimhaasanopari\naaseenamambudashyaamamaayataakshamalamkritam || 7 ||\nchamdraananam chaturbaahum shreevatsaamkita vakshasam\nrukminee satyabhaamaabhyaam sahitam krishnamaashraye || 8 ||\n\npamchapooja:\nlam prithivyaatmane gamdham samarpayaami | ham aakaashaatmane pushpaih poojayaami | yam vaayvaatmane dhoopamaaghraapayaami | ram agnyaatmane deepam darshayaami | vam amritaatmane naivedyam nivedayaami | sam sarvaatmane sarvopachaara poojaa namaskaaraan samarpayaami ||",
+          "meaningEn": "All 8 Dhyana slokas meditating on Maha Vishnu and Sri Krishna, followed by mental Panchapuja."
+        },
+        {
+          "label": "Sloka 1",
+          "te": "హరిః ఓం\nవిశ్వం విష్ణుర్వషట్కారో భూతభవ్యభవత్ప్రభుః ।\nభూతకృద్భూతభృద్భావో భూతాత్మా భూతభావనః ॥ 1 ॥",
+          "sa": "हरिः ॐ\nविश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः ।\nभूतकृद्भूतभृद्भावो भूतात्मा भूतभावनः ॥ 1 ॥",
+          "en": "harih om\nvishvam vishnurvashatkaaro bhootabhavyabhavatprabhuh |\nbhootakridbhootabhridbhaavo bhootaatmaa bhootabhaavanah || 1 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 2",
+          "te": "పూతాత్మా పరమాత్మా చ ముక్తానాం పరమాగతిః ।\nఅవ్యయః పురుషః సాక్షీ క్షేత్రజ్ఞోఽక్షర ఏవ చ ॥ 2 ॥",
+          "sa": "पूतात्मा परमात्मा च मुक्तानां परमागतिः ।\nअव्ययः पुरुषः साक्षी क्षेत्रज्ञोऽक्षर एव च ॥ 2 ॥",
+          "en": "pootaatmaa paramaatmaa cha muktaanaam paramaagatih |\navyayah purushah saakshee kshetrajnyo'kshara eva cha || 2 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 3",
+          "te": "యోగో యోగవిదాం నేతా ప్రధాన పురుషేశ్వరః ।\nనారసింహవపుః శ్రీమాన్ కేశవః పురుషోత్తమః ॥ 3 ॥",
+          "sa": "योगो योगविदां नेता प्रधान पुरुषेश्वरः ।\nनारसिंहवपुः श्रीमान् केशवः पुरुषोत्तमः ॥ 3 ॥",
+          "en": "yogo yogavidaam netaa pradhaana purusheshvarah |\nnaarasimhavapuh shreemaan keshavah purushottamah || 3 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 4",
+          "te": "సర్వః శర్వః శివః స్థాణుర్భూతాదిర్నిధిరవ్యయః ।\nసంభవో భావనో భర్తా ప్రభవః ప్రభురీశ్వరః ॥ 4 ॥",
+          "sa": "सर्वः शर्वः शिवः स्थाणुर्भूतादिर्निधिरव्ययः ।\nसंभवो भावनो भर्ता प्रभवः प्रभुरीश्वरः ॥ 4 ॥",
+          "en": "sarvah sharvah shivah sthaanurbhootaadirnidhiravyayah |\nsambhavo bhaavano bhartaa prabhavah prabhureeshvarah || 4 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 5",
+          "te": "స్వయంభూః శంభురాదిత్యః పుష్కరాక్షో మహాస్వనః ।\nఅనాదినిధనో ధాతా విధాతా ధాతురుత్తమః ॥ 5 ॥",
+          "sa": "स्वयंभूः शंभुरादित्यः पुष्कराक्षो महास्वनः ।\nअनादिनिधनो धाता विधाता धातुरुत्तमः ॥ 5 ॥",
+          "en": "svayambhooh shambhuraadityah pushkaraaksho mahaasvanah |\nanaadinidhano dhaataa vidhaataa dhaaturuttamah || 5 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 6",
+          "te": "అప్రమేయో హృషీకేశః పద్మనాభోఽమరప్రభుః ।\nవిశ్వకర్మా మనుస్త్వష్టా స్థవిష్ఠః స్థవిరో ధ్రువః ॥ 6 ॥",
+          "sa": "अप्रमेयो हृषीकेशः पद्मनाभोऽमरप्रभुः ।\nविश्वकर्मा मनुस्त्वष्टा स्थविष्ठः स्थविरो ध्रुवः ॥ 6 ॥",
+          "en": "aprameyo hrisheekeshah padmanaabho'maraprabhuh |\nvishvakarmaa manustvashtaa sthavishthah sthaviro dhruvah || 6 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 7",
+          "te": "అగ్రాహ్యః శాశ్వతః కృష్ణో లోహితాక్షః ప్రతర్దనః ।\nప్రభూతస్త్రికకుబ్ధామ పవిత్రం మంగళం పరమ్ ॥ 7 ॥",
+          "sa": "अग्राह्यः शाश्वतः कृष्णो लोहिताक्षः प्रतर्दनः ।\nप्रभूतस्त्रिककुब्धाम पवित्रं मंगळं परम् ॥ 7 ॥",
+          "en": "agraahyah shaashvatah krishno lohitaakshah pratardanah |\nprabhootastrikakubdhaama pavitram mamgalam param || 7 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 8",
+          "te": "ఈశానః ప్రాణదః ప్రాణో జ్యేష్ఠః శ్రేష్ఠః ప్రజాపతిః ।\nహిరణ్యగర్భో భూగర్భో మాధవో మధుసూదనః ॥ 8 ॥",
+          "sa": "ईशानः प्राणदः प्राणो ज्येष्ठः श्रेष्ठः प्रजापतिः ।\nहिरण्यगर्भो भूगर्भो माधवो मधुसूदनः ॥ 8 ॥",
+          "en": "eeshaanah praanadah praano jyeshthah shreshthah prajaapatih |\nhiranyagarbho bhoogarbho maadhavo madhusoodanah || 8 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 9",
+          "te": "ఈశ్వరో విక్రమీధన్వీ మేధావీ విక్రమః క్రమః ।\nఅనుత్తమో దురాధర్షః కృతజ్ఞః కృతిరాత్మవాన్ ॥ 9 ॥",
+          "sa": "ईश्वरो विक्रमीधन्वी मेधावी विक्रमः क्रमः ।\nअनुत्तमो दुराधर्षः कृतज्ञः कृतिरात्मवान् ॥ 9 ॥",
+          "en": "eeshvaro vikrameedhanvee medhaavee vikramah kramah |\nanuttamo duraadharshah kritajnyah kritiraatmavaan || 9 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 10",
+          "te": "సురేశః శరణం శర్మ విశ్వరేతాః ప్రజాభవః ।\nఅహస్సంవత్సరో వ్యాళః ప్రత్యయః సర్వదర్శనః ॥ 10 ॥",
+          "sa": "सुरेशः शरणं शर्म विश्वरेताः प्रजाभवः ।\nअहस्संवत्सरो व्याळः प्रत्ययः सर्वदर्शनः ॥ 10 ॥",
+          "en": "sureshah sharanam sharma vishvaretaah prajaabhavah |\nahassamvatsaro vyaalah pratyayah sarvadarshanah || 10 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 11",
+          "te": "అజస్సర్వేశ్వరః సిద్ధః సిద్ధిః సర్వాదిరచ్యుతః ।\nవృషాకపిరమేయాత్మా సర్వయోగవినిస్సృతః ॥ 11 ॥",
+          "sa": "अजस्सर्वेश्वरः सिद्धः सिद्धिः सर्वादिरच्युतः ।\nवृषाकपिरमेयात्मा सर्वयोगविनिस्सृतः ॥ 11 ॥",
+          "en": "ajassarveshvarah siddhah siddhih sarvaadirachyutah |\nvrishaakapirameyaatmaa sarvayogavinissritah || 11 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 12",
+          "te": "వసుర్వసుమనాః సత్యః సమాత్మా సమ్మితస్సమః ।\nఅమోఘః పుండరీకాక్షో వృషకర్మా వృషాకృతిః ॥ 12 ॥",
+          "sa": "वसुर्वसुमनाः सत्यः समात्मा सम्मितस्समः ।\nअमोघः पुंडरीकाक्षो वृषकर्मा वृषाकृतिः ॥ 12 ॥",
+          "en": "vasurvasumanaah satyah samaatmaa sammitassamah |\namoghah pumdareekaaksho vrishakarmaa vrishaakritih || 12 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 13",
+          "te": "రుద్రో బహుశిరా బభ్రుర్విశ్వయోనిః శుచిశ్రవాః ।\nఅమృతః శాశ్వతస్థాణుర్వరారోహో మహాతపాః ॥ 13 ॥",
+          "sa": "रुद्रो बहुशिरा बभ्रुर्विश्वयोनिः शुचिश्रवाः ।\nअमृतः शाश्वतस्थाणुर्वरारोहो महातपाः ॥ 13 ॥",
+          "en": "rudro bahushiraa babhrurvishvayonih shuchishravaah |\namritah shaashvatasthaanurvaraaroho mahaatapaah || 13 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 14",
+          "te": "సర్వగః సర్వ విద్భానుర్విష్వక్సేనో జనార్దనః ।\nవేదో వేదవిదవ్యంగో వేదాంగో వేదవిత్కవిః ॥ 14 ॥",
+          "sa": "सर्वगः सर्व विद्भानुर्विष्वक्सेनो जनार्दनः ।\nवेदो वेदविदव्यंगो वेदांगो वेदवित्कविः ॥ 14 ॥",
+          "en": "sarvagah sarva vidbhaanurvishvakseno janaardanah |\nvedo vedavidavyamgo vedaamgo vedavitkavih || 14 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 15",
+          "te": "లోకాధ్యక్షః సురాధ్యక్షో ధర్మాధ్యక్షః కృతాకృతః ।\nచతురాత్మా చతుర్వ్యూహశ్చతుర్దంష్ట్రశ్చతుర్భుజః ॥ 15 ॥",
+          "sa": "लोकाध्यक्षः सुराध्यक्षो धर्माध्यक्षः कृताकृतः ।\nचतुरात्मा चतुर्व्यूहश्चतुर्दंष्ट्रश्चतुर्भुजः ॥ 15 ॥",
+          "en": "lokaadhyakshah suraadhyaksho dharmaadhyakshah kritaakritah |\nchaturaatmaa chaturvyoohashchaturdamshtrashchaturbhujah || 15 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 16",
+          "te": "భ్రాజిష్ణుర్భోజనం భోక్తా సహిష్ణుర్జగదాదిజః ।\nఅనఘో విజయో జేతా విశ్వయోనిః పునర్వసుః ॥ 16 ॥",
+          "sa": "भ्राजिष्णुर्भोजनं भोक्ता सहिष्णुर्जगदादिजः ।\nअनघो विजयो जेता विश्वयोनिः पुनर्वसुः ॥ 16 ॥",
+          "en": "bhraajishnurbhojanam bhoktaa sahishnurjagadaadijah |\nanagho vijayo jetaa vishvayonih punarvasuh || 16 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 17",
+          "te": "ఉపేంద్రో వామనః ప్రాంశురమోఘః శుచిరూర్జితః ।\nఅతీంద్రః సంగ్రహః సర్గో ధృతాత్మా నియమో యమః ॥ 17 ॥",
+          "sa": "उपेंद्रो वामनः प्रांशुरमोघः शुचिरूर्जितः ।\nअतींद्रः संग्रहः सर्गो धृतात्मा नियमो यमः ॥ 17 ॥",
+          "en": "upemdro vaamanah praamshuramoghah shuchiroorjitah |\nateemdrah samgrahah sargo dhritaatmaa niyamo yamah || 17 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 18",
+          "te": "వేద్యో వైద్యః సదాయోగీ వీరహా మాధవో మధుః ।\nఅతీంద్రియో మహామాయో మహోత్సాహో మహాబలః ॥ 18 ॥",
+          "sa": "वेद्यो वैद्यः सदायोगी वीरहा माधवो मधुः ।\nअतींद्रियो महामायो महोत्साहो महाबलः ॥ 18 ॥",
+          "en": "vedyo vaidyah sadaayogee veerahaa maadhavo madhuh |\nateemdriyo mahaamaayo mahotsaaho mahaabalah || 18 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 19",
+          "te": "మహాబుద్ధిర్మహావీర్యో మహాశక్తిర్మహాద్యుతిః ।\nఅనిర్దేశ్యవపుః శ్రీమానమేయాత్మా మహాద్రిధృక్ ॥ 19 ॥",
+          "sa": "महाबुद्धिर्महावीर्यो महाशक्तिर्महाद्युतिः ।\nअनिर्देश्यवपुः श्रीमानमेयात्मा महाद्रिधृक् ॥ 19 ॥",
+          "en": "mahaabuddhirmahaaveeryo mahaashaktirmahaadyutih |\nanirdeshyavapuh shreemaanameyaatmaa mahaadridhrik || 19 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 20",
+          "te": "మహేశ్వాసో మహీభర్తా శ్రీనివాసః సతాంగతిః ।\nఅనిరుద్ధః సురానందో గోవిందో గోవిదాం పతిః ॥ 20 ॥",
+          "sa": "महेश्वासो महीभर्ता श्रीनिवासः सतांगतिः ।\nअनिरुद्धः सुरानंदो गोविंदो गोविदां पतिः ॥ 20 ॥",
+          "en": "maheshvaaso maheebhartaa shreenivaasah sataamgatih |\naniruddhah suraanamdo govimdo govidaam patih || 20 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 21",
+          "te": "మరీచిర్దమనో హంసః సుపర్ణో భుజగోత్తమః ।\nహిరణ్యనాభః సుతపాః పద్మనాభః ప్రజాపతిః ॥ 21 ॥",
+          "sa": "मरीचिर्दमनो हंसः सुपर्णो भुजगोत्तमः ।\nहिरण्यनाभः सुतपाः पद्मनाभः प्रजापतिः ॥ 21 ॥",
+          "en": "mareechirdamano hamsah suparno bhujagottamah |\nhiranyanaabhah sutapaah padmanaabhah prajaapatih || 21 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 22",
+          "te": "అమృత్యుః సర్వదృక్ సింహః సంధాతా సంధిమాన్ స్థిరః ।\nఅజో దుర్మర్షణః శాస్తా విశ్రుతాత్మా సురారిహా ॥ 22 ॥",
+          "sa": "अमृत्युः सर्वदृक् सिंहः संधाता संधिमान् स्थिरः ।\nअजो दुर्मर्षणः शास्ता विश्रुतात्मा सुरारिहा ॥ 22 ॥",
+          "en": "amrityuh sarvadrik simhah samdhaataa samdhimaan sthirah |\najo durmarshanah shaastaa vishrutaatmaa suraarihaa || 22 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 23",
+          "te": "గురుర్గురుతమో ధామ సత్యః సత్యపరాక్రమః ।\nనిమిషోఽనిమిషః స్రగ్వీ వాచస్పతిరుదారధీః ॥ 23 ॥",
+          "sa": "गुरुर्गुरुतमो धाम सत्यः सत्यपराक्रमः ।\nनिमिषोऽनिमिषः स्रग्वी वाचस्पतिरुदारधीः ॥ 23 ॥",
+          "en": "gururgurutamo dhaama satyah satyaparaakramah |\nnimisho'nimishah sragvee vaachaspatirudaaradheeh || 23 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 24",
+          "te": "అగ్రణీగ్రామణీః శ్రీమాన్ న్యాయో నేతా సమీరణః ।\nసహస్రమూర్ధా విశ్వాత్మా సహస్రాక్షః సహస్రపాత్ ॥ 24 ॥",
+          "sa": "अग्रणीग्रामणीः श्रीमान् न्यायो नेता समीरणः ।\nसहस्रमूर्धा विश्वात्मा सहस्राक्षः सहस्रपात् ॥ 24 ॥",
+          "en": "agraneegraamaneeh shreemaan nyaayo netaa sameeranah |\nsahasramoordhaa vishvaatmaa sahasraakshah sahasrapaat || 24 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 25",
+          "te": "ఆవర్తనో నివృత్తాత్మా సంవృతః సంప్రమర్దనః ।\nఅహః సంవర్తకో వహ్నిరనిలో ధరణీధరః ॥ 25 ॥",
+          "sa": "आवर्तनो निवृत्तात्मा संवृतः संप्रमर्दनः ।\nअहः संवर्तको वह्निरनिलो धरणीधरः ॥ 25 ॥",
+          "en": "aavartano nivrittaatmaa samvritah sampramardanah |\nahah samvartako vahniranilo dharaneedharah || 25 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 26",
+          "te": "సుప్రసాదః ప్రసన్నాత్మా విశ్వధృగ్విశ్వభుగ్విభుః ।\nసత్కర్తా సత్కృతః సాధుర్జహ్నుర్నారాయణో నరః ॥ 26 ॥",
+          "sa": "सुप्रसादः प्रसन्नात्मा विश्वधृग्विश्वभुग्विभुः ।\nसत्कर्ता सत्कृतः साधुर्जह्नुर्नारायणो नरः ॥ 26 ॥",
+          "en": "suprasaadah prasannaatmaa vishvadhrigvishvabhugvibhuh |\nsatkartaa satkritah saadhurjahnurnaaraayano narah || 26 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 27",
+          "te": "అసంఖ్యేయోఽప్రమేయాత్మా విశిష్టః శిష్టకృచ్ఛుచిః ।\nసిద్ధార్థః సిద్ధసంకల్పః సిద్ధిదః సిద్ధి సాధనః ॥ 27 ॥",
+          "sa": "असंख्येयोऽप्रमेयात्मा विशिष्टः शिष्टकृच्छुचिः ।\nसिद्धार्थः सिद्धसंकल्पः सिद्धिदः सिद्धि साधनः ॥ 27 ॥",
+          "en": "asamkhyeyo'prameyaatmaa vishishtah shishtakrichchhuchih |\nsiddhaarthah siddhasamkalpah siddhidah siddhi saadhanah || 27 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 28",
+          "te": "వృషాహీ వృషభో విష్ణుర్వృషపర్వా వృషోదరః ।\nవర్ధనో వర్ధమానశ్చ వివిక్తః శ్రుతిసాగరః ॥ 28 ॥",
+          "sa": "वृषाही वृषभो विष्णुर्वृषपर्वा वृषोदरः ।\nवर्धनो वर्धमानश्च विविक्तः श्रुतिसागरः ॥ 28 ॥",
+          "en": "vrishaahee vrishabho vishnurvrishaparvaa vrishodarah |\nvardhano vardhamaanashcha viviktah shrutisaagarah || 28 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 29",
+          "te": "సుభుజో దుర్ధరో వాగ్మీ మహేంద్రో వసుదో వసుః ।\nనైకరూపో బృహద్రూపః శిపివిష్టః ప్రకాశనః ॥ 29 ॥",
+          "sa": "सुभुजो दुर्धरो वाग्मी महेंद्रो वसुदो वसुः ।\nनैकरूपो बृहद्रूपः शिपिविष्टः प्रकाशनः ॥ 29 ॥",
+          "en": "subhujo durdharo vaagmee mahemdro vasudo vasuh |\nnaikaroopo brihadroopah shipivishtah prakaashanah || 29 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 30",
+          "te": "ఓజస్తేజోద్యుతిధరః ప్రకాశాత్మా ప్రతాపనః ।\nఋద్ధః స్పష్టాక్షరో మంత్రశ్చంద్రాంశుర్భాస్కరద్యుతిః ॥ 30 ॥",
+          "sa": "ओजस्तेजोद्युतिधरः प्रकाशात्मा प्रतापनः ।\nऋद्धः स्पष्टाक्षरो मंत्रश्चंद्रांशुर्भास्करद्युतिः ॥ 30 ॥",
+          "en": "ojastejodyutidharah prakaashaatmaa prataapanah |\nriddhah spashtaaksharo mamtrashchamdraamshurbhaaskaradyutih || 30 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 31",
+          "te": "అమృతాంశూద్భవో భానుః శశబిందుః సురేశ్వరః ।\nఔషధం జగతః సేతుః సత్యధర్మపరాక్రమః ॥ 31 ॥",
+          "sa": "अमृतांशूद्भवो भानुः शशबिंदुः सुरेश्वरः ।\nऔषधं जगतः सेतुः सत्यधर्मपराक्रमः ॥ 31 ॥",
+          "en": "amritaamshoodbhavo bhaanuh shashabimduh sureshvarah |\naushadham jagatah setuh satyadharmaparaakramah || 31 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 32",
+          "te": "భూతభవ్యభవన్నాథః పవనః పావనోఽనలః ।\nకామహా కామకృత్కాంతః కామః కామప్రదః ప్రభుః ॥ 32 ॥",
+          "sa": "भूतभव्यभवन्नाथः पवनः पावनोऽनलः ।\nकामहा कामकृत्कांतः कामः कामप्रदः प्रभुः ॥ 32 ॥",
+          "en": "bhootabhavyabhavannaathah pavanah paavano'nalah |\nkaamahaa kaamakritkaamtah kaamah kaamapradah prabhuh || 32 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 33",
+          "te": "యుగాది కృద్యుగావర్తో నైకమాయో మహాశనః ।\nఅదృశ్యో వ్యక్తరూపశ్చ సహస్రజిదనంతజిత్ ॥ 33 ॥",
+          "sa": "युगादि कृद्युगावर्तो नैकमायो महाशनः ।\nअदृश्यो व्यक्तरूपश्च सहस्रजिदनंतजित् ॥ 33 ॥",
+          "en": "yugaadi kridyugaavarto naikamaayo mahaashanah |\nadrishyo vyaktaroopashcha sahasrajidanamtajit || 33 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 34",
+          "te": "ఇష్టోఽవిశిష్టః శిష్టేష్టః శిఖండీ నహుషో వృషః ।\nక్రోధహా క్రోధకృత్కర్తా విశ్వబాహుర్మహీధరః ॥ 34 ॥",
+          "sa": "इष्टोऽविशिष्टः शिष्टेष्टः शिखंडी नहुषो वृषः ।\nक्रोधहा क्रोधकृत्कर्ता विश्वबाहुर्महीधरः ॥ 34 ॥",
+          "en": "ishto'vishishtah shishteshtah shikhamdee nahusho vrishah |\nkrodhahaa krodhakritkartaa vishvabaahurmaheedharah || 34 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 35",
+          "te": "అచ్యుతః ప్రథితః ప్రాణః ప్రాణదో వాసవానుజః ।\nఅపాంనిధిరధిష్ఠానమప్రమత్తః ప్రతిష్ఠితః ॥ 35 ॥",
+          "sa": "अच्युतः प्रथितः प्राणः प्राणदो वासवानुजः ।\nअपांनिधिरधिष्ठानमप्रमत्तः प्रतिष्ठितः ॥ 35 ॥",
+          "en": "achyutah prathitah praanah praanado vaasavaanujah |\napaamnidhiradhishthaanamapramattah pratishthitah || 35 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 36",
+          "te": "స్కందః స్కందధరో ధుర్యో వరదో వాయువాహనః ।\nవాసుదేవో బృహద్భానురాదిదేవః పురందరః ॥ 36 ॥",
+          "sa": "स्कंदः स्कंदधरो धुर्यो वरदो वायुवाहनः ।\nवासुदेवो बृहद्भानुरादिदेवः पुरंदरः ॥ 36 ॥",
+          "en": "skamdah skamdadharo dhuryo varado vaayuvaahanah |\nvaasudevo brihadbhaanuraadidevah puramdarah || 36 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 37",
+          "te": "అశోకస్తారణస్తారః శూరః శౌరిర్జనేశ్వరః ।\nఅనుకూలః శతావర్తః పద్మీ పద్మనిభేక్షణః ॥ 37 ॥",
+          "sa": "अशोकस्तारणस्तारः शूरः शौरिर्जनेश्वरः ।\nअनुकूलः शतावर्तः पद्मी पद्मनिभेक्षणः ॥ 37 ॥",
+          "en": "ashokastaaranastaarah shoorah shaurirjaneshvarah |\nanukoolah shataavartah padmee padmanibhekshanah || 37 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 38",
+          "te": "పద్మనాభోఽరవిందాక్షః పద్మగర్భః శరీరభృత్ ।\nమహర్ధిరృద్ధో వృద్ధాత్మా మహాక్షో గరుడధ్వజః ॥ 38 ॥",
+          "sa": "पद्मनाभोऽरविंदाक्षः पद्मगर्भः शरीरभृत् ।\nमहर्धिरृद्धो वृद्धात्मा महाक्षो गरुडध्वजः ॥ 38 ॥",
+          "en": "padmanaabho'ravimdaakshah padmagarbhah shareerabhrit |\nmahardhirriddho vriddhaatmaa mahaaksho garudadhvajah || 38 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 39",
+          "te": "అతులః శరభో భీమః సమయజ్ఞో హవిర్హరిః ।\nసర్వలక్షణలక్షణ్యో లక్ష్మీవాన్ సమితింజయః ॥ 39 ॥",
+          "sa": "अतुलः शरभो भीमः समयज्ञो हविर्हरिः ।\nसर्वलक्षणलक्षण्यो लक्ष्मीवान् समितिंजयः ॥ 39 ॥",
+          "en": "atulah sharabho bheemah samayajnyo havirharih |\nsarvalakshanalakshanyo lakshmeevaan samitimjayah || 39 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 40",
+          "te": "విక్షరో రోహితో మార్గో హేతుర్దామోదరః సహః ।\nమహీధరో మహాభాగో వేగవానమితాశనః ॥ 40 ॥",
+          "sa": "विक्षरो रोहितो मार्गो हेतुर्दामोदरः सहः ।\nमहीधरो महाभागो वेगवानमिताशनः ॥ 40 ॥",
+          "en": "viksharo rohito maargo heturdaamodarah sahah |\nmaheedharo mahaabhaago vegavaanamitaashanah || 40 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 41",
+          "te": "ఉద్భవః క్షోభణో దేవః శ్రీగర్భః పరమేశ్వరః ।\nకరణం కారణం కర్తా వికర్తా గహనో గుహః ॥ 41 ॥",
+          "sa": "उद्भवः क्षोभणो देवः श्रीगर्भः परमेश्वरः ।\nकरणं कारणं कर्ता विकर्ता गहनो गुहः ॥ 41 ॥",
+          "en": "udbhavah kshobhano devah shreegarbhah parameshvarah |\nkaranam kaaranam kartaa vikartaa gahano guhah || 41 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 42",
+          "te": "వ్యవసాయో వ్యవస్థానః సంస్థానః స్థానదో ధ్రువః ।\nపరర్ధిః పరమస్పష్టః తుష్టః పుష్టః శుభేక్షణః ॥ 42 ॥",
+          "sa": "व्यवसायो व्यवस्थानः संस्थानः स्थानदो ध्रुवः ।\nपरर्धिः परमस्पष्टः तुष्टः पुष्टः शुभेक्षणः ॥ 42 ॥",
+          "en": "vyavasaayo vyavasthaanah samsthaanah sthaanado dhruvah |\nparardhih paramaspashtah tushtah pushtah shubhekshanah || 42 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 43",
+          "te": "రామో విరామో విరజో మార్గోనేయో నయోఽనయః ।\nవీరః శక్తిమతాం శ్రేష్ఠో ధర్మోధర్మ విదుత్తమః ॥ 43 ॥",
+          "sa": "रामो विरामो विरजो मार्गोनेयो नयोऽनयः ।\nवीरः शक्तिमतां श्रेष्ठो धर्मोधर्म विदुत्तमः ॥ 43 ॥",
+          "en": "raamo viraamo virajo maargoneyo nayo'nayah |\nveerah shaktimataam shreshtho dharmodharma viduttamah || 43 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 44",
+          "te": "వైకుంఠః పురుషః ప్రాణః ప్రాణదః ప్రణవః పృథుః ।\nహిరణ్యగర్భః శత్రుఘ్నో వ్యాప్తో వాయురధోక్షజః ॥ 44 ॥",
+          "sa": "वैकुंठः पुरुषः प्राणः प्राणदः प्रणवः पृथुः ।\nहिरण्यगर्भः शत्रुघ्नो व्याप्तो वायुरधोक्षजः ॥ 44 ॥",
+          "en": "vaikumthah purushah praanah praanadah pranavah prithuh |\nhiranyagarbhah shatrughno vyaapto vaayuradhokshajah || 44 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 45",
+          "te": "ఋతుః సుదర్శనః కాలః పరమేష్ఠీ పరిగ్రహః ।\nఉగ్రః సంవత్సరో దక్షో విశ్రామో విశ్వదక్షిణః ॥ 45 ॥",
+          "sa": "ऋतुः सुदर्शनः कालः परमेष्ठी परिग्रहः ।\nउग्रः संवत्सरो दक्षो विश्रामो विश्वदक्षिणः ॥ 45 ॥",
+          "en": "rituh sudarshanah kaalah parameshthee parigrahah |\nugrah samvatsaro daksho vishraamo vishvadakshinah || 45 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 46",
+          "te": "విస్తారః స్థావర స్థాణుః ప్రమాణం బీజమవ్యయమ్ ।\nఅర్థోఽనర్థో మహాకోశో మహాభోగో మహాధనః ॥ 46 ॥",
+          "sa": "विस्तारः स्थावर स्थाणुः प्रमाणं बीजमव्ययम् ।\nअर्थोऽनर्थो महाकोशो महाभोगो महाधनः ॥ 46 ॥",
+          "en": "vistaarah sthaavara sthaanuh pramaanam beejamavyayam |\nartho'nartho mahaakosho mahaabhogo mahaadhanah || 46 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 47",
+          "te": "అనిర్విణ్ణః స్థవిష్ఠో భూర్ధర్మయూపో మహామఖః ।\nనక్షత్రనేమిర్నక్షత్రీ క్షమః క్షామః సమీహనః ॥ 47 ॥",
+          "sa": "अनिर्विण्णः स्थविष्ठो भूर्धर्मयूपो महामखः ।\nनक्षत्रनेमिर्नक्षत्री क्षमः क्षामः समीहनः ॥ 47 ॥",
+          "en": "anirvinnah sthavishtho bhoordharmayoopo mahaamakhah |\nnakshatranemirnakshatree kshamah kshaamah sameehanah || 47 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 48",
+          "te": "యజ్ఞ ఇజ్యో మహేజ్యశ్చ క్రతుః సత్రం సతాంగతిః ।\nసర్వదర్శీ విముక్తాత్మా సర్వజ్ఞో జ్ఞానముత్తమమ్ ॥ 48 ॥",
+          "sa": "यज्ञ इज्यो महेज्यश्च क्रतुः सत्रं सतांगतिः ।\nसर्वदर्शी विमुक्तात्मा सर्वज्ञो ज्ञानमुत्तमम् ॥ 48 ॥",
+          "en": "yajnya ijyo mahejyashcha kratuh satram sataamgatih |\nsarvadarshee vimuktaatmaa sarvajnyo jnyaanamuttamam || 48 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 49",
+          "te": "సువ్రతః సుముఖః సూక్ష్మః సుఘోషః సుఖదః సుహృత్ ।\nమనోహరో జితక్రోధో వీర బాహుర్విదారణః ॥ 49 ॥",
+          "sa": "सुव्रतः सुमुखः सूक्ष्मः सुघोषः सुखदः सुहृत् ।\nमनोहरो जितक्रोधो वीर बाहुर्विदारणः ॥ 49 ॥",
+          "en": "suvratah sumukhah sookshmah sughoshah sukhadah suhrit |\nmanoharo jitakrodho veera baahurvidaaranah || 49 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 50",
+          "te": "స్వాపనః స్వవశో వ్యాపీ నైకాత్మా నైకకర్మకృత్ ।\nవత్సరో వత్సలో వత్సీ రత్నగర్భో ధనేశ్వరః ॥ 50 ॥",
+          "sa": "स्वापनः स्ववशो व्यापी नैकात्मा नैककर्मकृत् ।\nवत्सरो वत्सलो वत्सी रत्नगर्भो धनेश्वरः ॥ 50 ॥",
+          "en": "svaapanah svavasho vyaapee naikaatmaa naikakarmakrit |\nvatsaro vatsalo vatsee ratnagarbho dhaneshvarah || 50 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 51",
+          "te": "ధర్మగుబ్ధర్మకృద్ధర్మీ సదసత్క్షరమక్షరమ్ ।\nఅవిజ్ఞాతా సహస్రాంశుర్విధాతా కృతలక్షణః ॥ 51 ॥",
+          "sa": "धर्मगुब्धर्मकृद्धर्मी सदसत्क्षरमक्षरम् ।\nअविज्ञाता सहस्रांशुर्विधाता कृतलक्षणः ॥ 51 ॥",
+          "en": "dharmagubdharmakriddharmee sadasatksharamaksharam |\navijnyaataa sahasraamshurvidhaataa kritalakshanah || 51 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 52",
+          "te": "గభస్తినేమిః సత్త్వస్థః సింహో భూత మహేశ్వరః ।\nఆదిదేవో మహాదేవో దేవేశో దేవభృద్గురుః ॥ 52 ॥",
+          "sa": "गभस्तिनेमिः सत्त्वस्थः सिंहो भूत महेश्वरः ।\nआदिदेवो महादेवो देवेशो देवभृद्गुरुः ॥ 52 ॥",
+          "en": "gabhastinemih sattvasthah simho bhoota maheshvarah |\naadidevo mahaadevo devesho devabhridguruh || 52 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 53",
+          "te": "ఉత్తరో గోపతిర్గోప్తా జ్ఞానగమ్యః పురాతనః ।\nశరీర భూతభృద్ భోక్తా కపీంద్రో భూరిదక్షిణః ॥ 53 ॥",
+          "sa": "उत्तरो गोपतिर्गोप्ता ज्ञानगम्यः पुरातनः ।\nशरीर भूतभृद् भोक्ता कपींद्रो भूरिदक्षिणः ॥ 53 ॥",
+          "en": "uttaro gopatirgoptaa jnyaanagamyah puraatanah |\nshareera bhootabhrid bhoktaa kapeemdro bhooridakshinah || 53 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 54",
+          "te": "సోమపోఽమృతపః సోమః పురుజిత్ పురుసత్తమః ।\nవినయో జయః సత్యసంధో దాశార్హః సాత్వతాం పతిః ॥ 54 ॥",
+          "sa": "सोमपोऽमृतपः सोमः पुरुजित् पुरुसत्तमः ।\nविनयो जयः सत्यसंधो दाशार्हः सात्वतां पतिः ॥ 54 ॥",
+          "en": "somapo'mritapah somah purujit purusattamah |\nvinayo jayah satyasamdho daashaarhah saatvataam patih || 54 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 55",
+          "te": "జీవో వినయితా సాక్షీ ముకుందోఽమిత విక్రమః ।\nఅంభోనిధిరనంతాత్మా మహోదధి శయోంతకః ॥ 55 ॥",
+          "sa": "जीवो विनयिता साक्षी मुकुंदोऽमित विक्रमः ।\nअंभोनिधिरनंतात्मा महोदधि शयोंतकः ॥ 55 ॥",
+          "en": "jeevo vinayitaa saakshee mukumdo'mita vikramah |\nambhonidhiranamtaatmaa mahodadhi shayomtakah || 55 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 56",
+          "te": "అజో మహార్హః స్వాభావ్యో జితామిత్రః ప్రమోదనః ।\nఆనందోఽనందనోనందః సత్యధర్మా త్రివిక్రమః ॥ 56 ॥",
+          "sa": "अजो महार्हः स्वाभाव्यो जितामित्रः प्रमोदनः ।\nआनंदोऽनंदनोनंदः सत्यधर्मा त्रिविक्रमः ॥ 56 ॥",
+          "en": "ajo mahaarhah svaabhaavyo jitaamitrah pramodanah |\naanamdo'namdanonamdah satyadharmaa trivikramah || 56 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 57",
+          "te": "మహర్షిః కపిలాచార్యః కృతజ్ఞో మేదినీపతిః ।\nత్రిపదస్త్రిదశాధ్యక్షో మహాశృంగః కృతాంతకృత్ ॥ 57 ॥",
+          "sa": "महर्षिः कपिलाचार्यः कृतज्ञो मेदिनीपतिः ।\nत्रिपदस्त्रिदशाध्यक्षो महाशृंगः कृतांतकृत् ॥ 57 ॥",
+          "en": "maharshih kapilaachaaryah kritajnyo medineepatih |\ntripadastridashaadhyaksho mahaashrimgah kritaamtakrit || 57 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 58",
+          "te": "మహావరాహో గోవిందః సుషేణః కనకాంగదీ ।\nగుహ్యో గభీరో గహనో గుప్తశ్చక్ర గదాధరః ॥ 58 ॥",
+          "sa": "महावराहो गोविंदः सुषेणः कनकांगदी ।\nगुह्यो गभीरो गहनो गुप्तश्चक्र गदाधरः ॥ 58 ॥",
+          "en": "mahaavaraaho govimdah sushenah kanakaamgadee |\nguhyo gabheero gahano guptashchakra gadaadharah || 58 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 59",
+          "te": "వేధాః స్వాంగోఽజితః కృష్ణో దృఢః సంకర్షణోఽచ్యుతః ।\nవరుణో వారుణో వృక్షః పుష్కరాక్షో మహామనాః ॥ 59 ॥",
+          "sa": "वेधाः स्वांगोऽजितः कृष्णो दृढः संकर्षणोऽच्युतः ।\nवरुणो वारुणो वृक्षः पुष्कराक्षो महामनाः ॥ 59 ॥",
+          "en": "vedhaah svaamgo'jitah krishno dridhah samkarshano'chyutah |\nvaruno vaaruno vrikshah pushkaraaksho mahaamanaah || 59 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 60",
+          "te": "భగవాన్ భగహాఽఽనందీ వనమాలీ హలాయుధః ।\nఆదిత్యో జ్యోతిరాదిత్యః సహిష్ణుర్గతిసత్తమః ॥ 60 ॥",
+          "sa": "भगवान् भगहाऽऽनंदी वनमाली हलायुधः ।\nआदित्यो ज्योतिरादित्यः सहिष्णुर्गतिसत्तमः ॥ 60 ॥",
+          "en": "bhagavaan bhagahaa''namdee vanamaalee halaayudhah |\naadityo jyotiraadityah sahishnurgatisattamah || 60 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 61",
+          "te": "సుధన్వా ఖండపరశుర్దారుణో ద్రవిణప్రదః ।\nదివఃస్పృక్ సర్వదృగ్వ్యాసో వాచస్పతిరయోనిజః ॥ 61 ॥",
+          "sa": "सुधन्वा खंडपरशुर्दारुणो द्रविणप्रदः ।\nदिवःस्पृक् सर्वदृग्व्यासो वाचस्पतिरयोनिजः ॥ 61 ॥",
+          "en": "sudhanvaa khamdaparashurdaaruno dravinapradah |\ndivahsprik sarvadrigvyaaso vaachaspatirayonijah || 61 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 62",
+          "te": "త్రిసామా సామగః సామ నిర్వాణం భేషజం భిషక్ ।\nసంన్యాసకృచ్ఛమః శాంతో నిష్ఠా శాంతిః పరాయణమ్ ॥ 62 ॥",
+          "sa": "त्रिसामा सामगः साम निर्वाणं भेषजं भिषक् ।\nसंन्यासकृच्छमः शांतो निष्ठा शांतिः परायणम् ॥ 62 ॥",
+          "en": "trisaamaa saamagah saama nirvaanam bheshajam bhishak |\nsamnyaasakrichchhamah shaamto nishthaa shaamtih paraayanam || 62 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 63",
+          "te": "శుభాంగః శాంతిదః స్రష్టా కుముదః కువలేశయః ।\nగోహితో గోపతిర్గోప్తా వృషభాక్షో వృషప్రియః ॥ 63 ॥",
+          "sa": "शुभांगः शांतिदः स्रष्टा कुमुदः कुवलेशयः ।\nगोहितो गोपतिर्गोप्ता वृषभाक्षो वृषप्रियः ॥ 63 ॥",
+          "en": "shubhaamgah shaamtidah srashtaa kumudah kuvaleshayah |\ngohito gopatirgoptaa vrishabhaaksho vrishapriyah || 63 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 64",
+          "te": "అనివర్తీ నివృత్తాత్మా సంక్షేప్తా క్షేమకృచ్ఛివః ।\nశ్రీవత్సవక్షాః శ్రీవాసః శ్రీపతిః శ్రీమతాంవరః ॥ 64 ॥",
+          "sa": "अनिवर्ती निवृत्तात्मा संक्षेप्ता क्षेमकृच्छिवः ।\nश्रीवत्सवक्षाः श्रीवासः श्रीपतिः श्रीमतांवरः ॥ 64 ॥",
+          "en": "anivartee nivrittaatmaa samksheptaa kshemakrichchhivah |\nshreevatsavakshaah shreevaasah shreepatih shreemataamvarah || 64 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 65",
+          "te": "శ్రీదః శ్రీశః శ్రీనివాసః శ్రీనిధిః శ్రీవిభావనః ।\nశ్రీధరః శ్రీకరః శ్రేయః శ్రీమాఀల్లోకత్రయాశ్రయః ॥ 65 ॥",
+          "sa": "श्रीदः श्रीशः श्रीनिवासः श्रीनिधिः श्रीविभावनः ।\nश्रीधरः श्रीकरः श्रेयः श्रीमाऀल्लोकत्रयाश्रयः ॥ 65 ॥",
+          "en": "shreedah shreeshah shreenivaasah shreenidhih shreevibhaavanah |\nshreedharah shreekarah shreyah shreemaallokatrayaashrayah || 65 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 66",
+          "te": "స్వక్షః స్వంగః శతానందో నందిర్జ్యోతిర్గణేశ్వరః ।\nవిజితాత్మాఽవిధేయాత్మా సత్కీర్తిశ్చిన్నసంశయః ॥ 66 ॥",
+          "sa": "स्वक्षः स्वंगः शतानंदो नंदिर्ज्योतिर्गणेश्वरः ।\nविजितात्माऽविधेयात्मा सत्कीर्तिश्चिन्नसंशयः ॥ 66 ॥",
+          "en": "svakshah svamgah shataanamdo namdirjyotirganeshvarah |\nvijitaatmaa'vidheyaatmaa satkeertishchinnasamshayah || 66 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 67",
+          "te": "ఉదీర్ణః సర్వతశ్చక్షురనీశః శాశ్వతస్థిరః ।\nభూశయో భూషణో భూతిర్విశోకః శోకనాశనః ॥ 67 ॥",
+          "sa": "उदीर्णः सर्वतश्चक्षुरनीशः शाश्वतस्थिरः ।\nभूशयो भूषणो भूतिर्विशोकः शोकनाशनः ॥ 67 ॥",
+          "en": "udeernah sarvatashchakshuraneeshah shaashvatasthirah |\nbhooshayo bhooshano bhootirvishokah shokanaashanah || 67 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 68",
+          "te": "అర్చిష్మానర్చితః కుంభో విశుద్ధాత్మా విశోధనః ।\nఅనిరుద్ధోఽప్రతిరథః ప్రద్యుమ్నోఽమితవిక్రమః ॥ 68 ॥",
+          "sa": "अर्चिष्मानर्चितः कुंभो विशुद्धात्मा विशोधनः ।\nअनिरुद्धोऽप्रतिरथः प्रद्युम्नोऽमितविक्रमः ॥ 68 ॥",
+          "en": "archishmaanarchitah kumbho vishuddhaatmaa vishodhanah |\naniruddho'pratirathah pradyumno'mitavikramah || 68 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 69",
+          "te": "కాలనేమినిహా వీరః శౌరిః శూరజనేశ్వరః ।\nత్రిలోకాత్మా త్రిలోకేశః కేశవః కేశిహా హరిః ॥ 69 ॥",
+          "sa": "कालनेमिनिहा वीरः शौरिः शूरजनेश्वरः ।\nत्रिलोकात्मा त्रिलोकेशः केशवः केशिहा हरिः ॥ 69 ॥",
+          "en": "kaalaneminihaa veerah shaurih shoorajaneshvarah |\ntrilokaatmaa trilokeshah keshavah keshihaa harih || 69 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 70",
+          "te": "కామదేవః కామపాలః కామీ కాంతః కృతాగమః ।\nఅనిర్దేశ్యవపుర్విష్ణుర్వీరోఽనంతో ధనంజయః ॥ 70 ॥",
+          "sa": "कामदेवः कामपालः कामी कांतः कृतागमः ।\nअनिर्देश्यवपुर्विष्णुर्वीरोऽनंतो धनंजयः ॥ 70 ॥",
+          "en": "kaamadevah kaamapaalah kaamee kaamtah kritaagamah |\nanirdeshyavapurvishnurveero'namto dhanamjayah || 70 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 71",
+          "te": "బ్రహ్మణ్యో బ్రహ్మకృద్ బ్రహ్మా బ్రహ్మ బ్రహ్మవివర్ధనః ।\nబ్రహ్మవిద్ బ్రాహ్మణో బ్రహ్మీ బ్రహ్మజ్ఞో బ్రాహ్మణప్రియః ॥ 71 ॥",
+          "sa": "ब्रह्मण्यो ब्रह्मकृद् ब्रह्मा ब्रह्म ब्रह्मविवर्धनः ।\nब्रह्मविद् ब्राह्मणो ब्रह्मी ब्रह्मज्ञो ब्राह्मणप्रियः ॥ 71 ॥",
+          "en": "brahmanyo brahmakrid brahmaa brahma brahmavivardhanah |\nbrahmavid braahmano brahmee brahmajnyo braahmanapriyah || 71 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 72",
+          "te": "మహాక్రమో మహాకర్మా మహాతేజా మహోరగః ।\nమహాక్రతుర్మహాయజ్వా మహాయజ్ఞో మహాహవిః ॥ 72 ॥",
+          "sa": "महाक्रमो महाकर्मा महातेजा महोरगः ।\nमहाक्रतुर्महायज्वा महायज्ञो महाहविः ॥ 72 ॥",
+          "en": "mahaakramo mahaakarmaa mahaatejaa mahoragah |\nmahaakraturmahaayajvaa mahaayajnyo mahaahavih || 72 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 73",
+          "te": "స్తవ్యః స్తవప్రియః స్తోత్రం స్తుతిః స్తోతా రణప్రియః ।\nపూర్ణః పూరయితా పుణ్యః పుణ్యకీర్తిరనామయః ॥ 73 ॥",
+          "sa": "स्तव्यः स्तवप्रियः स्तोत्रं स्तुतिः स्तोता रणप्रियः ।\nपूर्णः पूरयिता पुण्यः पुण्यकीर्तिरनामयः ॥ 73 ॥",
+          "en": "stavyah stavapriyah stotram stutih stotaa ranapriyah |\npoornah poorayitaa punyah punyakeertiranaamayah || 73 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 74",
+          "te": "మనోజవస్తీర్థకరో వసురేతా వసుప్రదః ।\nవసుప్రదో వాసుదేవో వసుర్వసుమనా హవిః ॥ 74 ॥",
+          "sa": "मनोजवस्तीर्थकरो वसुरेता वसुप्रदः ।\nवसुप्रदो वासुदेवो वसुर्वसुमना हविः ॥ 74 ॥",
+          "en": "manojavasteerthakaro vasuretaa vasupradah |\nvasuprado vaasudevo vasurvasumanaa havih || 74 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 75",
+          "te": "సద్గతిః సత్కృతిః సత్తా సద్భూతిః సత్పరాయణః ।\nశూరసేనో యదుశ్రేష్ఠః సన్నివాసః సుయామునః ॥ 75 ॥",
+          "sa": "सद्गतिः सत्कृतिः सत्ता सद्भूतिः सत्परायणः ।\nशूरसेनो यदुश्रेष्ठः सन्निवासः सुयामुनः ॥ 75 ॥",
+          "en": "sadgatih satkritih sattaa sadbhootih satparaayanah |\nshooraseno yadushreshthah sannivaasah suyaamunah || 75 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 76",
+          "te": "భూతావాసో వాసుదేవః సర్వాసునిలయోఽనలః ।\nదర్పహా దర్పదో దృప్తో దుర్ధరోఽథాపరాజితః ॥ 76 ॥",
+          "sa": "भूतावासो वासुदेवः सर्वासुनिलयोऽनलः ।\nदर्पहा दर्पदो दृप्तो दुर्धरोऽथापराजितः ॥ 76 ॥",
+          "en": "bhootaavaaso vaasudevah sarvaasunilayo'nalah |\ndarpahaa darpado dripto durdharo'thaaparaajitah || 76 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 77",
+          "te": "విశ్వమూర్తిర్మహామూర్తిర్దీప్తమూర్తిరమూర్తిమాన్ ।\nఅనేకమూర్తిరవ్యక్తః శతమూర్తిః శతాననః ॥ 77 ॥",
+          "sa": "विश्वमूर्तिर्महामूर्तिर्दीप्तमूर्तिरमूर्तिमान् ।\nअनेकमूर्तिरव्यक्तः शतमूर्तिः शताननः ॥ 77 ॥",
+          "en": "vishvamoortirmahaamoortirdeeptamoortiramoortimaan |\nanekamoortiravyaktah shatamoortih shataananah || 77 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 78",
+          "te": "ఏకో నైకః సవః కః కిం యత్తత్ పదమనుత్తమమ్ ।\nలోకబంధుర్లోకనాథో మాధవో భక్తవత్సలః ॥ 78 ॥",
+          "sa": "एको नैकः सवः कः किं यत्तत् पदमनुत्तमम् ।\nलोकबंधुर्लोकनाथो माधवो भक्तवत्सलः ॥ 78 ॥",
+          "en": "eko naikah savah kah kim yattat padamanuttamam |\nlokabamdhurlokanaatho maadhavo bhaktavatsalah || 78 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 79",
+          "te": "సువర్ణవర్ణో హేమాంగో వరాంగశ్చందనాంగదీ ।\nవీరహా విషమః శూన్యో ఘృతాశీరచలశ్చలః ॥ 79 ॥",
+          "sa": "सुवर्णवर्णो हेमांगो वरांगश्चंदनांगदी ।\nवीरहा विषमः शून्यो घृताशीरचलश्चलः ॥ 79 ॥",
+          "en": "suvarnavarno hemaamgo varaamgashchamdanaamgadee |\nveerahaa vishamah shoonyo ghritaasheerachalashchalah || 79 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 80",
+          "te": "అమానీ మానదో మాన్యో లోకస్వామీ త్రిలోకధృత్ ।\nసుమేధా మేధజో ధన్యః సత్యమేధా ధరాధరః ॥ 80 ॥",
+          "sa": "अमानी मानदो मान्यो लोकस्वामी त्रिलोकधृत् ।\nसुमेधा मेधजो धन्यः सत्यमेधा धराधरः ॥ 80 ॥",
+          "en": "amaanee maanado maanyo lokasvaamee trilokadhrit |\nsumedhaa medhajo dhanyah satyamedhaa dharaadharah || 80 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 81",
+          "te": "తేజోఽవృషో ద్యుతిధరః సర్వశస్త్రభృతాంవరః ।\nప్రగ్రహో నిగ్రహో వ్యగ్రో నైకశృంగో గదాగ్రజః ॥ 81 ॥",
+          "sa": "तेजोऽवृषो द्युतिधरः सर्वशस्त्रभृतांवरः ।\nप्रग्रहो निग्रहो व्यग्रो नैकशृंगो गदाग्रजः ॥ 81 ॥",
+          "en": "tejo'vrisho dyutidharah sarvashastrabhritaamvarah |\npragraho nigraho vyagro naikashrimgo gadaagrajah || 81 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 82",
+          "te": "చతుర్మూర్తి శ్చతుర్బాహు శ్చతుర్వ్యూహ శ్చతుర్గతిః ।\nచతురాత్మా చతుర్భావశ్చతుర్వేదవిదేకపాత్ ॥ 82 ॥",
+          "sa": "चतुर्मूर्ति श्चतुर्बाहु श्चतुर्व्यूह श्चतुर्गतिः ।\nचतुरात्मा चतुर्भावश्चतुर्वेदविदेकपात् ॥ 82 ॥",
+          "en": "chaturmoorti shchaturbaahu shchaturvyooha shchaturgatih |\nchaturaatmaa chaturbhaavashchaturvedavidekapaat || 82 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 83",
+          "te": "సమావర్తోఽనివృత్తాత్మా దుర్జయో దురతిక్రమః ।\nదుర్లభో దుర్గమో దుర్గో దురావాసో దురారిహా ॥ 83 ॥",
+          "sa": "समावर्तोऽनिवृत्तात्मा दुर्जयो दुरतिक्रमः ।\nदुर्लभो दुर्गमो दुर्गो दुरावासो दुरारिहा ॥ 83 ॥",
+          "en": "samaavarto'nivrittaatmaa durjayo duratikramah |\ndurlabho durgamo durgo duraavaaso duraarihaa || 83 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 84",
+          "te": "శుభాంగో లోకసారంగః సుతంతుస్తంతువర్ధనః ।\nఇంద్రకర్మా మహాకర్మా కృతకర్మా కృతాగమః ॥ 84 ॥",
+          "sa": "शुभांगो लोकसारंगः सुतंतुस्तंतुवर्धनः ।\nइंद्रकर्मा महाकर्मा कृतकर्मा कृतागमः ॥ 84 ॥",
+          "en": "shubhaamgo lokasaaramgah sutamtustamtuvardhanah |\nimdrakarmaa mahaakarmaa kritakarmaa kritaagamah || 84 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 85",
+          "te": "ఉద్భవః సుందరః సుందో రత్ననాభః సులోచనః ।\nఅర్కో వాజసనః శృంగీ జయంతః సర్వవిజ్జయీ ॥ 85 ॥",
+          "sa": "उद्भवः सुंदरः सुंदो रत्ननाभः सुलोचनः ।\nअर्को वाजसनः शृंगी जयंतः सर्वविज्जयी ॥ 85 ॥",
+          "en": "udbhavah sumdarah sumdo ratnanaabhah sulochanah |\narko vaajasanah shrimgee jayamtah sarvavijjayee || 85 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 86",
+          "te": "సువర్ణబిందు-రక్షోభ్యః సర్వవాగీశ్వరేశ్వరః ।\nమహాహ్రదో మహాగర్తో మహాభూతో మహానిధిః ॥ 86 ॥",
+          "sa": "सुवर्णबिंदु-रक्षोभ्यः सर्ववागीश्वरेश्वरः ।\nमहाह्रदो महागर्तो महाभूतो महानिधिः ॥ 86 ॥",
+          "en": "suvarnabimdu-rakshobhyah sarvavaageeshvareshvarah |\nmahaahrado mahaagarto mahaabhooto mahaanidhih || 86 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 87",
+          "te": "కుముదః కుందరః కుందః పర్జన్యః పావనోఽనిలః ।\nఅమృతాశోఽమృతవపుః సర్వజ్ఞః సర్వతోముఖః ॥ 87 ॥",
+          "sa": "कुमुदः कुंदरः कुंदः पर्जन्यः पावनोऽनिलः ।\nअमृताशोऽमृतवपुः सर्वज्ञः सर्वतोमुखः ॥ 87 ॥",
+          "en": "kumudah kumdarah kumdah parjanyah paavano'nilah |\namritaasho'mritavapuh sarvajnyah sarvatomukhah || 87 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 88",
+          "te": "సులభః సువ్రతః సిద్ధః శత్రుజిచ్ఛత్రుతాపనః ।\nన్యగ్రోధోఽదుంబరోఽశ్వత్థశ్చాణూరాంధ్ర నిషూదనః ॥ 88 ॥",
+          "sa": "सुलभः सुव्रतः सिद्धः शत्रुजिच्छत्रुतापनः ।\nन्यग्रोधोऽदुंबरोऽश्वत्थश्चाणूरांध्र निषूदनः ॥ 88 ॥",
+          "en": "sulabhah suvratah siddhah shatrujichchhatrutaapanah |\nnyagrodho'dumbaro'shvatthashchaanooraamdhra nishoodanah || 88 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 89",
+          "te": "సహస్రార్చిః సప్తజిహ్వః సప్తైధాః సప్తవాహనః ।\nఅమూర్తిరనఘోఽచింత్యో భయకృద్భయనాశనః ॥ 89 ॥",
+          "sa": "सहस्रार्चिः सप्तजिह्वः सप्तैधाः सप्तवाहनः ।\nअमूर्तिरनघोऽचिंत्यो भयकृद्भयनाशनः ॥ 89 ॥",
+          "en": "sahasraarchih saptajihvah saptaidhaah saptavaahanah |\namoortiranagho'chimtyo bhayakridbhayanaashanah || 89 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 90",
+          "te": "అణుర్బృహత్కృశః స్థూలో గుణభృన్నిర్గుణో మహాన్ ।\nఅధృతః స్వధృతః స్వాస్యః ప్రాగ్వంశో వంశవర్ధనః ॥ 90 ॥",
+          "sa": "अणुर्बृहत्कृशः स्थूलो गुणभृन्निर्गुणो महान् ।\nअधृतः स्वधृतः स्वास्यः प्राग्वंशो वंशवर्धनः ॥ 90 ॥",
+          "en": "anurbrihatkrishah sthoolo gunabhrinnirguno mahaan |\nadhritah svadhritah svaasyah praagvamsho vamshavardhanah || 90 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 91",
+          "te": "భారభృత్ కథితో యోగీ యోగీశః సర్వకామదః ।\nఆశ్రమః శ్రమణః క్షామః సుపర్ణో వాయువాహనః ॥ 91 ॥",
+          "sa": "भारभृत् कथितो योगी योगीशः सर्वकामदः ।\nआश्रमः श्रमणः क्षामः सुपर्णो वायुवाहनः ॥ 91 ॥",
+          "en": "bhaarabhrit kathito yogee yogeeshah sarvakaamadah |\naashramah shramanah kshaamah suparno vaayuvaahanah || 91 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 92",
+          "te": "ధనుర్ధరో ధనుర్వేదో దండో దమయితా దమః ।\nఅపరాజితః సర్వసహో నియంతాఽనియమోఽయమః ॥ 92 ॥",
+          "sa": "धनुर्धरो धनुर्वेदो दंडो दमयिता दमः ।\nअपराजितः सर्वसहो नियंताऽनियमोऽयमः ॥ 92 ॥",
+          "en": "dhanurdharo dhanurvedo damdo damayitaa damah |\naparaajitah sarvasaho niyamtaa'niyamo'yamah || 92 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 93",
+          "te": "సత్త్వవాన్ సాత్త్వికః సత్యః సత్యధర్మపరాయణః ।\nఅభిప్రాయః ప్రియార్హోఽర్హః ప్రియకృత్ ప్రీతివర్ధనః ॥ 93 ॥",
+          "sa": "सत्त्ववान् सात्त्विकः सत्यः सत्यधर्मपरायणः ।\nअभिप्रायः प्रियार्होऽर्हः प्रियकृत् प्रीतिवर्धनः ॥ 93 ॥",
+          "en": "sattvavaan saattvikah satyah satyadharmaparaayanah |\nabhipraayah priyaarho'rhah priyakrit preetivardhanah || 93 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 94",
+          "te": "విహాయసగతిర్జ్యోతిః సురుచిర్హుతభుగ్విభుః ।\nరవిర్విరోచనః సూర్యః సవితా రవిలోచనః ॥ 94 ॥",
+          "sa": "विहायसगतिर्ज्योतिः सुरुचिर्हुतभुग्विभुः ।\nरविर्विरोचनः सूर्यः सविता रविलोचनः ॥ 94 ॥",
+          "en": "vihaayasagatirjyotih suruchirhutabhugvibhuh |\nravirvirochanah sooryah savitaa ravilochanah || 94 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 95",
+          "te": "అనంతో హుతభుగ్భోక్తా సుఖదో నైకజోఽగ్రజః ।\nఅనిర్విణ్ణః సదామర్షీ లోకాధిష్ఠానమద్భుతః ॥ 95 ॥",
+          "sa": "अनंतो हुतभुग्भोक्ता सुखदो नैकजोऽग्रजः ।\nअनिर्विण्णः सदामर्षी लोकाधिष्ठानमद्भुतः ॥ 95 ॥",
+          "en": "anamto hutabhugbhoktaa sukhado naikajo'grajah |\nanirvinnah sadaamarshee lokaadhishthaanamadbhutah || 95 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 96",
+          "te": "సనాత్సనాతనతమః కపిలః కపిరవ్యయః ।\nస్వస్తిదః స్వస్తికృత్స్వస్తిః స్వస్తిభుక్ స్వస్తిదక్షిణః ॥ 96 ॥",
+          "sa": "सनात्सनातनतमः कपिलः कपिरव्ययः ।\nस्वस्तिदः स्वस्तिकृत्स्वस्तिः स्वस्तिभुक् स्वस्तिदक्षिणः ॥ 96 ॥",
+          "en": "sanaatsanaatanatamah kapilah kapiravyayah |\nsvastidah svastikritsvastih svastibhuk svastidakshinah || 96 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 97",
+          "te": "అరౌద్రః కుండలీ చక్రీ విక్రమ్యూర్జితశాసనః ।\nశబ్దాతిగః శబ్దసహః శిశిరః శర్వరీకరః ॥ 97 ॥",
+          "sa": "अरौद्रः कुंडली चक्री विक्रम्यूर्जितशासनः ।\nशब्दातिगः शब्दसहः शिशिरः शर्वरीकरः ॥ 97 ॥",
+          "en": "araudrah kumdalee chakree vikramyoorjitashaasanah |\nshabdaatigah shabdasahah shishirah sharvareekarah || 97 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 98",
+          "te": "అక్రూరః పేశలో దక్షో దక్షిణః క్షమిణాంవరః ।\nవిద్వత్తమో వీతభయః పుణ్యశ్రవణకీర్తనః ॥ 98 ॥",
+          "sa": "अक्रूरः पेशलो दक्षो दक्षिणः क्षमिणांवरः ।\nविद्वत्तमो वीतभयः पुण्यश्रवणकीर्तनः ॥ 98 ॥",
+          "en": "akroorah peshalo daksho dakshinah kshaminaamvarah |\nvidvattamo veetabhayah punyashravanakeertanah || 98 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 99",
+          "te": "ఉత్తారణో దుష్కృతిహా పుణ్యో దుఃస్వప్ననాశనః ।\nవీరహా రక్షణః సంతో జీవనః పర్యవస్థితః ॥ 99 ॥",
+          "sa": "उत्तारणो दुष्कृतिहा पुण्यो दुःस्वप्ननाशनः ।\nवीरहा रक्षणः संतो जीवनः पर्यवस्थितः ॥ 99 ॥",
+          "en": "uttaarano dushkritihaa punyo duhsvapnanaashanah |\nveerahaa rakshanah samto jeevanah paryavasthitah || 99 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 100",
+          "te": "అనంతరూపోఽనంత శ్రీర్జితమన్యుర్భయాపహః ।\nచతురశ్రో గభీరాత్మా విదిశో వ్యాదిశో దిశః ॥ 100 ॥",
+          "sa": "अनंतरूपोऽनंत श्रीर्जितमन्युर्भयापहः ।\nचतुरश्रो गभीरात्मा विदिशो व्यादिशो दिशः ॥ 100 ॥",
+          "en": "anamtaroopo'namta shreerjitamanyurbhayaapahah |\nchaturashro gabheeraatmaa vidisho vyaadisho dishah || 100 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 101",
+          "te": "అనాదిర్భూర్భువో లక్ష్మీః సువీరో రుచిరాంగదః ।\nజననో జనజన్మాదిర్భీమో భీమపరాక్రమః ॥ 101 ॥",
+          "sa": "अनादिर्भूर्भुवो लक्ष्मीः सुवीरो रुचिरांगदः ।\nजननो जनजन्मादिर्भीमो भीमपराक्रमः ॥ 101 ॥",
+          "en": "anaadirbhoorbhuvo lakshmeeh suveero ruchiraamgadah |\njanano janajanmaadirbheemo bheemaparaakramah || 101 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 102",
+          "te": "ఆధారనిలయోఽధాతా పుష్పహాసః ప్రజాగరః ।\nఊర్ధ్వగః సత్పథాచారః ప్రాణదః ప్రణవః పణః ॥ 102 ॥",
+          "sa": "आधारनिलयोऽधाता पुष्पहासः प्रजागरः ।\nऊर्ध्वगः सत्पथाचारः प्राणदः प्रणवः पणः ॥ 102 ॥",
+          "en": "aadhaaranilayo'dhaataa pushpahaasah prajaagarah |\noordhvagah satpathaachaarah praanadah pranavah panah || 102 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 103",
+          "te": "ప్రమాణం ప్రాణనిలయః ప్రాణభృత్ ప్రాణజీవనః ।\nతత్త్వం తత్త్వవిదేకాత్మా జన్మమృత్యుజరాతిగః ॥ 103 ॥",
+          "sa": "प्रमाणं प्राणनिलयः प्राणभृत् प्राणजीवनः ।\nतत्त्वं तत्त्वविदेकात्मा जन्ममृत्युजरातिगः ॥ 103 ॥",
+          "en": "pramaanam praananilayah praanabhrit praanajeevanah |\ntattvam tattvavidekaatmaa janmamrityujaraatigah || 103 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 104",
+          "te": "భూర్భువః స్వస్తరుస్తారః సవితా ప్రపితామహః ।\nయజ్ఞో యజ్ఞపతిర్యజ్వా యజ్ఞాంగో యజ్ఞవాహనః ॥ 104 ॥",
+          "sa": "भूर्भुवः स्वस्तरुस्तारः सविता प्रपितामहः ।\nयज्ञो यज्ञपतिर्यज्वा यज्ञांगो यज्ञवाहनः ॥ 104 ॥",
+          "en": "bhoorbhuvah svastarustaarah savitaa prapitaamahah |\nyajnyo yajnyapatiryajvaa yajnyaamgo yajnyavaahanah || 104 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 105",
+          "te": "యజ్ఞభృద్ యజ్ఞకృద్ యజ్ఞీ యజ్ఞభుక్ యజ్ఞసాధనః ।\nయజ్ఞాంతకృద్ యజ్ఞగుహ్యమన్నమన్నాద ఏవ చ ॥ 105 ॥",
+          "sa": "यज्ञभृद् यज्ञकृद् यज्ञी यज्ञभुक् यज्ञसाधनः ।\nयज्ञांतकृद् यज्ञगुह्यमन्नमन्नाद एव च ॥ 105 ॥",
+          "en": "yajnyabhrid yajnyakrid yajnyee yajnyabhuk yajnyasaadhanah |\nyajnyaamtakrid yajnyaguhyamannamannaada eva cha || 105 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 106",
+          "te": "ఆత్మయోనిః స్వయంజాతో వైఖానః సామగాయనః ।\nదేవకీనందనః స్రష్టా క్షితీశః పాపనాశనః ॥ 106 ॥",
+          "sa": "आत्मयोनिः स्वयंजातो वैखानः सामगायनः ।\nदेवकीनंदनः स्रष्टा क्षितीशः पापनाशनः ॥ 106 ॥",
+          "en": "aatmayonih svayamjaato vaikhaanah saamagaayanah |\ndevakeenamdanah srashtaa kshiteeshah paapanaashanah || 106 ||",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 107",
+          "te": "శంఖభృన్నందకీ చక్రీ శార్ఙ్గధన్వా గదాధరః ।\nరథాంగపాణి-రక్షోభ్యః సర్వప్రహరణాయుధః ॥ 107 ॥\nశ్రీ సర్వప్రహరణాయుధ ఓం నమ ఇతి ।",
+          "sa": "शंखभृन्नंदकी चक्री शार्ङ्गधन्वा गदाधरः ।\nरथांगपाणि-रक्षोभ्यः सर्वप्रहरणायुधः ॥ 107 ॥\nश्री सर्वप्रहरणायुध ॐ नम इति ।",
+          "en": "shamkhabhrinnamdakee chakree shaarnggadhanvaa gadaadharah |\nrathaamgapaani-rakshobhyah sarvapraharanaayudhah || 107 ||\nshree sarvapraharanaayudha om nama iti |",
+          "meaningEn": ""
+        },
+        {
+          "label": "Sloka 108",
+          "te": "వనమాలీ గదీ శార్ఙ్గీ శంఖీ చక్రీ చ నందకీ ।\nశ్రీమాన్నారాయణో విష్ణుర్వాసుదేవోఽభిరక్షతు ॥ 108 ॥\nశ్రీ వాసుదేవోఽభిరక్షతు ఓం నమ ఇతి ।",
+          "sa": "वनमाली गदी शार्ङ्गी शंखी चक्री च नंदकी ।\nश्रीमान्नारायणो विष्णुर्वासुदेवोऽभिरक्षतु ॥ 108 ॥\nश्री वासुदेवोऽभिरक्षतु ॐ नम इति ।",
+          "en": "vanamaalee gadee shaarnggee shamkhee chakree cha namdakee |\nshreemaannaaraayano vishnurvaasudevo'bhirakshatu || 108 ||\nshree vaasudevo'bhirakshatu om nama iti |",
+          "meaningEn": ""
+        },
+        {
+          "label": "Uttara Peethika — Phalashruti (1–16)",
+          "te": "ఇతీదం కీర్తనీయస్య కేశవస్య మహాత్మనః ।\nనామ్నాం సహస్రం దివ్యానామశేషేణ ప్రకీర్తితమ్ ॥ 1 ॥\nయ ఇదం శృణుయాన్నిత్యం యశ్చాపి పరికీర్తయేత్ ।\nనాశుభం ప్రాప్నుయాత్ కించిత్సోఽముత్రేహ చ మానవః ॥ 2 ॥\nవేదాంతగో బ్రాహ్మణః స్యాత్ క్షత్రియో విజయీ భవేత్ ।\nవైశ్యో ధనసమృద్ధః స్యాత్ శూద్రః సుఖమవాప్నుయాత్ ॥ 3 ॥\nధర్మార్థీ ప్రాప్నుయాద్ధర్మమర్థార్థీ చార్థమాప్నుయాత్ ।\nకామానవాప్నుయాత్ కామీ ప్రజార్థీ చాప్నుయాత్ప్రజామ్ ॥ 4 ॥\nభక్తిమాన్ యః సదోత్థాయ శుచిస్తద్గతమానసః ।\nసహస్రం వాసుదేవస్య నామ్నామేతత్ ప్రకీర్తయేత్ ॥ 5 ॥\nయశః ప్రాప్నోతి విపులం యాతి ప్రాధాన్యమేవ చ ।\nఅచలాం శ్రియమాప్నోతి శ్రేయః ప్రాప్నోత్యనుత్తమమ్ ॥ 6 ॥\nన భయం క్వచిదాప్నోతి వీర్యం తేజశ్చ విందతి ।\nభవత్యరోగో ద్యుతిమాన్ బలరూప గుణాన్వితః ॥ 7 ॥\nరోగార్తో ముచ్యతే రోగాద్బద్ధో ముచ్యేత బంధనాత్ ।\nభయాన్ముచ్యేత భీతస్తు ముచ్యేతాపన్న ఆపదః ॥ 8 ॥\nదుర్గాణ్యతితరత్యాశు పురుషః పురుషోత్తమమ్ ।\nస్తువన్నామసహస్రేణ నిత్యం భక్తిసమన్వితః ॥ 9 ॥\nవాసుదేవాశ్రయో మర్త్యో వాసుదేవపరాయణః ।\nసర్వపాపవిశుద్ధాత్మా యాతి బ్రహ్మ సనాతనమ్ ॥ 10 ॥\nన వాసుదేవ భక్తానామశుభం విద్యతే క్వచిత్ ।\nజన్మమృత్యుజరావ్యాధిభయం నైవోపజాయతే ॥ 11 ॥\nఇమం స్తవమధీయానః శ్రద్ధాభక్తిసమన్వితః ।\nయుజ్యేతాత్మ సుఖక్షాంతి శ్రీధృతి స్మృతి కీర్తిభిః ॥ 12 ॥\nన క్రోధో న చ మాత్సర్యం న లోభో నాశుభామతిః ।\nభవంతి కృతపుణ్యానాం భక్తానాం పురుషోత్తమే ॥ 13 ॥\nద్యౌః స-చంద్రార్క నక్షత్రా ఖం దిశో భూర్మహోదధిః ।\nవాసుదేవస్య వీర్యేణ విధృతాని మహాత్మనః ॥ 14 ॥\nససురాసురగంధర్వం సయక్షోరగరాక్షసమ్ ।\nజగద్వశే వర్తతేదం కృష్ణస్య స చరాచరమ్ ॥ 15 ॥\nఇంద్రియాణి మనోబుద్ధిః సత్త్వం తేజో బలం ధృతిః ।\nవాసుదేవాత్మకాన్యాహుః క్షేత్రం క్షేత్రజ్ఞ ఏవ చ ॥ 16 ॥",
+          "sa": "इतीदं कीर्तनीयस्य केशवस्य महात्मनः ।\nनाम्नां सहस्रं दिव्यानामशेषेण प्रकीर्तितम् ॥ 1 ॥\nय इदं शृणुयान्नित्यं यश्चापि परिकीर्तयेत् ।\nनाशुभं प्राप्नुयात् किंचित्सोऽमुत्रेह च मानवः ॥ 2 ॥\nवेदांतगो ब्राह्मणः स्यात् क्षत्रियो विजयी भवेत् ।\nवैश्यो धनसमृद्धः स्यात् शूद्रः सुखमवाप्नुयात् ॥ 3 ॥\nधर्मार्थी प्राप्नुयाद्धर्ममर्थार्थी चार्थमाप्नुयात् ।\nकामानवाप्नुयात् कामी प्रजार्थी चाप्नुयात्प्रजाम् ॥ 4 ॥\nभक्तिमान् यः सदोत्थाय शुचिस्तद्गतमानसः ।\nसहस्रं वासुदेवस्य नाम्नामेतत् प्रकीर्तयेत् ॥ 5 ॥\nयशः प्राप्नोति विपुलं याति प्राधान्यमेव च ।\nअचलां श्रियमाप्नोति श्रेयः प्राप्नोत्यनुत्तमम् ॥ 6 ॥\nन भयं क्वचिदाप्नोति वीर्यं तेजश्च विंदति ।\nभवत्यरोगो द्युतिमान् बलरूप गुणान्वितः ॥ 7 ॥\nरोगार्तो मुच्यते रोगाद्बद्धो मुच्येत बंधनात् ।\nभयान्मुच्येत भीतस्तु मुच्येतापन्न आपदः ॥ 8 ॥\nदुर्गाण्यतितरत्याशु पुरुषः पुरुषोत्तमम् ।\nस्तुवन्नामसहस्रेण नित्यं भक्तिसमन्वितः ॥ 9 ॥\nवासुदेवाश्रयो मर्त्यो वासुदेवपरायणः ।\nसर्वपापविशुद्धात्मा याति ब्रह्म सनातनम् ॥ 10 ॥\nन वासुदेव भक्तानामशुभं विद्यते क्वचित् ।\nजन्ममृत्युजराव्याधिभयं नैवोपजायते ॥ 11 ॥\nइमं स्तवमधीयानः श्रद्धाभक्तिसमन्वितः ।\nयुज्येतात्म सुखक्षांति श्रीधृति स्मृति कीर्तिभिः ॥ 12 ॥\nन क्रोधो न च मात्सर्यं न लोभो नाशुभामतिः ।\nभवंति कृतपुण्यानां भक्तानां पुरुषोत्तमे ॥ 13 ॥\nद्यौः स-चंद्रार्क नक्षत्रा खं दिशो भूर्महोदधिः ।\nवासुदेवस्य वीर्येण विधृतानि महात्मनः ॥ 14 ॥\nससुरासुरगंधर्वं सयक्षोरगराक्षसम् ।\nजगद्वशे वर्ततेदं कृष्णस्य स चराचरम् ॥ 15 ॥\nइंद्रियाणि मनोबुद्धिः सत्त्वं तेजो बलं धृतिः ।\nवासुदेवात्मकान्याहुः क्षेत्रं क्षेत्रज्ञ एव च ॥ 16 ॥",
+          "en": "iteedam keertaneeyasya keshavasya mahaatmanah |\nnaamnaam sahasram divyaanaamasheshena prakeertitam || 1 ||\nya idam shrinuyaannityam yashchaapi parikeertayet |\nnaashubham praapnuyaat kimchitso'mutreha cha maanavah || 2 ||\nvedaamtago braahmanah syaat kshatriyo vijayee bhavet |\nvaishyo dhanasamriddhah syaat shoodrah sukhamavaapnuyaat || 3 ||\ndharmaarthee praapnuyaaddharmamarthaarthee chaarthamaapnuyaat |\nkaamaanavaapnuyaat kaamee prajaarthee chaapnuyaatprajaam || 4 ||\nbhaktimaan yah sadotthaaya shuchistadgatamaanasah |\nsahasram vaasudevasya naamnaametat prakeertayet || 5 ||\nyashah praapnoti vipulam yaati praadhaanyameva cha |\nachalaam shriyamaapnoti shreyah praapnotyanuttamam || 6 ||\nna bhayam kvachidaapnoti veeryam tejashcha vimdati |\nbhavatyarogo dyutimaan balaroopa gunaanvitah || 7 ||\nrogaarto muchyate rogaadbaddho muchyeta bamdhanaat |\nbhayaanmuchyeta bheetastu muchyetaapanna aapadah || 8 ||\ndurgaanyatitaratyaashu purushah purushottamam |\nstuvannaamasahasrena nityam bhaktisamanvitah || 9 ||\nvaasudevaashrayo martyo vaasudevaparaayanah |\nsarvapaapavishuddhaatmaa yaati brahma sanaatanam || 10 ||\nna vaasudeva bhaktaanaamashubham vidyate kvachit |\njanmamrityujaraavyaadhibhayam naivopajaayate || 11 ||\nimam stavamadheeyaanah shraddhaabhaktisamanvitah |\nyujyetaatma sukhakshaamti shreedhriti smriti keertibhih || 12 ||\nna krodho na cha maatsaryam na lobho naashubhaamatih |\nbhavamti kritapunyaanaam bhaktaanaam purushottame || 13 ||\ndyauh sa-chamdraarka nakshatraa kham disho bhoormahodadhih |\nvaasudevasya veeryena vidhritaani mahaatmanah || 14 ||\nsasuraasuragamdharvam sayakshoragaraakshasam |\njagadvashe vartatedam krishnasya sa charaacharam || 15 ||\nimdriyaani manobuddhih sattvam tejo balam dhritih |\nvaasudevaatmakaanyaahuh kshetram kshetrajnya eva cha || 16 ||",
+          "meaningEn": "Fruits of devout recitation — freedom from fear, illness, sorrow, anger, and bondage, leading to eternal peace."
+        },
+        {
+          "label": "Uttara Peethika — Phalashruti (17–33)",
+          "te": "సర్వాగమానామాచారః ప్రథమం పరికల్పతే ।\nఆచారప్రభవో ధర్మో ధర్మస్య ప్రభురచ్యుతః ॥ 17 ॥\nఋషయః పితరో దేవా మహాభూతాని ధాతవః ।\nజంగమాజంగమం చేదం జగన్నారాయణోద్భవమ్ ॥ 18 ॥\nయోగోజ్ఞానం తథా సాంఖ్యం విద్యాః శిల్పాదికర్మ చ ।\nవేదాః శాస్త్రాణి విజ్ఞానమేతత్సర్వం జనార్దనాత్ ॥ 19 ॥\nఏకో విష్ణుర్మహద్భూతం పృథగ్భూతాన్యనేకశః ।\nత్రీంలోకాన్వ్యాప్య భూతాత్మా భుంక్తే విశ్వభుగవ్యయః ॥ 20 ॥\nఇమం స్తవం భగవతో విష్ణోర్వ్యాసేన కీర్తితమ్ ।\nపఠేద్య ఇచ్చేత్పురుషః శ్రేయః ప్రాప్తుం సుఖాని చ ॥ 21 ॥\nవిశ్వేశ్వరమజం దేవం జగతః ప్రభుమవ్యయమ్ ।\nభజంతి యే పుష్కరాక్షం న తే యాంతి పరాభవమ్ ॥ 22 ॥\nఅర్జున ఉవాచ — పద్మపత్ర విశాలాక్ష పద్మనాభ సురోత్తమ ।\nభక్తానా-మనురక్తానాం త్రాతా భవ జనార్దన ॥ 23 ॥\nశ్రీభగవానువాచ — యో మాం నామసహస్రేణ స్తోతుమిచ్ఛతి పాండవ ।\nసోఽహమేకేన శ్లోకేన స్తుత ఏవ న సంశయః ॥ 24 ॥\nవ్యాస ఉవాచ — వాసనాద్వాసుదేవస్య వాసితం భువనత్రయమ్ ।\nసర్వభూతనివాసోఽసి వాసుదేవ నమోఽస్తు తే ॥ 25 ॥\nపార్వత్యువాచ — కేనోపాయేన లఘునా విష్ణోర్నామసహస్రకమ్ ।\nపఠ్యతే పండితైర్నిత్యం శ్రోతుమిచ్ఛామ్యహం ప్రభో ॥ 26 ॥\nఈశ్వర ఉవాచ — శ్రీరామ రామ రామేతి రమే రామే మనోరమే ।\nసహస్రనామ తత్తుల్యం రామనామ వరాననే ॥ 27 ॥\nబ్రహ్మోవాచ — నమోఽస్త్వనంతాయ సహస్రమూర్తయే సహస్రపాదాక్షిశిరోరుబాహవే ।\nసహస్రనామ్నే పురుషాయ శాశ్వతే సహస్రకోటీ యుగధారిణే నమః ॥ 28 ॥\nసంజయ ఉవాచ — యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః ।\nతత్ర శ్రీర్విజయో భూతిర్ధ్రువా నీతిర్మతిర్మమ ॥ 29 ॥\nశ్రీ భగవాన్ ఉవాచ — అనన్యాశ్చింతయంతో మాం యే జనాః పర్యుపాసతే ।\nతేషాం నిత్యాభియుక్తానాం యోగక్షేమం వహామ్యహమ్ ॥ 30 ॥\nపరిత్రాణాయ సాధూనాం వినాశాయ చ దుష్కృతామ్ ।\nధర్మసంస్థాపనార్థాయ సంభవామి యుగే యుగే ॥ 31 ॥\nఆర్తా విషణ్ణాః శిథిలాశ్చ భీతాః ఘోరేషు చ వ్యాధిషు వర్తమానాః ।\nసంకీర్త్య నారాయణశబ్దమాత్రం విముక్తదుఃఖాః సుఖినో భవంతి ॥ 32 ॥\nకాయేన వాచా మనసేంద్రియైర్వా బుద్ధ్యాత్మనా వా ప్రకృతేః స్వభావాత్ ।\nకరోమి యద్యత్సకలం పరస్మై నారాయణాయేతి సమర్పయామి ॥ 33 ॥",
+          "sa": "सर्वागमानामाचारः प्रथमं परिकल्पते ।\nआचारप्रभवो धर्मो धर्मस्य प्रभुरच्युतः ॥ 17 ॥\nऋषयः पितरो देवा महाभूतानि धातवः ।\nजंगमाजंगमं चेदं जगन्नारायणोद्भवम् ॥ 18 ॥\nयोगोज्ञानं तथा सांख्यं विद्याः शिल्पादिकर्म च ।\nवेदाः शास्त्राणि विज्ञानमेतत्सर्वं जनार्दनात् ॥ 19 ॥\nएको विष्णुर्महद्भूतं पृथग्भूतान्यनेकशः ।\nत्रींलोकान्व्याप्य भूतात्मा भुंक्ते विश्वभुगव्ययः ॥ 20 ॥\nइमं स्तवं भगवतो विष्णोर्व्यासेन कीर्तितम् ।\nपठेद्य इच्चेत्पुरुषः श्रेयः प्राप्तुं सुखानि च ॥ 21 ॥\nविश्वेश्वरमजं देवं जगतः प्रभुमव्ययम् ।\nभजंति ये पुष्कराक्षं न ते यांति पराभवम् ॥ 22 ॥\nअर्जुन उवाच — पद्मपत्र विशालाक्ष पद्मनाभ सुरोत्तम ।\nभक्ताना-मनुरक्तानां त्राता भव जनार्दन ॥ 23 ॥\nश्रीभगवानुवाच — यो मां नामसहस्रेण स्तोतुमिच्छति पांडव ।\nसोऽहमेकेन श्लोकेन स्तुत एव न संशयः ॥ 24 ॥\nव्यास उवाच — वासनाद्वासुदेवस्य वासितं भुवनत्रयम् ।\nसर्वभूतनिवासोऽसि वासुदेव नमोऽस्तु ते ॥ 25 ॥\nपार्वत्युवाच — केनोपायेन लघुना विष्णोर्नामसहस्रकम् ।\nपठ्यते पंडितैर्नित्यं श्रोतुमिच्छाम्यहं प्रभो ॥ 26 ॥\nईश्वर उवाच — श्रीराम राम रामेति रमे रामे मनोरमे ।\nसहस्रनाम तत्तुल्यं रामनाम वरानने ॥ 27 ॥\nब्रह्मोवाच — नमोऽस्त्वनंताय सहस्रमूर्तये सहस्रपादाक्षिशिरोरुबाहवे ।\nसहस्रनाम्ने पुरुषाय शाश्वते सहस्रकोटी युगधारिणे नमः ॥ 28 ॥\nसंजय उवाच — यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः ।\nतत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥ 29 ॥\nश्री भगवान् उवाच — अनन्याश्चिंतयंतो मां ये जनाः पर्युपासते ।\nतेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥ 30 ॥\nपरित्राणाय साधूनां विनाशाय च दुष्कृताम् ।\nधर्मसंस्थापनार्थाय संभवामि युगे युगे ॥ 31 ॥\nआर्ता विषण्णाः शिथिलाश्च भीताः घोरेषु च व्याधिषु वर्तमानाः ।\nसंकीर्त्य नारायणशब्दमात्रं विमुक्तदुःखाः सुखिनो भवंति ॥ 32 ॥\nकायेन वाचा मनसेंद्रियैर्वा बुद्ध्यात्मना वा प्रकृतेः स्वभावात् ।\nकरोमि यद्यत्सकलं परस्मै नारायणायेति समर्पयामि ॥ 33 ॥",
+          "en": "sarvaagamaanaamaachaarah prathamam parikalpate |\naachaaraprabhavo dharmo dharmasya prabhurachyutah || 17 ||\nrishayah pitaro devaa mahaabhootaani dhaatavah |\njamgamaajamgamam chedam jagannaaraayanodbhavam || 18 ||\nyogojnyaanam tathaa saamkhyam vidyaah shilpaadikarma cha |\nvedaah shaastraani vijnyaanametatsarvam janaardanaat || 19 ||\neko vishnurmahadbhootam prithagbhootaanyanekashah |\ntreemlokaanvyaapya bhootaatmaa bhumkte vishvabhugavyayah || 20 ||\nimam stavam bhagavato vishnorvyaasena keertitam |\npathedya ichchetpurushah shreyah praaptum sukhaani cha || 21 ||\nvishveshvaramajam devam jagatah prabhumavyayam |\nbhajamti ye pushkaraaksham na te yaamti paraabhavam || 22 ||\narjuna uvaacha — padmapatra vishaalaaksha padmanaabha surottama |\nbhaktaanaa-manuraktaanaam traataa bhava janaardana || 23 ||\nshreebhagavaanuvaacha — yo maam naamasahasrena stotumichchhati paamdava |\nso'hamekena shlokena stuta eva na samshayah || 24 ||\nvyaasa uvaacha — vaasanaadvaasudevasya vaasitam bhuvanatrayam |\nsarvabhootanivaaso'si vaasudeva namo'stu te || 25 ||\npaarvatyuvaacha — kenopaayena laghunaa vishnornaamasahasrakam |\npathyate pamditairnityam shrotumichchhaamyaham prabho || 26 ||\neeshvara uvaacha — shreeraama raama raameti rame raame manorame |\nsahasranaama tattulyam raamanaama varaanane || 27 ||\nbrahmovaacha — namo'stvanamtaaya sahasramoortaye sahasrapaadaakshishirorubaahave |\nsahasranaamne purushaaya shaashvate sahasrakotee yugadhaarine namah || 28 ||\nsamjaya uvaacha — yatra yogeshvarah krishno yatra paartho dhanurdharah |\ntatra shreervijayo bhootirdhruvaa neetirmatirmama || 29 ||\nshree bhagavaan uvaacha — ananyaashchimtayamto maam ye janaah paryupaasate |\nteshaam nityaabhiyuktaanaam yogakshemam vahaamyaham || 30 ||\nparitraanaaya saadhoonaam vinaashaaya cha dushkritaam |\ndharmasamsthaapanaarthaaya sambhavaami yuge yuge || 31 ||\naartaa vishannaah shithilaashcha bheetaah ghoreshu cha vyaadhishu vartamaanaah |\nsamkeertya naaraayanashabdamaatram vimuktaduhkhaah sukhino bhavamti || 32 ||\nkaayena vaachaa manasemdriyairvaa buddhyaatmanaa vaa prakriteh svabhaavaat |\nkaromi yadyatsakalam parasmai naaraayanaayeti samarpayaami || 33 ||",
+          "meaningEn": "Includes the timeless single-verse essence \"Sri Rama Rama Rameti\" spoken by Shiva to Parvati, plus Gita promises and complete surrender."
+        },
+        {
+          "label": "Kshama Prarthana & Colophon",
+          "te": "యదక్షర పదభ్రష్టం మాత్రాహీనం తు యద్భవేత్ ।\nతత్సర్వం క్షమ్యతాం దేవ నారాయణ నమోఽస్తు తే ॥\nవిసర్గ బిందు మాత్రాణి పదపాదాక్షరాణి చ ।\nన్యూనాని చాతిరిక్తాని క్షమస్వ పురుషోత్తమ ॥\nఅపరాధ సహస్రాణి క్రియంతేఽహర్నిశం మయా ।\nతాని సర్వాణి మే దేవ క్షమస్వ పురుషోత్తమ ॥\nఇతి శ్రీ మహాభారతే శతసాహస్రికాయాం సంహితాయాం వైయాసిక్యాం అనుశాసన పర్వణి శ్రీ భీష్మ యుధిష్ఠిర సంవాదే శ్రీ విష్ణు సహస్రనామ స్తోత్రం సంపూర్ణమ్ ॥\nఓం తత్సత్ సర్వం శ్రీ కృష్ణార్పణమస్తు ॥",
+          "sa": "यदक्षर पदभ्रष्टं मात्राहीनं तु यद्भवेत् ।\nतत्सर्वं क्षम्यतां देव नारायण नमोऽस्तु ते ॥\nविसर्ग बिंदु मात्राणि पदपादाक्षराणि च ।\nन्यूनानि चातिरिक्तानि क्षमस्व पुरुषोत्तम ॥\nअपराध सहस्राणि क्रियंतेऽहर्निशं मया ।\nतानि सर्वाणि मे देव क्षमस्व पुरुषोत्तम ॥\nइति श्री महाभारते शतसाहस्रिकायां संहितायां वैयासिक्यां अनुशासन पर्वणि श्री भीष्म युधिष्ठिर संवादे श्री विष्णु सहस्रनाम स्तोत्रं संपूर्णम् ॥\nॐ तत्सत् सर्वं श्री कृष्णार्पणमस्तु ॥",
+          "en": "yadakshara padabhrashtam maatraaheenam tu yadbhavet |\ntatsarvam kshamyataam deva naaraayana namo'stu te ||\nvisarga bimdu maatraani padapaadaaksharaani cha |\nnyoonaani chaatiriktaani kshamasva purushottama ||\naparaadha sahasraani kriyamte'harnisham mayaa |\ntaani sarvaani me deva kshamasva purushottama ||\niti shree mahaabhaarate shatasaahasrikaayaam samhitaayaam vaiyaasikyaam anushaasana parvani shree bheeshma yudhishthira samvaade shree vishnu sahasranaama stotram sampoornam ||\nom tatsat sarvam shree krishnaarpanamastu ||",
+          "meaningEn": "Prayer for forgiveness of any slips in syllables or accent, offering the entire recitation to Lord Sri Krishna."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Sri Vishnu Sahasranamam Dhyanam & Narayana Suktam Essence",
       "titleTe": "శ్రీ విష్ణు సహస్రనామ ధ్యాన శ్లోకాలు & నారాయణ సూక్త సారం",
       "meaningEn": "Meditation verses on Lord Vishnu's serene form, cosmic foundation, and victory of dharma.",
@@ -956,6 +1780,74 @@
         {
           "te": "గోవిందా హరి గోవిందా • గోకులానంద గోవిందా • ఆనంద నిలయ గోవిందా ||",
           "en": "Govinda Hari Govinda • Gokulananda Govinda • Ananda Nilaya Govinda ||"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
+      "titleEn": "Om Jai Jagdish Hare (Complete — 8 Stanzas)",
+      "titleTe": "ఓం జయ జగదీశ హరే — మహా ఆరతి (సంపూర్ణం)",
+      "author": "Pandit Shardha Ram Phillauri",
+      "sourceLang": "Hindi",
+      "complete": true,
+      "meaningEn": "The beloved universal aarti sung across Indian households and temples at the close of Vishnu, Narayana, and daily evening worship.",
+      "meaningTe": "భారతదేశవ్యాప్తంగా ప్రతి ఇంటా, దేవాలయంలో పాడుకునే ప్రసిద్ధ విశ్వవ్యాప్త మంగళ ఆరతి.",
+      "entries": [
+        {
+          "label": "Stanza 1",
+          "te": "ఓం జయ జగదీశ హరే\nస్వామీ జయ జగదీశ హరే\nభక్త జనోం కే సంకట, దాస జనోం కే సంకట\nక్షణ మేం దూర కరే, ఓం జయ జగదీశ హరే ॥ 1 ॥",
+          "sa": "ॐ जय जगदीश हरे\nस्वामी जय जगदीश हरे\nभक्त जनों के संकट, दास जनों के संकट\nक्षण में दूर करे, ॐ जय जगदीश हरे ॥ 1 ॥",
+          "en": "om jaya jagadeesha hare\nsvaamee jaya jagadeesha hare\nbhakta janom ke samkata, daasa janom ke samkata\nkshana mem doora kare, om jaya jagadeesha hare || 1 ||",
+          "meaningEn": "Om, victory to Hari, Lord of the Universe! You remove the troubles of Your devotees and servants in a single instant."
+        },
+        {
+          "label": "Stanza 2",
+          "te": "జో ధ్యావే ఫల పావే, దుఖ బినసే మన కా\nస్వామీ దుఖ బినసే మన కా\nసుఖ సంపతి ఘర ఆవే, కష్ట మిటే తన కా\nఓం జయ జగదీశ హరే ॥ 2 ॥",
+          "sa": "जो ध्यावे फल पावे, दुख बिनसे मन का\nस्वामी दुख बिनसे मन का\nसुख संपति घर आवे, कष्ट मिटे तन का\nॐ जय जगदीश हरे ॥ 2 ॥",
+          "en": "jo dhyaave phala paave, dukha binase mana kaa\nsvaamee dukha binase mana kaa\nsukha sampati ghara aave, kashta mite tana kaa\nom jaya jagadeesha hare || 2 ||",
+          "meaningEn": "Whoever meditates on You gains fruit; mental sorrow vanishes, joy and prosperity enter the home, and bodily afflictions fade."
+        },
+        {
+          "label": "Stanza 3",
+          "te": "మాత పితా తుమ మేరే, శరణ గహూం మైం కిసకీ\nస్వామీ శరణ గహూం మైం కిసకీ\nతుమ బిన ఔర న దూజా, ఆస కరూం మైం జిసకీ\nఓం జయ జగదీశ హరే ॥ 3 ॥",
+          "sa": "मात पिता तुम मेरे, शरण गहूं मैं किसकी\nस्वामी शरण गहूं मैं किसकी\nतुम बिन और न दूजा, आस करूं मैं जिसकी\nॐ जय जगदीश हरे ॥ 3 ॥",
+          "en": "maata pitaa tuma mere, sharana gahoom maim kisakee\nsvaamee sharana gahoom maim kisakee\ntuma bina aura na doojaa, aasa karoom maim jisakee\nom jaya jagadeesha hare || 3 ||",
+          "meaningEn": "You are my mother and father; whose refuge else shall I seek? There is none besides You in whom I place my hope."
+        },
+        {
+          "label": "Stanza 4",
+          "te": "తుమ పూరణ పరమాత్మా, తుమ అంతరయామీ\nస్వామీ తుమ అంతరయామీ\nపరబ్రహ్మ పరమేశ్వర, తుమ సబ కే స్వామీ\nఓం జయ జగదీశ హరే ॥ 4 ॥",
+          "sa": "तुम पूरण परमात्मा, तुम अंतरयामी\nस्वामी तुम अंतरयामी\nपरब्रह्म परमेश्वर, तुम सब के स्वामी\nॐ जय जगदीश हरे ॥ 4 ॥",
+          "en": "tuma poorana paramaatmaa, tuma amtarayaamee\nsvaamee tuma amtarayaamee\nparabrahma parameshvara, tuma saba ke svaamee\nom jaya jagadeesha hare || 4 ||",
+          "meaningEn": "You are the complete Supreme Self and indweller of all hearts, Parabrahman and Master of all beings."
+        },
+        {
+          "label": "Stanza 5",
+          "te": "తుమ కరుణా కే సాగర, తుమ పాలనకర్తా\nస్వామీ తుమ పాలనకర్తా\nమైం సేవక తుమ స్వామీ, కృపా కరో భర్తా\nఓం జయ జగదీశ హరే ॥ 5 ॥",
+          "sa": "तुम करुणा के सागर, तुम पालनकर्ता\nस्वामी तुम पालनकर्ता\nमैं सेवक तुम स्वामी, कृपा करो भर्ता\nॐ जय जगदीश हरे ॥ 5 ॥",
+          "en": "tuma karunaa ke saagara, tuma paalanakartaa\nsvaamee tuma paalanakartaa\nmaim sevaka tuma svaamee, kripaa karo bhartaa\nom jaya jagadeesha hare || 5 ||",
+          "meaningEn": "You are the ocean of compassion and sustainer of the cosmos; I am Your servant and You are my Lord — bestow Your grace."
+        },
+        {
+          "label": "Stanza 6",
+          "te": "తుమ హో ఏక అగోచర, సబకే ప్రాణపతి\nస్వామీ సబకే ప్రాణపతి\nకిస విధ మిలూం దయామయ, తుమకో మైం కుమతి\nఓం జయ జగదీశ హరే ॥ 6 ॥",
+          "sa": "तुम हो एक अगोचर, सबके प्राणपति\nस्वामी सबके प्राणपति\nकिस विध मिलूं दयामय, तुमको मैं कुमति\nॐ जय जगदीश हरे ॥ 6 ॥",
+          "en": "tuma ho eka agochara, sabake praanapati\nsvaamee sabake praanapati\nkisa vidha miloom dayaamaya, tumako maim kumati\nom jaya jagadeesha hare || 6 ||",
+          "meaningEn": "You are the one imperceptible Lord of every breath; O Merciful One, how shall humble-minded I meet You?"
+        },
+        {
+          "label": "Stanza 7",
+          "te": "దీనబంధు దుఖహర్తా, ఠాకుర తుమ మేరే\nస్వామీ ఠాకుర తుమ మేరే\nఅపనే హాథ ఉఠావో, అపనీ శరణ లగావో\nద్వార పడా తేరే, ఓం జయ జగదీశ హరే ॥ 7 ॥",
+          "sa": "दीनबंधु दुखहर्ता, ठाकुर तुम मेरे\nस्वामी ठाकुर तुम मेरे\nअपने हाथ उठावो, अपनी शरण लगावो\nद्वार पडा तेरे, ॐ जय जगदीश हरे ॥ 7 ॥",
+          "en": "deenabamdhu dukhahartaa, thaakura tuma mere\nsvaamee thaakura tuma mere\napane haatha uthaavo, apanee sharana lagaavo\ndvaara padaa tere, om jaya jagadeesha hare || 7 ||",
+          "meaningEn": "Friend of the humble and remover of grief, O my Lord — lift Your hand and shelter me, for I lie at Your doorway."
+        },
+        {
+          "label": "Stanza 8",
+          "te": "విషయ వికార మిటావో, పాప హరో దేవా\nస్వామీ పాప హరో దేవా\nశ్రద్ధా భక్తి బఢావో, సంతన కీ సేవా\nఓం జయ జగదీశ హరే ॥ 8 ॥",
+          "sa": "विषय विकार मिटावो, पाप हरो देवा\nस्वामी पाप हरो देवा\nश्रद्धा भक्ति बढावो, संतन की सेवा\nॐ जय जगदीश हरे ॥ 8 ॥",
+          "en": "vishaya vikaara mitaavo, paapa haro devaa\nsvaamee paapa haro devaa\nshraddhaa bhakti badhaavo, samtana kee sevaa\nom jaya jagadeesha hare || 8 ||",
+          "meaningEn": "Remove worldly flaws and wash away my sins, O Lord; increase my faith, devotion, and service to the virtuous."
         }
       ]
     },

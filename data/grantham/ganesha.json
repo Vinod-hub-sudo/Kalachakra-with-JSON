@@ -814,6 +814,53 @@
     },
     {
       "cat": "HARATHI",
+      "titleEn": "Jai Ganesh Jai Ganesh Deva (Complete — Refrain & 4 Stanzas)",
+      "titleTe": "జయ గణేశ జయ గణేశ దేవా — ఆరతి (సంపూర్ణం)",
+      "author": "Traditional (Braj / Hindi)",
+      "sourceLang": "Hindi",
+      "complete": true,
+      "meaningEn": "The classic pan-India opening aarti to Lord Ganesha, sung before every festival puja including Ganesh Chaturthi and Diwali.",
+      "meaningTe": "వినాయక చవితి, దీపావళి మరియు ప్రతి పూజ ప్రారంభంలో పాడే ప్రసిద్ధ శ్రీ గణేశ ఆరతి.",
+      "entries": [
+        {
+          "label": "Refrain",
+          "te": "జయ గణేశ జయ గణేశ జయ గణేశ దేవా ।\nమాతా జాకీ పార్వతీ పితా మహాదేవా ॥",
+          "sa": "जय गणेश जय गणेश जय गणेश देवा ।\nमाता जाकी पार्वती पिता महादेवा ॥",
+          "en": "jaya gaṇeśa jaya gaṇeśa jaya gaṇeśa devā |\nmātā jākī pārvatī pitā mahādevā ||",
+          "meaningEn": "Victory to Ganesha, victory to Lord Ganesha, whose mother is Parvati and whose father is Mahadeva (Shiva)."
+        },
+        {
+          "label": "Stanza 1",
+          "te": "ఏక దంత దయావంత చార భుజా ధారీ ।\nమాథే సిందూర సోహే మూసే కీ సవారీ ॥",
+          "sa": "एक दंत दयावंत चार भुजा धारी ।\nमाथे सिंदूर सोहे मूसे की सवारी ॥",
+          "en": "eka daṃta dayāvaṃta cāra bhujā dhārī |\nmāthe siṃdūra sohe mūse kī savārī ||",
+          "meaningEn": "He has a single tusk, is full of compassion, and bears four arms. Vermilion shines on His forehead, and He rides a mouse."
+        },
+        {
+          "label": "Stanza 2",
+          "te": "పాన చఢే ఫల చఢే ఔర చఢే మేవా ।\nలడ్డుఅన కా భోగ లగే సంత కరేం సేవా ॥",
+          "sa": "पान चढ़े फल चढ़े और चढ़े मेवा ।\nलड्डुअन का भोग लगे संत करें सेवा ॥",
+          "en": "pāna caṛhe phala caṛhe aura caṛhe mevā |\nlaḍḍuana kā bhoga lage saṃta kareṃ sevā ||",
+          "meaningEn": "Betel leaves, fruits, and dry fruits are offered to Him; laddus are served as bhoga, and saints render Him service."
+        },
+        {
+          "label": "Stanza 3",
+          "te": "అంధన కో ఆంఖ దేత కోఢిన కో కాయా ।\nబాంఝన కో పుత్ర దేత నిర్ధన కో మాయా ॥",
+          "sa": "अंधन को आंख देत कोढ़िन को काया ।\nबांझन को पुत्र देत निर्धन को माया ॥",
+          "en": "aṃdhana ko āṃkha deta koṛhina ko kāyā |\nbāṃjhana ko putra deta nirdhana ko māyā ||",
+          "meaningEn": "He grants sight to the blind, healing to the afflicted, progeny to the childless, and prosperity to the poor."
+        },
+        {
+          "label": "Stanza 4",
+          "te": "సూర శ్యామ శరణ ఆఏ సఫల కీజే సేవా ।\nమాతా జాకీ పార్వతీ పితా మహాదేవా ॥",
+          "sa": "सूर श्याम शरण आए सफल कीजे सेवा ।\nमाता जाकी पार्वती पिता महादेवा ॥",
+          "en": "sūra śyāma śaraṇa āe saphala kīje sevā |\nmātā jākī pārvatī pitā mahādevā ||",
+          "meaningEn": "Sur, devotee of Shyam, has come to Your refuge — make this worship fruitful. Victory to You, son of Parvati and Mahadeva!"
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
       "titleEn": "Sri Siddhi Vinayaka Mangala Harathi",
       "titleTe": "శ్రీ సిద్ధి వినాయక మంగళ హారతి",
       "meaningEn": "Auspicious mangala harathi to Lord Ganesha.",

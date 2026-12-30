@@ -1026,6 +1026,67 @@
     },
     {
       "cat": "HARATHI",
+      "titleEn": "Aarti Kije Hanuman Lala Ki (Complete — Refrain & 6 Stanzas)",
+      "titleTe": "ఆరతీ కీజై హనుమాన్ లలా కీ — ఆరతి (సంపూర్ణం)",
+      "author": "Traditional (Tulsidas Tradition)",
+      "sourceLang": "Hindi",
+      "complete": true,
+      "meaningEn": "The classic pan-India aarti sung right after the Hanuman Chalisa on Tuesdays, Saturdays, and Hanuman Jayanti.",
+      "meaningTe": "హనుమాన్ చాలీసా పారాయణ తర్వాత పాడుకునే సంపూర్ణ శ్రీ ఆంజనేయ స్వామి ఆరతి.",
+      "entries": [
+        {
+          "label": "Refrain",
+          "te": "ఆరతీ కీజై హనుమాన లలా కీ |\nదుష్ట దలన రఘునాథ కలా కీ ||",
+          "sa": "आरती कीजै हनुमान लला की ।\nदुष्ट दलन रघुनाथ कला की ॥",
+          "en": "āratī kījai hanumāna lalā kī |\nduṣṭa dalana raghunātha kalā kī ||",
+          "meaningEn": "Perform the aarti of dear Hanuman, crusher of the wicked and radiant power of Lord Raghunatha (Rama)."
+        },
+        {
+          "label": "Stanza 1",
+          "te": "జాకే బల సే గిరివర కాంపే |\nరోగ దోష జాకే నికట న ఝాంకే |\nఅంజని పుత్ర మహా బలదాఈ |\nసన్తన కే ప్రభు సదా సహాఈ ||",
+          "sa": "जाके बल से गिरिवर कांपे ।\nरोग दोष जाके निकट न झांके ।\nअंजनि पुत्र महा बलदाई ।\nसन्तन के प्रभु सदा सहाई ॥",
+          "en": "jāke bala se girivara kāṃpe |\nroga doṣa jāke nikaṭa na jhāṃke |\naṃjani putra mahā baladāī |\nsantana ke prabhu sadā sahāī ||",
+          "meaningEn": "At His might mountains tremble, and disease or blemish dare not come near. Mighty son of Anjani, forever helper of saints."
+        },
+        {
+          "label": "Stanza 2",
+          "te": "దే బీరా రఘునాథ పఠాఏ |\nలంకా జారి సియా సుధి లాఏ |\nలంకా సో కోట సముద్ర-సీ ఖాఈ |\nజాత పవనసుత బార న లాఈ ||",
+          "sa": "दे बीरा रघुनाथ पठाए ।\nलंका जारि सिया सुधि लाए ।\nलंका सो कोट समुद्र-सी खाई ।\nजात पवनसुत बार न लाई ॥",
+          "en": "de bīrā raghunātha paṭhāe |\nlaṃkā jāri siyā sudhi lāe |\nlaṃkā so koṭa samudra-sī khāī |\njāta pavanasuta bāra na lāī ||",
+          "meaningEn": "Sent by Rama with His mandate, He leaped the sea-moat effortlessly, burned Lanka, and brought back tidings of Mother Sita."
+        },
+        {
+          "label": "Stanza 3",
+          "te": "లంకా జారి అసుర సంహారే |\nసియారామ జీ కే కాజ సంవారే |\nలక్ష్మణ మూర్ఛిత పడే సకారే |\nఆని సంజీవన ప్రాణ ఉబారే ||",
+          "sa": "लंका जारि असुर संहारे ।\nसियाराम जी के काज सँवारे ।\nलक्ष्मण मूर्छित पड़े सकारे ।\nआनि संजीवन प्राण उबारे ॥",
+          "en": "laṃkā jāri asura saṃhāre |\nsiyārāma jī ke kāja saṃvāre |\nlakṣmaṇa mūrchita paṛe sakāre |\nāni saṃjīvana prāṇa ubāre ||",
+          "meaningEn": "Fulfilling Sita-Rama’s mission, He brought the Sanjivani herb at dawn to revive unconscious Lakshmana."
+        },
+        {
+          "label": "Stanza 4",
+          "te": "పైఠి పాతాల తోరి జమ-కారే |\nఅహిరావణ కీ భుజా ఉఖారే |\nబాఏం భుజా అసురదల మారే |\nదాహినే భుజా సంతజన తారే ||",
+          "sa": "पैठि पाताल तोरि जम-कारे ।\nअहिरावण की भुजा उखारे ।\nबाएं भुजा असुरदल मारे ।\nदाहिने भुजा संतजन तारे ॥",
+          "en": "paiṭhi pātāla tori jama-kāre |\nahirāvaṇa kī bhujā ukhāre |\nbāeṃ bhujā asuradala māre |\ndāhine bhujā saṃtajana tāre ||",
+          "meaningEn": "Descending to Patala, He vanquished Ahiravana; His left arm crushes demons and His right arm rescues the righteous."
+        },
+        {
+          "label": "Stanza 5",
+          "te": "సుర నర ముని ఆరతీ ఉతారేం |\nజయ జయ జయ హనుమాన ఉచారేం |\nకంచన థార కపూర లౌ ఛాఈ |\nఆరతీ కరత అంజనా మాఈ ||",
+          "sa": "सुर नर मुनि आरती उतारें ।\nजय जय जय हनुमान उचारें ।\nकंचन थार कपूर लौ छाई ।\nआरती करत अंजना माई ॥",
+          "en": "sura nara muni āratī utāreṃ |\njaya jaya jaya hanumāna ucāreṃ |\nkaṃcana thāra kapūra lau chāī |\nāratī karata aṃjanā māī ||",
+          "meaningEn": "Gods, humans, and sages sing \"Victory to Hanuman!\" with camphor flames glowing on golden trays alongside Mother Anjana."
+        },
+        {
+          "label": "Stanza 6",
+          "te": "జో హనుమానజీ కీ ఆరతీ గావే |\nబసి బైకుణ్ఠ పరమ పద పావే |\nలంక విధ్వంస కియే రఘురాఈ |\nతులసీదాస స్వామీ కీర్తి గాఈ ||",
+          "sa": "जो हनुमानजी की आरती गावे ।\nबसि बैकुण्ठ परम पद पावे ।\nलंक विध्वंस किये रघुराई ।\nतुलसीदास स्वामी कीर्ति गाई ॥",
+          "en": "jo hanumānajī kī āratī gāve |\nbasi baikuṇṭha parama pada pāve |\nlaṃka vidhvaṃsa kiye raghurāī |\ntulasīdāsa svāmī kīrti gāī ||",
+          "meaningEn": "Whoever sings Hanuman’s aarti attains the supreme abode; as Rama triumphed over Lanka, Tulsidas sings His glory."
+        }
+      ]
+    },
+    {
+      "cat": "HARATHI",
       "titleEn": "Sri Anjaneya Swamy Mangala Harathi",
       "titleTe": "శ్రీ ఆంజనేయ స్వామి మంగళ హారతి",
       "meaningEn": "Auspicious mangala harathi to Lord Hanuman.",

@@ -6,6 +6,81 @@
   "items": [
     {
       "cat": "SLOKA",
+      "titleEn": "Sri Bhavani Ashtakam (Complete — 8 Verses + Colophon)",
+      "titleTe": "శ్రీ భవానీ అష్టకం (సంపూర్ణం — 8 శ్లోకాలు)",
+      "author": "Sri Adi Shankaracharya",
+      "sourceLang": "Sanskrit",
+      "complete": true,
+      "meaningEn": "The deeply moving 8-verse hymn of complete surrender to Mother Bhavani (Devi/Amma), revered across Shakti & Grama Devata households nationwide.",
+      "meaningTe": "శ్రీ ఆదిశంకరాచార్యులు రచించిన జగన్మాత భవానీ శరణాగతి అష్టకం — \"గతిస్త్వం గతిస్త్వం త్వమేకా భవానీ\".",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "న తాతో న మాతా న బంధుర్న దాతా\nన పుత్రో న పుత్రీ న భృత్యో న భర్తా\nన జాయా న విద్యా న వృత్తిర్మమైవ\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 1 ॥",
+          "sa": "न तातो न माता न बंधुर्न दाता\nन पुत्रो न पुत्री न भृत्यो न भर्ता\nन जाया न विद्या न वृत्तिर्ममैव\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 1 ॥",
+          "en": "na taato na maataa na bamdhurna daataa\nna putro na putree na bhrityo na bhartaa\nna jaayaa na vidyaa na vrittirmamaiva\ngatistvam gatistvam tvamekaa bhavaani || 1 ||",
+          "meaningEn": "Neither father nor mother, neither kinsman nor giver, neither son, daughter, servant, master, spouse, learning, nor livelihood is mine — You alone are my refuge, O Mother Bhavani."
+        },
+        {
+          "label": "Sloka 2",
+          "te": "భవాబ్ధావపారే మహాదుఃఖభీరు\nపపాత ప్రకామీ ప్రలోభీ ప్రమత్తః\nకుసంసారపాశప్రబద్ధః సదాహం\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 2 ॥",
+          "sa": "भवाब्धावपारे महादुःखभीरु\nपपात प्रकामी प्रलोभी प्रमत्तः\nकुसंसारपाशप्रबद्धः सदाहं\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 2 ॥",
+          "en": "bhavaabdhaavapaare mahaaduhkhabheeru\npapaata prakaamee pralobhee pramattah\nkusamsaarapaashaprabaddhah sadaaham\ngatistvam gatistvam tvamekaa bhavaani || 2 ||",
+          "meaningEn": "Fearful of immense sorrow, fallen into the boundless ocean of worldly life, bound by desire, greed, delusion, and worldly snares — You alone are my refuge, O Bhavani."
+        },
+        {
+          "label": "Sloka 3",
+          "te": "న జానామి దానం న చ ధ్యానయోగం\nన జానామి తంత్రం న చ స్తోత్రమంత్రం\nన జానామి పూజాం న చ న్యాసయోగం\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 3 ॥",
+          "sa": "न जानामि दानं न च ध्यानयोगं\nन जानामि तंत्रं न च स्तोत्रमंत्रं\nन जानामि पूजां न च न्यासयोगं\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 3 ॥",
+          "en": "na jaanaami daanam na cha dhyaanayogam\nna jaanaami tamtram na cha stotramamtram\nna jaanaami poojaam na cha nyaasayogam\ngatistvam gatistvam tvamekaa bhavaani || 3 ||",
+          "meaningEn": "I know neither charity nor meditation, neither tantra, hymns, nor mantras, neither ritual worship nor nyasa — You alone are my refuge, O Bhavani."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "న జానామి పుణ్యం న జానామి తీర్థం\nన జానామి ముక్తిం లయం వా కదాచిత్\nన జానామి భక్తిం వ్రతం వాపి మాతః\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 4 ॥",
+          "sa": "न जानामि पुण्यं न जानामि तीर्थं\nन जानामि मुक्तिं लयं वा कदाचित्\nन जानामि भक्तिं व्रतं वापि मातः\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 4 ॥",
+          "en": "na jaanaami punyam na jaanaami teertham\nna jaanaami muktim layam vaa kadaachit\nna jaanaami bhaktim vratam vaapi maatah\ngatistvam gatistvam tvamekaa bhavaani || 4 ||",
+          "meaningEn": "I know neither merit nor sacred pilgrimage, neither liberation nor absorption, not even true devotion or vow, O Mother — You alone are my refuge, O Bhavani."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "కుకర్మీ కుసంగీ కుబుద్ధిః కుదాసః\nకులాచారహీనః కదాచారలీనః\nకుదృష్టిః కువాక్యప్రబంధః సదాహం\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 5 ॥",
+          "sa": "कुकर्मी कुसंगी कुबुद्धिः कुदासः\nकुलाचारहीनः कदाचारलीनः\nकुदृष्टिः कुवाक्यप्रबंधः सदाहं\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 5 ॥",
+          "en": "kukarmee kusamgee kubuddhih kudaasah\nkulaachaaraheenah kadaachaaraleenah\nkudrishtih kuvaakyaprabamdhah sadaaham\ngatistvam gatistvam tvamekaa bhavaani || 5 ||",
+          "meaningEn": "Wrongdoer, ill-companied, unwise, fallen from noble conduct, given to harsh sight and speech — You alone are my refuge, O Bhavani."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "ప్రజేశం రమేశం మహేశం సురేశం\nదినేశం నిశీథేశ్వరం వా కదాచిత్\nన జానామి చాన్యత్ సదాహం శరణ్యే\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 6 ॥",
+          "sa": "प्रजेशं रमेशं महेशं सुरेशं\nदिनेशं निशीथेश्वरं वा कदाचित्\nन जानामि चान्यत् सदाहं शरण्ये\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 6 ॥",
+          "en": "prajesham ramesham mahesham suresham\ndinesham nisheetheshvaram vaa kadaachit\nna jaanaami chaanyat sadaaham sharanye\ngatistvam gatistvam tvamekaa bhavaani || 6 ||",
+          "meaningEn": "I know not Brahma, Vishnu, Shiva, Indra, the Sun, or the Moon, nor any other savior; O Refuge-giver, You alone are my refuge, O Bhavani."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "వివాదే విషాదే ప్రమాదే ప్రవాసే\nజలే చానలే పర్వతే శత్రుమధ్యే\nఅరణ్యే శరణ్యే సదా మాం ప్రపాహి\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 7 ॥",
+          "sa": "विवादे विषादे प्रमादे प्रवासे\nजले चानले पर्वते शत्रुमध्ये\nअरण्ये शरण्ये सदा मां प्रपाहि\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 7 ॥",
+          "en": "vivaade vishaade pramaade pravaase\njale chaanale parvate shatrumadhye\naranye sharanye sadaa maam prapaahi\ngatistvam gatistvam tvamekaa bhavaani || 7 ||",
+          "meaningEn": "In conflict, sorrow, danger, exile, water, fire, mountains, amid enemies, or in dense forests — protect me always, O Bhavani! You alone are my refuge."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "అనాథో దరిద్రో జరారోగయుక్తో\nమహాక్షీణదీనః సదా జాడ్యవక్త్రః\nవిపత్తౌ ప్రవిష్టః ప్రనష్టః సదాహం\nగతిస్త్వం గతిస్త్వం త్వమేకా భవాని ॥ 8 ॥",
+          "sa": "अनाथो दरिद्रो जरारोगयुक्तो\nमहाक्षीणदीनः सदा जाड्यवक्त्रः\nविपत्तौ प्रविष्टः प्रनष्टः सदाहं\nगतिस्त्वं गतिस्त्वं त्वमेका भवानि ॥ 8 ॥",
+          "en": "anaatho daridro jaraarogayukto\nmahaaksheenadeenah sadaa jaadyavaktrah\nvipattau pravishtah pranashtah sadaaham\ngatistvam gatistvam tvamekaa bhavaani || 8 ||",
+          "meaningEn": "Helpless, poor, afflicted by age and illness, weak, dull, and sunk in misfortune — You alone are my refuge, O Mother Bhavani."
+        },
+        {
+          "label": "Colophon",
+          "te": "॥ ఇతి శ్రీమదాదిశంకరాచార్యవిరచితం భవాన్యష్టకం సంపూర్ణమ్ ॥",
+          "sa": "॥ इति श्रीमदादिशंकराचार्यविरचितं भवान्यष्टकं संपूर्णम् ॥",
+          "en": "|| iti shreemadaadishamkaraachaaryavirachitam bhavaanyashtakam sampoornam ||",
+          "meaningEn": "Thus concludes Sri Bhavani Ashtakam, composed by Sri Adi Shankaracharya."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Mahankali, Maisamma, Pochamma, Yellamma & Peddamma Invocations",
       "titleTe": "మహంకాళి, మైసమ్మ, పోచమ్మ, ఎల్లమ్మ & పెద్దమ్మ ప్రార్థనలు",
       "meaningEn": "Protective invocations to the guardian mother deities of Telangana and Andhra Pradesh.",

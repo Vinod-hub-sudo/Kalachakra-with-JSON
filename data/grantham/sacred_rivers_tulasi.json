@@ -6,6 +6,116 @@
   "items": [
     {
       "cat": "SLOKA",
+      "titleEn": "Sri Ganga Stotram (Complete — 14 Verses)",
+      "titleTe": "శ్రీ గంగా స్తోత్రం (సంపూర్ణం — 14 శ్లోకాలు)",
+      "author": "Sri Adi Shankaracharya",
+      "sourceLang": "Sanskrit",
+      "complete": true,
+      "meaningEn": "The complete 14-verse hymn to Mother Ganga composed by Sri Adi Shankaracharya, celebrating her purifying grace, humility, and liberation.",
+      "meaningTe": "శ్రీ ఆదిశంకరాచార్యులు రచించిన సంపూర్ణ గంగా స్తోత్రం — సకల పాపహరం, పుణ్యప్రదం, మోక్షదాయకం.",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "దేవి! సురేశ్వరి! భగవతి! గంగే త్రిభువనతారిణి తరళతరంగే ।\nశంకరమౌళివిహారిణి విమలే మమ మతిరాస్తాం తవ పదకమలే ॥ 1 ॥",
+          "sa": "देवि! सुरेश्वरि! भगवति! गंगे त्रिभुवनतारिणि तरळतरंगे ।\nशंकरमौळिविहारिणि विमले मम मतिरास्तां तव पदकमले ॥ 1 ॥",
+          "en": "devi! sureshvari! bhagavati! gamge tribhuvanataarini taralataramge |\nshamkaramaulivihaarini vimale mama matiraastaam tava padakamale || 1 ||",
+          "meaningEn": "O Goddess, Sovereign of gods, Mother Ganga, saviour of the three worlds with shimmering waves, sporting on Lord Shiva’s crown — may my mind ever rest at Your lotus feet."
+        },
+        {
+          "label": "Sloka 2",
+          "te": "భాగీరథిసుఖదాయిని మాతస్తవ జలమహిమా నిగమే ఖ్యాతః ।\nనాహం జానే తవ మహిమానం పాహి కృపామయి మామజ్ఞానమ్ ॥ 2 ॥",
+          "sa": "भागीरथिसुखदायिनि मातस्तव जलमहिमा निगमे ख्यातः ।\nनाहं जाने तव महिमानं पाहि कृपामयि मामज्ञानम् ॥ 2 ॥",
+          "en": "bhaageerathisukhadaayini maatastava jalamahimaa nigame khyaatah |\nnaaham jaane tava mahimaanam paahi kripaamayi maamajnyaanam || 2 ||",
+          "meaningEn": "O Mother Bhagirathi, bestower of joy, the glory of Your waters is celebrated in the Vedas. I cannot fathom Your greatness; O merciful one, protect ignorant me."
+        },
+        {
+          "label": "Sloka 3",
+          "te": "హరిపదపాద్యతరంగిణి గంగే హిమవిధుముక్తాధవళతరంగే ।\nదూరీకురు మమ దుష్కృతిభారం కురు కృపయా భవసాగరపారమ్ ॥ 3 ॥",
+          "sa": "हरिपदपाद्यतरंगिणि गंगे हिमविधुमुक्ताधवळतरंगे ।\nदूरीकुरु मम दुष्कृतिभारं कुरु कृपया भवसागरपारम् ॥ 3 ॥",
+          "en": "haripadapaadyataramgini gamge himavidhumuktaadhavalataramge |\ndooreekuru mama dushkritibhaaram kuru kripayaa bhavasaagarapaaram || 3 ||",
+          "meaningEn": "O Ganga flowing from the wash of Vishnu’s feet, with waves white as snow, moonlight, and pearls — remove my burden of sins and ferry me across the ocean of existence."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "తవ జలమమలం యేన నిపీతం పరమపదం ఖలు తేన గృహీతమ్ ।\nమాతర్గంగే త్వయి యో భక్తః కిల తం ద్రష్టుం న యమః శక్తః ॥ 4 ॥",
+          "sa": "तव जलममलं येन निपीतं परमपदं खलु तेन गृहीतम् ।\nमातर्गंगे त्वयि यो भक्तः किल तं द्रष्टुं न यमः शक्तः ॥ 4 ॥",
+          "en": "tava jalamamalam yena nipeetam paramapadam khalu tena griheetam |\nmaatargamge tvayi yo bhaktah kila tam drashtum na yamah shaktah || 4 ||",
+          "meaningEn": "Whoever drinks Your pure water attains the supreme abode; Mother Ganga, Yama cannot even cast his gaze upon Your true devotee."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "పతితోద్ధారిణి జాహ్నవి గంగే ఖండిత గిరివరమండిత భంగే ।\nభీష్మజనని హే మునివరకన్యే పతితనివారిణి త్రిభువన ధన్యే ॥ 5 ॥",
+          "sa": "पतितोद्धारिणि जाह्नवि गंगे खंडित गिरिवरमंडित भंगे ।\nभीष्मजननि हे मुनिवरकन्ये पतितनिवारिणि त्रिभुवन धन्ये ॥ 5 ॥",
+          "en": "patitoddhaarini jaahnavi gamge khamdita girivaramamdita bhamge |\nbheeshmajanani he munivarakanye patitanivaarini tribhuvana dhanye || 5 ||",
+          "meaningEn": "O Jahnavi, redeemer of the fallen, adorned by mountain peaks You carve, Mother of Bhishma and daughter of Sage Jahnu, blessed across the three worlds."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "కల్పలతామివ ఫలదాం లోకే ప్రణమతి యస్త్వాం న పతతి శోకే ।\nపారావారవిహారిణి గంగే విముఖయువతి కృతతరలాపాంగే ॥ 6 ॥",
+          "sa": "कल्पलतामिव फलदां लोके प्रणमति यस्त्वां न पतति शोके ।\nपारावारविहारिणि गंगे विमुखयुवति कृततरलापांगे ॥ 6 ॥",
+          "en": "kalpalataamiva phaladaam loke pranamati yastvaam na patati shoke |\npaaraavaaravihaarini gamge vimukhayuvati kritataralaapaamge || 6 ||",
+          "meaningEn": "Like a wish-fulfilling creeper granting fruit, whoever bows to You never falls into sorrow, O Ganga sporting toward the ocean."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "తవ చేన్మాతః స్రోతః స్నాతః పునరపి జఠరే సోపి న జాతః ।\nనరకనివారిణి జాహ్నవి గంగే కలుషవినాశిని మహిమోత్తుంగే ॥ 7 ॥",
+          "sa": "तव चेन्मातः स्रोतः स्नातः पुनरपि जठरे सोपि न जातः ।\nनरकनिवारिणि जाह्नवि गंगे कलुषविनाशिनि महिमोत्तुंगे ॥ 7 ॥",
+          "en": "tava chenmaatah srotah snaatah punarapi jathare sopi na jaatah |\nnarakanivaarini jaahnavi gamge kalushavinaashini mahimottumge || 7 ||",
+          "meaningEn": "O Mother, one who bathes in Your stream is freed from rebirth in the womb; O Jahnavi, averter of hell and destroyer of impurities."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "పునరసదంగే పుణ్యతరంగే జయ జయ జాహ్నవి కరుణాపాంగే ।\nఇంద్రముకుటమణిరాజితచరణే సుఖదే శుభదే భృత్యశరణ్యే ॥ 8 ॥",
+          "sa": "पुनरसदंगे पुण्यतरंगे जय जय जाह्नवि करुणापांगे ।\nइंद्रमुकुटमणिराजितचरणे सुखदे शुभदे भृत्यशरण्ये ॥ 8 ॥",
+          "en": "punarasadamge punyataramge jaya jaya jaahnavi karunaapaamge |\nimdramukutamaniraajitacharane sukhade shubhade bhrityasharanye || 8 ||",
+          "meaningEn": "Victory, victory to You, O Jahnavi of sacred waves and compassionate glance, whose feet shine with gems from Indra’s crown, refuge of Your servants."
+        },
+        {
+          "label": "Sloka 9",
+          "te": "రోగం శోకం తాపం పాపం హర మే భగవతి కుమతికలాపమ్ ।\nత్రిభువనసారే వసుధాహారే త్వమసి గతిర్మమ ఖలు సంసారే ॥ 9 ॥",
+          "sa": "रोगं शोकं तापं पापं हर मे भगवति कुमतिकलापम् ।\nत्रिभुवनसारे वसुधाहारे त्वमसि गतिर्मम खलु संसारे ॥ 9 ॥",
+          "en": "rogam shokam taapam paapam hara me bhagavati kumatikalaapam |\ntribhuvanasaare vasudhaahaare tvamasi gatirmama khalu samsaare || 9 ||",
+          "meaningEn": "Take away my disease, grief, torment, sin, and wicked thoughts, O Goddess. Essence of the three worlds and necklace of the earth, You are my sole refuge."
+        },
+        {
+          "label": "Sloka 10",
+          "te": "అలకానందే పరమానందే కురు కరుణామయి కాతరవంద్యే ।\nతవ తటనికటే యస్య నివాసః ఖలు వైకుంఠే తస్య నివాసః ॥ 10 ॥",
+          "sa": "अलकानंदे परमानंदे कुरु करुणामयि कातरवंद्ये ।\nतव तटनिकटे यस्य निवासः खलु वैकुंठे तस्य निवासः ॥ 10 ॥",
+          "en": "alakaanamde paramaanamde kuru karunaamayi kaataravamdye |\ntava tatanikate yasya nivaasah khalu vaikumthe tasya nivaasah || 10 ||",
+          "meaningEn": "O Alakananda, supreme bliss revered by the distressed, show mercy! One who dwells near Your banks truly dwells in Vaikuntha."
+        },
+        {
+          "label": "Sloka 11",
+          "te": "వరమిహ నీరే కమఠో మీనః కిం వా తీరే శరటః క్షీణః ।\nఅథవాశ్వపచో మలినో దీనస్తవ న హి దూరే నృపతికులీనః ॥ 11 ॥",
+          "sa": "वरमिह नीरे कमठो मीनः किं वा तीरे शरटः क्षीणः ।\nअथवाश्वपचो मलिनो दीनस्तव न हि दूरे नृपतिकुलीनः ॥ 11 ॥",
+          "en": "varamiha neere kamatho meenah kim vaa teere sharatah ksheenah |\nathavaashvapacho malino deenastava na hi doore nripatikuleenah || 11 ||",
+          "meaningEn": "Better to be a turtle or fish in Your waters, a frail lizard on Your bank, or a humble outcaste close to You than a noble king far away from You."
+        },
+        {
+          "label": "Sloka 12",
+          "te": "భో భువనేశ్వరి పుణ్యే ధన్యే దేవి ద్రవమయి మునివరకన్యే ।\nగంగాస్తవమిమమమలం నిత్యం పఠతి నరో యః స జయతి సత్యమ్ ॥ 12 ॥",
+          "sa": "भो भुवनेश्वरि पुण्ये धन्ये देवि द्रवमयि मुनिवरकन्ये ।\nगंगास्तवमिमममलं नित्यं पठति नरो यः स जयति सत्यम् ॥ 12 ॥",
+          "en": "bho bhuvaneshvari punye dhanye devi dravamayi munivarakanye |\ngamgaastavamimamamalam nityam pathati naro yah sa jayati satyam || 12 ||",
+          "meaningEn": "O Sovereign of the worlds, sacred liquid grace and daughter of the sage — whoever recites this spotless Ganga hymn daily truly triumphs."
+        },
+        {
+          "label": "Sloka 13",
+          "te": "యేషాం హృదయే గంగా భక్తిస్తేషాం భవతి సదా సుఖముక్తిః ।\nమధురాకంతా పంఝటికాభిః పరమానందకలితలలితాభిః ॥ 13 ॥",
+          "sa": "येषां हृदये गंगा भक्तिस्तेषां भवति सदा सुखमुक्तिः ।\nमधुराकंता पंझटिकाभिः परमानंदकलितललिताभिः ॥ 13 ॥",
+          "en": "yeshaam hridaye gamgaa bhaktisteshaam bhavati sadaa sukhamuktih |\nmadhuraakamtaa pamjhatikaabhih paramaanamdakalitalalitaabhih || 13 ||",
+          "meaningEn": "Those who hold devotion to Ganga in their hearts enjoy lasting joy and liberation, echoed in these sweet, graceful verses of bliss."
+        },
+        {
+          "label": "Sloka 14",
+          "te": "గంగాస్తోత్రమిదం భవసారం వాంఛితఫలదం విమలం సారమ్ ।\nశంకరసేవక శంకర రచితం పఠతి సుఖీ స్తవ ఇతి చ సమాప్తః ॥ 14 ॥",
+          "sa": "गंगास्तोत्रमिदं भवसारं वांछितफलदं विमलं सारम् ।\nशंकरसेवक शंकर रचितं पठति सुखी स्तव इति च समाप्तः ॥ 14 ॥",
+          "en": "gamgaastotramidam bhavasaaram vaamchhitaphaladam vimalam saaram |\nshamkarasevaka shamkara rachitam pathati sukhee stava iti cha samaaptah || 14 ||",
+          "meaningEn": "Composed by Sri Adi Shankaracharya, devoted servant of Shiva, this wish-fulfilling Ganga Stotram grants happiness to all who recite it."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Sapta Nadi Snana Sloka & Tulasi-Gomata Prarthana",
       "titleTe": "సప్త నదీ స్నాన శ్లోకం & తులసీ-గోమాత ప్రార్థన",
       "meaningEn": "Invocations to Ganga, Yamuna, Godavari, Saraswati, Narmada, Sindhu, Kaveri, Krishna, and Tulasi Devi.",

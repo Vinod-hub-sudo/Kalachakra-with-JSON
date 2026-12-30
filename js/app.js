@@ -12593,7 +12593,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.115';
+    const PT_APP_VERSION_LABEL = 'v1.3.116';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12622,6 +12622,12 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.116': [
+        'Pan-India Devotional Grantham Phase D (Finale): 17/17 deities now have bespoke gold-rimmed SVG medallions (added Ayyappa, Grama Devatas, Sacred Rivers & Shirdi Sai Baba) and unabridged works (38 complete works, 1,731 entries, 0 script leaks)',
+        'Two Crown-Jewel Sahasranamams added unabridged: Sri Vishnu Sahasranama Stotram (Purva Peethika, Nyasa, 8 Dhyana slokas, all 108 core slokas, Phalashruti & Kshama Prarthana) and Sri Lalitha Sahasranama Stotram (Sankalpa, Nyasa, 4 Dhyana slokas, all 183 slokas & colophon)',
+        'Added Sri Ganga Stotram (14), Sri Bhavani Ashtakam (8 + colophon), Sri Krishna Ashtottara Shatanamavali (108 names — now 8 complete Pushpa Archana Ashtottaras), and 6 full Pan-India Aartis: Om Jai Jagdish Hare, Jai Ganesh Deva, Om Jai Shiv Omkara, Aarti Kije Hanuman Lala Ki, Om Jai Ambe Gauri & Om Jai Lakshmi Mata',
+        'Reader polish: 25-verse jump chunks for Sahasranamams, serene verse-reading mode for Sahasranamams (Pushpa Archana scoped to Ashtottaras), and fixed Indic script detection for verses starting with ॥ dandas'
+      ],
       'v1.3.115': [
         'Pan-India Devotional Grantham Phase C: Interactive 108-Name Pushpa Archana tap-tick mode (progress bar, flower badge, soft chime, haptics, auto-advance, Reset & persistent local progress) plus dedicated 🌸 108 Ashtottaras filter pill across all deities',
         'Added 7 authentic unabridged 108-name Ashtottara Shatanamavalis (756 sacred names): Ganesha, Shiva, Venkateswara, Anjaneya/Hanuman, Durga, Mahalakshmi & Shirdi Sai Baba',
