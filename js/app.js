@@ -2025,10 +2025,13 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     window.saveCurrentJyProfile = () => {
       const name = (document.getElementById('jyName')?.value || '').trim();
-      const dob = document.getElementById('jyDob')?.value || '1995-10-15';
-      const tob = document.getElementById('jyTob')?.value || '08:30';
+      const dob = (document.getElementById('jyDob')?.value || '').trim();
+      const tob = (document.getElementById('jyTob')?.value || '12:00').trim();
       const place = document.getElementById('jyPlace')?.value || '17.3850|78.4867|Hyderabad / Secunderabad';
-      if (!name) return;
+      if (!name || !dob) {
+        alert(currentLang === 'te' ? 'దయచేసి పేరు మరియు జన్మ తేదీని నమోదు చేయండి.' : 'Please enter both Full Name and Date of Birth before saving.');
+        return;
+      }
       const list = getSavedJyProfiles();
       const idx = list.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
       const entry = { id: idx >= 0 ? list[idx].id : 'prof_' + Date.now(), name, dob, tob, place };
@@ -4120,10 +4123,22 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     
     window.renderJathakam = () => {
       try {
-      const name = (document.getElementById('jyName')?.value || '').trim() || 'Native';
-      const dob = document.getElementById('jyDob')?.value || '1995-10-15';
-      const tob = document.getElementById('jyTob')?.value || '08:30';
+      const name = (document.getElementById('jyName')?.value || '').trim() || (currentLang === 'te' ? 'జాతకుడు' : 'Native');
+      const dob = (document.getElementById('jyDob')?.value || '').trim();
+      const tob = (document.getElementById('jyTob')?.value || '12:00').trim();
       const place = document.getElementById('jyPlace')?.value || '17.3850|78.4867|Hyderabad / Secunderabad';
+      if (!dob) {
+        const outEl = document.getElementById('jathakamOutput');
+        if (outEl) {
+          const isTeEmpty = currentLang === 'te';
+          outEl.innerHTML = `<div class="pt-home-card glass rounded-3xl p-5 border border-amber-400/25 text-center space-y-2">
+            <img src="./assets/icons/crystal.svg" alt="" class="w-9 h-9 mx-auto opacity-90" />
+            <div class="text-sm font-bold text-amber-200">${isTeEmpty ? 'జన్మ కుండలిని రూపొందించడానికి మీ జన్మ వివరాలను నమోదు చేయండి' : 'Enter Your Birth Details to Generate Kundali'}</div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">${isTeEmpty ? 'పేరు, జన్మ తేదీ, జన్మ సమయం మరియు జన్మ స్థలాన్ని ఎంచుకుని పైన ఉన్న బటన్ పై క్లిక్ చేయండి.' : 'Choose Date of Birth, Time of Birth, and Birth Place above, then tap Generate Full Janma Kundali.'}</p>
+          </div>`;
+        }
+        return;
+      }
       const chart = computeBirthChart(dob, tob, place);
 
       const userNak = document.getElementById('userNakshatra');
@@ -4480,11 +4495,15 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (!box) return;
       const isTe = currentLang === 'te';
       try {
-      const dob1 = document.getElementById('jyDob')?.value || '1995-10-15';
-      const tob1 = document.getElementById('jyTob')?.value || '08:30';
+      const dob1 = (document.getElementById('jyDob')?.value || '').trim();
+      const tob1 = (document.getElementById('jyTob')?.value || '12:00').trim();
       const place = document.getElementById('jyPlace')?.value || '17.3850|78.4867|Hyderabad / Secunderabad';
-      const dob2 = document.getElementById('partnerDob')?.value || '1997-05-12';
-      const tob2 = document.getElementById('partnerTob')?.value || '08:30';
+      const dob2 = (document.getElementById('partnerDob')?.value || '').trim();
+      const tob2 = (document.getElementById('partnerTob')?.value || '12:00').trim();
+      if (!dob1 || !dob2) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200">${isTe ? 'దయచేసి పైన మీ జన్మ తేదీని మరియు భాగస్వామి జన్మ తేదీని రెండింటినీ నమోదు చేయండి.' : 'Please enter both your Date of Birth (above) and Partner Date of Birth to check 8-Koota compatibility.'}</div>`;
+        return;
+      }
 
       const c1 = computeBirthChart(dob1, tob1, place);
       const c2 = computeBirthChart(dob2, tob2, place);
@@ -9762,8 +9781,8 @@ setAppLanguage(currentLang);
 
     function computeDynamicGrahaDashaInsights(chart, isTe) {
       const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      const dobVal = document.getElementById('jyDob')?.value || '1995-10-15';
-      const [by, bm, bd] = dobVal.split('-').map(Number);
+      const dobVal = (document.getElementById('jyDob')?.value || '').trim();
+      const [by, bm, bd] = dobVal ? dobVal.split('-').map(Number) : [new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()];
       const birthDate = new Date(by, (bm || 1) - 1, bd || 1);
       const nowDate = new Date();
 
@@ -12593,7 +12612,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.116';
+    const PT_APP_VERSION_LABEL = 'v1.3.117';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12622,6 +12641,12 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.117': [
+        'Home Night Arc Fix: Fixed swapped Night Start (now Sunset, e.g. 05:49 PM) and Dawn (now next Sunrise, e.g. 06:46 AM) timings, corrected Telugu labels, and updated tap-to-inspect night tooltips',
+        'Money Tracker Transfers (Cash ↔ Bank ↔ Card): Added inline Quick Transfer panel with 4 one-tap presets (Cash→Bank, Bank→Cash, Self Transfer, Pay Card Bill), 9 transfer methods (CDM/ATM/UPI/IMPS/NEFT/RTGS/Cheque/Net Banking/Other), live debit/credit preview, Quick Entry transfer row, Edit Modal support, Passbook badges, filter & CSV export',
+        'Next-Gen Wealth & Flow Analytics Cockpit: Replaced legacy bars/line chart with SVG Savings Rate Radial Gauge, interactive Donut Ring & Leaderboard, 6-Month Cash Flow Grouped Column Chart, 14-Day Glowing Area Spline Curve, Liquidity & Transfer Flow Matrix, and interactive 28-Day Activity Matrix Heat Map',
+        'Jyothishyam Cleanup: Removed hardcoded personal defaults (Vinod / Rudransh, 15/10/1995, 12/05/1997, 08:30) and added friendly empty-state prompts'
+      ],
       'v1.3.116': [
         'Pan-India Devotional Grantham Phase D (Finale): 17/17 deities now have bespoke gold-rimmed SVG medallions (added Ayyappa, Grama Devatas, Sacred Rivers & Shirdi Sai Baba) and unabridged works (38 complete works, 1,731 entries, 0 script leaks)',
         'Two Crown-Jewel Sahasranamams added unabridged: Sri Vishnu Sahasranama Stotram (Purva Peethika, Nyasa, 8 Dhyana slokas, all 108 core slokas, Phalashruti & Kshama Prarthana) and Sri Lalitha Sahasranama Stotram (Sankalpa, Nyasa, 4 Dhyana slokas, all 183 slokas & colophon)',
@@ -14726,6 +14751,19 @@ window.syncAdminV2Hub = async (btnEl) => {
         let ccUnpaid = 0;
         ledger.forEach(t => {
           const p = Number(t.paise || 0);
+          if (t.type === 'transfer') {
+            const fromA = t.account || 'bank';
+            const toA = t.toAccount || (fromA === 'cash' ? 'bank' : 'cash');
+            if (fromA === toA) return;
+            if (toA === 'card') {
+              ccUnpaid -= p;
+              if (fromA !== 'card') liquid -= p;
+            } else if (fromA === 'card') {
+              ccUnpaid += p;
+              liquid += p;
+            }
+            return;
+          }
           const isInflow = t.type === 'income' || t.bucket === 'debt_given_received';
           const isCard = (t.type === 'credit_card' || t.account === 'card') && t.bucket !== 'cc_bill_payment' && t.bucket !== 'debt_payable_pending';
           if (t.bucket === 'cc_bill_payment') ccUnpaid -= p;
@@ -14997,11 +15035,17 @@ window.syncAdminV2Hub = async (btnEl) => {
     const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
     let msg = '';
     if (node === 'sunrise') {
-      msg = isTe ? `సూర్యోదయం: ${snap.srStr} • పగటి వ్యవధి: ${snap.spanStr}` : `Sunrise: ${snap.srStr} • Daylight span: ${snap.spanStr}`;
+      msg = snap.isNight
+        ? (isTe ? `రాత్రి ఆరంభం (సూర్యాస్తమయం): ${snap.nightStartStr} • రాత్రి వ్యవధి: ${snap.nightSpanStr}` : `Night Start (Sunset): ${snap.nightStartStr} • Night span: ${snap.nightSpanStr}`)
+        : (isTe ? `సూర్యోదయం: ${snap.srStr} • పగటి వ్యవధి: ${snap.spanStr}` : `Sunrise: ${snap.srStr} • Daylight span: ${snap.spanStr}`);
     } else if (node === 'noon') {
-      msg = isTe ? `మధ్యాహ్నం: ${snap.nnStr} • అభిజిత్: ${snap.abhijitStr}` : `Madhyahna (Solar Noon): ${snap.nnStr} • Abhijit: ${snap.abhijitStr}`;
+      msg = snap.isNight
+        ? (isTe ? `నిశీథ మధ్యం: ${snap.nishithaStr} • అర్ధరాత్రి శిఖరం` : `Nishitha Peak (Solar Midnight): ${snap.nishithaStr}`)
+        : (isTe ? `మధ్యాహ్నం: ${snap.nnStr} • అభిజిత్: ${snap.abhijitStr}` : `Madhyahna (Solar Noon): ${snap.nnStr} • Abhijit: ${snap.abhijitStr}`);
     } else if (node === 'sunset') {
-      msg = isTe ? `సూర్యాస్తమయం: ${snap.ssStr} • రాత్రి హోర ప్రారంభం` : `Sunset: ${snap.ssStr} • Night Hora begins`;
+      msg = snap.isNight
+        ? (isTe ? `ఉదయం (సూర్యోదయం): ${snap.dawnStr} • తదుపరి దినోదయం` : `Dawn (Next Sunrise): ${snap.dawnStr} • Day Hora begins`)
+        : (isTe ? `సూర్యాస్తమయం: ${snap.ssStr} • రాత్రి హోర ప్రారంభం` : `Sunset: ${snap.ssStr} • Night Hora begins`);
     } else if (node === 'moon') {
       msg = isTe
         ? `చంద్రుడు: ${snap.moonPhaseName} (${snap.moonIllum}%) • రాశి: ${snap.rashi}`
@@ -15175,10 +15219,6 @@ window.syncAdminV2Hub = async (btnEl) => {
           const sy = 124 - 100 * Math.sin(angle);
           const isNight = effectiveMin > ssMin || effectiveMin < srMin;
 
-          setTxt(document.getElementById('homeArcSunrise'), sun.sr.str12);
-          setTxt(document.getElementById('homeArcSunset'), sun.ss.str12);
-          setTxt(document.getElementById('homeArcApexTime'), sun.nn.str12);
-
           const sunOrb = document.getElementById('homeSunOrbGroup');
           const sunProg = document.getElementById('homeSunProgressArc');
           const moonOrb = document.getElementById('homeMoonOrbGroup');
@@ -15188,7 +15228,16 @@ window.syncAdminV2Hub = async (btnEl) => {
           const apexLbl = document.getElementById('homeArcApexLabel');
           const apexTime = document.getElementById('homeArcApexTime');
 
+          const nightSpan = Math.max(240, (1440 - ssMin) + srMin);
+          let nightStartStr = sun.ss.str12;
+          let dawnStr = sun.sr.str12;
+          let activeNightSpan = nightSpan;
+          let nishithaMin = ssMin + nightSpan / 2;
+
           if (!isNight) {
+            setTxt(document.getElementById('homeArcSunrise'), sun.sr.str12);
+            setTxt(document.getElementById('homeArcSunset'), sun.ss.str12);
+            setTxt(document.getElementById('homeArcApexTime'), sun.nn.str12);
             if (sunOrb) {
               sunOrb.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
               sunOrb.setAttribute('opacity', '1');
@@ -15206,12 +15255,41 @@ window.syncAdminV2Hub = async (btnEl) => {
             if (lblR) { setTxt(lblR, isTe ? 'సూర్యాస్తమయం' : 'Sunset'); lblR.setAttribute('fill', '#fda4af'); }
             if (apexLbl) { setTxt(apexLbl, isTe ? 'మధ్యాహ్నం' : 'Madhyahna'); apexLbl.setAttribute('fill', '#fcd34d'); }
           } else {
-            const nightSpan = Math.max(240, (1440 - ssMin) + srMin);
-            const elapsedNight = effectiveMin >= ssMin ? (effectiveMin - ssMin) : ((1440 - ssMin) + effectiveMin);
-            const mFrac = Math.max(0, Math.min(1, elapsedNight / nightSpan));
+            // Compute exact surrounding sunset/sunrise pair for night arc
+            let prevSsMin = ssMin;
+            let nextSrMin = srMin;
+            try {
+              if (typeof calcSunTimes === 'function') {
+                if (effectiveMin >= ssMin) {
+                  const tom = new Date(now.getTime() + 86400000);
+                  const tomSun = calcSunTimes(tom, city.lat, city.lon, city.tz);
+                  if (tomSun && tomSun.sr) {
+                    const nVal = Number(tomSun.sr.total || 0);
+                    nextSrMin = nVal > 24 ? nVal : nVal * 60;
+                    dawnStr = tomSun.sr.str12;
+                  }
+                } else {
+                  const yest = new Date(now.getTime() - 86400000);
+                  const yestSun = calcSunTimes(yest, city.lat, city.lon, city.tz);
+                  if (yestSun && yestSun.ss) {
+                    const pVal = Number(yestSun.ss.total || 0);
+                    prevSsMin = pVal > 24 ? pVal : pVal * 60;
+                    nightStartStr = yestSun.ss.str12;
+                  }
+                }
+              }
+            } catch (e) {}
+            activeNightSpan = Math.max(240, (1440 - prevSsMin) + nextSrMin);
+            const elapsedNight = effectiveMin >= ssMin ? (effectiveMin - prevSsMin) : ((1440 - prevSsMin) + effectiveMin);
+            const mFrac = Math.max(0, Math.min(1, elapsedNight / activeNightSpan));
             const mAngle = Math.PI * (1 - mFrac);
             const mx = 180 + 125 * Math.cos(mAngle);
             const my = 124 - 100 * Math.sin(mAngle);
+            nishithaMin = prevSsMin + activeNightSpan / 2;
+
+            // Left node = Night Start (Sunset), Right node = Dawn (Next Sunrise)
+            setTxt(document.getElementById('homeArcSunrise'), nightStartStr);
+            setTxt(document.getElementById('homeArcSunset'), dawnStr);
             if (moonOrb) {
               moonOrb.setAttribute('transform', `translate(${mx.toFixed(1)},${my.toFixed(1)})`);
               moonOrb.setAttribute('opacity', '1');
@@ -15222,10 +15300,10 @@ window.syncAdminV2Hub = async (btnEl) => {
             }
             if (sunOrb) sunOrb.setAttribute('opacity', '0.28');
             if (sunProg) sunProg.setAttribute('opacity', '0.18');
-            if (lblL) { setTxt(lblL, isTe ? 'చంద్రోదయం' : 'Night Start'); lblL.setAttribute('fill', '#cbd5e1'); }
-            if (lblR) { setTxt(lblR, isTe ? 'ఉదయం' : 'Dawn'); lblR.setAttribute('fill', '#94a3b8'); }
+            if (lblL) { setTxt(lblL, isTe ? 'సూర్యాస్తమయం' : 'Night Start'); lblL.setAttribute('fill', '#cbd5e1'); }
+            if (lblR) { setTxt(lblR, isTe ? 'సూర్యోదయం' : 'Dawn'); lblR.setAttribute('fill', '#94a3b8'); }
             if (apexLbl) { setTxt(apexLbl, isTe ? 'నిశీథ మధ్యం' : 'Nishitha Peak'); apexLbl.setAttribute('fill', '#cbd5e1'); }
-            if (apexTime) setTxt(apexTime, homeFmtMin12(ssMin + nightSpan / 2));
+            if (apexTime) setTxt(apexTime, homeFmtMin12(nishithaMin));
           }
 
           // Compute authentic Chaldean Hora for effectiveMin
@@ -15270,10 +15348,17 @@ window.syncAdminV2Hub = async (btnEl) => {
           }
 
           const abhObj = muhs.find(m => m.id === 'abhijit');
+          const nSpanH = Math.floor(activeNightSpan / 60);
+          const nSpanM = Math.round(activeNightSpan % 60);
           __homeLastSnapshot = Object.assign(__homeLastSnapshot || {}, {
+            isNight,
             srStr: sun.sr.str12,
             ssStr: sun.ss.str12,
             nnStr: sun.nn.str12,
+            nightStartStr,
+            dawnStr,
+            nishithaStr: homeFmtMin12(nishithaMin),
+            nightSpanStr: `${nSpanH}h ${nSpanM}m`,
             spanStr: sun.spanStr || '',
             abhijitStr: abhObj ? `${homeFmtMin12(abhObj.start)} – ${homeFmtMin12(abhObj.end)}` : '--',
             horaLabel: hora.label,

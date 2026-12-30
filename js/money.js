@@ -40,13 +40,37 @@
       { value: 'debt_given_received', label: 'Debt Recovered (Inflow)' },
       { value: 'debt_payable_paid', label: 'Debt / EMI Paid (Outflow)' },
       { value: 'debt_payable_pending', label: 'Payable (Pending)' }
+    ],
+    transfer: [
+      { value: 'cdm', label: 'CDM / Cash Deposit' },
+      { value: 'atm', label: 'ATM Withdrawal' },
+      { value: 'upi', label: 'UPI Transfer' },
+      { value: 'imps', label: 'IMPS' },
+      { value: 'neft', label: 'NEFT' },
+      { value: 'rtgs', label: 'RTGS' },
+      { value: 'cheque', label: 'Cheque Deposit' },
+      { value: 'netbanking', label: 'Net Banking' },
+      { value: 'other', label: 'Other Transfer' }
     ]
   };
+  const TRANSFER_METHOD_LABELS = {
+    cdm: 'CDM / Cash Deposit',
+    atm: 'ATM Withdrawal',
+    upi: 'UPI',
+    imps: 'IMPS',
+    neft: 'NEFT',
+    rtgs: 'RTGS',
+    cheque: 'Cheque',
+    netbanking: 'Net Banking',
+    other: 'Other'
+  };
+  const ACC_SHORT = { bank: 'Bank', cash: 'Cash', card: 'Card' };
+  const ACC_ICON = { bank: '🏦', cash: '💵', card: '💳' };
 
   const localIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const isInflowTx = (tx) => tx.type === 'income' || tx.bucket === 'debt_given_received';
-  const isCardTx = (tx) => (tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment' && tx.bucket !== 'debt_payable_pending';
+  const isCardTx = (tx) => (tx.type === 'credit_card' || tx.account === 'card') && tx.type !== 'transfer' && tx.bucket !== 'cc_bill_payment' && tx.bucket !== 'debt_payable_pending';
   // Fuel ledger row belonging to a fuel log (falls back to matching for older entries)
   const isFuelTxFor = (tx, log) => tx.linkedFuelId === log.id || (!tx.linkedFuelId && String(tx.id).startsWith('tx_fl_') && tx.date === log.date && tx.paise === log.paise && String(tx.title).includes(`@ ${log.odo}km`));
   const toPaise = (inr) => Math.round((Number(inr) || 0) * 100);
@@ -94,9 +118,19 @@
   function computeLedgerDeltas(allLedger) {
     let bankDelta = 0, cashDelta = 0;
     for (const tx of allLedger) {
+      const p = Number(tx.paise || 0);
+      if (tx.type === 'transfer') {
+        const fromA = tx.account || 'bank';
+        const toA = tx.toAccount || (fromA === 'cash' ? 'bank' : 'cash');
+        if (fromA === toA) continue;
+        if (fromA === 'cash') cashDelta -= p;
+        else if (fromA === 'bank') bankDelta -= p;
+        if (toA === 'cash') cashDelta += p;
+        else if (toA === 'bank') bankDelta += p;
+        continue;
+      }
       if (tx.bucket === 'debt_payable_pending') continue;
       if ((tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment') continue;
-      const p = Number(tx.paise || 0);
       const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
       const delta = isInflow ? p : -p;
       if ((tx.account || 'bank') === 'cash') cashDelta += delta;
@@ -108,6 +142,8 @@
   window.toggleBalanceEditor = (focusField) => {
     const panel = document.getElementById('balEditorPanel');
     if (!panel) return;
+    const trPanel = document.getElementById('transferQuickPanel');
+    if (trPanel) { trPanel.classList.add('hidden'); trPanel.style.display = 'none'; }
     const willOpen = focusField ? true : panel.classList.contains('hidden');
     if (!willOpen) {
       panel.classList.add('hidden');
@@ -157,16 +193,156 @@
 
   window.editOpeningBalances = () => window.toggleBalanceEditor('bank');
 
+  function getCurrentBalances() {
+    const allLedger = loadJson(LEDGER_KEY, []);
+    const { bankDelta, cashDelta } = computeLedgerDeltas(allLedger);
+    const opening = loadJson(BAL_KEY, { bankPaise: 0, cashPaise: 0 });
+    return {
+      bankPaise: Number(opening.bankPaise || 0) + bankDelta,
+      cashPaise: Number(opening.cashPaise || 0) + cashDelta
+    };
+  }
+
+  window.toggleTransferPanel = (forceOpen) => {
+    const panel = document.getElementById('transferQuickPanel');
+    if (!panel) return;
+    const balPanel = document.getElementById('balEditorPanel');
+    if (balPanel) { balPanel.classList.add('hidden'); balPanel.style.display = 'none'; }
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+    if (!willOpen) {
+      panel.classList.add('hidden');
+      panel.style.display = 'none';
+      return;
+    }
+    panel.classList.remove('hidden');
+    panel.style.display = 'block';
+    const dInp = document.getElementById('trDate');
+    if (dInp && !dInp.value) dInp.value = localIso();
+    window.updateTransferPreview();
+  };
+
+  window.applyTransferPreset = (fromA, toA, method) => {
+    const fEl = document.getElementById('trFromAccount');
+    const tEl = document.getElementById('trToAccount');
+    const mEl = document.getElementById('trMethod');
+    if (fEl) fEl.value = fromA;
+    if (tEl) tEl.value = toA;
+    if (mEl && method) mEl.value = method;
+    window.updateTransferPreview();
+  };
+
+  window.swapTransferAccounts = () => {
+    const fEl = document.getElementById('trFromAccount');
+    const tEl = document.getElementById('trToAccount');
+    const mEl = document.getElementById('trMethod');
+    if (!fEl || !tEl) return;
+    const tmp = fEl.value;
+    fEl.value = tEl.value;
+    tEl.value = tmp;
+    if (mEl) {
+      if (fEl.value === 'cash' && tEl.value === 'bank') mEl.value = 'cdm';
+      else if (fEl.value === 'bank' && tEl.value === 'cash') mEl.value = 'atm';
+    }
+    window.updateTransferPreview();
+  };
+
+  window.swapQuickTransferAccounts = () => {
+    const fEl = document.getElementById('moneyTxFromAccount');
+    const tEl = document.getElementById('moneyTxToAccount');
+    const bEl = document.getElementById('moneyTxBucket');
+    if (!fEl || !tEl) return;
+    const tmp = fEl.value;
+    fEl.value = tEl.value;
+    tEl.value = tmp;
+    if (bEl) {
+      if (fEl.value === 'cash' && tEl.value === 'bank') bEl.value = 'cdm';
+      else if (fEl.value === 'bank' && tEl.value === 'cash') bEl.value = 'atm';
+    }
+  };
+
+  window.updateTransferPreview = () => {
+    const el = document.getElementById('trPreviewLine');
+    if (!el) return;
+    const fromA = document.getElementById('trFromAccount')?.value || 'cash';
+    const toA = document.getElementById('trToAccount')?.value || 'bank';
+    const amt = Number(document.getElementById('trAmount')?.value || 0);
+    const { bankPaise, cashPaise } = getCurrentBalances();
+    const p = toPaise(amt);
+    if (!(amt > 0)) {
+      el.textContent = `${ACC_ICON[fromA] || ''} ${ACC_SHORT[fromA]} → ${ACC_ICON[toA] || ''} ${ACC_SHORT[toA]} • Bank ${fmtInr(bankPaise)} • Cash ${fmtInr(cashPaise)}`;
+      return;
+    }
+    if (fromA === toA) {
+      el.textContent = `Self-transfer (${ACC_SHORT[fromA]} → ${ACC_SHORT[toA]}): ${fmtInr(p)} logged cleanly (total ${ACC_SHORT[fromA]} unchanged).`;
+      return;
+    }
+    let nextBank = bankPaise, nextCash = cashPaise;
+    if (fromA === 'bank') nextBank -= p;
+    if (fromA === 'cash') nextCash -= p;
+    if (toA === 'bank') nextBank += p;
+    if (toA === 'cash') nextCash += p;
+    const parts = [];
+    if (fromA === 'cash' || toA === 'cash') parts.push(`Cash ${fmtInr(cashPaise)} → ${fmtInr(nextCash)}`);
+    if (fromA === 'bank' || toA === 'bank') parts.push(`Bank ${fmtInr(bankPaise)} → ${fmtInr(nextBank)}`);
+    if (toA === 'card') parts.push(`Card debt −${fmtInr(p)}`);
+    el.textContent = parts.join('  •  ');
+  };
+
+  window.addTransferEntry = () => {
+    const fromA = document.getElementById('trFromAccount')?.value || 'cash';
+    const toA = document.getElementById('trToAccount')?.value || 'bank';
+    const method = document.getElementById('trMethod')?.value || 'other';
+    const amt = Number(document.getElementById('trAmount')?.value || 0);
+    const date = document.getElementById('trDate')?.value || localIso();
+    const note = (document.getElementById('trNote')?.value || '').trim();
+    if (!(amt > 0)) {
+      showToast('transferToast', '⚠ Enter amount > ₹0');
+      document.getElementById('trAmount')?.focus();
+      return;
+    }
+    const methodLbl = TRANSFER_METHOD_LABELS[method] || method.toUpperCase();
+    const title = note || `${ACC_SHORT[fromA]} → ${ACC_SHORT[toA]} (${methodLbl})`;
+    const ledger = loadJson(LEDGER_KEY, []);
+    const paise = toPaise(amt);
+    ledger.unshift({
+      id: makeId('tx_tr_'),
+      date,
+      month: date.slice(0, 7),
+      type: 'transfer',
+      bucket: method,
+      method,
+      account: fromA,
+      toAccount: toA,
+      title,
+      paise
+    });
+    saveJson(LEDGER_KEY, ledger);
+    const aEl = document.getElementById('trAmount');
+    const nEl = document.getElementById('trNote');
+    if (aEl) aEl.value = '';
+    if (nEl) nEl.value = '';
+    showToast('transferToast', `✓ ${ACC_SHORT[fromA]} → ${ACC_SHORT[toA]} ${fmtInr(paise)}`);
+    showToast('moneyEntryToast', `⇄ Transferred ${fmtInr(paise)} (${ACC_SHORT[fromA]} → ${ACC_SHORT[toA]})`);
+    window.renderMoneyHub();
+    window.updateTransferPreview();
+  };
+
   window.syncMoneyBucketOptions = () => {
     const typeEl = document.getElementById('moneyTxType');
     const bucketEl = document.getElementById('moneyTxBucket');
     const accEl = document.getElementById('moneyTxAccount');
+    const trRow = document.getElementById('moneyTxTransferRow');
     if (!typeEl || !bucketEl) return;
+    const isTr = typeEl.value === 'transfer';
     const opts = BUCKET_OPTIONS[typeEl.value] || BUCKET_OPTIONS.expense;
     bucketEl.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+    if (trRow) trRow.classList.toggle('hidden', !isTr);
     if (accEl) {
-      if (typeEl.value === 'credit_card') accEl.value = 'card';
-      else if (accEl.value === 'card') accEl.value = 'bank';
+      accEl.classList.toggle('hidden', isTr);
+      if (!isTr) {
+        if (typeEl.value === 'credit_card') accEl.value = 'card';
+        else if (accEl.value === 'card') accEl.value = 'bank';
+      }
     }
     if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
   };
@@ -174,16 +350,42 @@
   window.addMoneyEntry = () => {
     const type = document.getElementById('moneyTxType')?.value || 'expense';
     const bucket = document.getElementById('moneyTxBucket')?.value || 'needs';
-    let account = document.getElementById('moneyTxAccount')?.value || 'bank';
-    if (bucket === 'cc_bill_payment' && account === 'card') account = 'bank';
-    else if (type === 'credit_card' && bucket !== 'cc_bill_payment') account = 'card';
-    const title = (document.getElementById('moneyTxTitle')?.value || '').trim() || bucket.replace(/_/g, ' ');
+    const titleRaw = (document.getElementById('moneyTxTitle')?.value || '').trim();
     const amt = Number(document.getElementById('moneyTxAmount')?.value || 0);
     if (!(amt > 0)) return;
     const ledger = loadJson(LEDGER_KEY, []);
     const now = new Date();
     const ym = currentMonth();
     const date = localIso(now).startsWith(ym) ? localIso(now) : `${ym}-01`;
+    if (type === 'transfer') {
+      const fromA = document.getElementById('moneyTxFromAccount')?.value || 'cash';
+      const toA = document.getElementById('moneyTxToAccount')?.value || 'bank';
+      const methodLbl = TRANSFER_METHOD_LABELS[bucket] || bucket.toUpperCase();
+      ledger.unshift({
+        id: makeId('tx_tr_'),
+        date,
+        month: ym,
+        type: 'transfer',
+        bucket,
+        method: bucket,
+        account: fromA,
+        toAccount: toA,
+        title: titleRaw || `${ACC_SHORT[fromA]} → ${ACC_SHORT[toA]} (${methodLbl})`,
+        paise: toPaise(amt)
+      });
+      saveJson(LEDGER_KEY, ledger);
+      const tEl = document.getElementById('moneyTxTitle');
+      const aEl = document.getElementById('moneyTxAmount');
+      if (tEl) tEl.value = '';
+      if (aEl) aEl.value = '';
+      showToast('moneyEntryToast', `⇄ Transferred ${fmtInr(toPaise(amt))} (${ACC_SHORT[fromA]} → ${ACC_SHORT[toA]})`);
+      window.renderMoneyHub();
+      return;
+    }
+    let account = document.getElementById('moneyTxAccount')?.value || 'bank';
+    if (bucket === 'cc_bill_payment' && account === 'card') account = 'bank';
+    else if (type === 'credit_card' && bucket !== 'cc_bill_payment') account = 'card';
+    const title = titleRaw || bucket.replace(/_/g, ' ');
     ledger.unshift({
       id: makeId('tx_'),
       date,
@@ -232,10 +434,15 @@
   window.syncEditBucketOptions = (selectedVal) => {
     const typeEl = document.getElementById('editTxType');
     const bucketEl = document.getElementById('editTxBucket');
+    const trFields = document.getElementById('editTxTransferFields');
+    const accLbl = document.getElementById('editTxAccountLabel');
     if (!typeEl || !bucketEl) return;
+    const isTr = typeEl.value === 'transfer';
     const opts = BUCKET_OPTIONS[typeEl.value] || BUCKET_OPTIONS.expense;
     bucketEl.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
     if (selectedVal && opts.some(o => o.value === selectedVal)) bucketEl.value = selectedVal;
+    if (trFields) trFields.classList.toggle('hidden', !isTr);
+    if (accLbl) accLbl.textContent = isTr ? 'From Account (Debit)' : 'Account';
     if (typeof window.localizeSelectsAndAdminTab === 'function') window.localizeSelectsAndAdminTab();
   };
 
@@ -250,18 +457,20 @@
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     setV('editTxId', tx.id);
     setV('editTxType', tx.type || 'expense');
-    window.syncEditBucketOptions(tx.bucket || '');
+    window.syncEditBucketOptions(tx.bucket || tx.method || '');
     setV('editTxTitle', tx.title || '');
     setV('editTxAmount', fromPaise(tx.paise || 0).toFixed(2).replace(/\.00$/, ''));
     setV('editTxDate', tx.date || localIso());
     setV('editTxAccount', tx.account || (tx.type === 'credit_card' ? 'card' : 'bank'));
-    
+    if (tx.type === 'transfer') {
+      setV('editTxToAccount', tx.toAccount || ((tx.account || 'bank') === 'cash' ? 'bank' : 'cash'));
+      setV('editTxMethod', tx.method || tx.bucket || 'upi');
+    }
   };
 
   window.cancelEditMoneyEntry = () => {
     const panel = document.getElementById('moneyEditPanel');
     if (panel) { panel.classList.add('hidden'); panel.style.display = 'none'; }
-    
   };
 
   window.saveEditMoneyEntry = () => {
@@ -282,6 +491,14 @@
     if (!tx.linkedDebtId && !log) {
       tx.type = newType;
       tx.bucket = newBucket;
+    }
+    if (newType === 'transfer') {
+      tx.toAccount = document.getElementById('editTxToAccount')?.value || 'bank';
+      tx.method = document.getElementById('editTxMethod')?.value || newBucket || 'upi';
+      tx.bucket = tx.method;
+    } else {
+      delete tx.toAccount;
+      delete tx.method;
     }
     tx.title = newTitle;
     tx.paise = toPaise(newAmt);
@@ -536,16 +753,10 @@
     let bankBal = Number(opening.bankPaise || 0);
     let cashBal = Number(opening.cashPaise || 0);
 
-    // Live cumulative balance across all ledger entries (Bank vs Cash)
-    for (const tx of allLedger) {
-      if (tx.bucket === 'debt_payable_pending') continue;
-      if ((tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment') continue;
-      const p = Number(tx.paise || 0);
-      const isInflow = tx.type === 'income' || tx.bucket === 'debt_given_received';
-      const delta = isInflow ? p : -p;
-      if ((tx.account || 'bank') === 'cash') cashBal += delta;
-      else bankBal += delta;
-    }
+    // Live cumulative balance across all ledger entries (Bank vs Cash, transfer-aware)
+    const liveDeltas = computeLedgerDeltas(allLedger);
+    bankBal += liveDeltas.bankDelta;
+    cashBal += liveDeltas.cashDelta;
     const liquidTotal = bankBal + cashBal;
 
     // Debts (normalize legacy entries if any)
@@ -562,11 +773,21 @@
     const investCumulative = allLedger
       .filter(tx => tx.type === 'investment')
       .reduce((s, tx) => s + Number(tx.paise || 0), 0);
-    // Unpaid Credit Card debt = cumulative CC spends minus CC bill payments
+    // Unpaid Credit Card debt = cumulative CC spends minus CC bill payments & card transfers
     let ccUnpaidPaise = 0;
     for (const tx of allLedger) {
-      if (tx.bucket === 'cc_bill_payment') ccUnpaidPaise -= Number(tx.paise || 0);
-      else if (isCardTx(tx)) ccUnpaidPaise += (isInflowTx(tx) ? -1 : 1) * Number(tx.paise || 0);
+      const p = Number(tx.paise || 0);
+      if (tx.type === 'transfer') {
+        const fromA = tx.account || 'bank';
+        const toA = tx.toAccount || (fromA === 'cash' ? 'bank' : 'cash');
+        if (fromA !== toA) {
+          if (toA === 'card') ccUnpaidPaise -= p;
+          else if (fromA === 'card') ccUnpaidPaise += p;
+        }
+        continue;
+      }
+      if (tx.bucket === 'cc_bill_payment') ccUnpaidPaise -= p;
+      else if (isCardTx(tx)) ccUnpaidPaise += (isInflowTx(tx) ? -1 : 1) * p;
     }
     ccUnpaidPaise = Math.max(0, ccUnpaidPaise);
     const netExInv = liquidTotal + givenOpen - payOpen - ccUnpaidPaise;
@@ -600,12 +821,12 @@
     const payEl = document.getElementById('debtPayList');
     if (payEl) payEl.innerHTML = payList.length ? payList.map(d => renderDebtRow(d, false)).join('') : '<div class="text-slate-400 text-[11px]">No payable debts yet.</div>';
 
-    // Monthly KPIs
+    // Monthly KPIs (transfers are neutral and excluded from Income/Spend/Surplus)
     const ym = currentMonth();
     const ledger = allLedger.filter(x => x.month === ym);
     let inc = 0, exp = 0, inv = 0, ccSpend = 0, needs = 0, wants = 0, fuel = 0, debtOut = 0;
     for (const tx of ledger) {
-      if (tx.bucket === 'debt_given_received' || tx.bucket === 'cc_bill_payment') continue;
+      if (tx.type === 'transfer' || tx.bucket === 'debt_given_received' || tx.bucket === 'cc_bill_payment') continue;
       if (tx.type === 'income') { if (tx.account === 'card') ccSpend -= tx.paise; else inc += tx.paise; }
       else if (tx.type === 'investment') inv += tx.paise;
       else if (tx.type === 'debt') { if (tx.bucket === 'debt_payable_paid') debtOut += tx.paise; }
@@ -671,9 +892,9 @@
         return getIsoWeekKey(ds);
       };
 
-      const typeOrder = ['income', 'expense', 'credit_card', 'investment', 'debt'];
-      const typeLabels = { income: 'Income', expense: 'Expense', credit_card: 'Credit Card', investment: 'Investment', debt: 'Debt' };
-      const typeColors = { income: 'text-emerald-300', expense: 'text-amber-300', credit_card: 'text-fuchsia-300', investment: 'text-sky-300', debt: 'text-purple-300' };
+      const typeOrder = ['income', 'expense', 'transfer', 'credit_card', 'investment', 'debt'];
+      const typeLabels = { income: 'Income', expense: 'Expense', transfer: '⇄ Transfers', credit_card: 'Credit Card', investment: 'Investment', debt: 'Debt' };
+      const typeColors = { income: 'text-emerald-300', expense: 'text-amber-300', transfer: 'text-cyan-300', credit_card: 'text-fuchsia-300', investment: 'text-sky-300', debt: 'text-purple-300' };
 
       if (!sourceRows.length) {
         listEl.innerHTML = '<div class="text-slate-400 text-[11px]">No entries found for the selected type.</div>';
@@ -825,9 +1046,9 @@
 
   window.exportMoneyCsv = () => {
     const ledger = loadJson(LEDGER_KEY, []);
-    const rows = ['id,date,month,type,bucket,account,title,amount_inr'];
+    const rows = ['id,date,month,type,bucket,account,to_account,method,title,amount_inr'];
     for (const r of ledger) {
-      rows.push([r.id, r.date, r.month, r.type, r.bucket, r.account || 'bank', `"${String(r.title || '').replaceAll('"', '""')}"`, fromPaise(r.paise).toFixed(2)].join(','));
+      rows.push([r.id, r.date, r.month, r.type, r.bucket, r.account || 'bank', r.toAccount || '', r.method || '', `"${String(r.title || '').replaceAll('"', '""')}"`, fromPaise(r.paise).toFixed(2)].join(','));
     }
     const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -886,43 +1107,186 @@
     const monthRows = allLedger.filter(tx => tx.month === ym && tx.bucket !== 'debt_payable_pending');
     const filtered = vizType === 'all' ? monthRows : monthRows.filter(tx => tx.type === vizType);
 
-    const totalViz = filtered.reduce((s, r) => s + Number(r.paise || 0), 0);
-    const sumEl = document.getElementById('moneyVizSummary');
-    if (sumEl) sumEl.textContent = `${vizType.toUpperCase()}: ${fmtInr(totalViz)}`;
-
-    // 1. Bars (by bucket/category)
-    const barBox = document.getElementById('moneyBarChart');
-    if (barBox) {
-      const byBucket = {};
-      const flowLabels = {
-        income: 'Income (Inflow)',
-        expense: 'Expenditure (Outflow)',
-        credit_card: 'Credit Card Spend',
-        investment: 'Investment (SIP/ETF)',
-        debt: 'Debt / Settlement'
-      };
-      for (const r of filtered) {
-        const k = vizType === 'all'
-          ? (flowLabels[r.type] || String(r.type || 'other'))
-          : String(r.bucket || r.type || 'other').replace(/_/g, ' ');
-        byBucket[k] = (byBucket[k] || 0) + Number(r.paise || 0);
-      }
-      const entries = Object.entries(byBucket).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      const maxB = Math.max(1, ...entries.map(e => e[1]));
-      barBox.innerHTML = entries.length ? entries.map(([label, val]) => `
-        <div class="space-y-0.5">
-          <div class="flex justify-between text-[10px] font-mono">
-            <span class="text-slate-200 capitalize">${esc(label)}</span>
-            <span class="text-indigo-200">${fmtInr(val)}</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-emerald-400" style="width:${Math.max(4, (val / maxB) * 100).toFixed(1)}%"></div>
-          </div>
-        </div>
-      `).join('') : '<div class="text-slate-400 text-[10px]">No entries for this mini-tab in ' + ym + '.</div>';
+    // 0. Hero KPI Pulse + Savings Rate Radial Gauge (selected month)
+    let mInc = 0, mOut = 0, mInv = 0, mTr = 0, mTrCount = 0;
+    for (const tx of monthRows) {
+      const p = Number(tx.paise || 0);
+      if (tx.type === 'transfer') { mTr += p; mTrCount++; continue; }
+      if (tx.bucket === 'debt_given_received' || tx.bucket === 'cc_bill_payment') continue;
+      if (tx.type === 'income') { if (tx.account === 'card') mOut -= p; else mInc += p; }
+      else if (tx.type === 'investment') mInv += p;
+      else if (tx.type === 'debt') { if (tx.bucket === 'debt_payable_paid') mOut += p; }
+      else mOut += p;
+    }
+    const sPct = mInc > 0 ? Math.max(0, Math.min(100, Math.round(((mInc - Math.max(0, mOut)) / mInc) * 100))) : 0;
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT('vizKpiInflow', fmtInr(mInc));
+    setT('vizKpiOutflow', fmtInr(Math.max(0, mOut)));
+    setT('vizKpiTransfer', fmtInr(mTr));
+    setT('vizKpiTransferSub', mTrCount ? `${mTrCount} move${mTrCount === 1 ? '' : 's'} • ${ym}` : `No moves in ${ym}`);
+    setT('vizSavingsPct', `${sPct}%`);
+    setT('vizSavingsNote', mInc > 0 ? (sPct >= 30 ? 'Healthy' : sPct >= 15 ? 'Steady' : 'Watch') : 'No inflow');
+    const gaugeEl = document.getElementById('vizSavingsGauge');
+    if (gaugeEl) {
+      const r = 18, c = 2 * Math.PI * r;
+      const off = c * (1 - sPct / 100);
+      const col = sPct >= 30 ? '#34d399' : sPct >= 15 ? '#fbbf24' : '#fb7185';
+      gaugeEl.innerHTML = `
+        <circle cx="24" cy="24" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5" />
+        <circle cx="24" cy="24" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 24 24)" />
+        <text x="24" y="27" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace" font-weight="700">${sPct}%</text>
+      `;
     }
 
-    // 2. Trend Graph (last 14 days SVG with amounts, Y-axis & tap readout)
+    const totalViz = filtered.reduce((s, r) => s + Number(r.paise || 0), 0);
+    setT('moneyVizSummary', `${vizType.toUpperCase()}: ${fmtInr(totalViz)}`);
+
+    // 1. Interactive Donut Ring + Ranked Leaderboard
+    const PALETTE = ['#34d399', '#818cf8', '#fb7185', '#38bdf8', '#fbbf24', '#c084fc', '#22d3ee', '#fb923c'];
+    const flowLabels = {
+      income: 'Income',
+      expense: 'Expense',
+      credit_card: 'Credit Card',
+      investment: 'Investment',
+      debt: 'Debt / Settle',
+      transfer: 'Transfers'
+    };
+    const byBucket = {};
+    for (const r of filtered) {
+      let k;
+      if (vizType === 'all') k = flowLabels[r.type] || String(r.type || 'other');
+      else if (vizType === 'transfer') k = `${ACC_SHORT[r.account || 'bank']} → ${ACC_SHORT[r.toAccount || 'bank']}`;
+      else k = String(r.bucket || r.type || 'other').replace(/_/g, ' ');
+      byBucket[k] = (byBucket[k] || 0) + Number(r.paise || 0);
+    }
+    const entries = Object.entries(byBucket).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    const sumEntries = Math.max(1, entries.reduce((s, e) => s + e[1], 0));
+
+    window._ptDonutSlices = entries.map(([label, val], i) => ({ label, val, pct: Math.round((val / sumEntries) * 100), color: PALETTE[i % PALETTE.length] }));
+    window.inspectDonutSlice = (idx) => {
+      const s = (window._ptDonutSlices || [])[idx];
+      if (!s) return;
+      setT('vizDonutReadout', `${s.label}: ${fmtInr(s.val)} (${s.pct}%)`);
+      setT('vizDonutCenterVal', fmtInr(s.val));
+      setT('vizDonutCenterLbl', s.label.slice(0, 11));
+    };
+
+    const donutEl = document.getElementById('vizDonutSvg');
+    if (donutEl) {
+      if (!entries.length) {
+        donutEl.innerHTML = `
+          <circle cx="70" cy="70" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="18" />
+          <text x="70" y="68" text-anchor="middle" fill="#94a3b8" font-size="9.5">No Data</text>
+          <text x="70" y="81" text-anchor="middle" fill="#64748b" font-size="8">${esc(ym)}</text>
+        `;
+        setT('vizDonutReadout', 'No entries in ' + ym);
+      } else {
+        const r = 50, circ = 2 * Math.PI * r;
+        let offsetAcc = 0;
+        const arcs = window._ptDonutSlices.map((s, i) => {
+          const frac = s.val / sumEntries;
+          const dash = Math.max(1.5, frac * circ - 2);
+          const dashOffset = -offsetAcc * circ;
+          offsetAcc += frac;
+          return `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${s.color}" stroke-width="18"
+            stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"
+            transform="rotate(-90 70 70)" style="cursor:pointer;transition:opacity .2s"
+            onclick="window.inspectDonutSlice(${i})" />`;
+        }).join('');
+        donutEl.innerHTML = `
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18" />
+          ${arcs}
+          <text id="vizDonutCenterVal" x="70" y="68" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace" font-weight="800">${fmtInr(sumEntries)}</text>
+          <text id="vizDonutCenterLbl" x="70" y="82" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="600">${esc(vizType.toUpperCase())}</text>
+        `;
+        const top = window._ptDonutSlices[0];
+        if (top) setT('vizDonutReadout', `Top: ${top.label} (${top.pct}%)`);
+      }
+    }
+
+    const barBox = document.getElementById('moneyBarChart');
+    if (barBox) {
+      const maxB = Math.max(1, ...entries.map(e => e[1]));
+      barBox.innerHTML = entries.length ? entries.map(([label, val], i) => {
+        const pct = Math.round((val / sumEntries) * 100);
+        const col = PALETTE[i % PALETTE.length];
+        return `
+          <div onclick="window.inspectDonutSlice(${i})" class="space-y-1 cursor-pointer hover:brightness-110 transition">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+              <span class="inline-flex items-center gap-1.5 text-slate-200 capitalize truncate">
+                <i class="w-2 h-2 rounded-full shrink-0" style="background:${col}"></i>${esc(label)}
+              </span>
+              <span class="text-slate-100 font-bold whitespace-nowrap">${fmtInr(val)} <span class="text-slate-400 font-normal">${pct}%</span></span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${Math.max(4, (val / maxB) * 100).toFixed(1)}%;background:${col}"></div>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="text-slate-400 text-[10.5px] py-3">No entries for this filter in ' + esc(ym) + '.</div>';
+    }
+
+    // 2. 6-Month Cash Flow Grouped Column Chart (Income vs Outflow vs Invest)
+    const flowSvg = document.getElementById('vizMonthlyFlowSvg');
+    if (flowSvg) {
+      const months = [];
+      const base = new Date();
+      base.setDate(1);
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(base.getFullYear(), base.getMonth() - i, 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const label = d.toLocaleDateString('en-IN', { month: 'short' });
+        let incM = 0, outM = 0, invM = 0;
+        for (const tx of allLedger) {
+          if (tx.month !== key || tx.type === 'transfer' || tx.bucket === 'debt_payable_pending' || tx.bucket === 'cc_bill_payment' || tx.bucket === 'debt_given_received') continue;
+          const p = Number(tx.paise || 0);
+          if (tx.type === 'income') { if (tx.account === 'card') outM -= p; else incM += p; }
+          else if (tx.type === 'investment') invM += p;
+          else if (tx.type === 'debt') { if (tx.bucket === 'debt_payable_paid') outM += p; }
+          else outM += p;
+        }
+        months.push({ key, label, inc: fromPaise(incM), out: fromPaise(Math.max(0, outM)), inv: fromPaise(invM), incP: incM, outP: Math.max(0, outM), invP: invM });
+      }
+      window._ptFlowMonths = months;
+      window.inspectFlowMonth = (idx) => {
+        const m = (window._ptFlowMonths || [])[idx];
+        if (!m) return;
+        const net = m.incP - m.outP - m.invP;
+        setT('vizMonthlyReadout', `${m.key}: In ${fmtInr(m.incP)} • Out ${fmtInr(m.outP)} • Inv ${fmtInr(m.invP)} • Net ${fmtInr(net)}`);
+      };
+      const maxM = Math.max(100, ...months.flatMap(m => [m.inc, m.out, m.inv]));
+      const xStart = 30, colW = 46, yTop = 14, yBot = 96, hMax = yBot - yTop;
+      const fmtCompact = (v) => v >= 100000 ? `${(v/100000).toFixed(1)}L` : v >= 1000 ? `${(v/1000).toFixed(0)}k` : `${Math.round(v)}`;
+      flowSvg.innerHTML = `
+        <line x1="${xStart}" y1="${yTop}" x2="312" y2="${yTop}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="2,3" />
+        <line x1="${xStart}" y1="${(yTop+yBot)/2}" x2="312" y2="${(yTop+yBot)/2}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="2,3" />
+        <line x1="${xStart}" y1="${yBot}" x2="312" y2="${yBot}" stroke="rgba(148,163,184,0.35)" />
+        <text x="${xStart-4}" y="${yTop+3}" text-anchor="end" fill="#94a3b8" font-size="7.5">₹${fmtCompact(maxM)}</text>
+        <text x="${xStart-4}" y="${(yTop+yBot)/2+3}" text-anchor="end" fill="#64748b" font-size="7">₹${fmtCompact(maxM/2)}</text>
+        <text x="${xStart-4}" y="${yBot+2}" text-anchor="end" fill="#64748b" font-size="7">₹0</text>
+        ${months.map((m, i) => {
+          const cx = xStart + 12 + i * colW;
+          const hI = m.inc > 0 ? Math.max(3, (m.inc / maxM) * hMax) : 0;
+          const hO = m.out > 0 ? Math.max(3, (m.out / maxM) * hMax) : 0;
+          const hV = m.inv > 0 ? Math.max(3, (m.inv / maxM) * hMax) : 0;
+          const active = m.key === ym;
+          return `
+            <g style="cursor:pointer" onclick="window.inspectFlowMonth(${i})">
+              <rect x="${cx - 4}" y="${yTop}" width="38" height="${hMax + 18}" rx="6" fill="${active ? 'rgba(99,102,241,0.14)' : 'transparent'}" />
+              <rect x="${cx}" y="${(yBot - hI).toFixed(1)}" width="9" height="${hI.toFixed(1)}" rx="3" fill="#34d399" />
+              <rect x="${cx + 10.5}" y="${(yBot - hO).toFixed(1)}" width="9" height="${hO.toFixed(1)}" rx="3" fill="#fb7185" />
+              <rect x="${cx + 21}" y="${(yBot - hV).toFixed(1)}" width="9" height="${hV.toFixed(1)}" rx="3" fill="#38bdf8" />
+              <text x="${cx + 15}" y="${yBot + 12}" text-anchor="middle" fill="${active ? '#e0e7ff' : '#94a3b8'}" font-size="8.5" font-weight="${active ? '700' : '500'}">${m.label}</text>
+            </g>
+          `;
+        }).join('')}
+      `;
+      const curIdx = months.findIndex(m => m.key === ym);
+      if (curIdx >= 0) window.inspectFlowMonth(curIdx);
+    }
+
+    // 3. Glowing Area Spline Curve (Last 14 Days)
     const svg = document.getElementById('moneyTrendGraph');
     const peakEl = document.getElementById('moneyTrendPeak');
     const readoutEl = document.getElementById('moneyTrendReadout');
@@ -934,7 +1298,7 @@
         d.setDate(now.getDate() - i);
         const key = localIso(d);
         const sum = allLedger
-          .filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' || r.type === vizType))
+          .filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' ? r.type !== 'transfer' : r.type === vizType))
           .reduce((s, r) => s + Number(r.paise || 0), 0);
         days.push({ key, sum });
       }
@@ -948,16 +1312,24 @@
       const maxV = Math.max(...vals, 0);
       if (peakEl) peakEl.textContent = `Peak: ₹${Math.round(maxV).toLocaleString('en-IN')}`;
       if (maxV <= 0) {
-        svg.innerHTML = '<text x="150" y="48" text-anchor="middle" fill="#94a3b8" font-size="10">No 14-day activity yet</text>';
+        svg.innerHTML = '<text x="160" y="58" text-anchor="middle" fill="#94a3b8" font-size="10">No 14-day activity yet</text>';
         if (readoutEl) readoutEl.textContent = 'No entries in the last 14 days';
       } else {
-        const xMin = 36, xMax = 286, yTop = 18, yBot = 68;
-        const pts = vals.map((v, i) => {
-          const x = xMin + (i / (vals.length - 1)) * (xMax - xMin);
-          const y = yBot - (v / maxV) * (yBot - yTop);
-          return { x, y, v, key: days[i].key };
-        });
-        const polyPts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const xMin = 38, xMax = 304, yTop = 18, yBot = 86;
+        const pts = vals.map((v, i) => ({
+          x: xMin + (i / (vals.length - 1)) * (xMax - xMin),
+          y: yBot - (v / maxV) * (yBot - yTop),
+          v,
+          key: days[i].key
+        }));
+        // Smooth cubic Bezier path
+        let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1], curr = pts[i];
+          const cx = ((prev.x + curr.x) / 2).toFixed(1);
+          lineD += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+        }
+        const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${yBot} L ${pts[0].x.toFixed(1)} ${yBot} Z`;
         const midV = Math.round(maxV / 2);
         const lastNonZeroIdx = [...vals].reverse().findIndex(v => v > 0);
         if (lastNonZeroIdx !== -1 && readoutEl) {
@@ -965,18 +1337,32 @@
           readoutEl.textContent = `${days[activeIdx].key}: ${fmtInr(days[activeIdx].sum)} (tap any dot)`;
         }
         svg.innerHTML = `
-          <line x1="${xMin}" y1="${yTop}" x2="${xMax}" y2="${yTop}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="2,2" />
-          <line x1="${xMin}" y1="${(yTop+yBot)/2}" x2="${xMax}" y2="${(yTop+yBot)/2}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="2,2" />
-          <line x1="${xMin}" y1="${yBot}" x2="${xMax}" y2="${yBot}" stroke="rgba(148,163,184,0.3)" />
-          <text x="${xMin-4}" y="${yTop+3}" text-anchor="end" fill="#94a3b8" font-size="8">₹${Math.round(maxV)}</text>
-          <text x="${xMin-4}" y="${(yTop+yBot)/2+3}" text-anchor="end" fill="#64748b" font-size="7.5">₹${midV}</text>
-          <text x="${xMin-4}" y="${yBot+2}" text-anchor="end" fill="#64748b" font-size="7.5">₹0</text>
-          <polyline fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${polyPts}" />
+          <defs>
+            <linearGradient id="vizAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+              <stop offset="65%" stop-color="#818cf8" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="vizLineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#818cf8" />
+              <stop offset="55%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#34d399" />
+            </linearGradient>
+          </defs>
+          <line x1="${xMin}" y1="${yTop}" x2="${xMax}" y2="${yTop}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="2,3" />
+          <line x1="${xMin}" y1="${(yTop+yBot)/2}" x2="${xMax}" y2="${(yTop+yBot)/2}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="2,3" />
+          <line x1="${xMin}" y1="${yBot}" x2="${xMax}" y2="${yBot}" stroke="rgba(148,163,184,0.32)" />
+          <text x="${xMin-4}" y="${yTop+3}" text-anchor="end" fill="#94a3b8" font-size="7.5">₹${Math.round(maxV)}</text>
+          <text x="${xMin-4}" y="${(yTop+yBot)/2+3}" text-anchor="end" fill="#64748b" font-size="7">₹${midV}</text>
+          <text x="${xMin-4}" y="${yBot+2}" text-anchor="end" fill="#64748b" font-size="7">₹0</text>
+          <path d="${areaD}" fill="url(#vizAreaGrad)" />
+          <path d="${lineD}" fill="none" stroke="url(#vizLineGrad)" stroke-width="2.6" stroke-linecap="round" />
           ${pts.map((p, i) => `
             <g style="cursor:pointer" onclick="window.showTrendPoint && window.showTrendPoint(${i})">
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="transparent" />
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.v > 0 ? 3.2 : 2}" fill="${p.v > 0 ? '#34d399' : '#475569'}" />
-              ${p.v > 0 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(9, p.y - 6).toFixed(1)}" text-anchor="${i === pts.length - 1 ? 'end' : (i === 0 ? 'start' : 'middle')}" fill="#a7f3d0" font-size="8" font-weight="bold">₹${Math.round(p.v)}</text>` : ''}
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="transparent" />
+              ${p.v > 0 ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="rgba(52,211,153,0.18)" />` : ''}
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.v > 0 ? 3.4 : 2}" fill="${p.v > 0 ? '#34d399' : '#475569'}" />
+              ${p.v > 0 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(10, p.y - 7).toFixed(1)}" text-anchor="${i === pts.length - 1 ? 'end' : (i === 0 ? 'start' : 'middle')}" fill="#a7f3d0" font-size="7.5" font-weight="bold">₹${Math.round(p.v)}</text>` : ''}
             </g>
           `).join('')}
         `;
@@ -991,7 +1377,49 @@
       }
     }
 
-    // 3. 28-Day Heat Map
+    // 4. Liquidity Allocation & Transfer Flow Matrix
+    const liqEl = document.getElementById('vizLiquidityPanel');
+    if (liqEl) {
+      const { bankPaise, cashPaise } = getCurrentBalances();
+      const invTot = allLedger.filter(t => t.type === 'investment').reduce((s, t) => s + Number(t.paise || 0), 0);
+      const posBank = Math.max(0, bankPaise), posCash = Math.max(0, cashPaise);
+      const gross = Math.max(1, posBank + posCash + invTot);
+      const trMonth = monthRows.filter(t => t.type === 'transfer');
+      const trC2B = trMonth.filter(t => (t.account || 'bank') === 'cash' && t.toAccount === 'bank').reduce((s, t) => s + Number(t.paise || 0), 0);
+      const trB2C = trMonth.filter(t => (t.account || 'bank') === 'bank' && t.toAccount === 'cash').reduce((s, t) => s + Number(t.paise || 0), 0);
+      const trB2Card = trMonth.filter(t => t.toAccount === 'card').reduce((s, t) => s + Number(t.paise || 0), 0);
+      liqEl.innerHTML = `
+        <div class="w-full h-3.5 rounded-full bg-white/10 overflow-hidden flex border border-white/10">
+          <div style="width:${(posBank/gross*100).toFixed(1)}%" class="h-full bg-gradient-to-r from-sky-500 to-cyan-400" title="Bank"></div>
+          <div style="width:${(posCash/gross*100).toFixed(1)}%" class="h-full bg-gradient-to-r from-amber-400 to-orange-400" title="Cash"></div>
+          <div style="width:${(invTot/gross*100).toFixed(1)}%" class="h-full bg-gradient-to-r from-indigo-400 to-emerald-400" title="Invested"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 text-center font-mono">
+          <div class="p-2 rounded-xl bg-sky-500/10 border border-sky-400/25">
+            <div class="text-[8.5px] text-sky-200 uppercase">Bank</div>
+            <div class="text-[11px] font-bold text-sky-300 mt-0.5">${fmtInr(bankPaise)}</div>
+            <div class="text-[8px] text-slate-400">${Math.round(posBank/gross*100)}%</div>
+          </div>
+          <div class="p-2 rounded-xl bg-amber-500/10 border border-amber-400/25">
+            <div class="text-[8.5px] text-amber-200 uppercase">Cash</div>
+            <div class="text-[11px] font-bold text-amber-300 mt-0.5">${fmtInr(cashPaise)}</div>
+            <div class="text-[8px] text-slate-400">${Math.round(posCash/gross*100)}%</div>
+          </div>
+          <div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+            <div class="text-[8.5px] text-emerald-200 uppercase">Invested</div>
+            <div class="text-[11px] font-bold text-emerald-300 mt-0.5">${fmtInr(invTot)}</div>
+            <div class="text-[8px] text-slate-400">${Math.round(invTot/gross*100)}%</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 text-center text-[9.5px] font-mono pt-0.5">
+          <div class="px-2 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-400/20 text-cyan-200">💵→🏦 ${fmtInr(trC2B)}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/20 text-amber-200">🏦→💵 ${fmtInr(trB2C)}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-fuchsia-500/10 border border-fuchsia-400/20 text-fuchsia-200">🏦→💳 ${fmtInr(trB2Card)}</div>
+        </div>
+      `;
+    }
+
+    // 5. 28-Day Activity Matrix Heat Map (interactive tap readout)
     const hm = document.getElementById('moneyHeatMap');
     if (hm) {
       const cells = [];
@@ -1003,16 +1431,23 @@
         const sum = allLedger
           .filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' || r.type === vizType))
           .reduce((s, r) => s + Number(r.paise || 0), 0);
-        cells.push({ key, sum });
+        const count = allLedger.filter(r => r.date === key && r.bucket !== 'debt_payable_pending' && (vizType === 'all' || r.type === vizType)).length;
+        cells.push({ key, sum, count });
       }
+      window._ptHeatCells = cells;
+      window.inspectHeatCell = (idx) => {
+        const c = (window._ptHeatCells || [])[idx];
+        if (!c) return;
+        setT('vizHeatReadout', `${c.key}: ${fmtInr(c.sum)} • ${c.count} ${c.count === 1 ? 'entry' : 'entries'}`);
+      };
       const maxH = Math.max(1, ...cells.map(c => c.sum));
-      hm.innerHTML = cells.map(c => {
+      hm.innerHTML = cells.map((c, idx) => {
         const ratio = c.sum / maxH;
-        const cls = c.sum === 0 ? 'bg-white/5 text-slate-500'
-          : ratio < 0.34 ? 'bg-indigo-500/30 text-indigo-100'
-          : ratio < 0.67 ? 'bg-indigo-500/60 text-white'
-          : 'bg-emerald-400/80 text-slate-950 font-bold';
-        return `<div title="${c.key}: ${fmtInr(c.sum)}" class="h-6 rounded flex items-center justify-center text-[8px] font-mono ${cls}">${c.key.slice(8)}</div>`;
+        const cls = c.sum === 0 ? 'bg-white/5 text-slate-500 border border-white/5'
+          : ratio < 0.34 ? 'bg-indigo-500/35 text-indigo-100 border border-indigo-400/30'
+          : ratio < 0.67 ? 'bg-cyan-400/60 text-slate-950 font-bold border border-cyan-300/50'
+          : 'bg-emerald-400 text-slate-950 font-extrabold border border-emerald-200/60 shadow-sm shadow-emerald-500/30';
+        return `<button type="button" onclick="window.inspectHeatCell(${idx})" title="${c.key}: ${fmtInr(c.sum)}" class="pt-press h-7 rounded-lg flex items-center justify-center text-[9px] font-mono ${cls}">${c.key.slice(8)}</button>`;
       }).join('');
     }
   };
@@ -1204,6 +1639,8 @@
     if (fp && !fp.classList.contains('hidden')) window.cancelEditFuelLog && window.cancelEditFuelLog();
     const pp = document.getElementById('personalEventEditModal');
     if (pp && !pp.classList.contains('hidden')) window.cancelEditPersonalEvent && window.cancelEditPersonalEvent();
+    const tp = document.getElementById('transferQuickPanel');
+    if (tp && !tp.classList.contains('hidden')) window.toggleTransferPanel && window.toggleTransferPanel(false);
   });
 
   window.syncMoneyTodayBtn = () => {
@@ -1303,6 +1740,14 @@
   }
 
   function txSignedPaise(tx) {
+    if (tx.type === 'transfer') {
+      const fromA = tx.account || 'bank';
+      const toA = tx.toAccount || (fromA === 'cash' ? 'bank' : 'cash');
+      if (fromA === toA) return 0;
+      if (toA === 'card' && fromA !== 'card') return -Number(tx.paise || 0);
+      if (fromA === 'card' && toA !== 'card') return Number(tx.paise || 0);
+      return 0;
+    }
     if (tx.bucket === 'debt_payable_pending') return 0;
     if ((tx.type === 'credit_card' || tx.account === 'card') && tx.bucket !== 'cc_bill_payment') return 0;
     if (tx.type === 'income' || tx.bucket === 'debt_given_received') return Number(tx.paise || 0);
@@ -1360,7 +1805,8 @@
 
     const rowsDesc = enriched.slice().reverse();
     const accLabel = (a) => a === 'cash' ? 'Cash' : (a === 'card' ? 'Card' : 'UPI / Bank');
-    const iconFor = (t) => t === 'income' ? '↙' : (t === 'expense' ? '↗' : (t === 'investment' ? '📈' : (t === 'debt' ? '🤝' : '💳')));
+    const iconFor = (t) => t === 'transfer' ? '⇄' : (t === 'income' ? '↙' : (t === 'expense' ? '↗' : (t === 'investment' ? '📈' : (t === 'debt' ? '🤝' : '💳'))));
+    const methodShort = { cdm: 'CDM Deposit', atm: 'ATM Withdrawal', upi: 'UPI', imps: 'IMPS', neft: 'NEFT', rtgs: 'RTGS', cheque: 'Cheque', netbanking: 'Net Banking', other: 'Transfer' };
 
     let html = `
       <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 border-b border-white/10 pb-1.5 mb-2">
@@ -1380,24 +1826,29 @@
       html += `<div class="text-center text-slate-400 text-xs py-6">No transactions in this period.</div>`;
     } else {
       html += rowsDesc.map(r => {
+        const isTr = r.type === 'transfer';
         const isInc = r._signed > 0;
-        const amtCls = isInc ? 'text-emerald-400' : (r._signed < 0 ? 'text-rose-400' : 'text-slate-400');
-        const amtTxt = r._signed === 0 ? fmtMoney(r.paise) : fmtMoney(Math.abs(r._signed));
+        const amtCls = isTr ? 'text-cyan-300' : (isInc ? 'text-emerald-400' : (r._signed < 0 ? 'text-rose-400' : 'text-slate-400'));
+        const amtTxt = isTr ? `⇄ ${fmtMoney(r.paise)}` : (r._signed === 0 ? fmtMoney(r.paise) : fmtMoney(Math.abs(r._signed)));
         const dObj = r.date ? new Date(r.date + 'T00:00:00') : null;
         const dNice = (dObj && !Number.isNaN(dObj.getTime()))
           ? dObj.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })
           : (r.date || '');
+        const accPill = isTr
+          ? `${accLabel(r.account)} → ${accLabel(r.toAccount || ((r.account || 'bank') === 'cash' ? 'bank' : 'cash'))}${r.method ? ' • ' + (methodShort[r.method] || r.method.toUpperCase()) : ''}`
+          : accLabel(r.account);
+        const catHeading = isTr ? 'Transfer' : String(r.bucket || r.type || 'Entry').replace(/_/g, ' ');
         return `
-          <div class="rounded-xl bg-slate-900/85 border border-white/10 p-3 mb-2">
+          <div class="rounded-xl ${isTr ? 'bg-cyan-950/35 border border-cyan-400/30' : 'bg-slate-900/85 border border-white/10'} p-3 mb-2">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs shrink-0">${iconFor(r.type)}</span>
-                <span class="font-bold text-sm text-white truncate capitalize">${esc(String(r.bucket || r.type || 'Entry').replace(/_/g, ' '))}</span>
+                <span class="w-7 h-7 rounded-full ${isTr ? 'bg-cyan-500/20 text-cyan-200' : 'bg-white/10'} flex items-center justify-center text-xs font-bold shrink-0">${iconFor(r.type)}</span>
+                <span class="font-bold text-sm text-white truncate capitalize">${esc(catHeading)}</span>
               </div>
               <span class="font-mono font-bold text-sm shrink-0 ${amtCls}">${amtTxt}</span>
             </div>
-            <div class="flex items-center justify-between gap-2 mt-1.5">
-              <span class="px-2 py-0.5 rounded border border-white/25 text-[10px] font-semibold text-slate-200">${accLabel(r.account)}</span>
+            <div class="flex items-center justify-between gap-2 mt-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded border ${isTr ? 'border-cyan-400/35 bg-cyan-500/10 text-cyan-200' : 'border-white/25 text-slate-200'} text-[10px] font-semibold">${esc(accPill)}</span>
               <span class="text-[11px] font-mono text-slate-400">Balance ${fmtMoney(r._runBal)}</span>
             </div>
             <div class="text-xs text-slate-200 mt-1.5">${esc(r.title)}</div>
