@@ -9323,11 +9323,31 @@ setAppLanguage(currentLang);
       renderDeityMantrasTab();
     };
 
+    const _DEITY_SVG_ICON_MAP = {
+      venkateswara: './assets/icons/deity-vishnu.svg',
+      narasimha: './assets/icons/deity-narasimha.svg',
+      rama: './assets/icons/deity-rama.svg',
+      krishna: './assets/icons/deity-krishna.svg',
+      shiva: './assets/icons/deity-shiva.svg',
+      kanaka_durga_lalitha: './assets/icons/deity-durga.svg',
+      mahalakshmi_padmavathi: './assets/icons/deity-lakshmi.svg',
+      saraswati: './assets/icons/deity-saraswati.svg',
+      grama_devatas: './assets/icons/diya.svg',
+      ganesha: './assets/icons/deity-ganesha.svg',
+      subramanya: './assets/icons/deity-subrahmanya.svg',
+      ayyappa: './assets/icons/temple.svg',
+      hanuman: './assets/icons/deity-hanuman.svg',
+      navagrahas: './assets/icons/deity-surya.svg',
+      raghavendra_datta: './assets/icons/deity-dattatreya.svg',
+      sai_baba: './assets/icons/diya.svg',
+      sacred_rivers_tulasi: './assets/icons/sparkles.svg'
+    };
+
     window.setMantraSubCategory = (cat) => {
       _selectedMantraSubCat = cat;
       document.querySelectorAll('.mcat-pill').forEach(btn => {
         const active = btn.dataset.mcat === cat;
-        btn.className = `mcat-pill px-3 py-1 rounded-full text-[11px] shrink-0 ${active ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-white/10 text-slate-200'}`;
+        btn.className = `mcat-pill pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] shrink-0 whitespace-nowrap border transition ${active ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border-amber-200 font-extrabold shadow-sm' : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10 font-semibold'}`;
       });
       renderDeityMantrasTab();
     };
@@ -9362,9 +9382,13 @@ setAppLanguage(currentLang);
       deityBar.innerHTML = DEITY_MANTRAS_LIBRARY.map(d => {
         const active = d.id === _selectedDeityId;
         const lbl = currentLang === 'te' ? `${d.nameTe} (${d.nameEn})` : `${d.nameEn} (${d.nameTe})`;
+        const iconSrc = _DEITY_SVG_ICON_MAP[d.id];
+        const iconHtml = iconSrc
+          ? `<img src="${iconSrc}" alt="" class="w-6 h-6 rounded-full object-contain shrink-0 bg-slate-950/25 p-0.5" />`
+          : `<span class="text-base shrink-0">${d.emoji}</span>`;
         return `
-          <button type="button" onclick="selectDeityGroup('${d.id}')" class="p-2 rounded-2xl text-left border transition flex items-center gap-1.5 ${active ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border-amber-200 font-bold shadow' : 'bg-white/5 text-amber-100 border-white/10 hover:bg-white/10'}">
-            <span class="text-base shrink-0">${d.emoji}</span>
+          <button type="button" onclick="selectDeityGroup('${d.id}')" class="pt-press p-2 rounded-2xl text-left border transition flex items-center gap-2 ${active ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border-amber-200 font-bold shadow-md' : 'bg-white/5 text-amber-100 border-white/10 hover:bg-white/10'}">
+            ${iconHtml}
             <span class="text-[11px] font-telugu leading-tight line-clamp-2">${lbl}</span>
           </button>
         `;
@@ -9375,12 +9399,12 @@ setAppLanguage(currentLang);
       if (q) {
         DEITY_MANTRAS_LIBRARY.forEach(d => {
           (d.items || []).forEach(it => {
-            candidateItems.push({ ...it, _deityLabel: `${d.emoji} ${d.nameEn} / ${d.nameTe}` });
+            candidateItems.push({ ...it, _deityLabel: `${d.emoji} ${d.nameEn} / ${d.nameTe}`, _deityId: d.id });
           });
         });
       } else {
         const deity = DEITY_MANTRAS_LIBRARY.find(d => d.id === _selectedDeityId) || DEITY_MANTRAS_LIBRARY[0];
-        candidateItems = (deity.items || []).map(it => ({ ...it, _deityLabel: '' }));
+        candidateItems = (deity.items || []).map(it => ({ ...it, _deityLabel: '', _deityId: deity.id }));
       }
 
       const filteredItems = candidateItems.filter(it => {
@@ -9393,7 +9417,7 @@ setAppLanguage(currentLang);
       });
 
       if (!filteredItems.length) {
-        box.innerHTML = `<div class="p-4 rounded-2xl bg-white/5 text-xs text-slate-300 text-center">No matching entries found. Tap <strong>All</strong> or clear search.</div>`;
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300 text-center">No matching entries found. Tap <strong>All</strong> or clear search.</div>`;
         return;
       }
 
@@ -9415,28 +9439,28 @@ setAppLanguage(currentLang);
         const safeTitleAttr = (primaryTitle || '').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
 
         return `
-          <div class="p-4 rounded-2xl bg-black/35 border border-amber-400/25 space-y-2.5">
-            <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-white/10">
-              <div class="min-w-0">
+          <div class="pt-mantra-card p-4 rounded-2xl bg-slate-950/55 border border-amber-400/25 border-l-[3px] border-l-amber-400/75 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-white/10 flex-wrap">
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">${catBadge}</span>
-                  ${it._deityLabel ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200">${it._deityLabel}</span>` : ''}
+                  <span class="text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 whitespace-nowrap">${catBadge}</span>
+                  ${it._deityLabel ? `<span class="text-[9.5px] px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 whitespace-nowrap">${it._deityLabel}</span>` : ''}
                 </div>
-                <h3 class="text-sm font-telugu font-bold text-white mt-1.5">${primaryTitle}</h3>
-                ${secondaryTitle ? `<div class="text-[11px] text-amber-200/85">${secondaryTitle}</div>` : ''}
+                <h3 class="text-sm font-telugu font-bold text-white mt-1.5 leading-snug">${primaryTitle}</h3>
+                ${secondaryTitle ? `<div class="text-[11px] text-amber-200/85 mt-0.5">${secondaryTitle}</div>` : ''}
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="copyMantraText('${enc}')" title="Copy" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] text-amber-200 font-semibold">📋 Copy</button>
-                <button type="button" onclick="shareMantraText('${safeTitleAttr}', '${enc}')" title="Share" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-[10px] text-amber-300 font-semibold">📤 Share</button>
+                <button type="button" onclick="copyMantraText('${enc}')" title="Copy" class="pt-press px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-[10px] text-amber-200 font-semibold whitespace-nowrap">📋 Copy</button>
+                <button type="button" onclick="shareMantraText('${safeTitleAttr}', '${enc}')" title="Share" class="pt-press px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-[10px] text-amber-200 font-semibold whitespace-nowrap">📤 Share</button>
               </div>
             </div>
             <div class="space-y-1 text-[11px] text-amber-100/90 italic leading-relaxed">
               ${it.meaningTe ? `<p class="font-telugu">తెలుగు: ${it.meaningTe}</p>` : ''}
               ${it.meaningEn ? `<p>English: ${it.meaningEn}</p>` : ''}
             </div>
-            <div class="space-y-2.5 pt-1">
+            <div class="space-y-2 pt-1">
               ${entries.map(e => `
-                <div class="p-2.5 rounded-xl bg-white/5 space-y-1">
+                <div class="pt-mantra-verse p-3 rounded-xl bg-white/5 border border-white/5 space-y-1.5">
                   ${e.te ? `<p class="${teSizeCls} font-telugu text-white leading-relaxed whitespace-pre-line">${e.te}</p>` : ''}
                   ${e.en ? `<p class="${enSizeCls} text-sky-200 leading-relaxed whitespace-pre-line">${e.en}</p>` : ''}
                 </div>
@@ -12422,7 +12446,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.109';
+    const PT_APP_VERSION_LABEL = 'v1.3.110';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12451,6 +12475,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.110': [
+        'Phase 4 visual upgrade — Money & Fuel Tracker redesigned with frosted SVG tool switcher, cosmic Balance hero, upgraded KPI tiles, Quick Entry, Debts, Visual Analytics (bars, 14-day trend, 28-day heatmap), Hyderabad Fuel Rates hero banner, Fuel Mileage Tracker with framed sparkline, and blurred-backdrop edit modals',
+        'Mantras (Sacred Devotional Grantham) redesigned with cosmic hero, bespoke deity face SVG icons across the selector grid, tactile SVG category pills, frosted search & A-/A+ controls, and left-accented reading cards',
+        'Added comprehensive Light Mode contrast polish for Money, Analytics, Fuel, edit modals, and Mantras'
+      ],
       'v1.3.109': [
         'Phase 3 visual upgrade — Festivals tab redesigned with cosmic calendar hero, pill month navigation, tactile Vratam chips, upgraded Lunar Phase & 50-year search/archive cards, and polished festival cards with deity icons',
         'Events tab redesigned with Personal Calendar hero, frosted calendar grid, tactile Add Event CTA, polished edit modal, and rounded-2xl personal event cards',
@@ -15285,7 +15314,7 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
     if (!banner) {
       banner = document.createElement('div');
       banner.id = 'ptHydFuelBanner';
-      banner.className = 'mb-3 rounded-2xl p-3.5 border border-amber-400/35 bg-gradient-to-r from-amber-950/75 via-slate-900/90 to-sky-950/75 shadow-lg';
+      banner.className = 'mb-3 pt-home-hero glass rounded-3xl p-4 border border-amber-400/35 relative overflow-hidden shadow-xl';
       const fuelPanel = document.querySelector('[data-tool-panel="fuel"]');
       if (fuelPanel) {
         banner.setAttribute('data-tool-panel', 'fuel');
@@ -15295,31 +15324,37 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       }
     }
     banner.innerHTML = `
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-xl shrink-0">⛽</span>
-          <div class="min-w-0">
-            <div class="text-xs font-extrabold text-amber-200 tracking-wide truncate">Hyderabad Daily Fuel Rates</div>
-            <div class="text-[10px] text-slate-300 truncate">${rates.date} • ${rates.source}</div>
+      <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+      <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+      <div class="relative z-10">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-2xl bg-amber-500/20 border border-amber-400/35 flex items-center justify-center shrink-0">
+              <img src="./assets/icons/fuel.svg" alt="" class="w-4 h-4" />
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-amber-200 tracking-wide leading-tight">Hyderabad Daily Fuel Rates</div>
+              <div class="text-[10px] text-slate-300 leading-tight mt-0.5">${rates.date} • ${rates.source}</div>
+            </div>
           </div>
+          <button type="button" onclick="window.editHydFuelRates()" class="pt-press px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200 border border-amber-300/30 whitespace-nowrap shrink-0">Edit Rate</button>
         </div>
-        <button type="button" onclick="window.editHydFuelRates()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200 border border-amber-300/30 whitespace-nowrap shrink-0">Edit Rate</button>
-      </div>
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="rounded-xl p-2 bg-orange-500/15 border border-orange-400/30">
-          <div class="text-[9px] uppercase font-bold text-orange-200">Petrol</div>
-          <div class="text-sm font-extrabold text-white font-mono">₹${rates.petrol.toFixed(2)}</div>
-          <div class="text-[9px] text-slate-300">per litre</div>
-        </div>
-        <div class="rounded-xl p-2 bg-sky-500/15 border border-sky-400/30">
-          <div class="text-[9px] uppercase font-bold text-sky-200">Diesel</div>
-          <div class="text-sm font-extrabold text-white font-mono">₹${rates.diesel.toFixed(2)}</div>
-          <div class="text-[9px] text-slate-300">per litre</div>
-        </div>
-        <div class="rounded-xl p-2 bg-emerald-500/15 border border-emerald-400/30">
-          <div class="text-[9px] uppercase font-bold text-emerald-200">CNG</div>
-          <div class="text-sm font-extrabold text-white font-mono">₹${Number(rates.cng || 115).toFixed(2)}</div>
-          <div class="text-[9px] text-slate-300">per kg</div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="pt-kpi-tile rounded-2xl p-2.5 bg-orange-500/15 border border-orange-400/30">
+            <div class="text-[9px] uppercase font-bold text-orange-200">Petrol</div>
+            <div class="text-sm font-extrabold text-white font-mono mt-0.5">₹${rates.petrol.toFixed(2)}</div>
+            <div class="text-[9px] text-slate-300">per litre</div>
+          </div>
+          <div class="pt-kpi-tile rounded-2xl p-2.5 bg-sky-500/15 border border-sky-400/30">
+            <div class="text-[9px] uppercase font-bold text-sky-200">Diesel</div>
+            <div class="text-sm font-extrabold text-white font-mono mt-0.5">₹${rates.diesel.toFixed(2)}</div>
+            <div class="text-[9px] text-slate-300">per litre</div>
+          </div>
+          <div class="pt-kpi-tile rounded-2xl p-2.5 bg-emerald-500/15 border border-emerald-400/30">
+            <div class="text-[9px] uppercase font-bold text-emerald-200">CNG</div>
+            <div class="text-sm font-extrabold text-white font-mono mt-0.5">₹${Number(rates.cng || 115).toFixed(2)}</div>
+            <div class="text-[9px] text-slate-300">per kg</div>
+          </div>
         </div>
       </div>
     `;
@@ -15330,11 +15365,11 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
       wrap.className = 'mb-2 space-y-1';
       const savedCat = localStorage.getItem('pt_fuel_category_v1') || 'scooty';
       wrap.innerHTML = `
-        <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-200 mb-1">1. Vehicle Type</label>
+        <label class="block text-[9.5px] font-bold uppercase tracking-wider text-amber-200 mb-1">1. Vehicle Type</label>
         <div class="grid grid-cols-3 gap-2" id="ptFuelCatPills">
-          <button type="button" data-cat="scooty" onclick="window.setFuelCat('scooty')" class="h-10 rounded-xl text-xs font-bold border border-amber-400/40 bg-amber-500/20 text-amber-200 flex items-center justify-center gap-1 whitespace-nowrap">🛵 Scooty</button>
-          <button type="button" data-cat="bike" onclick="window.setFuelCat('bike')" class="h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1 whitespace-nowrap">🏍️ Bike</button>
-          <button type="button" data-cat="car" onclick="window.setFuelCat('car')" class="h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1 whitespace-nowrap">🚗 Car</button>
+          <button type="button" data-cat="scooty" onclick="window.setFuelCat('scooty')" class="pt-press h-10 rounded-xl text-xs font-bold border border-amber-400/50 bg-amber-500/20 text-amber-200 flex items-center justify-center gap-1.5 whitespace-nowrap"><img src="./assets/icons/scooter.svg" alt="" class="pt-ico" /> Scooty</button>
+          <button type="button" data-cat="bike" onclick="window.setFuelCat('bike')" class="pt-press h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1.5 whitespace-nowrap"><img src="./assets/icons/bike.svg" alt="" class="pt-ico" /> Bike</button>
+          <button type="button" data-cat="car" onclick="window.setFuelCat('car')" class="pt-press h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1.5 whitespace-nowrap"><img src="./assets/icons/car.svg" alt="" class="pt-ico" /> Car</button>
         </div>
         <select id="ptFuelCategorySelect" class="hidden"><option value="scooty">scooty</option><option value="bike">bike</option><option value="car">car</option></select>
       `;
@@ -15347,8 +15382,8 @@ window.PANCHTATTVA_VEHICLES = {"scooty": {"Honda": ["Activa", "Activa 3G/4G/5G/6
         document.querySelectorAll('#ptFuelCatPills button').forEach(b => {
           const active = b.dataset.cat === cat;
           b.className = active
-            ? 'h-10 rounded-xl text-xs font-bold border border-amber-400/60 bg-amber-500/25 text-amber-200 flex items-center justify-center gap-1 whitespace-nowrap'
-            : 'h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1 whitespace-nowrap';
+            ? 'pt-press h-10 rounded-xl text-xs font-bold border border-amber-400/60 bg-amber-500/25 text-amber-200 flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm'
+            : 'pt-press h-10 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-200 flex items-center justify-center gap-1.5 whitespace-nowrap';
         });
         window.onFuelCategoryChange(cat);
       };

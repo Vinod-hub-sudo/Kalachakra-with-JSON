@@ -75,7 +75,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.109</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.110</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -240,7 +240,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.109</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.110</span>
       </div>
     </div>
   </aside>
@@ -2030,204 +2030,222 @@
     
     <!-- MONEY & MOBILITY TRACKER (v1.3.54) -->
     <section id="tab-money" class="hidden space-y-3 pb-6">
-      <!-- Tools Switcher (Money Tracker | Fuel Tracker) -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-950/85 border border-white/10">
-        <button id="toolTabMoney" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('money')" class="py-2 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition">₹ Money</button>
-        <button id="toolTabAnalytics" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('analytics')" class="py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition">📊 Analytics</button>
-        <button id="toolTabFuel" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('fuel')" class="py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition">🛵 Fuel</button>
+      <!-- Tools Switcher (Money | Analytics | Fuel) -->
+      <div class="pt-home-card glass grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl border border-white/10">
+        <button id="toolTabMoney" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('money')" class="pt-press py-2 px-1 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/45 text-emerald-100 transition flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm"><img src="./assets/icons/bank.svg" alt="" class="pt-ico" /> Money</button>
+        <button id="toolTabAnalytics" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('analytics')" class="pt-press py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition flex items-center justify-center gap-1.5 whitespace-nowrap"><img src="./assets/icons/chart.svg" alt="" class="pt-ico" /> Analytics</button>
+        <button id="toolTabFuel" type="button" onclick="window.setMoneyToolTab && window.setMoneyToolTab('fuel')" class="pt-press py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition flex items-center justify-center gap-1.5 whitespace-nowrap"><img src="./assets/icons/fuel.svg" alt="" class="pt-ico" /> Fuel</button>
       </div>
       <!-- Current Balance Hero (Bank + Physical Cash + Net Position) -->
-      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-emerald-400/40 shadow-lg shadow-emerald-950/30 space-y-3">
-        <div class="flex items-start justify-between gap-2 flex-wrap">
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold" data-i18n="money.title">Money &amp; Mobility Ledger</div>
-            <div class="text-[10px] text-slate-400" data-i18n="money.subtitle">Bank &amp; Cash balance • Debts • Access 125 fuel</div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <input id="moneyMonthInput" type="month" onchange="window.renderMoneyHub && window.renderMoneyHub()" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-amber-200 font-mono" />
-            <button type="button" onclick="window.exportMoneyCsv && window.exportMoneyCsv()" class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold" data-i18n="money.export_csv">Export CSV</button>
-          </div>
-        </div>
-
-        <!-- Liquid Balance Strip (Bank + Physical Cash) -->
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
-            <div class="text-[9px] text-emerald-200 uppercase font-semibold">Current Balance</div>
-            <div id="moneyLiquidTotal" class="text-sm sm:text-base font-mono font-bold text-emerald-300 mt-0.5">₹0</div>
-            <div class="text-[9px] text-slate-400">Bank + Cash</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/25">
-            <div class="text-[9px] text-sky-200 uppercase font-semibold">Bank Accounts</div>
-            <div id="moneyBankBal" class="text-sm font-mono font-bold text-sky-300 mt-0.5">₹0</div>
-            <button type="button" onclick="window.toggleBalanceEditor && window.toggleBalanceEditor('bank')" class="text-[9px] text-sky-200/80 underline">Edit Bank</button>
-          </div>
-          <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25">
-            <div class="text-[9px] text-amber-200 uppercase font-semibold">Physical Cash</div>
-            <div id="moneyCashBal" class="text-sm font-mono font-bold text-amber-300 mt-0.5">₹0</div>
-            <button type="button" onclick="window.toggleBalanceEditor && window.toggleBalanceEditor('cash')" class="text-[9px] text-amber-200/80 underline">Edit Cash</button>
-          </div>
-        </div>
-
-        <!-- Inline Bank & Cash Balance Editor (no prompt() popups) -->
-        <div id="balEditorPanel" class="hidden p-2.5 rounded-xl bg-slate-900/90 border border-sky-400/35 space-y-2">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="font-bold text-sky-200 uppercase tracking-wider">Set Current Balance (Auto-Adjusts Offset)</span>
-            <button type="button" onclick="window.toggleBalanceEditor && window.toggleBalanceEditor()" class="text-slate-400 hover:text-white px-1">✕</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="space-y-0.5">
-              <label for="balBankInput" class="text-[9px] text-sky-200/80 pl-1">Bank Accounts (₹)</label>
-              <input id="balBankInput" type="number" step="0.01" placeholder="e.g. 25000" class="w-full bg-slate-950 border border-white/15 rounded-lg px-2 py-1.5 text-white font-mono" />
+      <div data-tool-panel="money" class="pt-home-hero glass gold-border p-4 rounded-3xl relative overflow-hidden space-y-3 shadow-xl">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3">
+          <div class="flex items-start justify-between gap-2 flex-wrap">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 font-bold" data-i18n="money.title">
+                <img src="./assets/icons/bank.svg" alt="" class="pt-ico" /> Money &amp; Mobility Ledger
+              </span>
+              <div class="text-[10.5px] text-slate-300 pl-0.5" data-i18n="money.subtitle">Bank &amp; Cash balance • Debts • Access 125 fuel</div>
             </div>
-            <div class="space-y-0.5">
-              <label for="balCashInput" class="text-[9px] text-amber-200/80 pl-1">Physical Cash (₹)</label>
-              <input id="balCashInput" type="number" step="0.01" placeholder="e.g. 2000" class="w-full bg-slate-950 border border-white/15 rounded-lg px-2 py-1.5 text-white font-mono" />
+            <div class="flex items-center gap-1.5">
+              <input id="moneyMonthInput" type="month" onchange="window.renderMoneyHub && window.renderMoneyHub()" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-[11px] text-amber-200 font-mono" />
+              <button type="button" onclick="window.exportMoneyCsv && window.exportMoneyCsv()" class="pt-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold whitespace-nowrap" data-i18n="money.export_csv"><img src="./assets/icons/export.svg" alt="" class="pt-ico" /> Export CSV</button>
             </div>
           </div>
-          <div class="flex items-center justify-between gap-2 text-[10px]">
-            <span id="balOffsetNote" class="text-slate-400 font-mono truncate">Opening offset auto-calculated</span>
-            <button type="button" onclick="window.saveInlineBalances && window.saveInlineBalances()" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-bold text-[11px] shrink-0 active:scale-95 transition">Save Balances</button>
-          </div>
-        </div>
 
-        <!-- Net Position (2 Types: Main without Investments + With Investments) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-          <div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
-            <span class="text-emerald-100 font-semibold">Net Position <span class="text-[9px] text-emerald-200/70">(Excl. Inv., −CC)</span></span>
-            <span id="moneyNetExInv" class="font-mono font-bold text-emerald-300">₹0</span>
+          <!-- Liquid Balance Strip (Bank + Physical Cash) -->
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-emerald-500/12 border border-emerald-400/35">
+              <div class="text-[9px] text-emerald-200 uppercase font-bold tracking-wide">Balance</div>
+              <div id="moneyLiquidTotal" class="text-sm sm:text-base font-mono font-extrabold text-emerald-300 mt-1">₹0</div>
+              <div class="text-[9px] text-slate-300/80 mt-0.5">Bank + Cash</div>
+            </div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-sky-500/10 border border-sky-400/30">
+              <div class="text-[9px] text-sky-200 uppercase font-bold tracking-wide">Bank</div>
+              <div id="moneyBankBal" class="text-sm font-mono font-extrabold text-sky-300 mt-1">₹0</div>
+              <button type="button" onclick="window.toggleBalanceEditor && window.toggleBalanceEditor('bank')" class="pt-press mt-1 px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-[9px] font-semibold text-sky-200">Edit</button>
+            </div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+              <div class="text-[9px] text-amber-200 uppercase font-bold tracking-wide">Cash</div>
+              <div id="moneyCashBal" class="text-sm font-mono font-extrabold text-amber-300 mt-1">₹0</div>
+              <button type="button" onclick="window.toggleBalanceEditor && window.toggleBalanceEditor('cash')" class="pt-press mt-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-[9px] font-semibold text-amber-200">Edit</button>
+            </div>
           </div>
-          <div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-sky-500/10 border border-sky-400/30">
-            <span class="text-sky-100 font-semibold">Net Position <span class="text-[9px] text-sky-200/70">(Incl. Inv., −CC)</span></span>
-            <span id="moneyNetIncInv" class="font-mono font-bold text-sky-300">₹0</span>
-          </div>
-        </div>
 
-        <!-- Monthly Summary KPIs -->
-        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-center">
-          <div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-400/20">
-            <div class="text-[9px] text-emerald-200/80 uppercase font-semibold">Income</div>
-            <div id="moneyKpiIncome" class="text-xs font-mono font-bold text-emerald-300">₹0</div>
+          <!-- Inline Bank & Cash Balance Editor (no prompt() popups) -->
+          <div id="balEditorPanel" class="hidden p-3 rounded-2xl bg-slate-950/75 border border-sky-400/35 space-y-2.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold text-sky-200 uppercase tracking-wider">Set Current Balance (Auto-Adjusts Offset)</span>
+              <button type="button" onclick="window.toggleBalanceEditor && window.toggleBalanceEditor()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center">✕</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="space-y-0.5">
+                <label for="balBankInput" class="text-[9.5px] text-sky-200/80 pl-1">Bank Accounts (₹)</label>
+                <input id="balBankInput" type="number" step="0.01" placeholder="e.g. 25000" class="pt-obs-select w-full bg-slate-950/80 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+              </div>
+              <div class="space-y-0.5">
+                <label for="balCashInput" class="text-[9.5px] text-amber-200/80 pl-1">Physical Cash (₹)</label>
+                <input id="balCashInput" type="number" step="0.01" placeholder="e.g. 2000" class="pt-obs-select w-full bg-slate-950/80 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[10px]">
+              <span id="balOffsetNote" class="text-slate-400 font-mono truncate">Opening offset auto-calculated</span>
+              <button type="button" onclick="window.saveInlineBalances && window.saveInlineBalances()" class="pt-press px-3.5 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-[11px] shrink-0 transition">Save Balances</button>
+            </div>
           </div>
-          <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-400/20">
-            <div class="text-[9px] text-rose-200/80 uppercase font-semibold">Spend</div>
-            <div id="moneyKpiSpend" class="text-xs font-mono font-bold text-rose-300">₹0</div>
-          </div>
-          <div class="p-2 rounded-xl bg-fuchsia-500/10 border border-fuchsia-400/25">
-            <div class="text-[9px] text-fuchsia-200/80 uppercase font-semibold">Card</div>
-            <div id="moneyKpiCc" class="text-xs font-mono font-bold text-fuchsia-300">₹0</div>
-          </div>
-          <div class="p-2 rounded-xl bg-sky-500/10 border border-sky-400/20">
-            <div class="text-[9px] text-sky-200/80 uppercase font-semibold">Invested</div>
-            <div id="moneyKpiInvest" class="text-xs font-mono font-bold text-sky-300">₹0</div>
-          </div>
-          <div class="p-2 rounded-xl bg-amber-500/10 border border-amber-400/20 col-span-2 sm:col-span-1">
-            <div class="text-[9px] text-amber-200/80 uppercase font-semibold">Surplus</div>
-            <div id="moneyKpiSurplus" title="Selected month only: Income − Spend − Invest − Card" class="text-xs font-mono font-bold text-amber-300">₹0</div>
-          </div>
-        </div>
 
-        <div class="space-y-1">
-          <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-            <span id="moneyBucketLegend">Needs • Wants • Card • Fuel • Debt • SIP</span>
-            <span id="moneySavingsRate">0% saved</span>
+          <!-- Net Position (2 Types: Main without Investments + With Investments) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="pt-kpi-tile flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+              <span class="text-emerald-100 font-semibold truncate">Net Position <span class="text-[9px] text-emerald-200/75">(Excl. Inv., −CC)</span></span>
+              <span id="moneyNetExInv" class="font-mono font-extrabold text-emerald-300 whitespace-nowrap shrink-0">₹0</span>
+            </div>
+            <div class="pt-kpi-tile flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-sky-500/10 border border-sky-400/30">
+              <span class="text-sky-100 font-semibold truncate">Net Position <span class="text-[9px] text-sky-200/75">(Incl. Inv., −CC)</span></span>
+              <span id="moneyNetIncInv" class="font-mono font-extrabold text-sky-300 whitespace-nowrap shrink-0">₹0</span>
+            </div>
           </div>
-          <div id="moneyCashflowBar" class="w-full h-2.5 rounded-full bg-white/5 border border-white/10 overflow-hidden flex"></div>
+
+          <!-- Monthly Summary KPIs -->
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-center">
+            <div class="pt-kpi-tile p-2 rounded-2xl bg-emerald-500/10 border border-emerald-400/25">
+              <div class="text-[9px] text-emerald-200/80 uppercase font-bold">Income</div>
+              <div id="moneyKpiIncome" class="text-xs font-mono font-bold text-emerald-300 mt-0.5">₹0</div>
+            </div>
+            <div class="pt-kpi-tile p-2 rounded-2xl bg-rose-500/10 border border-rose-400/25">
+              <div class="text-[9px] text-rose-200/80 uppercase font-bold">Spend</div>
+              <div id="moneyKpiSpend" class="text-xs font-mono font-bold text-rose-300 mt-0.5">₹0</div>
+            </div>
+            <div class="pt-kpi-tile p-2 rounded-2xl bg-fuchsia-500/10 border border-fuchsia-400/25">
+              <div class="text-[9px] text-fuchsia-200/80 uppercase font-bold">Card</div>
+              <div id="moneyKpiCc" class="text-xs font-mono font-bold text-fuchsia-300 mt-0.5">₹0</div>
+            </div>
+            <div class="pt-kpi-tile p-2 rounded-2xl bg-sky-500/10 border border-sky-400/25">
+              <div class="text-[9px] text-sky-200/80 uppercase font-bold">Invested</div>
+              <div id="moneyKpiInvest" class="text-xs font-mono font-bold text-sky-300 mt-0.5">₹0</div>
+            </div>
+            <div class="pt-kpi-tile p-2 rounded-2xl bg-amber-500/10 border border-amber-400/25 col-span-2 sm:col-span-1">
+              <div class="text-[9px] text-amber-200/80 uppercase font-bold">Surplus</div>
+              <div id="moneyKpiSurplus" title="Selected month only: Income − Spend − Invest − Card" class="text-xs font-mono font-bold text-amber-300 mt-0.5">₹0</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-0.5">
+            <div class="flex justify-between items-center gap-2 text-[10px] text-slate-300 font-mono">
+              <span id="moneyBucketLegend" class="truncate">Needs • Wants • Card • Fuel • Debt • SIP</span>
+              <span id="moneySavingsRate" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold whitespace-nowrap shrink-0">0% saved</span>
+            </div>
+            <div id="moneyCashflowBar" class="w-full h-2.5 rounded-full bg-white/10 border border-white/10 overflow-hidden flex shadow-inner"></div>
+          </div>
         </div>
       </div>
 
       <!-- Quick Entry (Dynamic Category Dropdown + Bank/Cash Account) -->
-      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/75 border border-amber-400/25 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Quick Entry (Paise-Exact)</div>
+      <div data-tool-panel="money" class="pt-home-card glass p-4 rounded-3xl border border-amber-400/25 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30 font-bold">
+            <img src="./assets/icons/zap.svg" alt="" class="pt-ico" /> Quick Entry (Paise-Exact)
+          </span>
           <span id="moneyEntryToast" class="text-[10px] font-mono text-emerald-300"></span>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <select id="moneyTxType" onchange="window.syncMoneyBucketOptions && window.syncMoneyBucketOptions()" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+          <select id="moneyTxType" onchange="window.syncMoneyBucketOptions && window.syncMoneyBucketOptions()" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white">
             <option value="expense">Expense</option>
             <option value="credit_card">Credit Card</option>
             <option value="income">Income</option>
             <option value="investment">Investment (SIP/ETF/PPF)</option>
             <option value="debt">Debt Settlement</option>
           </select>
-          <select id="moneyTxBucket" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white"></select>
-          <input id="moneyTxTitle" type="text" placeholder="e.g. Salary / Kritunga / SIP" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white" />
-          <input id="moneyTxAmount" type="number" step="0.01" placeholder="Amount ₹" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+          <select id="moneyTxBucket" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white"></select>
+          <input id="moneyTxTitle" type="text" placeholder="Title / note" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white placeholder-slate-400" />
+          <input id="moneyTxAmount" type="number" step="0.01" placeholder="Amount ₹" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white font-mono placeholder-slate-400" />
         </div>
         <div class="flex items-center gap-2 text-xs">
-          <select id="moneyTxAccount" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 flex-1">
+          <select id="moneyTxAccount" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-slate-200 flex-1">
             <option value="bank">🏦 Bank Account / UPI</option>
             <option value="cash">💵 Physical Cash</option>
             <option value="card">💳 Credit Card</option>
           </select>
-          <button type="button" onclick="window.addMoneyEntry && window.addMoneyEntry()" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs active:scale-[0.99] transition shrink-0" data-i18n="money.add_tx">+ Add Entry</button>
+          <button type="button" onclick="window.addMoneyEntry && window.addMoneyEntry()" class="pt-press px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-950/30 transition shrink-0 whitespace-nowrap" data-i18n="money.add_tx">+ Add Entry</button>
         </div>
       </div>
 
       <!-- Debts (2 Clear Types: Given vs To Pay) -->
-      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-rose-400/35 shadow-lg shadow-rose-950/20 space-y-3">
+      <div data-tool-panel="money" class="pt-home-card glass p-4 rounded-3xl border border-rose-400/30 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-rose-300 font-bold" data-i18n="money.debts_title">💳 Debts (Given &amp; To Pay)</div>
-            <div class="text-[10px] text-slate-400">Directly reflected in your Current Balance &amp; Net Position</div>
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/35 font-bold" data-i18n="money.debts_title">
+              <img src="./assets/icons/handshake.svg" alt="" class="pt-ico" /> Debts (Given &amp; To Pay)
+            </span>
+            <div class="text-[10.5px] text-slate-400 pl-0.5">Directly reflected in your Current Balance &amp; Net Position</div>
           </div>
         </div>
 
         <!-- 2-Column Debt Summary -->
         <div class="grid grid-cols-2 gap-2 text-center">
-          <div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
-            <div class="text-[9px] text-emerald-200 uppercase font-semibold">Given (To Receive)</div>
-            <div id="debtGivenTotal" class="text-sm font-mono font-bold text-emerald-300 mt-0.5">₹0</div>
+          <div class="pt-kpi-tile p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+            <div class="text-[9px] text-emerald-200 uppercase font-bold">Given (To Receive)</div>
+            <div id="debtGivenTotal" class="text-sm font-mono font-extrabold text-emerald-300 mt-0.5">₹0</div>
           </div>
-          <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-400/25">
-            <div class="text-[9px] text-rose-200 uppercase font-semibold">To Pay (Payable)</div>
-            <div id="debtPayTotal" class="text-sm font-mono font-bold text-rose-300 mt-0.5">₹0</div>
+          <div class="pt-kpi-tile p-2.5 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+            <div class="text-[9px] text-rose-200 uppercase font-bold">To Pay (Payable)</div>
+            <div id="debtPayTotal" class="text-sm font-mono font-extrabold text-rose-300 mt-0.5">₹0</div>
           </div>
         </div>
 
         <!-- Debt Form -->
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <select id="debtKind" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white col-span-2">
+          <select id="debtKind" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white col-span-2">
             <option value="given">I Gave Debt (To Receive)</option>
             <option value="payable">I Need to Pay (Payable)</option>
           </select>
-          <input id="debtName" type="text" placeholder="Person / Lender name" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white" />
-          <input id="debtAmount" type="number" step="0.01" placeholder="Amount ₹" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+          <input id="debtName" type="text" placeholder="Person / Lender name" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white placeholder-slate-400" />
+          <input id="debtAmount" type="number" step="0.01" placeholder="Amount ₹" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white font-mono placeholder-slate-400" />
           <div class="space-y-0.5">
-            <label for="debtGivenDate" class="text-[9px] text-slate-400 pl-1">Date Given / Taken</label>
-            <input id="debtGivenDate" type="date" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-slate-200 font-mono text-[11px]" />
+            <label for="debtGivenDate" class="text-[9.5px] text-slate-400 pl-1">Date Given / Taken</label>
+            <input id="debtGivenDate" type="date" class="pt-obs-select w-full bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 font-mono text-[11px]" />
           </div>
           <div class="space-y-0.5">
-            <label for="debtAccount" class="text-[9px] text-slate-400 pl-1">Account (Bank / Cash)</label>
-            <select id="debtAccount" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-slate-200 text-[11px]">
+            <label for="debtAccount" class="text-[9.5px] text-slate-400 pl-1">Account (Bank / Cash)</label>
+            <select id="debtAccount" class="pt-obs-select w-full bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 text-[11px]">
               <option value="bank">🏦 Bank / UPI</option>
               <option value="cash">💵 Physical Cash</option>
             </select>
           </div>
         </div>
-        <button type="button" onclick="window.addDebtEntry && window.addDebtEntry()" class="w-full py-2 rounded-xl bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs active:scale-[0.99] transition">+ Save Debt Record</button>
+        <button type="button" onclick="window.addDebtEntry && window.addDebtEntry()" class="pt-press w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-xs shadow-lg shadow-rose-950/25 transition">+ Save Debt Record</button>
         <div id="debtStatusMsg" class="text-[11px] font-mono text-amber-300 min-h-[14px]"></div>
 
         <!-- 2 Separate Lists -->
-        <div class="space-y-2 pt-1">
+        <div class="space-y-2.5 pt-1">
           <div>
-            <div class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider mb-1">1. Debt I Gave (To Receive)</div>
+            <div class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider mb-1.5">1. Debt I Gave (To Receive)</div>
             <div id="debtGivenList" class="space-y-1.5 text-xs"></div>
           </div>
           <div>
-            <div class="text-[10px] font-bold text-rose-300 uppercase tracking-wider mb-1">2. Debt I Should Pay (Payable)</div>
+            <div class="text-[10px] font-bold text-rose-300 uppercase tracking-wider mb-1.5">2. Debt I Should Pay (Payable)</div>
             <div id="debtPayList" class="space-y-1.5 text-xs"></div>
           </div>
         </div>
       </div>
 
       <!-- Scooty / Bike Mileage & Full-Tank Engine (2022 Access 125) -->
-      <div data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-sky-400/40 shadow-lg shadow-sky-950/30 space-y-3">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="space-y-1.5 flex-1 min-w-[210px]">
-            <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">🛵 Vehicle Mileage Tracker</div>
-            <div id="ptFuelCategorySlot" class="w-full pb-1"></div>
+      <div data-tool-panel="fuel" class="pt-home-card glass p-4 rounded-3xl border border-sky-400/35 space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div class="space-y-2 flex-1 min-w-[210px]">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/35 font-bold">
+                <img src="./assets/icons/scooter.svg" alt="" class="pt-ico" /> Vehicle Mileage Tracker
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span id="fuelRefPriceBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30 whitespace-nowrap">Hyd Ref: ₹116.15/L</span>
+                <button type="button" onclick="window.clearAllFuelLogs && window.clearAllFuelLogs()" class="pt-press text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/30 hover:bg-rose-500/25 whitespace-nowrap">Reset Logs</button>
+              </div>
+            </div>
+            <div id="ptFuelCategorySlot" class="w-full"></div>
             <div class="grid grid-cols-2 gap-2 text-xs">
-              <select id="fuelCompanySelect" onchange="window.onFuelVehicleChange && window.onFuelVehicleChange()" class="w-full h-10 bg-slate-900 border border-white/15 rounded-xl px-2.5 text-xs text-white">
+              <select id="fuelCompanySelect" onchange="window.onFuelVehicleChange && window.onFuelVehicleChange()" class="pt-obs-select w-full h-10 bg-slate-950/60 border border-white/15 rounded-xl px-2.5 text-xs text-white">
                 <option value="">Select Company</option>
                 <option value="Suzuki">Suzuki</option>
                 <option value="Honda">Honda</option>
@@ -2237,122 +2255,128 @@
                 <option value="Yamaha">Yamaha</option>
                 <option value="Royal Enfield">Royal Enfield</option>
               </select>
-              <select id="fuelModelSelect" onchange="window.saveFuelVehiclePref && window.saveFuelVehiclePref()" class="w-full h-10 bg-slate-900 border border-white/15 rounded-xl px-2.5 text-xs text-white">
+              <select id="fuelModelSelect" onchange="window.saveFuelVehiclePref && window.saveFuelVehiclePref()" class="pt-obs-select w-full h-10 bg-slate-950/60 border border-white/15 rounded-xl px-2.5 text-xs text-white">
                 <option value="">Select Model</option>
               </select>
             </div>
-            <div id="fuelVehicleMeta" class="text-[10px] text-slate-400">Select bike/scooty company &amp; model for reference mileage</div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span id="fuelRefPriceBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">Hyd Ref: ₹116.15/L</span>
-            <button type="button" onclick="window.clearAllFuelLogs && window.clearAllFuelLogs()" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/30 hover:bg-rose-500/25">Reset Logs</button>
+            <div id="fuelVehicleMeta" class="text-[10.5px] text-slate-400">Select bike/scooty company &amp; model for reference mileage</div>
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="p-2 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-[9px] text-slate-400 uppercase">Latest km/L</div>
-            <div id="fuelLatestKmpl" class="text-sm font-mono font-bold text-emerald-300">—</div>
+          <div class="pt-kpi-tile p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25">
+            <div class="text-[9px] text-emerald-200/80 uppercase font-bold">Latest km/L</div>
+            <div id="fuelLatestKmpl" class="text-sm font-mono font-extrabold text-emerald-300 mt-0.5">—</div>
             <div id="fuelLatestNote" class="text-[9px] text-slate-400 truncate">No runs</div>
           </div>
-          <div class="p-2 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-[9px] text-slate-400 uppercase">Rolling Avg</div>
-            <div id="fuelAvgKmpl" class="text-sm font-mono font-bold text-sky-300">—</div>
+          <div class="pt-kpi-tile p-2.5 rounded-2xl bg-sky-500/10 border border-sky-400/25">
+            <div class="text-[9px] text-sky-200/80 uppercase font-bold">Rolling Avg</div>
+            <div id="fuelAvgKmpl" class="text-sm font-mono font-extrabold text-sky-300 mt-0.5">—</div>
             <div id="fuelPendingBadge" class="text-[9px] text-amber-300 truncate">Pending: 0 L</div>
           </div>
-          <div class="p-2 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-[9px] text-slate-400 uppercase">Cost / km</div>
-            <div id="fuelCostPerKm" class="text-sm font-mono font-bold text-amber-300">—</div>
+          <div class="pt-kpi-tile p-2.5 rounded-2xl bg-amber-500/10 border border-amber-400/25">
+            <div class="text-[9px] text-amber-200/80 uppercase font-bold">Cost / km</div>
+            <div id="fuelCostPerKm" class="text-sm font-mono font-extrabold text-amber-300 mt-0.5">—</div>
             <div id="fuelTotalKmBadge" class="text-[9px] text-slate-400 truncate">0 km</div>
           </div>
         </div>
 
-        <svg id="fuelSparkline" viewBox="0 0 280 44" class="w-full h-11 rounded-xl bg-white/5 p-1"></svg>
+        <div class="pt-arc-stage rounded-2xl bg-slate-950/45 border border-white/10 p-1.5">
+          <svg id="fuelSparkline" viewBox="0 0 280 44" class="w-full h-11 rounded-xl"></svg>
+        </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="space-y-0.5">
-            <label for="fuelDate" class="text-[9px] text-slate-400 pl-1">Date</label>
-            <input id="fuelDate" type="date" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-slate-200 font-mono text-[11px]" />
+            <label for="fuelDate" class="text-[9.5px] text-slate-400 pl-1">Date</label>
+            <input id="fuelDate" type="date" class="pt-obs-select w-full bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 font-mono text-[11px]" />
           </div>
           <div class="space-y-0.5">
-            <label for="fuelAccount" class="text-[9px] text-slate-400 pl-1">Account</label>
-            <select id="fuelAccount" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-slate-200 text-[11px]">
+            <label for="fuelAccount" class="text-[9.5px] text-slate-400 pl-1">Account</label>
+            <select id="fuelAccount" class="pt-obs-select w-full bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 text-[11px]">
               <option value="bank">Bank/UPI</option>
               <option value="cash">Cash</option>
             </select>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2 text-xs">
-          <input id="fuelOdo" type="number" step="1" placeholder="Odometer km" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-white font-mono" />
-          <input id="fuelAmount" type="number" step="0.01" placeholder="Amount ₹" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-white font-mono" />
-          <input id="fuelPrice" type="number" step="0.01" value="116.15" placeholder="₹/L" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-white font-mono" />
+          <input id="fuelOdo" type="number" step="1" placeholder="Odo (km)" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white font-mono placeholder-slate-400" />
+          <input id="fuelAmount" type="number" step="0.01" placeholder="Amount ₹" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white font-mono placeholder-slate-400" />
+          <input id="fuelPrice" type="number" step="0.01" value="116.15" placeholder="₹/L" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2.5 text-white font-mono placeholder-slate-400" />
         </div>
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <label class="flex items-center gap-1.5 text-xs text-slate-200">
+        <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
+          <label class="flex items-center gap-2 text-xs text-slate-200 px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
             <input id="fuelFullTank" type="checkbox" checked class="rounded" />
             <span>Full tank (auto-cut)</span>
           </label>
-          <button type="button" onclick="window.addFuelLog && window.addFuelLog()" class="px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs active:scale-[0.99] transition">Save Fuel Transaction</button>
+          <button type="button" onclick="window.addFuelLog && window.addFuelLog()" class="pt-press px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-sky-950/30 transition">Save Fuel Transaction</button>
         </div>
-        <div id="fuelStatusMsg" class="text-[10px] font-mono text-sky-200"></div>
+        <div id="fuelStatusMsg" class="text-[10.5px] font-mono text-sky-200"></div>
       </div>
 
       
       <!-- Visual Analytics (Separate Sub-Tab: Bars, Graph & 28-Day Heatmap) -->
-      <div data-tool-panel="analytics" class="hidden p-3.5 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-indigo-400/35 shadow-lg shadow-indigo-950/30 space-y-3">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-indigo-300 font-bold">📊 Visual Analytics &amp; Heat Map</div>
-            <div class="text-[10px] text-slate-400">Mini-tab per entry type • Bars, trend graph &amp; 28-day heat map</div>
+      <div data-tool-panel="analytics" class="hidden pt-home-hero glass p-4 rounded-3xl border border-indigo-400/35 relative overflow-hidden space-y-3 shadow-xl">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3">
+          <div class="flex items-start justify-between gap-2 flex-wrap">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/35 font-bold">
+                <img src="./assets/icons/chart.svg" alt="" class="pt-ico" /> Visual Analytics &amp; Heat Map
+              </span>
+              <div class="text-[10.5px] text-slate-300 pl-0.5">Bars, 14-day trend graph &amp; 28-day activity heat map</div>
+            </div>
+            <span id="moneyVizSummary" class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-100 whitespace-nowrap">₹0</span>
           </div>
-          <span id="moneyVizSummary" class="text-[10px] font-mono text-indigo-200">₹0</span>
-        </div>
 
-        <!-- Mini-Tabs per Entry Type -->
-        <div id="moneyVizTabs" class="flex items-center gap-1 overflow-x-auto pb-1 text-[10px]">
-          <button type="button" data-viz-type="all" onclick="window.setMoneyVizType && window.setMoneyVizType('all')" class="px-2.5 py-1 rounded-lg bg-indigo-500/30 border border-indigo-400/50 text-indigo-100 font-bold shrink-0">All</button>
-          <button type="button" data-viz-type="income" onclick="window.setMoneyVizType && window.setMoneyVizType('income')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0">Income</button>
-          <button type="button" data-viz-type="expense" onclick="window.setMoneyVizType && window.setMoneyVizType('expense')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0">Expense</button>
-          <button type="button" data-viz-type="credit_card" onclick="window.setMoneyVizType && window.setMoneyVizType('credit_card')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0">Card</button>
-          <button type="button" data-viz-type="investment" onclick="window.setMoneyVizType && window.setMoneyVizType('investment')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0">Invest</button>
-          <button type="button" data-viz-type="debt" onclick="window.setMoneyVizType && window.setMoneyVizType('debt')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0">Debt</button>
-        </div>
-
-        <!-- Bar Chart (Category / Bucket Breakdown) -->
-        <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Category Bars</div>
-          <div id="moneyBarChart" class="space-y-1.5 text-[10px]"></div>
-        </div>
-
-        <!-- Trend Graph (Cumulative / Daily SVG) -->
-        <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
-          <div class="flex items-center justify-between text-[9px] uppercase tracking-wider text-slate-400 font-bold">
-            <span>Trend Graph (Last 14 Days)</span>
-            <span id="moneyTrendPeak" class="font-mono text-indigo-200"></span>
+          <!-- Mini-Tabs per Entry Type -->
+          <div id="moneyVizTabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1 text-[10px]">
+            <button type="button" data-viz-type="all" onclick="window.setMoneyVizType && window.setMoneyVizType('all')" class="pt-press px-2.5 py-1 rounded-full bg-indigo-500/35 border border-indigo-400/55 text-indigo-100 font-bold shrink-0 whitespace-nowrap">All</button>
+            <button type="button" data-viz-type="income" onclick="window.setMoneyVizType && window.setMoneyVizType('income')" class="pt-press px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0 whitespace-nowrap">Income</button>
+            <button type="button" data-viz-type="expense" onclick="window.setMoneyVizType && window.setMoneyVizType('expense')" class="pt-press px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0 whitespace-nowrap">Expense</button>
+            <button type="button" data-viz-type="credit_card" onclick="window.setMoneyVizType && window.setMoneyVizType('credit_card')" class="pt-press px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0 whitespace-nowrap">Card</button>
+            <button type="button" data-viz-type="investment" onclick="window.setMoneyVizType && window.setMoneyVizType('investment')" class="pt-press px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0 whitespace-nowrap">Invest</button>
+            <button type="button" data-viz-type="debt" onclick="window.setMoneyVizType && window.setMoneyVizType('debt')" class="pt-press px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0 whitespace-nowrap">Debt</button>
           </div>
-          <div id="moneyTrendReadout" class="text-[10px] font-mono text-emerald-300 min-h-[14px]">Tap any point to see date &amp; amount</div>
-          <svg id="moneyTrendGraph" viewBox="0 0 300 90" class="w-full h-24 rounded-lg bg-slate-950/70 p-1"></svg>
-          <div id="moneyTrendDates" class="flex justify-between text-[8px] font-mono text-slate-400 px-1"></div>
-        </div>
 
-        <!-- 28-Day Heat Map -->
-        <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-          <div class="flex items-center justify-between text-[9px] uppercase tracking-wider text-slate-400 font-bold">
-            <span>Activity Heat Map (28 Days)</span>
-            <span class="font-mono text-slate-400">Low → High</span>
+          <!-- Bar Chart (Category / Bucket Breakdown) -->
+          <div class="pt-kpi-tile p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+            <div class="text-[9.5px] uppercase tracking-wider text-slate-300 font-bold">Category Bars</div>
+            <div id="moneyBarChart" class="space-y-2 text-[10px]"></div>
           </div>
-          <div id="moneyHeatMap" class="grid grid-cols-7 gap-1"></div>
+
+          <!-- Trend Graph (Cumulative / Daily SVG) -->
+          <div class="pt-kpi-tile p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+            <div class="flex items-center justify-between text-[9.5px] uppercase tracking-wider text-slate-300 font-bold">
+              <span>Trend Graph (Last 14 Days)</span>
+              <span id="moneyTrendPeak" class="font-mono text-indigo-200"></span>
+            </div>
+            <div id="moneyTrendReadout" class="text-[10px] font-mono text-emerald-300 min-h-[14px]">Tap any point to see date &amp; amount</div>
+            <svg id="moneyTrendGraph" viewBox="0 0 300 90" class="w-full h-24 rounded-xl bg-slate-950/70 p-1 border border-white/5"></svg>
+            <div id="moneyTrendDates" class="flex justify-between text-[8.5px] font-mono text-slate-400 px-1"></div>
+          </div>
+
+          <!-- 28-Day Heat Map -->
+          <div class="pt-kpi-tile p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between text-[9.5px] uppercase tracking-wider text-slate-300 font-bold">
+              <span>Activity Heat Map (28 Days)</span>
+              <span class="font-mono text-slate-400">Low → High</span>
+            </div>
+            <div id="moneyHeatMap" class="grid grid-cols-7 gap-1"></div>
+          </div>
         </div>
       </div>
 
       <!-- Recent Ledger List -->
-      <div data-tool-panel="money" class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2">
+      <div data-tool-panel="money" class="pt-home-card glass p-4 rounded-3xl border border-white/10 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Recent Entries (By Type)</div>
+          <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15 font-bold">
+            <img src="./assets/icons/book.svg" alt="" class="pt-ico" /> Recent Entries (By Type)
+          </span>
           <span id="moneyEntryCount" class="text-[10px] font-mono text-slate-400">0 entries</span>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <select id="moneyListTypeFilter" onchange="window.renderMoneyHub && window.renderMoneyHub()" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[10px] text-slate-200">
+          <select id="moneyListTypeFilter" onchange="window.renderMoneyHub && window.renderMoneyHub()" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-[10.5px] text-slate-200">
             <option value="all">All Types</option>
             <option value="income">Income</option>
             <option value="expense">Expense</option>
@@ -2360,17 +2384,17 @@
             <option value="investment">Investment</option>
             <option value="debt">Debt</option>
           </select>
-          <div class="flex items-center gap-1 bg-slate-900 border border-white/15 rounded-full p-0.5 text-[10px] overflow-x-auto max-w-full">
-            <button type="button" data-period="all" onclick="window.setLedgerPeriod && window.setLedgerPeriod('all')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">All</button>
-            <button type="button" data-period="day" onclick="window.setLedgerPeriod && window.setLedgerPeriod('day')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">Daily</button>
-            <button type="button" data-period="week" onclick="window.setLedgerPeriod && window.setLedgerPeriod('week')" class="px-2.5 py-0.5 rounded-full bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Weekly</button>
-            <button type="button" data-period="month" onclick="window.setLedgerPeriod && window.setLedgerPeriod('month')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">Monthly</button>
-            <button type="button" data-period="year" onclick="window.setLedgerPeriod && window.setLedgerPeriod('year')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold whitespace-nowrap">Yearly</button>
+          <div class="flex items-center gap-1 bg-slate-950/60 border border-white/15 rounded-full p-0.5 text-[10px] overflow-x-auto no-scrollbar max-w-full">
+            <button type="button" data-period="all" onclick="window.setLedgerPeriod && window.setLedgerPeriod('all')" class="px-2.5 py-1 rounded-full text-slate-300 font-semibold whitespace-nowrap">All</button>
+            <button type="button" data-period="day" onclick="window.setLedgerPeriod && window.setLedgerPeriod('day')" class="px-2.5 py-1 rounded-full text-slate-300 font-semibold whitespace-nowrap">Daily</button>
+            <button type="button" data-period="week" onclick="window.setLedgerPeriod && window.setLedgerPeriod('week')" class="px-2.5 py-1 rounded-full bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Weekly</button>
+            <button type="button" data-period="month" onclick="window.setLedgerPeriod && window.setLedgerPeriod('month')" class="px-2.5 py-1 rounded-full text-slate-300 font-semibold whitespace-nowrap">Monthly</button>
+            <button type="button" data-period="year" onclick="window.setLedgerPeriod && window.setLedgerPeriod('year')" class="px-2.5 py-1 rounded-full text-slate-300 font-semibold whitespace-nowrap">Yearly</button>
           </div>
-          <div id="moneyPassbookNav" class="w-full flex items-center justify-between bg-slate-800/90 border border-white/10 rounded-lg px-2 py-1 text-[11px] font-semibold text-white mt-1">
-            <button type="button" onclick="window.shiftLedgerPeriod && window.shiftLedgerPeriod(-1)" class="px-2 py-0.5 rounded hover:bg-white/10 text-base leading-none">‹</button>
+          <div id="moneyPassbookNav" class="w-full flex items-center justify-between bg-slate-950/55 border border-white/10 rounded-2xl px-2 py-1.5 text-[11px] font-semibold text-white mt-1">
+            <button type="button" onclick="window.shiftLedgerPeriod && window.shiftLedgerPeriod(-1)" class="pt-press px-2.5 py-0.5 rounded-xl bg-white/5 hover:bg-white/15 text-base leading-none">‹</button>
             <span id="moneyPassbookLabel" class="truncate px-2">This Week</span>
-            <button type="button" onclick="window.shiftLedgerPeriod && window.shiftLedgerPeriod(1)" class="px-2 py-0.5 rounded hover:bg-white/10 text-base leading-none">›</button>
+            <button type="button" onclick="window.shiftLedgerPeriod && window.shiftLedgerPeriod(1)" class="pt-press px-2.5 py-0.5 rounded-xl bg-white/5 hover:bg-white/15 text-base leading-none">›</button>
           </div>
         </div>
         
@@ -2380,49 +2404,51 @@
 
       
       <!-- Fuel Log History (Day / Week / Month / Year) -->
-      <div data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-sky-400/30 shadow-lg shadow-sky-950/20 space-y-2.5">
+      <div data-tool-panel="fuel" class="pt-home-card glass p-4 rounded-3xl border border-sky-400/25 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⛽ Fuel Log History</div>
+          <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-200 border border-sky-400/30 font-bold">
+            <img src="./assets/icons/fuel.svg" alt="" class="pt-ico" /> Fuel Log History
+          </span>
           <span id="fuelLogCount" class="text-[10px] font-mono text-slate-400">0 fills</span>
         </div>
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center bg-slate-900 border border-white/15 rounded-lg p-0.5 text-[10px]">
-            <button type="button" data-fuel-period="day" onclick="window.setFuelPeriod && window.setFuelPeriod('day')" class="px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-bold">Day</button>
-            <button type="button" data-fuel-period="week" onclick="window.setFuelPeriod && window.setFuelPeriod('week')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Week</button>
-            <button type="button" data-fuel-period="month" onclick="window.setFuelPeriod && window.setFuelPeriod('month')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Month</button>
-            <button type="button" data-fuel-period="year" onclick="window.setFuelPeriod && window.setFuelPeriod('year')" class="px-2 py-0.5 rounded text-slate-300 font-semibold">Year</button>
+          <div class="flex items-center gap-0.5 bg-slate-950/60 border border-white/15 rounded-full p-0.5 text-[10px]">
+            <button type="button" data-fuel-period="day" onclick="window.setFuelPeriod && window.setFuelPeriod('day')" class="px-2.5 py-0.5 rounded-full bg-sky-400 text-slate-950 font-bold">Day</button>
+            <button type="button" data-fuel-period="week" onclick="window.setFuelPeriod && window.setFuelPeriod('week')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold">Week</button>
+            <button type="button" data-fuel-period="month" onclick="window.setFuelPeriod && window.setFuelPeriod('month')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold">Month</button>
+            <button type="button" data-fuel-period="year" onclick="window.setFuelPeriod && window.setFuelPeriod('year')" class="px-2.5 py-0.5 rounded-full text-slate-300 font-semibold">Year</button>
           </div>
-          <span id="fuelHistorySummary" class="text-[10px] font-mono text-sky-200">0.00 L • ₹0</span>
+          <span id="fuelHistorySummary" class="text-[10px] font-mono font-bold text-sky-200 whitespace-nowrap">0.00 L • ₹0</span>
         </div>
         <div id="fuelLogList" class="space-y-1.5 text-xs"></div>
       </div>
 
       <!-- Collapsible India & Telangana Compliance Notes -->
-      <details data-tool-panel="fuel" class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 group">
+      <details data-tool-panel="fuel" class="pt-home-card glass p-4 rounded-3xl border border-emerald-400/20 group">
         <summary class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold cursor-pointer list-none flex items-center justify-between" data-i18n="money.compliance_title">
-          <span>India &amp; Telangana Compliance (MoRTH / CMVR)</span>
+          <span class="inline-flex items-center gap-1.5"><img src="./assets/icons/shield.svg" alt="" class="pt-ico" /> India &amp; Telangana Compliance (MoRTH / CMVR)</span>
           <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
         </summary>
         <div class="text-[11px] text-slate-300 space-y-1.5 mt-2.5">
-          <div class="p-2 rounded-xl bg-white/5">• <b>PUCC Rule 115(7) (Nov 2026):</b> BS-VI non-transport up to 6 yrs = 3 yrs validity; &gt;6–10 yrs = 1 yr; &gt;10 yrs = 6 mos (applies from first renewal).</div>
-          <div class="p-2 rounded-xl bg-white/5">• <b>CAFE-3 (Apr 2027–Mar 2032):</b> Fleet efficiency norms apply to 4-wheeled passenger vehicles (MIDC/WLTP), not two-wheelers.</div>
-          <div class="p-2 rounded-xl bg-white/5">• <b>Insurance &amp; RC:</b> Keep Third-Party/OD policy &amp; RC synced on mParivahan / DigiLocker for Secunderabad checks.</div>
+          <div class="p-2.5 rounded-2xl bg-white/5 border border-white/5">• <b>PUCC Rule 115(7) (Nov 2026):</b> BS-VI non-transport up to 6 yrs = 3 yrs validity; &gt;6–10 yrs = 1 yr; &gt;10 yrs = 6 mos (applies from first renewal).</div>
+          <div class="p-2.5 rounded-2xl bg-white/5 border border-white/5">• <b>CAFE-3 (Apr 2027–Mar 2032):</b> Fleet efficiency norms apply to 4-wheeled passenger vehicles (MIDC/WLTP), not two-wheelers.</div>
+          <div class="p-2.5 rounded-2xl bg-white/5 border border-white/5">• <b>Insurance &amp; RC:</b> Keep Third-Party/OD policy &amp; RC synced on mParivahan / DigiLocker for Secunderabad checks.</div>
         </div>
       </details>
     
 
       <!-- Money Transaction Edit Modal (Blurred Backdrop + Centered Popup) -->
-        <div id="moneyEditPanel" onclick="if (event.target === this) window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85">
-          <div class="w-full max-w-md max-h-[90vh] overflow-y-auto p-4 rounded-2xl bg-slate-900 border border-amber-400/60 shadow-2xl shadow-amber-950/50 space-y-3">
-            <div class="flex items-center justify-between border-b border-white/10 pb-2">
-              <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">✎ Edit Money Transaction</span>
-              <button type="button" onclick="window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
+        <div id="moneyEditPanel" onclick="if (event.target === this) window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+          <div class="w-full max-w-md max-h-[90vh] overflow-y-auto p-4 rounded-3xl bg-slate-900/95 border border-amber-400/50 shadow-2xl shadow-amber-950/50 space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider"><img src="./assets/icons/edit.svg" alt="" class="pt-ico" /> Edit Money Transaction</span>
+              <button type="button" onclick="window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="pt-press w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
             </div>
             <input id="editTxId" type="hidden" />
             <div class="pt-modal-grid grid grid-cols-2 gap-2.5 text-xs">
               <div class="space-y-1">
                 <label for="editTxType" class="text-[10px] text-slate-400 pl-0.5">Type</label>
-                <select id="editTxType" onchange="window.syncEditBucketOptions && window.syncEditBucketOptions()" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                <select id="editTxType" onchange="window.syncEditBucketOptions && window.syncEditBucketOptions()" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white">
                   <option value="expense">Expense</option>
                   <option value="credit_card">Credit Card</option>
                   <option value="income">Income</option>
@@ -2432,64 +2458,64 @@
               </div>
               <div class="space-y-1">
                 <label for="editTxBucket" class="text-[10px] text-slate-400 pl-0.5">Category</label>
-                <select id="editTxBucket" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white"></select>
+                <select id="editTxBucket" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white"></select>
               </div>
               <div class="space-y-1 col-span-2">
                 <label for="editTxTitle" class="text-[10px] text-slate-400 pl-0.5">Description / Title</label>
-                <input id="editTxTitle" type="text" placeholder="Title" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white" />
+                <input id="editTxTitle" type="text" placeholder="Title" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white" />
               </div>
               <div class="space-y-1">
                 <label for="editTxAmount" class="text-[10px] text-slate-400 pl-0.5">Amount (₹)</label>
-                <input id="editTxAmount" type="number" step="0.01" placeholder="Amount ₹" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+                <input id="editTxAmount" type="number" step="0.01" placeholder="Amount ₹" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
               </div>
               <div class="space-y-1">
                 <label for="editTxDate" class="text-[10px] text-slate-400 pl-0.5">Date</label>
-                <input id="editTxDate" type="date" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 font-mono text-[11px]" />
+                <input id="editTxDate" type="date" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 font-mono text-[11px]" />
               </div>
               <div class="space-y-1 col-span-2">
                 <label for="editTxAccount" class="text-[10px] text-slate-400 pl-0.5">Account</label>
-                <select id="editTxAccount" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 text-xs">
+                <select id="editTxAccount" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 text-xs">
                   <option value="bank">🏦 Bank / UPI</option>
                   <option value="cash">💵 Physical Cash</option>
                   <option value="card">💳 Credit Card</option>
                 </select>
               </div>
             </div>
-            <div class="flex justify-end gap-2 pt-1 border-t border-white/10">
-              <button type="button" onclick="window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold">Cancel</button>
-              <button type="button" onclick="window.saveEditMoneyEntry && window.saveEditMoneyEntry()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Save Changes</button>
+            <div class="flex justify-end gap-2 pt-2 border-t border-white/10">
+              <button type="button" onclick="window.cancelEditMoneyEntry && window.cancelEditMoneyEntry()" class="pt-press px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold">Cancel</button>
+              <button type="button" onclick="window.saveEditMoneyEntry && window.saveEditMoneyEntry()" class="pt-press px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-extrabold">Save Changes</button>
             </div>
           </div>
         </div>
 
         <!-- Fuel Transaction Edit Modal (Blurred Backdrop + Centered Popup) -->
-        <div id="fuelEditPanel" onclick="if (event.target === this) window.cancelEditFuelLog && window.cancelEditFuelLog()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85">
-          <div class="w-full max-w-md max-h-[90vh] overflow-y-auto p-4 rounded-2xl bg-slate-900 border border-sky-400/60 shadow-2xl shadow-sky-950/50 space-y-3">
-            <div class="flex items-center justify-between border-b border-white/10 pb-2">
-              <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">✎ Edit Fuel Transaction</span>
-              <button type="button" onclick="window.cancelEditFuelLog && window.cancelEditFuelLog()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
+        <div id="fuelEditPanel" onclick="if (event.target === this) window.cancelEditFuelLog && window.cancelEditFuelLog()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+          <div class="w-full max-w-md max-h-[90vh] overflow-y-auto p-4 rounded-3xl bg-slate-900/95 border border-sky-400/50 shadow-2xl shadow-sky-950/50 space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 uppercase tracking-wider"><img src="./assets/icons/edit.svg" alt="" class="pt-ico" /> Edit Fuel Transaction</span>
+              <button type="button" onclick="window.cancelEditFuelLog && window.cancelEditFuelLog()" class="pt-press w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-sm">✕</button>
             </div>
             <input id="editFuelId" type="hidden" />
             <div class="pt-modal-grid grid grid-cols-2 gap-2.5 text-xs">
               <div class="space-y-1">
                 <label for="editFuelDate" class="text-[10px] text-slate-400 pl-0.5">Date</label>
-                <input id="editFuelDate" type="date" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 font-mono text-[11px]" />
+                <input id="editFuelDate" type="date" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 font-mono text-[11px]" />
               </div>
               <div class="space-y-1">
                 <label for="editFuelOdo" class="text-[10px] text-slate-400 pl-0.5">Odometer (km)</label>
-                <input id="editFuelOdo" type="number" step="1" placeholder="Odometer km" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+                <input id="editFuelOdo" type="number" step="1" placeholder="Odometer km" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
               </div>
               <div class="space-y-1">
                 <label for="editFuelAmount" class="text-[10px] text-slate-400 pl-0.5">Amount (₹)</label>
-                <input id="editFuelAmount" type="number" step="0.01" placeholder="Amount ₹" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+                <input id="editFuelAmount" type="number" step="0.01" placeholder="Amount ₹" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
               </div>
               <div class="space-y-1">
                 <label for="editFuelPrice" class="text-[10px] text-slate-400 pl-0.5">Rate (₹/L)</label>
-                <input id="editFuelPrice" type="number" step="0.01" placeholder="116.15" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
+                <input id="editFuelPrice" type="number" step="0.01" placeholder="116.15" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-white font-mono" />
               </div>
               <div class="space-y-1 col-span-2">
                 <label for="editFuelAccount" class="text-[10px] text-slate-400 pl-0.5">Account</label>
-                <select id="editFuelAccount" class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 text-xs">
+                <select id="editFuelAccount" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-slate-200 text-xs">
                   <option value="bank">🏦 Bank / UPI</option>
                   <option value="cash">💵 Physical Cash</option>
                 </select>
@@ -2499,9 +2525,9 @@
                 <span>Full tank (auto-cut)</span>
               </label>
             </div>
-            <div class="flex justify-end gap-2 pt-1 border-t border-white/10">
-              <button type="button" onclick="window.cancelEditFuelLog && window.cancelEditFuelLog()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold">Cancel</button>
-              <button type="button" onclick="window.saveEditFuelLog && window.saveEditFuelLog()" class="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-bold">Save Changes</button>
+            <div class="flex justify-end gap-2 pt-2 border-t border-white/10">
+              <button type="button" onclick="window.cancelEditFuelLog && window.cancelEditFuelLog()" class="pt-press px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold">Cancel</button>
+              <button type="button" onclick="window.saveEditFuelLog && window.saveEditFuelLog()" class="pt-press px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 text-xs font-extrabold">Save Changes</button>
             </div>
           </div>
         </div>
@@ -2667,36 +2693,42 @@
     </section>
 
     <!-- TAB 6: COMPLETE DEVOTIONAL GRANTHAM (NO CHANTING) -->
-    <section id="tab-mantras" class="hidden space-y-3.5">
-      <div class="rounded-3xl bg-gradient-to-br from-amber-950/70 via-slate-900/95 to-indigo-950/75 border border-amber-400/40 p-4 space-y-3.5 shadow-2xl">
-        <div class="border-b border-white/10 pb-3">
-          <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">📿 SACRED DEVOTIONAL GRANTHAM</span>
-          <h2 class="text-lg font-telugu font-bold text-white mt-0.5">Deity Slokas, Keertanas, Stories, Hummings &amp; Harathis</h2>
-          <p class="text-[11px] text-slate-300 mt-0.5">Browse complete devotional texts segregated by Deity and category.</p>
-        </div>
-
-        <!-- DEITY SELECTOR GRID -->
-        <div id="deitySelectorBar" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
-
-        <!-- CATEGORY FILTER PILLS -->
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" data-mcat="ALL" onclick="setMantraSubCategory('ALL')" class="mcat-pill px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-[11px] shrink-0">All</button>
-          <button type="button" data-mcat="SLOKA" onclick="setMantraSubCategory('SLOKA')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-amber-200 text-[11px] shrink-0">📜 Slokas &amp; Stotrams</button>
-          <button type="button" data-mcat="POEM" onclick="setMantraSubCategory('POEM')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] shrink-0">🎶 Songs &amp; Keertanas</button>
-          <button type="button" data-mcat="STORY" onclick="setMantraSubCategory('STORY')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-orange-200 text-[11px] shrink-0">📖 Sacred Stories</button>
-          <button type="button" data-mcat="HUMMING" onclick="setMantraSubCategory('HUMMING')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-purple-200 text-[11px] shrink-0">🧘 Nama Japa / Hummings</button>
-          <button type="button" data-mcat="HARATHI" onclick="setMantraSubCategory('HARATHI')" class="mcat-pill px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-[11px] shrink-0">🪔 Harathis</button>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <input id="mantraSearchInput" type="search" oninput="if(typeof renderDeityMantrasTab==='function') renderDeityMantrasTab();" placeholder="Search across all deities: sloka, keertana, story, harathi..." class="flex-1 min-w-0 bg-slate-950/75 border border-amber-400/30 rounded-2xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="adjustMantraFontSize(-1)" title="Smaller text" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A-</button>
-            <button type="button" onclick="adjustMantraFontSize(1)" title="Larger text" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A+</button>
+    <section id="tab-mantras" class="hidden space-y-3.5 pb-6">
+      <div class="pt-home-hero glass gold-border rounded-3xl p-4 relative overflow-hidden space-y-3.5 shadow-2xl">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3.5">
+          <div class="border-b border-white/10 pb-3 space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-bold">
+              <img src="./assets/icons/mala.svg" alt="" class="pt-ico" /> Sacred Devotional Grantham
+            </span>
+            <h2 class="text-base sm:text-lg font-telugu font-bold text-white leading-snug">Deity Slokas, Keertanas, Stories, Hummings &amp; Harathis</h2>
+            <p class="text-[11px] text-slate-300">Browse complete devotional texts segregated by Deity and category.</p>
           </div>
-        </div>
 
-        <div id="fullMantraContentBox" class="space-y-3 max-h-[68vh] overflow-y-auto pr-1"></div>
+          <!-- DEITY SELECTOR GRID -->
+          <div id="deitySelectorBar" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+
+          <!-- CATEGORY FILTER PILLS -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-mcat="ALL" onclick="setMantraSubCategory('ALL')" class="mcat-pill pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border border-amber-200 font-extrabold text-[11px] shrink-0 whitespace-nowrap shadow-sm">All</button>
+            <button type="button" data-mcat="SLOKA" onclick="setMantraSubCategory('SLOKA')" class="mcat-pill pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-amber-200 font-semibold text-[11px] shrink-0 whitespace-nowrap"><img src="./assets/icons/book.svg" alt="" class="pt-ico" /> Slokas &amp; Stotrams</button>
+            <button type="button" data-mcat="POEM" onclick="setMantraSubCategory('POEM')" class="mcat-pill pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sky-200 font-semibold text-[11px] shrink-0 whitespace-nowrap"><img src="./assets/icons/sparkles.svg" alt="" class="pt-ico" /> Songs &amp; Keertanas</button>
+            <button type="button" data-mcat="STORY" onclick="setMantraSubCategory('STORY')" class="mcat-pill pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-orange-200 font-semibold text-[11px] shrink-0 whitespace-nowrap"><img src="./assets/icons/book.svg" alt="" class="pt-ico" /> Sacred Stories</button>
+            <button type="button" data-mcat="HUMMING" onclick="setMantraSubCategory('HUMMING')" class="mcat-pill pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-purple-200 font-semibold text-[11px] shrink-0 whitespace-nowrap"><img src="./assets/icons/namaste.svg" alt="" class="pt-ico" /> Nama Japa / Hummings</button>
+            <button type="button" data-mcat="HARATHI" onclick="setMantraSubCategory('HARATHI')" class="mcat-pill pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-200 font-semibold text-[11px] shrink-0 whitespace-nowrap"><img src="./assets/icons/diya.svg" alt="" class="pt-ico" /> Harathis</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="mantraSearchInput" type="search" oninput="if(typeof renderDeityMantrasTab==='function') renderDeityMantrasTab();" placeholder="Search sloka, song, story..." class="pt-obs-select flex-1 min-w-0 bg-slate-950/70 border border-amber-400/30 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400" />
+            <div class="flex items-center gap-1 shrink-0 p-1 rounded-2xl bg-white/5 border border-white/10">
+              <button type="button" onclick="adjustMantraFontSize(-1)" title="Smaller text" class="pt-press px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A-</button>
+              <button type="button" onclick="adjustMantraFontSize(1)" title="Larger text" class="pt-press px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs">A+</button>
+            </div>
+          </div>
+
+          <div id="fullMantraContentBox" class="space-y-3 max-h-[68vh] overflow-y-auto pr-1"></div>
+        </div>
       </div>
     </section>
   

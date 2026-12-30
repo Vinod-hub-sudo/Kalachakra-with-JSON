@@ -111,6 +111,7 @@
     const willOpen = focusField ? true : panel.classList.contains('hidden');
     if (!willOpen) {
       panel.classList.add('hidden');
+      panel.style.display = 'none';
       return;
     }
     panel.classList.remove('hidden');
@@ -245,7 +246,7 @@
     const panel = document.getElementById('moneyEditPanel');
     if (!panel) return;
     panel.classList.remove('hidden');
-    panel.style.display = 'block';
+    panel.style.display = 'flex';
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     setV('editTxId', tx.id);
     setV('editTxType', tx.type || 'expense');
@@ -849,9 +850,9 @@
     const mBtn = document.getElementById('toolTabMoney');
     const aBtn = document.getElementById('toolTabAnalytics');
     const fBtn = document.getElementById('toolTabFuel');
-    if (mBtn) mBtn.className = mode === 'money' ? 'py-2 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
-    if (aBtn) aBtn.className = mode === 'analytics' ? 'py-2 rounded-xl text-[11px] font-bold bg-indigo-500/30 border border-indigo-400/50 text-indigo-100 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
-    if (fBtn) fBtn.className = mode === 'fuel' ? 'py-2 rounded-xl text-[11px] font-bold bg-sky-500/25 border border-sky-400/40 text-sky-200 transition' : 'py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition';
+    if (mBtn) mBtn.className = mode === 'money' ? 'pt-press py-2 px-1 rounded-xl text-[11px] font-bold bg-emerald-500/25 border border-emerald-400/45 text-emerald-100 transition flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm' : 'pt-press py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition flex items-center justify-center gap-1.5 whitespace-nowrap';
+    if (aBtn) aBtn.className = mode === 'analytics' ? 'pt-press py-2 px-1 rounded-xl text-[11px] font-bold bg-indigo-500/35 border border-indigo-400/55 text-indigo-100 transition flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm' : 'pt-press py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition flex items-center justify-center gap-1.5 whitespace-nowrap';
+    if (fBtn) fBtn.className = mode === 'fuel' ? 'pt-press py-2 px-1 rounded-xl text-[11px] font-bold bg-sky-500/25 border border-sky-400/45 text-sky-100 transition flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm' : 'pt-press py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-white/5 border border-transparent transition flex items-center justify-center gap-1.5 whitespace-nowrap';
     if (typeof window.syncFuelBannerVisibility === 'function') window.syncFuelBannerVisibility();
     if (typeof window.renderMoneyHub === 'function') window.renderMoneyHub();
     if (mode === 'analytics' && typeof window.renderMoneyVisuals === 'function') window.renderMoneyVisuals();
@@ -872,8 +873,8 @@
     document.querySelectorAll('#moneyVizTabs [data-viz-type]').forEach(btn => {
       const active = btn.getAttribute('data-viz-type') === window._ptMoneyVizType;
       btn.className = active
-        ? 'px-2.5 py-1 rounded-lg bg-indigo-500/30 border border-indigo-400/50 text-indigo-100 font-bold shrink-0'
-        : 'px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0';
+        ? 'pt-press px-2.5 py-1 rounded-full bg-indigo-500/35 border border-indigo-400/55 text-indigo-100 font-bold shrink-0 whitespace-nowrap'
+        : 'pt-press px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-semibold shrink-0 whitespace-nowrap';
     });
     window.renderMoneyVisuals && window.renderMoneyVisuals();
   };
@@ -1107,8 +1108,8 @@
     document.querySelectorAll('[data-fuel-period]').forEach(btn => {
       const active = btn.getAttribute('data-fuel-period') === window._ptFuelPeriod;
       btn.className = active
-        ? 'px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-bold'
-        : 'px-2 py-0.5 rounded text-slate-300 font-semibold';
+        ? 'px-2.5 py-0.5 rounded-full bg-sky-400 text-slate-950 font-bold'
+        : 'px-2.5 py-0.5 rounded-full text-slate-300 font-semibold';
     });
     window.renderMoneyHub();
   };
@@ -1130,7 +1131,7 @@
     const panel = document.getElementById('fuelEditPanel');
     if (!panel) return;
     panel.classList.remove('hidden');
-    panel.style.display = 'block';
+    panel.style.display = 'flex';
     
     const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
     const amtInr = fromPaise(row.paise || 0);
