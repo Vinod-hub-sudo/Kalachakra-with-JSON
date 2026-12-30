@@ -878,3 +878,90 @@ body.theme-light #tab-mantras .text-orange-200 { color: #c2410c !important; }
 body.theme-light #tab-mantras .text-purple-200 { color: #6d28d9 !important; }
 body.theme-light #tab-mantras .text-emerald-200 { color: #047857 !important; }
 
+/* =====================================================================
+ * PHASE 5: SETTINGS (#tab-settings), ABOUT (#tab-about) & ADMIN (#tab-admin)
+ * ===================================================================== */
+body.theme-light #tab-settings .bg-slate-950\/55,
+body.theme-light #tab-settings .bg-slate-950\/70,
+body.theme-light #tab-admin .bg-slate-950\/60,
+body.theme-light #tab-admin .bg-slate-900 {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(15, 23, 42, 0.13) !important;
+  color: #0f172a !important;
+}
+body.theme-light #tab-admin .bg-emerald-950\/25 {
+  background: rgba(236, 253, 245, 0.88) !important;
+  border-color: rgba(16, 185, 129, 0.30) !important;
+}
+body.theme-light #tab-admin .bg-indigo-950\/25 {
+  background: rgba(238, 242, 255, 0.88) !important;
+  border-color: rgba(99, 102, 241, 0.30) !important;
+}
+body.theme-light #tab-admin .bg-amber-950\/25 {
+  background: rgba(255, 251, 235, 0.90) !important;
+  border-color: rgba(217, 119, 6, 0.30) !important;
+}
+body.theme-light #tab-settings .bg-white\/5,
+body.theme-light #tab-about .bg-white\/5,
+body.theme-light #tab-admin .bg-white\/5,
+body.theme-light #tab-settings .bg-white\/10,
+body.theme-light #tab-about .bg-white\/10,
+body.theme-light #tab-admin .bg-white\/10 {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+body.theme-light #tab-settings .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+body.theme-light #tab-settings .text-slate-100,
+body.theme-light #tab-settings .text-slate-200,
+body.theme-light #tab-about .text-slate-200,
+body.theme-light #tab-admin .text-slate-200 { color: #1e293b !important; }
+body.theme-light #tab-settings .text-amber-200,
+body.theme-light #tab-about .text-amber-100,
+body.theme-light #tab-about .text-amber-200,
+body.theme-light #tab-about .text-amber-300,
+body.theme-light #tab-admin .text-amber-200,
+body.theme-light #tab-admin .text-amber-300 { color: #b45309 !important; }
+body.theme-light #tab-settings .text-sky-200,
+body.theme-light #tab-about .text-sky-200,
+body.theme-light #tab-admin .text-sky-200,
+body.theme-light #tab-admin .text-sky-300 { color: #0369a1 !important; }
+body.theme-light #tab-settings .text-emerald-200,
+body.theme-light #tab-admin .text-emerald-200,
+body.theme-light #tab-admin .text-emerald-300 { color: #047857 !important; }
+body.theme-light #tab-settings .text-purple-200 { color: #6d28d9 !important; }
+body.theme-light #tab-admin .text-rose-200,
+body.theme-light #tab-admin .text-rose-300 { color: #be123c !important; }
+body.theme-light #tab-admin .text-indigo-200,
+body.theme-light #tab-admin .text-indigo-300 { color: #4338ca !important; }
+body.theme-light #tab-settings #dailyNotifNoBtn:not(.bg-rose-500),
+body.theme-light #tab-settings #dailyNotifYesBtn:not(.bg-emerald-500),
+body.theme-light #tab-settings .text-slate-300 { color: #334155 !important; }
+body.theme-light #ptNavDrawer {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right-color: rgba(217, 119, 6, 0.35) !important;
+  color: #0f172a !important;
+}
+body.theme-light #ptNavDrawer .bg-\[\#080c1c\] {
+  background: rgba(248, 250, 252, 0.96) !important;
+  border-top-color: rgba(15, 23, 42, 0.12) !important;
+}
+body.theme-light #ptNavDrawer .border-white\/10,
+body.theme-light #ptNavDrawer .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+body.theme-light #ptNavDrawer .bg-white\/5,
+body.theme-light #ptNavDrawer .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+body.theme-light #ptNavDrawer .text-purple-200,
+body.theme-light #ptNavDrawer .text-purple-300 { color: #6d28d9 !important; }
+body.theme-light #ptNavDrawer .text-teal-200,
+body.theme-light #ptNavDrawer .text-teal-300 { color: #0f766e !important; }
+
+
+

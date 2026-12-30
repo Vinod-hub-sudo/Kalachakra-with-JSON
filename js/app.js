@@ -12388,33 +12388,59 @@ setAppLanguage(currentLang);
       if (smEl) smEl.value = currentSampradayaMode;
       if (typeof renderPanchangMethodBriefs === 'function') renderPanchangMethodBriefs();
 
+      const pillCls = (on, activeTone) => `pt-press px-3 py-1 rounded-full font-mono text-[11px] font-bold border transition ${on ? activeTone : 'bg-white/5 border-white/15 text-slate-300'}`;
       const b24 = document.getElementById('settings24hBtn');
-      if (b24) b24.textContent = use24HourClock ? '24h' : '12h';
+      if (b24) {
+        b24.textContent = use24HourClock ? '24h' : '12h';
+        b24.className = pillCls(use24HourClock, 'bg-amber-500/25 border-amber-400/45 text-amber-200');
+      }
       const bEld = document.getElementById('settingsElderBtn');
-      if (bEld) bEld.textContent = isElderMode ? 'ON' : 'OFF';
+      if (bEld) {
+        bEld.textContent = isElderMode ? 'ON' : 'OFF';
+        bEld.className = pillCls(isElderMode, 'bg-amber-500/25 border-amber-400/45 text-amber-200');
+      }
       const dailyChoice = localStorage.getItem('pt_daily_notif_choice_v1') || (signedInPushEnabled ? 'yes' : 'no');
       const yesBtn = document.getElementById('dailyNotifYesBtn');
       const noBtn = document.getElementById('dailyNotifNoBtn');
       if (yesBtn) {
         yesBtn.className = dailyChoice === 'yes'
-          ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-bold'
-          : 'px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-bold text-slate-300';
+          ? 'pt-press px-3 py-1 rounded-full bg-emerald-500 border border-emerald-400 text-slate-950 text-[11px] font-extrabold shadow-sm'
+          : 'pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-bold text-slate-300';
       }
       if (noBtn) {
         noBtn.className = dailyChoice === 'no'
-          ? 'px-2.5 py-1 rounded-lg bg-rose-500 text-white text-[11px] font-bold'
-          : 'px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-bold text-slate-300';
+          ? 'pt-press px-3 py-1 rounded-full bg-rose-500 border border-rose-400 text-white text-[11px] font-extrabold shadow-sm'
+          : 'pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-bold text-slate-300';
       }
       const bPush = document.getElementById('settingsPushBtn');
-      if (bPush) bPush.textContent = signedInPushEnabled ? 'ON' : 'OFF';
+      if (bPush) {
+        bPush.textContent = signedInPushEnabled ? 'ON' : 'OFF';
+        bPush.className = pillCls(signedInPushEnabled, 'bg-emerald-500/25 border-emerald-400/45 text-emerald-200');
+      }
       const bRahu = document.getElementById('settingsRahuAlertBtn');
-      if (bRahu) bRahu.textContent = (s.rahuAlert !== false) ? 'ON' : 'OFF';
+      if (bRahu) {
+        const on = s.rahuAlert !== false;
+        bRahu.textContent = on ? 'ON' : 'OFF';
+        bRahu.className = pillCls(on, 'bg-amber-500/25 border-amber-400/45 text-amber-200');
+      }
       const bAbh = document.getElementById('settingsAbhijitAlertBtn');
-      if (bAbh) bAbh.textContent = (s.abhijitAlert !== false) ? 'ON' : 'OFF';
+      if (bAbh) {
+        const on = s.abhijitAlert !== false;
+        bAbh.textContent = on ? 'ON' : 'OFF';
+        bAbh.className = pillCls(on, 'bg-amber-500/25 border-amber-400/45 text-amber-200');
+      }
       const bQuiet = document.getElementById('settingsQuietHoursBtn');
-      if (bQuiet) bQuiet.textContent = (s.quietHours !== false) ? 'ON' : 'OFF';
+      if (bQuiet) {
+        const on = s.quietHours !== false;
+        bQuiet.textContent = on ? 'ON' : 'OFF';
+        bQuiet.className = pillCls(on, 'bg-sky-500/25 border-sky-400/45 text-sky-200');
+      }
       const bLite = document.getElementById('settingsLiteModeBtn');
-      if (bLite) bLite.textContent = s.liteMode ? 'ON' : 'OFF';
+      if (bLite) {
+        const on = Boolean(s.liteMode);
+        bLite.textContent = on ? 'ON' : 'OFF';
+        bLite.className = pillCls(on, 'bg-purple-500/25 border-purple-400/45 text-purple-200');
+      }
     };
 
     window.exportPersonalBackupJson = () => {
@@ -12446,7 +12472,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.110';
+    const PT_APP_VERSION_LABEL = 'v1.3.111';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12475,6 +12501,12 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.111': [
+        'Phase 5 visual upgrade (final phase) — Settings tab redesigned with cosmic hero, concise 3-col Panchangam defaults, tactile ON/OFF & Yes/No pill toggles, and SVG action buttons',
+        'About tab redesigned with cosmic hero, synced live version badge, frosted overview box, and SVG-icon feature cards',
+        'Admin Observability & Ops dashboard redesigned with cosmic hero, frosted telemetry/cost/quota/latency cards, SVG badges, upgraded Push Broadcaster, Export Events, Announcement Publisher, and console links',
+        'Added Light Mode contrast polish across Settings, About, and Admin'
+      ],
       'v1.3.110': [
         'Phase 4 visual upgrade — Money & Fuel Tracker redesigned with frosted SVG tool switcher, cosmic Balance hero, upgraded KPI tiles, Quick Entry, Debts, Visual Analytics (bars, 14-day trend, 28-day heatmap), Hyderabad Fuel Rates hero banner, Fuel Mileage Tracker with framed sparkline, and blurred-backdrop edit modals',
         'Mantras (Sacred Devotional Grantham) redesigned with cosmic hero, bespoke deity face SVG icons across the selector grid, tactile SVG category pills, frosted search & A-/A+ controls, and left-accented reading cards',

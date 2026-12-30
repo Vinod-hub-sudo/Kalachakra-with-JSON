@@ -75,7 +75,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.110</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.111</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -240,7 +240,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.110</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.111</span>
       </div>
     </div>
   </aside>
@@ -1766,262 +1766,288 @@
     </section>
 
     <!-- ADMIN ONLY: TELEMETRY, CALL VOLUME, LATENCY & OPS DASHBOARD -->
-    <section id="tab-admin" class="hidden space-y-3.5">
-      <div class="glass gold-border rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">🛡️ ADMIN OBSERVABILITY &amp; OPS</span>
-            <h2 class="text-base font-bold text-white">App Usage, API Calls &amp; Response Latency</h2>
-            <p id="adminIdentitySub" class="text-[10px] text-slate-300 font-mono">Verified Admin: vinodsandiri@gmail.com</p>
-          </div>
-          <button type="button" onclick="renderAdminDashboard()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-bold shrink-0">↻ Refresh</button>
-        </div>
-
-        <!-- Top KPI Summary Cards (Local Browser Telemetry) -->
-        <div id="adminKpiGrid" class="grid grid-cols-3 gap-2 text-center"></div>
-
-        <!-- Real Multi-User Firebase Totals (All Signed-In Users) -->
-        <div id="adminMultiUserTotals" class="p-3 rounded-2xl bg-slate-950/70 border border-emerald-400/35 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">👥 Live Multi-User Totals (Firebase)</span>
-            <span id="adminMultiUserUpdated" class="text-[9px] font-mono text-slate-400">Syncing…</span>
-          </div>
-          <div id="adminMultiUserGrid" class="grid grid-cols-3 gap-2 text-center text-[11px]"></div>
-        </div>
-
-        <!-- Admin Dashboard 2.0: Visual Telemetry & Usage Hub -->
-        <div id="adminV2VisualHub" class="p-3.5 rounded-2xl bg-slate-950/75 border border-sky-400/35 space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">📊 Admin 2.0 • Telemetry &amp; Visuals</div>
-              <div class="text-[10px] text-slate-400">Real SW cache, 7-day trend &amp; multi-user tab funnel</div>
+    <section id="tab-admin" class="hidden space-y-3.5 pb-6">
+      <div class="pt-home-hero glass gold-border rounded-3xl p-4 relative overflow-hidden space-y-3.5 shadow-2xl">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3.5">
+          <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35 font-bold">
+                <img src="./assets/icons/shield.svg" alt="" class="pt-ico" /> Admin Observability &amp; Ops
+              </span>
+              <h2 class="text-base font-bold text-white leading-snug">App Usage, API Calls &amp; Latency</h2>
+              <p id="adminIdentitySub" class="text-[10px] text-slate-300 font-mono truncate">Verified Admin: vinodsandiri@gmail.com</p>
             </div>
-            <div class="flex flex-col items-end gap-0.5 shrink-0">
-              <button id="adminV2SyncBtn" type="button" data-i18n="admin.sync" onclick="window.syncAdminV2Hub && window.syncAdminV2Hub(this)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold active:scale-95 transition">↻ Sync</button>
-              <span id="adminV2SyncedAt" class="text-[9px] font-mono text-slate-400"></span>
-            </div>
+            <button type="button" onclick="renderAdminDashboard()" class="pt-press px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[11px] font-bold shrink-0 whitespace-nowrap">↻ Refresh</button>
           </div>
 
-          <!-- 3-Column KPI + Real SVG Sparklines -->
-          <div class="grid grid-cols-3 gap-2">
-            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[9px] text-slate-400 uppercase font-semibold">Push</span>
-                <span id="adminV2SwVersion" class="text-[9px] font-mono text-emerald-300 truncate">—</span>
+          <!-- Top KPI Summary Cards (Local Browser Telemetry) -->
+          <div id="adminKpiGrid" class="grid grid-cols-3 gap-2 text-center"></div>
+
+          <!-- Real Multi-User Firebase Totals (All Signed-In Users) -->
+          <div id="adminMultiUserTotals" class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-emerald-400/30 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold">
+                <img src="./assets/icons/users.svg" alt="" class="pt-ico" /> Live Multi-User Totals
+              </span>
+              <span id="adminMultiUserUpdated" class="text-[9px] font-mono text-slate-400 whitespace-nowrap">Syncing…</span>
+            </div>
+            <div id="adminMultiUserGrid" class="grid grid-cols-3 gap-2 text-center text-[11px]"></div>
+          </div>
+
+          <!-- Admin Dashboard 2.0: Visual Telemetry & Usage Hub -->
+          <div id="adminV2VisualHub" class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-sky-400/30 space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-0.5">
+                <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 font-bold">
+                  <img src="./assets/icons/chart.svg" alt="" class="pt-ico" /> Admin 2.0 • Telemetry
+                </span>
+                <div class="text-[10px] text-slate-400 pl-0.5">Real SW cache, 7-day trend &amp; multi-user tab funnel</div>
               </div>
-              <div id="adminV2CacheHitPct" class="text-sm font-mono font-bold text-emerald-300">0</div>
-              <svg id="adminV2SparkCache" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
-            </div>
-            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[9px] text-slate-400 uppercase font-semibold">Meteo</span>
-                <span id="adminV2MeteoCooldown" class="text-[9px] font-mono text-slate-400">Ready</span>
+              <div class="flex flex-col items-end gap-0.5 shrink-0">
+                <button id="adminV2SyncBtn" type="button" data-i18n="admin.sync" onclick="window.syncAdminV2Hub && window.syncAdminV2Hub(this)" class="pt-press px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[10px] font-bold transition whitespace-nowrap">↻ Sync</button>
+                <span id="adminV2SyncedAt" class="text-[9px] font-mono text-slate-400"></span>
               </div>
-              <div id="adminV2MeteoStatus" class="text-sm font-mono font-bold text-amber-200">OK</div>
-              <svg id="adminV2SparkMeteo" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[9px] text-slate-400 uppercase font-semibold">Cities</span>
-                <span class="text-[9px] font-mono text-slate-400">30m TTL</span>
+
+            <!-- 3-Column KPI + Real SVG Sparklines -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[9px] text-slate-400 uppercase font-bold">Push</span>
+                  <span id="adminV2SwVersion" class="text-[9px] font-mono text-emerald-300 truncate">—</span>
+                </div>
+                <div id="adminV2CacheHitPct" class="text-sm font-mono font-extrabold text-emerald-300">0</div>
+                <svg id="adminV2SparkCache" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
               </div>
-              <div id="adminV2CachedCities" class="text-sm font-mono font-bold text-sky-300">0</div>
-              <svg id="adminV2SparkCities" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
+              <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[9px] text-slate-400 uppercase font-bold">Meteo</span>
+                  <span id="adminV2MeteoCooldown" class="text-[9px] font-mono text-slate-400">Ready</span>
+                </div>
+                <div id="adminV2MeteoStatus" class="text-sm font-mono font-extrabold text-amber-200">OK</div>
+                <svg id="adminV2SparkMeteo" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
+              </div>
+              <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[9px] text-slate-400 uppercase font-bold">Cities</span>
+                  <span class="text-[9px] font-mono text-slate-400">30m TTL</span>
+                </div>
+                <div id="adminV2CachedCities" class="text-sm font-mono font-extrabold text-sky-300">0</div>
+                <svg id="adminV2SparkCities" viewBox="0 0 80 20" class="w-full h-4 overflow-visible"></svg>
+              </div>
+            </div>
+
+            <!-- Stacked Source Breakdown Bar (Real Local Fetch Counts) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span class="font-bold text-slate-200 uppercase tracking-wider">API Source Mix (Local)</span>
+                <span id="adminV2SourceSummary" class="font-mono text-slate-400 truncate">No calls yet</span>
+              </div>
+              <div id="adminV2StackedBar" class="w-full h-3 rounded-full bg-white/5 border border-white/10 overflow-hidden flex shadow-inner"></div>
+            </div>
+
+            <!-- Tab Engagement Funnel (Multi-User + All 12 Tabs) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Tab Engagement Funnel (All 12 Tabs)</span>
+                <span id="adminV2TotalViews" class="text-[10px] font-mono text-slate-400 whitespace-nowrap">0 views</span>
+              </div>
+              <div id="adminV2FunnelBars" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Activity Heatmap (4 Time Blocks x 7 Days) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Activity Heatmap (Local)</span>
+                <span class="text-[9px] text-slate-400">4 blocks × Sun–Sat</span>
+              </div>
+              <div id="adminV2Heatmap" class="grid grid-cols-7 gap-1 text-[9px] font-mono"></div>
+              <div class="flex items-center justify-end gap-1.5 text-[9px] text-slate-400 pt-0.5">
+                <span>Low</span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-white/10 border border-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/40"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-amber-400/75"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400/90"></span>
+                <span>High</span>
+              </div>
             </div>
           </div>
 
-          <!-- Stacked Source Breakdown Bar (Real Local Fetch Counts) -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2 text-[10px]">
-              <span class="font-bold text-slate-200 uppercase tracking-wider">API Source Mix (Local Browser)</span>
-              <span id="adminV2SourceSummary" class="font-mono text-slate-400 truncate">No calls yet</span>
+          <!-- INR Cost & Runway Estimator (User-Friendly Estimates + Editable Overrides) -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-amber-400/30 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 font-bold">
+                  <img src="./assets/icons/bank.svg" alt="" class="pt-ico" /> INR Cost &amp; Runway
+                </span>
+                <span id="adminCostStatusBadge" class="text-[9.5px] px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-semibold whitespace-nowrap">Within Free Tier</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px]">
+                <label class="text-slate-400">USD→INR</label>
+                <input id="adminFxRateInput" type="number" step="0.01" min="50" max="150" value="92.80" onchange="saveAdminCostConfig()" class="pt-obs-select w-16 bg-slate-900 border border-white/15 rounded-xl px-1.5 py-1 font-mono text-amber-200 text-right" />
+              </div>
             </div>
-            <div id="adminV2StackedBar" class="w-full h-3 rounded-full bg-white/5 border border-white/10 overflow-hidden flex"></div>
-          </div>
 
-          <!-- Tab Engagement Funnel (Multi-User + All 12 Tabs) -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Tab Engagement Funnel (All 12 Tabs)</span>
-              <span id="adminV2TotalViews" class="text-[10px] font-mono text-slate-400">0 views</span>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-[9.5px] text-slate-400">Est. Today</div>
+                <div id="adminCostToday" class="text-sm font-mono font-extrabold text-emerald-300 mt-0.5">₹0.00</div>
+              </div>
+              <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-[9.5px] text-slate-400">Proj. / Month</div>
+                <div id="adminCostMonth" class="text-sm font-mono font-extrabold text-amber-300 mt-0.5">₹0.00</div>
+              </div>
+              <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-[9.5px] text-slate-400">Headroom</div>
+                <div id="adminCostHeadroom" class="text-sm font-mono font-extrabold text-sky-300 mt-0.5">100%</div>
+              </div>
             </div>
-            <div id="adminV2FunnelBars" class="space-y-1.5"></div>
-          </div>
 
-          <!-- Activity Heatmap (4 Time Blocks x 7 Days) -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Activity Heatmap (Local Browser)</span>
-              <span class="text-[9px] text-slate-400">4 blocks × Sun–Sat</span>
+            <div id="adminCostBreakdown" class="space-y-1.5 text-[11px]"></div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-white/10 text-[10px]">
+              <label class="space-y-0.5">
+                <span class="text-slate-400 block">Domain / Hosting (₹/mo)</span>
+                <input id="adminHostingAddonInput" type="number" step="10" min="0" value="0" onchange="saveAdminCostConfig()" class="pt-obs-select w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 font-mono text-white" />
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-slate-400 block">External Paid APIs (₹/mo)</span>
+                <input id="adminExternalApiAddonInput" type="number" step="10" min="0" value="0" onchange="saveAdminCostConfig()" class="pt-obs-select w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 font-mono text-white" />
+              </label>
             </div>
-            <div id="adminV2Heatmap" class="grid grid-cols-7 gap-1 text-[9px] font-mono"></div>
-            <div class="flex items-center justify-end gap-1.5 text-[9px] text-slate-400 pt-0.5">
-              <span>Low</span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-white/10 border border-white/15"></span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/40"></span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-amber-400/75"></span>
-              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400/90"></span>
-              <span>High</span>
+            <div class="text-[10px] text-slate-400">Estimates use client telemetry + free-tier buffers. Verify actual invoices in Cloud Billing.</div>
+          </div>
+
+          <!-- Free-Tier Quota & Remaining Calls Visualization -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-emerald-400/25 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold">
+                <img src="./assets/icons/trend.svg" alt="" class="pt-ico" /> Free Tier Quotas
+              </span>
+              <span class="text-[10px] font-mono text-slate-400 whitespace-nowrap">Blaze Free Tier Caps</span>
             </div>
+            <div id="adminFreeTierBars" class="space-y-2.5"></div>
           </div>
-        </div>
 
-        <!-- INR Cost & Runway Estimator (User-Friendly Estimates + Editable Overrides) -->
-        <div class="p-3 rounded-2xl bg-slate-950/65 border border-amber-400/35 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">₹ INR COST &amp; RUNWAY</span>
-              <span id="adminCostStatusBadge" class="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold">Within Free Tier</span>
+          <!-- Hourly Call Distribution (Today) -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 font-bold">
+                <img src="./assets/icons/clock.svg" alt="" class="pt-ico" /> Today's Calls by Hour
+              </span>
+              <span id="adminTodayDateTag" class="text-[10px] font-mono text-slate-400"></span>
             </div>
-            <div class="flex items-center gap-1.5 text-[10px]">
-              <label class="text-slate-400">USD→INR</label>
-              <input id="adminFxRateInput" type="number" step="0.01" min="50" max="150" value="92.80" onchange="saveAdminCostConfig()" class="w-16 bg-slate-900 border border-white/15 rounded-lg px-1.5 py-0.5 font-mono text-amber-200 text-right" />
+            <div id="adminHourlyBars" class="space-y-1.5"></div>
+          </div>
+
+          <!-- Endpoint Call Counts & Response Times (ms) -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold">
+                <img src="./assets/icons/zap.svg" alt="" class="pt-ico" /> Fetch &amp; Write Latency
+              </span>
+              <span class="text-[10px] text-slate-400 whitespace-nowrap">RTDB Reads via WS</span>
             </div>
+            <div id="adminApiLatencyTable" class="space-y-1.5"></div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="p-2 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">Est. Today</div>
-              <div id="adminCostToday" class="text-sm font-mono font-bold text-emerald-300 mt-0.5">₹0.00</div>
+          <!-- Most-Used Features Leaderboard -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 font-bold">
+                <img src="./assets/icons/sparkles.svg" alt="" class="pt-ico" /> Most-Used Features
+              </span>
+              <button type="button" onclick="resetAdminTelemetryStats()" class="pt-press text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200">Reset Counters</button>
             </div>
-            <div class="p-2 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">Proj. / Month</div>
-              <div id="adminCostMonth" class="text-sm font-mono font-bold text-amber-300 mt-0.5">₹0.00</div>
-            </div>
-            <div class="p-2 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">Headroom</div>
-              <div id="adminCostHeadroom" class="text-sm font-mono font-bold text-sky-300 mt-0.5">100%</div>
-            </div>
+            <div id="adminTopFeaturesList" class="space-y-1.5"></div>
           </div>
 
-          <div id="adminCostBreakdown" class="space-y-1.5 text-[11px]"></div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10 text-[10px]">
-            <label class="space-y-0.5">
-              <span class="text-slate-400 block">Domain / Hosting Add-on (₹/mo)</span>
-              <input id="adminHostingAddonInput" type="number" step="10" min="0" value="0" onchange="saveAdminCostConfig()" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2 py-1 font-mono text-white" />
-            </label>
-            <label class="space-y-0.5">
-              <span class="text-slate-400 block">External Paid APIs (₹/mo)</span>
-              <input id="adminExternalApiAddonInput" type="number" step="10" min="0" value="0" onchange="saveAdminCostConfig()" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2 py-1 font-mono text-white" />
-            </label>
-          </div>
-          <div class="text-[10px] text-slate-400">Estimates use client telemetry + free-tier buffers. Verify actual invoices in Cloud Billing.</div>
-        </div>
-
-        <!-- Free-Tier Quota & Remaining Calls Visualization (Firebase, Google Cloud, GitHub) -->
-        <div class="p-3 rounded-2xl bg-slate-950/65 border border-emerald-400/30 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">📊 FREE TIER QUOTA &amp; GUARDRAILS</span>
-            <span class="text-[10px] font-mono text-slate-400">Blaze Free Tier Caps</span>
-          </div>
-          <div id="adminFreeTierBars" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Hourly Call Distribution (Today) -->
-        <div class="p-3 rounded-2xl bg-slate-950/65 border border-white/10 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⏱️ TODAY'S CALLS BY HOUR (LOCAL BROWSER)</span>
-            <span id="adminTodayDateTag" class="text-[10px] font-mono text-slate-400"></span>
-          </div>
-          <div id="adminHourlyBars" class="space-y-1.5"></div>
-        </div>
-
-        <!-- Endpoint Call Counts & Response Times (ms) -->
-        <div class="p-3 rounded-2xl bg-slate-950/65 border border-white/10 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">⚡ FETCH &amp; WRITE LATENCY (LOCAL BROWSER)</span>
-            <span class="text-[10px] text-slate-400">RTDB Reads via WS</span>
-          </div>
-          <div id="adminApiLatencyTable" class="space-y-1.5"></div>
-        </div>
-
-        <!-- Most-Used Features Leaderboard -->
-        <div class="p-3 rounded-2xl bg-slate-950/65 border border-white/10 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🏆 MOST-USED APP FEATURES</span>
-            <button type="button" onclick="resetAdminTelemetryStats()" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">Reset Counters</button>
-          </div>
-          <div id="adminTopFeaturesList" class="space-y-1.5"></div>
-        </div>
-
-        <!-- Signed-In Users & Guest Activity + JSON Import -->
-        <div class="p-3 rounded-2xl bg-slate-950/65 border border-sky-400/30 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">👥 USERS &amp; GUESTS ACTIVITY</span>
-            <div class="flex items-center gap-1.5">
-              <label class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[10px] font-bold cursor-pointer">
-                📥 Import JSON
+          <!-- Signed-In Users & Guest Activity + JSON Import -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/60 border border-sky-400/25 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 font-bold">
+                <img src="./assets/icons/users.svg" alt="" class="pt-ico" /> Users &amp; Guests Activity
+              </span>
+              <label class="pt-press inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[10px] font-bold cursor-pointer">
+                <img src="./assets/icons/export.svg" alt="" class="pt-ico" /> Import JSON
                 <input id="adminImportJsonInput" type="file" accept=".json,application/json" onchange="importAdminTelemetryJson(this.files && this.files[0])" class="hidden" />
               </label>
             </div>
+            <div id="adminSignedInUsersList" class="space-y-1.5"></div>
+            <div id="adminGuestUsersList" class="space-y-1.5 pt-1 border-t border-white/10"></div>
           </div>
-          <div id="adminSignedInUsersList" class="space-y-1.5"></div>
-          <div id="adminGuestUsersList" class="space-y-1.5 pt-1 border-t border-white/10"></div>
-        </div>
 
-        <!-- Admin Push Notification Broadcaster (All Signed-In Devices) -->
-        <div class="p-3 rounded-2xl bg-emerald-950/25 border border-emerald-400/35 space-y-2">
-          <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 PUSH NOTIFICATION TO ALL DEVICES</span>
-          <div class="space-y-2">
-            <input id="adminPushBroadcastInput" type="text" placeholder="Type Panchangam / Festival / Muhurtham alert for all devices..." class="w-full min-w-0 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2 flex-wrap">
-                <select id="adminPushLangSelect" class="bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-xs text-white">
-                  <option value="">All languages</option>
-                  <option value="en">English (en)</option>
-                  <option value="te">Telugu (te)</option>
-                  <option value="hi">Hindi (hi)</option>
-                </select>
-                <label class="inline-flex items-center gap-1.5 text-xs text-amber-200 cursor-pointer">
-                  <input id="adminPushTestOnly" type="checkbox" class="rounded" />
-                  <span>Test only (my UID)</span>
-                </label>
+          <!-- Admin Push Notification Broadcaster (All Signed-In Devices) -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-emerald-950/25 border border-emerald-400/30 space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold">
+              <img src="./assets/icons/bell.svg" alt="" class="pt-ico" /> Push Broadcast (All Devices)
+            </span>
+            <div class="space-y-2">
+              <input id="adminPushBroadcastInput" type="text" placeholder="Type Panchangam / Festival / Muhurtham alert..." class="pt-obs-select w-full min-w-0 bg-slate-950/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400" />
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <select id="adminPushLangSelect" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white">
+                    <option value="">All languages</option>
+                    <option value="en">English (en)</option>
+                    <option value="te">Telugu (te)</option>
+                    <option value="hi">Hindi (hi)</option>
+                  </select>
+                  <label class="inline-flex items-center gap-1.5 text-xs text-amber-200 cursor-pointer">
+                    <input id="adminPushTestOnly" type="checkbox" class="rounded" />
+                    <span>Test only (my UID)</span>
+                  </label>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" onclick="sendTestPushNotificationNow()" class="pt-press px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs shrink-0">Test Self</button>
+                  <button type="button" onclick="sendAdminBroadcastNotification()" class="pt-press px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-extrabold text-xs shrink-0">Send Push</button>
+                </div>
               </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <button type="button" onclick="sendTestPushNotificationNow()" class="px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs shrink-0">Test Self</button>
-                <button type="button" onclick="sendAdminBroadcastNotification()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Send Push</button>
-              </div>
+              <div id="adminPushBroadcastStatus" class="text-[11px] text-emerald-200 font-mono"></div>
             </div>
-            <div id="adminPushBroadcastStatus" class="text-[11px] text-emerald-200 font-mono"></div>
+            <div class="text-[10px] text-slate-400">Delivers a system notification to all signed-in devices when active or resumed.</div>
           </div>
-          <div class="text-[10px] text-slate-400">Delivers a system notification to all signed-in devices when active or resumed.</div>
-        </div>
 
-        <!-- Export Selected Events to Signed-In User -->
-        <div class="p-3 rounded-2xl bg-indigo-950/25 border border-indigo-400/35 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] uppercase tracking-wider text-indigo-300 font-bold">📤 EXPORT SELECTED EVENTS TO USER</span>
-            <button type="button" onclick="refreshAdminExportControls()" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-200">↻ Sync Lists</button>
+          <!-- Export Selected Events to Signed-In User -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-indigo-950/25 border border-indigo-400/30 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-200 font-bold">
+                <img src="./assets/icons/export.svg" alt="" class="pt-ico" /> Export Events to User
+              </span>
+              <button type="button" onclick="refreshAdminExportControls()" class="pt-press text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200">↻ Sync Lists</button>
+            </div>
+            <select id="adminExportTargetUser" class="pt-obs-select w-full bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white">
+              <option value="">Select signed-in user...</option>
+            </select>
+            <div id="adminExportEventsChecklist" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs"></div>
+            <button type="button" onclick="exportSelectedEventsToUser()" class="pt-press w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-400 to-sky-400 text-slate-950 font-extrabold text-xs">
+              Export Selected Events
+            </button>
+            <div id="adminExportStatus" class="text-[11px] text-indigo-200 font-mono"></div>
           </div>
-          <select id="adminExportTargetUser" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white">
-            <option value="">Select signed-in user...</option>
-          </select>
-          <div id="adminExportEventsChecklist" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs"></div>
-          <button type="button" onclick="exportSelectedEventsToUser()" class="w-full py-2 rounded-xl bg-indigo-500 text-slate-950 font-bold text-xs">
-            Export Selected Events
-          </button>
-          <div id="adminExportStatus" class="text-[11px] text-indigo-200 font-mono"></div>
-        </div>
 
-        <!-- Global Announcement Banner Publisher -->
-        <div class="p-3 rounded-2xl bg-amber-950/25 border border-amber-400/30 space-y-2">
-          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">📢 GLOBAL APP ANNOUNCEMENT (FIREBASE)</span>
-          <div class="flex gap-1.5">
-            <input id="adminAnnouncementInput" type="text" placeholder="Enter festival or app update banner for all users..." class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
-            <button type="button" onclick="publishAdminAnnouncement()" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shrink-0">Publish</button>
+          <!-- Global Announcement Banner Publisher -->
+          <div class="pt-home-card p-3.5 rounded-2xl bg-amber-950/25 border border-amber-400/30 space-y-2">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 font-bold">
+              <img src="./assets/icons/megaphone.svg" alt="" class="pt-ico" /> Global App Announcement
+            </span>
+            <div class="flex gap-1.5">
+              <input id="adminAnnouncementInput" type="text" placeholder="Festival or update banner for all users..." class="pt-obs-select flex-1 min-w-0 bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white placeholder-slate-400" />
+              <button type="button" onclick="publishAdminAnnouncement()" class="pt-press px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs shrink-0">Publish</button>
+            </div>
+            <div class="flex justify-between items-center text-[10px] text-slate-400">
+              <span>Stored at <code class="text-amber-200">/config/announcement</code></span>
+              <button type="button" onclick="clearAdminAnnouncement()" class="text-rose-300 hover:underline font-semibold">Clear Banner</button>
+            </div>
           </div>
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Stored at <code class="text-amber-200">/config/announcement</code></span>
-            <button type="button" onclick="clearAdminAnnouncement()" class="text-rose-300 hover:underline">Clear Banner</button>
-          </div>
-        </div>
 
-        <!-- Quick Console Links -->
-        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold text-center">
-          <a href="https://console.firebase.google.com/project/panchtattva1510/database/panchtattva1510-default-rtdb/usage" target="_blank" rel="noopener" class="p-2 rounded-xl bg-indigo-500/20 border border-indigo-400/35 text-indigo-200">🔥 RTDB Usage ↗</a>
-          <a href="https://console.firebase.google.com/project/panchtattva1510/authentication/users" target="_blank" rel="noopener" class="p-2 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200">👥 Auth Users ↗</a>
-          <a href="https://console.cloud.google.com/apis/dashboard?project=panchtattva1510" target="_blank" rel="noopener" class="p-2 rounded-xl bg-sky-500/20 border border-sky-400/35 text-sky-200">☁️ Cloud APIs ↗</a>
+          <!-- Quick Console Links -->
+          <div class="grid grid-cols-3 gap-1.5 text-[10.5px] font-bold text-center">
+            <a href="https://console.firebase.google.com/project/panchtattva1510/database/panchtattva1510-default-rtdb/usage" target="_blank" rel="noopener" class="pt-press p-2.5 rounded-2xl bg-indigo-500/18 border border-indigo-400/35 text-indigo-200 inline-flex items-center justify-center gap-1 whitespace-nowrap"><img src="./assets/icons/fire.svg" alt="" class="pt-ico" /> RTDB ↗</a>
+            <a href="https://console.firebase.google.com/project/panchtattva1510/authentication/users" target="_blank" rel="noopener" class="pt-press p-2.5 rounded-2xl bg-emerald-500/18 border border-emerald-400/35 text-emerald-200 inline-flex items-center justify-center gap-1 whitespace-nowrap"><img src="./assets/icons/users.svg" alt="" class="pt-ico" /> Auth ↗</a>
+            <a href="https://console.cloud.google.com/apis/dashboard?project=panchtattva1510" target="_blank" rel="noopener" class="pt-press p-2.5 rounded-2xl bg-sky-500/18 border border-sky-400/35 text-sky-200 inline-flex items-center justify-center gap-1 whitespace-nowrap"><img src="./assets/icons/cloud.svg" alt="" class="pt-ico" /> Cloud ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -2533,159 +2559,180 @@
         </div>
     </section>
 
-    <section id="tab-settings" class="hidden space-y-3.5">
-      <div class="glass gold-border rounded-2xl p-4 space-y-3.5">
-        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">⚙️ APP SETTINGS &amp; PREFERENCES</span>
-            <h2 class="text-base font-bold text-white">Customize PanchTattva</h2>
+    <section id="tab-settings" class="hidden space-y-3.5 pb-6">
+      <div class="pt-home-hero glass gold-border rounded-3xl p-4 relative overflow-hidden space-y-3.5 shadow-2xl">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3.5">
+          <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/35 font-bold">
+                <img src="./assets/icons/settings.svg" alt="" class="pt-ico" /> App Settings &amp; Preferences
+              </span>
+              <h2 class="text-base font-bold text-white leading-snug">Customize PanchTattva</h2>
+            </div>
+            <button type="button" onclick="switchTab('home')" class="pt-press px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-200 shrink-0 whitespace-nowrap">← Home</button>
           </div>
-          <button type="button" onclick="switchTab('home')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
-        </div>
 
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5 text-xs">
-          <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">🪔 Panchangam &amp; Calculation Defaults</div>
-          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-            <div>
-              <label class="text-[10px] text-slate-400 block mb-0.5">Ayanamsha</label>
-              <select id="settingsAyanamsha" onchange="setAyanamshaMode(this.value); syncSettingsUi();" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-amber-200 font-semibold">
-                <option value="lahiri">Lahiri (Drik)</option>
-                <option value="surya">Surya Siddhanta</option>
-              </select>
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/55 border border-amber-400/25 space-y-2.5 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 font-bold">
+              <img src="./assets/icons/diya.svg" alt="" class="pt-ico" /> Panchangam Defaults
+            </span>
+            <div class="grid grid-cols-3 gap-1.5 text-[10.5px]">
+              <div>
+                <label class="text-[9.5px] text-slate-400 block mb-0.5 pl-0.5">Ayanamsha</label>
+                <select id="settingsAyanamsha" onchange="setAyanamshaMode(this.value); syncSettingsUi();" class="pt-obs-select w-full bg-slate-950/70 border border-white/15 rounded-xl px-1.5 py-2 text-amber-200 font-semibold">
+                  <option value="lahiri">Lahiri</option>
+                  <option value="surya">Surya</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[9.5px] text-slate-400 block mb-0.5 pl-0.5">Lunar Month</label>
+                <select id="settingsMasam" onchange="setMasamMode(this.value); syncSettingsUi();" class="pt-obs-select w-full bg-slate-950/70 border border-white/15 rounded-xl px-1.5 py-2 text-sky-200 font-semibold">
+                  <option value="amanta">Amanta</option>
+                  <option value="purnimanta">Purnimanta</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[9.5px] text-slate-400 block mb-0.5 pl-0.5">Sampradaya</label>
+                <select id="settingsSampradaya" onchange="setSampradayaMode(this.value); syncSettingsUi();" class="pt-obs-select w-full bg-slate-950/70 border border-white/15 rounded-xl px-1.5 py-2 text-emerald-200 font-semibold">
+                  <option value="smarta">Smarta</option>
+                  <option value="vaishnava">Vaishnava</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label class="text-[10px] text-slate-400 block mb-0.5">Lunar Month</label>
-              <select id="settingsMasam" onchange="setMasamMode(this.value); syncSettingsUi();" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-sky-200 font-semibold">
-                <option value="amanta">Amanta (TS/AP)</option>
-                <option value="purnimanta">Purnimanta</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[10px] text-slate-400 block mb-0.5">Sampradaya</label>
-              <select id="settingsSampradaya" onchange="setSampradayaMode(this.value); syncSettingsUi();" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-emerald-200 font-semibold">
-                <option value="smarta">Smarta</option>
-                <option value="vaishnava">Sri Vaishnava</option>
-              </select>
-            </div>
+            <div id="settingsMethodBrief" class="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-slate-200 leading-snug"></div>
           </div>
-          <div id="settingsMethodBrief" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-slate-200 leading-snug"></div>
-        </div>
 
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
-          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">🎨 Display, Clock &amp; Accessibility</div>
-          <div class="flex items-center justify-between py-1">
-            <span>24-Hour Time Format</span>
-            <button id="settings24hBtn" type="button" onclick="toggleClockFormatSlider(use24HourClock ? '0' : '1'); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">12h</button>
-          </div>
-          <div class="flex items-center justify-between py-1">
-            <span>Elder Mode (Large Text)</span>
-            <button id="settingsElderBtn" type="button" onclick="toggleElderMode(); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">OFF</button>
-          </div>
-          <div class="flex items-center justify-between py-1">
-            <span>Theme &amp; Font Scale</span>
-            <div class="flex gap-1.5">
-              <button type="button" onclick="toggleAppTheme()" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-white/15 text-[11px] text-amber-200">☀️ Theme</button>
-              <button type="button" onclick="toggleTeluguFontScale()" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-white/15 text-[11px] text-amber-200">A+ Font</button>
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/55 border border-sky-400/25 space-y-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 font-bold mb-1">
+              <img src="./assets/icons/sun.svg" alt="" class="pt-ico" /> Display &amp; Accessibility
+            </span>
+            <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+              <span class="text-slate-100 font-medium">24-Hour Time Format</span>
+              <button id="settings24hBtn" type="button" onclick="toggleClockFormatSlider(use24HourClock ? '0' : '1'); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] font-bold text-slate-300">12h</button>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+              <span class="text-slate-100 font-medium">Elder Mode (Large Text)</span>
+              <button id="settingsElderBtn" type="button" onclick="toggleElderMode(); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] font-bold text-slate-300">OFF</button>
+            </div>
+            <div class="flex items-center justify-between py-1.5 gap-2">
+              <span class="text-slate-100 font-medium">Theme &amp; Font Scale</span>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" onclick="toggleAppTheme()" class="pt-press inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-amber-200"><img src="./assets/icons/sun.svg" alt="" class="pt-ico" /> Theme</button>
+                <button type="button" onclick="toggleTeluguFontScale()" class="pt-press px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-amber-200">A+ Font</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
-          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">🔔 Notifications &amp; Alert Preferences</div>
-          <div class="flex items-center justify-between py-1 gap-2 flex-wrap">
-            <span>Daily Notifications</span>
-            <div class="flex items-center gap-1">
-              <button id="dailyNotifYesBtn" type="button" onclick="setDailyNotificationsChoice('yes')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-bold text-emerald-200">Yes</button>
-              <button id="dailyNotifNoBtn" type="button" onclick="setDailyNotificationsChoice('no')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] font-bold text-slate-300">No</button>
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/55 border border-emerald-400/25 space-y-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold mb-1">
+              <img src="./assets/icons/bell.svg" alt="" class="pt-ico" /> Notifications &amp; Alerts
+            </span>
+            <div class="flex items-center justify-between py-1.5 gap-2 border-b border-white/5 flex-wrap">
+              <span class="text-slate-100 font-medium">Daily Notifications</span>
+              <div class="flex items-center gap-1.5">
+                <button id="dailyNotifYesBtn" type="button" onclick="setDailyNotificationsChoice('yes')" class="pt-press px-3 py-1 rounded-full bg-emerald-500 border border-emerald-400 text-slate-950 text-[11px] font-extrabold">Yes</button>
+                <button id="dailyNotifNoBtn" type="button" onclick="setDailyNotificationsChoice('no')" class="pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-bold text-slate-300">No</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-1.5 gap-2 border-b border-white/5">
+              <span class="text-slate-100 font-medium">Daily Panchangam &amp; Birthday Alerts</span>
+              <button id="settingsPushBtn" type="button" onclick="toggleSignedInPushAlerts(); setTimeout(syncSettingsUi, 300);" class="pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] font-bold text-slate-300 shrink-0">OFF</button>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+              <span class="text-slate-100 font-medium">Rahu Kalam 10-Min Warning</span>
+              <button id="settingsRahuAlertBtn" type="button" onclick="togglePtSettingFlag('rahuAlert', true); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/45 font-mono text-[11px] font-bold text-amber-200">ON</button>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+              <span class="text-slate-100 font-medium">Abhijit Muhurtham Start Alert</span>
+              <button id="settingsAbhijitAlertBtn" type="button" onclick="togglePtSettingFlag('abhijitAlert', true); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/45 font-mono text-[11px] font-bold text-amber-200">ON</button>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-slate-100 font-medium">Quiet Hours (10:00 PM – 06:00 AM)</span>
+              <button id="settingsQuietHoursBtn" type="button" onclick="togglePtSettingFlag('quietHours', true); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-sky-500/25 border border-sky-400/45 font-mono text-[11px] font-bold text-sky-200">ON</button>
             </div>
           </div>
-          <div class="flex items-center justify-between py-1 gap-2">
-            <span>Daily Panchangam &amp; Birthday Alerts</span>
-            <div class="flex items-center gap-1.5">
-              <button id="settingsPushBtn" type="button" onclick="toggleSignedInPushAlerts(); setTimeout(syncSettingsUi, 300);" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-emerald-200">OFF</button>
-            </div>
-          </div>
-          <div class="flex items-center justify-between py-1">
-            <span>Rahu Kalam 10-Min Warning</span>
-            <button id="settingsRahuAlertBtn" type="button" onclick="togglePtSettingFlag('rahuAlert', true); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">ON</button>
-          </div>
-          <div class="flex items-center justify-between py-1">
-            <span>Abhijit Muhurtham Start Alert</span>
-            <button id="settingsAbhijitAlertBtn" type="button" onclick="togglePtSettingFlag('abhijitAlert', true); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-amber-200">ON</button>
-          </div>
-          <div class="flex items-center justify-between py-1">
-            <span>Quiet Hours (10:00 PM – 06:00 AM)</span>
-            <button id="settingsQuietHoursBtn" type="button" onclick="togglePtSettingFlag('quietHours', true); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-sky-200">ON</button>
-          </div>
-        </div>
 
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
-          <div class="text-[10px] uppercase tracking-wider text-purple-300 font-bold">⚡ Performance, Backup &amp; Storage</div>
-          <div class="flex items-center justify-between py-1">
-            <span>Low-Data / Fast Mode (Skip Live Weather/OSRM)</span>
-            <button id="settingsLiteModeBtn" type="button" onclick="togglePtSettingFlag('liteMode', false); syncSettingsUi();" class="px-3 py-1 rounded-xl bg-slate-900 border border-white/15 font-mono text-[11px] text-purple-200">OFF</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="exportPersonalBackupJson()" class="py-2 px-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold text-[11px]">⬇️ Export JSON Backup</button>
-            <button type="button" onclick="clearCachedApiData()" class="py-2 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/35 text-amber-200 font-bold text-[11px]">🧹 Clear Weather/Route Cache</button>
+          <div class="pt-home-card p-3.5 rounded-2xl bg-slate-950/55 border border-purple-400/25 space-y-2.5 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-200 font-bold">
+              <img src="./assets/icons/zap.svg" alt="" class="pt-ico" /> Performance &amp; Backup
+            </span>
+            <div class="flex items-center justify-between py-1 gap-2">
+              <span class="text-slate-100 font-medium">Low-Data / Fast Mode</span>
+              <button id="settingsLiteModeBtn" type="button" onclick="togglePtSettingFlag('liteMode', false); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] font-bold text-slate-300 shrink-0">OFF</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <button type="button" onclick="exportPersonalBackupJson()" class="pt-press inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 font-bold text-[11px] whitespace-nowrap"><img src="./assets/icons/export.svg" alt="" class="pt-ico" /> Export JSON</button>
+              <button type="button" onclick="clearCachedApiData()" class="pt-press inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 font-bold text-[11px] whitespace-nowrap"><img src="./assets/icons/tools.svg" alt="" class="pt-ico" /> Clear Cache</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SUB-PAGE FROM MENU: ABOUT APP & HOW IT WORKS -->
-    <section id="tab-about" class="hidden space-y-3.5">
-      <div class="glass gold-border rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">ℹ️ APP OVERVIEW &amp; GUIDE</span>
-            <h2 class="text-base font-bold text-white">About PanchTattva &amp; How It Works</h2>
-          </div>
-          <button type="button" onclick="switchTab('home')" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">← Home</button>
-        </div>
-
-        <div id="mod-how-box" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-100 leading-relaxed">
-          <strong class="text-amber-300">How the App Works:</strong> Pick a date or location once—Clock, Panchangam, Temples, and Festivals stay synchronized locally in your browser with offline caching via Service Worker. Sign in with Gmail to sync your private Kundali profiles, Birthdays &amp; Personal Events calendar, and Yatra routes to your private Firebase account.
-        </div>
-
-        <div class="space-y-2 text-xs">
-          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <span class="text-lg shrink-0">🌐</span>
-            <div>
-              <div id="mod-clock-t" class="font-bold text-white">World Clock &amp; Solar/Lunar Arc</div>
-              <div id="mod-clock-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Tracks live IST &amp; global timezones, solar/lunar arc progress, golden/blue hours, moon phase illumination, and local weather.</div>
+    <section id="tab-about" class="hidden space-y-3.5 pb-6">
+      <div class="pt-home-hero glass gold-border rounded-3xl p-4 relative overflow-hidden space-y-3.5 shadow-2xl">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3.5">
+          <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-bold">
+                  <img src="./assets/icons/info.svg" alt="" class="pt-ico" /> App Overview &amp; Guide
+                </span>
+                <span data-pt-version class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-200 border border-sky-400/30">v1.3.111</span>
+              </div>
+              <h2 class="text-base font-bold text-white leading-snug">About PanchTattva &amp; How It Works</h2>
             </div>
+            <button type="button" onclick="switchTab('home')" class="pt-press px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-200 shrink-0 whitespace-nowrap">← Home</button>
           </div>
 
-          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <span class="text-lg shrink-0">🪔</span>
-            <div>
-              <div id="mod-panch-t" class="font-bold text-white">Panchangam &amp; Muhurtham</div>
-              <div id="mod-panch-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Computes Tithi, Nakshatram, Yogam, Karanam, Rahu Kalam, Amrutha Gadiyalu, and ritual suitability across Surya Siddhanta &amp; Lahiri modes.</div>
+          <div id="mod-how-box" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-100 leading-relaxed">
+            <strong class="text-amber-300">How the App Works:</strong> Pick a date or location once—Clock, Panchangam, Temples, and Festivals stay synchronized locally in your browser with offline caching via Service Worker. Sign in with Gmail to sync your private Kundali profiles, Birthdays &amp; Personal Events calendar, and Yatra routes to your private Firebase account.
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="pt-kpi-tile flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="w-8 h-8 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 mt-0.5"><img src="./assets/icons/clock.svg" alt="" class="w-4 h-4" /></span>
+              <div>
+                <div id="mod-clock-t" class="font-bold text-white">World Clock &amp; Solar/Lunar Arc</div>
+                <div id="mod-clock-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Tracks live IST &amp; global timezones, solar/lunar arc progress, golden/blue hours, moon phase illumination, and local weather.</div>
+              </div>
             </div>
-          </div>
 
-          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <span class="text-lg shrink-0">🔮</span>
-            <div>
-              <div id="mod-jy-t" class="font-bold text-white">Jyothishyam &amp; Kundali</div>
-              <div id="mod-jy-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Generates South Indian Rashi charts, 9-planet Gochara transits, Vimshottari Dasha, and Rashi Phalalu with private per-user saved profiles.</div>
+            <div class="pt-kpi-tile flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="w-8 h-8 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0 mt-0.5"><img src="./assets/icons/diya.svg" alt="" class="w-4 h-4" /></span>
+              <div>
+                <div id="mod-panch-t" class="font-bold text-white">Panchangam &amp; Muhurtham</div>
+                <div id="mod-panch-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Computes Tithi, Nakshatram, Yogam, Karanam, Rahu Kalam, Amrutha Gadiyalu, and ritual suitability across Surya Siddhanta &amp; Lahiri modes.</div>
+              </div>
             </div>
-          </div>
 
-          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <span class="text-lg shrink-0">🛕</span>
-            <div>
-              <div id="mod-temp-t" class="font-bold text-white">Sacred Temples &amp; Yatra</div>
-              <div id="mod-temp-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Filters shrines by state, district, and mandal, computes live OSRM road distances, finds nearest rail stations, and builds multi-stop Yatra routes.</div>
+            <div class="pt-kpi-tile flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="w-8 h-8 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center shrink-0 mt-0.5"><img src="./assets/icons/crystal.svg" alt="" class="w-4 h-4" /></span>
+              <div>
+                <div id="mod-jy-t" class="font-bold text-white">Jyothishyam &amp; Kundali</div>
+                <div id="mod-jy-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Generates South Indian Rashi charts, 9-planet Gochara transits, Vimshottari Dasha, and Rashi Phalalu with private per-user saved profiles.</div>
+              </div>
             </div>
-          </div>
 
-          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <span class="text-lg shrink-0">🗓️</span>
-            <div>
-              <div id="mod-fest-t" class="font-bold text-white">50-Year Festivals &amp; Personal Calendar</div>
-              <div id="mod-fest-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Explores 2026–2075 festivals with Puranic stories, plus a separate private Birthdays &amp; Personal Events calendar in the Menu.</div>
+            <div class="pt-kpi-tile flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="w-8 h-8 rounded-2xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center shrink-0 mt-0.5"><img src="./assets/icons/temple.svg" alt="" class="w-4 h-4" /></span>
+              <div>
+                <div id="mod-temp-t" class="font-bold text-white">Sacred Temples &amp; Yatra</div>
+                <div id="mod-temp-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Filters shrines by state, district, and mandal, computes live OSRM road distances, finds nearest rail stations, and builds multi-stop Yatra routes.</div>
+              </div>
+            </div>
+
+            <div class="pt-kpi-tile flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="w-8 h-8 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5"><img src="./assets/icons/calendar.svg" alt="" class="w-4 h-4" /></span>
+              <div>
+                <div id="mod-fest-t" class="font-bold text-white">50-Year Festivals &amp; Personal Calendar</div>
+                <div id="mod-fest-d" class="text-[11px] text-slate-300 leading-snug mt-0.5">Explores 2026–2075 festivals with Puranic stories, plus a separate private Birthdays &amp; Personal Events calendar in the Menu.</div>
+              </div>
             </div>
           </div>
         </div>
