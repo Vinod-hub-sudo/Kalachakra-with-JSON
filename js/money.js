@@ -1206,6 +1206,22 @@
     if (pp && !pp.classList.contains('hidden')) window.cancelEditPersonalEvent && window.cancelEditPersonalEvent();
   });
 
+  window.syncMoneyTodayBtn = () => {
+    const btn = document.getElementById('moneyThisMonthBtn');
+    const inp = document.getElementById('moneyMonthInput');
+    if (!btn || !inp) return;
+    const cur = defaultMonthStr();
+    const isOther = Boolean(inp.value && inp.value !== cur);
+    btn.classList.toggle('hidden', !isOther);
+  };
+  window.jumpMoneyToCurrentMonth = () => {
+    const inp = document.getElementById('moneyMonthInput');
+    if (inp) inp.value = defaultMonthStr();
+    window.syncMoneyTodayBtn();
+    window.renderMoneyHub && window.renderMoneyHub();
+    window.renderMoneyVisuals && window.renderMoneyVisuals();
+  };
+
   const boot = () => {
     const inp = document.getElementById('moneyMonthInput');
     if (inp && !inp.value) inp.value = defaultMonthStr();
@@ -1214,6 +1230,7 @@
     const fInp = document.getElementById('fuelDate');
     if (fInp && !fInp.value) fInp.value = localIso();
     window.syncMoneyBucketOptions();
+    window.syncMoneyTodayBtn();
     window.renderMoneyHub();
   };
   if (document.readyState === 'loading') {

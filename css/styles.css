@@ -223,7 +223,70 @@ nav[role="tablist"] {
 }
 
 nav[role="tablist"] .nav-btn {
-  min-height: 44px;
+  min-height: 46px;
+  position: relative;
+  border: 1px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+nav[role="tablist"] .nav-btn.pt-nav-active {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(249, 115, 22, 0.12) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.48) !important;
+  color: #fde68a !important;
+  font-weight: 800;
+  box-shadow: 0 4px 14px -6px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+nav[role="tablist"] .nav-btn.pt-nav-active::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fbbf24, #fb923c);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+nav[role="tablist"] .nav-btn.pt-nav-active img {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.65));
+}
+
+nav[role="tablist"] .nav-btn.pt-nav-active span {
+  font-weight: 800;
+}
+
+body.theme-light nav[role="tablist"] .nav-btn {
+  color: #475569 !important;
+}
+
+body.theme-light nav[role="tablist"] .nav-btn.pt-nav-active {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(251, 191, 36, 0.10) 100%) !important;
+  border-color: rgba(217, 119, 6, 0.52) !important;
+  color: #b45309 !important;
+  box-shadow: 0 4px 12px -6px rgba(217, 119, 6, 0.42);
+}
+
+body.theme-light #festivalDetailModal > div,
+body.theme-light #tab-jyothishyam-guide .pt-kpi-tile {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a !important;
+  border-color: rgba(217, 119, 6, 0.30) !important;
+}
+
+body.theme-light #festivalDetailModal .bg-white\/5,
+body.theme-light #ptGlobalTodayBanner {
+  background: rgba(255, 251, 235, 0.94) !important;
+  border-color: rgba(217, 119, 6, 0.40) !important;
+  color: #78350f !important;
+}
+
+body.theme-light #matchResultBox .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
 }
 
 #jumpToBottomBanner {
@@ -962,6 +1025,71 @@ body.theme-light #ptNavDrawer .text-purple-200,
 body.theme-light #ptNavDrawer .text-purple-300 { color: #6d28d9 !important; }
 body.theme-light #ptNavDrawer .text-teal-200,
 body.theme-light #ptNavDrawer .text-teal-300 { color: #0f766e !important; }
+body.theme-light #drawerAccountBox {
+  background-image: linear-gradient(155deg, rgba(236, 253, 245, 0.94), rgba(248, 250, 252, 0.96), rgba(238, 242, 255, 0.92)) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+body.theme-light #drawerAccountBox #drawerUserTitle { color: #0f172a !important; }
+body.theme-light #drawerAccountBox #drawerUserSub { color: #475569 !important; }
+body.theme-light #drawerAccountBox #drawerSyncPill {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+  color: #334155 !important;
+}
+body.theme-light #drawerAccountBox #drawerGoogleAuthBtn {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
 
+/* Light Mode contrast: Jyothishyam Beginner's Guide sub-page */
+body.theme-light #tab-jyothishyam-guide .bg-slate-950\/50,
+body.theme-light #tab-jyothishyam-guide .bg-slate-950\/70 {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(217, 119, 6, 0.25) !important;
+  color: #0f172a !important;
+}
+body.theme-light #tab-jyothishyam-guide .bg-indigo-950\/40 {
+  background: rgba(238, 242, 255, 0.92) !important;
+  border-color: rgba(99, 102, 241, 0.28) !important;
+}
+body.theme-light #tab-jyothishyam-guide .bg-white\/5,
+body.theme-light #tab-jyothishyam-guide .bg-white\/10 {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+body.theme-light #tab-jyothishyam-guide .text-slate-200,
+body.theme-light #tab-jyothishyam-guide .text-slate-300 { color: #334155 !important; }
+body.theme-light #tab-jyothishyam-guide .text-purple-200,
+body.theme-light #tab-jyothishyam-guide .text-purple-300 { color: #6d28d9 !important; }
+body.theme-light #tab-jyothishyam-guide .text-amber-200,
+body.theme-light #tab-jyothishyam-guide .text-amber-300 { color: #b45309 !important; }
+body.theme-light #tab-jyothishyam-guide .text-sky-200,
+body.theme-light #tab-jyothishyam-guide .text-sky-300 { color: #0369a1 !important; }
+body.theme-light #tab-jyothishyam-guide .text-emerald-200,
+body.theme-light #tab-jyothishyam-guide .text-emerald-300 { color: #047857 !important; }
+body.theme-light #tab-jyothishyam-guide .text-orange-200 { color: #c2410c !important; }
+body.theme-light #tab-jyothishyam-guide .text-rose-200 { color: #be123c !important; }
+body.theme-light #tab-jyothishyam-guide .text-indigo-200 { color: #4338ca !important; }
 
-
+/* Light Mode contrast: Vivaha Pontana detailed 8-Koota result box */
+body.theme-light #matchResultBox .bg-slate-950\/55 {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+}
+body.theme-light #matchResultBox .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+body.theme-light #matchResultBox .bg-white\/10 {
+  background: rgba(15, 23, 42, 0.10) !important;
+}
+body.theme-light #matchResultBox .text-slate-200,
+body.theme-light #matchResultBox .text-slate-300 { color: #334155 !important; }
+body.theme-light #matchResultBox .text-amber-200,
+body.theme-light #matchResultBox .text-amber-200\/90,
+body.theme-light #matchResultBox .text-amber-300 { color: #b45309 !important; }
+body.theme-light #matchResultBox .text-emerald-200,
+body.theme-light #matchResultBox .text-emerald-300 { color: #047857 !important; }
+body.theme-light #matchResultBox .text-rose-200,
+body.theme-light #matchResultBox .text-rose-300 { color: #be123c !important; }
+body.theme-light #matchResultBox .text-sky-200,
+body.theme-light #matchResultBox .text-sky-300 { color: #0369a1 !important; }
+body.theme-light #matchResultBox .text-pink-300 { color: #be185d !important; }

@@ -62,8 +62,136 @@
     flex-shrink: 0;
   }
 </style>
+<style id="pt-splash-style">
+  #ptSplashOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: radial-gradient(circle at 50% 35%, #1e1b4b 0%, #090d1e 55%, #050711 100%);
+    color: #f8fafc;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+  #ptSplashOverlay.pt-splash-light {
+    background: radial-gradient(circle at 50% 35%, #fff7ed 0%, #fef3c7 45%, #f8fafc 100%);
+    color: #0f172a;
+  }
+  #ptSplashOverlay.pt-splash-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pt-splash-ring {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pt-splash-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 2.5px solid rgba(251, 191, 36, 0.22);
+    border-top-color: #fbbf24;
+    border-right-color: #fb923c;
+    animation: ptSpin 1.1s linear infinite;
+  }
+  .pt-splash-emblem {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.42);
+  }
+  .pt-splash-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pt-splash-sub {
+    font-size: 11px;
+    opacity: 0.72;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pt-splash-bar {
+    width: 140px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .pt-splash-bar > i {
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #fbbf24, #fb923c, #38bdf8);
+    animation: ptSlide 1.15s ease-in-out infinite;
+  }
+  @keyframes ptSpin { to { transform: rotate(360deg); } }
+  @keyframes ptSlide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(320%); }
+  }
+  /* Hide main shell until splash completes so blank headings never flash */
+  html.pt-booting main,
+  html.pt-booting header,
+  html.pt-booting nav[role="tablist"] {
+    opacity: 0;
+  }
+</style>
+<script>
+  (function () {
+    document.documentElement.classList.add('pt-booting');
+    try {
+      window.__ptSplashLight = localStorage.getItem('panchtattva_theme') === 'light';
+      if (window.__ptSplashLight) document.documentElement.classList.add('theme-light-active');
+    } catch (e) {}
+    window.__ptHideSplash = function () {
+      if (window.__ptSplashDone) return;
+      window.__ptSplashDone = true;
+      document.documentElement.classList.remove('pt-booting');
+      var el = document.getElementById('ptSplashOverlay');
+      if (el) {
+        el.classList.add('pt-splash-hidden');
+        setTimeout(function () { if (el.parentNode) el.style.display = 'none'; }, 320);
+      }
+    };
+    setTimeout(window.__ptHideSplash, 4500);
+  })();
+</script>
 </head>
 <body class="min-h-screen antialiased" style="background-color:#090d1e;background-image:linear-gradient(rgba(6,8,19,0.72),rgba(9,13,30,0.86)),url('./bg-panchtattva.jpg');background-size:cover;background-position:center;background-attachment:fixed;">
+
+  <!-- INSTANT COSMIC SPLASH LOADER (ELIMINATES BLANK-HEADING FLASH ON LOAD & REFRESH) -->
+  <div id="ptSplashOverlay" role="status" aria-live="polite" aria-label="Loading PanchTattva">
+    <div class="pt-splash-ring">
+      <div class="pt-splash-emblem">ఓం</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="pt-splash-title">PanchTattva</div>
+      <div class="pt-splash-sub" style="margin-top:4px;">Loading Panchangam &amp; Sky Data…</div>
+    </div>
+    <div class="pt-splash-bar"><i></i></div>
+  </div>
+  <script>if (window.__ptSplashLight) { var _sp = document.getElementById('ptSplashOverlay'); if (_sp) _sp.classList.add('pt-splash-light'); }</script>
 
   <!-- FULL-SCREEN MANDATORY UPDATE POPUP OVERLAY -->
   <div id="swUpdateBanner" role="dialog" aria-modal="true" aria-labelledby="swUpdateTitle" class="hidden fixed inset-0 z-[999] w-screen h-[100dvh] bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
@@ -75,7 +203,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.111</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.112</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -192,9 +320,9 @@
           <span>🛡️ Admin Telemetry &amp; Ops</span>
           <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-100">ADMIN</span>
         </button>
-        <button type="button" onclick="openDrawerFeature('events')" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold flex items-center justify-between">
-          <span id="drawer-lbl-events">🎂 My Birthdays &amp; Personal Events</span>
-          <span class="text-[10px] text-emerald-300">CALENDAR ➔</span>
+        <button type="button" onclick="openDrawerFeature('events')" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold flex items-center justify-between gap-2">
+          <span id="drawer-lbl-events" class="min-w-0">🎂 My Birthdays &amp; Personal Events</span>
+          <span class="text-[10px] text-emerald-300 whitespace-nowrap shrink-0">CALENDAR ➔</span>
         </button>
         <div class="pt-1 space-y-1.5">
           <div class="px-1 text-[10px] uppercase tracking-wider text-slate-400 font-bold">🧰 Tools</div>
@@ -240,12 +368,19 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.111</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.112</span>
       </div>
     </div>
   </aside>
 
   <main class="max-w-lg mx-auto px-3 pt-1 pb-16 space-y-2.5">
+    <div id="ptGlobalTodayBanner" class="hidden rounded-2xl bg-amber-950/75 border border-amber-400/50 px-3 py-2 text-xs text-amber-100 flex items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <img src="./assets/icons/calendar.svg" alt="" class="pt-ico shrink-0" />
+        <span id="ptGlobalTodayText" class="truncate text-[11px] font-semibold">Viewing another date</span>
+      </div>
+      <button type="button" onclick="window.jumpToTodayCalendar && window.jumpToTodayCalendar()" class="pt-press px-2.5 py-1 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-extrabold whitespace-nowrap shrink-0">↺ Go to Today</button>
+    </div>
     <div id="globalAnnouncementBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-rose-500/20 border border-amber-400/45 px-3.5 py-2.5 text-xs text-amber-100 flex items-center justify-between gap-2 shadow">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-base shrink-0">📢</span>
@@ -855,8 +990,8 @@
             <div id="heroTime" class="text-2xl font-mono font-extrabold text-amber-300 leading-none whitespace-nowrap tabular-nums drop-shadow-[0_0_12px_rgba(251,191,36,0.28)]">--:--:--</div>
             <div id="heroDate" class="text-[11px] text-slate-300 whitespace-nowrap">---</div>
             <div class="inline-flex items-center justify-end gap-1.5 px-2 py-1 rounded-full bg-white/5 border border-white/10 mt-0.5">
-              <span id="clockMode12Label" class="text-[9.5px] font-mono text-amber-300 font-bold">12h</span>
-              <input id="clockFormatSlider" type="range" min="0" max="1" step="1" value="0" oninput="toggleClockFormatSlider(this.value)" title="Slide between 12h and 24h clock" class="w-9 h-1.5 accent-amber-400 cursor-pointer" />
+              <span id="clockMode12Label" class="text-[9.5px] font-mono text-slate-400">12h</span>
+              <input id="clockFormatSlider" type="range" min="0" max="1" step="1" value="1" oninput="toggleClockFormatSlider(this.value)" title="Slide between 12h and 24h clock" class="w-9 h-1.5 accent-amber-400 cursor-pointer" />
               <span id="clockModeLabel" class="text-[9.5px] font-mono text-amber-300 font-bold">24h</span>
             </div>
           </div>
@@ -1310,9 +1445,14 @@
         <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
         <div class="relative z-10 space-y-3">
           <div>
-            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/35 font-bold mb-1">
-              <img src="./assets/icons/crystal.svg" alt="" class="pt-ico" /> Brihat Parashara Hora Shastra
-            </span>
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/35 font-bold">
+                <img src="./assets/icons/crystal.svg" alt="" class="pt-ico" /> Brihat Parashara Hora Shastra
+              </span>
+              <button type="button" onclick="window.openJyothishyamGuide && window.openJyothishyamGuide('ALL')" class="pt-press inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[10px] font-extrabold whitespace-nowrap">
+                <img src="./assets/icons/book.svg" alt="" class="pt-ico" /> Beginner&apos;s Guide
+              </button>
+            </div>
             <h2 id="jyHeading" class="text-lg sm:text-xl font-telugu font-extrabold text-white leading-tight tracking-tight">Janma Kundali, Rashi Chart &amp; Personality</h2>
             <p id="jySubDesc" class="text-[11px] text-slate-300 mt-0.5 leading-snug">Enter Date, Time &amp; Place of Birth for Lagna Kundali Chart, Navagraha Sthiti, Janma Rashi, Nakshatra Pada, Gana, Yoni, Nadi &amp; Detailed Nature Analysis.</p>
           </div>
@@ -1390,22 +1530,90 @@
       </div>
 
       <!-- VIVAHA PONTANA -->
-      <div class="pt-home-card glass rounded-3xl p-4 space-y-2.5">
-        <h3 id="lblMatchTitle" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-          <img src="./assets/icons/ring.svg" alt="" class="pt-ico" /> <span>Vivaha Pontana (36 Gunas Ashtakoota)</span>
-        </h3>
+      <div class="pt-home-card glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div>
+            <h3 id="lblMatchTitle" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <img src="./assets/icons/ring.svg" alt="" class="pt-ico" /> <span>Vivaha Pontana (36 Gunas Ashtakoota)</span>
+            </h3>
+            <p class="text-[10.5px] text-slate-400 mt-0.5">Detailed 8-Koota marks &amp; meaning of every match/mismatch</p>
+          </div>
+          <button type="button" onclick="window.openJyothishyamGuide && window.openJyothishyamGuide('MATCHING')" class="pt-press text-[10px] font-bold px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/35 text-purple-200 whitespace-nowrap">What are 36 Gunas?</button>
+        </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
             <label id="lblPartnerDob" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 block mb-1">Partner Date of Birth</label>
             <input id="partnerDob" type="date" value="1997-05-12" class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono font-bold" />
           </div>
-          <div class="flex items-end">
-            <button id="calcMatchBtn" type="button" onclick="renderCompatibility()" class="pt-press w-full py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs">
-              Check Compatibility
-            </button>
+          <div>
+            <label for="partnerTob" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 block mb-1">Partner Time of Birth</label>
+            <input id="partnerTob" type="time" value="08:30" class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono font-bold" />
           </div>
         </div>
-        <div id="matchResultBox" class="text-xs"></div>
+        <button id="calcMatchBtn" type="button" onclick="renderCompatibility()" class="pt-press w-full py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-extrabold text-xs shadow-md">
+          Check Detailed 8-Koota Compatibility
+        </button>
+        <div id="matchResultBox" class="text-xs space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- DEDICATED SUB-PAGE: ZERO-KNOWLEDGE JYOTHISHYAM BEGINNER'S GUIDE -->
+    <section id="tab-jyothishyam-guide" class="hidden space-y-3.5 pb-6">
+      <div class="pt-home-hero glass gold-border rounded-3xl p-4 relative overflow-hidden space-y-3.5 shadow-2xl">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3">
+          <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/35 font-bold">
+                <img src="./assets/icons/book.svg" alt="" class="pt-ico" /> Zero-Knowledge Guide
+              </span>
+              <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">Learn Vedic Jyothishyam Simply</h2>
+              <p class="text-[11px] text-slate-300 leading-snug">No astrology background needed — understand charts, stars, planets, dashas &amp; marriage matching in plain language.</p>
+            </div>
+            <button type="button" onclick="switchTab('jyothishyam')" class="pt-press px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-200 shrink-0 whitespace-nowrap">← Back</button>
+          </div>
+
+          <!-- Topic Filter Pills -->
+          <div id="jyGuideFilterBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[10.5px]">
+            <button type="button" data-jgcat="ALL" onclick="window.setJyGuideFilter && window.setJyGuideFilter('ALL')" class="pt-press px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold shrink-0 whitespace-nowrap">All Topics</button>
+            <button type="button" data-jgcat="BASICS" onclick="window.setJyGuideFilter && window.setJyGuideFilter('BASICS')" class="pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap">Start Here</button>
+            <button type="button" data-jgcat="PILLARS" onclick="window.setJyGuideFilter && window.setJyGuideFilter('PILLARS')" class="pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap">Big 3 &amp; Stars</button>
+            <button type="button" data-jgcat="RASHIS" onclick="window.setJyGuideFilter && window.setJyGuideFilter('RASHIS')" class="pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap">12 Rashis</button>
+            <button type="button" data-jgcat="PLANETS" onclick="window.setJyGuideFilter && window.setJyGuideFilter('PLANETS')" class="pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap">9 Grahas</button>
+            <button type="button" data-jgcat="HOUSES" onclick="window.setJyGuideFilter && window.setJyGuideFilter('HOUSES')" class="pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap">12 Houses</button>
+            <button type="button" data-jgcat="TIME" onclick="window.setJyGuideFilter && window.setJyGuideFilter('TIME')" class="pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap">Dasha &amp; Transits</button>
+            <button type="button" data-jgcat="MATCHING" onclick="window.setJyGuideFilter && window.setJyGuideFilter('MATCHING')" class="pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap">36 Gunas</button>
+          </div>
+
+          <!-- Search Box -->
+          <input id="jyGuideSearchInput" type="search" oninput="window.renderJyGuideView && window.renderJyGuideView()" placeholder="Search Lagna, Sade Sati, Nadi, Dasha, House 7..." class="pt-obs-select w-full bg-slate-950/70 border border-white/15 rounded-2xl px-3.5 py-2 text-xs text-white placeholder-slate-400" />
+
+          <!-- Visual South Indian Chart Cheat-Sheet -->
+          <div class="p-3 rounded-2xl bg-slate-950/50 border border-amber-400/25 space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Visual Map: Fixed South Indian Rashi Chart (Clockwise →)</div>
+            <div class="grid grid-cols-4 gap-1 text-[9.5px] font-mono text-center">
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-sky-200">Meena<br><span class="text-[8px] text-slate-400">12</span></div>
+              <div class="p-1.5 rounded-lg bg-amber-500/20 border border-amber-400/45 text-amber-200 font-bold">Mesha ★<br><span class="text-[8px]">1 (Start)</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-emerald-200">Vrishabha<br><span class="text-[8px] text-slate-400">2</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-purple-200">Mithuna<br><span class="text-[8px] text-slate-400">3</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-emerald-200">Kumbha<br><span class="text-[8px] text-slate-400">11</span></div>
+              <div class="col-span-2 row-span-2 p-2 rounded-xl bg-indigo-950/40 border border-indigo-400/25 flex flex-col items-center justify-center text-[9.5px] text-slate-200">
+                <strong class="text-amber-300">Read Clockwise ↻</strong>
+                <span class="text-[8.5px] text-slate-300 mt-0.5 leading-tight">Find “Lagna” = House 1.<br>Count right → down → left → up!</span>
+              </div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-sky-200">Karkataka<br><span class="text-[8px] text-slate-400">4</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-amber-200">Makara<br><span class="text-[8px] text-slate-400">10</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-orange-200">Simha<br><span class="text-[8px] text-slate-400">5</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-rose-200">Dhanu<br><span class="text-[8px] text-slate-400">9</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-indigo-200">Vrishchika<br><span class="text-[8px] text-slate-400">8</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-emerald-200">Tula<br><span class="text-[8px] text-slate-400">7</span></div>
+              <div class="p-1.5 rounded-lg bg-white/5 border border-white/10 text-sky-200">Kanya<br><span class="text-[8px] text-slate-400">6</span></div>
+            </div>
+          </div>
+
+          <div id="jyGuideContentBox" class="space-y-2.5"></div>
+        </div>
       </div>
     </section>
 
@@ -1599,7 +1807,7 @@
             <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-400/35 font-bold">
               <img src="./assets/icons/calendar.svg" alt="" class="pt-ico" /> Festival Calendar
             </span>
-            <button type="button" onclick="jumpToTodayCalendar()" class="pt-press px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 text-[10px] font-extrabold">Today</button>
+            <button id="calTodayBtn" type="button" onclick="jumpToTodayCalendar()" class="pt-press px-3 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 text-[10px] font-extrabold whitespace-nowrap">Today</button>
           </div>
           <div class="flex items-center justify-between gap-2 mb-2 p-1 rounded-2xl bg-white/5 border border-white/10">
             <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" class="pt-press px-3 py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-xs font-bold text-slate-200">◀</button>
@@ -1609,7 +1817,7 @@
             </div>
             <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" class="pt-press px-3 py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-xs font-bold text-slate-200">▶</button>
           </div>
-          <p id="calHintText" class="text-[10px] text-slate-300 text-center mb-2.5">Tap any date below to inspect its complete Panchangam, Festivals &amp; Puranic Story</p>
+          <p id="calHintText" class="text-[10px] text-slate-300 text-center mb-2.5">Tap any date for Panchangam, or tap any festival below for full details popup</p>
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-2.5 pb-0.5">
             <button type="button" data-calvrat="ALL" onclick="setCalVratFilter('ALL')" class="calvrat-chip pt-press px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] shrink-0">All Days</button>
             <button type="button" data-calvrat="FEST" onclick="setCalVratFilter('FEST')" class="calvrat-chip pt-press px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold text-[10px] shrink-0">🎉 Festivals</button>
@@ -1627,49 +1835,43 @@
 
       <div id="selectedDateDetailCard" class="space-y-3"></div>
 
+      <!-- SINGLE UNIFIED FESTIVALS & PANDUGALU LIST (2026–2075) -->
       <div class="pt-home-card glass rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <h3 id="lblFestivalList" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-            <img src="./assets/icons/diya.svg" alt="" class="pt-ico shrink-0" /> <span>Complete Pandugalu &amp; Vratams</span>
+            <img src="./assets/icons/diya.svg" alt="" class="pt-ico shrink-0" /> <span>Pandugalu &amp; Festivals</span>
           </h3>
+          <span id="fiftyYearCountBadge" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 shrink-0">2026</span>
         </div>
-        <input id="festivalSearchInput" type="search" oninput="renderFestivals()" placeholder="Filter 2026–27 featured festivals &amp; Puranic stories..." class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-2xl px-3.5 py-2 text-xs text-white" />
 
-        <!-- MOON PHASE & 50-YEAR FESTIVAL / VRATAM QUICK-SEARCH (2026–2075) -->
-        <div id="moonAndFiftyYearSearchBox" class="p-3.5 rounded-2xl bg-indigo-950/35 border border-indigo-400/30 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-300/30 flex items-center justify-center shrink-0">
-                <span id="moonWidgetEmoji" class="text-2xl leading-none">🌕</span>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[9.5px] uppercase tracking-wider text-indigo-300 font-bold">Lunar Phase &amp; 50-Year Search</div>
-                <div id="moonWidgetDetail" class="text-xs font-extrabold text-white leading-snug">Loading lunar phase...</div>
-              </div>
+        <!-- Compact Lunar Phase Strip -->
+        <div id="moonAndFiftyYearSearchBox" class="p-3 rounded-2xl bg-indigo-950/35 border border-indigo-400/30 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-2xl bg-indigo-500/20 border border-indigo-300/30 flex items-center justify-center shrink-0">
+              <span id="moonWidgetEmoji" class="text-xl leading-none">🌕</span>
             </div>
-            <span id="moonWidgetIllum" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 shrink-0">--%</span>
-          </div>
-          <div class="flex gap-1.5">
-            <input id="fiftyYearFestSearchInput" type="search" oninput="renderFiftyYearSearchResults(this.value)" placeholder="Search 2026–2075: Bonalu, Bathukamma, Ugadi, Ekadashi..." class="pt-obs-select w-full bg-slate-950/85 border border-indigo-400/35 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400" />
-          </div>
-          <div id="fiftyYearSearchResults" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-amber-950/25 border border-amber-400/30 space-y-2">
-          <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-[9.5px] uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1">
-                <img src="./assets/icons/calendar.svg" alt="" class="pt-ico" /> 50-Year Panchangam Archive (2026–2075)
-              </div>
-              <div id="fiftyYearTitle" class="text-xs font-extrabold text-white mt-0.5">Tap a Year Below to View Accurate Festival Dates</div>
+              <div class="text-[9px] uppercase tracking-wider text-indigo-300 font-bold">Lunar Phase</div>
+              <div id="moonWidgetDetail" class="text-xs font-extrabold text-white leading-snug">Loading lunar phase...</div>
             </div>
-            <span id="fiftyYearCountBadge" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 shrink-0">2026</span>
           </div>
-          <div id="fiftyYearButtonsGrid" class="flex gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
-          <div id="fiftyYearFestivalsPanel" class="space-y-1.5 pt-1"></div>
+          <span id="moonWidgetIllum" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 shrink-0">--%</span>
         </div>
 
-        <div id="festivalList" class="space-y-3"></div>
+        <!-- Year Selector Strip (2026–2075) -->
+        <div class="space-y-1.5">
+          <div id="fiftyYearTitle" class="text-[10.5px] font-bold text-slate-300">Select Year (2026–2075) — One Clean Festival List</div>
+          <div id="fiftyYearButtonsGrid" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        </div>
+
+        <!-- Unified Search Box -->
+        <input id="festivalSearchInput" type="search" oninput="renderFestivals()" placeholder="Search festivals in selected year (Ugadi, Bonalu, Diwali...)" class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400" />
+        <!-- Keep hidden compat nodes for any legacy calls -->
+        <div id="fiftyYearSearchResults" class="hidden"></div>
+        <div id="fiftyYearFestivalsPanel" class="hidden"></div>
+
+        <!-- Single Deduplicated Festival Cards List -->
+        <div id="festivalList" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -1699,7 +1901,7 @@
                 <select id="pcalYearJump" onchange="jumpPersonalCalYear(this.value)" class="pt-obs-select bg-slate-900/90 border border-emerald-400/35 rounded-xl px-2 py-0.5 text-xs font-mono font-bold text-emerald-200"></select>
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="jumpPersonalCalToday()" class="pt-press px-2 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-[10px] font-extrabold">Today</button>
+                <button id="pcalTodayBtn" type="button" onclick="jumpPersonalCalToday()" class="pt-press px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-[10px] font-extrabold whitespace-nowrap">Today</button>
                 <button type="button" onclick="shiftPersonalCalMonth(1)" class="pt-press px-3 py-1.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-xs font-bold text-slate-200">▶</button>
               </div>
             </div>
@@ -1732,7 +1934,10 @@
               <input id="peTitleInput" type="text" placeholder="Name / Event (e.g. Birthday / Anniversary)" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
             </div>
             <div class="space-y-1">
-              <label for="peDateInput" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 pl-0.5">Date</label>
+              <div class="flex items-center justify-between gap-1">
+                <label for="peDateInput" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 pl-0.5">Date</label>
+                <button type="button" onclick="window.setTodayOnInput && window.setTodayOnInput('peDateInput')" class="text-[9.5px] font-bold text-emerald-300 hover:underline">Today</button>
+              </div>
               <input id="peDateInput" type="date" class="pt-obs-select w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
             </div>
             <div class="space-y-1">
@@ -2074,8 +2279,9 @@
               </span>
               <div class="text-[10.5px] text-slate-300 pl-0.5" data-i18n="money.subtitle">Bank &amp; Cash balance • Debts • Access 125 fuel</div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <input id="moneyMonthInput" type="month" onchange="window.renderMoneyHub && window.renderMoneyHub()" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-[11px] text-amber-200 font-mono" />
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <input id="moneyMonthInput" type="month" onchange="window.renderMoneyHub && window.renderMoneyHub(); window.syncMoneyTodayBtn && window.syncMoneyTodayBtn();" class="pt-obs-select bg-slate-950/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-[11px] text-amber-200 font-mono" />
+              <button id="moneyThisMonthBtn" type="button" onclick="window.jumpMoneyToCurrentMonth && window.jumpMoneyToCurrentMonth()" class="hidden pt-press px-2.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-[10px] font-extrabold whitespace-nowrap">↺ This Month</button>
               <button type="button" onclick="window.exportMoneyCsv && window.exportMoneyCsv()" class="pt-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold whitespace-nowrap" data-i18n="money.export_csv"><img src="./assets/icons/export.svg" alt="" class="pt-ico" /> Export CSV</button>
             </div>
           </div>
@@ -2610,7 +2816,7 @@
             </span>
             <div class="flex items-center justify-between py-1.5 border-b border-white/5">
               <span class="text-slate-100 font-medium">24-Hour Time Format</span>
-              <button id="settings24hBtn" type="button" onclick="toggleClockFormatSlider(use24HourClock ? '0' : '1'); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] font-bold text-slate-300">12h</button>
+              <button id="settings24hBtn" type="button" onclick="toggleClockFormatSlider(use24HourClock ? '0' : '1'); syncSettingsUi();" class="pt-press px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/45 font-mono text-[11px] font-bold text-amber-200">24h</button>
             </div>
             <div class="flex items-center justify-between py-1.5 border-b border-white/5">
               <span class="text-slate-100 font-medium">Elder Mode (Large Text)</span>
@@ -2799,24 +3005,37 @@
     </div>
   </div>
 
+  <!-- Big Full-App-Screen Festival Details Popup Modal -->
+  <div id="festivalDetailModal" onclick="if (event.target === this) window.closeFestivalDetailModal && window.closeFestivalDetailModal()" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-md p-2.5 sm:p-4 flex items-center justify-center">
+    <div class="w-full max-w-2xl max-h-[92dvh] flex flex-col rounded-3xl bg-gradient-to-b from-slate-900 via-[#0d142d] to-indigo-950/95 border border-amber-400/50 shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden text-white">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/15 shrink-0 bg-slate-950/40">
+        <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-extrabold text-amber-300">
+          <img src="./assets/icons/diya.svg" alt="" class="pt-ico" /> <span id="festModalHeaderTag">Festival Details &amp; Guide</span>
+        </span>
+        <button type="button" onclick="window.closeFestivalDetailModal && window.closeFestivalDetailModal()" class="pt-press px-3 py-1.5 rounded-full bg-white/10 hover:bg-amber-500 hover:text-slate-950 border border-white/15 text-xs font-bold whitespace-nowrap">✕ Close</button>
+      </div>
+      <div id="festivalDetailModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs"></div>
+    </div>
+  </div>
+
   <!-- Bottom 6-Tab Navigation -->
   <nav role="tablist" aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 px-1 py-1.5 grid grid-cols-6 gap-0.5 items-center" style="padding-bottom: max(6px, env(safe-area-inset-bottom));">
-    <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-amber-400 min-w-0">
+    <button type="button" data-tab="home" aria-selected="true" onclick="switchTab('home')" class="nav-btn pt-nav-active flex flex-col items-center justify-center py-1 rounded-xl text-amber-400 min-w-0">
       <img src="./assets/icons/home.svg" alt="Home" class="pt-ico pt-ico-nav" /><span id="nav-lbl-home" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Home</span>
     </button>
-    <button type="button" data-tab="clock" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
+    <button type="button" data-tab="clock" aria-selected="false" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
       <img src="./assets/icons/globe.svg" alt="Clock" class="pt-ico pt-ico-nav" /><span id="nav-lbl-clock" data-i18n="nav.clock" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Clock</span>
     </button>
-    <button type="button" data-tab="panchangam" onclick="switchTab('panchangam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
+    <button type="button" data-tab="panchangam" aria-selected="false" onclick="switchTab('panchangam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
       <img src="./assets/icons/diya.svg" alt="Panchang" class="pt-ico pt-ico-nav" /><span id="nav-lbl-panchangam" data-i18n="nav.panchangam" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Panchang</span>
     </button>
-    <button type="button" data-tab="jyothishyam" onclick="switchTab('jyothishyam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
+    <button type="button" data-tab="jyothishyam" aria-selected="false" onclick="switchTab('jyothishyam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
       <img src="./assets/icons/crystal.svg" alt="Jyothish" class="pt-ico pt-ico-nav" /><span id="nav-lbl-jyothishyam" data-i18n="nav.jyothishyam" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Jyothish</span>
     </button>
-    <button type="button" data-tab="temples" onclick="switchTab('temples')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
+    <button type="button" data-tab="temples" aria-selected="false" onclick="switchTab('temples')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
       <img src="./assets/icons/temple.svg" alt="Temples" class="pt-ico pt-ico-nav" /><span id="nav-lbl-temples" data-i18n="nav.temples" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Temples</span>
     </button>
-    <button type="button" data-tab="festivals" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
+    <button type="button" data-tab="festivals" aria-selected="false" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
       <img src="./assets/icons/calendar.svg" alt="Festivals" class="pt-ico pt-ico-nav" /><span id="nav-lbl-festivals" data-i18n="nav.festivals" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Festivals</span>
     </button>
   </nav>
@@ -2830,6 +3049,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="./js/astronomy-engine.js"></script>
+  <script src="./js/features.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/i18n.js"></script>
   <script src="./js/money.js"></script>

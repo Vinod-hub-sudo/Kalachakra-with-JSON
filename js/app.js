@@ -79,7 +79,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         calcBtn: '🔮 Generate Full Janma Kundali, Chart & Personality',
         rashiHeading: 'Rashi Phalalu (Daily • Monthly • Quarterly • Yearly)',
         matchTitle: '💑 Vivaha Pontana (36 Gunas Ashtakoota)',
-        partnerDob: 'Partner Date of Birth', matchBtn: 'Check Compatibility',
+        partnerDob: 'Partner Date of Birth', matchBtn: 'Check Detailed 8-Koota Compatibility',
         templeHeading: 'Sacred Temples of India',
         calHint: 'Tap any date below to inspect its complete Panchangam, Festivals & Puranic Story',
         festListTitle: 'Complete Pandugalu & Vratams (Full Puranic Stories)'
@@ -1227,6 +1227,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (typeof updateAuthUiState === 'function') updateAuthUiState(window.PT_AUTH_USER);
       if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
       if (typeof renderJathakam === 'function') renderJathakam();
+      if (typeof renderCompatibility === 'function' && document.getElementById('matchResultBox')?.innerHTML.trim()) renderCompatibility();
+      if (typeof window.renderJyGuideView === 'function' && document.getElementById('jyGuideContentBox')) window.renderJyGuideView();
       if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
       if (typeof renderPersonalCalendar === 'function') renderPersonalCalendar();
       if (typeof renderPersonalEventsList === 'function') renderPersonalEventsList();
@@ -1282,7 +1284,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       } catch (e) {}
     })();
     
-    const VALID_TABS = ['home', 'clock', 'panchangam', 'jyothishyam', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'money'];
+    const VALID_TABS = ['home', 'clock', 'panchangam', 'jyothishyam', 'jyothishyam-guide', 'temples', 'festivals', 'events', 'settings', 'about', 'admin', 'mantras', 'money'];
     const ptTabStack = ['home'];
     let ptHandlingPop = false;
 
@@ -1345,9 +1347,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (el) el.classList.toggle('hidden', t !== tabId);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
+        const active = btn.dataset.tab === tabId || (tabId === 'jyothishyam-guide' && btn.dataset.tab === 'jyothishyam');
+        btn.classList.toggle('pt-nav-active', active);
         btn.classList.toggle('text-amber-400', active);
         btn.classList.toggle('text-slate-400', !active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
       if (tabId === 'home' && typeof window.renderHomeDashboard === 'function') window.renderHomeDashboard();
       if (tabId === 'panchangam' && typeof renderAll === 'function') renderAll();
@@ -1356,6 +1360,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         if (typeof renderSavedJyProfiles === 'function') renderSavedJyProfiles();
         if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
         if (typeof renderJathakam === 'function') renderJathakam();
+      }
+      if (tabId === 'jyothishyam-guide' && typeof window.renderJyGuideView === 'function') {
+        window.renderJyGuideView();
       }
       if (typeof recordPtFeatureUsage === 'function') {
         recordPtFeatureUsage('Tab: ' + tabId);
@@ -2605,9 +2612,10 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       syncLocationAcrossAllTabs(parseFloat(latStr), parseFloat(lonStr), name, tz || 'Asia/Kolkata');
     };
 
-    let use24HourClock = false;
+    let use24HourClock = true;
     try {
-      use24HourClock = localStorage.getItem('panchtattva_24h_clock') === '1';
+      const savedClockFmt = localStorage.getItem('panchtattva_24h_clock');
+      use24HourClock = savedClockFmt === null ? true : (savedClockFmt === '1');
     } catch (e) {}
 
     window.toggleClockFormatSlider = (val) => {
@@ -3088,7 +3096,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
     window.selectFestivalYear = (yr) => {
       selectedFiftyYear = yr;
-      renderFiftyYearArchive();
+      if (typeof renderFestivals === 'function') renderFestivals();
+      else renderFiftyYearArchive();
     };
 
     window.jumpToFestivalDate = (isoDate) => {
@@ -4057,7 +4066,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               'నూతన ఆలోచనలు, మానవత్వం, నిష్పాక్షికత, దూరదృష్టి',
               'కరుణ, సృజనాత్మకత, ఆధ్యాత్మిక లోతు, సౌమ్యత'
             ];
-            return `ప్రధాన బలాలు: ${moonPersonality.strengthsTe || RASHI_STR_TE[rashiIdx] || moonPersonality.strengthsEn} • లగ్న బలం: ${lagnaPersonality.strengthsTe || RASHI_STR_TE[lagnaIdx] || lagnaPersonality.strengthsEn}`;
+            return `ప్రధాన బలాలు: ${moonPersonality.strengthsTe || RASHI_STR_TE[p.rashiIdx] || moonPersonality.strengthsEn} • లగ్న బలం: ${lagnaPersonality.strengthsTe || RASHI_STR_TE[lagnaIdx] || lagnaPersonality.strengthsEn}`;
           })(),
           luckyEn: moonPersonality.luckyEn,
           luckyTe: moonPersonality.luckyTe
@@ -4467,15 +4476,128 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
 
     window.renderCompatibility = () => {
-      const c1 = computeBirthChart(document.getElementById('jyDob').value, document.getElementById('jyTob').value || '08:30', document.getElementById('jyPlace').value);
-      const c2 = computeBirthChart(document.getElementById('partnerDob').value, '08:30', document.getElementById('jyPlace').value);
-      const gunas = Math.min(36, (c1.nadi !== c2.nadi ? 8 : 0) + (c1.gana === c2.gana ? 6 : 4) + ([1,5,7,11].includes((c2.rashiIdx - c1.rashiIdx + 12) % 12) ? 0 : 7) + 12.5);
-      document.getElementById('matchResultBox').innerHTML = `
-        <div class="p-3 rounded-xl bg-white/5 border border-emerald-400/30 space-y-1">
-          <div class="font-bold text-emerald-300">Ashtakoota Score: ${gunas} / 36 Gunas (${gunas >= 18 ? 'Compatible Match' : 'Consult Siddhanti'})</div>
-          <div class="text-[11px] text-slate-300">Native: ${c1.rashi} (${c1.nakshatra.split('(')[0].trim()}) • Partner: ${c2.rashi} (${c2.nakshatra.split('(')[0].trim()})</div>
+      const box = document.getElementById('matchResultBox');
+      if (!box) return;
+      const isTe = currentLang === 'te';
+      try {
+      const dob1 = document.getElementById('jyDob')?.value || '1995-10-15';
+      const tob1 = document.getElementById('jyTob')?.value || '08:30';
+      const place = document.getElementById('jyPlace')?.value || '17.3850|78.4867|Hyderabad / Secunderabad';
+      const dob2 = document.getElementById('partnerDob')?.value || '1997-05-12';
+      const tob2 = document.getElementById('partnerTob')?.value || '08:30';
+
+      const c1 = computeBirthChart(dob1, tob1, place);
+      const c2 = computeBirthChart(dob2, tob2, place);
+
+      const res = (typeof window.computeAshtakootaDetailed === 'function')
+        ? window.computeAshtakootaDetailed(c1, c2, isTe)
+        : null;
+
+      if (!res) {
+        const gunas = Math.min(36, (c1.nadi !== c2.nadi ? 8 : 0) + (c1.gana === c2.gana ? 6 : 4) + ([1,5,7,11].includes((c2.rashiIdx - c1.rashiIdx + 12) % 12) ? 0 : 7) + 12.5);
+        box.innerHTML = `<div class="p-3 rounded-xl bg-white/5 border border-emerald-400/30"><div class="font-bold text-emerald-300">Ashtakoota Score: ${gunas} / 36 Gunas</div></div>`;
+        return;
+      }
+
+      const pct = Math.min(100, Math.round((res.total / 36) * 100));
+      let verdictTitle, verdictSub, barGrad, borderCls, badgeCls;
+      if (res.total >= 28) {
+        verdictTitle = isTe ? 'ఉత్తమ పొంతన (అత్యుత్తమం)' : 'Uttama Match (Excellent)';
+        verdictSub = isTe ? 'శారీరక, మానసిక, కుటుంబ అనుకూలత చాలా బాగుంది.' : 'Strong emotional, mental, family & health harmony across key Kootas.';
+        barGrad = 'from-emerald-400 to-teal-400'; borderCls = 'border-emerald-400/45'; badgeCls = 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40';
+      } else if (res.total >= 21) {
+        verdictTitle = isTe ? 'మధ్యమ పొంతన (మంచిది)' : 'Madhyama Match (Good)';
+        verdictSub = isTe ? 'వివాహానికి మంచి పొంతన; తక్కువ స్కోరు కూటాలపై పరస్పర అవగాహన మేలు.' : 'Good compatibility; review any lower-scoring Kootas below for mindful harmony.';
+        barGrad = 'from-sky-400 to-emerald-400'; borderCls = 'border-sky-400/40'; badgeCls = 'bg-sky-500/20 text-sky-200 border-sky-400/35';
+      } else if (res.total >= 18) {
+        verdictTitle = isTe ? 'సాధారణ పొంతన (ఆమోదయోగ్యం)' : 'Sadharan Match (Acceptable)';
+        verdictSub = isTe ? 'కనీస పొంతన ఉంది; నాడి/భకూట్ దోషాలు ఉంటే సిద్ధాంతి సలహా తీసుకోండి.' : 'Meets the 18-Guna minimum; check Nadi/Bhakoot Dosha cancellations with a Siddhanti.';
+        barGrad = 'from-amber-400 to-yellow-400'; borderCls = 'border-amber-400/40'; badgeCls = 'bg-amber-500/20 text-amber-200 border-amber-400/35';
+      } else {
+        verdictTitle = isTe ? 'తక్కువ పొంతన (సిద్ధాంతి సలహా అవసరం)' : 'Low Score — Consult Siddhanti';
+        verdictSub = isTe ? 'ముఖ్యమైన కూటాలలో దోషాలు ఉన్నాయి. నవాంశ చక్రం & దోష భంగాన్ని పరిశీలించండి.' : 'Below 18 Gunas; evaluate Navamsa, Lagna strength & Dosha cancellations with a qualified astrologer.';
+        barGrad = 'from-rose-500 to-orange-400'; borderCls = 'border-rose-400/45'; badgeCls = 'bg-rose-500/20 text-rose-200 border-rose-400/40';
+      }
+
+      const kootaCardsHtml = res.kootas.map(k => {
+        const kPct = Math.round((k.score / k.max) * 100);
+        const isFull = k.score >= k.max;
+        const isZero = k.score <= 0;
+        const statusLabel = isFull
+          ? (isTe ? '✓ పూర్తిగా కలిసింది' : '✓ Matched')
+          : isZero
+            ? (isTe ? '✕ కలవలేదు' : '✕ Unmatched')
+            : (isTe ? '◐ పాక్షిక పొంతన' : '◐ Partial');
+        const statusCls = isFull
+          ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35'
+          : isZero
+            ? 'bg-rose-500/20 text-rose-200 border-rose-400/35'
+            : 'bg-amber-500/20 text-amber-200 border-amber-400/35';
+        const kBarColor = isFull ? 'bg-emerald-400' : isZero ? 'bg-rose-400' : 'bg-amber-400';
+        const significance = (isFull || (!isZero && k.score >= k.max * 0.5)) ? k.matchedText : k.unmatchedText;
+        const sigLabel = isFull
+          ? (isTe ? 'కలిసిన ప్రాధాన్యత:' : 'Significance of Match:')
+          : isZero
+            ? (isTe ? 'కలవకపోతే ప్రభావం / పరిహారం:' : 'If Unmatched — What It Means:')
+            : (isTe ? 'పాక్షిక ఫలితం & సూచన:' : 'Partial Match Insight:');
+        return `
+          <div class="p-3 rounded-2xl bg-white/5 border ${isZero ? 'border-rose-400/30' : isFull ? 'border-emerald-400/25' : 'border-amber-400/25'} space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-white text-xs">${isTe ? k.nameTe : k.nameEn}</div>
+                <div class="text-[10.5px] text-amber-200/90 mt-0.5 leading-snug">${k.pair}</div>
+              </div>
+              <div class="text-right shrink-0 space-y-1">
+                <div class="font-mono font-extrabold text-sm ${isFull ? 'text-emerald-300' : isZero ? 'text-rose-300' : 'text-amber-300'}">${Number.isInteger(k.score) ? k.score : k.score.toFixed(1)}<span class="text-[10px] text-slate-400"> / ${k.max}</span></div>
+                <span class="inline-block text-[9px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${statusCls}">${statusLabel}</span>
+              </div>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full ${kBarColor}" style="width:${Math.max(isZero ? 4 : 10, kPct)}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-200 leading-relaxed pt-0.5">
+              <strong class="${isZero ? 'text-rose-300' : isFull ? 'text-emerald-300' : 'text-amber-200'}">${sigLabel}</strong> ${significance}
+            </p>
+          </div>
+        `;
+      }).join('');
+
+      const scoreFmt = Number.isInteger(res.total) ? res.total : res.total.toFixed(1);
+      box.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-slate-950/55 border ${borderCls} space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'మొత్తం అష్టకూట స్కోరు' : 'Total Ashtakoota Score'}</div>
+              <div class="text-xl font-mono font-extrabold text-white leading-tight mt-0.5">${scoreFmt} <span class="text-xs text-slate-400 font-semibold">/ 36 ${isTe ? 'గుణాలు' : 'Gunas'}</span></div>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full border ${badgeCls} text-right">${verdictTitle}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r ${barGrad}" style="width:${pct}%"></div>
+          </div>
+          <p class="text-[11px] text-slate-200 leading-snug">${verdictSub}</p>
+          <div class="grid grid-cols-2 gap-1.5 text-[10.5px] pt-1">
+            <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-[9px] uppercase font-bold text-sky-300">${isTe ? 'మొదటి జాతకం (వరుడు/వధువు)' : 'Native'}</div>
+              <div class="font-bold text-white mt-0.5">${c1.rashi}</div>
+              <div class="text-slate-300">${c1.nakshatra.split('(')[0].trim()} • ${c1.gana}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-[9px] uppercase font-bold text-pink-300">${isTe ? 'భాగస్వామి' : 'Partner'}</div>
+              <div class="font-bold text-white mt-0.5">${c2.rashi}</div>
+              <div class="text-slate-300">${c2.nakshatra.split('(')[0].trim()} • ${c2.gana}</div>
+            </div>
+          </div>
         </div>
+        <div class="text-[10px] uppercase tracking-wider font-extrabold text-amber-300 pt-1">
+          ${isTe ? '8 కూటాల పూర్తి మార్కులు & విశ్లేషణ' : 'Section-by-Section 8-Koota Breakdown'}
+        </div>
+        <div class="space-y-2">${kootaCardsHtml}</div>
       `;
+      } catch (err) {
+        console.error('Vivaha Pontana compatibility error:', err);
+        box.innerHTML = `<div class="p-3 rounded-xl bg-rose-500/15 border border-rose-400/35 text-xs text-rose-200">${isTe ? 'పొంతన గణించడంలో లోపం జరిగింది. దయచేసి తేదీ & సమయాన్ని మళ్లీ తనిఖీ చేయండి.' : 'Could not calculate compatibility. Please double-check both birth dates and times.'}</div>`;
+      }
     };
 
     // 7. Temples + Live GPS + Custom City Geocoding (Nominatim OpenStreetMap) + Sightseeing
@@ -8029,19 +8151,169 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     let expandedFestivalKey = null;
     const makeFestivalKey = (f) => `${f.date}|${f.en || f.te || ''}`;
 
+    window._ptFestivalCache = window._ptFestivalCache || {};
+
+    window.setTodayOnInput = (elId) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const now = new Date();
+      el.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    window.syncGlobalTodayBanner = () => {
+      const isTe = currentLang === 'te';
+      const curIso = datePicker ? datePicker.value : todayStr;
+      const isOtherDate = Boolean(curIso && curIso !== todayStr);
+      const banner = document.getElementById('ptGlobalTodayBanner');
+      const txt = document.getElementById('ptGlobalTodayText');
+      if (banner) {
+        banner.classList.toggle('hidden', !isOtherDate);
+        if (isOtherDate && txt) {
+          const dtInfo = formatDateWithDay(curIso);
+          txt.textContent = isTe ? `చూస్తున్న తేదీ: ${dtInfo.datePart}` : `Viewing: ${dtInfo.full}`;
+        }
+      }
+      const calTodayBtn = document.getElementById('calTodayBtn');
+      if (calTodayBtn) {
+        const now = new Date();
+        const isAway = isOtherDate || calViewYear !== now.getFullYear() || calViewMonth !== now.getMonth();
+        calTodayBtn.textContent = isAway ? (isTe ? '↺ ఈరోజుకి' : '↺ Go to Today') : (isTe ? 'ఈరోజు' : 'Today');
+        calTodayBtn.className = isAway
+          ? 'pt-press px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold whitespace-nowrap shadow-sm'
+          : 'pt-press px-3 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 text-[10px] font-extrabold whitespace-nowrap';
+      }
+      const pTodayBtn = document.getElementById('panchStepTodayBtn');
+      if (pTodayBtn) {
+        pTodayBtn.textContent = isOtherDate ? (isTe ? '↺ ఈరోజుకి' : '↺ Go to Today') : (isTe ? 'ఈరోజు' : 'Today');
+        pTodayBtn.className = isOtherDate
+          ? 'pt-press px-4 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-extrabold shadow-sm transition whitespace-nowrap'
+          : 'pt-press px-4 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-[11px] font-extrabold text-amber-200 transition whitespace-nowrap';
+      }
+    };
+
+    window._activeJyGuideFilter = 'ALL';
+    window.renderJyGuideView = () => {
+      const box = document.getElementById('jyGuideContentBox');
+      if (!box || typeof window.renderJyothishyamGuideContent !== 'function') return;
+      const q = document.getElementById('jyGuideSearchInput')?.value || '';
+      box.innerHTML = window.renderJyothishyamGuideContent(window._activeJyGuideFilter || 'ALL', q);
+    };
+    window.setJyGuideFilter = (cat) => {
+      window._activeJyGuideFilter = cat || 'ALL';
+      document.querySelectorAll('#jyGuideFilterBar [data-jgcat]').forEach(btn => {
+        const active = btn.getAttribute('data-jgcat') === window._activeJyGuideFilter;
+        btn.className = active
+          ? 'pt-press px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold shrink-0 whitespace-nowrap'
+          : 'pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold shrink-0 whitespace-nowrap';
+      });
+      window.renderJyGuideView();
+    };
+    window.openJyothishyamGuide = (cat = 'ALL') => {
+      window.switchTab('jyothishyam-guide');
+      window.setJyGuideFilter(cat || 'ALL');
+    };
+
+    window.closeFestivalDetailModal = () => {
+      const m = document.getElementById('festivalDetailModal');
+      if (m) m.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const fm = document.getElementById('festivalDetailModal');
+        if (fm && !fm.classList.contains('hidden')) window.closeFestivalDetailModal();
+      }
+    });
+
+    window.openFestivalDetailModal = (festCacheId) => {
+      const f = (window._ptFestivalCache && window._ptFestivalCache[festCacheId]) || null;
+      const modal = document.getElementById('festivalDetailModal');
+      const body = document.getElementById('festivalDetailModalBody');
+      if (!f || !modal || !body) return;
+
+      const isTe = currentLang === 'te';
+      const isNat = f.category === 'national';
+      const dtInfo = formatDateWithDay(f.date);
+      const displayEn = formatFestivalDisplayTitle(f.en || f.te || f.key || '');
+      const displayTe = f.te || '';
+      const primaryTitle = isTe ? (displayTe || displayEn) : displayEn;
+      const secondaryTitle = isTe ? displayEn : (displayTe && displayTe !== displayEn ? displayTe : '');
+      const iconHtml = renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'w-11 h-11 rounded-2xl object-contain shrink-0');
+      const d = (typeof window.getStructuredFestivalDetails === 'function')
+        ? window.getStructuredFestivalDetails(f, isTe)
+        : { history: f.desc || '', why: f.desc || '', todo: '', famous: f.desc || '', rituals: '' };
+
+      const shareText = encodeURIComponent(`${primaryTitle}\n${dtInfo.full}\n\nHistory: ${d.history}\nWhy Celebrated: ${d.why}\nThings to Do: ${d.todo}\nFamous For: ${d.famous}\nRituals: ${d.rituals}`);
+      const safeTitle = String(primaryTitle).replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+
+      const hdrTag = document.getElementById('festModalHeaderTag');
+      if (hdrTag) hdrTag.textContent = isTe ? (isNat ? 'జాతీయ పండుగ వివరాలు' : 'పండుగ పూర్తి వివరాలు') : (isNat ? 'National Festival Guide' : 'Complete Festival Guide');
+
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl ${isNat ? 'bg-sky-500/15 border border-sky-400/35' : 'bg-amber-500/15 border border-amber-400/35'} flex items-start gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-slate-950/35 border border-white/15 flex items-center justify-center shrink-0">
+            ${iconHtml}
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[9.5px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-full ${isNat ? 'bg-sky-500/25 text-sky-200 border border-sky-400/35' : 'bg-amber-500/25 text-amber-200 border border-amber-400/35'}">
+                ${isNat ? (isTe ? 'జాతీయ పండుగ' : 'National') : (isTe ? 'పండుగ & వ్రతం' : 'Religious Festival')}
+              </span>
+              <span class="text-[10.5px] font-mono font-bold text-emerald-300">${dtInfo.full}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white leading-snug break-words">${escapeFestHtml(primaryTitle)}</h3>
+            ${secondaryTitle ? `<div class="text-xs font-telugu text-amber-200 leading-snug break-words">${escapeFestHtml(secondaryTitle)}</div>` : ''}
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 border-l-[3px] border-l-amber-400 space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">📜 ${isTe ? 'చరిత్ర & ఆవిర్భావం' : 'History & Origin'}</div>
+            <p class="text-xs text-slate-100 leading-relaxed">${escapeFestHtml(d.history)}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 border-l-[3px] border-l-sky-400 space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">🪔 ${isTe ? 'ఎందుకు జరుపుకుంటారు (ప్రాధాన్యత)' : 'Why It Is Celebrated'}</div>
+            <p class="text-xs text-slate-100 leading-relaxed">${escapeFestHtml(d.why)}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 border-l-[3px] border-l-emerald-400 space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">✅ ${isTe ? 'చేయాల్సిన పనులు (సిద్ధత)' : 'Things to Be Done'}</div>
+            <p class="text-xs text-slate-100 leading-relaxed">${escapeFestHtml(d.todo)}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 border-l-[3px] border-l-orange-400 space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-orange-300">⭐ ${isTe ? 'ప్రత్యేకత / ప్రసిద్ధి' : 'What It Is Famous For'}</div>
+            <p class="text-xs text-slate-100 leading-relaxed">${escapeFestHtml(d.famous)}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 border-l-[3px] border-l-purple-400 space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">🙏 ${isTe ? 'అనుబంధ పూజా విధానాలు' : 'Associated Rituals'}</div>
+            <p class="text-xs text-slate-100 leading-relaxed">${escapeFestHtml(d.rituals)}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
+          <button type="button" onclick="window.closeFestivalDetailModal(); selectCalDate('${f.date}', true);" class="pt-press py-2.5 px-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-[11px] whitespace-nowrap">📅 ${isTe ? 'ఈ తేదీ పంచాంగం' : 'View Date Panchangam'}</button>
+          <button type="button" onclick="shareMantraText && shareMantraText('${safeTitle}', '${shareText}')" class="pt-press py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-[11px] whitespace-nowrap">📤 ${isTe ? 'షేర్ చేయండి' : 'Share Details'}</button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
     window.toggleFestivalCard = (iso, festKey = null) => {
-      const nextKey = festKey || iso;
-      expandedFestivalKey = (expandedFestivalKey === nextKey) ? null : nextKey;
-      expandedFestivalDate = (expandedFestivalKey === nextKey) ? iso : null;
-      datePicker.value = iso;
-      selectedDate = new Date(iso + 'T12:00:00');
-      calViewYear = selectedDate.getFullYear();
-      calViewMonth = selectedDate.getMonth();
-      if (calViewYear >= 2026 && calViewYear <= 2075) selectedFiftyYear = calViewYear;
-      renderCalendar();
-      renderSelectedDateInspector();
-      renderFestivals();
-      if (currentLang === "te") enforcePureTeluguDom();
+      // Never jump scroll position or expand awkwardly inline — open full-screen popup modal instead
+      const target = (festKey && window._ptFestivalCache && window._ptFestivalCache[festKey]);
+      if (target) {
+        window.openFestivalDetailModal(festKey);
+        return;
+      }
+      const list = getFestivalsForDate(iso);
+      if (list.length) {
+        const cid = `date_${iso}_0`;
+        window._ptFestivalCache[cid] = list[0];
+        window.openFestivalDetailModal(cid);
+      }
     };
 
     function buildFestivalStoryHtml(festList, isoDate, pObj) {
@@ -8058,37 +8330,23 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           </div>
         `;
       }
-      return festList.map(f => {
-        const fDt = formatDateWithDay(f.date);
+      return festList.map((f, idx) => {
+        const cid = `sel_${isoDate}_${idx}`;
+        window._ptFestivalCache[cid] = f;
         const isNat = f.category === 'national';
-        const storyParas = (currentLang === 'te' && f.teStory) ? f.teStory : (f.story || [f.desc]);
         const iconHtml = renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'pt-ico-deity');
+        const fullName = currentLang === 'te' ? (f.te || f.en) : formatFestivalDisplayTitle(f.en || f.te);
         return `
-          <div class="p-4 rounded-2xl ${isNat ? 'bg-sky-950/35 border border-sky-400/45' : 'bg-amber-950/30 border border-amber-400/40'} space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
+          <button type="button" onclick="window.openFestivalDetailModal('${cid}')" class="pt-press w-full text-left p-3.5 rounded-2xl ${isNat ? 'bg-sky-950/35 border border-sky-400/45' : 'bg-amber-950/30 border border-amber-400/40'} flex items-center justify-between gap-2.5">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              ${iconHtml}
               <div class="min-w-0">
-                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded ${isNat ? 'bg-sky-500/20 text-sky-300' : 'bg-amber-500/20 text-amber-300'} font-bold">
-                  ${currentLang === 'te' ? (isNat ? '🇮🇳 జాతీయ పండుగ' : '🎉 పండుగ & వ్రతం') : (isNat ? '🇮🇳 NATIONAL FESTIVAL' : '🎉 RELIGIOUS FESTIVAL & VRATAM')}
-                </span>
-                <h4 class="text-base font-bold text-white mt-1.5 flex items-center gap-2">${iconHtml}<span>${escapeFestHtml(pureScriptText(f.te, f.hi, f.en))}</span></h4>
-                ${currentLang === 'en' ? `<div class="text-xs text-amber-200 mt-0.5">${escapeFestHtml(f.te)}</div>` : ''}
-              </div>
-              <div class="text-right shrink-0">
-                <div class="text-[11px] font-mono px-2 py-1 rounded ${isNat ? 'bg-sky-400 text-slate-950' : 'bg-amber-500 text-slate-950'} font-bold">${fDt.datePart}</div>
-                <div class="text-[11px] font-semibold text-emerald-300 mt-1">${fDt.dayName}</div>
+                <div class="text-sm font-bold text-white leading-snug break-words">${escapeFestHtml(fullName)}</div>
+                ${currentLang === 'en' && f.te ? `<div class="text-[11px] font-telugu text-amber-200 leading-snug break-words mt-0.5">${escapeFestHtml(f.te)}</div>` : ''}
+                <div class="text-[10px] text-sky-300 font-bold mt-1">${currentLang === 'te' ? 'పూర్తి వివరాలకు నొక్కండి →' : 'Tap to open full details popup →'}</div>
               </div>
             </div>
-            <div class="space-y-2 pt-2 border-t border-white/10">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 ${currentLang === 'te' ? (isNat ? 'చారిత్రక ప్రాధాన్యత & వేడుకలు' : 'పురాణ గాథ & సంప్రదాయ ఆచారాలు') : (isNat ? 'Historical Significance & Celebrations' : 'Puranic Origin, Legend & Traditional Observances')}</div>
-              ${storyParas.map(para => {
-                const parts = para.split(': ');
-                if (parts.length > 1) {
-                  return `<p class="text-xs text-slate-200 leading-relaxed"><strong class="text-amber-200">${escapeFestHtml(parts[0])}:</strong> ${escapeFestHtml(parts.slice(1).join(': '))}</p>`;
-                }
-                return `<p class="text-xs text-slate-200 leading-relaxed">${escapeFestHtml(para)}</p>`;
-              }).join('')}
-            </div>
-          </div>
+          </button>
         `;
       }).join('');
     }
@@ -8231,13 +8489,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           || (activeCalVratFilter === 'POURNAMI' && hasTithi(14))
           || (activeCalVratFilter === 'AMAVASYA' && hasTithi(29))
           || (activeCalVratFilter === 'PRADOSHAM' && (hasTithi(12) || hasTithi(27)));
+        const isTodayCell = iso === todayStr;
         const cellStyle = iso === datePicker.value
           ? 'bg-amber-500 text-slate-950 font-bold'
           : (activeCalVratFilter !== 'ALL' && isMatchVrat)
-            ? 'bg-emerald-500/25 border border-emerald-400/50 text-white font-semibold'
+            ? `bg-emerald-500/25 border border-emerald-400/50 text-white font-semibold ${isTodayCell ? 'ring-2 ring-amber-400' : ''}`
             : (activeCalVratFilter !== 'ALL' && !isMatchVrat)
               ? 'bg-white/5 text-slate-500 opacity-50'
-              : 'bg-white/5 text-slate-200';
+              : isTodayCell
+                ? 'bg-amber-500/15 ring-2 ring-amber-400/75 text-amber-200 font-bold'
+                : 'bg-white/5 text-slate-200';
         html += `<button type="button" onclick="selectCalDate('${iso}')" class="p-1.5 rounded-xl flex flex-col items-center justify-center ${cellStyle}"><span class="text-xs leading-tight">${d}</span><span class="text-[9px] h-3.5 flex items-center justify-center mt-0.5">${dot}</span></button>`;
       }
       document.getElementById('calendarGrid').innerHTML = html;
@@ -8272,62 +8533,110 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const listEl = document.getElementById('festivalList');
       if (!listEl) return;
 
+      const isTe = currentLang === 'te';
+      // Populate year selector strip once/on change (no duplicate second list!)
+      const btnGrid = document.getElementById('fiftyYearButtonsGrid');
+      const titleEl = document.getElementById('fiftyYearTitle');
+      const badgeEl = document.getElementById('fiftyYearCountBadge');
+      if (btnGrid) {
+        const years = [];
+        for (let y = 2026; y <= 2075; y++) years.push(y);
+        btnGrid.innerHTML = years.map(y => {
+          const active = y === selectedFiftyYear;
+          return `<button type="button" ${active ? 'data-active-yr="1"' : ''} onclick="selectFestivalYear(${y})" class="pt-press px-2.5 py-1 rounded-full text-[11px] font-mono shrink-0 ${active ? 'bg-amber-500 text-slate-950 font-extrabold shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/15'}">${y}</button>`;
+        }).join('');
+        const actBtn = btnGrid.querySelector('[data-active-yr="1"]');
+        if (actBtn && typeof actBtn.scrollIntoView === 'function') {
+          try { actBtn.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+        }
+      }
+      if (badgeEl) badgeEl.textContent = String(selectedFiftyYear);
+
+      // Build ONE clean deduplicated list for the selected year
+      const yrStr = String(selectedFiftyYear);
+      const seen = new Set();
+      const unified = [];
+      const pushUnique = (fObj) => {
+        if (!fObj || !fObj.date || !String(fObj.date).startsWith(yrStr + '-')) return;
+        const dk = normalizeFestDedupKey(fObj.date, fObj);
+        if (seen.has(dk)) return;
+        seen.add(dk);
+        unified.push(fObj);
+      };
+      (ALL_FESTIVALS || []).forEach(f => pushUnique(f));
+      (FEST_50YR[yrStr] || []).forEach(item => {
+        const meta = FEST_META[item.key] || { te: item.key, en: item.key, category: 'religious', desc: '', story: [] };
+        pushUnique({
+          key: item.key,
+          date: item.date,
+          te: meta.te,
+          en: meta.en,
+          emoji: meta.emoji,
+          category: meta.category || 'religious',
+          desc: meta.desc || '',
+          story: meta.story || [],
+          teStory: meta.teStory,
+          hiStory: meta.hiStory
+        });
+      });
+      unified.sort((a, b) => a.date.localeCompare(b.date));
+
+      if (titleEl) {
+        titleEl.textContent = isTe
+          ? `${selectedFiftyYear} పండుగలు & వ్రతాలు (${unified.length} తేదీలు) — పూర్తి వివరాలకు నొక్కండి`
+          : `All Festivals in ${selectedFiftyYear} (${unified.length} unique dates) — Tap any card for full popup`;
+      }
+
       const filterBar = `
         <div class="flex gap-1.5 pb-1 flex-wrap">
-          <button type="button" onclick="setFestivalFilter('ALL')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='ALL'?'bg-amber-500 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">All (${ALL_FESTIVALS.length})</button>
-          <button type="button" onclick="setFestivalFilter('religious')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='religious'?'bg-amber-500 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">🪔 Religious &amp; Vratams</button>
-          <button type="button" onclick="setFestivalFilter('national')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='national'?'bg-sky-400 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">🇮🇳 National Festivals</button>
+          <button type="button" onclick="setFestivalFilter('ALL')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='ALL'?'bg-amber-500 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">All (${unified.length})</button>
+          <button type="button" onclick="setFestivalFilter('religious')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='religious'?'bg-amber-500 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">🪔 Religious</button>
+          <button type="button" onclick="setFestivalFilter('national')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='national'?'bg-sky-400 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">🇮🇳 National</button>
         </div>
       `;
 
-      renderFiftyYearArchive();
       const fq = (document.getElementById('festivalSearchInput')?.value || '').trim().toLowerCase();
-      const filteredFests = ALL_FESTIVALS.filter(f => {
+      const filteredFests = unified.filter(f => {
         const matchCat = festivalFilterMode === 'ALL' || f.category === festivalFilterMode;
-        const matchFq = !fq || (f.en && f.en.toLowerCase().includes(fq)) || (f.te && f.te.toLowerCase().includes(fq)) || (f.desc && f.desc.toLowerCase().includes(fq)) || (f.date && f.date.includes(fq));
+        const matchFq = !fq || (f.en && f.en.toLowerCase().includes(fq)) || (f.te && f.te.toLowerCase().includes(fq)) || (f.desc && f.desc.toLowerCase().includes(fq)) || (f.date && f.date.includes(fq)) || (f.key && f.key.toLowerCase().includes(fq));
         return matchCat && matchFq;
       });
 
-      const cardsHtml = filteredFests.length ? filteredFests.map(f => {
-        const fKey = makeFestivalKey(f);
-        const safeAttrKey = escapeFestHtml(fKey).replace(/'/g, '&#39;');
-        const isExpanded = expandedFestivalKey === fKey || (!expandedFestivalKey && expandedFestivalDate === f.date);
+      const cardsHtml = filteredFests.length ? filteredFests.map((f, idx) => {
+        const cid = `list_${selectedFiftyYear}_${idx}`;
+        window._ptFestivalCache[cid] = f;
         const dtInfo = formatDateWithDay(f.date);
         const isNat = f.category === 'national';
-        const storyParas = (currentLang === 'te' && f.teStory) ? f.teStory : (f.story || [f.desc]);
+        const fullEn = formatFestivalDisplayTitle(f.en || f.te || f.key || '');
+        const fullTe = f.te || '';
+        const primaryTitle = isTe ? (fullTe || fullEn) : fullEn;
+        const secondaryTitle = isTe ? fullEn : (fullTe && fullTe !== fullEn ? fullTe : '');
+        const iconHtml = renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'w-8 h-8 rounded-xl object-contain shrink-0');
         return `
-          <div onclick="toggleFestivalCard('${f.date}', '${safeAttrKey}')" class="pt-kpi-tile p-3.5 rounded-2xl ${isExpanded ? (isNat ? 'bg-sky-500/15 border border-sky-400/50' : 'bg-amber-500/15 border border-amber-400/50') : 'bg-white/5 border border-white/10'} space-y-2 cursor-pointer transition">
+          <button type="button" onclick="window.openFestivalDetailModal('${cid}')" class="pt-press pt-kpi-tile w-full text-left p-3.5 rounded-2xl bg-white/5 hover:bg-amber-500/10 border ${isNat ? 'border-sky-400/30' : 'border-amber-400/25'} space-y-2 transition">
             <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${isNat ? 'bg-sky-500/20 text-sky-300 border-sky-400/30' : 'bg-amber-500/20 text-amber-300 border-amber-400/30'}">
-                    ${isNat ? '🇮🇳 National' : '🪔 Festival'}
-                  </span>
-                  <span class="text-[10.5px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
-                </div>
-                <div class="text-sm font-sans font-extrabold text-amber-100 leading-snug mt-1.5 flex items-center gap-2">${renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'pt-ico-deity')}<span>${escapeFestHtml(formatFestivalDisplayTitle(pureScriptText(f.te, f.hi, f.en)))}</span></div>
-                ${currentLang === 'en' ? `<div class="text-xs text-slate-400">${escapeFestHtml(f.te)}</div>` : ''}
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${isNat ? 'bg-sky-500/20 text-sky-300 border-sky-400/30' : 'bg-amber-500/20 text-amber-300 border-amber-400/30'}">
+                  ${isNat ? (isTe ? '🇮🇳 జాతీయం' : '🇮🇳 National') : (isTe ? '🪔 పండుగ' : '🪔 Festival')}
+                </span>
+                <span class="text-[10.5px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
               </div>
-              <div class="text-right shrink-0">
-                <span class="text-[11px] font-mono px-2 py-1 rounded bg-white/10 text-amber-200 block">${dtInfo.datePart}</span>
-                <span class="text-[10px] text-sky-300 font-semibold mt-1 block">${isExpanded ? (currentLang === 'te' ? '▲ వివరాలు దాచండి' : '▲ Hide Details') : (currentLang === 'te' ? '▼ వివరాలకు నొక్కండి' : '▼ Tap for Details')}</span>
+              <span class="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-full bg-white/10 text-amber-200 whitespace-nowrap shrink-0">${dtInfo.datePart}</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              ${iconHtml}
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="text-sm font-sans font-extrabold text-white leading-snug break-words">${escapeFestHtml(primaryTitle)}</div>
+                ${secondaryTitle ? `<div class="text-[11.5px] font-telugu text-amber-200/90 leading-snug break-words">${escapeFestHtml(secondaryTitle)}</div>` : ''}
+                ${f.desc ? `<div class="text-[11px] text-slate-300 leading-snug pt-0.5">${escapeFestHtml(f.desc)}</div>` : ''}
               </div>
             </div>
-            ${isExpanded ? `
-              <div class="space-y-2 pt-2 border-t border-white/10">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📖 ${currentLang === 'te' ? (isNat ? 'ప్రాధాన్యత & వేడుకలు' : 'పురాణ గాథ & ఆచారాలు') : (isNat ? 'Significance & Celebrations' : 'Puranic Story & Observances')}</div>
-                ${storyParas.map(para => {
-                  const parts = para.split(': ');
-                  if (parts.length > 1) {
-                    return `<p class="text-xs text-slate-200 leading-relaxed"><strong class="text-amber-200">${escapeFestHtml(parts[0])}:</strong> ${escapeFestHtml(parts.slice(1).join(': '))}</p>`;
-                  }
-                  return `<p class="text-xs text-slate-200 leading-relaxed">${escapeFestHtml(para)}</p>`;
-                }).join('')}
-              </div>
-            ` : ''}
-          </div>
+            <div class="flex justify-end pt-0.5">
+              <span class="text-[10px] font-bold text-sky-300">${isTe ? 'చరిత్ర, పూజా విధానం & వివరాలకు నొక్కండి →' : 'History, Rituals & Full Guide →'}</span>
+            </div>
+          </button>
         `;
-      }).join('') : `<div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-slate-400">No featured festivals match "${escapeFestHtml(fq)}". Try the 2026–2075 archive search above.</div>`;
+      }).join('') : `<div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-slate-400">${isTe ? `"${escapeFestHtml(fq)}" కు సరిపోయే పండుగలు లేవు.` : `No festivals match "${escapeFestHtml(fq)}" in ${selectedFiftyYear}.`}</div>`;
 
       listEl.innerHTML = filterBar + cardsHtml;
     }
@@ -8452,7 +8761,8 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         }
       }
       __ptSetPanchTxt('panchStepPrevBtn', isTe ? '‹ ముందు' : '‹ Prev');
-      __ptSetPanchTxt('panchStepTodayBtn', isTe ? 'ఈరోజు' : 'Today');
+      if (typeof window.syncGlobalTodayBanner === 'function') window.syncGlobalTodayBanner();
+      else __ptSetPanchTxt('panchStepTodayBtn', isTe ? 'ఈరోజు' : 'Today');
       __ptSetPanchTxt('panchStepNextBtn', isTe ? 'తదుపరి ›' : 'Next ›');
       __ptSetPanchTxt('shareCardHint', isTe ? 'నేటి పంచాంగం & రాహు కాలం షేర్ చేయండి' : 'Share daily Panchangam & Rahu Kalam');
       const __ptKicker = document.getElementById('panchShastraKicker');
@@ -8597,6 +8907,11 @@ setAppLanguage(currentLang);
     })();
     fetchCityTemperatures();
     tickClocks();
+    try { if (typeof window.renderHomeDashboard === 'function') window.renderHomeDashboard(); } catch (e) {}
+    try { if (typeof window.syncGlobalTodayBanner === 'function') window.syncGlobalTodayBanner(); } catch (e) {}
+    requestAnimationFrame(() => {
+      setTimeout(() => { if (typeof window.__ptHideSplash === 'function') window.__ptHideSplash(); }, 100);
+    });
     setInterval(tickClocks, 1000);
     setInterval(fetchCityTemperatures, 30 * 60 * 1000);
     setInterval(() => {
@@ -9176,14 +9491,10 @@ setAppLanguage(currentLang);
     }
 
     window.renderFiftyYearSearchResults = (rawQuery) => {
-      const resBox = document.getElementById('fiftyYearSearchResults');
-      if (!resBox) return;
-      const qRaw = (rawQuery ?? document.getElementById('fiftyYearFestSearchInput')?.value ?? '').trim();
-      const q = qRaw.toLowerCase();
-      if (!q) {
-        resBox.innerHTML = '';
-        return;
-      }
+      const fInp = document.getElementById('festivalSearchInput');
+      if (fInp && typeof rawQuery === 'string') fInp.value = rawQuery;
+      if (typeof renderFestivals === 'function') renderFestivals();
+      return;
       const isTe = currentLang === 'te';
       const matches = [];
       let totalMatches = 0;
@@ -9801,7 +10112,7 @@ setAppLanguage(currentLang);
           const el = document.getElementById('tab-' + t);
           if (el) el.classList.toggle('hidden', t !== 'mantras');
         });
-        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-amber-400'));
+        document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('text-amber-400', 'pt-nav-active'); btn.setAttribute('aria-selected', 'false'); });
         if (typeof renderDeityMantrasTab === 'function') renderDeityMantrasTab();
         if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage('Tab: mantras');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -10926,6 +11237,17 @@ setAppLanguage(currentLang);
         yJump.value = String(pcalYear);
       }
 
+      const _tn = new Date();
+      const _todayIso = `${_tn.getFullYear()}-${String(_tn.getMonth() + 1).padStart(2, '0')}-${String(_tn.getDate()).padStart(2, '0')}`;
+      const pcalTodayBtn = document.getElementById('pcalTodayBtn');
+      if (pcalTodayBtn) {
+        const isAway = (pcalYear !== _tn.getFullYear()) || (pcalMonth !== _tn.getMonth()) || (pcalSelectedIso !== _todayIso);
+        pcalTodayBtn.textContent = isAway ? (currentLang === 'te' ? '↺ ఈరోజుకి' : '↺ Go to Today') : (currentLang === 'te' ? 'ఈరోజు' : 'Today');
+        pcalTodayBtn.className = isAway
+          ? 'pt-press px-2.5 py-1 rounded-xl bg-amber-500 text-slate-950 text-[10px] font-extrabold whitespace-nowrap shadow-sm'
+          : 'pt-press px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-[10px] font-extrabold whitespace-nowrap';
+      }
+
       const firstDay = new Date(pcalYear, pcalMonth, 1).getDay();
       const daysInMonth = new Date(pcalYear, pcalMonth + 1, 0).getDate();
       let html = '';
@@ -10936,11 +11258,14 @@ setAppLanguage(currentLang);
         const firstEv = dayEvs[0] || null;
         const icon = firstEv ? (firstEv.category === 'birthday' ? '🎂' : firstEv.category === 'anniversary' ? '💍' : firstEv.category === 'vratam' ? '🪔' : '📌') : '';
         const isSelected = iso === pcalSelectedIso;
+        const isTodayCell = iso === _todayIso;
         const cls = isSelected
           ? 'bg-emerald-500 text-slate-950 font-bold'
           : dayEvs.length
-            ? 'bg-emerald-500/20 border border-emerald-400/45 text-white font-semibold'
-            : 'bg-white/5 text-slate-200';
+            ? `bg-emerald-500/20 border border-emerald-400/45 text-white font-semibold ${isTodayCell ? 'ring-2 ring-amber-400' : ''}`
+            : isTodayCell
+              ? 'bg-amber-500/15 ring-2 ring-amber-400/75 text-amber-200 font-bold'
+              : 'bg-white/5 text-slate-200';
         html += `<button type="button" onclick="selectPersonalCalDate('${iso}')" class="p-1.5 rounded-xl flex flex-col items-center ${cls}"><span class="text-xs">${d}</span><span class="text-[9px] h-3">${icon}</span></button>`;
       }
       grid.innerHTML = html;
@@ -12472,7 +12797,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.111';
+    const PT_APP_VERSION_LABEL = 'v1.3.112';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12501,6 +12826,14 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.112': [
+        'Instant cosmic splash loader eliminates blank/broken headings on initial load & refresh',
+        'Contextual Go to Today / This Month quick-reset buttons across header date picker, Panchangam, Festivals, Personal Events, and Money calendars',
+        'Festivals unified into ONE deduplicated list with full festival names and a big full-screen popup modal (History, Why Celebrated, Things to Do, Famous For, Rituals) without jumping the page',
+        'Vivaha Pontana upgraded to full 8-Koota (36-Guna) marks breakdown with match/unmatch significance & Partner TOB input',
+        'New Zero-Knowledge Jyothishyam Beginner’s Guide sub-page with visual South Indian chart cheat-sheet (EN & TE)',
+        'Clear active tab highlight pill in bottom navigation (Dark & Light modes) and 24-hour clock format set as default'
+      ],
       'v1.3.111': [
         'Phase 5 visual upgrade (final phase) — Settings tab redesigned with cosmic hero, concise 3-col Panchangam defaults, tactile ON/OFF & Yes/No pill toggles, and SVG action buttons',
         'About tab redesigned with cosmic hero, synced live version badge, frosted overview box, and SVG-icon feature cards',
