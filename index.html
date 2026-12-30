@@ -75,7 +75,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.103</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.105</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -240,7 +240,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.103</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.105</span>
       </div>
     </div>
   </aside>
@@ -254,199 +254,395 @@
       <button type="button" onclick="document.getElementById('globalAnnouncementBanner').classList.add('hidden')" class="text-xs text-amber-200 hover:text-white shrink-0">✕</button>
     </div>
 
-    <!-- TAB 1: WORLD CLOCK & SOLAR ARC -->
-    <section id="tab-home" class="space-y-3.5 pb-8">
-      <!-- HERO: Location + Greeting + Live Time + Vedic Sun & Moon Transit Arc -->
-      <div class="glass gold-border rounded-3xl p-4 sm:p-5 relative overflow-hidden bg-gradient-to-b from-slate-900/80 via-[#0f172a]/75 to-slate-950/80 border border-amber-400/30 shadow-2xl">
-        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 text-center space-y-1.5">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-amber-200 font-medium">
-            <span>📍</span>
-            <span id="homeLocationLabel">Secunderabad, Telangana • India</span>
+    <!-- TAB 1: ADVANCED INTERACTIVE HOME DASHBOARD -->
+    <section id="tab-home" class="space-y-3 pb-6">
+      <!-- 1. HERO: Smart Location Pill + Greeting + Live Clock + Live Kaal Chip + Interactive Vedic Sky Arc -->
+      <div class="pt-home-hero glass gold-border rounded-3xl p-3.5 sm:p-5 relative overflow-hidden">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 text-center space-y-2">
+          <!-- Top Bar: Tappable Location Pill + Live Sky Mode Pill -->
+          <div class="flex items-center justify-between gap-2">
+            <button id="homeLocationBtn" type="button" onclick="switchTab('clock')" aria-label="Change location"
+              class="pt-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] text-amber-200 font-semibold min-w-0 max-w-[70%] transition">
+              <img src="./assets/icons/pin.svg" alt="" class="pt-ico shrink-0" />
+              <span id="homeLocationLabel" data-no-te-obs class="truncate">Secunderabad</span>
+              <span class="text-amber-300/80 text-[10px] shrink-0">▾</span>
+            </button>
+            <button id="homeLivePeriodChip" type="button" onclick="document.getElementById('homeMuhurthamCard')?.scrollIntoView({behavior:'smooth',block:'center'})"
+              data-no-te-obs
+              class="pt-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-200 shrink-0 transition">
+              <span id="homeLivePeriodDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 pt-pulse-dot shrink-0"></span>
+              <span id="homeLivePeriodText">Live</span>
+            </button>
           </div>
-          <h1 id="homeGreetingTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight pt-0.5">Namaste 🙏</h1>
-          <p id="homeGreetingSub" class="text-xs text-amber-200/95 leading-snug max-w-md mx-auto">
-            Loading live Tithi &amp; Nakshatram...
-          </p>
 
-          <!-- Big Live Digital Time -->
-          <div class="pt-1">
-            <div id="homeBigClock" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white font-mono tabular-nums drop-shadow-[0_0_16px_rgba(251,191,36,0.28)]">--:--:--</div>
-            <div id="homeDateMasamLine" class="text-xs text-slate-300 font-medium mt-0.5">-- • -- • --</div>
+          <!-- Greeting & Clean Tithi/Nakshatra Line -->
+          <div class="space-y-0.5 pt-0.5">
+            <h1 id="homeGreetingTitle" data-no-te-obs class="text-lg sm:text-2xl font-extrabold text-white tracking-tight flex items-center justify-center gap-1.5">
+              Namaste
+            </h1>
+            <p id="homeGreetingSub" data-no-te-obs class="text-[11px] sm:text-xs text-amber-200/95 leading-snug max-w-md mx-auto">
+              Loading live Tithi &amp; Nakshatram...
+            </p>
           </div>
 
-          <!-- Ultra-Clear Vedic Sun & Moon Transit Arc (SVG) -->
-          <div class="pt-2 pb-1 max-w-sm mx-auto">
-            <svg id="homeVedicArcSvg" viewBox="0 0 360 172" class="w-full h-auto" role="img" aria-label="Vedic Sun and Moon Transit Arc">
+          <!-- Big Live Digital Clock + TZ Tag -->
+          <div class="pt-0.5">
+            <div class="inline-flex items-baseline justify-center gap-1.5">
+              <div id="homeBigClock" data-no-te-obs class="text-[36px] sm:text-5xl font-extrabold tracking-tight text-white font-mono tabular-nums leading-none drop-shadow-[0_0_18px_rgba(251,191,36,0.28)]">--:--:--</div>
+              <span id="homeTzBadge" data-no-te-obs class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200 font-mono">IST</span>
+            </div>
+            <div id="homeDateMasamLine" data-no-te-obs class="text-[11px] text-slate-300 font-medium mt-1">-- • -- • --</div>
+          </div>
+
+          <!-- Interactive Vedic Sun & Moon Transit Arc (SVG) -->
+          <div class="pt-1 max-w-sm mx-auto">
+            <svg id="homeVedicArcSvg" viewBox="0 0 360 166" class="w-full h-auto select-none" role="img" aria-label="Interactive Vedic Sun and Moon Transit Arc">
               <defs>
                 <linearGradient id="homeSunArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.55" />
                   <stop offset="55%" stop-color="#fbbf24" stop-opacity="1" />
                   <stop offset="100%" stop-color="#f97316" stop-opacity="0.95" />
                 </linearGradient>
                 <linearGradient id="homeMoonArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.95" />
+                  <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
                   <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.55" />
                 </linearGradient>
                 <radialGradient id="homeSunGlow" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
-                  <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.85" />
+                  <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.8" />
                   <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
                 </radialGradient>
                 <radialGradient id="homeMoonGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.9" />
-                  <stop offset="60%" stop-color="#cbd5e1" stop-opacity="0.45" />
+                  <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.85" />
+                  <stop offset="60%" stop-color="#93c5fd" stop-opacity="0.35" />
                   <stop offset="100%" stop-color="#64748b" stop-opacity="0" />
                 </radialGradient>
               </defs>
 
               <!-- Outer & Inner Guide Arcs -->
-              <path d="M 55 130 A 125 106 0 0 1 305 130" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
-              <path d="M 80 130 A 100 84 0 0 1 280 130" fill="none" stroke="rgba(251,191,36,0.20)" stroke-width="1" stroke-dasharray="3 4" />
-              <path d="M 105 130 A 75 63 0 0 1 255 130" fill="none" stroke="rgba(251,191,36,0.24)" stroke-width="1.2" />
+              <path d="M 55 124 A 125 100 0 0 1 305 124" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.2" />
+              <path d="M 80 124 A 100 79 0 0 1 280 124" fill="none" stroke="rgba(251,191,36,0.18)" stroke-width="1" stroke-dasharray="3 4" />
+              <path d="M 105 124 A 75 59 0 0 1 255 124" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1.2" />
 
               <!-- Active Solar Progress Arc (daytime) -->
-              <path id="homeSunProgressArc" d="M 55 130 A 125 106 0 0 1 180 24" fill="none" stroke="url(#homeSunArcGrad)" stroke-width="3.6" stroke-linecap="round" />
+              <path id="homeSunProgressArc" d="M 55 124 A 125 100 0 0 1 180 24" fill="none" stroke="url(#homeSunArcGrad)" stroke-width="3.8" stroke-linecap="round" />
               <!-- Active Lunar Progress Arc (night / post-sunset) -->
-              <path id="homeMoonProgressArc" d="M 55 130 A 125 106 0 0 1 305 130" fill="none" stroke="url(#homeMoonArcGrad)" stroke-width="3.2" stroke-linecap="round" opacity="0" />
+              <path id="homeMoonProgressArc" d="M 55 124 A 125 100 0 0 1 305 124" fill="none" stroke="url(#homeMoonArcGrad)" stroke-width="3.2" stroke-linecap="round" opacity="0" />
 
               <!-- Horizon Baseline -->
-              <line x1="24" y1="130" x2="336" y2="130" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+              <line x1="20" y1="124" x2="340" y2="124" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
 
-              <!-- Sunrise / Noon / Sunset Markers -->
-              <circle cx="55" cy="130" r="4.5" fill="#f59e0b" />
-              <circle cx="180" cy="24" r="4" fill="#fde047" />
-              <circle cx="305" cy="130" r="4.5" fill="#fb7185" />
-
-              <!-- Live Sun Orb -->
-              <g id="homeSunOrbGroup" transform="translate(180,24)">
-                <circle r="14" fill="url(#homeSunGlow)" />
-                <circle r="6" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.5" />
+              <!-- Interactive Sunrise / Noon / Sunset Markers -->
+              <g id="homeArcHitSunrise" class="cursor-pointer" onclick="window.inspectHomeArcNode && window.inspectHomeArcNode('sunrise')">
+                <circle cx="55" cy="124" r="16" fill="transparent" pointer-events="all" />
+                <circle cx="55" cy="124" r="5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2" />
+              </g>
+              <g id="homeArcHitNoon" class="cursor-pointer" onclick="window.inspectHomeArcNode && window.inspectHomeArcNode('noon')">
+                <circle cx="180" cy="24" r="16" fill="transparent" pointer-events="all" />
+                <circle cx="180" cy="24" r="4.5" fill="#fde047" stroke="#f59e0b" stroke-width="1" />
+              </g>
+              <g id="homeArcHitSunset" class="cursor-pointer" onclick="window.inspectHomeArcNode && window.inspectHomeArcNode('sunset')">
+                <circle cx="305" cy="124" r="16" fill="transparent" pointer-events="all" />
+                <circle cx="305" cy="124" r="5" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.2" />
               </g>
 
-              <!-- Live Moon Tracker Orb -->
-              <g id="homeMoonOrbGroup" transform="translate(318,32)">
+              <!-- Live Sun Orb -->
+              <g id="homeSunOrbGroup" transform="translate(180,24)" class="cursor-pointer" onclick="window.inspectHomeArcNode && window.inspectHomeArcNode('sun')">
+                <circle r="16" fill="url(#homeSunGlow)" class="pt-arc-glow" />
+                <circle r="6.5" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.6" />
+              </g>
+
+              <!-- Live Moon Phase Orb (realistic crescent/gibbous phase) -->
+              <g id="homeMoonOrbGroup" transform="translate(318,32)" class="cursor-pointer" onclick="window.inspectHomeArcNode && window.inspectHomeArcNode('moon')">
                 <circle r="16" fill="url(#homeMoonGlow)" opacity="0.65" />
-                <circle r="10.5" fill="#475569" stroke="#f1f5f9" stroke-width="1.6" />
-                <path d="M -2.5 -6.5 A 6.5 6.5 0 1 0 5.5 5.5 A 5.2 5.2 0 1 1 -2.5 -6.5 Z" fill="#ffffff" />
+                <circle r="10.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.3" />
+                <path id="homeMoonPhasePath" d="M 0 -10 A 10 10 0 1 1 0 10 A 4 10 0 1 0 0 -10 Z" fill="#fef9c3" />
               </g>
 
               <!-- Labels -->
-              <text id="homeArcApexLabel" x="180" y="13" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="700">Madhyahna</text>
-              <text id="homeArcApexTime" x="180" y="42" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">--:-- PM</text>
+              <text id="homeArcApexLabel" data-no-te-obs x="180" y="13" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="700">Madhyahna</text>
+              <text id="homeArcApexTime" data-no-te-obs x="180" y="40" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">--:-- PM</text>
 
-              <text id="homeArcLeftLabel" x="55" y="145" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="600">Sunrise</text>
-              <text id="homeArcSunrise" x="55" y="156" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- AM</text>
+              <text id="homeArcLeftLabel" data-no-te-obs x="55" y="139" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="600">Sunrise</text>
+              <text id="homeArcSunrise" data-no-te-obs x="55" y="150" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- AM</text>
 
-              <text id="homeArcRightLabel" x="305" y="145" text-anchor="middle" fill="#fda4af" font-size="9" font-weight="600">Sunset</text>
-              <text id="homeArcSunset" x="305" y="156" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- PM</text>
+              <text id="homeArcRightLabel" data-no-te-obs x="305" y="139" text-anchor="middle" fill="#fda4af" font-size="9" font-weight="600">Sunset</text>
+              <text id="homeArcSunset" data-no-te-obs x="305" y="150" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">--:-- PM</text>
 
-              <text id="homeArcMoonLabel" x="180" y="168" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="600">Moon: --</text>
-              <text x="180" y="102" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">Vedic Sun &amp;</text>
-              <text x="180" y="116" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="700">Moon Transit Arc</text>
+              <!-- Center Live Hora + Illumination Readout -->
+              <text id="homeArcHoraTitle" data-no-te-obs x="180" y="88" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700" letter-spacing="0.06em">CURRENT HORA</text>
+              <text id="homeArcHoraVal" data-no-te-obs x="180" y="103" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="800">--</text>
+              <text id="homeArcMoonLabel" data-no-te-obs x="180" y="117" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="600">--</text>
+              <text id="homeArcMoonPhaseTxt" data-no-te-obs x="180" y="162" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="600">Moon: --</text>
             </svg>
+
+            <!-- Interactive Time Scrubber (drag to preview any hour today) -->
+            <div class="mt-1 px-1 flex items-center gap-2">
+              <span class="text-[9px] font-mono text-slate-400 shrink-0" id="homeArcScrubLbl" data-no-te-obs>LIVE</span>
+              <input id="homeArcScrubber" type="range" min="0" max="1439" step="5" value="540" aria-label="Scrub time of day on Vedic sky arc"
+                oninput="window.onHomeArcScrub && window.onHomeArcScrub(this.value)"
+                class="pt-arc-slider w-full cursor-pointer" />
+              <button id="homeArcResetBtn" type="button" onclick="window.resetHomeArcScrub && window.resetHomeArcScrub()"
+                data-no-te-obs
+                class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[9px] font-extrabold shrink-0">NOW</button>
+            </div>
+
+            <!-- Interactive Node / Scrub Info Strip -->
+            <div id="homeArcTooltip" data-no-te-obs class="hidden mt-2 px-3 py-1.5 rounded-xl bg-white/10 border border-amber-400/25 text-[11px] text-amber-100 leading-snug text-left flex items-center justify-between gap-2">
+              <span id="homeArcTooltipText">--</span>
+              <button type="button" onclick="window.closeHomeArcTooltip && window.closeHomeArcTooltip()" class="text-slate-300 hover:text-white text-xs font-bold shrink-0 px-1" aria-label="Close info">✕</button>
+            </div>
           </div>
-          <div id="homeSamvatsaramLine" class="text-[11px] text-amber-300/85 font-medium pt-0.5">
+
+          <div id="homeSamvatsaramLine" data-no-te-obs class="text-[10px] sm:text-[11px] text-amber-300/85 font-medium pt-0.5">
             Sri Parabhava Nama Samvatsaram
           </div>
         </div>
       </div>
 
-      <!-- LIVE WEATHER CARD (Selected Location) -->
-      <div id="homeWeatherCard" onclick="window.retryHomeWeather && window.retryHomeWeather()" title="Tap to refresh weather" class="cursor-pointer rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/30 to-slate-900/65 shadow-lg flex items-center justify-between gap-3 hover:border-sky-300/60 transition">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="homeWeatherIcon" class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl shrink-0">🌤️</div>
-          <div class="min-w-0">
-            <div class="text-[10px] uppercase tracking-wider font-bold text-sky-300">Live Weather</div>
-            <div id="homeWeatherTemp" class="text-xl font-extrabold text-white font-mono leading-tight">--°C</div>
-            <div id="homeWeatherDesc" class="text-xs text-slate-300 truncate">Loading forecast for selected location...</div>
-          </div>
-        </div>
-        <div id="homeWeatherMeta" class="text-right text-[11px] text-slate-300 font-mono shrink-0 space-y-0.5">
-          <div>Humidity: --%</div>
-          <div>Wind: -- km/h</div>
-        </div>
-      </div>
-
-      <!-- TODAY'S PANCHANGAM CARD (Enlarged) -->
-      <div class="rounded-2xl p-4 border border-amber-400/40 bg-gradient-to-br from-amber-950/65 via-amber-900/30 to-slate-900/65 space-y-2.5 shadow-lg">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-sm font-extrabold text-amber-200 flex items-center gap-2">
-            <span>🗓️</span> <span>Today's Panchangam</span>
-          </div>
-          <span id="homePanchPakshaPill" class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 font-semibold">--</span>
-        </div>
-        <div id="homePanchSummary" class="text-xs sm:text-sm text-slate-100 leading-relaxed space-y-1">
-          Loading today's Tithi, Nakshatram, Yoga &amp; Karana...
-        </div>
-        <button type="button" onclick="switchTab('panchangam')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold tracking-wide flex items-center justify-center gap-1.5">
-          <span>View Full Panchangam</span> <span>→</span>
+      <!-- 2. QUICK ACTIONS SWIPE DOCK (1-Tap High-Speed Access) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-0.5 px-0.5" aria-label="Quick Actions">
+        <button type="button" onclick="typeof sharePanchangamCardImage === 'function' && sharePanchangamCardImage()" class="pt-qa-chip pt-press">
+          <img src="./assets/icons/export.svg" alt="" class="pt-ico" />
+          <span data-home-qa="share" data-no-te-obs>Share Card</span>
+        </button>
+        <button type="button" onclick="window.openToolsSection && window.openToolsSection('money')" class="pt-qa-chip pt-press">
+          <img src="./assets/icons/bank.svg" alt="" class="pt-ico" />
+          <span data-home-qa="expense" data-no-te-obs>+ Expense</span>
+        </button>
+        <button type="button" onclick="window.openToolsSection && window.openToolsSection('fuel')" class="pt-qa-chip pt-press">
+          <img src="./assets/icons/fuel.svg" alt="" class="pt-ico" />
+          <span data-home-qa="fuel" data-no-te-obs>+ Fuel</span>
+        </button>
+        <button type="button" onclick="switchTab('mantras')" class="pt-qa-chip pt-press">
+          <img src="./assets/icons/mala.svg" alt="" class="pt-ico" />
+          <span data-home-qa="mantras" data-no-te-obs>Mantras</span>
+        </button>
+        <button type="button" onclick="switchTab('temples')" class="pt-qa-chip pt-press">
+          <img src="./assets/icons/temple.svg" alt="" class="pt-ico" />
+          <span data-home-qa="temples" data-no-te-obs>Temples</span>
+        </button>
+        <button type="button" onclick="switchTab('jyothishyam')" class="pt-qa-chip pt-press">
+          <img src="./assets/icons/crystal.svg" alt="" class="pt-ico" />
+          <span data-home-qa="kundali" data-no-te-obs>Kundali</span>
+        </button>
+        <button type="button" onclick="switchTab('events')" class="pt-qa-chip pt-press">
+          <img src="./assets/icons/calendar.svg" alt="" class="pt-ico" />
+          <span data-home-qa="events" data-no-te-obs>Events</span>
         </button>
       </div>
 
-      <!-- TRACKER TOOLS (Enlarged & Explicitly Called Out as Tools) -->
+      <!-- 3. EXPANDABLE LIVE WEATHER & SKY INTEL CARD (reuses cached Open-Meteo hub data) -->
+      <div id="homeWeatherCard" onclick="window.toggleHomeWeatherExpand && window.toggleHomeWeatherExpand()" role="button" tabindex="0" aria-expanded="false"
+        class="pt-home-card pt-home-weather cursor-pointer rounded-2xl p-3.5 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/30 to-slate-900/65 shadow-lg transition space-y-2.5">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="homeWeatherIcon" class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0">
+              <img src="./assets/icons/partly-cloudy.svg" alt="" class="pt-ico pt-ico-lg" />
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span data-no-te-obs id="homeWeatherTitle" class="text-[10px] uppercase tracking-wider font-bold text-sky-300 whitespace-nowrap">Live Weather</span>
+                <span id="homeWeatherRange" data-no-te-obs class="text-[10px] font-mono text-slate-300 whitespace-nowrap"></span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="homeWeatherTemp" data-no-te-obs class="text-xl font-extrabold text-white font-mono leading-tight">--°C</span>
+                <span id="homeWeatherFeels" data-no-te-obs class="text-[10px] text-sky-200/85 font-mono"></span>
+              </div>
+              <div id="homeWeatherDesc" data-no-te-obs class="text-[11px] text-slate-300 truncate">Loading forecast...</div>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <div id="homeWeatherMeta" data-no-te-obs class="text-right text-[10px] text-slate-300 font-mono space-y-0.5">
+              <div>Humidity: --%</div>
+              <div>Wind: -- km/h</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="homeWeatherChev" class="text-[10px] text-sky-300/80 font-semibold">▾</span>
+              <button type="button" onclick="event.stopPropagation(); window.retryHomeWeather && window.retryHomeWeather()" aria-label="Refresh weather"
+                class="px-2 py-0.5 rounded-full bg-white/10 hover:bg-sky-500/25 border border-white/15 text-[10px] font-bold text-sky-200">↻</button>
+            </div>
+          </div>
+        </div>
+        <!-- Compact Env Pills Row (AQI / UV / Rain — hydrated from cached env hub) -->
+        <div id="homeWeatherEnvPills" data-no-te-obs class="hidden flex items-center gap-1.5 flex-wrap pt-0.5"></div>
+        <!-- Expandable Forecast & Details Drawer -->
+        <div id="homeWeatherExpandPanel" data-no-te-obs class="hidden pt-2 border-t border-white/10 space-y-2">
+          <div id="homeWeatherDetailsGrid" class="grid grid-cols-3 gap-1.5 text-center text-[10px]"></div>
+          <div id="homeWeatherForecastStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+      </div>
+
+      <!-- 4. INTERACTIVE LIVE MUHURTHAM TIMELINE -->
+      <div id="homeMuhurthamCard" class="pt-home-card rounded-2xl p-3.5 border border-violet-400/30 bg-gradient-to-br from-indigo-950/65 via-slate-900/55 to-slate-950/65 shadow-lg space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5">
+            <img src="./assets/icons/clock.svg" alt="" class="pt-ico" />
+            <span id="homeMuhCardTitle" data-no-te-obs>Today's Muhurtham Timeline</span>
+          </div>
+          <span id="homeMuhNowBadge" data-no-te-obs class="text-[9px] px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/35 text-violet-200 font-bold font-mono">--:--</span>
+        </div>
+        <!-- Horizontal Segmented Daytime Bar -->
+        <div id="homeMuhBarWrap" class="relative h-5 rounded-full bg-white/10 border border-white/10 overflow-hidden">
+          <div id="homeMuhSegments" class="absolute inset-0"></div>
+          <div id="homeMuhNowNeedle" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_#fff] z-10 pointer-events-none" style="left:50%"></div>
+        </div>
+        <div class="flex items-center justify-between text-[9px] font-mono text-slate-400 px-0.5">
+          <span id="homeMuhSrLbl" data-no-te-obs>Sunrise</span>
+          <span id="homeMuhLegend" data-no-te-obs class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1"><i class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></i>Shubha</span>
+            <span class="inline-flex items-center gap-1"><i class="w-1.5 h-1.5 rounded-full bg-rose-500 inline-block"></i>Rahu</span>
+            <span class="inline-flex items-center gap-1"><i class="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block"></i>Yama</span>
+          </span>
+          <span id="homeMuhSsLbl" data-no-te-obs>Sunset</span>
+        </div>
+        <!-- Interactive Quick Slot Chips -->
+        <div id="homeMuhChips" data-no-te-obs class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
+        <!-- Selected Slot Detail -->
+        <div id="homeMuhurthamDetail" data-no-te-obs class="text-[11px] text-slate-200 bg-white/5 border border-white/10 rounded-xl px-2.5 py-1.5 leading-snug">
+          Tap any slot above to inspect exact window.
+        </div>
+      </div>
+
+      <!-- 5. TODAY'S PANCHANGAM 5-ANGA BENTO CARD -->
+      <div class="pt-home-card rounded-2xl p-3.5 border border-amber-400/40 bg-gradient-to-br from-amber-950/65 via-amber-900/25 to-slate-900/65 space-y-2.5 shadow-lg">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-sm font-extrabold text-amber-200 flex items-center gap-1.5 min-w-0">
+            <img src="./assets/icons/diya.svg" alt="" class="pt-ico" />
+            <span id="homePanchCardTitle" data-no-te-obs class="truncate">Today's Panchangam</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="homePanchPakshaPill" data-no-te-obs class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 font-semibold">--</span>
+            <button type="button" onclick="typeof sharePanchangamCardImage === 'function' && sharePanchangamCardImage()" aria-label="Share Panchangam card"
+              class="pt-press w-7 h-7 rounded-full bg-white/10 hover:bg-amber-500/25 border border-white/15 flex items-center justify-center">
+              <img src="./assets/icons/export.svg" alt="Share" class="pt-ico" />
+            </button>
+          </div>
+        </div>
+        <!-- 5-Anga Interactive Grid (replaces old text summary) -->
+        <div id="homePanchSummary" data-no-te-obs class="grid grid-cols-2 gap-1.5 text-xs">
+          <div class="col-span-2 text-slate-300 py-1">Loading today's Tithi, Nakshatram, Yoga &amp; Karana...</div>
+        </div>
+        <button type="button" onclick="switchTab('panchangam')" class="pt-press w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold tracking-wide flex items-center justify-center gap-1.5 transition">
+          <span id="homePanchCta" data-no-te-obs>View Full Panchangam</span> <span>→</span>
+        </button>
+      </div>
+
+      <!-- 6. UPCOMING COUNTDOWN DUO (Next Festival with Deity Icon + Next Personal Event) -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="homeNextFestCard" type="button" onclick="switchTab('festivals')"
+          class="pt-home-card pt-press text-left rounded-2xl p-3 border border-orange-400/35 bg-gradient-to-br from-orange-950/60 via-amber-900/20 to-slate-900/65 shadow-md space-y-1.5 transition min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span id="homeNextFestLbl" data-no-te-obs class="text-[9px] uppercase tracking-wider font-bold text-orange-300">Next Festival</span>
+            <span id="homeNextFestBadge" data-no-te-obs class="text-[9px] px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 font-bold shrink-0">--</span>
+          </div>
+          <div class="flex items-center gap-2 min-w-0">
+            <div id="homeNextFestIcon" class="shrink-0 flex items-center justify-center">
+              <img src="./assets/icons/diya.svg" alt="" class="pt-ico-deity" />
+            </div>
+            <div class="min-w-0">
+              <div id="homeNextFestName" data-no-te-obs class="text-xs font-extrabold text-amber-100 leading-tight line-clamp-2">--</div>
+              <div id="homeNextFestDate" data-no-te-obs class="text-[10px] text-slate-300 font-mono truncate">--</div>
+            </div>
+          </div>
+        </button>
+
+        <button id="homeNextEventCard" type="button" onclick="switchTab('events')"
+          class="pt-home-card pt-press text-left rounded-2xl p-3 border border-pink-400/30 bg-gradient-to-br from-rose-950/60 via-pink-900/20 to-slate-900/65 shadow-md space-y-1.5 transition min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span id="homeNextEvLbl" data-no-te-obs class="text-[9px] uppercase tracking-wider font-bold text-rose-300">Next Event</span>
+            <span id="homeNextEvBadge" data-no-te-obs class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-bold shrink-0">--</span>
+          </div>
+          <div class="flex items-center gap-2 min-w-0">
+            <div id="homeNextEvIcon" class="w-7 h-7 rounded-full bg-rose-500/15 border border-rose-400/30 flex items-center justify-center shrink-0">
+              <img src="./assets/icons/calendar.svg" alt="" class="pt-ico" />
+            </div>
+            <div class="min-w-0">
+              <div id="homeNextEvName" data-no-te-obs class="text-xs font-extrabold text-white leading-tight line-clamp-2">Add Event</div>
+              <div id="homeNextEvDate" data-no-te-obs class="text-[10px] text-slate-300 truncate">Birthdays &amp; reminders</div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- 7. TRACKER TOOLS -->
       <div class="space-y-2 pt-0.5">
         <div class="flex items-center justify-between px-0.5">
           <div>
             <div class="text-xs font-extrabold text-white tracking-wide uppercase flex items-center gap-1.5">
-              <span>🛠️</span> <span>Tracker Tools</span>
+              <img src="./assets/icons/tools.svg" alt="" class="pt-ico" />
+              <span id="homeToolsTitle" data-no-te-obs>Tracker Tools</span>
             </div>
-            <div class="text-[11px] text-slate-400">Daily finance &amp; vehicle logs</div>
+            <div id="homeToolsSub" data-no-te-obs class="text-[10px] text-slate-400">Daily finance &amp; vehicle logs</div>
           </div>
           <button type="button" onclick="window.openToolsSection && window.openToolsSection('money')" class="text-[11px] font-bold text-amber-300 hover:underline">Open Tools →</button>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div onclick="window.openToolsSection && window.openToolsSection('money')" class="cursor-pointer rounded-2xl p-4 border border-emerald-400/35 bg-gradient-to-br from-emerald-950/65 via-emerald-900/30 to-slate-900/65 hover:border-emerald-300/60 transition space-y-2 shadow-md">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div onclick="window.openToolsSection && window.openToolsSection('money')" class="pt-home-card pt-press cursor-pointer rounded-2xl p-3.5 border border-emerald-400/35 bg-gradient-to-br from-emerald-950/65 via-emerald-900/25 to-slate-900/65 hover:border-emerald-300/60 transition space-y-1.5 shadow-md">
             <div class="flex items-center justify-between">
-              <span class="text-xl font-extrabold text-emerald-300 font-mono leading-none">₹</span>
-              <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-bold uppercase">Tool</span>
+              <span class="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center text-sm font-extrabold text-emerald-300 font-mono leading-none">₹</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-bold uppercase">+ Log</span>
             </div>
-            <div class="text-sm font-extrabold text-emerald-200 leading-tight">Money Tracker</div>
-            <div id="homeMoneyMetrics" class="text-[11px] text-slate-200 space-y-0.5 leading-snug">
+            <div id="homeMoneyTitle" data-no-te-obs class="text-sm font-extrabold text-emerald-200 leading-tight">Money Tracker</div>
+            <div id="homeMoneyMetrics" data-no-te-obs class="text-[11px] text-slate-200 space-y-0.5 leading-snug">
               <div>Balance: --</div>
-              <div>Surplus: --</div>
+              <div>Net: --</div>
             </div>
-            <div class="text-[11px] font-bold text-emerald-300 pt-0.5">+ Expense / Income →</div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
+              <div id="homeMoneyRatioBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-500" style="width:0%"></div>
+            </div>
           </div>
 
-          <div onclick="window.openToolsSection && window.openToolsSection('fuel')" class="cursor-pointer rounded-2xl p-4 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/30 to-slate-900/65 hover:border-sky-300/60 transition space-y-2 shadow-md">
+          <div onclick="window.openToolsSection && window.openToolsSection('fuel')" class="pt-home-card pt-press cursor-pointer rounded-2xl p-3.5 border border-sky-400/35 bg-gradient-to-br from-sky-950/65 via-sky-900/25 to-slate-900/65 hover:border-sky-300/60 transition space-y-1.5 shadow-md">
             <div class="flex items-center justify-between">
-              <span class="text-base leading-none whitespace-nowrap">🛵🚗⛽</span>
-              <span class="text-[9px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-bold uppercase">Tool</span>
+              <span class="w-7 h-7 rounded-xl bg-sky-500/20 border border-sky-400/35 flex items-center justify-center">
+                <img src="./assets/icons/fuel.svg" alt="" class="pt-ico" />
+              </span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-bold uppercase">+ Fill</span>
             </div>
-            <div class="text-sm font-extrabold text-sky-200 leading-tight">Fuel Tracker</div>
-            <div id="homeFuelMetrics" class="text-[11px] text-slate-200 space-y-0.5 leading-snug">
+            <div id="homeFuelTitle" data-no-te-obs class="text-sm font-extrabold text-sky-200 leading-tight">Fuel Tracker</div>
+            <div id="homeFuelMetrics" data-no-te-obs class="text-[11px] text-slate-200 space-y-0.5 leading-snug">
               <div>Avg Mileage: --</div>
               <div>Latest Fill: --</div>
             </div>
-            <div class="text-[11px] font-bold text-sky-300 pt-0.5">+ Save Fuel Log →</div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
+              <div id="homeFuelRatioBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 transition-all duration-500" style="width:0%"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- SACRED FEATURES & DISCOVERY (Enlarged Cards) -->
+      <!-- 8. SACRED FEATURES & DISCOVERY -->
       <div class="space-y-2 pt-0.5">
         <div class="text-xs font-extrabold text-white tracking-wide uppercase flex items-center gap-1.5 px-0.5">
-          <span>ॐ</span> <span>Sacred Features &amp; Discovery</span>
+          <img src="./assets/icons/sparkles.svg" alt="" class="pt-ico" />
+          <span id="homeDiscoveryTitle" data-no-te-obs>Sacred Features &amp; Discovery</span>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" onclick="switchTab('jyothishyam')" class="text-left rounded-2xl p-4 border border-purple-400/35 bg-gradient-to-br from-purple-950/60 via-purple-900/25 to-slate-900/65 hover:border-purple-300/60 backdrop-blur-[2px] transition space-y-1.5 shadow-md">
-            <span class="text-2xl block">🔮</span>
-            <div class="text-sm font-extrabold text-amber-200">Jyothishyam</div>
-            <div class="text-[11px] text-slate-300 leading-snug">Rashi Phalalu, Jathakam &amp; Kundali</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="switchTab('jyothishyam')" class="pt-home-card pt-press text-left rounded-2xl p-3 border border-purple-400/35 bg-gradient-to-br from-purple-950/60 via-purple-900/25 to-slate-900/65 hover:border-purple-300/60 transition space-y-1 shadow-md">
+            <img src="./assets/icons/crystal.svg" alt="" class="pt-ico pt-ico-card" />
+            <div class="text-xs font-extrabold text-amber-200 leading-tight">Jyothishyam</div>
+            <div class="text-[9.5px] text-slate-300 leading-tight">Rashi &amp; Kundali</div>
           </button>
-          <button type="button" onclick="switchTab('temples')" class="text-left rounded-2xl p-4 border border-orange-400/35 bg-gradient-to-br from-orange-950/60 via-orange-900/25 to-slate-900/65 hover:border-orange-300/60 backdrop-blur-[2px] transition space-y-1.5 shadow-md">
-            <span class="text-2xl block">🛕</span>
-            <div class="text-sm font-extrabold text-amber-200">Sacred Temples</div>
-            <div class="text-[11px] text-slate-300 leading-snug">Darshan timings &amp; routes nearby</div>
+          <button type="button" onclick="switchTab('temples')" class="pt-home-card pt-press text-left rounded-2xl p-3 border border-orange-400/35 bg-gradient-to-br from-orange-950/60 via-orange-900/25 to-slate-900/65 hover:border-orange-300/60 transition space-y-1 shadow-md">
+            <img src="./assets/icons/temple.svg" alt="" class="pt-ico pt-ico-card" />
+            <div class="text-xs font-extrabold text-amber-200 leading-tight">Temples</div>
+            <div class="text-[9.5px] text-slate-300 leading-tight">Nearby Darshan</div>
+          </button>
+          <button type="button" onclick="switchTab('mantras')" class="pt-home-card pt-press text-left rounded-2xl p-3 border border-amber-400/35 bg-gradient-to-br from-amber-950/60 via-amber-900/20 to-slate-900/65 hover:border-amber-300/60 transition space-y-1 shadow-md">
+            <img src="./assets/icons/mala.svg" alt="" class="pt-ico pt-ico-card" />
+            <div class="text-xs font-extrabold text-amber-200 leading-tight">Mantras</div>
+            <div class="text-[9.5px] text-slate-300 leading-tight">Slokas &amp; Japa</div>
           </button>
         </div>
-        <button type="button" onclick="switchTab('events')" class="w-full text-left rounded-2xl p-4 border border-white/15 bg-gradient-to-br from-rose-950/55 via-amber-900/25 to-slate-900/65 hover:border-amber-400/45 backdrop-blur-[2px] transition flex items-center justify-between gap-3 shadow-md">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="text-2xl shrink-0">🗓️</span>
+        <button type="button" onclick="switchTab('events')" class="pt-home-card pt-press w-full text-left rounded-2xl p-3 border border-white/15 bg-gradient-to-br from-rose-950/50 via-amber-900/20 to-slate-900/65 hover:border-amber-400/45 transition flex items-center justify-between gap-3 shadow-md">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="./assets/icons/calendar.svg" alt="" class="pt-ico pt-ico-card shrink-0" />
             <div class="min-w-0">
-              <div class="text-sm font-extrabold text-amber-200">Events &amp; Festivals</div>
-              <div id="homeEventsPreview" class="text-[11px] text-slate-300 truncate">Personal Calendar • Vratams &amp; Reminders</div>
+              <div class="text-xs font-extrabold text-amber-200">Events &amp; Festivals</div>
+              <div id="homeEventsPreview" data-no-te-obs class="text-[10px] text-slate-300 truncate">Personal Calendar • Vratams &amp; Reminders</div>
             </div>
           </div>
           <span class="text-sm text-amber-300 font-bold shrink-0">→</span>
@@ -2421,11 +2617,11 @@
       </div>
     </section>
   
-  <!-- FLOATING SCROLL NAVIGATION BUTTON (JUMP TO BOTTOM / GO TO TOP) -->
-  <div id="jumpToBottomBanner" class="fixed bottom-14 right-3 z-30 transition-opacity duration-200">
+  <!-- FLOATING SCROLL NAVIGATION BUTTON (COMPACT ICON PILL) -->
+  <div id="jumpToBottomBanner" class="fixed bottom-16 right-2.5 z-30 transition-all duration-200">
     <button id="scrollNavBtn" type="button" onclick="handleFloatingScrollClick()" aria-label="Jump to Bottom"
-      class="px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-amber-500 hover:text-slate-950 backdrop-blur-md border border-amber-400/45 text-amber-200 text-[11px] font-bold shadow-lg flex items-center gap-1.5">
-      <span id="scrollNavIcon">⬇</span><span id="scrollNavLabel">Jump to Bottom</span>
+      class="w-9 h-9 rounded-full bg-slate-900/85 hover:bg-amber-500 hover:text-slate-950 backdrop-blur-md border border-amber-400/45 text-amber-200 text-sm font-bold shadow-lg flex items-center justify-center transition">
+      <span id="scrollNavIcon">⬇</span><span id="scrollNavLabel" class="sr-only">Jump to Bottom</span>
     </button>
   </div>
 </main>
@@ -2444,22 +2640,22 @@
   <!-- Bottom 6-Tab Navigation -->
   <nav role="tablist" aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 px-1 py-1.5 grid grid-cols-6 gap-0.5 items-center" style="padding-bottom: max(6px, env(safe-area-inset-bottom));">
     <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-amber-400 min-w-0">
-      <img src="./assets/icons/home.svg" alt="Home" class="pt-ico pt-ico-nav" /><span id="nav-lbl-home" class="text-[9px] font-semibold mt-1 truncate max-w-full">Home</span>
+      <img src="./assets/icons/home.svg" alt="Home" class="pt-ico pt-ico-nav" /><span id="nav-lbl-home" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Home</span>
     </button>
     <button type="button" data-tab="clock" onclick="switchTab('clock')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <img src="./assets/icons/globe.svg" alt="Clock" class="pt-ico pt-ico-nav" /><span id="nav-lbl-clock" data-i18n="nav.clock" class="text-[9px] font-semibold mt-1 truncate max-w-full">Clock</span>
+      <img src="./assets/icons/globe.svg" alt="Clock" class="pt-ico pt-ico-nav" /><span id="nav-lbl-clock" data-i18n="nav.clock" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Clock</span>
     </button>
     <button type="button" data-tab="panchangam" onclick="switchTab('panchangam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <img src="./assets/icons/diya.svg" alt="Panchang" class="pt-ico pt-ico-nav" /><span id="nav-lbl-panchangam" data-i18n="nav.panchangam" class="text-[9px] font-semibold mt-1 truncate max-w-full">Panchang</span>
+      <img src="./assets/icons/diya.svg" alt="Panchang" class="pt-ico pt-ico-nav" /><span id="nav-lbl-panchangam" data-i18n="nav.panchangam" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Panchang</span>
     </button>
     <button type="button" data-tab="jyothishyam" onclick="switchTab('jyothishyam')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <img src="./assets/icons/crystal.svg" alt="Jyothish" class="pt-ico pt-ico-nav" /><span id="nav-lbl-jyothishyam" data-i18n="nav.jyothishyam" class="text-[9px] font-semibold mt-1 truncate max-w-full">Jyothish</span>
+      <img src="./assets/icons/crystal.svg" alt="Jyothish" class="pt-ico pt-ico-nav" /><span id="nav-lbl-jyothishyam" data-i18n="nav.jyothishyam" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Jyothish</span>
     </button>
     <button type="button" data-tab="temples" onclick="switchTab('temples')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <img src="./assets/icons/temple.svg" alt="Temples" class="pt-ico pt-ico-nav" /><span id="nav-lbl-temples" data-i18n="nav.temples" class="text-[9px] font-semibold mt-1 truncate max-w-full">Temples</span>
+      <img src="./assets/icons/temple.svg" alt="Temples" class="pt-ico pt-ico-nav" /><span id="nav-lbl-temples" data-i18n="nav.temples" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Temples</span>
     </button>
     <button type="button" data-tab="festivals" onclick="switchTab('festivals')" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 min-w-0">
-      <img src="./assets/icons/calendar.svg" alt="Festivals" class="pt-ico pt-ico-nav" /><span id="nav-lbl-festivals" data-i18n="nav.festivals" class="text-[9px] font-semibold mt-1 truncate max-w-full">Festivals</span>
+      <img src="./assets/icons/calendar.svg" alt="Festivals" class="pt-ico pt-ico-nav" /><span id="nav-lbl-festivals" data-i18n="nav.festivals" class="text-[9.5px] font-semibold mt-1 whitespace-nowrap">Festivals</span>
     </button>
   </nav>
 
@@ -2477,12 +2673,17 @@
   <script src="./js/money.js"></script>
   <script src="./js/icons.js"></script>
 
-<div id="ptPushAlertBox" style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.35);">
-  <button id="ptEnablePushBtn" type="button" onclick="window.ptHandleEnablePushClick && window.ptHandleEnablePushClick()" style="width:100%;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-weight:700;cursor:pointer;">
-    Enable Background Alerts
-  </button>
-  <div id="ptPushStatusText" style="margin-top:6px;font-size:12px;color:#cbd5e1;text-align:center;">
-    Tap to receive event reminders even when phone is sleeping.
+<div id="ptPushAlertBox" class="pt-push-box max-w-2xl mx-auto px-3 mb-2">
+  <div id="ptPushBoxInner" class="rounded-2xl p-2.5 bg-white/5 border border-amber-400/25 flex flex-col gap-1.5">
+    <button id="ptEnablePushBtn" type="button" onclick="window.ptHandleEnablePushClick && window.ptHandleEnablePushClick()" class="pt-enable-push-btn w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold shadow cursor-pointer">
+      Enable Background Alerts
+    </button>
+    <div id="ptPushStatusRow" class="flex items-center justify-center gap-2">
+      <div id="ptPushStatusText" data-no-te-obs class="text-[11px] text-slate-300 text-center">
+        Tap to receive event reminders even when phone is sleeping.
+      </div>
+      <button id="ptPushResyncBtn" type="button" onclick="window.ptHandleEnablePushClick && window.ptHandleEnablePushClick()" class="hidden text-[10px] font-bold text-amber-300 hover:underline shrink-0">Sync</button>
+    </div>
   </div>
 </div>
 

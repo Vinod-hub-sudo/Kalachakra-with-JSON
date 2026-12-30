@@ -67,7 +67,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         obs: '● SOLAR & LUNAR OBSERVATORY',
         sunrise: 'Sunrise', daylight: 'Daylight Span', sunset: 'Sunset', noon: 'Noon',
         globalTz: 'Global Timezones',
-        clock: 'Clock', panchangam: 'Panchangam', jyothishyam: 'Jyothishyam',
+        clock: 'Clock', panchangam: 'Panchang', jyothishyam: 'Jyothish',
         temples: 'Temples', festivals: 'Festivals',
         mantras: 'Mantras & Harathi',
         panchangTitle: 'Sri Parabhava Nama Samvatsaram',
@@ -12364,7 +12364,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.103';
+    const PT_APP_VERSION_LABEL = 'v1.3.105';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12393,6 +12393,12 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.105': [
+        'Redesigned Home dashboard with live sacred period countdown chip, Chaldean Hora, realistic Moon phase arc, and interactive time scrubber',
+        'Added Quick Actions dock, expandable Weather Hub (reusing cached Open-Meteo AQI/UV/forecast), interactive Muhurtham timeline, and 5-Anga progress grid',
+        'Added Next Festival (FEST_META + deity face icon) and Next Personal Event countdown cards plus tracker visual ratio bars',
+        'Fixed nested Telugu parentheses, Telugu guest greeting, light-mode Next Festival contrast, bottom nav labels, floating scroll overlap, and auto-collapsed background alert banner when enabled'
+      ],
       'v1.3.103': [
         'Fixed Surya Siddhanta raviMandocca (Kalpa divisor), raviBija, and ayanamsha offset',
         'Events tab now computes and shows Rashi & Nakshatra only for birthdays',
@@ -12888,6 +12894,15 @@ const p = typeof getPanchangam === "function"
     }
 
 
+    window.ptSyncPushBoxCompact = function(isGranted) {
+      const box = document.getElementById('ptPushAlertBox');
+      if (!box) return;
+      const granted = typeof isGranted === 'boolean'
+        ? isGranted
+        : (typeof Notification !== 'undefined' && Notification.permission === 'granted');
+      box.classList.toggle('pt-push-compact', !!granted);
+    };
+
     window.ptHandleEnablePushClick = async function() {
       const statusEl = document.getElementById('ptPushStatusText');
       const btn = document.getElementById('ptEnablePushBtn');
@@ -12896,12 +12911,14 @@ const p = typeof getPanchangam === "function"
       try {
         const res = await window.ptRegisterWebPushSubscription();
         if (res && res.ok) {
-          if (statusEl) statusEl.textContent = '✅ Background alerts enabled and saved.';
+          if (statusEl) statusEl.textContent = '● Background alerts active';
+          window.ptSyncPushBoxCompact(true);
         } else {
-          if (statusEl) statusEl.textContent = '⚠️ Not enabled: ' + ((res && res.reason) || 'unknown');
+          if (statusEl) statusEl.textContent = 'Not enabled: ' + ((res && res.reason) || 'unknown');
+          window.ptSyncPushBoxCompact(false);
         }
       } catch (err) {
-        if (statusEl) statusEl.textContent = '❌ Error: ' + (err && err.message ? err.message : String(err));
+        if (statusEl) statusEl.textContent = 'Error: ' + (err && err.message ? err.message : String(err));
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -12909,6 +12926,11 @@ const p = typeof getPanchangam === "function"
 
 
     (function initPtAutoWebPush() {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        window.ptSyncPushBoxCompact(true);
+        const statusEl = document.getElementById('ptPushStatusText');
+        if (statusEl) statusEl.textContent = '● Background alerts active';
+      }
       if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
 
       let _ptAutoPushAttempted = false;
@@ -12920,11 +12942,13 @@ const p = typeof getPanchangam === "function"
 
       async function silentSyncIfGranted() {
         if (Notification.permission !== 'granted') return;
+        window.ptSyncPushBoxCompact(true);
         try {
           if (typeof window.ptRegisterWebPushSubscription === 'function') {
             const res = await window.ptRegisterWebPushSubscription();
             if (res && res.ok) {
-              updateStatusIfPresent('✅ Background alerts enabled and synced.');
+              updateStatusIfPresent('● Background alerts active & synced');
+              window.ptSyncPushBoxCompact(true);
             }
           }
         } catch (e) {}
@@ -12947,7 +12971,8 @@ const p = typeof getPanchangam === "function"
           if (typeof window.ptRegisterWebPushSubscription === 'function') {
             const res = await window.ptRegisterWebPushSubscription();
             if (res && res.ok) {
-              updateStatusIfPresent('✅ Background alerts enabled and saved.');
+              updateStatusIfPresent('● Background alerts active');
+              window.ptSyncPushBoxCompact(true);
             }
           }
         } catch (e) {}
@@ -13840,8 +13865,574 @@ window.syncAdminV2Hub = async (btnEl) => {
     return (val < 0 ? '-' : '') + '₹' + Math.abs(val).toLocaleString('en-IN');
   }
 
+  function homeEsc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function homeFmtCountdown(mins, isTe) {
+    const m = Math.max(0, Math.round(mins));
+    const h = Math.floor(m / 60);
+    const rem = m % 60;
+    if (h <= 0) return isTe ? `${rem}ని` : `${rem}m`;
+    if (rem === 0) return isTe ? `${h}గం` : `${h}h`;
+    return isTe ? `${h}గం ${rem}ని` : `${h}h ${rem}m`;
+  }
+
+  function homeFmtMin12(totalMin) {
+    const t = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+    const h = Math.floor(t / 60);
+    const m = t % 60;
+    const ap = h >= 12 ? 'PM' : 'AM';
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ap}`;
+  }
+
+  function homeCleanEndStr(raw) {
+    let s = String(raw || '')
+      .replace(/\s*[•·]?\s*(Smarta Udaya Rule|Sri Vaishnava Shuddha Rule|Pancharatra\/Vaikhanasa|స్మార్త ఉదయ తిథి|శ్రీవైష్ణవ శుద్ధ తిథి నియమం|పాంచరాత్ర\/వైఖానస)/gi, '')
+      .replace(/\((?:till|until)\s+[^)]*\)/gi, '')
+      .replace(/\([^)]*వరకు\)/g, '')
+      .replace(/\s*వరకు\s*$/g, '')
+      .replace(/\)\)+/g, ')')
+      .replace(/\(\(+/g, '(')
+      .replace(/^\s*\(([^()]+)\)\s*$/, '$1')
+      .replace(/^\s*[•·]\s*/, '')
+      .trim();
+    if ((s.match(/\(/g) || []).length !== (s.match(/\)/g) || []).length) {
+      s = s.replace(/[()]/g, '').trim();
+    }
+    return s;
+  }
+
+  function homeParseTimeRangeMin(str) {
+    if (!str || typeof str !== 'string') return null;
+    // Skip ranges that include a different-date tag like "(31 Dec)"
+    const m = str.match(/(\d{1,2}):(\d{2})\s*(AM|PM)\s*(?:\([^)]+\))?\s*[–—-]\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    if (!m) return null;
+    const toMin = (h, mm, ap) => {
+      let hh = parseInt(h, 10) % 12;
+      if (ap.toUpperCase() === 'PM') hh += 12;
+      return hh * 60 + parseInt(mm, 10);
+    };
+    let sMin = toMin(m[1], m[2], m[3]);
+    let eMin = toMin(m[4], m[5], m[6]);
+    if (str.includes('(') && /\(\d{1,2}\s+[A-Za-z]{3}\)/.test(str)) {
+      if (eMin < sMin) eMin += 1440;
+      else return null; // Next-day window; keep out of daytime bar
+    }
+    if (eMin <= sMin) eMin += 1440;
+    return { start: sMin, end: eMin };
+  }
+
+  function homeComputeHora(curMin, srMin, ssMin, dow, isTe) {
+    // Chaldean order: Saturn(0), Jupiter(1), Mars(2), Sun(3), Venus(4), Mercury(5), Moon(6)
+    const namesEn = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'];
+    const namesTe = ['శని హోర', 'గురు హోర', 'కుజ హోర', 'సూర్య హోర', 'శుక్ర హోర', 'బుధ హోర', 'చంద్ర హోర'];
+    const natureEn = ['Discipline & Patience', 'Auspicious • Wisdom', 'Energy & Bold Action', 'Authority & Clarity', 'Prosperity & Arts', 'Intellect & Trade', 'Calm & Intuition'];
+    const natureTe = ['క్రమశిక్షణ & ఓర్పు', 'శుభం • జ్ఞానం', 'శక్తి & ధైర్యం', 'తేజస్సు & స్పష్టత', 'శుభం • సంపద', 'బుద్ధి & వ్యాపారం', 'ప్రశాంతత & మనస్సు'];
+    const dayStartChaldeanIdx = [3, 6, 2, 5, 1, 4, 0][dow % 7];
+    const daySpan = Math.max(60, ((ssMin - srMin) % 1440 + 1440) % 1440);
+    const nightSpan = 1440 - daySpan;
+    const isDay = curMin >= srMin && curMin < ssMin;
+    let horaOffset = 0;
+    let endsIn = 60;
+    if (isDay) {
+      const hLen = daySpan / 12;
+      const elapsed = curMin - srMin;
+      const idx = Math.min(11, Math.floor(elapsed / hLen));
+      horaOffset = idx;
+      endsIn = (idx + 1) * hLen - elapsed;
+    } else {
+      const hLen = nightSpan / 12;
+      const elapsed = curMin >= ssMin ? (curMin - ssMin) : (1440 - ssMin + curMin);
+      const idx = Math.min(11, Math.floor(elapsed / hLen));
+      horaOffset = 12 + idx;
+      endsIn = (idx + 1) * hLen - elapsed;
+    }
+    const chIdx = (dayStartChaldeanIdx + horaOffset) % 7;
+    return {
+      label: isTe ? namesTe[chIdx] : `${namesEn[chIdx]} Hora`,
+      short: isTe ? namesTe[chIdx] : namesEn[chIdx],
+      nature: isTe ? natureTe[chIdx] : natureEn[chIdx],
+      endsInMin: Math.max(1, Math.round(endsIn)),
+      isAuspicious: chIdx === 1 || chIdx === 4 || chIdx === 5 || chIdx === 6
+    };
+  }
+
+  function homeMoonPhaseData(elongDeg, isTe) {
+    const e = ((elongDeg % 360) + 360) % 360;
+    const rad = e * Math.PI / 180;
+    const illum = Math.round(((1 - Math.cos(rad)) / 2) * 100);
+    const waxing = e < 180;
+    let phaseName = '';
+    if (e < 10 || e > 350) phaseName = isTe ? 'అమావాస్య' : 'New Moon';
+    else if (e < 80) phaseName = isTe ? 'శుక్ల పక్ష నెలవంక' : 'Waxing Crescent';
+    else if (e < 100) phaseName = isTe ? 'శుక్ల అష్టమి' : 'First Quarter';
+    else if (e < 170) phaseName = isTe ? 'శుక్ల గిబ్బస్' : 'Waxing Gibbous';
+    else if (e < 190) phaseName = isTe ? 'పౌర్ణమి' : 'Full Moon';
+    else if (e < 260) phaseName = isTe ? 'బహుళ గిబ్బస్' : 'Waning Gibbous';
+    else if (e < 280) phaseName = isTe ? 'కృష్ణ అష్టమి' : 'Last Quarter';
+    else phaseName = isTe ? 'బహుళ నెలవంక' : 'Waning Crescent';
+
+    // Accurate lit-side SVG path centered at (0,0) radius 10
+    const r = 10;
+    const rx = Math.max(0.01, Math.abs(Math.cos(rad)) * r);
+    const isGibbous = e > 90 && e < 270;
+    let pathD = '';
+    if (illum <= 2) {
+      pathD = 'M 0 -10 A 0.01 10 0 0 1 0 10 Z';
+    } else if (illum >= 98) {
+      pathD = `M 0 -${r} A ${r} ${r} 0 1 1 0 ${r} A ${r} ${r} 0 1 1 0 -${r} Z`;
+    } else if (waxing) {
+      const sweepInner = isGibbous ? 1 : 0;
+      pathD = `M 0 -${r} A ${r} ${r} 0 0 1 0 ${r} A ${rx.toFixed(2)} ${r} 0 0 ${sweepInner} 0 -${r} Z`;
+    } else {
+      const sweepInner = isGibbous ? 0 : 1;
+      pathD = `M 0 -${r} A ${r} ${r} 0 0 0 0 ${r} A ${rx.toFixed(2)} ${r} 0 0 ${sweepInner} 0 -${r} Z`;
+    }
+    return { illum, waxing, phaseName, pathD };
+  }
+
+  function homeBuildDayMuhurthams(dateObj, srMin, ssMin, tz, p, isTe) {
+    const span = Math.max(60, ((ssMin - srMin) % 1440 + 1440) % 1440);
+    const part = span / 8;
+    const muhLen = span / 15;
+    const noon = srMin + span / 2;
+    const dow = typeof getCityWeekday === 'function' ? getCityWeekday(dateObj, tz) : dateObj.getDay();
+    const rahuSlot = [8, 2, 7, 5, 6, 4, 3][dow];
+    const yamaSlot = [5, 4, 3, 2, 1, 7, 6][dow];
+    const gulikaSlot = [7, 6, 5, 4, 3, 2, 1][dow];
+    const durDayIdx = [[13], [8, 11], [3], [7], [5, 11], [3, 8], [0, 1]][dow];
+
+    const list = [
+      {
+        id: 'brahma',
+        short: isTe ? 'బ్రహ్మ' : 'Brahma',
+        name: isTe ? 'బ్రహ్మ ముహూర్తం' : 'Brahma Muhurtham',
+        start: srMin - 96,
+        end: srMin - 48,
+        kind: 'shubha',
+        color: '#2dd4bf',
+        note: isTe ? 'ధ్యానం, జపం & చదువుకు అత్యుత్తమ సమయం.' : 'Ideal for meditation, chanting & study.',
+        onBar: false
+      },
+      {
+        id: 'abhijit',
+        short: isTe ? 'అభిజిత్' : 'Abhijit',
+        name: isTe ? 'అభిజిత్ ముహూర్తం' : 'Abhijit Muhurtham',
+        start: noon - 24,
+        end: noon + 24,
+        kind: 'shubha',
+        color: '#10b981',
+        note: isTe ? 'సకల శుభకార్యాలకు, ప్రయాణాలకు విజయప్రదమైన సమయం.' : 'Most auspicious midday window for important starts.',
+        onBar: true
+      },
+      {
+        id: 'rahu',
+        short: isTe ? 'రాహు' : 'Rahu',
+        name: isTe ? 'రాహు కాలం' : 'Rahu Kalam',
+        start: srMin + (rahuSlot - 1) * part,
+        end: srMin + rahuSlot * part,
+        kind: 'avoid',
+        color: '#f43f5e',
+        note: isTe ? 'కొత్త పనులు, ఒప్పందాలు, ప్రయాణాలు ప్రారంభించవద్దు.' : 'Avoid starting new ventures, contracts, or major journeys.',
+        onBar: true
+      },
+      {
+        id: 'yama',
+        short: isTe ? 'యమగండం' : 'Yama',
+        name: isTe ? 'యమగండం' : 'Yamagandam',
+        start: srMin + (yamaSlot - 1) * part,
+        end: srMin + yamaSlot * part,
+        kind: 'avoid',
+        color: '#f59e0b',
+        note: isTe ? 'శుభకార్యాలు, ఆస్తి/ఆర్థిక నిర్ణయాలు వాయిదా వేయడం మంచిది.' : 'Avoid auspicious ceremonies or major financial decisions.',
+        onBar: true
+      },
+      {
+        id: 'gulika',
+        short: isTe ? 'గుళిక' : 'Gulika',
+        name: isTe ? 'గుళిక కాలం' : 'Gulika Kalam',
+        start: srMin + (gulikaSlot - 1) * part,
+        end: srMin + gulikaSlot * part,
+        kind: 'neutral',
+        color: '#818cf8',
+        note: isTe ? 'దీర్ఘకాలిక పునరావృత పనులు, సాధారణ కార్యక్రమాలకు మధ్యస్థం.' : 'Neutral window; repeated tasks are generally fine.',
+        onBar: true
+      }
+    ];
+
+    durDayIdx.forEach((slotIdx, k) => {
+      list.push({
+        id: k === 0 ? 'dur' : `dur${k + 1}`,
+        short: isTe ? `దుర్ము.` : (durDayIdx.length > 1 ? `Dur ${k + 1}` : 'Durmuh.'),
+        name: isTe ? 'దుర్ముహూర్తం' : 'Durmuhurtham',
+        start: srMin + slotIdx * muhLen,
+        end: srMin + (slotIdx + 1) * muhLen,
+        kind: 'avoid',
+        color: '#fb923c',
+        note: isTe ? 'కొత్త శుభకార్యాలు ప్రారంభించడానికి అశుభ సమయం.' : 'Inauspicious period; avoid initiating important work.',
+        onBar: true
+      });
+    });
+
+    if (p && p.amruthaStr) {
+      const am = homeParseTimeRangeMin(p.amruthaStr);
+      if (am) {
+        list.push({
+          id: 'amrutha',
+          short: isTe ? 'అమృత' : 'Amrutha',
+          name: isTe ? 'అమృత ఘడియలు' : 'Amrutha Gadiyalu',
+          start: am.start,
+          end: am.end,
+          kind: 'shubha',
+          color: '#22d3ee',
+          note: isTe ? 'నక్షత్ర ఆధారిత అత్యుత్తమ శుభ ఘడియలు.' : 'Nakshatra-based highly auspicious golden period.',
+          onBar: am.end > srMin && am.start < ssMin
+        });
+      }
+    }
+    if (p && p.varjyamStr) {
+      const vr = homeParseTimeRangeMin(p.varjyamStr);
+      if (vr) {
+        list.push({
+          id: 'varjyam',
+          short: isTe ? 'వర్జ్యం' : 'Varjyam',
+          name: isTe ? 'వర్జ్యం' : 'Varjyam',
+          start: vr.start,
+          end: vr.end,
+          kind: 'avoid',
+          color: '#c084fc',
+          note: isTe ? 'నక్షత్ర ఆధారిత వర్జ్య కాలం — కొత్త పనులు మానుకోండి.' : 'Nakshatra-based inauspicious window — avoid new starts.',
+          onBar: vr.end > srMin && vr.start < ssMin
+        });
+      }
+    }
+    return list;
+  }
+
+  let __homeScrubMin = null;
+  let __homeSelectedMuhId = '';
+  let __homeActiveArcNode = '';
+  let __homeLastSlowKey = '';
+  let __homeLastCardsKey = '';
+  let __homeWeatherExpanded = false;
+  let __homeWeatherCache = { key: '', ts: 0, ok: false, inflight: false };
+  let __homeLastSnapshot = null;
+  const HOME_WEATHER_LS_KEY = 'pt_home_weather_v1';
+
+  function homeWeatherSvgIcon(code) {
+    const c = Number(code);
+    if (c === 0) return './assets/icons/sun.svg';
+    if (c === 1 || c === 2) return './assets/icons/partly-cloudy.svg';
+    if (c === 3) return './assets/icons/cloud.svg';
+    if (c === 45 || c === 48) return './assets/icons/fog.svg';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return './assets/icons/rain.svg';
+    if (c >= 95) return './assets/icons/storm.svg';
+    return './assets/icons/partly-cloudy.svg';
+  }
+
+  function homeWmoLabel(code, isTe) {
+    const c = Number(code);
+    const map = {
+      0: isTe ? 'నిర్మల ఆకాశం' : 'Clear sky',
+      1: isTe ? 'ఎక్కువగా నిర్మలం' : 'Mostly clear',
+      2: isTe ? 'పాక్షిక మేఘాలు' : 'Partly cloudy',
+      3: isTe ? 'మేఘావృతం' : 'Overcast',
+      45: isTe ? 'పొగమంచు' : 'Foggy',
+      48: isTe ? 'మబ్బు / పొగ' : 'Hazy',
+      51: isTe ? 'తేలికపాటి జల్లు' : 'Light drizzle',
+      53: isTe ? 'చిరుజల్లులు' : 'Drizzle',
+      61: isTe ? 'తేలికపాటి వర్షం' : 'Light rain',
+      63: isTe ? 'మోస్తరు వర్షం' : 'Moderate rain',
+      65: isTe ? 'భారీ వర్షం' : 'Heavy rain',
+      80: isTe ? 'వర్షపు జల్లులు' : 'Rain showers',
+      95: isTe ? 'ఉరుములతో వర్షం' : 'Thunderstorm'
+    };
+    return map[c] || (isTe ? 'సాధారణ వాతావరణం' : 'Mostly clear');
+  }
+
+  function homeReadEnvHubCache(lat, lon) {
+    try {
+      const raw = JSON.parse(localStorage.getItem('panchtattva_openmeteo_env_cache_v4') || '{}');
+      const entries = raw && raw.entries ? raw.entries : raw;
+      if (!entries || typeof entries !== 'object') return null;
+      const key = `${Number(lat).toFixed(2)},${Number(lon).toFixed(2)}`;
+      return entries[key] || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function homeAqiBadge(aqi, isTe) {
+    const v = Number(aqi);
+    if (!Number.isFinite(v)) return null;
+    if (v <= 50) return { label: `AQI ${Math.round(v)} • ${isTe ? 'బాగుంది' : 'Good'}`, cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35' };
+    if (v <= 100) return { label: `AQI ${Math.round(v)} • ${isTe ? 'మధ్యస్థం' : 'Fair'}`, cls: 'bg-amber-500/20 text-amber-200 border-amber-400/35' };
+    if (v <= 150) return { label: `AQI ${Math.round(v)} • ${isTe ? 'అప్రమత్తత' : 'Moderate'}`, cls: 'bg-orange-500/20 text-orange-200 border-orange-400/35' };
+    return { label: `AQI ${Math.round(v)} • ${isTe ? 'తక్కువ' : 'Poor'}`, cls: 'bg-rose-500/20 text-rose-200 border-rose-400/35' };
+  }
+
+  function renderHomeWeatherObj(w, fallbackNote = '', envEntry = null) {
+    const tempEl = document.getElementById('homeWeatherTemp');
+    const feelsEl = document.getElementById('homeWeatherFeels');
+    const rangeEl = document.getElementById('homeWeatherRange');
+    const descEl = document.getElementById('homeWeatherDesc');
+    const metaEl = document.getElementById('homeWeatherMeta');
+    const iconEl = document.getElementById('homeWeatherIcon');
+    const pillsEl = document.getElementById('homeWeatherEnvPills');
+    const detailsEl = document.getElementById('homeWeatherDetailsGrid');
+    const stripEl = document.getElementById('homeWeatherForecastStrip');
+    if (!tempEl || !w) return;
+
+    const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
+    const iconSrc = w.code !== undefined ? homeWeatherSvgIcon(w.code) : './assets/icons/partly-cloudy.svg';
+    if (iconEl) {
+      const html = `<img src="${iconSrc}" alt="" class="pt-ico pt-ico-lg" />`;
+      if (iconEl.dataset.ptLastHtml !== html) {
+        iconEl.dataset.ptLastHtml = html;
+        iconEl.innerHTML = html;
+      }
+    }
+    const labelTxt = w.code !== undefined ? homeWmoLabel(w.code, isTe) : (w.label || (isTe ? 'నిర్మలం' : 'Clear'));
+    tempEl.textContent = `${Math.round(w.temp)}°C`;
+    if (descEl) descEl.textContent = fallbackNote ? `${labelTxt} • ${fallbackNote}` : labelTxt;
+    if (metaEl) {
+      const humTxt = isTe ? 'తేమ' : 'Humidity';
+      const windTxt = isTe ? 'గాలి' : 'Wind';
+      metaEl.innerHTML = `<div>${humTxt}: <span class="text-white font-semibold">${Math.round(w.humidity)}%</span></div><div>${windTxt}: <span class="text-white font-semibold">${Math.round(w.wind)} km/h</span></div>`;
+    }
+
+    const fc = envEntry && envEntry.forecast;
+    const fCur = fc && fc.current;
+    const fDay = fc && fc.daily;
+    const aqCur = envEntry && envEntry.aqi && envEntry.aqi.current;
+
+    if (feelsEl) {
+      const feels = fCur && typeof fCur.apparent_temperature === 'number' ? fCur.apparent_temperature : (typeof w.feels === 'number' ? w.feels : null);
+      feelsEl.textContent = feels !== null ? (isTe ? `అనుభూతి ${Math.round(feels)}°` : `Feels ${Math.round(feels)}°`) : '';
+    }
+    if (rangeEl) {
+      const hi = fDay && Array.isArray(fDay.temperature_2m_max) ? fDay.temperature_2m_max[0] : null;
+      const lo = fDay && Array.isArray(fDay.temperature_2m_min) ? fDay.temperature_2m_min[0] : null;
+      rangeEl.textContent = (typeof hi === 'number' && typeof lo === 'number') ? `H:${Math.round(hi)}° L:${Math.round(lo)}°` : '';
+    }
+
+    const pillArr = [];
+    if (aqCur && aqCur.us_aqi !== undefined && aqCur.us_aqi !== null) {
+      const ab = homeAqiBadge(aqCur.us_aqi, isTe);
+      if (ab) pillArr.push(`<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${ab.cls}">${ab.label}</span>`);
+    }
+    const uvVal = (aqCur && typeof aqCur.uv_index === 'number') ? aqCur.uv_index : (fDay && Array.isArray(fDay.uv_index_max) && typeof fDay.uv_index_max[0] === 'number' ? fDay.uv_index_max[0] : null);
+    if (uvVal !== null) {
+      const uvCls = uvVal >= 8 ? 'bg-rose-500/20 text-rose-200 border-rose-400/35' : uvVal >= 5 ? 'bg-amber-500/20 text-amber-200 border-amber-400/35' : 'bg-sky-500/20 text-sky-200 border-sky-400/35';
+      pillArr.push(`<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${uvCls}">UV ${uvVal.toFixed(uvVal < 10 ? 1 : 0)}</span>`);
+    }
+    const rainProb = fDay && Array.isArray(fDay.precipitation_probability_max) && typeof fDay.precipitation_probability_max[0] === 'number' ? fDay.precipitation_probability_max[0] : null;
+    if (rainProb !== null) {
+      pillArr.push(`<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border bg-cyan-500/15 text-cyan-200 border-cyan-400/30">${isTe ? 'వర్షం' : 'Rain'} ${Math.round(rainProb)}%</span>`);
+    }
+    if (pillsEl) {
+      if (pillArr.length) {
+        pillsEl.classList.remove('hidden');
+        pillsEl.innerHTML = pillArr.join('');
+      } else {
+        pillsEl.classList.add('hidden');
+      }
+    }
+
+    if (detailsEl) {
+      const press = fCur && typeof fCur.surface_pressure === 'number' ? `${Math.round(fCur.surface_pressure)} hPa` : '--';
+      const cloud = fCur && typeof fCur.cloud_cover === 'number' ? `${Math.round(fCur.cloud_cover)}%` : '--';
+      const gust = fCur && typeof fCur.wind_gusts_10m === 'number' ? `${Math.round(fCur.wind_gusts_10m)} km/h` : '--';
+      detailsEl.innerHTML =
+        `<div class="rounded-xl bg-white/5 border border-white/10 py-1.5 px-2"><div class="text-slate-400 text-[9px]">${isTe ? 'పీడనం' : 'Pressure'}</div><div class="font-bold text-white font-mono">${press}</div></div>` +
+        `<div class="rounded-xl bg-white/5 border border-white/10 py-1.5 px-2"><div class="text-slate-400 text-[9px]">${isTe ? 'మేఘాలు' : 'Clouds'}</div><div class="font-bold text-white font-mono">${cloud}</div></div>` +
+        `<div class="rounded-xl bg-white/5 border border-white/10 py-1.5 px-2"><div class="text-slate-400 text-[9px]">${isTe ? 'గాలి వేగం' : 'Gusts'}</div><div class="font-bold text-white font-mono">${gust}</div></div>`;
+    }
+
+    if (stripEl) {
+      if (fDay && Array.isArray(fDay.time) && fDay.time.length) {
+        stripEl.innerHTML = fDay.time.slice(0, 6).map((iso, i) => {
+          const dt = new Date(iso + 'T12:00:00');
+          const dayLbl = i === 0 ? (isTe ? 'ఈరోజు' : 'Today') : dt.toLocaleDateString(isTe ? 'te-IN' : 'en-IN', { weekday: 'short' });
+          const ic = homeWeatherSvgIcon(fDay.weather_code ? fDay.weather_code[i] : 1);
+          const hi = fDay.temperature_2m_max && typeof fDay.temperature_2m_max[i] === 'number' ? Math.round(fDay.temperature_2m_max[i]) : '--';
+          const lo = fDay.temperature_2m_min && typeof fDay.temperature_2m_min[i] === 'number' ? Math.round(fDay.temperature_2m_min[i]) : '--';
+          const rp = fDay.precipitation_probability_max && typeof fDay.precipitation_probability_max[i] === 'number' ? Math.round(fDay.precipitation_probability_max[i]) : 0;
+          return `<div class="shrink-0 w-16 p-1.5 rounded-xl bg-white/5 border border-white/10 text-center space-y-0.5">` +
+            `<div class="text-[9px] text-slate-300 font-semibold">${homeEsc(dayLbl)}</div>` +
+            `<img src="${ic}" alt="" class="pt-ico mx-auto" style="width:18px;height:18px" />` +
+            `<div class="text-[10px] font-mono font-bold text-white">${hi}°<span class="text-slate-400 font-normal">/${lo}°</span></div>` +
+            `<div class="text-[8.5px] font-mono ${rp >= 35 ? 'text-sky-300' : 'text-slate-400'}">${rp}%</div>` +
+          `</div>`;
+        }).join('');
+      } else {
+        stripEl.innerHTML = `<div class="text-[10px] text-slate-400 px-1">${isTe ? '7-రోజుల అంచనా కోసం Clock ట్యాబ్‌లో refresh చేయండి' : 'Tap ↻ or open Clock tab for 7-day AQI & forecast'}</div>`;
+      }
+    }
+  }
+
+  window.toggleHomeWeatherExpand = () => {
+    __homeWeatherExpanded = !__homeWeatherExpanded;
+    const panel = document.getElementById('homeWeatherExpandPanel');
+    const card = document.getElementById('homeWeatherCard');
+    const chev = document.getElementById('homeWeatherChev');
+    if (panel) panel.classList.toggle('hidden', !__homeWeatherExpanded);
+    if (card) card.setAttribute('aria-expanded', __homeWeatherExpanded ? 'true' : 'false');
+    if (chev) chev.textContent = __homeWeatherExpanded ? '▴' : '▾';
+  };
+
+  window.retryHomeWeather = () => {
+    __homeWeatherCache = { key: '', ts: 0, ok: false, inflight: false };
+    const city = (typeof cities !== 'undefined' && cities[selectedCityIndex]) || { name: 'Secunderabad', lat: 17.5043, lon: 78.5426, tz: 'Asia/Kolkata' };
+    const descEl = document.getElementById('homeWeatherDesc');
+    const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
+    if (descEl) descEl.textContent = isTe ? 'అప్‌డేట్ అవుతోంది...' : 'Refreshing weather...';
+    updateHomeWeather(city, true);
+  };
+
+  function updateHomeWeather(city, force = false) {
+    const tempEl = document.getElementById('homeWeatherTemp');
+    const descEl = document.getElementById('homeWeatherDesc');
+    if (!tempEl) return;
+
+    const lat = Number((city && city.lat) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lat) || 17.5043);
+    const lon = Number((city && city.lon) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lon) || 78.5426);
+    const name = (city && city.name) || 'Secunderabad';
+    const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+    const HOME_TTL_MS = 30 * 60 * 1000;
+    const HOME_ERR_BACKOFF_MS = 5 * 60 * 1000;
+
+    // 1. Prefer rich cached Open-Meteo hub entry (ZERO extra API calls!)
+    const envEntry = homeReadEnvHubCache(lat, lon);
+    const envFresh = !!(envEntry && envEntry.forecast && envEntry.forecast.current && (Date.now() - (envEntry.ts || 0)) < HOME_TTL_MS);
+    if (envEntry && envEntry.forecast && envEntry.forecast.current) {
+      const c = envEntry.forecast.current;
+      const payload = {
+        key,
+        name,
+        code: c.weather_code,
+        temp: Number(c.temperature_2m),
+        feels: typeof c.apparent_temperature === 'number' ? Number(c.apparent_temperature) : undefined,
+        humidity: Number(c.relative_humidity_2m),
+        wind: Number(c.wind_speed_10m),
+        ts: envEntry.ts || Date.now()
+      };
+      if (!force && (tempEl.textContent === '--°C' || __homeWeatherCache.key !== key || envFresh)) {
+        renderHomeWeatherObj(payload, '', envEntry);
+      }
+      if (!force && envFresh) {
+        __homeWeatherCache = { key, ts: envEntry.ts || Date.now(), ok: true, inflight: false };
+        return;
+      }
+    }
+
+    // 2. Fallback to lightweight Home weather localStorage cache
+    let lsCached = null;
+    try { lsCached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null'); } catch (e) {}
+    const hasFreshLs = !!(lsCached && lsCached.key === key && typeof lsCached.temp === 'number' && (Date.now() - (lsCached.ts || 0)) < HOME_TTL_MS);
+    if (tempEl.textContent === '--°C' && lsCached && lsCached.key === key && typeof lsCached.temp === 'number') {
+      renderHomeWeatherObj(lsCached, hasFreshLs ? '' : 'cached', envEntry);
+    }
+
+    if (!force) {
+      if (__homeWeatherCache.inflight && __homeWeatherCache.key === key) return;
+      if (__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < HOME_TTL_MS) return;
+      if (!__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < HOME_ERR_BACKOFF_MS) return;
+      if (hasFreshLs) {
+        __homeWeatherCache = { key, ts: lsCached.ts || Date.now(), ok: true, inflight: false };
+        return;
+      }
+      if (typeof window.ptGetOpenMeteoCooldownSec === 'function' && window.ptGetOpenMeteoCooldownSec() > 0) {
+        __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
+        return;
+      }
+    }
+
+    __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: true };
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
+
+    fetch(url, controller ? { signal: controller.signal } : {})
+      .then(r => {
+        if (r.status === 429 && typeof window.ptSetOpenMeteoCooldown === 'function') window.ptSetOpenMeteoCooldown();
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (typeof window.ptClearOpenMeteoCooldown === 'function') window.ptClearOpenMeteoCooldown();
+        return r.json();
+      })
+      .then(d => {
+        if (timer) clearTimeout(timer);
+        if (!d || !d.current) throw new Error('No current');
+        const c = d.current;
+        const payload = {
+          key,
+          name,
+          code: c.weather_code,
+          label: homeWmoLabel(c.weather_code, false),
+          temp: Number(c.temperature_2m),
+          feels: typeof c.apparent_temperature === 'number' ? Number(c.apparent_temperature) : undefined,
+          humidity: Number(c.relative_humidity_2m),
+          wind: Number(c.wind_speed_10m),
+          ts: Date.now()
+        };
+        try { localStorage.setItem(HOME_WEATHER_LS_KEY, JSON.stringify(payload)); } catch (e) {}
+        if (typeof window.ptSaveCachedWeatherPt === 'function') window.ptSaveCachedWeatherPt(lat, lon, payload.temp, c.weather_code);
+        renderHomeWeatherObj(payload, '', homeReadEnvHubCache(lat, lon));
+        __homeWeatherCache = { key, ts: Date.now(), ok: true, inflight: false };
+      })
+      .catch(() => {
+        if (timer) clearTimeout(timer);
+        fetch(`https://wttr.in/${lat.toFixed(4)},${lon.toFixed(4)}?format=j1`)
+          .then(r => r.ok ? r.json() : null)
+          .then(w => {
+            const cur = w && w.current_condition && w.current_condition[0];
+            if (!cur) throw new Error('No wttr');
+            const payload = {
+              key,
+              name,
+              code: 1,
+              label: (cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value) || 'Clear',
+              temp: Number(cur.temp_C),
+              feels: Number(cur.FeelsLikeC),
+              humidity: Number(cur.humidity),
+              wind: Number(cur.windspeedKmph),
+              ts: Date.now()
+            };
+            try { localStorage.setItem(HOME_WEATHER_LS_KEY, JSON.stringify(payload)); } catch (e) {}
+            renderHomeWeatherObj(payload, '', homeReadEnvHubCache(lat, lon));
+            __homeWeatherCache = { key, ts: Date.now(), ok: true, inflight: false };
+          })
+          .catch(() => {
+            let usedCache = false;
+            try {
+              const cached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null');
+              if (cached && typeof cached.temp === 'number') {
+                renderHomeWeatherObj(cached, 'Offline • Tap ↻', homeReadEnvHubCache(lat, lon));
+                usedCache = true;
+              }
+            } catch (e) {}
+            if (!usedCache && descEl) descEl.textContent = 'Offline • Tap ↻';
+            __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
+          });
+      });
+  }
+
+  function safeInr(paise) {
+    const val = Math.round((Number(paise) || 0) / 100);
+    return (val < 0 ? '-' : '') + '₹' + Math.abs(val).toLocaleString('en-IN');
+  }
+
   function updateHomeMetricsFromStorage() {
+    const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
     const moneyEl = document.getElementById('homeMoneyMetrics');
+    const moneyBar = document.getElementById('homeMoneyRatioBar');
     if (moneyEl) {
       try {
         const ledger = JSON.parse(localStorage.getItem('panchtattva_money_ledger_v1') || '[]');
@@ -13869,163 +14460,282 @@ window.syncAdminV2Hub = async (btnEl) => {
           else payOpen += Number(d.paise || 0);
         });
         const netExInv = liquid + givenOpen - payOpen - ccUnpaid;
-        moneyEl.innerHTML = `<div>Balance: <span class="font-bold text-white font-mono">${safeInr(liquid)}</span></div><div>Net: <span class="font-bold ${netExInv >= 0 ? 'text-emerald-300' : 'text-rose-300'} font-mono">${safeInr(netExInv)}</span></div>`;
+        const mHtml = `<div>${isTe ? 'నిల్వ' : 'Balance'}: <span class="font-bold text-white font-mono">${safeInr(liquid)}</span></div>` +
+          `<div>${isTe ? 'నికర' : 'Net'}: <span class="font-bold ${netExInv >= 0 ? 'text-emerald-300' : 'text-rose-300'} font-mono">${safeInr(netExInv)}</span></div>`;
+        if (moneyEl.dataset.ptLastHtml !== mHtml) {
+          moneyEl.dataset.ptLastHtml = mHtml;
+          moneyEl.innerHTML = mHtml;
+        }
+        if (moneyBar) {
+          const pct = liquid > 0 ? Math.max(8, Math.min(100, Math.round((Math.abs(netExInv) / liquid) * 100))) : (netExInv !== 0 ? 35 : 0);
+          moneyBar.style.width = `${pct}%`;
+          moneyBar.className = netExInv >= 0
+            ? 'h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-500'
+            : 'h-full rounded-full bg-gradient-to-r from-rose-500 to-orange-400 transition-all duration-500';
+        }
       } catch (e) {}
     }
 
     const fuelEl = document.getElementById('homeFuelMetrics');
+    const fuelBar = document.getElementById('homeFuelRatioBar');
     if (fuelEl) {
       try {
         const logs = JSON.parse(localStorage.getItem('panchtattva_fuel_logs_v1') || '[]').sort((a, b) => Number(a.odo || 0) - Number(b.odo || 0));
+        let fHtml = '';
+        let barPct = 0;
         if (logs.length >= 2) {
           let dist = Number(logs[logs.length - 1].odo || 0) - Number(logs[0].odo || 0);
           let liters = 0;
           for (let i = 1; i < logs.length; i++) liters += Number(logs[i].liters || 0);
-          const avg = liters > 0 && dist > 0 ? (dist / liters).toFixed(1) : '--';
-          fuelEl.innerHTML = `<div>Avg: <span class="font-bold text-sky-200 font-mono">~${avg} km/L</span></div><div>Logs: <span class="font-bold text-white">${logs.length}</span> entries</div>`;
+          const avg = liters > 0 && dist > 0 ? (dist / liters) : 0;
+          fHtml = `<div>${isTe ? 'మైలేజ్' : 'Avg'}: <span class="font-bold text-sky-200 font-mono">~${avg > 0 ? avg.toFixed(1) : '--'} km/L</span></div>` +
+            `<div>${isTe ? 'లాగ్స్' : 'Logs'}: <span class="font-bold text-white">${logs.length}</span> ${isTe ? 'నమోదులు' : 'fills'}</div>`;
+          barPct = avg > 0 ? Math.max(15, Math.min(100, Math.round((avg / 65) * 100))) : 25;
         } else if (logs.length === 1) {
-          fuelEl.innerHTML = `<div>Latest: <span class="font-bold text-white font-mono">${logs[0].odo} km</span></div><div>Logs: <span class="font-bold text-sky-200">1 fill</span></div>`;
+          fHtml = `<div>${isTe ? 'చివరి' : 'Latest'}: <span class="font-bold text-white font-mono">${logs[0].odo} km</span></div>` +
+            `<div>${isTe ? 'లాగ్స్' : 'Logs'}: <span class="font-bold text-sky-200">1</span></div>`;
+          barPct = 20;
         } else {
-          fuelEl.innerHTML = `<div>Scooty &amp; Bike logs</div><div>Tap to add first fill</div>`;
+          fHtml = `<div>${isTe ? 'స్కూటీ & బైక్ లాగ్స్' : 'Bike & Car logs'}</div><div class="text-sky-300/90">${isTe ? 'మొదటి ఎంట్రీ జోడించండి' : 'Tap to add first fill'}</div>`;
+          barPct = 0;
+        }
+        if (fuelEl.dataset.ptLastHtml !== fHtml) {
+          fuelEl.dataset.ptLastHtml = fHtml;
+          fuelEl.innerHTML = fHtml;
+        }
+        if (fuelBar) fuelBar.style.width = `${barPct}%`;
+      } catch (e) {}
+    }
+  }
+
+  function updateHomeUpcomingCards(city, now, isTe) {
+    // 1. Next Upcoming Festival (with bespoke deity face SVG icon!)
+    const fNameEl = document.getElementById('homeNextFestName');
+    const fDateEl = document.getElementById('homeNextFestDate');
+    const fBadgeEl = document.getElementById('homeNextFestBadge');
+    const fIconEl = document.getElementById('homeNextFestIcon');
+    if (fNameEl && typeof FEST_50YR !== 'undefined' && FEST_50YR) {
+      try {
+        const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+        const yr = parseInt(todayIso.slice(0, 4), 10);
+        const combined = [...(FEST_50YR[String(yr)] || []), ...(FEST_50YR[String(yr + 1)] || [])]
+          .filter(item => item && item.date && item.date >= todayIso)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        const nextFest = combined[0];
+        if (nextFest) {
+          const meta = (typeof FEST_META !== 'undefined' && FEST_META && FEST_META[nextFest.key]) ? FEST_META[nextFest.key] : null;
+          const allArr = (typeof ALL_FESTIVALS !== 'undefined' && Array.isArray(ALL_FESTIVALS))
+            ? ALL_FESTIVALS
+            : ((typeof FESTIVALS !== 'undefined' && Array.isArray(FESTIVALS)) ? FESTIVALS : []);
+          const matched = allArr.find(f => f && f.key === nextFest.key);
+          const rawTitle = (isTe && ((meta && meta.te) || (matched && matched.te)))
+            || (meta && meta.en)
+            || nextFest.name
+            || (matched && matched.en)
+            || String(nextFest.key || 'Festival').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          const shortTitle = String(rawTitle)
+            .split(/\s*[—–]\s*/)[0]
+            .replace(/\s*\([^)]*\)\s*/g, ' ')
+            .trim();
+          const title = shortTitle || rawTitle;
+          const [fy, fm, fd] = nextFest.date.split('-').map(Number);
+          const [ty, tm, td] = todayIso.split('-').map(Number);
+          const diffDays = Math.round((Date.UTC(fy, fm - 1, fd) - Date.UTC(ty, tm - 1, td)) / 86400000);
+          const dateFmt = new Date(Date.UTC(fy, fm - 1, fd, 12)).toLocaleDateString(isTe ? 'te-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+          const badgeTxt = diffDays === 0 ? (isTe ? 'ఈరోజే!' : 'Today!') : diffDays === 1 ? (isTe ? 'రేపు' : '1d') : `${diffDays}d`;
+          fNameEl.textContent = title;
+          if (fDateEl) fDateEl.textContent = dateFmt;
+          if (fBadgeEl) fBadgeEl.textContent = badgeTxt;
+          if (fIconEl && typeof renderFestivalIconHtml === 'function') {
+            const icFallback = (meta && meta.emoji) || '🪔';
+            const icHtml = renderFestivalIconHtml(nextFest.key || '', rawTitle, icFallback, 'pt-ico-deity');
+            if (fIconEl.dataset.ptLastHtml !== icHtml) {
+              fIconEl.dataset.ptLastHtml = icHtml;
+              fIconEl.innerHTML = icHtml;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 2. Next Upcoming Personal Event / Birthday
+    const eNameEl = document.getElementById('homeNextEvName');
+    const eDateEl = document.getElementById('homeNextEvDate');
+    const eBadgeEl = document.getElementById('homeNextEvBadge');
+    const eIconEl = document.getElementById('homeNextEvIcon');
+    const ePrevEl = document.getElementById('homeEventsPreview');
+    if (eNameEl && typeof getSavedPersonalEvents === 'function' && typeof computeEventCountdownAndAge === 'function') {
+      try {
+        const events = getSavedPersonalEvents() || [];
+        let best = null;
+        let bestInfo = null;
+        events.forEach(ev => {
+          const info = computeEventCountdownAndAge(ev);
+          if (info && typeof info.diffDays === 'number' && info.diffDays >= 0) {
+            if (!bestInfo || info.diffDays < bestInfo.diffDays) {
+              best = ev;
+              bestInfo = info;
+            }
+          }
+        });
+        if (best && bestInfo) {
+          const title = best.name || best.title || (isTe ? 'ఈవెంట్' : 'Event');
+          const bTxt = bestInfo.diffDays === 0 ? (isTe ? 'ఈరోజే!' : 'Today!') : bestInfo.diffDays === 1 ? (isTe ? 'రేపు' : '1d') : `${bestInfo.diffDays}d`;
+          eNameEl.textContent = title;
+          if (eDateEl) eDateEl.textContent = bestInfo.turningText || best.category || best.date || '';
+          if (eBadgeEl) eBadgeEl.textContent = bTxt;
+          if (eIconEl) {
+            const icSrc = best.category === 'birthday' ? './assets/icons/cake.svg' : best.category === 'anniversary' ? './assets/icons/ring.svg' : './assets/icons/calendar.svg';
+            const html = `<img src="${icSrc}" alt="" class="pt-ico" />`;
+            if (eIconEl.dataset.ptLastHtml !== html) {
+              eIconEl.dataset.ptLastHtml = html;
+              eIconEl.innerHTML = html;
+            }
+          }
+          if (ePrevEl) {
+            ePrevEl.textContent = isTe
+              ? `తదుపరి: ${title} (${bTxt}) • ${events.length} ఈవెంట్లు`
+              : `Next: ${title} (${bTxt}) • ${events.length} saved`;
+          }
+        } else {
+          eNameEl.textContent = isTe ? 'ఈవెంట్ జోడించు' : 'Add Event';
+          if (eDateEl) eDateEl.textContent = isTe ? 'పుట్టినరోజులు & రిమైండర్లు' : 'Birthdays & reminders';
+          if (eBadgeEl) eBadgeEl.textContent = '+';
         }
       } catch (e) {}
     }
   }
 
+  function renderHomeMuhurthamTimeline(muhs, srMin, ssMin, curMin, isTe) {
+    const segEl = document.getElementById('homeMuhSegments');
+    const needleEl = document.getElementById('homeMuhNowNeedle');
+    const chipsEl = document.getElementById('homeMuhChips');
+    const detailEl = document.getElementById('homeMuhurthamDetail');
+    const srLbl = document.getElementById('homeMuhSrLbl');
+    const ssLbl = document.getElementById('homeMuhSsLbl');
+    const nowBadge = document.getElementById('homeMuhNowBadge');
+    if (!segEl || !chipsEl) return;
 
-  let __homeWeatherCache = { key: '', ts: 0, ok: false, inflight: false };
-  const HOME_WEATHER_LS_KEY = 'pt_home_weather_v1';
+    const span = Math.max(60, ((ssMin - srMin) % 1440 + 1440) % 1440);
+    if (srLbl) srLbl.textContent = homeFmtMin12(srMin);
+    if (ssLbl) ssLbl.textContent = homeFmtMin12(ssMin);
+    if (nowBadge) nowBadge.textContent = homeFmtMin12(curMin);
 
-  function renderHomeWeatherObj(w, fallbackNote = '') {
-    const tempEl = document.getElementById('homeWeatherTemp');
-    const descEl = document.getElementById('homeWeatherDesc');
-    const metaEl = document.getElementById('homeWeatherMeta');
-    const iconEl = document.getElementById('homeWeatherIcon');
-    if (!tempEl || !w) return;
-    if (iconEl) iconEl.textContent = w.icon || '🌤️';
-    tempEl.textContent = `${Math.round(w.temp)}°C`;
-    if (descEl) descEl.textContent = fallbackNote ? `${w.label} • ${fallbackNote}` : `${w.label} • ${w.name}`;
-    if (metaEl) metaEl.innerHTML = `<div>Humidity: ${Math.round(w.humidity)}%</div><div>Wind: ${Math.round(w.wind)} km/h</div>`;
+    const barHtml = muhs.filter(m => m.onBar).map(m => {
+      const l = Math.max(0, Math.min(100, ((m.start - srMin) / span) * 100));
+      const r = Math.max(0, Math.min(100, ((m.end - srMin) / span) * 100));
+      const w = Math.max(2, r - l);
+      const isActive = curMin >= m.start && curMin < m.end;
+      const ring = isActive ? 'box-shadow:inset 0 0 0 1.5px #fff;' : '';
+      return `<button type="button" onclick="window.selectHomeMuhurtham && window.selectHomeMuhurtham('${m.id}')" title="${homeEsc(m.name)}: ${homeFmtMin12(m.start)} – ${homeFmtMin12(m.end)}" style="position:absolute;top:0;bottom:0;left:${l.toFixed(1)}%;width:${w.toFixed(1)}%;background:${m.color};opacity:${isActive ? '0.96' : '0.68'};border:none;padding:0;${ring}"></button>`;
+    }).join('');
+    if (segEl.dataset.ptLastHtml !== barHtml) {
+      segEl.dataset.ptLastHtml = barHtml;
+      segEl.innerHTML = barHtml;
+    }
+    if (needleEl) {
+      const frac = Math.max(0, Math.min(100, ((curMin - srMin) / span) * 100));
+      needleEl.style.left = `${frac.toFixed(1)}%`;
+      needleEl.style.opacity = (curMin >= srMin && curMin <= ssMin) ? '1' : '0.35';
+    }
+
+    // Default selection: currently active muhurtham, else next upcoming, else Abhijit
+    let sel = muhs.find(m => m.id === __homeSelectedMuhId);
+    if (!sel) {
+      sel = muhs.find(m => curMin >= m.start && curMin < m.end)
+        || muhs.filter(m => m.start > curMin).sort((a, b) => a.start - b.start)[0]
+        || muhs.find(m => m.id === 'abhijit')
+        || muhs[0];
+    }
+
+    const chipHtml = muhs.map(m => {
+      const isLive = curMin >= m.start && curMin < m.end;
+      const activeCls = (sel && sel.id === m.id) ? 'active' : '';
+      return `<button type="button" onclick="window.selectHomeMuhurtham && window.selectHomeMuhurtham('${m.id}')" class="pt-muh-chip ${activeCls}">` +
+        `<span style="width:6px;height:6px;border-radius:9999px;background:${m.color};display:inline-block"></span>` +
+        `<span>${homeEsc(m.short)}${isLive ? ' •' : ''}</span></button>`;
+    }).join('');
+    if (chipsEl.dataset.ptLastHtml !== chipHtml) {
+      chipsEl.dataset.ptLastHtml = chipHtml;
+      chipsEl.innerHTML = chipHtml;
+    }
+
+    if (detailEl && sel) {
+      const isLive = curMin >= sel.start && curMin < sel.end;
+      const statusTxt = isLive
+        ? (isTe ? `ఇప్పుడు • ${homeFmtCountdown(sel.end - curMin, true)} మిగిలింది` : `LIVE • ${homeFmtCountdown(sel.end - curMin, false)} left`)
+        : (sel.start > curMin
+          ? (isTe ? `${homeFmtCountdown(sel.start - curMin, true)} లో` : `In ${homeFmtCountdown(sel.start - curMin, false)}`)
+          : (isTe ? 'ముగిసింది' : 'Ended'));
+      const badgeCls = sel.kind === 'shubha' ? 'text-emerald-300' : sel.kind === 'avoid' ? 'text-rose-300' : 'text-indigo-200';
+      const dHtml = `<div class="flex items-center justify-between gap-2"><strong class="${badgeCls}">${homeEsc(sel.name)}</strong><span class="font-mono text-[10px] text-amber-200 shrink-0">${homeFmtMin12(sel.start)} – ${homeFmtMin12(sel.end)}</span></div>` +
+        `<div class="text-[10.5px] text-slate-300 mt-0.5 flex items-center justify-between gap-2"><span>${homeEsc(sel.note)}</span><span class="text-[9.5px] font-bold text-white/90 shrink-0">${homeEsc(statusTxt)}</span></div>`;
+      if (detailEl.dataset.ptLastHtml !== dHtml) {
+        detailEl.dataset.ptLastHtml = dHtml;
+        detailEl.innerHTML = dHtml;
+      }
+    }
   }
 
-  window.retryHomeWeather = () => {
-    __homeWeatherCache = { key: '', ts: 0, ok: false, inflight: false };
-    const city = (typeof cities !== 'undefined' && cities[selectedCityIndex]) || { name: 'Secunderabad', lat: 17.5043, lon: 78.5426, tz: 'Asia/Kolkata' };
-    const descEl = document.getElementById('homeWeatherDesc');
-    if (descEl) descEl.textContent = `Refreshing ${city.name}...`;
-    updateHomeWeather(city, true);
+  window.selectHomeMuhurtham = (id) => {
+    __homeSelectedMuhId = id || '';
+    __homeLastSlowKey = '';
+    if (typeof window.renderHomeDashboard === 'function') window.renderHomeDashboard();
   };
 
-  function updateHomeWeather(city, force = false) {
-    const tempEl = document.getElementById('homeWeatherTemp');
-    const descEl = document.getElementById('homeWeatherDesc');
-    if (!tempEl) return;
+  window.onHomeArcScrub = (val) => {
+    __homeScrubMin = Math.max(0, Math.min(1439, parseInt(val, 10) || 0));
+    __homeLastSlowKey = '';
+    const resetBtn = document.getElementById('homeArcResetBtn');
+    const lbl = document.getElementById('homeArcScrubLbl');
+    if (resetBtn) resetBtn.classList.remove('hidden');
+    if (lbl) lbl.textContent = homeFmtMin12(__homeScrubMin).replace(':00 ', ' ');
+    if (typeof window.renderHomeDashboard === 'function') window.renderHomeDashboard();
+  };
 
-    const lat = Number((city && city.lat) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lat) || 17.5043);
-    const lon = Number((city && city.lon) || (typeof userOrigin !== 'undefined' && userOrigin && userOrigin.lon) || 78.5426);
-    const name = (city && city.name) || 'Secunderabad';
-    const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
-    const HOME_TTL_MS = 30 * 60 * 1000;
-    const HOME_ERR_BACKOFF_MS = 5 * 60 * 1000;
+  window.resetHomeArcScrub = () => {
+    __homeScrubMin = null;
+    __homeLastSlowKey = '';
+    const resetBtn = document.getElementById('homeArcResetBtn');
+    const lbl = document.getElementById('homeArcScrubLbl');
+    if (resetBtn) resetBtn.classList.add('hidden');
+    if (lbl) lbl.textContent = 'LIVE';
+    window.closeHomeArcTooltip();
+    if (typeof window.renderHomeDashboard === 'function') window.renderHomeDashboard();
+  };
 
-    let lsCached = null;
-    try { lsCached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null'); } catch (e) {}
-    const hasFreshLs = !!(lsCached && lsCached.key === key && typeof lsCached.temp === 'number' && (Date.now() - (lsCached.ts || 0)) < HOME_TTL_MS);
-
-    // Immediately hydrate from localStorage cache if we haven't painted yet
-    if (tempEl.textContent === '--°C' && lsCached && lsCached.key === key && typeof lsCached.temp === 'number') {
-      renderHomeWeatherObj(lsCached, hasFreshLs ? lsCached.name : `${lsCached.name} (cached)`);
+  window.inspectHomeArcNode = (node) => {
+    __homeActiveArcNode = node;
+    const tip = document.getElementById('homeArcTooltip');
+    const tipTxt = document.getElementById('homeArcTooltipText');
+    const snap = __homeLastSnapshot;
+    if (!tip || !tipTxt || !snap) return;
+    const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
+    let msg = '';
+    if (node === 'sunrise') {
+      msg = isTe ? `సూర్యోదయం: ${snap.srStr} • పగటి వ్యవధి: ${snap.spanStr}` : `Sunrise: ${snap.srStr} • Daylight span: ${snap.spanStr}`;
+    } else if (node === 'noon') {
+      msg = isTe ? `మధ్యాహ్నం: ${snap.nnStr} • అభిజిత్: ${snap.abhijitStr}` : `Madhyahna (Solar Noon): ${snap.nnStr} • Abhijit: ${snap.abhijitStr}`;
+    } else if (node === 'sunset') {
+      msg = isTe ? `సూర్యాస్తమయం: ${snap.ssStr} • రాత్రి హోర ప్రారంభం` : `Sunset: ${snap.ssStr} • Night Hora begins`;
+    } else if (node === 'moon') {
+      msg = isTe
+        ? `చంద్రుడు: ${snap.moonPhaseName} (${snap.moonIllum}%) • రాశి: ${snap.rashi}`
+        : `Moon: ${snap.moonPhaseName} (${snap.moonIllum}% lit) • Rashi: ${snap.rashi}`;
+    } else {
+      msg = isTe
+        ? `${snap.horaLabel} (${snap.horaNature}) • ${homeFmtCountdown(snap.horaEndsIn, true)} మిగిలింది`
+        : `${snap.horaLabel} (${snap.horaNature}) • ${homeFmtCountdown(snap.horaEndsIn, false)} left`;
     }
+    tipTxt.textContent = msg;
+    tip.classList.remove('hidden');
+  };
 
-    if (!force) {
-      if (__homeWeatherCache.inflight && __homeWeatherCache.key === key) return;
-      if (__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < HOME_TTL_MS) return;
-      if (!__homeWeatherCache.ok && __homeWeatherCache.key === key && (Date.now() - __homeWeatherCache.ts) < HOME_ERR_BACKOFF_MS) return;
-      if (hasFreshLs) {
-        __homeWeatherCache = { key, ts: lsCached.ts || Date.now(), ok: true, inflight: false };
-        return;
-      }
-      if (typeof window.ptGetOpenMeteoCooldownSec === 'function' && window.ptGetOpenMeteoCooldownSec() > 0) {
-        __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
-        return;
-      }
-    }
-
-    __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: true };
-
-    const codeMap = {
-      0: ['☀️', 'Clear sky'], 1: ['🌤️', 'Mostly clear'], 2: ['⛅', 'Partly cloudy'], 3: ['☁️', 'Overcast'],
-      45: ['🌫️', 'Foggy'], 48: ['🌫️', 'Hazy'], 51: ['🌦️', 'Light drizzle'], 53: ['🌦️', 'Drizzle'],
-      61: ['🌧️', 'Light rain'], 63: ['🌧️', 'Moderate rain'], 65: ['⛈️', 'Heavy rain'],
-      80: ['🌦️', 'Rain showers'], 95: ['⛈️', 'Thunderstorm']
-    };
-
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
-
-    fetch(url, controller ? { signal: controller.signal } : {})
-      .then(r => {
-        if (r.status === 429 && typeof window.ptSetOpenMeteoCooldown === 'function') window.ptSetOpenMeteoCooldown();
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        if (typeof window.ptClearOpenMeteoCooldown === 'function') window.ptClearOpenMeteoCooldown();
-        return r.json();
-      })
-      .then(d => {
-        if (timer) clearTimeout(timer);
-        if (!d || !d.current) throw new Error('No current');
-        const c = d.current;
-        const [icon, label] = codeMap[c.weather_code] || ['🌤️', 'Mostly sunny'];
-        const payload = {
-          key,
-          name,
-          icon,
-          label,
-          temp: Number(c.temperature_2m),
-          humidity: Number(c.relative_humidity_2m),
-          wind: Number(c.wind_speed_10m),
-          ts: Date.now()
-        };
-        try { localStorage.setItem(HOME_WEATHER_LS_KEY, JSON.stringify(payload)); } catch (e) {}
-        if (typeof window.ptSaveCachedWeatherPt === 'function') window.ptSaveCachedWeatherPt(lat, lon, payload.temp, c.weather_code);
-        renderHomeWeatherObj(payload);
-        __homeWeatherCache = { key, ts: Date.now(), ok: true, inflight: false };
-      })
-      .catch(() => {
-        if (timer) clearTimeout(timer);
-        fetch(`https://wttr.in/${lat.toFixed(4)},${lon.toFixed(4)}?format=j1`)
-          .then(r => r.ok ? r.json() : null)
-          .then(w => {
-            const cur = w && w.current_condition && w.current_condition[0];
-            if (!cur) throw new Error('No wttr');
-            const payload = {
-              key,
-              name,
-              icon: '🌤️',
-              label: (cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value) || 'Clear',
-              temp: Number(cur.temp_C),
-              humidity: Number(cur.humidity),
-              wind: Number(cur.windspeedKmph),
-              ts: Date.now()
-            };
-            try { localStorage.setItem(HOME_WEATHER_LS_KEY, JSON.stringify(payload)); } catch (e) {}
-            renderHomeWeatherObj(payload);
-            __homeWeatherCache = { key, ts: Date.now(), ok: true, inflight: false };
-          })
-          .catch(() => {
-            let usedCache = false;
-            try {
-              const cached = JSON.parse(localStorage.getItem(HOME_WEATHER_LS_KEY) || 'null');
-              if (cached && typeof cached.temp === 'number') {
-                renderHomeWeatherObj(cached, 'Offline • Tap to retry');
-                usedCache = true;
-              }
-            } catch (e) {}
-            if (!usedCache && descEl) descEl.textContent = `${name} • Tap to retry`;
-            __homeWeatherCache = { key, ts: Date.now(), ok: false, inflight: false };
-          });
-      });
-  }
+  window.closeHomeArcTooltip = () => {
+    __homeActiveArcNode = '';
+    const tip = document.getElementById('homeArcTooltip');
+    if (tip) tip.classList.add('hidden');
+  };
 
   window.renderHomeDashboard = () => {
     try {
@@ -14042,151 +14752,263 @@ window.syncAdminV2Hub = async (btnEl) => {
           el.innerHTML = s;
         }
       };
-      const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
-      const now = new Date();
-      const city = (typeof cities !== 'undefined' && cities[selectedCityIndex]) || { name: 'Secunderabad', lat: 17.4399, lon: 78.4983, tz: 'Asia/Kolkata' };
-      const cityNameDisp = typeof localizePlaceName === 'function' ? localizePlaceName(city.name) : city.name;
-      setTxt(document.getElementById('homeLocationLabel'), isTe ? `${cityNameDisp}, తెలంగాణ • భారతదేశం` : `${city.name}, Telangana • India`);
 
-      // Greeting using signed-in profile name (or fallback)
+      const isTe = typeof currentLang !== 'undefined' && currentLang === 'te';
+      const nowReal = new Date();
+      const city = (typeof cities !== 'undefined' && cities[selectedCityIndex]) || { name: 'Secunderabad', lat: 17.4399, lon: 78.4983, tz: 'Asia/Kolkata' };
+
+      // Real local minutes in city's timezone
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(nowReal);
+      const hReal = parseInt((parts.find(x => x.type === 'hour') || {}).value || '0', 10) % 24;
+      const mReal = parseInt((parts.find(x => x.type === 'minute') || {}).value || '0', 10);
+      const realMin = hReal * 60 + mReal;
+      const effectiveMin = (__homeScrubMin !== null) ? __homeScrubMin : realMin;
+      const now = (__homeScrubMin !== null) ? new Date(nowReal.getTime() + (effectiveMin - realMin) * 60000) : nowReal;
+
+      // Sync scrubber thumb when live
+      const scrubber = document.getElementById('homeArcScrubber');
+      if (scrubber && __homeScrubMin === null && Number(scrubber.value) !== realMin) {
+        scrubber.value = String(realMin);
+      }
+
+      // 1. Compact single-line Location Pill
+      const rawCityName = typeof localizePlaceName === 'function' ? localizePlaceName(city.name) : city.name;
+      const shortCity = String(rawCityName || 'Secunderabad').split(',').slice(0, 2).join(', ').trim();
+      setTxt(document.getElementById('homeLocationLabel'), shortCity);
+
+      // 2. Greeting + Live Clock
       let userName = '';
       try {
         const titleEl = document.getElementById('drawerUserTitle');
-        if (titleEl && !/Guest/i.test(titleEl.textContent || '')) userName = titleEl.textContent.trim();
+        const rawUserTitle = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : '';
+        if (rawUserTitle && !/Guest|Local Only|అతిథి|లోకల్|अतिथि/i.test(rawUserTitle)) userName = rawUserTitle;
         if (!userName) {
           const authCache = JSON.parse(localStorage.getItem('pt_auth_user_v1') || 'null');
           if (authCache && authCache.displayName) userName = authCache.displayName.trim();
         }
       } catch (e) {}
       const greetTxt = isTe ? (userName ? `నమస్తే ${userName}` : 'నమస్తే') : (userName ? `Namaste ${userName}` : 'Namaste');
-      setHtml(document.getElementById('homeGreetingTitle'), `${greetTxt} <img src="./assets/icons/namaste.svg" alt="🙏" class="pt-ico" />`);
+      setHtml(document.getElementById('homeGreetingTitle'), `${homeEsc(greetTxt)} <img src="./assets/icons/namaste.svg" alt="" class="pt-ico" />`);
 
-      const timeStr12 = now.toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-      const dateStr = now.toLocaleDateString(isTe ? 'te-IN' : 'en-IN', { timeZone: city.tz, weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
+      const timeStr12 = now.toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: __homeScrubMin === null ? '2-digit' : undefined, hour12: true });
+      const dateStr = now.toLocaleDateString(isTe ? 'te-IN' : 'en-IN', { timeZone: city.tz, weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
       setTxt(document.getElementById('homeBigClock'), timeStr12);
+      setTxt(document.getElementById('homeTzBadge'), __homeScrubMin !== null ? (isTe ? 'ప్రివ్యూ' : 'SIM') : (city.tz === 'Asia/Kolkata' ? 'IST' : city.tz.split('/').pop().slice(0, 4).toUpperCase()));
       setTxt(document.getElementById('homeCardClock'), `${timeStr12} ${city.tz === 'Asia/Kolkata' ? 'IST' : ''}`.trim());
 
-      if (typeof getPanchangam === 'function') {
-        const p = getPanchangam(now, city.tz);
-        const cleanTithiEnd = String(p.tithiEndStr || '').replace(/\s*[•·]?\s*(Smarta Udaya Rule|స్మార్త ఉదయ తిథి)/gi, '').trim();
-        const cleanTithi = String(p.tithi || '').replace(/\s*[•·]?\s*(Smarta Udaya Rule|స్మార్త ఉదయ తిథి)/gi, '').trim();
-        const normEnd = cleanTithiEnd.replace(/^\(+|\)+$/g, '').replace(/\s*\(+$/g, '').trim();
-        const parenPart = normEnd ? ` (${normEnd})` : '';
-        setTxt(document.getElementById('homeGreetingSub'), isTe ? `ప్రస్తుతం ${cleanTithi}${parenPart} • ${p.nakshatra}` : `You are currently in ${cleanTithi}${parenPart} • ${p.nakshatra}`);
-        setTxt(document.getElementById('homeDateMasamLine'), `${dateStr} • ${p.teluguMonth} • ${p.paksha}`);
-        setTxt(document.getElementById('homeSamvatsaramLine'), `${p.samvatsaram || (isTe ? 'శ్రీ పరాభవ నామ సంవత్సరం' : 'Sri Parabhava Nama Samvatsaram')} • ${p.ayana || ''}`);
-        setTxt(document.getElementById('homePanchPakshaPill'), p.paksha);
-        const pSum = document.getElementById('homePanchSummary');
-        if (pSum) {
-          const sumHtml = isTe
-            ? `<div><span class="text-amber-300 font-bold">తిథి:</span> ${p.tithi} • ${String(p.tithiEndStr || '').replace(/\)\)+/g, ')')}</div>` +
-              `<div><span class="text-amber-300 font-bold">నక్షత్రం:</span> ${p.nakshatra} • ${p.nakEndStr}</div>` +
-              `<div><span class="text-amber-300 font-bold">యోగం:</span> ${p.yoga} • <span class="text-amber-300 font-bold">కరణం:</span> ${p.karana}</div>`
-            : `<div><span class="text-amber-300 font-bold">Tithi:</span> ${p.tithi} • ${String(p.tithiEndStr || '').replace(/\)\)+/g, ')')}</div>` +
-              `<div><span class="text-amber-300 font-bold">Nakshatram:</span> ${p.nakshatra} • ${p.nakEndStr}</div>` +
-              `<div><span class="text-amber-300 font-bold">Yogam:</span> ${p.yoga} • <span class="text-amber-300 font-bold">Karana:</span> ${p.karana}</div>`;
-          setHtml(pSum, sumHtml);
+      // Localize static section headings cleanly (no MutationObserver jitter)
+      setTxt(document.getElementById('homeWeatherTitle'), isTe ? 'ప్రత్యక్ష వాతావరణం' : 'Live Weather');
+      setTxt(document.getElementById('homeMuhCardTitle'), isTe ? 'నేటి ముహూర్త టైమ్‌లైన్' : "Today's Muhurtham Timeline");
+      setTxt(document.getElementById('homePanchCardTitle'), isTe ? 'నేటి పంచాంగం' : "Today's Panchangam");
+      setTxt(document.getElementById('homePanchCta'), isTe ? 'పూర్తి పంచాంగం చూడండి' : 'View Full Panchangam');
+      setTxt(document.getElementById('homeNextFestLbl'), isTe ? 'రాబోయే పండుగ' : 'Next Festival');
+      setTxt(document.getElementById('homeNextEvLbl'), isTe ? 'రాబోయే ఈవెంట్' : 'Next Event');
+      setTxt(document.getElementById('homeToolsTitle'), isTe ? 'ట్రాకర్ టూల్స్' : 'Tracker Tools');
+      setTxt(document.getElementById('homeToolsSub'), isTe ? 'రోజువారీ ఆర్థిక & వాహన లాగ్స్' : 'Daily finance & vehicle logs');
+      setTxt(document.getElementById('homeMoneyTitle'), isTe ? 'మనీ ట్రాకర్' : 'Money Tracker');
+      setTxt(document.getElementById('homeFuelTitle'), isTe ? 'ఫ్యూయల్ ట్రాకర్' : 'Fuel Tracker');
+      setTxt(document.getElementById('homeDiscoveryTitle'), isTe ? 'ఆధ్యాత్మిక ఫీచర్లు' : 'Sacred Features & Discovery');
+      const qaLabels = isTe
+        ? { share: 'షేర్', expense: '+ ఖర్చు', fuel: '+ ఫ్యూయల్', mantras: 'మంత్రాలు', temples: 'ఆలయాలు', kundali: 'జాతకం', events: 'ఈవెంట్లు' }
+        : { share: 'Share Card', expense: '+ Expense', fuel: '+ Fuel', mantras: 'Mantras', temples: 'Temples', kundali: 'Kundali', events: 'Events' };
+      document.querySelectorAll('[data-home-qa]').forEach(el => {
+        const k = el.getAttribute('data-home-qa');
+        if (qaLabels[k]) setTxt(el, qaLabels[k]);
+      });
+
+      // Heavy sky + panchangam + muhurtham update once per minute / language / city / scrub
+      const slowKey = `${city.name}|${isTe ? 'te' : 'en'}|${effectiveMin}|${__homeSelectedMuhId}|${__homeScrubMin === null ? 'L' : 'S'}`;
+      let p = null;
+      if (typeof getPanchangam === 'function') p = getPanchangam(now, city.tz);
+      let sun = null;
+      if (typeof calcSunTimes === 'function') sun = calcSunTimes(now, city.lat, city.lon, city.tz);
+
+      if (slowKey !== __homeLastSlowKey) {
+        __homeLastSlowKey = slowKey;
+
+        if (p) {
+          const cleanTithi = String(p.tithi || '').replace(/\s*[•·]?\s*(Smarta Udaya Rule|స్మార్త ఉదయ తిథి)/gi, '').trim();
+          const tEndClean = homeCleanEndStr(p.tithiEndStr);
+          const nakEndClean = homeCleanEndStr(p.nakEndStr);
+          const yogaEndClean = homeCleanEndStr(p.yogaEndStr);
+          const karEndClean = homeCleanEndStr(p.karanaEndStr);
+          const elong = (((Number(p.moonSid) || 0) - (Number(p.sunSid) || 0)) % 360 + 360) % 360;
+          const tithiPct = Math.max(4, Math.min(99, Math.round(((elong % 12) / 12) * 100)));
+          const nakSpan = 360 / 27;
+          const nakPct = Math.max(4, Math.min(99, Math.round((((Number(p.moonSid) || 0) % nakSpan) / nakSpan) * 100)));
+          const mp = homeMoonPhaseData(elong, isTe);
+
+          setTxt(document.getElementById('homeGreetingSub'),
+            isTe ? `${cleanTithi}${tEndClean ? ` (${tEndClean} వరకు)` : ''} • ${p.nakshatra}` : `${cleanTithi}${tEndClean ? ` till ${tEndClean}` : ''} • ${p.nakshatra}`
+          );
+          setTxt(document.getElementById('homeDateMasamLine'), `${dateStr} • ${p.teluguMonth} • ${p.paksha}`);
+          setTxt(document.getElementById('homeSamvatsaramLine'), `${p.samvatsaram || ''} • ${p.ayana || ''} • ${isTe ? 'చంద్ర రాశి' : 'Moon'}: ${p.rashi || ''}`);
+          setTxt(document.getElementById('homePanchPakshaPill'), p.paksha);
+
+          // 5-Anga Interactive Grid with progress bars
+          const pSum = document.getElementById('homePanchSummary');
+          if (pSum) {
+            const tile = (lbl, val, sub, pct, barCls) =>
+              `<button type="button" onclick="switchTab('panchangam')" class="pt-anga-tile pt-press">` +
+              `<div class="flex items-center justify-between gap-1"><span class="text-[9px] uppercase tracking-wider font-bold text-amber-300/90">${homeEsc(lbl)}</span>${pct !== null ? `<span class="text-[8.5px] font-mono text-slate-400">${pct}%</span>` : ''}</div>` +
+              `<div class="text-[11.5px] font-extrabold text-white leading-tight mt-0.5 truncate">${homeEsc(val)}</div>` +
+              `<div class="text-[9.5px] text-slate-300 font-mono truncate">${homeEsc(sub)}</div>` +
+              (pct !== null ? `<div class="h-1 rounded-full bg-white/10 overflow-hidden mt-1"><div class="h-full rounded-full ${barCls}" style="width:${pct}%"></div></div>` : '') +
+              `</button>`;
+            const sumHtml =
+              tile(isTe ? 'తిథి' : 'Tithi', cleanTithi, tEndClean ? (isTe ? `${tEndClean} వరకు` : `→ ${tEndClean}`) : '', tithiPct, 'bg-gradient-to-r from-amber-400 to-orange-400') +
+              tile(isTe ? 'నక్షత్రం' : 'Nakshatra', p.nakshatra, nakEndClean ? (isTe ? `${nakEndClean} వరకు` : `→ ${nakEndClean}`) : '', nakPct, 'bg-gradient-to-r from-sky-400 to-indigo-400') +
+              tile(isTe ? 'యోగం' : 'Yoga', p.yoga, yogaEndClean ? (isTe ? `${yogaEndClean} వరకు` : `→ ${yogaEndClean}`) : '', null, '') +
+              tile(isTe ? 'కరణం' : 'Karana', p.karana, karEndClean ? (isTe ? `${karEndClean} వరకు` : `→ ${karEndClean}`) : '', null, '') +
+              `<div class="col-span-2 pt-anga-tile flex items-center justify-between gap-2 text-[10.5px]">` +
+                `<span><span class="text-amber-300 font-bold">${isTe ? 'వారం' : 'Vara'}:</span> <span class="text-white font-semibold">${homeEsc(p.vara || '')}</span></span>` +
+                `<span><span class="text-amber-300 font-bold">${isTe ? 'రాశి' : 'Rashi'}:</span> <span class="text-white font-semibold">${homeEsc(p.rashi || '')}</span></span>` +
+              `</div>`;
+            setHtml(pSum, sumHtml);
+          }
+
+          // Update realistic Moon phase SVG + text
+          const moonPath = document.getElementById('homeMoonPhasePath');
+          if (moonPath) moonPath.setAttribute('d', mp.pathD);
+          setTxt(document.getElementById('homeArcMoonLabel'), `${mp.phaseName}`);
+          setTxt(document.getElementById('homeArcMoonPhaseTxt'), `${isTe ? 'చంద్ర కాంతి' : 'Moon Illumination'}: ${mp.illum}% • ${p.rashi || ''}`);
+
+          __homeLastSnapshot = Object.assign(__homeLastSnapshot || {}, {
+            moonIllum: mp.illum,
+            moonPhaseName: mp.phaseName,
+            rashi: p.rashi || ''
+          });
         }
-        setTxt(document.getElementById('homeArcMoonLabel'), p.tithi);
-      }
 
-      if (typeof calcSunTimes === 'function') {
-        const sun = calcSunTimes(now, city.lat, city.lon, city.tz);
-        const srEl = document.getElementById('homeArcSunrise');
-        const ssEl = document.getElementById('homeArcSunset');
-        const nnEl = document.getElementById('homeArcApexTime') || document.getElementById('homeArcNoon');
-        const spEl = document.getElementById('homeSunSpanLine');
-        setTxt(srEl, sun.sr.str12);
-        setTxt(ssEl, sun.ss.str12);
-        setTxt(nnEl, sun.nn.str12);
-        setHtml(spEl, `<img src="./assets/icons/sunrise.svg" alt="🌅" class="pt-ico" /> ${sun.sr.str12} • <img src="./assets/icons/sunset.svg" alt="🌇" class="pt-ico" /> ${sun.ss.str12} • ⏳ ${sun.spanStr}`);
+        if (sun) {
+          const srVal = Number(sun.sr && sun.sr.total || 0);
+          const ssVal = Number(sun.ss && sun.ss.total || 0);
+          const srMin = srVal > 24 ? srVal : srVal * 60;
+          const ssMin = ssVal > 24 ? ssVal : ssVal * 60;
+          const frac = Math.max(0, Math.min(1, (effectiveMin - srMin) / Math.max(60, ssMin - srMin)));
+          const angle = Math.PI * (1 - frac);
+          const sx = 180 + 125 * Math.cos(angle);
+          const sy = 124 - 100 * Math.sin(angle);
+          const isNight = effectiveMin > ssMin || effectiveMin < srMin;
 
-        // Update sun orb position along arc
-        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
-        const hNow = parseInt((parts.find(x => x.type === 'hour') || {}).value || '0', 10);
-        const mNow = parseInt((parts.find(x => x.type === 'minute') || {}).value || '0', 10);
-        const curMin = hNow * 60 + mNow;
-        const srVal = Number(sun.sr && sun.sr.total || 0);
-        const ssVal = Number(sun.ss && sun.ss.total || 0);
-        const srMin = srVal > 24 ? srVal : srVal * 60;
-        const ssMin = ssVal > 24 ? ssVal : ssVal * 60;
-        const frac = Math.max(0, Math.min(1, (curMin - srMin) / Math.max(60, ssMin - srMin)));
-        const angle = Math.PI * (1 - frac);
-        const sx = 180 + 125 * Math.cos(angle);
-        const sy = 130 - 106 * Math.sin(angle);
-        const isNight = curMin > ssMin || curMin < srMin;
-        const sunOrb = document.getElementById('homeSunOrbGroup');
-        const sunProg = document.getElementById('homeSunProgressArc');
-        const moonOrb = document.getElementById('homeMoonOrbGroup');
-        const moonProg = document.getElementById('homeMoonProgressArc');
+          setTxt(document.getElementById('homeArcSunrise'), sun.sr.str12);
+          setTxt(document.getElementById('homeArcSunset'), sun.ss.str12);
+          setTxt(document.getElementById('homeArcApexTime'), sun.nn.str12);
 
-        if (!isNight) {
-          if (sunOrb) {
-            sunOrb.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
-            sunOrb.setAttribute('opacity', '1');
-          }
-          if (sunProg) {
-            sunProg.setAttribute('d', frac <= 0.005 ? 'M 55 130 L 55 130' : `M 55 130 A 125 106 0 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
-            sunProg.setAttribute('opacity', '1');
-          }
-          if (moonOrb) {
-            moonOrb.setAttribute('transform', 'translate(318,32)');
-            moonOrb.setAttribute('opacity', '0.72');
-          }
-          if (moonProg) moonProg.setAttribute('opacity', '0');
+          const sunOrb = document.getElementById('homeSunOrbGroup');
+          const sunProg = document.getElementById('homeSunProgressArc');
+          const moonOrb = document.getElementById('homeMoonOrbGroup');
+          const moonProg = document.getElementById('homeMoonProgressArc');
           const lblL = document.getElementById('homeArcLeftLabel');
           const lblR = document.getElementById('homeArcRightLabel');
           const apexLbl = document.getElementById('homeArcApexLabel');
           const apexTime = document.getElementById('homeArcApexTime');
-          if (lblL) { setTxt(lblL, isTe ? 'సూర్యోదయం' : 'Sunrise'); lblL.setAttribute('fill', '#fdba74'); }
-          if (lblR) { setTxt(lblR, isTe ? 'సూర్యాస్తమయం' : 'Sunset'); lblR.setAttribute('fill', '#fda4af'); }
-          if (apexLbl) { setTxt(apexLbl, isTe ? 'మధ్యాహ్నం' : 'Madhyahna'); apexLbl.setAttribute('fill', '#fcd34d'); }
-          if (apexTime && nnEl) setTxt(apexTime, nnEl.textContent);
-        } else {
-          const nightSpan = Math.max(240, (24 * 60 - ssMin) + srMin);
-          const elapsedNight = curMin >= ssMin ? (curMin - ssMin) : ((24 * 60 - ssMin) + curMin);
-          const mFrac = Math.max(0, Math.min(1, elapsedNight / nightSpan));
-          const mAngle = Math.PI * (1 - mFrac);
-          const mx = 180 + 125 * Math.cos(mAngle);
-          const my = 130 - 106 * Math.sin(mAngle);
-          if (moonOrb) {
-            moonOrb.setAttribute('transform', `translate(${mx.toFixed(1)},${my.toFixed(1)})`);
-            moonOrb.setAttribute('opacity', '1');
+
+          if (!isNight) {
+            if (sunOrb) {
+              sunOrb.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+              sunOrb.setAttribute('opacity', '1');
+            }
+            if (sunProg) {
+              sunProg.setAttribute('d', frac <= 0.005 ? 'M 55 124 L 55 124' : `M 55 124 A 125 100 0 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`);
+              sunProg.setAttribute('opacity', '1');
+            }
+            if (moonOrb) {
+              moonOrb.setAttribute('transform', 'translate(318,30)');
+              moonOrb.setAttribute('opacity', '0.88');
+            }
+            if (moonProg) moonProg.setAttribute('opacity', '0');
+            if (lblL) { setTxt(lblL, isTe ? 'సూర్యోదయం' : 'Sunrise'); lblL.setAttribute('fill', '#fdba74'); }
+            if (lblR) { setTxt(lblR, isTe ? 'సూర్యాస్తమయం' : 'Sunset'); lblR.setAttribute('fill', '#fda4af'); }
+            if (apexLbl) { setTxt(apexLbl, isTe ? 'మధ్యాహ్నం' : 'Madhyahna'); apexLbl.setAttribute('fill', '#fcd34d'); }
+          } else {
+            const nightSpan = Math.max(240, (1440 - ssMin) + srMin);
+            const elapsedNight = effectiveMin >= ssMin ? (effectiveMin - ssMin) : ((1440 - ssMin) + effectiveMin);
+            const mFrac = Math.max(0, Math.min(1, elapsedNight / nightSpan));
+            const mAngle = Math.PI * (1 - mFrac);
+            const mx = 180 + 125 * Math.cos(mAngle);
+            const my = 124 - 100 * Math.sin(mAngle);
+            if (moonOrb) {
+              moonOrb.setAttribute('transform', `translate(${mx.toFixed(1)},${my.toFixed(1)})`);
+              moonOrb.setAttribute('opacity', '1');
+            }
+            if (moonProg) {
+              moonProg.setAttribute('d', mFrac <= 0.005 ? 'M 55 124 L 55 124' : `M 55 124 A 125 100 0 0 1 ${mx.toFixed(1)} ${my.toFixed(1)}`);
+              moonProg.setAttribute('opacity', '0.85');
+            }
+            if (sunOrb) sunOrb.setAttribute('opacity', '0.28');
+            if (sunProg) sunProg.setAttribute('opacity', '0.18');
+            if (lblL) { setTxt(lblL, isTe ? 'చంద్రోదయం' : 'Night Start'); lblL.setAttribute('fill', '#cbd5e1'); }
+            if (lblR) { setTxt(lblR, isTe ? 'ఉదయం' : 'Dawn'); lblR.setAttribute('fill', '#94a3b8'); }
+            if (apexLbl) { setTxt(apexLbl, isTe ? 'నిశీథ మధ్యం' : 'Nishitha Peak'); apexLbl.setAttribute('fill', '#cbd5e1'); }
+            if (apexTime) setTxt(apexTime, homeFmtMin12(ssMin + nightSpan / 2));
           }
-          if (moonProg) {
-            moonProg.setAttribute('d', mFrac <= 0.005 ? 'M 55 130 L 55 130' : `M 55 130 A 125 106 0 0 1 ${mx.toFixed(1)} ${my.toFixed(1)}`);
-            moonProg.setAttribute('opacity', '0.85');
+
+          // Compute authentic Chaldean Hora for effectiveMin
+          const dow = typeof getCityWeekday === 'function' ? getCityWeekday(now, city.tz) : now.getDay();
+          const hora = homeComputeHora(effectiveMin, srMin, ssMin, dow, isTe);
+          setTxt(document.getElementById('homeArcHoraTitle'), isTe ? 'ప్రస్తుత హోర' : (__homeScrubMin !== null ? 'PREVIEW HORA' : 'CURRENT HORA'));
+          setTxt(document.getElementById('homeArcHoraVal'), hora.label);
+
+          // Build Muhurtham timeline & Live Sacred Period Chip
+          const muhs = homeBuildDayMuhurthams(now, srMin, ssMin, city.tz, p, isTe);
+          renderHomeMuhurthamTimeline(muhs, srMin, ssMin, effectiveMin, isTe);
+
+          const liveChip = document.getElementById('homeLivePeriodChip');
+          const liveDot = document.getElementById('homeLivePeriodDot');
+          const liveText = document.getElementById('homeLivePeriodText');
+          const activeMuh = muhs.find(m => effectiveMin >= m.start && effectiveMin < m.end);
+          const nextMuh = muhs.filter(m => m.start > effectiveMin && m.id !== 'gulika').sort((a, b) => a.start - b.start)[0];
+          if (liveChip && liveDot && liveText) {
+            if (activeMuh) {
+              const left = homeFmtCountdown(activeMuh.end - effectiveMin, isTe);
+              setTxt(liveText, `${activeMuh.short} • ${left}`);
+              if (activeMuh.kind === 'avoid') {
+                liveChip.className = 'pt-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/45 text-[10px] font-bold text-rose-200 shrink-0 transition';
+                liveDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400 pt-pulse-dot shrink-0';
+              } else if (activeMuh.kind === 'shubha') {
+                liveChip.className = 'pt-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-[10px] font-bold text-emerald-200 shrink-0 transition';
+                liveDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 pt-pulse-dot shrink-0';
+              } else {
+                liveChip.className = 'pt-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/45 text-[10px] font-bold text-indigo-200 shrink-0 transition';
+                liveDot.className = 'w-1.5 h-1.5 rounded-full bg-indigo-300 pt-pulse-dot shrink-0';
+              }
+            } else if (nextMuh) {
+              const until = homeFmtCountdown(nextMuh.start - effectiveMin, isTe);
+              setTxt(liveText, `${nextMuh.short} ${isTe ? `${until} లో` : `in ${until}`}`);
+              liveChip.className = 'pt-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-bold text-amber-200 shrink-0 transition';
+              liveDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 pt-pulse-dot shrink-0';
+            } else {
+              setTxt(liveText, isTe ? 'శాంత రాత్రి' : 'Peaceful Night');
+              liveChip.className = 'pt-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10px] font-bold text-sky-200 shrink-0 transition';
+              liveDot.className = 'w-1.5 h-1.5 rounded-full bg-sky-300 shrink-0';
+            }
           }
-          if (sunOrb) sunOrb.setAttribute('opacity', '0.35');
-          const lblL = document.getElementById('homeArcLeftLabel');
-          const lblR = document.getElementById('homeArcRightLabel');
-          const apexLbl = document.getElementById('homeArcApexLabel');
-          const apexTime = document.getElementById('homeArcApexTime');
-          if (lblL) { setTxt(lblL, isTe ? 'చంద్రోదయం' : 'Moonrise'); lblL.setAttribute('fill', '#cbd5e1'); }
-          if (lblR) { setTxt(lblR, isTe ? 'చంద్రాస్తమయం' : 'Moonset'); lblR.setAttribute('fill', '#94a3b8'); }
-          if (apexLbl) { setTxt(apexLbl, isTe ? 'నిశీథ / చంద్ర' : 'Nishitha / Lunar Peak'); apexLbl.setAttribute('fill', '#cbd5e1'); }
-          if (apexTime) {
-            const midMin = Math.round((ssMin + nightSpan / 2) % (24 * 60));
-            const mh = Math.floor(midMin / 60);
-            const mm = midMin % 60;
-            const ap = mh >= 12 ? 'PM' : 'AM';
-            const h12 = mh % 12 === 0 ? 12 : mh % 12;
-            setTxt(apexTime, `${String(h12).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${ap}`);
-          }
-          if (sunProg) sunProg.setAttribute('opacity', '0.22');
+
+          const abhObj = muhs.find(m => m.id === 'abhijit');
+          __homeLastSnapshot = Object.assign(__homeLastSnapshot || {}, {
+            srStr: sun.sr.str12,
+            ssStr: sun.ss.str12,
+            nnStr: sun.nn.str12,
+            spanStr: sun.spanStr || '',
+            abhijitStr: abhObj ? `${homeFmtMin12(abhObj.start)} – ${homeFmtMin12(abhObj.end)}` : '--',
+            horaLabel: hora.label,
+            horaNature: hora.nature,
+            horaEndsIn: hora.endsInMin
+          });
+          if (__homeActiveArcNode) window.inspectHomeArcNode(__homeActiveArcNode);
         }
       }
 
-      if (typeof getRecommendedTimeWindows === 'function') {
-        const win = getRecommendedTimeWindows(now, city);
-        const mEl = document.getElementById('homeMuhurthamLine');
-        setHtml(mEl, isTe
-          ? `<img src="./assets/icons/sparkles.svg" alt="✨" class="pt-ico" /> <strong>శుభ:</strong> ${win.abhijitStr || win.primaryWindow} &nbsp;•&nbsp; <img src="./assets/icons/block.svg" alt="🚫" class="pt-ico" /> <strong>రాహు:</strong> ${win.rahuStr}`
-          : `<img src="./assets/icons/sparkles.svg" alt="✨" class="pt-ico" /> <strong>Subha:</strong> ${win.abhijitStr || win.primaryWindow} &nbsp;•&nbsp; <img src="./assets/icons/block.svg" alt="🚫" class="pt-ico" /> <strong>Rahu:</strong> ${win.rahuStr}`);
+      // Upcoming Festival & Personal Event cards + Tracker tools refreshed gently
+      const cardsKey = `${city.name}|${isTe ? 'te' : 'en'}|${Math.floor(Date.now() / 30000)}`;
+      if (cardsKey !== __homeLastCardsKey) {
+        __homeLastCardsKey = cardsKey;
+        updateHomeUpcomingCards(city, nowReal, isTe);
+        updateHomeMetricsFromStorage();
       }
-
-      updateHomeMetricsFromStorage();
       updateHomeWeather(city);
+      if (typeof window.ptSyncPushBoxCompact === 'function') window.ptSyncPushBoxCompact();
     } catch (e) {}
   };
 
