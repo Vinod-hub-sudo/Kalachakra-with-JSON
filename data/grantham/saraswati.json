@@ -6,6 +6,165 @@
   "items": [
     {
       "cat": "SLOKA",
+      "complete": true,
+      "author": "Sage Agastya",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Saraswati Stotram (Complete — Agastya Muni, 21 Slokas)",
+      "titleTe": "శ్రీ సరస్వతీ స్తోత్రం (సంపూర్ణం — అగస్త్య కృతం, 21 శ్లోకాలు)",
+      "meaningEn": "Classic prayer to Goddess Saraswati for wisdom, eloquence, concentration, and academic success.",
+      "meaningTe": "విద్య, జ్ఞానం, వాక్శుద్ధి కోసం అగస్త్య ముని విరచిత సంపూర్ణ సరస్వతీ స్తోత్రం.",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "యా కుందేందు తుషారహారధవళా యా శుభ్రవస్త్రావృతా\nయా వీణావరదండమండితకరా యా శ్వేతపద్మాసనా ।\nయా బ్రహ్మాచ్యుత శంకరప్రభృతిభిర్దేవైస్సదా పూజితా\nసా మాం పాతు సరస్వతీ భగవతీ నిశ్శేషజాడ్యాపహా ॥ 1 ॥",
+          "sa": "या कुंदेंदु तुषारहारधवळा या शुभ्रवस्त्रावृता\nया वीणावरदंडमंडितकरा या श्वेतपद्मासना ।\nया ब्रह्माच्युत शंकरप्रभृतिभिर्देवैस्सदा पूजिता\nसा मां पातु सरस्वती भगवती निश्शेषजाड्यापहा ॥ 1 ॥",
+          "en": "yaa kumdemdu tushaarahaaradhavalaa yaa shubhravastraavritaa\nyaa veenaavaradamdamamditakaraa yaa shvetapadmaasanaa |\nyaa brahmaachyuta shamkaraprabhritibhirdevaissadaa poojitaa\nsaa maam paatu sarasvatee bhagavatee nishsheshajaadyaapahaa || 1 ||",
+          "meaningEn": "White as jasmine, moon, and snow, holding the veena, seated on a white lotus, worshipped by Brahma, Vishnu, and Shiva — may Goddess Saraswati remove all dullness."
+        },
+        {
+          "label": "Sloka 2",
+          "te": "దోర్భిర్యుక్తా చతుర్భిః స్ఫటికమణినిభైరక్షమాలాం దధానా\nహస్తేనైకేన పద్మం సితమపిచ శుకం పుస్తకం చాపరేణ ।\nభాసా కుందేందుశంఖస్ఫటికమణినిభా భాసమానాఽసమానా\nసా మే వాగ్దేవతేయం నివసతు వదనే సర్వదా సుప్రసన్నా ॥ 2 ॥",
+          "sa": "दोर्भिर्युक्ता चतुर्भिः स्फटिकमणिनिभैरक्षमालां दधाना\nहस्तेनैकेन पद्मं सितमपिच शुकं पुस्तकं चापरेण ।\nभासा कुंदेंदुशंखस्फटिकमणिनिभा भासमानाऽसमाना\nसा मे वाग्देवतेयं निवसतु वदने सर्वदा सुप्रसन्ना ॥ 2 ॥",
+          "en": "dorbhiryuktaa chaturbhih sphatikamaninibhairakshamaalaam dadhaanaa\nhastenaikena padmam sitamapicha shukam pustakam chaaparena |\nbhaasaa kumdemdushamkhasphatikamaninibhaa bhaasamaanaa'samaanaa\nsaa me vaagdevateyam nivasatu vadane sarvadaa suprasannaa || 2 ||",
+          "meaningEn": "Four-armed holding crystal rosary, lotus, parrot, and scripture — may the radiant Goddess of Speech ever abide happily upon my tongue."
+        },
+        {
+          "label": "Sloka 3",
+          "te": "సురాసురైస్సేవితపాదపంకజా కరే విరాజత్కమనీయపుస్తకా ।\nవిరించిపత్నీ కమలాసనస్థితా సరస్వతీ నృత్యతు వాచి మే సదా ॥ 3 ॥",
+          "sa": "सुरासुरैस्सेवितपादपंकजा करे विराजत्कमनीयपुस्तका ।\nविरिंचिपत्नी कमलासनस्थिता सरस्वती नृत्यतु वाचि मे सदा ॥ 3 ॥",
+          "en": "suraasuraissevitapaadapamkajaa kare viraajatkamaneeyapustakaa |\nvirimchipatnee kamalaasanasthitaa sarasvatee nrityatu vaachi me sadaa || 3 ||",
+          "meaningEn": "Served by gods and asuras, holding the charming book, consort of Brahma — may Saraswati ever dance in my speech."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "సరస్వతీ సరసిజకేసరప్రభా తపస్వినీ సితకమలాసనప్రియా ।\nఘనస్తనీ కమలవిలోలలోచనా మనస్వినీ భవతు వరప్రసాదినీ ॥ 4 ॥",
+          "sa": "सरस्वती सरसिजकेसरप्रभा तपस्विनी सितकमलासनप्रिया ।\nघनस्तनी कमलविलोललोचना मनस्विनी भवतु वरप्रसादिनी ॥ 4 ॥",
+          "en": "sarasvatee sarasijakesaraprabhaa tapasvinee sitakamalaasanapriyaa |\nghanastanee kamalavilolalochanaa manasvinee bhavatu varaprasaadinee || 4 ||",
+          "meaningEn": "Radiant like lotus pollen, seated on the white lotus — may the noble Goddess bestow her gracious boons."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "సరస్వతి నమస్తుభ్యం వరదే కామరూపిణి ।\nవిద్యారంభం కరిష్యామి సిద్ధిర్భవతు మే సదా ॥ 5 ॥",
+          "sa": "सरस्वति नमस्तुभ्यं वरदे कामरूपिणि ।\nविद्यारंभं करिष्यामि सिद्धिर्भवतु मे सदा ॥ 5 ॥",
+          "en": "sarasvati namastubhyam varade kaamaroopini |\nvidyaarambham karishyaami siddhirbhavatu me sadaa || 5 ||",
+          "meaningEn": "Salutations to You, O boon-giving Saraswati! I begin my study — bless me always with success and wisdom."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "సరస్వతి నమస్తుభ్యం సర్వదేవి నమో నమః ।\nశాంతరూపే శశిధరే సర్వయోగే నమో నమః ॥ 6 ॥",
+          "sa": "सरस्वति नमस्तुभ्यं सर्वदेवि नमो नमः ।\nशांतरूपे शशिधरे सर्वयोगे नमो नमः ॥ 6 ॥",
+          "en": "sarasvati namastubhyam sarvadevi namo namah |\nshaamtaroope shashidhare sarvayoge namo namah || 6 ||",
+          "meaningEn": "Salutations to You, serene Goddess crowned with the moon, embodiment of all yoga."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "నిత్యానందే నిరాధారే నిష్కళాయై నమో నమః ।\nవిద్యాధరే విశాలాక్షి శుద్ధజ్ఞానే నమో నమః ॥ 7 ॥",
+          "sa": "नित्यानंदे निराधारे निष्कळायै नमो नमः ।\nविद्याधरे विशालाक्षि शुद्धज्ञाने नमो नमः ॥ 7 ॥",
+          "en": "nityaanamde niraadhaare nishkalaayai namo namah |\nvidyaadhare vishaalaakshi shuddhajnyaane namo namah || 7 ||",
+          "meaningEn": "Salutations to Eternal Bliss, wide-eyed holder of learning and pure knowledge."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "శుద్ధస్ఫటికరూపాయై సూక్ష్మరూపే నమో నమః ।\nశబ్దబ్రహ్మి చతుర్హస్తే సర్వసిద్ధ్యై నమో నమః ॥ 8 ॥",
+          "sa": "शुद्धस्फटिकरूपायै सूक्ष्मरूपे नमो नमः ।\nशब्दब्रह्मि चतुर्हस्ते सर्वसिद्ध्यै नमो नमः ॥ 8 ॥",
+          "en": "shuddhasphatikaroopaayai sookshmaroope namo namah |\nshabdabrahmi chaturhaste sarvasiddhyai namo namah || 8 ||",
+          "meaningEn": "Pure as crystal, subtle, four-armed embodiment of sacred sound (Shabda Brahman) — salutations!"
+        },
+        {
+          "label": "Sloka 9",
+          "te": "ముక్తాలంకృత సర్వాంగ్యై మూలాధారే నమో నమః ।\nమూలమంత్రస్వరూపాయై మూలశక్త్యై నమో నమః ॥ 9 ॥",
+          "sa": "मुक्तालंकृत सर्वांग्यै मूलाधारे नमो नमः ।\nमूलमंत्रस्वरूपायै मूलशक्त्यै नमो नमः ॥ 9 ॥",
+          "en": "muktaalamkrita sarvaamgyai moolaadhaare namo namah |\nmoolamamtrasvaroopaayai moolashaktyai namo namah || 9 ||",
+          "meaningEn": "Adorned with pearls, primal energy and source mantra — salutations!"
+        },
+        {
+          "label": "Sloka 10",
+          "te": "మనోన్మని మహాభోగే వాగీశ్వరి నమో నమః ।\nవాగ్మ్యై వరదహస్తాయై వరదాయై నమో నమః ॥ 10 ॥",
+          "sa": "मनोन्मनि महाभोगे वागीश्वरि नमो नमः ।\nवाग्म्यै वरदहस्तायै वरदायै नमो नमः ॥ 10 ॥",
+          "en": "manonmani mahaabhoge vaageeshvari namo namah |\nvaagmyai varadahastaayai varadaayai namo namah || 10 ||",
+          "meaningEn": "O Queen of Speech with boon-bestowing hand — salutations!"
+        },
+        {
+          "label": "Sloka 11",
+          "te": "వేదాయై వేదరూపాయై వేదాంతాయై నమో నమః ।\nగుణదోషవివర్జిన్యై గుణదీప్త్యై నమో నమః ॥ 11 ॥",
+          "sa": "वेदायै वेदरूपायै वेदांतायै नमो नमः ।\nगुणदोषविवर्जिन्यै गुणदीप्त्यै नमो नमः ॥ 11 ॥",
+          "en": "vedaayai vedaroopaayai vedaamtaayai namo namah |\ngunadoshavivarjinyai gunadeeptyai namo namah || 11 ||",
+          "meaningEn": "Embodiment of the Vedas and Vedanta, lamp of virtue beyond all flaws — salutations!"
+        },
+        {
+          "label": "Sloka 12",
+          "te": "సర్వజ్ఞానే సదానందే సర్వరూపే నమో నమః ।\nసంపన్నాయై కుమార్యై చ సర్వజ్ఞే తే నమో నమః ॥ 12 ॥",
+          "sa": "सर्वज्ञाने सदानंदे सर्वरूपे नमो नमः ।\nसंपन्नायै कुमार्यै च सर्वज्ञे ते नमो नमः ॥ 12 ॥",
+          "en": "sarvajnyaane sadaanamde sarvaroope namo namah |\nsampannaayai kumaaryai cha sarvajnye te namo namah || 12 ||",
+          "meaningEn": "All-knowing, ever-blissful, present in every form — salutations!"
+        },
+        {
+          "label": "Sloka 13",
+          "te": "యోగానార్య ఉమాదేవ్యై యోగానందే నమో నమః ।\nదివ్యజ్ఞాన త్రినేత్రాయై దివ్యమూర్త్యై నమో నమః ॥ 13 ॥",
+          "sa": "योगानार्य उमादेव्यै योगानंदे नमो नमः ।\nदिव्यज्ञान त्रिनेत्रायै दिव्यमूर्त्यै नमो नमः ॥ 13 ॥",
+          "en": "yogaanaarya umaadevyai yogaanamde namo namah |\ndivyajnyaana trinetraayai divyamoortyai namo namah || 13 ||",
+          "meaningEn": "Three-eyed with divine wisdom, blissful Mother of Yoga — salutations!"
+        },
+        {
+          "label": "Sloka 14",
+          "te": "అర్ధచంద్రజటాధారి చంద్రబింబే నమో నమః ।\nచంద్రాదిత్యజటాధారి చంద్రబింబే నమో నమః ॥ 14 ॥",
+          "sa": "अर्धचंद्रजटाधारि चंद्रबिंबे नमो नमः ।\nचंद्रादित्यजटाधारि चंद्रबिंबे नमो नमः ॥ 14 ॥",
+          "en": "ardhachamdrajataadhaari chamdrabimbe namo namah |\nchamdraadityajataadhaari chamdrabimbe namo namah || 14 ||",
+          "meaningEn": "Bearing crescent moon and radiant sun, serene as the lunar orb — salutations!"
+        },
+        {
+          "label": "Sloka 15",
+          "te": "అణురూపే మహారూపే విశ్వరూపే నమో నమః ।\nఅణిమాద్యష్టసిద్ధాయై ఆనందాయై నమో నమః ॥ 15 ॥",
+          "sa": "अणुरूपे महारूपे विश्वरूपे नमो नमः ।\nअणिमाद्यष्टसिद्धायै आनंदायै नमो नमः ॥ 15 ॥",
+          "en": "anuroope mahaaroope vishvaroope namo namah |\nanimaadyashtasiddhaayai aanamdaayai namo namah || 15 ||",
+          "meaningEn": "Subtlest atom, greatest form, universe itself, granter of the eight siddhis — salutations!"
+        },
+        {
+          "label": "Sloka 16",
+          "te": "జ్ఞాన విజ్ఞాన రూపాయై జ్ఞానమూర్తే నమో నమః ।\nనానాశాస్త్ర స్వరూపాయై నానారూపే నమో నమః ॥ 16 ॥",
+          "sa": "ज्ञान विज्ञान रूपायै ज्ञानमूर्ते नमो नमः ।\nनानाशास्त्र स्वरूपायै नानारूपे नमो नमः ॥ 16 ॥",
+          "en": "jnyaana vijnyaana roopaayai jnyaanamoorte namo namah |\nnaanaashaastra svaroopaayai naanaaroope namo namah || 16 ||",
+          "meaningEn": "Form of knowledge, wisdom, and all sacred sciences — salutations!"
+        },
+        {
+          "label": "Sloka 17",
+          "te": "పద్మజా పద్మవంశా చ పద్మరూపే నమో నమః ।\nపరమేష్ఠ్యై పరామూర్త్యై నమస్తే పాపనాశినీ ॥ 17 ॥",
+          "sa": "पद्मजा पद्मवंशा च पद्मरूपे नमो नमः ।\nपरमेष्ठ्यै परामूर्त्यै नमस्ते पापनाशिनी ॥ 17 ॥",
+          "en": "padmajaa padmavamshaa cha padmaroope namo namah |\nparameshthyai paraamoortyai namaste paapanaashinee || 17 ||",
+          "meaningEn": "Lotus-born, supreme form, remover of sins — salutations!"
+        },
+        {
+          "label": "Sloka 18",
+          "te": "మహాదేవ్యై మహాకాళ్యై మహాలక్ష్మ్యై నమో నమః ।\nబ్రహ్మవిష్ణుశివాయై చ బ్రహ్మనార్యై నమో నమః ॥ 18 ॥",
+          "sa": "महादेव्यै महाकाळ्यै महालक्ष्म्यै नमो नमः ।\nब्रह्मविष्णुशिवायै च ब्रह्मनार्यै नमो नमः ॥ 18 ॥",
+          "en": "mahaadevyai mahaakaalyai mahaalakshmyai namo namah |\nbrahmavishnushivaayai cha brahmanaaryai namo namah || 18 ||",
+          "meaningEn": "One with Mahadevi, Mahakali, Mahalakshmi, and the divine Trinity — salutations!"
+        },
+        {
+          "label": "Sloka 19",
+          "te": "కమలాకరపుష్పా చ కామరూపే నమో నమః ।\nకపాలికర్మదీప్తాయై కర్మదాయై నమో నమః ॥ 19 ॥",
+          "sa": "कमलाकरपुष्पा च कामरूपे नमो नमः ।\nकपालिकर्मदीप्तायै कर्मदायै नमो नमः ॥ 19 ॥",
+          "en": "kamalaakarapushpaa cha kaamaroope namo namah |\nkapaalikarmadeeptaayai karmadaayai namo namah || 19 ||",
+          "meaningEn": "Lotus-radiant, lighting the path of right action — salutations!"
+        },
+        {
+          "label": "Sloka 20",
+          "te": "సాయం ప్రాతః పఠేన్నిత్యం షణ్మాసాత్సిద్ధిరుచ్యతే ।\nచోరవ్యాఘ్రభయం నాస్తి పఠతాం శృణ్వతామపి ॥ 20 ॥",
+          "sa": "सायं प्रातः पठेन्नित्यं षण्मासात्सिद्धिरुच्यते ।\nचोरव्याघ्रभयं नास्ति पठतां शृण्वतामपि ॥ 20 ॥",
+          "en": "saayam praatah pathennityam shanmaasaatsiddhiruchyate |\nchoravyaaghrabhayam naasti pathataam shrinvataamapi || 20 ||",
+          "meaningEn": "Reciting morning and evening grants mastery in six months and removes all fear."
+        },
+        {
+          "label": "Sloka 21 (Phalashruti)",
+          "te": "ఇత్థం సరస్వతీ స్తోత్రమగస్త్యముని వాచకమ్ ।\nసర్వసిద్ధికరం నౄణాం సర్వపాపప్రణాశనమ్ ॥ 21 ॥",
+          "sa": "इत्थं सरस्वती स्तोत्रमगस्त्यमुनि वाचकम् ।\nसर्वसिद्धिकरं नॄणां सर्वपापप्रणाशनम् ॥ 21 ॥",
+          "en": "ittham sarasvatee stotramagastyamuni vaachakam |\nsarvasiddhikaram nrinaam sarvapaapapranaashanam || 21 ||",
+          "meaningEn": "This hymn revealed by Sage Agastya brings every accomplishment and purifies all sins."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Ya Kundendu Tushara Hara Dhavala & Vidyarambha Slokas",
       "titleTe": "యా కుందేందు తుషారహారధవళా & విద్యారంభ శ్లోకాలు",
       "meaningEn": "Invocations to Basara Gnana Saraswati and Sringeri Sharadamba for learning, speech, and wisdom.",

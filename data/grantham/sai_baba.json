@@ -5,6 +5,666 @@
   "emoji": "🪔",
   "items": [
     {
+      "cat": "ASHTOTTARA",
+      "complete": true,
+      "author": "Shirdi Sai Tradition",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Shirdi Sai Baba Ashtottara Shatanamavali (108 Names)",
+      "titleTe": "శ్రీ శిరిడీ సాయిబాబా అష్టోత్తర శతనామావళి (108 నామాలు)",
+      "meaningEn": "The 108 sacred names of Sri Sadguru Sainath of Shirdi for Thursday Guruvara Archana.",
+      "meaningTe": "శ్రీ శిరిడీ సాయిబాబా 108 పవిత్ర నామావళి — గురువారం అర్చనకు విశేషం.",
+      "entries": [
+        {
+          "label": "Nama 1",
+          "te": "ఓం శ్రీ సాయినాథాయ నమః",
+          "sa": "ॐ श्री सायिनाथाय नमः",
+          "en": "om shree saayinaathaaya namah"
+        },
+        {
+          "label": "Nama 2",
+          "te": "ఓం లక్ష్మీనారాయణాయ నమః",
+          "sa": "ॐ लक्ष्मीनारायणाय नमः",
+          "en": "om lakshmeenaaraayanaaya namah"
+        },
+        {
+          "label": "Nama 3",
+          "te": "ఓం కృష్ణరామశివమారుత్యాదిరూపాయ నమః",
+          "sa": "ॐ कृष्णरामशिवमारुत्यादिरूपाय नमः",
+          "en": "om krishnaraamashivamaarutyaadiroopaaya namah"
+        },
+        {
+          "label": "Nama 4",
+          "te": "ఓం శేషశాయినే నమః",
+          "sa": "ॐ शेषशायिने नमः",
+          "en": "om sheshashaayine namah"
+        },
+        {
+          "label": "Nama 5",
+          "te": "ఓం గోదావరీతటశిరడీవాసినే నమః",
+          "sa": "ॐ गोदावरीतटशिरडीवासिने नमः",
+          "en": "om godaavareetatashiradeevaasine namah"
+        },
+        {
+          "label": "Nama 6",
+          "te": "ఓం భక్తహృదాలయాయ నమః",
+          "sa": "ॐ भक्तहृदालयाय नमः",
+          "en": "om bhaktahridaalayaaya namah"
+        },
+        {
+          "label": "Nama 7",
+          "te": "ఓం సర్వహృన్నిలయాయ నమః",
+          "sa": "ॐ सर्वहृन्निलयाय नमः",
+          "en": "om sarvahrinnilayaaya namah"
+        },
+        {
+          "label": "Nama 8",
+          "te": "ఓం భూతావాసాయ నమః",
+          "sa": "ॐ भूतावासाय नमः",
+          "en": "om bhootaavaasaaya namah"
+        },
+        {
+          "label": "Nama 9",
+          "te": "ఓం భూతభవిష్యద్భావవర్జితాయ నమః",
+          "sa": "ॐ भूतभविष्यद्भाववर्जिताय नमः",
+          "en": "om bhootabhavishyadbhaavavarjitaaya namah"
+        },
+        {
+          "label": "Nama 10",
+          "te": "ఓం కాలాతీతాయ నమః",
+          "sa": "ॐ कालातीताय नमः",
+          "en": "om kaalaateetaaya namah"
+        },
+        {
+          "label": "Nama 11",
+          "te": "ఓం కాలాయ నమః",
+          "sa": "ॐ कालाय नमः",
+          "en": "om kaalaaya namah"
+        },
+        {
+          "label": "Nama 12",
+          "te": "ఓం కాలకాలాయ నమః",
+          "sa": "ॐ कालकालाय नमः",
+          "en": "om kaalakaalaaya namah"
+        },
+        {
+          "label": "Nama 13",
+          "te": "ఓం కాలదర్పదమనాయ నమః",
+          "sa": "ॐ कालदर्पदमनाय नमः",
+          "en": "om kaaladarpadamanaaya namah"
+        },
+        {
+          "label": "Nama 14",
+          "te": "ఓం మృత్యుంజయాయ నమః",
+          "sa": "ॐ मृत्युंजयाय नमः",
+          "en": "om mrityumjayaaya namah"
+        },
+        {
+          "label": "Nama 15",
+          "te": "ఓం అమర్త్యాయ నమః",
+          "sa": "ॐ अमर्त्याय नमः",
+          "en": "om amartyaaya namah"
+        },
+        {
+          "label": "Nama 16",
+          "te": "ఓం మర్త్యాభయప్రదాయ నమః",
+          "sa": "ॐ मर्त्याभयप्रदाय नमः",
+          "en": "om martyaabhayapradaaya namah"
+        },
+        {
+          "label": "Nama 17",
+          "te": "ఓం జీవాధారాయ నమః",
+          "sa": "ॐ जीवाधाराय नमः",
+          "en": "om jeevaadhaaraaya namah"
+        },
+        {
+          "label": "Nama 18",
+          "te": "ఓం సర్వాధారాయ నమః",
+          "sa": "ॐ सर्वाधाराय नमः",
+          "en": "om sarvaadhaaraaya namah"
+        },
+        {
+          "label": "Nama 19",
+          "te": "ఓం భక్తావసనసమర్థాయ నమః",
+          "sa": "ॐ भक्तावसनसमर्थाय नमः",
+          "en": "om bhaktaavasanasamarthaaya namah"
+        },
+        {
+          "label": "Nama 20",
+          "te": "ఓం భక్తావనప్రతిజ్ఞాయ నమః",
+          "sa": "ॐ भक्तावनप्रतिज्ञाय नमः",
+          "en": "om bhaktaavanapratijnyaaya namah"
+        },
+        {
+          "label": "Nama 21",
+          "te": "ఓం అన్నవస్త్రదాయ నమః",
+          "sa": "ॐ अन्नवस्त्रदाय नमः",
+          "en": "om annavastradaaya namah"
+        },
+        {
+          "label": "Nama 22",
+          "te": "ఓం ఆరోగ్యక్షేమదాయ నమః",
+          "sa": "ॐ आरोग्यक्षेमदाय नमः",
+          "en": "om aarogyakshemadaaya namah"
+        },
+        {
+          "label": "Nama 23",
+          "te": "ఓం ధనమాంగళ్యప్రదాయ నమః",
+          "sa": "ॐ धनमांगळ्यप्रदाय नमः",
+          "en": "om dhanamaamgalyapradaaya namah"
+        },
+        {
+          "label": "Nama 24",
+          "te": "ఓం ఋద్ధిసిద్ధిదాయ నమః",
+          "sa": "ॐ ऋद्धिसिद्धिदाय नमः",
+          "en": "om riddhisiddhidaaya namah"
+        },
+        {
+          "label": "Nama 25",
+          "te": "ఓం పుత్రమిత్రకలత్రబంధుదాయ నమః",
+          "sa": "ॐ पुत्रमित्रकलत्रबंधुदाय नमः",
+          "en": "om putramitrakalatrabamdhudaaya namah"
+        },
+        {
+          "label": "Nama 26",
+          "te": "ఓం యోగక్షేమవహాయ నమః",
+          "sa": "ॐ योगक्षेमवहाय नमः",
+          "en": "om yogakshemavahaaya namah"
+        },
+        {
+          "label": "Nama 27",
+          "te": "ఓం ఆపద్బాంధవాయ నమః",
+          "sa": "ॐ आपद्बांधवाय नमः",
+          "en": "om aapadbaamdhavaaya namah"
+        },
+        {
+          "label": "Nama 28",
+          "te": "ఓం మార్గబంధవే నమః",
+          "sa": "ॐ मार्गबंधवे नमः",
+          "en": "om maargabamdhave namah"
+        },
+        {
+          "label": "Nama 29",
+          "te": "ఓం భుక్తిముక్తిస్వర్గాపవర్గదాయ నమః",
+          "sa": "ॐ भुक्तिमुक्तिस्वर्गापवर्गदाय नमः",
+          "en": "om bhuktimuktisvargaapavargadaaya namah"
+        },
+        {
+          "label": "Nama 30",
+          "te": "ఓం ప్రియాయ నమః",
+          "sa": "ॐ प्रियाय नमः",
+          "en": "om priyaaya namah"
+        },
+        {
+          "label": "Nama 31",
+          "te": "ఓం ప్రీతివర్ధనాయ నమః",
+          "sa": "ॐ प्रीतिवर्धनाय नमः",
+          "en": "om preetivardhanaaya namah"
+        },
+        {
+          "label": "Nama 32",
+          "te": "ఓం అంతర్యామినే నమః",
+          "sa": "ॐ अंतर्यामिने नमः",
+          "en": "om amtaryaamine namah"
+        },
+        {
+          "label": "Nama 33",
+          "te": "ఓం సచ్చిదాత్మనే నమః",
+          "sa": "ॐ सच्चिदात्मने नमः",
+          "en": "om sachchidaatmane namah"
+        },
+        {
+          "label": "Nama 34",
+          "te": "ఓం నిత్యానందాయ నమః",
+          "sa": "ॐ नित्यानंदाय नमः",
+          "en": "om nityaanamdaaya namah"
+        },
+        {
+          "label": "Nama 35",
+          "te": "ఓం పరమసుఖదాయ నమః",
+          "sa": "ॐ परमसुखदाय नमः",
+          "en": "om paramasukhadaaya namah"
+        },
+        {
+          "label": "Nama 36",
+          "te": "ఓం పరమేశ్వరాయ నమః",
+          "sa": "ॐ परमेश्वराय नमः",
+          "en": "om parameshvaraaya namah"
+        },
+        {
+          "label": "Nama 37",
+          "te": "ఓం పరబ్రహ్మణే నమః",
+          "sa": "ॐ परब्रह्मणे नमः",
+          "en": "om parabrahmane namah"
+        },
+        {
+          "label": "Nama 38",
+          "te": "ఓం పరమాత్మనే నమః",
+          "sa": "ॐ परमात्मने नमः",
+          "en": "om paramaatmane namah"
+        },
+        {
+          "label": "Nama 39",
+          "te": "ఓం జ్ఞానస్వరూపిణే నమః",
+          "sa": "ॐ ज्ञानस्वरूपिणे नमः",
+          "en": "om jnyaanasvaroopine namah"
+        },
+        {
+          "label": "Nama 40",
+          "te": "ఓం జగతఃపిత్రే నమః",
+          "sa": "ॐ जगतःपित्रे नमः",
+          "en": "om jagatahpitre namah"
+        },
+        {
+          "label": "Nama 41",
+          "te": "ఓం భక్తానాంమాతృదాతృపితామహాయ నమః",
+          "sa": "ॐ भक्तानांमातृदातृपितामहाय नमः",
+          "en": "om bhaktaanaammaatridaatripitaamahaaya namah"
+        },
+        {
+          "label": "Nama 42",
+          "te": "ఓం భక్తాభయప్రదాయ నమః",
+          "sa": "ॐ भक्ताभयप्रदाय नमः",
+          "en": "om bhaktaabhayapradaaya namah"
+        },
+        {
+          "label": "Nama 43",
+          "te": "ఓం భక్తపరాధీనాయ నమః",
+          "sa": "ॐ भक्तपराधीनाय नमः",
+          "en": "om bhaktaparaadheenaaya namah"
+        },
+        {
+          "label": "Nama 44",
+          "te": "ఓం భక్తానుగ్రహకాతరాయ నమః",
+          "sa": "ॐ भक्तानुग्रहकातराय नमः",
+          "en": "om bhaktaanugrahakaataraaya namah"
+        },
+        {
+          "label": "Nama 45",
+          "te": "ఓం శరణాగతవత్సలాయ నమః",
+          "sa": "ॐ शरणागतवत्सलाय नमः",
+          "en": "om sharanaagatavatsalaaya namah"
+        },
+        {
+          "label": "Nama 46",
+          "te": "ఓం భక్తిశక్తిప్రదాయ నమః",
+          "sa": "ॐ भक्तिशक्तिप्रदाय नमः",
+          "en": "om bhaktishaktipradaaya namah"
+        },
+        {
+          "label": "Nama 47",
+          "te": "ఓం జ్ఞానవైరాగ్యదాయ నమః",
+          "sa": "ॐ ज्ञानवैराग्यदाय नमः",
+          "en": "om jnyaanavairaagyadaaya namah"
+        },
+        {
+          "label": "Nama 48",
+          "te": "ఓం ప్రేమప్రదాయ నమః",
+          "sa": "ॐ प्रेमप्रदाय नमः",
+          "en": "om premapradaaya namah"
+        },
+        {
+          "label": "Nama 49",
+          "te": "ఓం సంశయహృదయ దౌర్బల్య పాపకర్మవాసనాక్షయకరాయ నమః",
+          "sa": "ॐ संशयहृदय दौर्बल्य पापकर्मवासनाक्षयकराय नमः",
+          "en": "om samshayahridaya daurbalya paapakarmavaasanaakshayakaraaya namah"
+        },
+        {
+          "label": "Nama 50",
+          "te": "ఓం హృదయగ్రంథిభేదకాయ నమః",
+          "sa": "ॐ हृदयग्रंथिभेदकाय नमः",
+          "en": "om hridayagramthibhedakaaya namah"
+        },
+        {
+          "label": "Nama 51",
+          "te": "ఓం కర్మధ్వంసినే నమః",
+          "sa": "ॐ कर्मध्वंसिने नमः",
+          "en": "om karmadhvamsine namah"
+        },
+        {
+          "label": "Nama 52",
+          "te": "ఓం శుద్ధసత్వస్థితాయ నమః",
+          "sa": "ॐ शुद्धसत्वस्थिताय नमः",
+          "en": "om shuddhasatvasthitaaya namah"
+        },
+        {
+          "label": "Nama 53",
+          "te": "ఓం గుణాతీతగుణాత్మనే నమః",
+          "sa": "ॐ गुणातीतगुणात्मने नमः",
+          "en": "om gunaateetagunaatmane namah"
+        },
+        {
+          "label": "Nama 54",
+          "te": "ఓం అనంతకళ్యాణగుణాయ నమః",
+          "sa": "ॐ अनंतकळ्याणगुणाय नमः",
+          "en": "om anamtakalyaanagunaaya namah"
+        },
+        {
+          "label": "Nama 55",
+          "te": "ఓం అమితపరాక్రమాయ నమః",
+          "sa": "ॐ अमितपराक्रमाय नमः",
+          "en": "om amitaparaakramaaya namah"
+        },
+        {
+          "label": "Nama 56",
+          "te": "ఓం జయినే నమః",
+          "sa": "ॐ जयिने नमः",
+          "en": "om jayine namah"
+        },
+        {
+          "label": "Nama 57",
+          "te": "ఓం దుర్ధర్షాక్షోభ్యాయ నమః",
+          "sa": "ॐ दुर्धर्षाक्षोभ्याय नमः",
+          "en": "om durdharshaakshobhyaaya namah"
+        },
+        {
+          "label": "Nama 58",
+          "te": "ఓం అపరాజితాయ నమః",
+          "sa": "ॐ अपराजिताय नमः",
+          "en": "om aparaajitaaya namah"
+        },
+        {
+          "label": "Nama 59",
+          "te": "ఓం త్రిలోకేషు అవిఘాతగతయే నమః",
+          "sa": "ॐ त्रिलोकेषु अविघातगतये नमः",
+          "en": "om trilokeshu avighaatagataye namah"
+        },
+        {
+          "label": "Nama 60",
+          "te": "ఓం అశక్యరహితాయ నమః",
+          "sa": "ॐ अशक्यरहिताय नमः",
+          "en": "om ashakyarahitaaya namah"
+        },
+        {
+          "label": "Nama 61",
+          "te": "ఓం సర్వశక్తిమూర్తయే నమః",
+          "sa": "ॐ सर्वशक्तिमूर्तये नमः",
+          "en": "om sarvashaktimoortaye namah"
+        },
+        {
+          "label": "Nama 62",
+          "te": "ఓం స్వరూపసుందరాయ నమః",
+          "sa": "ॐ स्वरूपसुंदराय नमः",
+          "en": "om svaroopasumdaraaya namah"
+        },
+        {
+          "label": "Nama 63",
+          "te": "ఓం సులోచనాయ నమః",
+          "sa": "ॐ सुलोचनाय नमः",
+          "en": "om sulochanaaya namah"
+        },
+        {
+          "label": "Nama 64",
+          "te": "ఓం బహురూపవిశ్వమూర్తయే నమః",
+          "sa": "ॐ बहुरूपविश्वमूर्तये नमः",
+          "en": "om bahuroopavishvamoortaye namah"
+        },
+        {
+          "label": "Nama 65",
+          "te": "ఓం అరూపవ్యక్తాయ నమః",
+          "sa": "ॐ अरूपव्यक्ताय नमः",
+          "en": "om aroopavyaktaaya namah"
+        },
+        {
+          "label": "Nama 66",
+          "te": "ఓం అచింత్యాయ నమః",
+          "sa": "ॐ अचिंत्याय नमः",
+          "en": "om achimtyaaya namah"
+        },
+        {
+          "label": "Nama 67",
+          "te": "ఓం సూక్ష్మాయ నమః",
+          "sa": "ॐ सूक्ष्माय नमः",
+          "en": "om sookshmaaya namah"
+        },
+        {
+          "label": "Nama 68",
+          "te": "ఓం సర్వాంతర్యామినే నమః",
+          "sa": "ॐ सर्वांतर्यामिने नमः",
+          "en": "om sarvaamtaryaamine namah"
+        },
+        {
+          "label": "Nama 69",
+          "te": "ఓం మనోవాగతీతాయ నమః",
+          "sa": "ॐ मनोवागतीताय नमः",
+          "en": "om manovaagateetaaya namah"
+        },
+        {
+          "label": "Nama 70",
+          "te": "ఓం ప్రేమమూర్తయే నమః",
+          "sa": "ॐ प्रेममूर्तये नमः",
+          "en": "om premamoortaye namah"
+        },
+        {
+          "label": "Nama 71",
+          "te": "ఓం సులభదుర్లభాయ నమః",
+          "sa": "ॐ सुलभदुर्लभाय नमः",
+          "en": "om sulabhadurlabhaaya namah"
+        },
+        {
+          "label": "Nama 72",
+          "te": "ఓం అసహాయసహాయాయ నమః",
+          "sa": "ॐ असहायसहायाय नमः",
+          "en": "om asahaayasahaayaaya namah"
+        },
+        {
+          "label": "Nama 73",
+          "te": "ఓం అనాథనాథదీనబంధవే నమః",
+          "sa": "ॐ अनाथनाथदीनबंधवे नमः",
+          "en": "om anaathanaathadeenabamdhave namah"
+        },
+        {
+          "label": "Nama 74",
+          "te": "ఓం సర్వభారభృతే నమః",
+          "sa": "ॐ सर्वभारभृते नमः",
+          "en": "om sarvabhaarabhrite namah"
+        },
+        {
+          "label": "Nama 75",
+          "te": "ఓం అకర్మానేకకర్మాసుకర్మిణే నమః",
+          "sa": "ॐ अकर्मानेककर्मासुकर्मिणे नमः",
+          "en": "om akarmaanekakarmaasukarmine namah"
+        },
+        {
+          "label": "Nama 76",
+          "te": "ఓం పుణ్యశ్రవణకీర్తనాయ నమః",
+          "sa": "ॐ पुण्यश्रवणकीर्तनाय नमः",
+          "en": "om punyashravanakeertanaaya namah"
+        },
+        {
+          "label": "Nama 77",
+          "te": "ఓం తీర్థాయ నమః",
+          "sa": "ॐ तीर्थाय नमः",
+          "en": "om teerthaaya namah"
+        },
+        {
+          "label": "Nama 78",
+          "te": "ఓం వాసుదేవాయ నమః",
+          "sa": "ॐ वासुदेवाय नमः",
+          "en": "om vaasudevaaya namah"
+        },
+        {
+          "label": "Nama 79",
+          "te": "ఓం సతాంగతయే నమః",
+          "sa": "ॐ सतांगतये नमः",
+          "en": "om sataamgataye namah"
+        },
+        {
+          "label": "Nama 80",
+          "te": "ఓం సత్పరాయణాయ నమః",
+          "sa": "ॐ सत्परायणाय नमः",
+          "en": "om satparaayanaaya namah"
+        },
+        {
+          "label": "Nama 81",
+          "te": "ఓం లోకనాథాయ నమః",
+          "sa": "ॐ लोकनाथाय नमः",
+          "en": "om lokanaathaaya namah"
+        },
+        {
+          "label": "Nama 82",
+          "te": "ఓం పావనానఘాయ నమః",
+          "sa": "ॐ पावनानघाय नमः",
+          "en": "om paavanaanaghaaya namah"
+        },
+        {
+          "label": "Nama 83",
+          "te": "ఓం అమృతాంశువే నమః",
+          "sa": "ॐ अमृतांशुवे नमः",
+          "en": "om amritaamshuve namah"
+        },
+        {
+          "label": "Nama 84",
+          "te": "ఓం భాస్కరప్రభాయ నమః",
+          "sa": "ॐ भास्करप्रभाय नमः",
+          "en": "om bhaaskaraprabhaaya namah"
+        },
+        {
+          "label": "Nama 85",
+          "te": "ఓం బ్రహ్మచర్యతపశ్చర్యాది సువ్రతాయ నమః",
+          "sa": "ॐ ब्रह्मचर्यतपश्चर्यादि सुव्रताय नमः",
+          "en": "om brahmacharyatapashcharyaadi suvrataaya namah"
+        },
+        {
+          "label": "Nama 86",
+          "te": "ఓం సత్యధర్మపరాయణాయ నమః",
+          "sa": "ॐ सत्यधर्मपरायणाय नमः",
+          "en": "om satyadharmaparaayanaaya namah"
+        },
+        {
+          "label": "Nama 87",
+          "te": "ఓం సిద్ధేశ్వరాయ నమః",
+          "sa": "ॐ सिद्धेश्वराय नमः",
+          "en": "om siddheshvaraaya namah"
+        },
+        {
+          "label": "Nama 88",
+          "te": "ఓం సిద్ధసంకల్పాయ నమః",
+          "sa": "ॐ सिद्धसंकल्पाय नमः",
+          "en": "om siddhasamkalpaaya namah"
+        },
+        {
+          "label": "Nama 89",
+          "te": "ఓం యోగేశ్వరాయ నమః",
+          "sa": "ॐ योगेश्वराय नमः",
+          "en": "om yogeshvaraaya namah"
+        },
+        {
+          "label": "Nama 90",
+          "te": "ఓం భగవతే నమః",
+          "sa": "ॐ भगवते नमः",
+          "en": "om bhagavate namah"
+        },
+        {
+          "label": "Nama 91",
+          "te": "ఓం భక్తవత్సలాయ నమః",
+          "sa": "ॐ भक्तवत्सलाय नमः",
+          "en": "om bhaktavatsalaaya namah"
+        },
+        {
+          "label": "Nama 92",
+          "te": "ఓం సత్పురుషాయ నమః",
+          "sa": "ॐ सत्पुरुषाय नमः",
+          "en": "om satpurushaaya namah"
+        },
+        {
+          "label": "Nama 93",
+          "te": "ఓం పురుషోత్తమాయ నమః",
+          "sa": "ॐ पुरुषोत्तमाय नमः",
+          "en": "om purushottamaaya namah"
+        },
+        {
+          "label": "Nama 94",
+          "te": "ఓం సత్యతత్త్వబోధకాయ నమః",
+          "sa": "ॐ सत्यतत्त्वबोधकाय नमः",
+          "en": "om satyatattvabodhakaaya namah"
+        },
+        {
+          "label": "Nama 95",
+          "te": "ఓం కామాదిషడ్వైరిధ్వంసినే నమః",
+          "sa": "ॐ कामादिषड्वैरिध्वंसिने नमः",
+          "en": "om kaamaadishadvairidhvamsine namah"
+        },
+        {
+          "label": "Nama 96",
+          "te": "ఓం అభేదానందానుభవప్రదాయ నమః",
+          "sa": "ॐ अभेदानंदानुभवप्रदाय नमः",
+          "en": "om abhedaanamdaanubhavapradaaya namah"
+        },
+        {
+          "label": "Nama 97",
+          "te": "ఓం సమసర్వమతసమ్మతాయ నమః",
+          "sa": "ॐ समसर्वमतसम्मताय नमः",
+          "en": "om samasarvamatasammataaya namah"
+        },
+        {
+          "label": "Nama 98",
+          "te": "ఓం శ్రీదక్షిణామూర్తయే నమః",
+          "sa": "ॐ श्रीदक्षिणामूर्तये नमः",
+          "en": "om shreedakshinaamoortaye namah"
+        },
+        {
+          "label": "Nama 99",
+          "te": "ఓం శ్రీవేంకటేశరమణాయ నమః",
+          "sa": "ॐ श्रीवेंकटेशरमणाय नमः",
+          "en": "om shreevemkatesharamanaaya namah"
+        },
+        {
+          "label": "Nama 100",
+          "te": "ఓం అద్భుతానందచర్యాయ నమః",
+          "sa": "ॐ अद्भुतानंदचर्याय नमः",
+          "en": "om adbhutaanamdacharyaaya namah"
+        },
+        {
+          "label": "Nama 101",
+          "te": "ఓం ప్రపన్నార్తిహరాయ నమః",
+          "sa": "ॐ प्रपन्नार्तिहराय नमः",
+          "en": "om prapannaartiharaaya namah"
+        },
+        {
+          "label": "Nama 102",
+          "te": "ఓం సంసారసర్వదుఃఖక్షయకరాయ నమః",
+          "sa": "ॐ संसारसर्वदुःखक्षयकराय नमः",
+          "en": "om samsaarasarvaduhkhakshayakaraaya namah"
+        },
+        {
+          "label": "Nama 103",
+          "te": "ఓం సర్వవిత్సర్వతోముఖాయ నమః",
+          "sa": "ॐ सर्ववित्सर्वतोमुखाय नमः",
+          "en": "om sarvavitsarvatomukhaaya namah"
+        },
+        {
+          "label": "Nama 104",
+          "te": "ఓం సర్వాంతర్బహిస్థితాయ నమః",
+          "sa": "ॐ सर्वांतर्बहिस्थिताय नमः",
+          "en": "om sarvaamtarbahisthitaaya namah"
+        },
+        {
+          "label": "Nama 105",
+          "te": "ఓం సర్వమంగళకరాయ నమః",
+          "sa": "ॐ सर्वमंगळकराय नमः",
+          "en": "om sarvamamgalakaraaya namah"
+        },
+        {
+          "label": "Nama 106",
+          "te": "ఓం సర్వాభీష్టప్రదాయ నమః",
+          "sa": "ॐ सर्वाभीष्टप्रदाय नमः",
+          "en": "om sarvaabheeshtapradaaya namah"
+        },
+        {
+          "label": "Nama 107",
+          "te": "ఓం సమరసన్మార్గస్థాపనాయ నమః",
+          "sa": "ॐ समरसन्मार्गस्थापनाय नमः",
+          "en": "om samarasanmaargasthaapanaaya namah"
+        },
+        {
+          "label": "Nama 108",
+          "te": "ఓం శ్రీసమర్థసద్గురుసాయినాథాయ నమః",
+          "sa": "ॐ श्रीसमर्थसद्गुरुसायिनाथाय नमः",
+          "en": "om shreesamarthasadgurusaayinaathaaya namah"
+        }
+      ]
+    },
+    {
       "cat": "SLOKA",
       "titleEn": "Shirdi Sai Baba Dhyana Sloka & Guru Prayer",
       "titleTe": "శిరిడీ సాయిబాబా ధ్యాన శ్లోకం & గురు ప్రార్థన",

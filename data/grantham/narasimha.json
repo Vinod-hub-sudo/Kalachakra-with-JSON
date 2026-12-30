@@ -6,6 +6,137 @@
   "items": [
     {
       "cat": "SLOKA",
+      "complete": true,
+      "author": "Adi Shankaracharya",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Lakshmi Narasimha Karavalamba Stotram (Complete — 17 Slokas)",
+      "titleTe": "శ్రీ లక్ష్మీ నృసింహ కరావలంబ స్తోత్రం (సంపూర్ణం — 17 శ్లోకాలు)",
+      "meaningEn": "Adi Shankaracharya’s heartfelt plea asking Lord Lakshmi Narasimha to extend His protective hand.",
+      "meaningTe": "ఆది శంకరాచార్య విరచిత సంపూర్ణ శ్రీ లక్ష్మీ నృసింహ కరావలంబ స్తోత్రం.",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "శ్రీమత్పయోనిధినికేతన చక్రపాణే భోగీంద్రభోగమణిరాజిత పుణ్యమూర్తే ।\nయోగీశ శాశ్వత శరణ్య భవాబ్ధిపోత లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 1 ॥",
+          "sa": "श्रीमत्पयोनिधिनिकेतन चक्रपाणे भोगींद्रभोगमणिराजित पुण्यमूर्ते ।\nयोगीश शाश्वत शरण्य भवाब्धिपोत लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 1 ॥",
+          "en": "shreematpayonidhiniketana chakrapaane bhogeemdrabhogamaniraajita punyamoorte |\nyogeesha shaashvata sharanya bhavaabdhipota lakshmeenrisimha mama dehi karaavalambam || 1 ||",
+          "meaningEn": "Dweller of the milky ocean, holder of the chakra, boat across worldly existence — O Lakshmi Narasimha, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 2",
+          "te": "బ్రహ్మేంద్రరుద్రమరుదర్కకిరీటకోటి సంఘట్టితాంఘ్రికమలామలకాంతికాంత ।\nలక్ష్మీలసత్కుచసరోరుహరాజహంస లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 2 ॥",
+          "sa": "ब्रह्मेंद्ररुद्रमरुदर्ककिरीटकोटि संघट्टितांघ्रिकमलामलकांतिकांत ।\nलक्ष्मीलसत्कुचसरोरुहराजहंस लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 2 ॥",
+          "en": "brahmemdrarudramarudarkakireetakoti samghattitaamghrikamalaamalakaamtikaamta |\nlakshmeelasatkuchasaroruharaajahamsa lakshmeenrisimha mama dehi karaavalambam || 2 ||",
+          "meaningEn": "Whose lotus feet shine from the crowns of Brahma, Indra, and Rudra bowing to Him — O Lakshmi Narasimha, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 3",
+          "te": "సంసారదావదహనాకరభీకరోరు-జ్వాలావళీభిరతిదగ్ధతనూరుహస్య ।\nత్వత్పాదపద్మసరసీరుహమాగతస్య లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 3 ॥",
+          "sa": "संसारदावदहनाकरभीकरोरु-ज्वालावळीभिरतिदग्धतनूरुहस्य ।\nत्वत्पादपद्मसरसीरुहमागतस्य लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 3 ॥",
+          "en": "samsaaradaavadahanaakarabheekaroru-jvaalaavaleebhiratidagdhatanooruhasya |\ntvatpaadapadmasaraseeruhamaagatasya lakshmeenrisimha mama dehi karaavalambam || 3 ||",
+          "meaningEn": "Scorched by the fierce forest fire of samsara, I come to Your cool lotus feet — O Lakshmi Narasimha, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 4",
+          "te": "సంసారజాలపతితస్య జగన్నివాస సర్వేంద్రియార్థ బడిశాగ్ర ఝషోపమస్య ।\nప్రోత్కంపిత ప్రచురతాలుక మస్తకస్య లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 4 ॥",
+          "sa": "संसारजालपतितस्य जगन्निवास सर्वेंद्रियार्थ बडिशाग्र झषोपमस्य ।\nप्रोत्कंपित प्रचुरतालुक मस्तकस्य लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 4 ॥",
+          "en": "samsaarajaalapatitasya jagannivaasa sarvemdriyaartha badishaagra jhashopamasya |\nprotkampita prachurataaluka mastakasya lakshmeenrisimha mama dehi karaavalambam || 4 ||",
+          "meaningEn": "Caught in the net of the world like a fish on sensory hooks — O Shelter of the Universe, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 5",
+          "te": "సంసారకూపమతిఘోరమగాధమూలం సంప్రాప్య దుఃఖశతసర్పసమాకులస్య ।\nదీనస్య దేవ కృపయా పదమాగతస్య లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 5 ॥",
+          "sa": "संसारकूपमतिघोरमगाधमूलं संप्राप्य दुःखशतसर्पसमाकुलस्य ।\nदीनस्य देव कृपया पदमागतस्य लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 5 ॥",
+          "en": "samsaarakoopamatighoramagaadhamoolam sampraapya duhkhashatasarpasamaakulasya |\ndeenasya deva kripayaa padamaagatasya lakshmeenrisimha mama dehi karaavalambam || 5 ||",
+          "meaningEn": "Fallen into the deep dark well of samsara surrounded by serpents of sorrow, I humbly seek Your feet — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 6",
+          "te": "సంసారభీకరకరీంద్రకరాభిఘాత నిష్పీడ్యమానవపుషః సకలార్తినాశ ।\nప్రాణప్రయాణభవభీతిసమాకులస్య లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 6 ॥",
+          "sa": "संसारभीकरकरींद्रकराभिघात निष्पीड्यमानवपुषः सकलार्तिनाश ।\nप्राणप्रयाणभवभीतिसमाकुलस्य लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 6 ॥",
+          "en": "samsaarabheekarakareemdrakaraabhighaata nishpeedyamaanavapushah sakalaartinaasha |\npraanaprayaanabhavabheetisamaakulasya lakshmeenrisimha mama dehi karaavalambam || 6 ||",
+          "meaningEn": "Bruised by worldly turmoil and gripped by fear of life’s final journey — O Destroyer of all distress, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 7",
+          "te": "సంసారసర్పవిషదిగ్ధమహోగ్రతీవ్ర దంష్ట్రాగ్రకోటిపరిదష్టవినష్టమూర్తేః ।\nనాగారివాహన సుధాబ్ధినివాస శౌరే లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 7 ॥",
+          "sa": "संसारसर्पविषदिग्धमहोग्रतीव्र दंष्ट्राग्रकोटिपरिदष्टविनष्टमूर्तेः ।\nनागारिवाहन सुधाब्धिनिवास शौरे लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 7 ॥",
+          "en": "samsaarasarpavishadigdhamahograteevra damshtraagrakotiparidashtavinashtamoorteh |\nnaagaarivaahana sudhaabdhinivaasa shaure lakshmeenrisimha mama dehi karaavalambam || 7 ||",
+          "meaningEn": "Stung by the venomous serpent of attachment — O rider of Garuda dwelling in nectar’s ocean, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 8",
+          "te": "సంసారవృక్షమఘబీజమనంతకర్మ-శాఖాయుతం కరణపత్రమనంగపుష్పమ్ ।\nఆరుహ్య దుఃఖఫలితం చకితః దయాళో లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 8 ॥",
+          "sa": "संसारवृक्षमघबीजमनंतकर्म-शाखायुतं करणपत्रमनंगपुष्पम् ।\nआरुह्य दुःखफलितं चकितः दयाळो लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 8 ॥",
+          "en": "samsaaravrikshamaghabeejamanamtakarma-shaakhaayutam karanapatramanamgapushpam |\naaruhya duhkhaphalitam chakitah dayaalo lakshmeenrisimha mama dehi karaavalambam || 8 ||",
+          "meaningEn": "Having climbed the tree of endless karma yielding bitter fruit, I stand trembling — O Merciful One, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 9",
+          "te": "సంసారసాగరవిశాలకరాళకాళ నక్రగ్రహగ్రసితనిగ్రహవిగ్రహస్య ।\nవ్యగ్రస్య రాగనిచయోర్మినిపీడితస్య లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 9 ॥",
+          "sa": "संसारसागरविशालकराळकाळ नक्रग्रहग्रसितनिग्रहविग्रहस्य ।\nव्यग्रस्य रागनिचयोर्मिनिपीडितस्य लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 9 ॥",
+          "en": "samsaarasaagaravishaalakaraalakaala nakragrahagrasitanigrahavigrahasya |\nvyagrasya raaganichayorminipeeditasya lakshmeenrisimha mama dehi karaavalambam || 9 ||",
+          "meaningEn": "Tossed by waves of desire and seized by the crocodile of time in samsara’s ocean — O Lakshmi Narasimha, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 10",
+          "te": "సంసారసాగరనిమజ్జనముహ్యమానం దీనం విలోకయ విభో కరుణానిధే మామ్ ।\nప్రహ్లాదఖేదపరిహారపరావతార లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 10 ॥",
+          "sa": "संसारसागरनिमज्जनमुह्यमानं दीनं विलोकय विभो करुणानिधे माम् ।\nप्रह्लादखेदपरिहारपरावतार लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 10 ॥",
+          "en": "samsaarasaagaranimajjanamuhyamaanam deenam vilokaya vibho karunaanidhe maam |\nprahlaadakhedaparihaaraparaavataara lakshmeenrisimha mama dehi karaavalambam || 10 ||",
+          "meaningEn": "Look upon me sinking helplessly — O Supreme Incarnation who ended Prahlada’s suffering, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 11",
+          "te": "సంసారఘోరగహనే చరతో మురారే మారోగ్రభీకరమృగప్రచురార్దితస్య ।\nఆర్తస్య మత్సరనిదాఘసుదుఃఖితస్య లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 11 ॥",
+          "sa": "संसारघोरगहने चरतो मुरारे मारोग्रभीकरमृगप्रचुरार्दितस्य ।\nआर्तस्य मत्सरनिदाघसुदुःखितस्य लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 11 ॥",
+          "en": "samsaaraghoragahane charato muraare maarograbheekaramrigaprachuraarditasya |\naartasya matsaranidaaghasuduhkhitasya lakshmeenrisimha mama dehi karaavalambam || 11 ||",
+          "meaningEn": "Wandering in a dense forest haunted by beasts of desire and scorched by envy — O Murari, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 12",
+          "te": "బద్ధ్వా గలే యమభటా బహు తర్జయంతః కర్షంతి యత్ర భవపాశశతైర్యుతం మామ్ ।\nఏకాకినం పరవశం చకితం దయాళో లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 12 ॥",
+          "sa": "बद्ध्वा गले यमभटा बहु तर्जयंतः कर्षंति यत्र भवपाशशतैर्युतं माम् ।\nएकाकिनं परवशं चकितं दयाळो लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 12 ॥",
+          "en": "baddhvaa gale yamabhataa bahu tarjayamtah karshamti yatra bhavapaashashatairyutam maam |\nekaakinam paravasham chakitam dayaalo lakshmeenrisimha mama dehi karaavalambam || 12 ||",
+          "meaningEn": "When fear and mortal bonds pull me away alone and helpless — O Compassionate One, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 13",
+          "te": "లక్ష్మీపతే కమలనాభ సురేశ విష్ణో యజ్ఞేశ యజ్ఞ మధుసూదన విశ్వరూప ।\nబ్రహ్మణ్య కేశవ జనార్దన వాసుదేవ లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 13 ॥",
+          "sa": "लक्ष्मीपते कमलनाभ सुरेश विष्णो यज्ञेश यज्ञ मधुसूदन विश्वरूप ।\nब्रह्मण्य केशव जनार्दन वासुदेव लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 13 ॥",
+          "en": "lakshmeepate kamalanaabha suresha vishno yajnyesha yajnya madhusoodana vishvaroopa |\nbrahmanya keshava janaardana vaasudeva lakshmeenrisimha mama dehi karaavalambam || 13 ||",
+          "meaningEn": "O Lakshmipati, Padmanabha, Vishnu, Keshava, Janardana, Vasudeva — Lakshmi Narasimha, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 14",
+          "te": "ఏకేన చక్రమపరేణ కరేణ శంఖ-మన్యేన సింధుతనయామవలంబ్య తిష్ఠన్ ।\nవామేతరేణ వరదాభయపద్మచిహ్నం లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 14 ॥",
+          "sa": "एकेन चक्रमपरेण करेण शंख-मन्येन सिंधुतनयामवलंब्य तिष्ठन् ।\nवामेतरेण वरदाभयपद्मचिह्नं लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 14 ॥",
+          "en": "ekena chakramaparena karena shamkha-manyena simdhutanayaamavalambya tishthan |\nvaametarena varadaabhayapadmachihnam lakshmeenrisimha mama dehi karaavalambam || 14 ||",
+          "meaningEn": "Holding discus and conch, embracing Mother Lakshmi, and offering boon and fearlessness — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 15",
+          "te": "అంధస్య మే హృతవివేకమహాధనస్య చోరైర్మహాబలిభిరింద్రియనామధేయైః ।\nమోహాంధకారకుహరే వినిపాతితస్య లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 15 ॥",
+          "sa": "अंधस्य मे हृतविवेकमहाधनस्य चोरैर्महाबलिभिरिंद्रियनामधेयैः ।\nमोहांधकारकुहरे विनिपातितस्य लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 15 ॥",
+          "en": "amdhasya me hritavivekamahaadhanasya chorairmahaabalibhirimdriyanaamadheyaih |\nmohaamdhakaarakuhare vinipaatitasya lakshmeenrisimha mama dehi karaavalambam || 15 ||",
+          "meaningEn": "Blinded and robbed of discrimination by the unruly senses, thrown into delusion’s cave — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 16",
+          "te": "ప్రహ్లాదనారదపరాశరపుండరీక-వ్యాసాదిభాగవతపుంగవహృన్నివాస ।\nభక్తానురక్తపరిపాలనపారిజాత లక్ష్మీనృసింహ మమ దేహి కరావలంబమ్ ॥ 16 ॥",
+          "sa": "प्रह्लादनारदपराशरपुंडरीक-व्यासादिभागवतपुंगवहृन्निवास ।\nभक्तानुरक्तपरिपालनपारिजात लक्ष्मीनृसिंह मम देहि करावलंबम् ॥ 16 ॥",
+          "en": "prahlaadanaaradaparaasharapumdareeka-vyaasaadibhaagavatapumgavahrinnivaasa |\nbhaktaanuraktaparipaalanapaarijaata lakshmeenrisimha mama dehi karaavalambam || 16 ||",
+          "meaningEn": "Dwelling in the hearts of Prahlada, Narada, Parashara, and Vyasa — wish-fulfilling tree of devotees, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 17 (Phalashruti)",
+          "te": "లక్ష్మీనృసింహచరణాబ్జమధువ్రతేన స్తోత్రం కృతం శుభకరం భువి శంకరేణ ।\nయే తత్పఠంతి మనుజా హరిభక్తియుక్తా-స్తే యాంతి తత్పదసరోజమఖండరూపమ్ ॥ 17 ॥",
+          "sa": "लक्ष्मीनृसिंहचरणाब्जमधुव्रतेन स्तोत्रं कृतं शुभकरं भुवि शंकरेण ।\nये तत्पठंति मनुजा हरिभक्तियुक्ता-स्ते यांति तत्पदसरोजमखंडरूपम् ॥ 17 ॥",
+          "en": "lakshmeenrisimhacharanaabjamadhuvratena stotram kritam shubhakaram bhuvi shamkarena |\nye tatpathamti manujaa haribhaktiyuktaa-ste yaamti tatpadasarojamakhamdaroopam || 17 ||",
+          "meaningEn": "Composed by Adi Shankaracharya, bee at Lakshmi Narasimha’s lotus feet — those who recite this hymn with devotion attain His eternal abode."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Ugram Veeram Maha Vishnum & Lakshmi Narasimha Karavalamba Stotram",
       "titleTe": "ఉగ్రం వీరం మహావిష్ణుం & లక్ష్మీ నృసింహ కరావలంబ స్తోత్రం",
       "meaningEn": "Protective invocations to Lord Narasimha for fearlessness, vitality, and spiritual refuge.",

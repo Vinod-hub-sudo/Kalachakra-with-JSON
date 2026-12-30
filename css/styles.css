@@ -1190,6 +1190,37 @@ body.theme-light #matchResultBox .text-pink-300 { color: #be185d !important; }
   border-color: rgba(15, 23, 42, 0.15) !important;
 }
 
+/* Archana 108-name interactive tap-tick styles */
+#granthamReaderModal .gr-archana-card { cursor: pointer; transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease; }
+#granthamReaderModal .gr-archana-card:active { transform: scale(0.985); }
+#granthamReaderModal.gr-theme-cosmic .gr-archana-done {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(244, 63, 94, 0.10)) !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+}
+#granthamReaderModal.gr-theme-sepia .gr-archana-done {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.14), rgba(217, 119, 6, 0.14)) !important;
+  border-color: rgba(21, 128, 61, 0.45) !important;
+}
+#granthamReaderModal.gr-theme-daylight .gr-archana-done {
+  background: linear-gradient(135deg, rgba(220, 252, 231, 0.9), rgba(254, 243, 199, 0.65)) !important;
+  border-color: rgba(16, 185, 129, 0.55) !important;
+}
+#granthamReaderModal.gr-theme-cosmic .gr-archana-bar {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #f8fafc;
+}
+#granthamReaderModal.gr-theme-sepia .gr-archana-bar {
+  background: rgba(254, 243, 199, 0.85);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  color: #451a03;
+}
+#granthamReaderModal.gr-theme-daylight .gr-archana-bar {
+  background: rgba(255, 241, 242, 0.95);
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  color: #0f172a;
+}
+
 /* Light Mode polish for new Mantras tab controls */
 body.theme-light #tab-mantras .gr-script-btn:not(.bg-amber-400) {
   background: rgba(15, 23, 42, 0.06) !important;

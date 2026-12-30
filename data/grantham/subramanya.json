@@ -6,6 +6,81 @@
   "items": [
     {
       "cat": "SLOKA",
+      "complete": true,
+      "author": "Traditional",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Subrahmanya Ashtakam — Karavalamba Stotram (Complete — 9 Entries)",
+      "titleTe": "శ్రీ సుబ్రహ్మణ్య అష్టకం — కరావలంబ స్తోత్రం (సంపూర్ణం)",
+      "meaningEn": "Complete 8-verse hymn seeking the guiding hand of Lord Subrahmanya (Kartikeya / Murugan) plus Phalashruti.",
+      "meaningTe": "శ్రీ వల్లీ దేవసేన సమేత సుబ్రహ్మణ్య స్వామి కరుణను కోరే సంపూర్ణ కరావలంబ అష్టకం.",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "హే స్వామినాథ కరుణాకర దీనబంధో,\nశ్రీపార్వతీశముఖపంకజ పద్మబంధో ।\nశ్రీశాదిదేవగణపూజితపాదపద్మ,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 1 ॥",
+          "sa": "हे स्वामिनाथ करुणाकर दीनबंधो,\nश्रीपार्वतीशमुखपंकज पद्मबंधो ।\nश्रीशादिदेवगणपूजितपादपद्म,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 1 ॥",
+          "en": "he svaaminaatha karunaakara deenabamdho,\nshreepaarvateeshamukhapamkaja padmabamdho |\nshreeshaadidevaganapoojitapaadapadma,\nvalleesanaatha mama dehi karaavalambam || 1 ||",
+          "meaningEn": "O Swaminatha, ocean of mercy, sun to Lord Shiva’s smiling face, worshipped by all gods — Lord of Valli, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 2",
+          "te": "దేవాదిదేవనుత దేవగణాధినాథ,\nదేవేంద్రవంద్య మృదుపంకజమంజుపాద ।\nదేవర్షినారదమునీంద్రసుగీతకీర్తే,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 2 ॥",
+          "sa": "देवादिदेवनुत देवगणाधिनाथ,\nदेवेंद्रवंद्य मृदुपंकजमंजुपाद ।\nदेवर्षिनारदमुनींद्रसुगीतकीर्ते,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 2 ॥",
+          "en": "devaadidevanuta devaganaadhinaatha,\ndevemdravamdya mridupamkajamamjupaada |\ndevarshinaaradamuneemdrasugeetakeerte,\nvalleesanaatha mama dehi karaavalambam || 2 ||",
+          "meaningEn": "Commander of celestial hosts, praised by Sage Narada — Lord of Valli, lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 3",
+          "te": "నిత్యాన్నదాన నిరతాఖిల రోగహారిన్,\nతస్మాత్ప్రదాన పరిపూరితభక్తకామ ।\nశృత్యాగమప్రణవవాచ్యనిజస్వరూప,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 3 ॥",
+          "sa": "नित्यान्नदान निरताखिल रोगहारिन्,\nतस्मात्प्रदान परिपूरितभक्तकाम ।\nशृत्यागमप्रणववाच्यनिजस्वरूप,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 3 ॥",
+          "en": "nityaannadaana nirataakhila rogahaarin,\ntasmaatpradaana paripooritabhaktakaama |\nshrityaagamapranavavaachyanijasvaroopa,\nvalleesanaatha mama dehi karaavalambam || 3 ||",
+          "meaningEn": "Remover of illnesses, fulfiller of devotees’ wishes, very essence of Om in Vedas and Agamas — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 4",
+          "te": "క్రౌంచాసురేంద్ర పరిఖండన శక్తిశూల,\nపాశాదిశస్త్రపరిమండితదివ్యపాణే ।\nశ్రీకుండలీశ ధృతతుండ శిఖీంద్రవాహ,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 4 ॥",
+          "sa": "क्रौंचासुरेंद्र परिखंडन शक्तिशूल,\nपाशादिशस्त्रपरिमंडितदिव्यपाणे ।\nश्रीकुंडलीश धृततुंड शिखींद्रवाह,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 4 ॥",
+          "en": "kraumchaasuremdra parikhamdana shaktishoola,\npaashaadishastraparimamditadivyapaane |\nshreekumdaleesha dhritatumda shikheemdravaaha,\nvalleesanaatha mama dehi karaavalambam || 4 ||",
+          "meaningEn": "Wielder of the radiant Vel spear who split Mount Krauncha, riding the majestic peacock — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 5",
+          "te": "దేవాదిదేవ రథమండల మధ్య వేద్య,\nదేవేంద్ర పీఠనగరం దృఢచాపహస్తమ్ ।\nశూరం నిహత్య సురకోటిభిరీడ్యమాన,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 5 ॥",
+          "sa": "देवादिदेव रथमंडल मध्य वेद्य,\nदेवेंद्र पीठनगरं दृढचापहस्तम् ।\nशूरं निहत्य सुरकोटिभिरीड्यमान,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 5 ॥",
+          "en": "devaadideva rathamamdala madhya vedya,\ndevemdra peethanagaram dridhachaapahastam |\nshooram nihatya surakotibhireedyamaana,\nvalleesanaatha mama dehi karaavalambam || 5 ||",
+          "meaningEn": "Conqueror of Surapadma, praised by millions of celestials — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 6",
+          "te": "హారాదిరత్నమణియుక్తకిరీటహార,\nకేయూరకుండలలసత్కవచాభిరామ ।\nహే వీర తారక జయాఽమరబృందవంద్య,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 6 ॥",
+          "sa": "हारादिरत्नमणियुक्तकिरीटहार,\nकेयूरकुंडललसत्कवचाभिराम ।\nहे वीर तारक जयाऽमरबृंदवंद्य,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 6 ॥",
+          "en": "haaraadiratnamaniyuktakireetahaara,\nkeyoorakumdalalasatkavachaabhiraama |\nhe veera taaraka jayaa'marabrimdavamdya,\nvalleesanaatha mama dehi karaavalambam || 6 ||",
+          "meaningEn": "Crowned with radiant jewels, victor over Tarakasura, bowed to by immortals — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 7",
+          "te": "పంచాక్షరాదిమనుమంత్రిత గాంగతోయైః,\nపంచామృతైః ప్రముదితేంద్రముఖైర్మునీంద్రైః ।\nపట్టాభిషిక్త హరియుక్త పరాసనాథ,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 7 ॥",
+          "sa": "पंचाक्षरादिमनुमंत्रित गांगतोयैः,\nपंचामृतैः प्रमुदितेंद्रमुखैर्मुनींद्रैः ।\nपट्टाभिषिक्त हरियुक्त परासनाथ,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 7 ॥",
+          "en": "pamchaaksharaadimanumamtrita gaamgatoyaih,\npamchaamritaih pramuditemdramukhairmuneemdraih |\npattaabhishikta hariyukta paraasanaatha,\nvalleesanaatha mama dehi karaavalambam || 7 ||",
+          "meaningEn": "Anointed with sacred Ganga waters and panchamrita amid Panchakshara chants — lend me Your helping hand!"
+        },
+        {
+          "label": "Sloka 8",
+          "te": "శ్రీకార్తికేయ కరుణామృతపూర్ణదృష్ట్యా,\nకామాదిరోగకలుషీకృతదుష్టచిత్తమ్ ।\nసిక్త్వా తు మామవకళాధర కాంతికాంత్యా,\nవల్లీసనాథ మమ దేహి కరావలంబమ్ ॥ 8 ॥",
+          "sa": "श्रीकार्तिकेय करुणामृतपूर्णदृष्ट्या,\nकामादिरोगकलुषीकृतदुष्टचित्तम् ।\nसिक्त्वा तु मामवकळाधर कांतिकांत्या,\nवल्लीसनाथ मम देहि करावलंबम् ॥ 8 ॥",
+          "en": "shreekaartikeya karunaamritapoornadrishtyaa,\nkaamaadirogakalusheekritadushtachittam |\nsiktvaa tu maamavakalaadhara kaamtikaamtyaa,\nvalleesanaatha mama dehi karaavalambam || 8 ||",
+          "meaningEn": "O Sri Kartikeya, purify my restless mind with Your nectar-filled merciful glance — lend me Your helping hand!"
+        },
+        {
+          "label": "Phalashruti",
+          "te": "సుబ్రహ్మణ్య కరావలంబం పుణ్యం యే పఠంతి ద్విజోత్తమాః ।\nతే సర్వే ముక్తి మాయాంతి సుబ్రహ్మణ్య ప్రసాదతః ।\nసుబ్రహ్మణ్య కరావలంబమిదం ప్రాతరుత్థాయ యః పఠేత్ ।\nకోటిజన్మకృతం పాపం తత్​క్షణాదేవ నశ్యతి ॥",
+          "sa": "सुब्रह्मण्य करावलंबं पुण्यं ये पठंति द्विजोत्तमाः ।\nते सर्वे मुक्ति मायांति सुब्रह्मण्य प्रसादतः ।\nसुब्रह्मण्य करावलंबमिदं प्रातरुत्थाय यः पठेत् ।\nकोटिजन्मकृतं पापं तत्​क्षणादेव नश्यति ॥",
+          "en": "subrahmanya karaavalambam punyam ye pathamti dvijottamaah |\nte sarve mukti maayaamti subrahmanya prasaadatah |\nsubrahmanya karaavalambamidam praatarutthaaya yah pathet |\nkotijanmakritam paapam tat​kshanaadeva nashyati ||",
+          "meaningEn": "Those who recite this sacred hymn at dawn are purified of countless lifetimes of karma and attain grace and liberation."
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Shadananam Kumkuma Rakta Varnam & Subramanya Bhujangam",
       "titleTe": "షడాననం కుంకుమరక్తవర్ణం & సుబ్రహ్మణ్య భుజంగం",
       "meaningEn": "Invocations to Lord Subramanya of Mopidevi, Kukke Subramanya, Palani, Tiruchendur, and Tiruttani.",

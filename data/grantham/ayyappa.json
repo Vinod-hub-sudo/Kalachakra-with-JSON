@@ -6,6 +6,81 @@
   "items": [
     {
       "cat": "SLOKA",
+      "complete": true,
+      "author": "Kumbhakudi Kulathoor Iyer / Traditional",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Harivarasanam — Hariharatmaja Ashtakam (Complete — 8 Verses)",
+      "titleTe": "హరివరాసనం — హరిహరాత్మజ అష్టకం (సంపూర్ణం — 8 శ్లోకాలు)",
+      "meaningEn": "The sacred nightly lullaby hymn sung at Sabarimala Sannidhanam before closing the sanctum.",
+      "meaningTe": "శబరిమల సన్నిధానంలో నిత్యం ఆలపించే సంపూర్ణ హరివరాసన స్తోత్రం.",
+      "entries": [
+        {
+          "label": "Verse 1",
+          "te": "హరివరాసనం విశ్వమోహనం\nహరిదధీశ్వరం ఆరాధ్యపాదుకమ్ ।\nఅరివిమర్దనం నిత్యనర్తనం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 1 ॥",
+          "sa": "हरिवरासनं विश्वमोहनं\nहरिदधीश्वरं आराध्यपादुकम् ।\nअरिविमर्दनं नित्यनर्तनं\nहरिहरात्मजं देवमाश्रये ॥ 1 ॥",
+          "en": "harivaraasanam vishvamohanam\nharidadheeshvaram aaraadhyapaadukam |\narivimardanam nityanartanam\nhariharaatmajam devamaashraye || 1 ||",
+          "meaningEn": "I take refuge in Hariharatmaja (Ayyappa), seated on the noble throne, enchanting the universe, vanquisher of foes, ever radiant."
+        },
+        {
+          "label": "Verse 2",
+          "te": "శరణకీర్తనం భక్తమానసం\nభరణలోలుపం నర్తనాలసమ్ ।\nఅరుణభాసురం భూతనాయకం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 2 ॥",
+          "sa": "शरणकीर्तनं भक्तमानसं\nभरणलोलुपं नर्तनालसम् ।\nअरुणभासुरं भूतनायकं\nहरिहरात्मजं देवमाश्रये ॥ 2 ॥",
+          "en": "sharanakeertanam bhaktamaanasam\nbharanalolupam nartanaalasam |\narunabhaasuram bhootanaayakam\nhariharaatmajam devamaashraye || 2 ||",
+          "meaningEn": "Resplendent like the rising sun, Lord of all beings, dwelling in devotees’ hearts who chant \"Sharanam!\""
+        },
+        {
+          "label": "Verse 3",
+          "te": "ప్రణయసత్యకం ప్రాణనాయకం\nప్రణతకల్పకం సుప్రభాంచితమ్ ।\nప్రణవమందిరం కీర్తనప్రియం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 3 ॥",
+          "sa": "प्रणयसत्यकं प्राणनायकं\nप्रणतकल्पकं सुप्रभांचितम् ।\nप्रणवमंदिरं कीर्तनप्रियं\nहरिहरात्मजं देवमाश्रये ॥ 3 ॥",
+          "en": "pranayasatyakam praananaayakam\npranatakalpakam suprabhaamchitam |\npranavamamdiram keertanapriyam\nhariharaatmajam devamaashraye || 3 ||",
+          "meaningEn": "Embodiment of truth and love, temple of Pranava (Om), wish-fulfilling tree to those who bow, lover of sacred songs."
+        },
+        {
+          "label": "Verse 4",
+          "te": "తురగవాహనం సుందరాననం\nవరగదాయుధం వేదవర్ణితమ్ ।\nగురుకృపాకరం కీర్తనప్రియం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 4 ॥",
+          "sa": "तुरगवाहनं सुंदराननं\nवरगदायुधं वेदवर्णितम् ।\nगुरुकृपाकरं कीर्तनप्रियं\nहरिहरात्मजं देवमाश्रये ॥ 4 ॥",
+          "en": "turagavaahanam sumdaraananam\nvaragadaayudham vedavarnitam |\ngurukripaakaram keertanapriyam\nhariharaatmajam devamaashraye || 4 ||",
+          "meaningEn": "Riding a steed, fair-faced, praised by the Vedas, showering the grace of a Guru."
+        },
+        {
+          "label": "Verse 5",
+          "te": "త్రిభువనార్చితం దేవతాత్మకం\nత్రినయనప్రభుం దివ్యదేశికమ్ ।\nత్రిదశపూజితం చింతితప్రదం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 5 ॥",
+          "sa": "त्रिभुवनार्चितं देवतात्मकं\nत्रिनयनप्रभुं दिव्यदेशिकम् ।\nत्रिदशपूजितं चिंतितप्रदं\nहरिहरात्मजं देवमाश्रये ॥ 5 ॥",
+          "en": "tribhuvanaarchitam devataatmakam\ntrinayanaprabhum divyadeshikam |\ntridashapoojitam chimtitapradam\nhariharaatmajam devamaashraye || 5 ||",
+          "meaningEn": "Worshipped by the three worlds and all deities, divine preceptor fulfilling heartfelt prayers."
+        },
+        {
+          "label": "Verse 6",
+          "te": "భవభయాపహం భావుకావకం\nభువనమోహనం భూతిభూషణమ్ ।\nధవళవాహనం దివ్యవారణం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 6 ॥",
+          "sa": "भवभयापहं भावुकावकं\nभुवनमोहनं भूतिभूषणम् ।\nधवळवाहनं दिव्यवारणं\nहरिहरात्मजं देवमाश्रये ॥ 6 ॥",
+          "en": "bhavabhayaapaham bhaavukaavakam\nbhuvanamohanam bhootibhooshanam |\ndhavalavaahanam divyavaaranam\nhariharaatmajam devamaashraye || 6 ||",
+          "meaningEn": "Dispeller of worldly fear, protector of the auspicious, adorned with sacred ash, riding a white elephant."
+        },
+        {
+          "label": "Verse 7",
+          "te": "కళమృదుస్మితం సుందరాననం\nకళభకోమలం గాత్రమోహనమ్ ।\nకళభకేసరీవాజివాహనం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 7 ॥",
+          "sa": "कळमृदुस्मितं सुंदराननं\nकळभकोमलं गात्रमोहनम् ।\nकळभकेसरीवाजिवाहनं\nहरिहरात्मजं देवमाश्रये ॥ 7 ॥",
+          "en": "kalamridusmitam sumdaraananam\nkalabhakomalam gaatramohanam |\nkalabhakesareevaajivaahanam\nhariharaatmajam devamaashraye || 7 ||",
+          "meaningEn": "Gentle-smiling, sandal-fragrant, captivating form, riding elephant, lion, and steed."
+        },
+        {
+          "label": "Verse 8",
+          "te": "శ్రితజనప్రియం చింతితప్రదం\nశ్రుతివిభూషణం సాధుజీవనమ్ ।\nశ్రుతిమనోహరం గీతలాలసం\nహరిహరాత్మజం దేవమాశ్రయే ॥ 8 ॥",
+          "sa": "श्रितजनप्रियं चिंतितप्रदं\nश्रुतिविभूषणं साधुजीवनम् ।\nश्रुतिमनोहरं गीतलालसं\nहरिहरात्मजं देवमाश्रये ॥ 8 ॥",
+          "en": "shritajanapriyam chimtitapradam\nshrutivibhooshanam saadhujeevanam |\nshrutimanoharam geetalaalasam\nhariharaatmajam devamaashraye || 8 ||",
+          "meaningEn": "Beloved of seekers, ornament of the Vedas, life of the righteous, delighted by melodious hymns."
+        },
+        {
+          "label": "Sharanam",
+          "te": "శరణం అయ్యప్పా స్వామి శరణం అయ్యప్పా ।\nశరణం అయ్యప్పా స్వామి శరణం అయ్యప్పా ॥",
+          "sa": "शरणं अय्यप्पा स्वामि शरणं अय्यप्पा ।\nशरणं अय्यप्पा स्वामि शरणं अय्यप्पा ॥",
+          "en": "sharanam ayyappaa svaami sharanam ayyappaa |\nsharanam ayyappaa svaami sharanam ayyappaa ||",
+          "meaningEn": "I surrender to You, O Lord Swami Ayyappa!"
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Bhutanatha Sadananda & Harivarasanam (Full 8 Verses)",
       "titleTe": "భూతనాథ సదానంద & హరివరాసనం (సంపూర్ణ 8 శ్లోకాలు)",
       "meaningEn": "Sacred Sabarimala invocation and the full 8-stanza Harivarasanam closing hymn to Lord Ayyappa.",

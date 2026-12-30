@@ -18,6 +18,7 @@
   const STORAGE_BOOKMARKS = 'pt_grantham_bookmarks';
   const STORAGE_LAST_READ = 'pt_grantham_last_read';
   const STORAGE_JAPA = 'pt_japa_stats_v1';
+  const STORAGE_ARCHANA = 'pt_grantham_archana_v1';
 
   const SCRIPT_OPTIONS = [
     { id: 'te', label: 'తెలుగు', short: 'TE' },
@@ -660,6 +661,79 @@
     window.openJapaMala(preset);
   };
 
+  function getArchanaStore() {
+    const obj = loadJson(STORAGE_ARCHANA, {});
+    return (obj && typeof obj === 'object') ? obj : {};
+  }
+  function getArchanaKey(deityId, itemIdx) { return `${deityId}::${itemIdx}`; }
+  function getArchanaTicks(deityId, itemIdx) {
+    const arr = getArchanaStore()[getArchanaKey(deityId, itemIdx)];
+    return Array.isArray(arr) ? arr : [];
+  }
+  function saveArchanaTicks(deityId, itemIdx, ticks) {
+    const st = getArchanaStore();
+    st[getArchanaKey(deityId, itemIdx)] = ticks;
+    saveJson(STORAGE_ARCHANA, st);
+  }
+  function isArchanaWork(it) {
+    return !!it && (it.cat === 'ASHTOTTARA' || ((it.entries || []).length >= 100 && /ashtottara|namavali|sahasra/i.test(it.titleEn || '')));
+  }
+  function playSoftArchanaTick() {
+    try {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1046.5, now);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.27);
+    } catch (e) {}
+  }
+
+  window.toggleGranthamArchanaTick = function (idx) {
+    if (!_readerState) return;
+    const deity = _deityCache[_readerState.deityId];
+    const it = deity?.items?.[_readerState.itemIdx];
+    if (!it) return;
+    const total = (it.entries || []).length;
+    const ticks = new Set(getArchanaTicks(_readerState.deityId, _readerState.itemIdx));
+    const wasDone = ticks.has(idx);
+    if (wasDone) {
+      ticks.delete(idx);
+    } else {
+      ticks.add(idx);
+      if (navigator.vibrate) try { navigator.vibrate(14); } catch (e) {}
+      if (ticks.size >= total) {
+        if (typeof playBellChime === 'function') playBellChime();
+      } else {
+        playSoftArchanaTick();
+      }
+    }
+    saveArchanaTicks(_readerState.deityId, _readerState.itemIdx, Array.from(ticks).sort((a, b) => a - b));
+    renderReaderBody();
+    // Auto-scroll smoothly to next unticked card in visible view
+    if (!wasDone) {
+      setTimeout(() => {
+        const nextEl = document.querySelector(`#grReaderBody [data-archana-idx="${idx + 1}"]`);
+        if (nextEl && typeof nextEl.scrollIntoView === 'function') {
+          nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 90);
+    }
+  };
+
+  window.resetGranthamArchana = function () {
+    if (!_readerState) return;
+    saveArchanaTicks(_readerState.deityId, _readerState.itemIdx, []);
+    renderReaderBody();
+  };
+
   function renderReaderBody() {
     if (!_readerState) return;
     const deity = _deityCache[_readerState.deityId];
@@ -673,21 +747,27 @@
     const subEl = document.getElementById('grReaderSub');
     const badgeEl = document.getElementById('grReaderCompleteBadge');
     const introEl = document.getElementById('grReaderIntro');
+    const archanaBarEl = document.getElementById('grReaderArchanaBar');
     const chunksEl = document.getElementById('grReaderChunks');
     const bodyEl = document.getElementById('grReaderBody');
     const progEl = document.getElementById('grReaderProgress');
     const bmBtn = document.getElementById('grBookmarkBtn');
     if (bmBtn) bmBtn.onclick = (ev) => window.toggleGranthamBookmark(_readerState.deityId, _readerState.itemIdx, ev);
 
-    const catLabel = it.cat === 'SLOKA' ? 'Sloka / Stotram' : it.cat === 'POEM' ? 'Hymn / Chalisa / Keertana' : it.cat === 'STORY' ? 'Sacred History' : it.cat === 'HUMMING' ? 'Nama Japa' : 'Mangala Harathi';
+    const archanaMode = isArchanaWork(it);
+    const catLabel = it.cat === 'ASHTOTTARA' ? '108 Ashtottara Archana' : it.cat === 'SLOKA' ? 'Sloka / Stotram' : it.cat === 'POEM' ? 'Hymn / Chalisa / Keertana' : it.cat === 'STORY' ? 'Sacred History' : it.cat === 'HUMMING' ? 'Nama Japa' : 'Mangala Harathi';
     if (deityEl) deityEl.textContent = `${deity.nameEn} • ${catLabel}`;
     if (titleEl) titleEl.textContent = isTe ? (it.titleTe || it.titleEn) : it.titleEn;
     if (subEl) subEl.textContent = isTe ? it.titleEn : (it.titleTe || '');
 
     const entries = it.entries || [];
+    const offeredSet = archanaMode ? new Set(getArchanaTicks(_readerState.deityId, _readerState.itemIdx)) : null;
+
     if (badgeEl) {
       if (it.complete) {
-        badgeEl.textContent = `✓ Unabridged • ${entries.length} ${entries.length === 1 ? 'part' : 'verses'}`;
+        badgeEl.textContent = archanaMode
+          ? `✓ Unabridged • ${entries.length} Sacred Names`
+          : `✓ Unabridged • ${entries.length} ${entries.length === 1 ? 'part' : 'verses'}`;
         badgeEl.className = 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 whitespace-nowrap';
       } else {
         badgeEl.textContent = `${entries.length} ${entries.length === 1 ? 'part' : 'verses'} • Core Selection`;
@@ -702,11 +782,35 @@
       introEl.innerHTML = `${mText ? `<p>${escapeHtml(mText)}</p>` : ''}${(authorLine || langLine) ? `<div class="text-[10.5px] mt-1">${authorLine} ${langLine}</div>` : ''}`;
     }
 
-    // Build jump chunks for long works (e.g., 29 Suprabhatham verses or 46 Chalisa entries)
+    if (archanaBarEl) {
+      if (archanaMode && entries.length) {
+        const doneCount = offeredSet.size;
+        const pct = Math.min(100, Math.round((doneCount / entries.length) * 100));
+        const allDone = doneCount >= entries.length;
+        archanaBarEl.classList.remove('hidden');
+        archanaBarEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-[11.5px] font-extrabold">
+              ${allDone ? '🎉 Archana Complete! Subham Bhavatu!' : `🌸 Pushpa Archana: ${doneCount} / ${entries.length}`}
+            </div>
+            <button type="button" onclick="window.resetGranthamArchana()" class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-[10px] font-bold">↺ Reset</button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/25 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background: linear-gradient(90deg, #fb7185, #fbbf24, #34d399);"></div>
+          </div>
+          <div class="text-[10px] opacity-80">${allDone ? 'All sacred names offered. Tap Reset anytime to begin a fresh Archana.' : 'Tap any name card below to offer a flower & auto-advance to the next name.'}</div>
+        `;
+      } else {
+        archanaBarEl.classList.add('hidden');
+        archanaBarEl.innerHTML = '';
+      }
+    }
+
+    // Build jump chunks for long works (e.g., 29 Suprabhatham verses, 43 Chalisa entries, or 108 Ashtottara names)
     let visible = entries.map((e, idx) => ({ e, idx }));
     if (entries.length > 10 && chunksEl) {
+      const step = entries.length >= 90 ? 18 : 10;
       const ranges = [{ key: 'ALL', label: `All (${entries.length})` }];
-      const step = 10;
       for (let s = 0; s < entries.length; s += step) {
         const end = Math.min(entries.length, s + step);
         ranges.push({ key: `${s}-${end}`, label: `${s + 1}–${end}` });
@@ -738,16 +842,20 @@
     if (bodyEl) {
       bodyEl.innerHTML = visible.map(({ e, idx }) => {
         const primary = getEntryTextForScript(e, script);
-        const label = e.label || `${it.cat === 'STORY' ? 'Part' : 'Verse'} ${idx + 1}`;
-        // Show clean transliteration helper if user is reading an Indic script and prefers meanings on
+        const label = e.label || `${it.cat === 'STORY' ? 'Part' : archanaMode ? 'Nama' : 'Verse'} ${idx + 1}`;
         const showLatHint = _showMeanings && script !== 'en' && e.en && !e.meaningEn && e.en.length < 400;
         const meaningText = e.meaningEn || '';
         const meaningTeText = e.meaningTe || '';
+        const isTicked = archanaMode && offeredSet.has(idx);
+        const tapAttr = archanaMode ? `data-archana-idx="${idx}" onclick="window.toggleGranthamArchanaTick(${idx})"` : '';
         return `
-          <article class="gr-verse-card rounded-2xl p-4 space-y-2">
+          <article ${tapAttr} class="gr-verse-card ${archanaMode ? 'gr-archana-card' : ''} ${isTicked ? 'gr-archana-done' : ''} rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full gr-verse-pill">${escapeHtml(label)}</span>
-              <span class="text-[10px] font-mono opacity-55">#${idx + 1} / ${entries.length}</span>
+              <div class="flex items-center gap-1.5">
+                ${archanaMode ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isTicked ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 opacity-75'}">${isTicked ? '🌸 Offered' : 'Tap to offer'}</span>` : ''}
+                <span class="text-[10px] font-mono opacity-55">#${idx + 1} / ${entries.length}</span>
+              </div>
             </div>
             <p class="${vCls} gr-verse-text leading-[1.85] whitespace-pre-line font-semibold">${escapeHtml(primary)}</p>
             ${(_showMeanings && meaningText) ? `<p class="${mCls} gr-verse-meaning leading-relaxed pt-1 border-t border-current/10">${escapeHtml(isTe && meaningTeText ? meaningTeText : meaningText)}</p>` : ''}
@@ -1032,7 +1140,7 @@
     }).join('');
 
     const q = (document.getElementById('mantraSearchInput')?.value || '').trim().toLowerCase();
-    if (q) loadAllDeitiesInBackground();
+    if (q || _selectedCat === 'ASHTOTTARA') loadAllDeitiesInBackground();
 
     let candidates = [];
     if (_selectedCat === 'SAVED') {
@@ -1044,7 +1152,7 @@
           candidates.push({ item: d.items[idx], deity: d, itemIdx: idx });
         }
       });
-    } else if (q) {
+    } else if (q || _selectedCat === 'ASHTOTTARA') {
       window.PT_DEITY_CATALOG.forEach(cat => {
         const d = _deityCache[cat.id];
         if (!d || !Array.isArray(d.items)) return;
@@ -1079,7 +1187,9 @@
       const saved = isBookmarked(deity.id, itemIdx);
       const entries = item.entries || [];
       const firstPreview = entries[0] ? getEntryTextForScript(entries[0], script).split('\n')[0].slice(0, 96) : '';
-      const catBadge = item.cat === 'SLOKA' ? '📜 Sloka / Stotram' : item.cat === 'POEM' ? '🎶 Song / Chalisa' : item.cat === 'STORY' ? '📖 Sacred Story' : item.cat === 'HUMMING' ? '🧘 Nama Japa' : '🪔 Harathi';
+      const isArch = isArchanaWork(item);
+      const archCount = isArch ? getArchanaTicks(deity.id, itemIdx).length : 0;
+      const catBadge = item.cat === 'ASHTOTTARA' ? '🌸 108 Ashtottara' : item.cat === 'SLOKA' ? '📜 Sloka / Stotram' : item.cat === 'POEM' ? '🎶 Song / Chalisa' : item.cat === 'STORY' ? '📖 Sacred Story' : item.cat === 'HUMMING' ? '🧘 Nama Japa' : '🪔 Harathi';
       const titlePrimary = isTe ? (item.titleTe || item.titleEn) : item.titleEn;
       const titleSec = isTe ? item.titleEn : (item.titleTe || '');
       const statusChip = item.complete
@@ -1093,7 +1203,8 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 whitespace-nowrap">${catBadge}</span>
                 ${statusChip}
-                ${(q || _selectedCat === 'SAVED') ? `<span class="text-[9px] px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 whitespace-nowrap">${escapeHtml(deity.nameEn)}</span>` : ''}
+                ${(q || _selectedCat === 'SAVED' || _selectedCat === 'ASHTOTTARA') ? `<span class="text-[9px] px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 whitespace-nowrap">${escapeHtml(deity.nameEn)}</span>` : ''}
+                ${(isArch && archCount > 0) ? `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 text-rose-200 whitespace-nowrap">🌸 ${archCount}/${entries.length}</span>` : ''}
               </div>
               <h3 class="text-sm font-telugu font-extrabold text-white leading-snug">${escapeHtml(titlePrimary)}</h3>
               ${titleSec ? `<div class="text-[10.5px] text-amber-200/80 leading-snug">${escapeHtml(titleSec)}</div>` : ''}
@@ -1102,7 +1213,7 @@
           </div>
           ${firstPreview ? `<p class="text-[11.5px] text-slate-300 font-telugu leading-relaxed opacity-90">${escapeHtml(firstPreview)}${firstPreview.length >= 96 ? '…' : ''}</p>` : ''}
           <div class="flex items-center justify-between pt-1 text-[10.5px]">
-            <span class="text-amber-300 font-bold">Open Full-Screen Reader →</span>
+            <span class="text-amber-300 font-bold">${isArch ? 'Start Pushpa Archana →' : 'Open Full-Screen Reader →'}</span>
             ${item.cat === 'HUMMING' ? `<button type="button" onclick="event.stopPropagation(); window.openJapaMala('${escapeHtml(firstPreview.split('•')[0].trim()).replace(/'/g, "\\'")}')" class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/35 text-purple-200 font-bold">Start 108 Japa</button>` : ''}
           </div>
         </div>

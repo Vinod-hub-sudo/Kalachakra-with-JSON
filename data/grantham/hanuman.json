@@ -28,52 +28,952 @@
           "en": "Atulita baladhamam svarna shailabha deham | danuja vana krishanum jnaninam agraganyam || Sakala guna nidhanam vanaranam adhisham | Raghupati priya bhaktam vatajatam namami || Manojavam maruta tulyavegam jitendriyam buddhimatam varishtham | vatatmajam vanarayutha mukhyam Sri Rama dutam shirasa namami ||",
           "meaningEn": "I bow to the son of Vayu—abode of matchless strength, glowing like a golden peak, foremost among the wise, beloved devotee of Sri Rama, swift as thought, master of the senses, and supreme messenger of Sri Rama."
         },
-        { "label": "Chaupai 1", "te": "జయ హనుమాన జ్ఞాన గుణ సాగర ।\nజయ కపీశ తిహుం లోక ఉజాగర ॥ 1 ॥", "sa": "जय हनुमान ज्ञान गुण सागर ।\nजय कपीश तिहुं लोक उजागर ॥ 1 ॥", "en": "Jaya Hanumana jnana guna sagara |\nJaya Kapisha tihum loka ujagara || 1 ||", "meaningEn": "Victory to Hanuman, ocean of wisdom and virtue; victory to the Lord of Vanaras illuminating all three worlds." },
-        { "label": "Chaupai 2", "te": "రామదూత అతులిత బలధామా ।\nఅంజని పుత్ర పవనసుత నామా ॥ 2 ॥", "sa": "रामदूत अतुलित बलधामा ।\nअंजनि पुत्र पवनसुत नामा ॥ 2 ॥", "en": "Ramaduta atulita baladhama |\nAnjani putra Pavanasuta nama || 2 ||", "meaningEn": "Messenger of Sri Rama, home of incomparable strength, known as the son of Anjani and Pavan (the Wind)." },
-        { "label": "Chaupai 3", "te": "మహావీర విక్రమ బజరంగీ ।\nకుమతి నివార సుమతి కే సంగీ ॥ 3 ॥", "sa": "महावीर विक्रम बजरंगी ।\nकुमति निवार सुमति के संगी ॥ 3 ॥", "en": "Mahavira vikrama Bajarangi |\nKumati nivara sumati ke sangi || 3 ||", "meaningEn": "Great hero of thunderbolt strength, dispeller of bad thoughts and companion of noble wisdom." },
-        { "label": "Chaupai 4", "te": "కంచన వరణ విరాజ సువేశా ।\nకానన కుండల కుంచిత కేశా ॥ 4 ॥", "sa": "कंचन वरण विराज सुवेशा ।\nकानन कुंडल कुंचित केशा ॥ 4 ॥", "en": "Kanchana varana viraja suvesha |\nKanana kundala kunchita kesha || 4 ||", "meaningEn": "Golden-hued and gracefully attired, adorned with bright earrings and curly locks." },
-        { "label": "Chaupai 5", "te": "హాథవజ్ర ఔ ధ్వజా విరాజై ।\nకాంధే మూంజ జనేవూ సాజై ॥ 5 ॥", "sa": "हाथवज्र औ ध्वजा विराजै ।\nकांधे मूंज जनेवू साजै ॥ 5 ॥", "en": "Hathavajra au dhvaja virajai |\nKandhe munja janevu sajai || 5 ||", "meaningEn": "Holding the mace and victory flag in hand, with the sacred munja thread across Your shoulder." },
-        { "label": "Chaupai 6", "te": "శంకర సువన కేసరీ నందన ।\nతేజ ప్రతాప మహాజగ వందన ॥ 6 ॥", "sa": "शंकर सुवन केसरी नंदन ।\nतेज प्रताप महाजग वंदन ॥ 6 ॥", "en": "Shankara suvana Kesari nandana |\nTeja pratapa mahajaga vandana || 6 ||", "meaningEn": "Incarnation of Lord Shiva and joy of Kesari, whose radiance and valor the entire world honors." },
-        { "label": "Chaupai 7", "te": "విద్యావాన గుణీ అతి చాతుర ।\nరామ కాజ కరివే కో ఆతుర ॥ 7 ॥", "sa": "विद्यावान गुणी अति चातुर ।\nराम काज करिवे को आतुर ॥ 7 ॥", "en": "Vidyavana guni ati chatura |\nRama kaja karive ko atura || 7 ||", "meaningEn": "Learned, virtuous, deeply discerning, and ever eager to fulfill Sri Rama's mission." },
-        { "label": "Chaupai 8", "te": "ప్రభు చరిత్ర సునివే కో రసియా ।\nరామలఖన సీతా మన బసియా ॥ 8 ॥", "sa": "प्रभु चरित्र सुनिवे को रसिया ।\nरामलखन सीता मन बसिया ॥ 8 ||", "en": "Prabhu charitra sunive ko rasiya |\nRamalakhana Sita mana basiya || 8 ||", "meaningEn": "Delighting in hearing the Lord's stories, with Rama, Lakshmana, and Sita ever dwelling in Your heart." },
-        { "label": "Chaupai 9", "te": "సూక్ష్మ రూపధరి సియహి దిఖావా ।\nవికట రూపధరి లంక జలావా ॥ 9 ॥", "sa": "सूक्ष्म रूपधरि सियहि दिखावा ।\nविकट रूपधरि लंक जलावा ॥ 9 ॥", "en": "Sukshma rupadhari Siyahi dikhava |\nVikata rupadhari Lanka jalava || 9 ||", "meaningEn": "Assuming a tiny form You appeared to Mother Sita; taking a mighty form You set Lanka ablaze." },
-        { "label": "Chaupai 10", "te": "భీమ రూపధరి అసుర సంహారే ।\nరామచంద్ర కే కాజ సంవారే ॥ 10 ॥", "sa": "भीम रूपधरि असुर संहारे ।\nरामचंद्र के काज संवारे ॥ 10 ॥", "en": "Bhima rupadhari asura samhare |\nRamachandra ke kaja samvare || 10 ||", "meaningEn": "Taking a colossal form You vanquished demons and accomplished Sri Ramachandra's tasks." },
-        { "label": "Chaupai 11", "te": "లాయ సంజీవన లఖన జియాయే ।\nశ్రీ రఘువీర హరషి ఉరలాయే ॥ 11 ॥", "sa": "लाय संजीवन लखन जियाये ।\nश्री रघुवीर हरषि उरलाये ॥ 11 ॥", "en": "Laya Sanjivana Lakhana jiyaye |\nSri Raghuvira harashi uralaye || 11 ||", "meaningEn": "Bringing the Sanjeevani herb You revived Lakshmana; overjoyed, Sri Rama embraced You to His heart." },
-        { "label": "Chaupai 12", "te": "రఘుపతి కీన్హీ బహుత బడాయీ ।\nతుమ మమ ప్రియ భరత సమ భాయీ ॥ 12 ॥", "sa": "रघुपति कीन्ही बहुत बडायी ।\nतुम मम प्रिय भरत सम भायी ॥ 12 ॥", "en": "Raghupati kinhi bahuta badayi |\nTuma mama priya Bharata sama bhayi || 12 ||", "meaningEn": "Sri Rama praised You deeply, declaring You as dear to Him as His own brother Bharata." },
-        { "label": "Chaupai 13", "te": "సహస్ర వదన తుమ్హరో యశగావై ।\nఅస కహి శ్రీపతి కంఠ లగావై ॥ 13 ॥", "sa": "सहस्र वदन तुम्हरो यशगावै ।\nअस कहि श्रीपति कंठ लगावै ॥ 13 ॥", "en": "Sahasra vadana tumharo yashagavai |\nAsa kahi Sripati kantha lagavai || 13 ||", "meaningEn": "\"May the thousand-mouthed Adisesha sing Your glory!\"—saying so, Sri Rama held You close." },
-        { "label": "Chaupai 14", "te": "సనకాదిక బ్రహ్మాది మునీశా ।\nనారద శారద సహిత అహీశా ॥ 14 ॥", "sa": "सनकादिक ब्रह्मादि मुनीशा ।\nनारद शारद सहित अहीशा ॥ 14 ॥", "en": "Sanakadika Brahmadi munisha |\nNarada Sharada sahita ahisha || 14 ||", "meaningEn": "Sanaka and the sages, Brahma, Narada, Saraswati, and the Lord of serpents all sing Your praise." },
-        { "label": "Chaupai 15", "te": "యమ కుబేర దిగపాల జహాం తే ।\nకవి కోవిద కహి సకే కహాం తే ॥ 15 ॥", "sa": "यम कुबेर दिगपाल जहां ते ।\nकवि कोविद कहि सके कहां ते ॥ 15 ॥", "en": "Yama Kubera digapala jaham te |\nKavi kovida kahi sake kaham te || 15 ||", "meaningEn": "Yama, Kubera, and guardians of directions—even poets and scholars—cannot fully express Your greatness." },
-        { "label": "Chaupai 16", "te": "తుమ ఉపకార సుగ్రీవహి కీన్హా ।\nరామ మిలాయ రాజపద దీన్హా ॥ 16 ॥", "sa": "तुम उपकार सुग्रीवहि कीन्हा ।\nराम मिलाय राजपद दीन्हा ॥ 16 ॥", "en": "Tuma upakara Sugrivahi kinha |\nRama milaya rajapada dinha || 16 ||", "meaningEn": "You rendered a great service to Sugriva, uniting him with Sri Rama and restoring his throne." },
-        { "label": "Chaupai 17", "te": "తుమ్హరో మంత్ర విభీషణ మానా ।\nలంకేశ్వర భయే సబ జగ జానా ॥ 17 ॥", "sa": "तुम्हरो मंत्र विभीषण माना ।\nलंकेश्वर भये सब जग जाना ॥ 17 ॥", "en": "Tumharo mantra Vibhishana mana |\nLankeshvara bhaye saba jaga jana || 17 ||", "meaningEn": "Vibhishana followed Your counsel and became King of Lanka, as the entire world knows." },
-        { "label": "Chaupai 18", "te": "యుగ సహస్ర యోజన పర భానూ ।\nలీల్యో తాహి మధుర ఫల జానూ ॥ 18 ॥", "sa": "युग सहस्र योजन पर भानू ।\nलील्यो ताहि मधुर फल जानू ॥ 18 ॥", "en": "Yuga sahasra yojana para bhanu |\nLilyo tahi madhura phala janu || 18 ||", "meaningEn": "Leaping toward the sun across vast cosmic distance, You took it in Your mouth thinking it a sweet fruit." },
-        { "label": "Chaupai 19", "te": "ప్రభు ముద్రికా మేలి ముఖ మాహీ ।\nజలధి లాంఘి గయే అచరజ నాహీ ॥ 19 ॥", "sa": "प्रभु मुद्रिका मेलि मुख माही ।\nजलधि लांघि गये अचरज नाही ॥ 19 ॥", "en": "Prabhu mudrika meli mukha mahi |\nJaladhi langhi gaye acharaja nahi || 19 ||", "meaningEn": "Holding Sri Rama's signet ring in Your mouth, crossing the vast ocean was no wonder at all for You." },
-        { "label": "Chaupai 20", "te": "దుర్గమ కాజ జగత కే జేతే ।\nసుగమ అనుగ్రహ తుమ్హరే తేతే ॥ 20 ॥", "sa": "दुर्गम काज जगत के जेते ।\nसुगम अनुग्रह तुम्हरे तेते ॥ 20 ॥", "en": "Durgama kaja jagata ke jete |\nSugama anugraha tumhare tete || 20 ||", "meaningEn": "Every difficult task in this world becomes effortless through Your grace." },
-        { "label": "Chaupai 21", "te": "రామ దుఆరే తుమ రఖవారే ।\nహోత న ఆజ్ఞా బిను పైసారే ॥ 21 ॥", "sa": "राम दुआरे तुम रखवारे ।\nहोत न आज्ञा बिनु पैसारे ॥ 21 ॥", "en": "Rama duare tuma rakhavare |\nHota na ajna binu paisare || 21 ||", "meaningEn": "You are the guardian of Sri Rama's door; none enters without Your permission and blessing." },
-        { "label": "Chaupai 22", "te": "సబ సుఖ లహై తుమ్హారీ శరణా ।\nతుమ రక్షక కాహూ కో డర నా ॥ 22 ॥", "sa": "सब सुख लहै तुम्हारी शरणा ।\nतुम रक्षक काहू को डर ना ॥ 22 ॥", "en": "Saba sukha lahai tumhari sharana |\nTuma rakshaka kahu ko dara na || 22 ||", "meaningEn": "All happiness comes to those who seek Your refuge; with You as protector, why fear anything?" },
-        { "label": "Chaupai 23", "te": "ఆపన తేజ సమ్హారో ఆపై ।\nతీనోం లోక హాంక తే కాంపై ॥ 23 ॥", "sa": "आपन तेज सम्हारो आपै ।\nतीनों लोक हांक ते कांपै ॥ 23 ॥", "en": "Apana teja samharo apai |\nTinom loka hanka te kampai || 23 ||", "meaningEn": "Only You can contain Your mighty radiance; all three worlds tremble at Your thunderous call." },
-        { "label": "Chaupai 24", "te": "భూత పిశాచ నికట నహి ఆవై ।\nమహావీర జబ నామ సునావై ॥ 24 ॥", "sa": "भूत पिशाच निकट नहि आवै ।\nमहावीर जब नाम सुनावै ॥ 24 ॥", "en": "Bhuta pishacha nikata nahi avai |\nMahavira jaba nama sunavai || 24 ||", "meaningEn": "No dark or negative force dares come near when the name of Mahavira Hanuman is chanted." },
-        { "label": "Chaupai 25", "te": "నాసై రోగ హరై సబ పీరా ।\nజపత నిరంతర హనుమత వీరా ॥ 25 ॥", "sa": "नासै रोग हरै सब पीरा ।\nजपत निरंतर हनुमत वीरा ॥ 25 ॥", "en": "Nasai roga harai saba pira |\nJapata nirantara Hanumata vira || 25 ||", "meaningEn": "Ailments vanish and suffering dissolves for those who steadfastly chant the brave name of Hanuman." },
-        { "label": "Chaupai 26", "te": "సంకట సే హనుమాన ఛుడావై ।\nమన క్రమ వచన ధ్యాన జో లావై ॥ 26 ॥", "sa": "संकट से हनुमान छुडावै ।\nमन क्रम वचन ध्यान जो लावै ॥ 26 ॥", "en": "Sankata se Hanumana chhudavai |\nMana krama vachana dhyana jo lavai || 26 ||", "meaningEn": "Hanuman rescues from every calamity those who meditate on Him in thought, word, and deed." },
-        { "label": "Chaupai 27", "te": "సబ పర రామ తపస్వీ రాజా ।\nతినకే కాజ సకల తుమ సాజా ॥ 27 ॥", "sa": "सब पर राम तपस्वी राजा ।\nतिनके काज सकल तुम साजा ॥ 27 ॥", "en": "Saba para Rama tapasvi raja |\nTinake kaja sakala tuma saja || 27 ||", "meaningEn": "Above all reigns Sri Rama, the supreme ascetic king; You fulfilled every mission for Him." },
-        { "label": "Chaupai 28", "te": "ఔర మనోరథ జో కోయి లావై ।\nతాసు అమిత జీవన ఫల పావై ॥ 28 ॥", "sa": "और मनोरथ जो कोयि लावै ।\nतासु अमित जीवन फल पावै ॥ 28 ॥", "en": "Aura manoratha jo koyi lavai |\nTasu amita jivana phala pavai || 28 ||", "meaningEn": "Whoever brings pure desires to You receives abundant, fulfilling blessings in life." },
-        { "label": "Chaupai 29", "te": "చారో యుగ ప్రతాప తుమ్హారా ।\nహై పరసిద్ధ జగత ఉజియారా ॥ 29 ॥", "sa": "चारो युग प्रताप तुम्हारा ।\nहै परसिद्ध जगत उजियारा ॥ 29 ॥", "en": "Charo yuga pratapa tumhara |\nHai parasiddha jagata ujiyara || 29 ||", "meaningEn": "Across all four Yugas Your glory shines renowned, bringing light to the entire universe." },
-        { "label": "Chaupai 30", "te": "సాధు సంత కే తుమ రఖవారే ।\nఅసుర నికందన రామ దులారే ॥ 30 ॥", "sa": "साधु संत के तुम रखवारे ।\nअसुर निकंदन राम दुलारे ॥ 30 ॥", "en": "Sadhu santa ke tuma rakhavare |\nAsura nikandana Rama dulare || 30 ||", "meaningEn": "You are the protector of saints and sages, vanquisher of evil, and beloved of Sri Rama." },
-        { "label": "Chaupai 31", "te": "అష్టసిద్ధి నవ నిధి కే దాతా ।\nఅస వర దీన్హ జానకీ మాతా ॥ 31 ॥", "sa": "अष्टसिद्धि नव निधि के दाता ।\nअस वर दीन्ह जानकी माता ॥ 31 ॥", "en": "Ashtasiddhi nava nidhi ke data |\nAsa vara dinha Janaki mata || 31 ||", "meaningEn": "Mother Janaki blessed You with the boon to bestow the eight siddhis and nine treasures." },
-        { "label": "Chaupai 32", "te": "రామ రసాయన తుమ్హరే పాసా ।\nసదా రహో రఘుపతి కే దాసా ॥ 32 ॥", "sa": "राम रसायन तुम्हरे पासा ।\nसदा रहो रघुपति के दासा ॥ 32 ॥", "en": "Rama rasayana tumhare pasa |\nSada raho Raghupati ke dasa || 32 ||", "meaningEn": "You possess the nectar-essence of devotion to Sri Rama, serving forever as His humble devotee." },
-        { "label": "Chaupai 33", "te": "తుమ్హరే భజన రామకో పావై ।\nజన్మ జన్మ కే దుఖ బిసరావై ॥ 33 ॥", "sa": "तुम्हरे भजन रामको पावै ।\nजन्म जन्म के दुख बिसरावै ॥ 33 ॥", "en": "Tumhare bhajana Ramako pavai |\nJanma janma ke dukha bisaravai || 33 ||", "meaningEn": "Through singing Your praises one attains Sri Rama and forgets the sorrows of countless lifetimes." },
-        { "label": "Chaupai 34", "te": "అంత కాల రఘుపతి పురజాయీ ।\nజహాం జన్మ హరిభక్త కహాయీ ॥ 34 ॥", "sa": "अंत काल रघुपति पुरजायी ।\nजहां जन्म हरिभक्त कहायी ॥ 34 ॥", "en": "Anta kala Raghupati purajayi |\nJaham janma Haribhakta kahayi || 34 ||", "meaningEn": "At life's end one reaches the abode of Sri Rama, and wherever reborn is known as a devotee of Hari." },
-        { "label": "Chaupai 35", "te": "ఔర దేవతా చిత్త న ధరయీ ।\nహనుమత సేయి సర్వ సుఖ కరయీ ॥ 35 ॥", "sa": "और देवता चित्त न धरयी ।\nहनुमत सेयि सर्व सुख करयी ॥ 35 ॥", "en": "Aura devata chitta na dharayi |\nHanumata seyi sarva sukha karayi || 35 ||", "meaningEn": "Holding steady devotion in Hanuman alone bestows every joy and inner peace." },
-        { "label": "Chaupai 36", "te": "సంకట కటై మిటై సబ పీరా ।\nజో సుమిరై హనుమత బల వీరా ॥ 36 ॥", "sa": "संकट कटै मिटै सब पीरा ।\nजो सुमिरै हनुमत बल वीरा ॥ 36 ॥", "en": "Sankata katai mitai saba pira |\nJo sumirai Hanumata bala vira || 36 ||", "meaningEn": "Troubles dissolve and all pain vanishes for those who remember the mighty hero Hanuman." },
-        { "label": "Chaupai 37", "te": "జై జై జై హనుమాన గోసాయీ ।\nకృపా కరహు గురుదేవ కీ నాయీ ॥ 37 ॥", "sa": "जै जै जै हनुमान गोसायी ।\nकृपा करहु गुरुदेव की नायी ॥ 37 ॥", "en": "Jai jai jai Hanumana gosayi |\nKripa karahu gurudeva ki nayi || 37 ||", "meaningEn": "Victory, victory, victory to Lord Hanuman! Bestow Your grace upon us like a compassionate Guru." },
-        { "label": "Chaupai 38", "te": "యహ శత వార పాఠ కర కోయీ ।\nఛూటహి బంది మహా సుఖ హోయీ ॥ 38 ॥", "sa": "यह शत वार पाठ कर कोयी ।\nछूटहि बंदि महा सुख होयी ॥ 38 ॥", "en": "Yaha shata vara patha kara koyi |\nChhutahi bandi maha sukha hoyi || 38 ||", "meaningEn": "Whoever recites this hymn a hundred times with devotion is freed from bondage and attains great bliss." },
-        { "label": "Chaupai 39", "te": "జో యహ పఢై హనుమాన చాలీసా ।\nహోయ సిద్ధి సాఖీ గౌరీశా ॥ 39 ॥", "sa": "जो यह पढै हनुमान चालीसा ।\nहोय सिद्धि साखी गौरीशा ॥ 39 ॥", "en": "Jo yaha padhai Hanumana Chalisa |\nHoya siddhi sakhi Gaurisha || 39 ||", "meaningEn": "Whoever reads this Hanuman Chalisa attains spiritual fulfillment—Lord Shiva Himself bears witness." },
-        { "label": "Chaupai 40", "te": "తులసీదాస సదా హరి చేరా ।\nకీజై నాథ హృదయ మహ డేరా ॥ 40 ॥", "sa": "तुलसीदास सदा हरि चेरा ।\nकीजै नाथ हृदय मह डेरा ॥ 40 ॥", "en": "Tulasidasa sada Hari chera |\nKijai natha hridaya maha dera || 40 ||", "meaningEn": "Tulsidas is forever the humble servant of Hari; O Lord, please make my heart Your permanent abode." },
+        {
+          "label": "Chaupai 1",
+          "te": "జయ హనుమాన జ్ఞాన గుణ సాగర ।\nజయ కపీశ తిహుం లోక ఉజాగర ॥ 1 ॥",
+          "sa": "जय हनुमान ज्ञान गुण सागर ।\nजय कपीश तिहुं लोक उजागर ॥ 1 ॥",
+          "en": "Jaya Hanumana jnana guna sagara |\nJaya Kapisha tihum loka ujagara || 1 ||",
+          "meaningEn": "Victory to Hanuman, ocean of wisdom and virtue; victory to the Lord of Vanaras illuminating all three worlds."
+        },
+        {
+          "label": "Chaupai 2",
+          "te": "రామదూత అతులిత బలధామా ।\nఅంజని పుత్ర పవనసుత నామా ॥ 2 ॥",
+          "sa": "रामदूत अतुलित बलधामा ।\nअंजनि पुत्र पवनसुत नामा ॥ 2 ॥",
+          "en": "Ramaduta atulita baladhama |\nAnjani putra Pavanasuta nama || 2 ||",
+          "meaningEn": "Messenger of Sri Rama, home of incomparable strength, known as the son of Anjani and Pavan (the Wind)."
+        },
+        {
+          "label": "Chaupai 3",
+          "te": "మహావీర విక్రమ బజరంగీ ।\nకుమతి నివార సుమతి కే సంగీ ॥ 3 ॥",
+          "sa": "महावीर विक्रम बजरंगी ।\nकुमति निवार सुमति के संगी ॥ 3 ॥",
+          "en": "Mahavira vikrama Bajarangi |\nKumati nivara sumati ke sangi || 3 ||",
+          "meaningEn": "Great hero of thunderbolt strength, dispeller of bad thoughts and companion of noble wisdom."
+        },
+        {
+          "label": "Chaupai 4",
+          "te": "కంచన వరణ విరాజ సువేశా ।\nకానన కుండల కుంచిత కేశా ॥ 4 ॥",
+          "sa": "कंचन वरण विराज सुवेशा ।\nकानन कुंडल कुंचित केशा ॥ 4 ॥",
+          "en": "Kanchana varana viraja suvesha |\nKanana kundala kunchita kesha || 4 ||",
+          "meaningEn": "Golden-hued and gracefully attired, adorned with bright earrings and curly locks."
+        },
+        {
+          "label": "Chaupai 5",
+          "te": "హాథవజ్ర ఔ ధ్వజా విరాజై ।\nకాంధే మూంజ జనేవూ సాజై ॥ 5 ॥",
+          "sa": "हाथवज्र औ ध्वजा विराजै ।\nकांधे मूंज जनेवू साजै ॥ 5 ॥",
+          "en": "Hathavajra au dhvaja virajai |\nKandhe munja janevu sajai || 5 ||",
+          "meaningEn": "Holding the mace and victory flag in hand, with the sacred munja thread across Your shoulder."
+        },
+        {
+          "label": "Chaupai 6",
+          "te": "శంకర సువన కేసరీ నందన ।\nతేజ ప్రతాప మహాజగ వందన ॥ 6 ॥",
+          "sa": "शंकर सुवन केसरी नंदन ।\nतेज प्रताप महाजग वंदन ॥ 6 ॥",
+          "en": "Shankara suvana Kesari nandana |\nTeja pratapa mahajaga vandana || 6 ||",
+          "meaningEn": "Incarnation of Lord Shiva and joy of Kesari, whose radiance and valor the entire world honors."
+        },
+        {
+          "label": "Chaupai 7",
+          "te": "విద్యావాన గుణీ అతి చాతుర ।\nరామ కాజ కరివే కో ఆతుర ॥ 7 ॥",
+          "sa": "विद्यावान गुणी अति चातुर ।\nराम काज करिवे को आतुर ॥ 7 ॥",
+          "en": "Vidyavana guni ati chatura |\nRama kaja karive ko atura || 7 ||",
+          "meaningEn": "Learned, virtuous, deeply discerning, and ever eager to fulfill Sri Rama's mission."
+        },
+        {
+          "label": "Chaupai 8",
+          "te": "ప్రభు చరిత్ర సునివే కో రసియా ।\nరామలఖన సీతా మన బసియా ॥ 8 ॥",
+          "sa": "प्रभु चरित्र सुनिवे को रसिया ।\nरामलखन सीता मन बसिया ॥ 8 ||",
+          "en": "Prabhu charitra sunive ko rasiya |\nRamalakhana Sita mana basiya || 8 ||",
+          "meaningEn": "Delighting in hearing the Lord's stories, with Rama, Lakshmana, and Sita ever dwelling in Your heart."
+        },
+        {
+          "label": "Chaupai 9",
+          "te": "సూక్ష్మ రూపధరి సియహి దిఖావా ।\nవికట రూపధరి లంక జలావా ॥ 9 ॥",
+          "sa": "सूक्ष्म रूपधरि सियहि दिखावा ।\nविकट रूपधरि लंक जलावा ॥ 9 ॥",
+          "en": "Sukshma rupadhari Siyahi dikhava |\nVikata rupadhari Lanka jalava || 9 ||",
+          "meaningEn": "Assuming a tiny form You appeared to Mother Sita; taking a mighty form You set Lanka ablaze."
+        },
+        {
+          "label": "Chaupai 10",
+          "te": "భీమ రూపధరి అసుర సంహారే ।\nరామచంద్ర కే కాజ సంవారే ॥ 10 ॥",
+          "sa": "भीम रूपधरि असुर संहारे ।\nरामचंद्र के काज संवारे ॥ 10 ॥",
+          "en": "Bhima rupadhari asura samhare |\nRamachandra ke kaja samvare || 10 ||",
+          "meaningEn": "Taking a colossal form You vanquished demons and accomplished Sri Ramachandra's tasks."
+        },
+        {
+          "label": "Chaupai 11",
+          "te": "లాయ సంజీవన లఖన జియాయే ।\nశ్రీ రఘువీర హరషి ఉరలాయే ॥ 11 ॥",
+          "sa": "लाय संजीवन लखन जियाये ।\nश्री रघुवीर हरषि उरलाये ॥ 11 ॥",
+          "en": "Laya Sanjivana Lakhana jiyaye |\nSri Raghuvira harashi uralaye || 11 ||",
+          "meaningEn": "Bringing the Sanjeevani herb You revived Lakshmana; overjoyed, Sri Rama embraced You to His heart."
+        },
+        {
+          "label": "Chaupai 12",
+          "te": "రఘుపతి కీన్హీ బహుత బడాయీ ।\nతుమ మమ ప్రియ భరత సమ భాయీ ॥ 12 ॥",
+          "sa": "रघुपति कीन्ही बहुत बडायी ।\nतुम मम प्रिय भरत सम भायी ॥ 12 ॥",
+          "en": "Raghupati kinhi bahuta badayi |\nTuma mama priya Bharata sama bhayi || 12 ||",
+          "meaningEn": "Sri Rama praised You deeply, declaring You as dear to Him as His own brother Bharata."
+        },
+        {
+          "label": "Chaupai 13",
+          "te": "సహస్ర వదన తుమ్హరో యశగావై ।\nఅస కహి శ్రీపతి కంఠ లగావై ॥ 13 ॥",
+          "sa": "सहस्र वदन तुम्हरो यशगावै ।\nअस कहि श्रीपति कंठ लगावै ॥ 13 ॥",
+          "en": "Sahasra vadana tumharo yashagavai |\nAsa kahi Sripati kantha lagavai || 13 ||",
+          "meaningEn": "\"May the thousand-mouthed Adisesha sing Your glory!\"—saying so, Sri Rama held You close."
+        },
+        {
+          "label": "Chaupai 14",
+          "te": "సనకాదిక బ్రహ్మాది మునీశా ।\nనారద శారద సహిత అహీశా ॥ 14 ॥",
+          "sa": "सनकादिक ब्रह्मादि मुनीशा ।\nनारद शारद सहित अहीशा ॥ 14 ॥",
+          "en": "Sanakadika Brahmadi munisha |\nNarada Sharada sahita ahisha || 14 ||",
+          "meaningEn": "Sanaka and the sages, Brahma, Narada, Saraswati, and the Lord of serpents all sing Your praise."
+        },
+        {
+          "label": "Chaupai 15",
+          "te": "యమ కుబేర దిగపాల జహాం తే ।\nకవి కోవిద కహి సకే కహాం తే ॥ 15 ॥",
+          "sa": "यम कुबेर दिगपाल जहां ते ।\nकवि कोविद कहि सके कहां ते ॥ 15 ॥",
+          "en": "Yama Kubera digapala jaham te |\nKavi kovida kahi sake kaham te || 15 ||",
+          "meaningEn": "Yama, Kubera, and guardians of directions—even poets and scholars—cannot fully express Your greatness."
+        },
+        {
+          "label": "Chaupai 16",
+          "te": "తుమ ఉపకార సుగ్రీవహి కీన్హా ।\nరామ మిలాయ రాజపద దీన్హా ॥ 16 ॥",
+          "sa": "तुम उपकार सुग्रीवहि कीन्हा ।\nराम मिलाय राजपद दीन्हा ॥ 16 ॥",
+          "en": "Tuma upakara Sugrivahi kinha |\nRama milaya rajapada dinha || 16 ||",
+          "meaningEn": "You rendered a great service to Sugriva, uniting him with Sri Rama and restoring his throne."
+        },
+        {
+          "label": "Chaupai 17",
+          "te": "తుమ్హరో మంత్ర విభీషణ మానా ।\nలంకేశ్వర భయే సబ జగ జానా ॥ 17 ॥",
+          "sa": "तुम्हरो मंत्र विभीषण माना ।\nलंकेश्वर भये सब जग जाना ॥ 17 ॥",
+          "en": "Tumharo mantra Vibhishana mana |\nLankeshvara bhaye saba jaga jana || 17 ||",
+          "meaningEn": "Vibhishana followed Your counsel and became King of Lanka, as the entire world knows."
+        },
+        {
+          "label": "Chaupai 18",
+          "te": "యుగ సహస్ర యోజన పర భానూ ।\nలీల్యో తాహి మధుర ఫల జానూ ॥ 18 ॥",
+          "sa": "युग सहस्र योजन पर भानू ।\nलील्यो ताहि मधुर फल जानू ॥ 18 ॥",
+          "en": "Yuga sahasra yojana para bhanu |\nLilyo tahi madhura phala janu || 18 ||",
+          "meaningEn": "Leaping toward the sun across vast cosmic distance, You took it in Your mouth thinking it a sweet fruit."
+        },
+        {
+          "label": "Chaupai 19",
+          "te": "ప్రభు ముద్రికా మేలి ముఖ మాహీ ।\nజలధి లాంఘి గయే అచరజ నాహీ ॥ 19 ॥",
+          "sa": "प्रभु मुद्रिका मेलि मुख माही ।\nजलधि लांघि गये अचरज नाही ॥ 19 ॥",
+          "en": "Prabhu mudrika meli mukha mahi |\nJaladhi langhi gaye acharaja nahi || 19 ||",
+          "meaningEn": "Holding Sri Rama's signet ring in Your mouth, crossing the vast ocean was no wonder at all for You."
+        },
+        {
+          "label": "Chaupai 20",
+          "te": "దుర్గమ కాజ జగత కే జేతే ।\nసుగమ అనుగ్రహ తుమ్హరే తేతే ॥ 20 ॥",
+          "sa": "दुर्गम काज जगत के जेते ।\nसुगम अनुग्रह तुम्हरे तेते ॥ 20 ॥",
+          "en": "Durgama kaja jagata ke jete |\nSugama anugraha tumhare tete || 20 ||",
+          "meaningEn": "Every difficult task in this world becomes effortless through Your grace."
+        },
+        {
+          "label": "Chaupai 21",
+          "te": "రామ దుఆరే తుమ రఖవారే ।\nహోత న ఆజ్ఞా బిను పైసారే ॥ 21 ॥",
+          "sa": "राम दुआरे तुम रखवारे ।\nहोत न आज्ञा बिनु पैसारे ॥ 21 ॥",
+          "en": "Rama duare tuma rakhavare |\nHota na ajna binu paisare || 21 ||",
+          "meaningEn": "You are the guardian of Sri Rama's door; none enters without Your permission and blessing."
+        },
+        {
+          "label": "Chaupai 22",
+          "te": "సబ సుఖ లహై తుమ్హారీ శరణా ।\nతుమ రక్షక కాహూ కో డర నా ॥ 22 ॥",
+          "sa": "सब सुख लहै तुम्हारी शरणा ।\nतुम रक्षक काहू को डर ना ॥ 22 ॥",
+          "en": "Saba sukha lahai tumhari sharana |\nTuma rakshaka kahu ko dara na || 22 ||",
+          "meaningEn": "All happiness comes to those who seek Your refuge; with You as protector, why fear anything?"
+        },
+        {
+          "label": "Chaupai 23",
+          "te": "ఆపన తేజ సమ్హారో ఆపై ।\nతీనోం లోక హాంక తే కాంపై ॥ 23 ॥",
+          "sa": "आपन तेज सम्हारो आपै ।\nतीनों लोक हांक ते कांपै ॥ 23 ॥",
+          "en": "Apana teja samharo apai |\nTinom loka hanka te kampai || 23 ||",
+          "meaningEn": "Only You can contain Your mighty radiance; all three worlds tremble at Your thunderous call."
+        },
+        {
+          "label": "Chaupai 24",
+          "te": "భూత పిశాచ నికట నహి ఆవై ।\nమహావీర జబ నామ సునావై ॥ 24 ॥",
+          "sa": "भूत पिशाच निकट नहि आवै ।\nमहावीर जब नाम सुनावै ॥ 24 ॥",
+          "en": "Bhuta pishacha nikata nahi avai |\nMahavira jaba nama sunavai || 24 ||",
+          "meaningEn": "No dark or negative force dares come near when the name of Mahavira Hanuman is chanted."
+        },
+        {
+          "label": "Chaupai 25",
+          "te": "నాసై రోగ హరై సబ పీరా ।\nజపత నిరంతర హనుమత వీరా ॥ 25 ॥",
+          "sa": "नासै रोग हरै सब पीरा ।\nजपत निरंतर हनुमत वीरा ॥ 25 ॥",
+          "en": "Nasai roga harai saba pira |\nJapata nirantara Hanumata vira || 25 ||",
+          "meaningEn": "Ailments vanish and suffering dissolves for those who steadfastly chant the brave name of Hanuman."
+        },
+        {
+          "label": "Chaupai 26",
+          "te": "సంకట సే హనుమాన ఛుడావై ।\nమన క్రమ వచన ధ్యాన జో లావై ॥ 26 ॥",
+          "sa": "संकट से हनुमान छुडावै ।\nमन क्रम वचन ध्यान जो लावै ॥ 26 ॥",
+          "en": "Sankata se Hanumana chhudavai |\nMana krama vachana dhyana jo lavai || 26 ||",
+          "meaningEn": "Hanuman rescues from every calamity those who meditate on Him in thought, word, and deed."
+        },
+        {
+          "label": "Chaupai 27",
+          "te": "సబ పర రామ తపస్వీ రాజా ।\nతినకే కాజ సకల తుమ సాజా ॥ 27 ॥",
+          "sa": "सब पर राम तपस्वी राजा ।\nतिनके काज सकल तुम साजा ॥ 27 ॥",
+          "en": "Saba para Rama tapasvi raja |\nTinake kaja sakala tuma saja || 27 ||",
+          "meaningEn": "Above all reigns Sri Rama, the supreme ascetic king; You fulfilled every mission for Him."
+        },
+        {
+          "label": "Chaupai 28",
+          "te": "ఔర మనోరథ జో కోయి లావై ।\nతాసు అమిత జీవన ఫల పావై ॥ 28 ॥",
+          "sa": "और मनोरथ जो कोयि लावै ।\nतासु अमित जीवन फल पावै ॥ 28 ॥",
+          "en": "Aura manoratha jo koyi lavai |\nTasu amita jivana phala pavai || 28 ||",
+          "meaningEn": "Whoever brings pure desires to You receives abundant, fulfilling blessings in life."
+        },
+        {
+          "label": "Chaupai 29",
+          "te": "చారో యుగ ప్రతాప తుమ్హారా ।\nహై పరసిద్ధ జగత ఉజియారా ॥ 29 ॥",
+          "sa": "चारो युग प्रताप तुम्हारा ।\nहै परसिद्ध जगत उजियारा ॥ 29 ॥",
+          "en": "Charo yuga pratapa tumhara |\nHai parasiddha jagata ujiyara || 29 ||",
+          "meaningEn": "Across all four Yugas Your glory shines renowned, bringing light to the entire universe."
+        },
+        {
+          "label": "Chaupai 30",
+          "te": "సాధు సంత కే తుమ రఖవారే ।\nఅసుర నికందన రామ దులారే ॥ 30 ॥",
+          "sa": "साधु संत के तुम रखवारे ।\nअसुर निकंदन राम दुलारे ॥ 30 ॥",
+          "en": "Sadhu santa ke tuma rakhavare |\nAsura nikandana Rama dulare || 30 ||",
+          "meaningEn": "You are the protector of saints and sages, vanquisher of evil, and beloved of Sri Rama."
+        },
+        {
+          "label": "Chaupai 31",
+          "te": "అష్టసిద్ధి నవ నిధి కే దాతా ।\nఅస వర దీన్హ జానకీ మాతా ॥ 31 ॥",
+          "sa": "अष्टसिद्धि नव निधि के दाता ।\nअस वर दीन्ह जानकी माता ॥ 31 ॥",
+          "en": "Ashtasiddhi nava nidhi ke data |\nAsa vara dinha Janaki mata || 31 ||",
+          "meaningEn": "Mother Janaki blessed You with the boon to bestow the eight siddhis and nine treasures."
+        },
+        {
+          "label": "Chaupai 32",
+          "te": "రామ రసాయన తుమ్హరే పాసా ।\nసదా రహో రఘుపతి కే దాసా ॥ 32 ॥",
+          "sa": "राम रसायन तुम्हरे पासा ।\nसदा रहो रघुपति के दासा ॥ 32 ॥",
+          "en": "Rama rasayana tumhare pasa |\nSada raho Raghupati ke dasa || 32 ||",
+          "meaningEn": "You possess the nectar-essence of devotion to Sri Rama, serving forever as His humble devotee."
+        },
+        {
+          "label": "Chaupai 33",
+          "te": "తుమ్హరే భజన రామకో పావై ।\nజన్మ జన్మ కే దుఖ బిసరావై ॥ 33 ॥",
+          "sa": "तुम्हरे भजन रामको पावै ।\nजन्म जन्म के दुख बिसरावै ॥ 33 ॥",
+          "en": "Tumhare bhajana Ramako pavai |\nJanma janma ke dukha bisaravai || 33 ||",
+          "meaningEn": "Through singing Your praises one attains Sri Rama and forgets the sorrows of countless lifetimes."
+        },
+        {
+          "label": "Chaupai 34",
+          "te": "అంత కాల రఘుపతి పురజాయీ ।\nజహాం జన్మ హరిభక్త కహాయీ ॥ 34 ॥",
+          "sa": "अंत काल रघुपति पुरजायी ।\nजहां जन्म हरिभक्त कहायी ॥ 34 ॥",
+          "en": "Anta kala Raghupati purajayi |\nJaham janma Haribhakta kahayi || 34 ||",
+          "meaningEn": "At life's end one reaches the abode of Sri Rama, and wherever reborn is known as a devotee of Hari."
+        },
+        {
+          "label": "Chaupai 35",
+          "te": "ఔర దేవతా చిత్త న ధరయీ ।\nహనుమత సేయి సర్వ సుఖ కరయీ ॥ 35 ॥",
+          "sa": "और देवता चित्त न धरयी ।\nहनुमत सेयि सर्व सुख करयी ॥ 35 ॥",
+          "en": "Aura devata chitta na dharayi |\nHanumata seyi sarva sukha karayi || 35 ||",
+          "meaningEn": "Holding steady devotion in Hanuman alone bestows every joy and inner peace."
+        },
+        {
+          "label": "Chaupai 36",
+          "te": "సంకట కటై మిటై సబ పీరా ।\nజో సుమిరై హనుమత బల వీరా ॥ 36 ॥",
+          "sa": "संकट कटै मिटै सब पीरा ।\nजो सुमिरै हनुमत बल वीरा ॥ 36 ॥",
+          "en": "Sankata katai mitai saba pira |\nJo sumirai Hanumata bala vira || 36 ||",
+          "meaningEn": "Troubles dissolve and all pain vanishes for those who remember the mighty hero Hanuman."
+        },
+        {
+          "label": "Chaupai 37",
+          "te": "జై జై జై హనుమాన గోసాయీ ।\nకృపా కరహు గురుదేవ కీ నాయీ ॥ 37 ॥",
+          "sa": "जै जै जै हनुमान गोसायी ।\nकृपा करहु गुरुदेव की नायी ॥ 37 ॥",
+          "en": "Jai jai jai Hanumana gosayi |\nKripa karahu gurudeva ki nayi || 37 ||",
+          "meaningEn": "Victory, victory, victory to Lord Hanuman! Bestow Your grace upon us like a compassionate Guru."
+        },
+        {
+          "label": "Chaupai 38",
+          "te": "యహ శత వార పాఠ కర కోయీ ।\nఛూటహి బంది మహా సుఖ హోయీ ॥ 38 ॥",
+          "sa": "यह शत वार पाठ कर कोयी ।\nछूटहि बंदि महा सुख होयी ॥ 38 ॥",
+          "en": "Yaha shata vara patha kara koyi |\nChhutahi bandi maha sukha hoyi || 38 ||",
+          "meaningEn": "Whoever recites this hymn a hundred times with devotion is freed from bondage and attains great bliss."
+        },
+        {
+          "label": "Chaupai 39",
+          "te": "జో యహ పఢై హనుమాన చాలీసా ।\nహోయ సిద్ధి సాఖీ గౌరీశా ॥ 39 ॥",
+          "sa": "जो यह पढै हनुमान चालीसा ।\nहोय सिद्धि साखी गौरीशा ॥ 39 ॥",
+          "en": "Jo yaha padhai Hanumana Chalisa |\nHoya siddhi sakhi Gaurisha || 39 ||",
+          "meaningEn": "Whoever reads this Hanuman Chalisa attains spiritual fulfillment—Lord Shiva Himself bears witness."
+        },
+        {
+          "label": "Chaupai 40",
+          "te": "తులసీదాస సదా హరి చేరా ।\nకీజై నాథ హృదయ మహ డేరా ॥ 40 ॥",
+          "sa": "तुलसीदास सदा हरि चेरा ।\nकीजै नाथ हृदय मह डेरा ॥ 40 ॥",
+          "en": "Tulasidasa sada Hari chera |\nKijai natha hridaya maha dera || 40 ||",
+          "meaningEn": "Tulsidas is forever the humble servant of Hari; O Lord, please make my heart Your permanent abode."
+        },
         {
           "label": "Closing Doha & Jai",
           "te": "పవన తనయ సంకట హరణ - మంగళ మూరతి రూప్ ।\nరామ లఖన సీతా సహిత - హృదయ బసహు సురభూప్ ॥\nసియావర రామచంద్రకీ జయ । పవనసుత హనుమానకీ జయ । బోలో భాయీ సబ సంతనకీ జయ ।",
           "sa": "पवन तनय संकट हरण - मंगल मूरति रूप् ।\nराम लखन सीता सहित - हृदय बसहु सुरभूप् ॥\nसियावर रामचंद्रकी जय । पवनसुत हनुमानकी जय । बोलो भायी सब संतनकी जय ।",
           "en": "Pavana tanaya sankata harana - mangala murati rup |\nRama Lakhana Sita sahita - hridaya basahu surabhup ||\nSiyavara Ramachandra ki jai | Pavanasuta Hanuman ki jai | Bolo bhai saba santan ki jai |",
           "meaningEn": "O son of Vayu, remover of distress and embodiment of auspiciousness—dwell in my heart forever with Sri Rama, Lakshmana, and Mother Sita!"
+        }
+      ]
+    },
+    {
+      "cat": "ASHTOTTARA",
+      "complete": true,
+      "author": "Traditional Ramayana / Agama",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Anjaneya Ashtottara Shatanamavali (108 Names)",
+      "titleTe": "శ్రీ ఆంజనేయ (హనుమ) అష్టోత్తర శతనామావళి (108 నామాలు)",
+      "meaningEn": "The 108 sacred names of Lord Hanuman for Tuesday/Saturday Sindoora or Tulasi Archana.",
+      "meaningTe": "శ్రీ ఆంజనేయ స్వామి 108 పవిత్ర నామావళి — మంగళ/శనివారపు అర్చనకు ఉత్తమం.",
+      "entries": [
+        {
+          "label": "Nama 1",
+          "te": "ఓం శ్రీ ఆంజనేయాయ నమః",
+          "sa": "ॐ श्री आंजनेयाय नमः",
+          "en": "om shree aamjaneyaaya namah"
+        },
+        {
+          "label": "Nama 2",
+          "te": "ఓం మహావీరాయ నమః",
+          "sa": "ॐ महावीराय नमः",
+          "en": "om mahaaveeraaya namah"
+        },
+        {
+          "label": "Nama 3",
+          "te": "ఓం హనుమతే నమః",
+          "sa": "ॐ हनुमते नमः",
+          "en": "om hanumate namah"
+        },
+        {
+          "label": "Nama 4",
+          "te": "ఓం మారుతాత్మజాయ నమః",
+          "sa": "ॐ मारुतात्मजाय नमः",
+          "en": "om maarutaatmajaaya namah"
+        },
+        {
+          "label": "Nama 5",
+          "te": "ఓం తత్త్వజ్ఞానప్రదాయ నమః",
+          "sa": "ॐ तत्त्वज्ञानप्रदाय नमः",
+          "en": "om tattvajnyaanapradaaya namah"
+        },
+        {
+          "label": "Nama 6",
+          "te": "ఓం సీతాదేవీముద్రాప్రదాయకాయ నమః",
+          "sa": "ॐ सीतादेवीमुद्राप्रदायकाय नमः",
+          "en": "om seetaadeveemudraapradaayakaaya namah"
+        },
+        {
+          "label": "Nama 7",
+          "te": "ఓం అశోకవనికాచ్ఛేత్రే నమః",
+          "sa": "ॐ अशोकवनिकाच्छेत्रे नमः",
+          "en": "om ashokavanikaachchhetre namah"
+        },
+        {
+          "label": "Nama 8",
+          "te": "ఓం సర్వమాయావిభంజనాయ నమః",
+          "sa": "ॐ सर्वमायाविभंजनाय नमः",
+          "en": "om sarvamaayaavibhamjanaaya namah"
+        },
+        {
+          "label": "Nama 9",
+          "te": "ఓం సర్వబంధవిమోక్త్రే నమః",
+          "sa": "ॐ सर्वबंधविमोक्त्रे नमः",
+          "en": "om sarvabamdhavimoktre namah"
+        },
+        {
+          "label": "Nama 10",
+          "te": "ఓం రక్షోవిధ్వంసకారకాయ నమః",
+          "sa": "ॐ रक्षोविध्वंसकारकाय नमः",
+          "en": "om rakshovidhvamsakaarakaaya namah"
+        },
+        {
+          "label": "Nama 11",
+          "te": "ఓం పరవిద్యాపరీహారాయ నమః",
+          "sa": "ॐ परविद्यापरीहाराय नमः",
+          "en": "om paravidyaapareehaaraaya namah"
+        },
+        {
+          "label": "Nama 12",
+          "te": "ఓం పరశౌర్యవినాశనాయ నమః",
+          "sa": "ॐ परशौर्यविनाशनाय नमः",
+          "en": "om parashauryavinaashanaaya namah"
+        },
+        {
+          "label": "Nama 13",
+          "te": "ఓం పరమంత్రనిరాకర్త్రే నమః",
+          "sa": "ॐ परमंत्रनिराकर्त्रे नमः",
+          "en": "om paramamtraniraakartre namah"
+        },
+        {
+          "label": "Nama 14",
+          "te": "ఓం పరయంత్రప్రభేదకాయ నమః",
+          "sa": "ॐ परयंत्रप्रभेदकाय नमः",
+          "en": "om parayamtraprabhedakaaya namah"
+        },
+        {
+          "label": "Nama 15",
+          "te": "ఓం సర్వగ్రహవినాశినే నమః",
+          "sa": "ॐ सर्वग्रहविनाशिने नमः",
+          "en": "om sarvagrahavinaashine namah"
+        },
+        {
+          "label": "Nama 16",
+          "te": "ఓం భీమసేనసహాయకృతే నమః",
+          "sa": "ॐ भीमसेनसहायकृते नमः",
+          "en": "om bheemasenasahaayakrite namah"
+        },
+        {
+          "label": "Nama 17",
+          "te": "ఓం సర్వదుఃఖహరాయ నమః",
+          "sa": "ॐ सर्वदुःखहराय नमः",
+          "en": "om sarvaduhkhaharaaya namah"
+        },
+        {
+          "label": "Nama 18",
+          "te": "ఓం సర్వలోకచారిణే నమః",
+          "sa": "ॐ सर्वलोकचारिणे नमः",
+          "en": "om sarvalokachaarine namah"
+        },
+        {
+          "label": "Nama 19",
+          "te": "ఓం మనోజవాయ నమః",
+          "sa": "ॐ मनोजवाय नमः",
+          "en": "om manojavaaya namah"
+        },
+        {
+          "label": "Nama 20",
+          "te": "ఓం పారిజాతద్రుమూలస్థాయ నమః",
+          "sa": "ॐ पारिजातद्रुमूलस्थाय नमः",
+          "en": "om paarijaatadrumoolasthaaya namah"
+        },
+        {
+          "label": "Nama 21",
+          "te": "ఓం సర్వమంత్రస్వరూపవతే నమః",
+          "sa": "ॐ सर्वमंत्रस्वरूपवते नमः",
+          "en": "om sarvamamtrasvaroopavate namah"
+        },
+        {
+          "label": "Nama 22",
+          "te": "ఓం సర్వతంత్రస్వరూపిణే నమః",
+          "sa": "ॐ सर्वतंत्रस्वरूपिणे नमः",
+          "en": "om sarvatamtrasvaroopine namah"
+        },
+        {
+          "label": "Nama 23",
+          "te": "ఓం సర్వయంత్రాత్మకాయ నమః",
+          "sa": "ॐ सर्वयंत्रात्मकाय नमः",
+          "en": "om sarvayamtraatmakaaya namah"
+        },
+        {
+          "label": "Nama 24",
+          "te": "ఓం కపీశ్వరాయ నమః",
+          "sa": "ॐ कपीश्वराय नमः",
+          "en": "om kapeeshvaraaya namah"
+        },
+        {
+          "label": "Nama 25",
+          "te": "ఓం మహాకాయాయ నమః",
+          "sa": "ॐ महाकायाय नमः",
+          "en": "om mahaakaayaaya namah"
+        },
+        {
+          "label": "Nama 26",
+          "te": "ఓం సర్వరోగహరాయ నమః",
+          "sa": "ॐ सर्वरोगहराय नमः",
+          "en": "om sarvarogaharaaya namah"
+        },
+        {
+          "label": "Nama 27",
+          "te": "ఓం ప్రభవే నమః",
+          "sa": "ॐ प्रभवे नमः",
+          "en": "om prabhave namah"
+        },
+        {
+          "label": "Nama 28",
+          "te": "ఓం బలసిద్ధికరాయ నమః",
+          "sa": "ॐ बलसिद्धिकराय नमः",
+          "en": "om balasiddhikaraaya namah"
+        },
+        {
+          "label": "Nama 29",
+          "te": "ఓం సర్వవిద్యాసంపత్ప్రదాయకాయ నమః",
+          "sa": "ॐ सर्वविद्यासंपत्प्रदायकाय नमः",
+          "en": "om sarvavidyaasampatpradaayakaaya namah"
+        },
+        {
+          "label": "Nama 30",
+          "te": "ఓం కపిసేనానాయకాయ నమః",
+          "sa": "ॐ कपिसेनानायकाय नमः",
+          "en": "om kapisenaanaayakaaya namah"
+        },
+        {
+          "label": "Nama 31",
+          "te": "ఓం భవిష్యచ్చతురాననాయ నమః",
+          "sa": "ॐ भविष्यच्चतुराननाय नमः",
+          "en": "om bhavishyachchaturaananaaya namah"
+        },
+        {
+          "label": "Nama 32",
+          "te": "ఓం కుమారబ్రహ్మచారిణే నమః",
+          "sa": "ॐ कुमारब्रह्मचारिणे नमः",
+          "en": "om kumaarabrahmachaarine namah"
+        },
+        {
+          "label": "Nama 33",
+          "te": "ఓం రత్నకుండలదీప్తిమతే నమః",
+          "sa": "ॐ रत्नकुंडलदीप्तिमते नमः",
+          "en": "om ratnakumdaladeeptimate namah"
+        },
+        {
+          "label": "Nama 34",
+          "te": "ఓం సంచలద్వాలసన్నద్ధలంబమానశిఖోజ్జ్వలాయ నమః",
+          "sa": "ॐ संचलद्वालसन्नद्धलंबमानशिखोज्ज्वलाय नमः",
+          "en": "om samchaladvaalasannaddhalambamaanashikhojjvalaaya namah"
+        },
+        {
+          "label": "Nama 35",
+          "te": "ఓం గంధర్వవిద్యాతత్త్వజ్ఞాయ నమః",
+          "sa": "ॐ गंधर्वविद्यातत्त्वज्ञाय नमः",
+          "en": "om gamdharvavidyaatattvajnyaaya namah"
+        },
+        {
+          "label": "Nama 36",
+          "te": "ఓం మహాబలపరాక్రమాయ నమః",
+          "sa": "ॐ महाबलपराक्रमाय नमः",
+          "en": "om mahaabalaparaakramaaya namah"
+        },
+        {
+          "label": "Nama 37",
+          "te": "ఓం కారాగృహవిమోక్త్రే నమః",
+          "sa": "ॐ कारागृहविमोक्त्रे नमः",
+          "en": "om kaaraagrihavimoktre namah"
+        },
+        {
+          "label": "Nama 38",
+          "te": "ఓం శృంఖలాబంధమోచకాయ నమః",
+          "sa": "ॐ शृंखलाबंधमोचकाय नमः",
+          "en": "om shrimkhalaabamdhamochakaaya namah"
+        },
+        {
+          "label": "Nama 39",
+          "te": "ఓం సాగరోత్తారకాయ నమః",
+          "sa": "ॐ सागरोत्तारकाय नमः",
+          "en": "om saagarottaarakaaya namah"
+        },
+        {
+          "label": "Nama 40",
+          "te": "ఓం ప్రాజ్ఞాయ నమః",
+          "sa": "ॐ प्राज्ञाय नमः",
+          "en": "om praajnyaaya namah"
+        },
+        {
+          "label": "Nama 41",
+          "te": "ఓం రామదూతాయ నమః",
+          "sa": "ॐ रामदूताय नमः",
+          "en": "om raamadootaaya namah"
+        },
+        {
+          "label": "Nama 42",
+          "te": "ఓం ప్రతాపవతే నమః",
+          "sa": "ॐ प्रतापवते नमः",
+          "en": "om prataapavate namah"
+        },
+        {
+          "label": "Nama 43",
+          "te": "ఓం వానరాయ నమః",
+          "sa": "ॐ वानराय नमः",
+          "en": "om vaanaraaya namah"
+        },
+        {
+          "label": "Nama 44",
+          "te": "ఓం కేసరీసుతాయ నమః",
+          "sa": "ॐ केसरीसुताय नमः",
+          "en": "om kesareesutaaya namah"
+        },
+        {
+          "label": "Nama 45",
+          "te": "ఓం సీతాశోకనివారకాయ నమః",
+          "sa": "ॐ सीताशोकनिवारकाय नमः",
+          "en": "om seetaashokanivaarakaaya namah"
+        },
+        {
+          "label": "Nama 46",
+          "te": "ఓం అంజనాగర్భసంభూతాయ నమః",
+          "sa": "ॐ अंजनागर्भसंभूताय नमः",
+          "en": "om amjanaagarbhasambhootaaya namah"
+        },
+        {
+          "label": "Nama 47",
+          "te": "ఓం బాలార్కసదృశాననాయ నమః",
+          "sa": "ॐ बालार्कसदृशाननाय नमः",
+          "en": "om baalaarkasadrishaananaaya namah"
+        },
+        {
+          "label": "Nama 48",
+          "te": "ఓం విభీషణప్రియకరాయ నమః",
+          "sa": "ॐ विभीषणप्रियकराय नमः",
+          "en": "om vibheeshanapriyakaraaya namah"
+        },
+        {
+          "label": "Nama 49",
+          "te": "ఓం దశగ్రీవకులాంతకాయ నమః",
+          "sa": "ॐ दशग्रीवकुलांतकाय नमः",
+          "en": "om dashagreevakulaamtakaaya namah"
+        },
+        {
+          "label": "Nama 50",
+          "te": "ఓం లక్ష్మణప్రాణదాత్రే నమః",
+          "sa": "ॐ लक्ष्मणप्राणदात्रे नमः",
+          "en": "om lakshmanapraanadaatre namah"
+        },
+        {
+          "label": "Nama 51",
+          "te": "ఓం వజ్రకాయాయ నమః",
+          "sa": "ॐ वज्रकायाय नमः",
+          "en": "om vajrakaayaaya namah"
+        },
+        {
+          "label": "Nama 52",
+          "te": "ఓం మహాద్యుతయే నమః",
+          "sa": "ॐ महाद्युतये नमः",
+          "en": "om mahaadyutaye namah"
+        },
+        {
+          "label": "Nama 53",
+          "te": "ఓం చిరంజీవినే నమః",
+          "sa": "ॐ चिरंजीविने नमः",
+          "en": "om chiramjeevine namah"
+        },
+        {
+          "label": "Nama 54",
+          "te": "ఓం రామభక్తాయ నమః",
+          "sa": "ॐ रामभक्ताय नमः",
+          "en": "om raamabhaktaaya namah"
+        },
+        {
+          "label": "Nama 55",
+          "te": "ఓం దైత్యకార్యవిఘాతకాయ నమః",
+          "sa": "ॐ दैत्यकार्यविघातकाय नमः",
+          "en": "om daityakaaryavighaatakaaya namah"
+        },
+        {
+          "label": "Nama 56",
+          "te": "ఓం అక్షహంత్రే నమః",
+          "sa": "ॐ अक्षहंत्रे नमः",
+          "en": "om akshahamtre namah"
+        },
+        {
+          "label": "Nama 57",
+          "te": "ఓం కాంచనాభాయ నమః",
+          "sa": "ॐ कांचनाभाय नमः",
+          "en": "om kaamchanaabhaaya namah"
+        },
+        {
+          "label": "Nama 58",
+          "te": "ఓం పంచవక్త్రాయ నమః",
+          "sa": "ॐ पंचवक्त्राय नमः",
+          "en": "om pamchavaktraaya namah"
+        },
+        {
+          "label": "Nama 59",
+          "te": "ఓం మహాతపసే నమః",
+          "sa": "ॐ महातपसे नमः",
+          "en": "om mahaatapase namah"
+        },
+        {
+          "label": "Nama 60",
+          "te": "ఓం లంకిణీభంజనాయ నమః",
+          "sa": "ॐ लंकिणीभंजनाय नमः",
+          "en": "om lamkineebhamjanaaya namah"
+        },
+        {
+          "label": "Nama 61",
+          "te": "ఓం శ్రీమతే నమః",
+          "sa": "ॐ श्रीमते नमः",
+          "en": "om shreemate namah"
+        },
+        {
+          "label": "Nama 62",
+          "te": "ఓం సింహికాప్రాణభంజనాయ నమః",
+          "sa": "ॐ सिंहिकाप्राणभंजनाय नमः",
+          "en": "om simhikaapraanabhamjanaaya namah"
+        },
+        {
+          "label": "Nama 63",
+          "te": "ఓం గంధమాదనశైలస్థాయ నమః",
+          "sa": "ॐ गंधमादनशैलस्थाय नमः",
+          "en": "om gamdhamaadanashailasthaaya namah"
+        },
+        {
+          "label": "Nama 64",
+          "te": "ఓం లంకాపురవిదాహకాయ నమః",
+          "sa": "ॐ लंकापुरविदाहकाय नमः",
+          "en": "om lamkaapuravidaahakaaya namah"
+        },
+        {
+          "label": "Nama 65",
+          "te": "ఓం సుగ్రీవసచివాయ నమః",
+          "sa": "ॐ सुग्रीवसचिवाय नमः",
+          "en": "om sugreevasachivaaya namah"
+        },
+        {
+          "label": "Nama 66",
+          "te": "ఓం ధీరాయ నమః",
+          "sa": "ॐ धीराय नमः",
+          "en": "om dheeraaya namah"
+        },
+        {
+          "label": "Nama 67",
+          "te": "ఓం శూరాయ నమః",
+          "sa": "ॐ शूराय नमः",
+          "en": "om shooraaya namah"
+        },
+        {
+          "label": "Nama 68",
+          "te": "ఓం దైత్యకులాంతకాయ నమః",
+          "sa": "ॐ दैत्यकुलांतकाय नमः",
+          "en": "om daityakulaamtakaaya namah"
+        },
+        {
+          "label": "Nama 69",
+          "te": "ఓం సురార్చితాయ నమః",
+          "sa": "ॐ सुरार्चिताय नमः",
+          "en": "om suraarchitaaya namah"
+        },
+        {
+          "label": "Nama 70",
+          "te": "ఓం మహాతేజసే నమః",
+          "sa": "ॐ महातेजसे नमः",
+          "en": "om mahaatejase namah"
+        },
+        {
+          "label": "Nama 71",
+          "te": "ఓం రామచూడామణిప్రదాయ నమః",
+          "sa": "ॐ रामचूडामणिप्रदाय नमः",
+          "en": "om raamachoodaamanipradaaya namah"
+        },
+        {
+          "label": "Nama 72",
+          "te": "ఓం కామరూపిణే నమః",
+          "sa": "ॐ कामरूपिणे नमः",
+          "en": "om kaamaroopine namah"
+        },
+        {
+          "label": "Nama 73",
+          "te": "ఓం పింగళాక్షాయ నమః",
+          "sa": "ॐ पिंगळाक्षाय नमः",
+          "en": "om pimgalaakshaaya namah"
+        },
+        {
+          "label": "Nama 74",
+          "te": "ఓం వార్ధిమైనాకపూజితాయ నమః",
+          "sa": "ॐ वार्धिमैनाकपूजिताय नमः",
+          "en": "om vaardhimainaakapoojitaaya namah"
+        },
+        {
+          "label": "Nama 75",
+          "te": "ఓం కబళీకృతమార్తాండమండలాయ నమః",
+          "sa": "ॐ कबळीकृतमार्तांडमंडलाय नमः",
+          "en": "om kabaleekritamaartaamdamamdalaaya namah"
+        },
+        {
+          "label": "Nama 76",
+          "te": "ఓం విజితేంద్రియాయ నమః",
+          "sa": "ॐ विजितेंद्रियाय नमः",
+          "en": "om vijitemdriyaaya namah"
+        },
+        {
+          "label": "Nama 77",
+          "te": "ఓం రామసుగ్రీవసంధాత్రే నమః",
+          "sa": "ॐ रामसुग्रीवसंधात्रे नमः",
+          "en": "om raamasugreevasamdhaatre namah"
+        },
+        {
+          "label": "Nama 78",
+          "te": "ఓం మహిరావణమర్దనాయ నమః",
+          "sa": "ॐ महिरावणमर्दनाय नमः",
+          "en": "om mahiraavanamardanaaya namah"
+        },
+        {
+          "label": "Nama 79",
+          "te": "ఓం స్ఫటికాభాయ నమః",
+          "sa": "ॐ स्फटिकाभाय नमः",
+          "en": "om sphatikaabhaaya namah"
+        },
+        {
+          "label": "Nama 80",
+          "te": "ఓం వాగధీశాయ నమః",
+          "sa": "ॐ वागधीशाय नमः",
+          "en": "om vaagadheeshaaya namah"
+        },
+        {
+          "label": "Nama 81",
+          "te": "ఓం నవవ్యాకృతిపండితాయ నమః",
+          "sa": "ॐ नवव्याकृतिपंडिताय नमः",
+          "en": "om navavyaakritipamditaaya namah"
+        },
+        {
+          "label": "Nama 82",
+          "te": "ఓం చతుర్బాహవే నమః",
+          "sa": "ॐ चतुर्बाहवे नमः",
+          "en": "om chaturbaahave namah"
+        },
+        {
+          "label": "Nama 83",
+          "te": "ఓం దీనబంధవే నమః",
+          "sa": "ॐ दीनबंधवे नमः",
+          "en": "om deenabamdhave namah"
+        },
+        {
+          "label": "Nama 84",
+          "te": "ఓం మహాత్మనే నమః",
+          "sa": "ॐ महात्मने नमः",
+          "en": "om mahaatmane namah"
+        },
+        {
+          "label": "Nama 85",
+          "te": "ఓం భక్తవత్సలాయ నమః",
+          "sa": "ॐ भक्तवत्सलाय नमः",
+          "en": "om bhaktavatsalaaya namah"
+        },
+        {
+          "label": "Nama 86",
+          "te": "ఓం సంజీవననగాహర్త్రే నమః",
+          "sa": "ॐ संजीवननगाहर्त्रे नमः",
+          "en": "om samjeevananagaahartre namah"
+        },
+        {
+          "label": "Nama 87",
+          "te": "ఓం శుచయే నమః",
+          "sa": "ॐ शुचये नमः",
+          "en": "om shuchaye namah"
+        },
+        {
+          "label": "Nama 88",
+          "te": "ఓం వాగ్మినే నమః",
+          "sa": "ॐ वाग्मिने नमः",
+          "en": "om vaagmine namah"
+        },
+        {
+          "label": "Nama 89",
+          "te": "ఓం దృఢవ్రతాయ నమః",
+          "sa": "ॐ दृढव्रताय नमः",
+          "en": "om dridhavrataaya namah"
+        },
+        {
+          "label": "Nama 90",
+          "te": "ఓం కాలనేమిప్రమథనాయ నమః",
+          "sa": "ॐ कालनेमिप्रमथनाय नमः",
+          "en": "om kaalanemipramathanaaya namah"
+        },
+        {
+          "label": "Nama 91",
+          "te": "ఓం హరిమర్కటమర్కటాయ నమః",
+          "sa": "ॐ हरिमर्कटमर्कटाय नमः",
+          "en": "om harimarkatamarkataaya namah"
+        },
+        {
+          "label": "Nama 92",
+          "te": "ఓం దాంతాయ నమః",
+          "sa": "ॐ दांताय नमः",
+          "en": "om daamtaaya namah"
+        },
+        {
+          "label": "Nama 93",
+          "te": "ఓం శాంతాయ నమః",
+          "sa": "ॐ शांताय नमः",
+          "en": "om shaamtaaya namah"
+        },
+        {
+          "label": "Nama 94",
+          "te": "ఓం ప్రసన్నాత్మనే నమః",
+          "sa": "ॐ प्रसन्नात्मने नमः",
+          "en": "om prasannaatmane namah"
+        },
+        {
+          "label": "Nama 95",
+          "te": "ఓం శతకంఠమదాపహృతే నమః",
+          "sa": "ॐ शतकंठमदापहृते नमः",
+          "en": "om shatakamthamadaapahrite namah"
+        },
+        {
+          "label": "Nama 96",
+          "te": "ఓం యోగినే నమః",
+          "sa": "ॐ योगिने नमः",
+          "en": "om yogine namah"
+        },
+        {
+          "label": "Nama 97",
+          "te": "ఓం రామకథాలోలాయ నమః",
+          "sa": "ॐ रामकथालोलाय नमः",
+          "en": "om raamakathaalolaaya namah"
+        },
+        {
+          "label": "Nama 98",
+          "te": "ఓం సీతాన్వేషణపండితాయ నమః",
+          "sa": "ॐ सीतान्वेषणपंडिताय नमः",
+          "en": "om seetaanveshanapamditaaya namah"
+        },
+        {
+          "label": "Nama 99",
+          "te": "ఓం వజ్రదంష్ట్రాయ నమః",
+          "sa": "ॐ वज्रदंष्ट्राय नमः",
+          "en": "om vajradamshtraaya namah"
+        },
+        {
+          "label": "Nama 100",
+          "te": "ఓం వజ్రనఖాయ నమః",
+          "sa": "ॐ वज्रनखाय नमः",
+          "en": "om vajranakhaaya namah"
+        },
+        {
+          "label": "Nama 101",
+          "te": "ఓం రుద్రవీర్యసముద్భవాయ నమః",
+          "sa": "ॐ रुद्रवीर्यसमुद्भवाय नमः",
+          "en": "om rudraveeryasamudbhavaaya namah"
+        },
+        {
+          "label": "Nama 102",
+          "te": "ఓం ఇంద్రజిత్ప్రహితామోఘబ్రహ్మాస్త్రవినివారకాయ నమః",
+          "sa": "ॐ इंद्रजित्प्रहितामोघब्रह्मास्त्रविनिवारकाय नमः",
+          "en": "om imdrajitprahitaamoghabrahmaastravinivaarakaaya namah"
+        },
+        {
+          "label": "Nama 103",
+          "te": "ఓం పార్థధ్వజాగ్రసంవాసినే నమః",
+          "sa": "ॐ पार्थध्वजाग्रसंवासिने नमः",
+          "en": "om paarthadhvajaagrasamvaasine namah"
+        },
+        {
+          "label": "Nama 104",
+          "te": "ఓం శరపంజరభేదకాయ నమః",
+          "sa": "ॐ शरपंजरभेदकाय नमः",
+          "en": "om sharapamjarabhedakaaya namah"
+        },
+        {
+          "label": "Nama 105",
+          "te": "ఓం దశబాహవే నమః",
+          "sa": "ॐ दशबाहवे नमः",
+          "en": "om dashabaahave namah"
+        },
+        {
+          "label": "Nama 106",
+          "te": "ఓం లోకపూజ్యాయ నమః",
+          "sa": "ॐ लोकपूज्याय नमः",
+          "en": "om lokapoojyaaya namah"
+        },
+        {
+          "label": "Nama 107",
+          "te": "ఓం జాంబవత్ప్రీతివర్ధనాయ నమః",
+          "sa": "ॐ जांबवत्प्रीतिवर्धनाय नमः",
+          "en": "om jaambavatpreetivardhanaaya namah"
+        },
+        {
+          "label": "Nama 108",
+          "te": "ఓం సీతాసమేతశ్రీరామపాదసేవాధురంధరాయ నమః",
+          "sa": "ॐ सीतासमेतश्रीरामपादसेवाधुरंधराय नमः",
+          "en": "om seetaasametashreeraamapaadasevaadhuramdharaaya namah"
         }
       ]
     },

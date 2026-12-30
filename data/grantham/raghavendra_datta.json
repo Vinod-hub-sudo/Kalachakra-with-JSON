@@ -6,6 +6,249 @@
   "items": [
     {
       "cat": "SLOKA",
+      "complete": true,
+      "author": "Sri Appannacharya",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Raghavendra Stotram (Complete — 32 Slokas & Phalashruti)",
+      "titleTe": "శ్రీ రాఘవేంద్ర స్తోత్రం (సంపూర్ణం — 32 శ్లోకాలు & ఫలశృతి)",
+      "meaningEn": "The complete hymn composed by disciple Sri Appannacharya honoring Mantralaya Sri Raghavendra Swamy.",
+      "meaningTe": "మంత్రాలయ శ్రీ రాఘవేంద్ర స్వామిపై అప్పణ్ణాచార్యుల సంపూర్ణ స్తోత్రం.",
+      "entries": [
+        {
+          "label": "Sloka 1",
+          "te": "శ్రీపూర్ణబోధగురుతీర్థపయోబ్ధిపారా\nకామారిమాక్షవిషమాక్షశిరః స్పృశంతీ ।\nపూర్వోత్తరామితతరంగచరత్సుహంసా\nదేవాళిసేవితపరాంఘ్రిపయోజలగ్నా ॥ 1 ॥",
+          "sa": "श्रीपूर्णबोधगुरुतीर्थपयोब्धिपारा\nकामारिमाक्षविषमाक्षशिरः स्पृशंती ।\nपूर्वोत्तरामिततरंगचरत्सुहंसा\nदेवाळिसेवितपरांघ्रिपयोजलग्ना ॥ 1 ॥",
+          "en": "shreepoornabodhaguruteerthapayobdhipaaraa\nkaamaarimaakshavishamaakshashirah sprishamtee |\npoorvottaraamitataramgacharatsuhamsaa\ndevaalisevitaparaamghripayojalagnaa || 1 ||",
+          "meaningEn": "Opening praise comparing Guru Raghavendra’s sacred eloquence to a boundless celestial river originating from Madhvacharya (Purnabodha)."
+        },
+        {
+          "label": "Sloka 2",
+          "te": "జీవేశభేదగుణపూర్తిజగత్సుసత్త్వ-\n-నీచోచ్చభావముఖనక్రగణైః సమేతా ।\nదుర్వాద్యజాపతిగిళైర్గురురాఘవేంద్ర-\n-వాగ్దేవతాసరిదముం విమలీ కరోతు ॥ 2 ॥",
+          "sa": "जीवेशभेदगुणपूर्तिजगत्सुसत्त्व-\n-नीचोच्चभावमुखनक्रगणैः समेता ।\nदुर्वाद्यजापतिगिळैर्गुरुराघवेंद्र-\n-वाग्देवतासरिदमुं विमली करोतु ॥ 2 ॥",
+          "en": "jeeveshabhedagunapoortijagatsusattva-\n-neechochchabhaavamukhanakraganaih sametaa |\ndurvaadyajaapatigilairgururaaghavemdra-\n-vaagdevataasaridamum vimalee karotu || 2 ||",
+          "meaningEn": "May the river of Guru Raghavendra’s wisdom purify the seeker and clear all doubts."
+        },
+        {
+          "label": "Sloka 3",
+          "te": "శ్రీరాఘవేంద్రః సకలప్రదాతా\nస్వపాదకంజద్వయభక్తిమద్భ్యః ।\nఅఘాద్రిసంభేదనదృష్టివజ్రః\nక్షమాసురేంద్రోఽవతు మాం సదాఽయమ్ ॥ 3 ॥",
+          "sa": "श्रीराघवेंद्रः सकलप्रदाता\nस्वपादकंजद्वयभक्तिमद्भ्यः ।\nअघाद्रिसंभेदनदृष्टिवज्रः\nक्षमासुरेंद्रोऽवतु मां सदाऽयम् ॥ 3 ॥",
+          "en": "shreeraaghavemdrah sakalapradaataa\nsvapaadakamjadvayabhaktimadbhyah |\naghaadrisambhedanadrishtivajrah\nkshamaasuremdro'vatu maam sadaa'yam || 3 ||",
+          "meaningEn": "Sri Raghavendra grants all blessings to devotees; his glance shatters mountains of sin — may he ever protect me."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "శ్రీరాఘవేంద్రో హరిపాదకంజ-\n-నిషేవణాల్లబ్ధసమస్తసంపత్ ।\nదేవస్వభావో దివిజద్రుమోఽయ-\n-మిష్టప్రదో మే సతతం స భూయాత్ ॥ 4 ॥",
+          "sa": "श्रीराघवेंद्रो हरिपादकंज-\n-निषेवणाल्लब्धसमस्तसंपत् ।\nदेवस्वभावो दिविजद्रुमोऽय-\n-मिष्टप्रदो मे सततं स भूयात् ॥ 4 ॥",
+          "en": "shreeraaghavemdro haripaadakamja-\n-nishevanaallabdhasamastasampat |\ndevasvabhaavo divijadrumo'ya-\n-mishtaprado me satatam sa bhooyaat || 4 ||",
+          "meaningEn": "Enriched by constant service to Sri Hari’s feet, this wish-fulfilling Kalpavriksha grants all noble desires."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "భవ్యస్వరూపో భవదుఃఖతూల-\n-సంఘాగ్నిచర్యః సుఖధైర్యశాలీ ।\nసమస్తదుష్టగ్రహనిగ్రహేశో\nదురత్యయోపప్లవసింధుసేతుః ॥ 5 ॥",
+          "sa": "भव्यस्वरूपो भवदुःखतूल-\n-संघाग्निचर्यः सुखधैर्यशाली ।\nसमस्तदुष्टग्रहनिग्रहेशो\nदुरत्ययोपप्लवसिंधुसेतुः ॥ 5 ॥",
+          "en": "bhavyasvaroopo bhavaduhkhatoola-\n-samghaagnicharyah sukhadhairyashaalee |\nsamastadushtagrahanigrahesho\nduratyayopaplavasimdhusetuh || 5 ||",
+          "meaningEn": "Fire to the cotton of worldly sorrow, pacifier of adverse planetary afflictions, bridge across life’s turbulent ocean."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "నిరస్తదోషో నిరవద్యవేషః\nప్రత్యర్థిమూకత్త్వనిదానభాషః ।\nవిద్వత్పరిజ్ఞేయమహావిశేషో\nవాగ్వైఖరీనిర్జితభవ్యశేషః ॥ 6 ॥",
+          "sa": "निरस्तदोषो निरवद्यवेषः\nप्रत्यर्थिमूकत्त्वनिदानभाषः ।\nविद्वत्परिज्ञेयमहाविशेषो\nवाग्वैखरीनिर्जितभव्यशेषः ॥ 6 ॥",
+          "en": "nirastadosho niravadyaveshah\npratyarthimookattvanidaanabhaashah |\nvidvatparijnyeyamahaavishesho\nvaagvaikhareenirjitabhavyasheshah || 6 ||",
+          "meaningEn": "Spotless and faultless, eloquent beyond measure, revered deeply by scholars."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "సంతానసంపత్పరిశుద్ధభక్తి-\n-విజ్ఞానవాగ్దేహసుపాటవాదీన్ ।\nదత్వా శరీరోత్థసమస్తదోషాన్\nహత్త్వా స నోఽవ్యాద్గురురాఘవేంద్రః ॥ 7 ॥",
+          "sa": "संतानसंपत्परिशुद्धभक्ति-\n-विज्ञानवाग्देहसुपाटवादीन् ।\nदत्वा शरीरोत्थसमस्तदोषान्\nहत्त्वा स नोऽव्याद्गुरुराघवेंद्रः ॥ 7 ॥",
+          "en": "samtaanasampatparishuddhabhakti-\n-vijnyaanavaagdehasupaatavaadeen |\ndatvaa shareerotthasamastadoshaan\nhattvaa sa no'vyaadgururaaghavemdrah || 7 ||",
+          "meaningEn": "Granting progeny, prosperity, pure devotion, wisdom, and health while removing bodily ailments — may Guru Raghavendra protect us."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "యత్పాదోదకసంచయః సురనదీముఖ్యాపగాసాదితా-\n-సంఖ్యానుత్తమపుణ్యసంఘవిలసత్ప్రఖ్యాతపుణ్యావహః ।\nదుస్తాపత్రయనాశనో భువి మహావంధ్యాసుపుత్రప్రదో\nవ్యంగస్వంగసమృద్ధిదో గ్రహమహాపాపాపహస్తం శ్రయే ॥ 8 ॥",
+          "sa": "यत्पादोदकसंचयः सुरनदीमुख्यापगासादिता-\n-संख्यानुत्तमपुण्यसंघविलसत्प्रख्यातपुण्यावहः ।\nदुस्तापत्रयनाशनो भुवि महावंध्यासुपुत्रप्रदो\nव्यंगस्वंगसमृद्धिदो ग्रहमहापापापहस्तं श्रये ॥ 8 ॥",
+          "en": "yatpaadodakasamchayah suranadeemukhyaapagaasaaditaa-\n-samkhyaanuttamapunyasamghavilasatprakhyaatapunyaavahah |\ndustaapatrayanaashano bhuvi mahaavamdhyaasuputraprado\nvyamgasvamgasamriddhido grahamahaapaapaapahastam shraye || 8 ||",
+          "meaningEn": "I take refuge in him whose sacred padodaka removes the three afflictions, heals, and removes severe karmic and planetary obstacles."
+        },
+        {
+          "label": "Sloka 9",
+          "te": "యత్పాదకంజరజసా పరిభూషితాంగా\nయత్పాదపద్మమధుపాయితమానసా యే ।\nయత్పాదపద్మపరికీర్తనజీర్ణవాచ\n-స్తద్దర్శనం దురితకాననదావభూతమ్ ॥ 9 ॥",
+          "sa": "यत्पादकंजरजसा परिभूषितांगा\nयत्पादपद्ममधुपायितमानसा ये ।\nयत्पादपद्मपरिकीर्तनजीर्णवाच\n-स्तद्दर्शनं दुरितकाननदावभूतम् ॥ 9 ॥",
+          "en": "yatpaadakamjarajasaa paribhooshitaamgaa\nyatpaadapadmamadhupaayitamaanasaa ye |\nyatpaadapadmaparikeertanajeernavaacha\n-staddarshanam duritakaananadaavabhootam || 9 ||",
+          "meaningEn": "The very sight of those devoted to his lotus feet burns away the forest of past sins."
+        },
+        {
+          "label": "Sloka 10",
+          "te": "సర్వతంత్రస్వతంత్రోఽసౌ శ్రీమధ్వమతవర్ధనః\nవిజయీంద్రకరాబ్జోత్థసుధీంద్రవరపుత్రకః ॥ 10 ॥",
+          "sa": "सर्वतंत्रस्वतंत्रोऽसौ श्रीमध्वमतवर्धनः\nविजयींद्रकराब्जोत्थसुधींद्रवरपुत्रकः ॥ 10 ॥",
+          "en": "sarvatamtrasvatamtro'sau shreemadhvamatavardhanah\nvijayeemdrakaraabjotthasudheemdravaraputrakah || 10 ||",
+          "meaningEn": "Master of all scriptures, champion of Sri Madhva’s philosophy, spiritual heir of Sri Vijayendra and Sri Sudhindra."
+        },
+        {
+          "label": "Sloka 11",
+          "te": "శ్రీరాఘవేంద్రో యతిరాట్ గురుర్మే స్యాద్భయాపహః\nజ్ఞానభక్తిసుపుత్రాయుర్యశః శ్రీపుణ్యవర్ధనః ॥ 11 ॥",
+          "sa": "श्रीराघवेंद्रो यतिराट् गुरुर्मे स्याद्भयापहः\nज्ञानभक्तिसुपुत्रायुर्यशः श्रीपुण्यवर्धनः ॥ 11 ॥",
+          "en": "shreeraaghavemdro yatiraat gururme syaadbhayaapahah\njnyaanabhaktisuputraayuryashah shreepunyavardhanah || 11 ||",
+          "meaningEn": "May king of ascetics Sri Raghavendra dispel fear and increase knowledge, devotion, longevity, fame, and merit."
+        },
+        {
+          "label": "Sloka 12",
+          "te": "ప్రతివాదిజయస్వాంతభేదచిహ్నాదరో గురుః ।\nసర్వవిద్యాప్రవీణోఽన్యో రాఘవేంద్రాన్న విద్యతే ॥ 12 ॥",
+          "sa": "प्रतिवादिजयस्वांतभेदचिह्नादरो गुरुः ।\nसर्वविद्याप्रवीणोऽन्यो राघवेंद्रान्न विद्यते ॥ 12 ॥",
+          "en": "prativaadijayasvaamtabhedachihnaadaro guruh |\nsarvavidyaapraveeno'nyo raaghavemdraanna vidyate || 12 ||",
+          "meaningEn": "There is no master of all branches of learning equal to Sri Raghavendra."
+        },
+        {
+          "label": "Sloka 13",
+          "te": "అపరోక్షీకృతశ్రీశః సముపేక్షితభావజః ।\nఅపేక్షితప్రదాతాఽన్యో రాఘవేంద్రాన్న విద్యతే ॥ 13 ॥",
+          "sa": "अपरोक्षीकृतश्रीशः समुपेक्षितभावजः ।\nअपेक्षितप्रदाताऽन्यो राघवेंद्रान्न विद्यते ॥ 13 ॥",
+          "en": "aparoksheekritashreeshah samupekshitabhaavajah |\napekshitapradaataa'nyo raaghavemdraanna vidyate || 13 ||",
+          "meaningEn": "Ever absorbed in direct vision of Sri Hari, none fulfills devotees’ prayers like Sri Raghavendra."
+        },
+        {
+          "label": "Sloka 14",
+          "te": "దయాదాక్షిణ్యవైరాగ్యవాక్పాటవముఖాంకితః ।\nశాపానుగ్రహశక్తోఽన్యో రాఘవేంద్రాన్న విద్యతే ॥ 14 ॥",
+          "sa": "दयादाक्षिण्यवैराग्यवाक्पाटवमुखांकितः ।\nशापानुग्रहशक्तोऽन्यो राघवेंद्रान्न विद्यते ॥ 14 ॥",
+          "en": "dayaadaakshinyavairaagyavaakpaatavamukhaamkitah |\nshaapaanugrahashakto'nyo raaghavemdraanna vidyate || 14 ||",
+          "meaningEn": "Marked by compassion, generosity, dispassion, and eloquence — unmatched in blessing devotees."
+        },
+        {
+          "label": "Sloka 15",
+          "te": "అజ్ఞానవిస్మృతిభ్రాంతిసంశయాఽపస్మృతిక్షయాః ।\nతంద్రాకంపవచఃకౌంఠ్యముఖా యే చేంద్రియోద్భవాః ।\nదోషాస్తే నాశమాయాంతి రాఘవేంద్రప్రసాదతః ॥ 15 ॥",
+          "sa": "अज्ञानविस्मृतिभ्रांतिसंशयाऽपस्मृतिक्षयाः ।\nतंद्राकंपवचःकौंठ्यमुखा ये चेंद्रियोद्भवाः ।\nदोषास्ते नाशमायांति राघवेंद्रप्रसादतः ॥ 15 ॥",
+          "en": "ajnyaanavismritibhraamtisamshayaa'pasmritikshayaah |\ntamdraakampavachahkaumthyamukhaa ye chemdriyodbhavaah |\ndoshaaste naashamaayaamti raaghavemdraprasaadatah || 15 ||",
+          "meaningEn": "Ignorance, forgetfulness, confusion, doubt, fatigue, and speech difficulties vanish by his grace."
+        },
+        {
+          "label": "Sloka 16",
+          "te": "ఓం శ్రీరాఘవేంద్రాయ నమః ఇత్యఽష్టాక్షరమంత్రతః ।\nజపితాద్భావితాన్నిత్యం ఇష్టార్థాః స్యుర్న సంశయః ॥ 16 ॥",
+          "sa": "ॐ श्रीराघवेंद्राय नमः इत्यऽष्टाक्षरमंत्रतः ।\nजपिताद्भावितान्नित्यं इष्टार्थाः स्युर्न संशयः ॥ 16 ॥",
+          "en": "om shreeraaghavemdraaya namah itya'shtaaksharamamtratah |\njapitaadbhaavitaannityam ishtaarthaah syurna samshayah || 16 ||",
+          "meaningEn": "Chanting the 8-syllable mantra \"Om Sri Raghavendraya Namah\" daily fulfills cherished prayers without doubt."
+        },
+        {
+          "label": "Sloka 17",
+          "te": "హంతు నః కాయజాన్ దోషాన్ ఆత్మాత్మీయసముద్భవాన్ ।\nసర్వానపి పుమర్థాంశ్చ దదాతు గురురాత్మవిత్ ॥ 17 ॥",
+          "sa": "हंतु नः कायजान् दोषान् आत्मात्मीयसमुद्भवान् ।\nसर्वानपि पुमर्थांश्च ददातु गुरुरात्मवित् ॥ 17 ॥",
+          "en": "hamtu nah kaayajaan doshaan aatmaatmeeyasamudbhavaan |\nsarvaanapi pumarthaamshcha dadaatu gururaatmavit || 17 ||",
+          "meaningEn": "May the Self-realized Guru remove all flaws and grant the four noble aims of life."
+        },
+        {
+          "label": "Sloka 18",
+          "te": "ఇతి కాలత్రయే నిత్యం ప్రార్థనాం యః కరోతి సః ।\nఇహాముత్రాప్తసర్వేష్టో మోదతే నాత్ర సంశయః ॥ 18 ॥",
+          "sa": "इति कालत्रये नित्यं प्रार्थनां यः करोति सः ।\nइहामुत्राप्तसर्वेष्टो मोदते नात्र संशयः ॥ 18 ॥",
+          "en": "iti kaalatraye nityam praarthanaam yah karoti sah |\nihaamutraaptasarveshto modate naatra samshayah || 18 ||",
+          "meaningEn": "One who prays thus at dawn, noon, and dusk rejoices both here and hereafter."
+        },
+        {
+          "label": "Sloka 19",
+          "te": "అగమ్యమహిమా లోకే రాఘవేంద్రో మహాయశాః ।\nశ్రీమధ్వమతదుగ్ధాబ్ధిచంద్రోఽవతు సదాఽనఘః ॥ 19 ॥",
+          "sa": "अगम्यमहिमा लोके राघवेंद्रो महायशाः ।\nश्रीमध्वमतदुग्धाब्धिचंद्रोऽवतु सदाऽनघः ॥ 19 ॥",
+          "en": "agamyamahimaa loke raaghavemdro mahaayashaah |\nshreemadhvamatadugdhaabdhichamdro'vatu sadaa'naghah || 19 ||",
+          "meaningEn": "Of unfathomable glory, moon rising from the milky ocean of Madhva’s teachings — may he ever protect us."
+        },
+        {
+          "label": "Sloka 20",
+          "te": "సర్వయాత్రాఫలావాప్త్యై యథాశక్తిప్రదక్షిణమ్ ।\nకరోమి తవ సిద్ధస్య బృందావనగతం జలమ్ ॥ 20 ॥",
+          "sa": "सर्वयात्राफलावाप्त्यै यथाशक्तिप्रदक्षिणम् ।\nकरोमि तव सिद्धस्य बृंदावनगतं जलम् ॥ 20 ॥",
+          "en": "sarvayaatraaphalaavaaptyai yathaashaktipradakshinam |\nkaromi tava siddhasya brimdaavanagatam jalam || 20 ||",
+          "meaningEn": "I circumambulate Your Brindavanam to gain the merit of all sacred pilgrimages."
+        },
+        {
+          "label": "Sloka 21",
+          "te": "శిరసా ధారయామ్యద్య సర్వతీర్థఫలాప్తయే ।\nసర్వాభీష్టార్థసిద్ధ్యర్థం నమస్కారం కరోమ్యహమ్ ।\nతవ సంకీర్తనం వేదశాస్త్రార్థజ్ఞానసిద్ధయే ॥ 21 ॥",
+          "sa": "शिरसा धारयाम्यद्य सर्वतीर्थफलाप्तये ।\nसर्वाभीष्टार्थसिद्ध्यर्थं नमस्कारं करोम्यहम् ।\nतव संकीर्तनं वेदशास्त्रार्थज्ञानसिद्धये ॥ 21 ॥",
+          "en": "shirasaa dhaarayaamyadya sarvateerthaphalaaptaye |\nsarvaabheeshtaarthasiddhyartham namaskaaram karomyaham |\ntava samkeertanam vedashaastraarthajnyaanasiddhaye || 21 ||",
+          "meaningEn": "I receive Your sacred teertha upon my head, bow in reverence, and sing Your praise for Vedic wisdom."
+        },
+        {
+          "label": "Sloka 22",
+          "te": "సంసారేఽక్షయసాగరే ప్రకృతితోఽగాధే సదా దుస్తరే\nసర్వావద్యజలగ్రహైరనుపమైః కామాదిభంగాకులే ।\nనానావిభ్రమదుర్భ్రమేఽమితభయస్తోమాదిఫేనోత్కటే\nదుఃఖోత్కృష్టవిషే సముద్ధర గురో మా మగ్నరూపం సదా ॥ 22 ॥",
+          "sa": "संसारेऽक्षयसागरे प्रकृतितोऽगाधे सदा दुस्तरे\nसर्वावद्यजलग्रहैरनुपमैः कामादिभंगाकुले ।\nनानाविभ्रमदुर्भ्रमेऽमितभयस्तोमादिफेनोत्कटे\nदुःखोत्कृष्टविषे समुद्धर गुरो मा मग्नरूपं सदा ॥ 22 ॥",
+          "en": "samsaare'kshayasaagare prakritito'gaadhe sadaa dustare\nsarvaavadyajalagrahairanupamaih kaamaadibhamgaakule |\nnaanaavibhramadurbhrame'mitabhayastomaadiphenotkate\nduhkhotkrishtavishe samuddhara guro maa magnaroopam sadaa || 22 ||",
+          "meaningEn": "O Guru, lift me safely from the deep turbulent ocean of samsara."
+        },
+        {
+          "label": "Sloka 23",
+          "te": "రాఘవేంద్రగురుస్తోత్రం యః పఠేద్భక్తిపూర్వకమ్ ।\nతస్య కుష్ఠాదిరోగాణాం నివృత్తిస్త్వరయా భవేత్ ॥ 23 ॥",
+          "sa": "राघवेंद्रगुरुस्तोत्रं यः पठेद्भक्तिपूर्वकम् ।\nतस्य कुष्ठादिरोगाणां निवृत्तिस्त्वरया भवेत् ॥ 23 ॥",
+          "en": "raaghavemdragurustotram yah pathedbhaktipoorvakam |\ntasya kushthaadirogaanaam nivrittistvarayaa bhavet || 23 ||",
+          "meaningEn": "Devout recitation brings swift relief from chronic ailments."
+        },
+        {
+          "label": "Sloka 24",
+          "te": "అంధోఽపి దివ్యదృష్టిః స్యాదేడమూకోఽపి వాక్పతిః ।\nపూర్ణాయుః పూర్ణసంపత్తిః స్తోత్రస్యాఽస్య జపాద్భవేత్ ॥ 24 ॥",
+          "sa": "अंधोऽपि दिव्यदृष्टिः स्यादेडमूकोऽपि वाक्पतिः ।\nपूर्णायुः पूर्णसंपत्तिः स्तोत्रस्याऽस्य जपाद्भवेत् ॥ 24 ॥",
+          "en": "amdho'pi divyadrishtih syaadedamooko'pi vaakpatih |\npoornaayuh poornasampattih stotrasyaa'sya japaadbhavet || 24 ||",
+          "meaningEn": "Even the struggling gain clarity, eloquence, full life, and abundance."
+        },
+        {
+          "label": "Sloka 25",
+          "te": "యః పిబేజ్జలమేతేన స్తోత్రేణైవాభిమంత్రితమ్ ।\nతస్య కుక్షిగతా దోషాః సర్వే నశ్యంతి తత్ క్షణాత్ ॥ 25 ॥",
+          "sa": "यः पिबेज्जलमेतेन स्तोत्रेणैवाभिमंत्रितम् ।\nतस्य कुक्षिगता दोषाः सर्वे नश्यंति तत् क्षणात् ॥ 25 ॥",
+          "en": "yah pibejjalametena stotrenaivaabhimamtritam |\ntasya kukshigataa doshaah sarve nashyamti tat kshanaat || 25 ||",
+          "meaningEn": "Partaking sanctified water energized by this hymn brings healing."
+        },
+        {
+          "label": "Sloka 26",
+          "te": "యద్వృందావనమాసాద్య పంగుః ఖంజోఽపి వా జనః ।\nస్తోత్రేణానేన యః కుర్యాత్ ప్రదక్షిణనమస్కృతీ ॥ 26 ॥",
+          "sa": "यद्वृंदावनमासाद्य पंगुः खंजोऽपि वा जनः ।\nस्तोत्रेणानेन यः कुर्यात् प्रदक्षिणनमस्कृती ॥ 26 ॥",
+          "en": "yadvrimdaavanamaasaadya pamguh khamjo'pi vaa janah |\nstotrenaanena yah kuryaat pradakshinanamaskritee || 26 ||",
+          "meaningEn": "Visiting the Brindavanam with devotion and chanting this hymn brings renewed strength."
+        },
+        {
+          "label": "Sloka 27",
+          "te": "స జంఘాలో భవేదేవ గురురాజప్రసాదతః ।\nసోమసూర్యోపరాగే చ పుష్యార్కాదిసమాగమే ॥ 27 ॥",
+          "sa": "स जंघालो भवेदेव गुरुराजप्रसादतः ।\nसोमसूर्योपरागे च पुष्यार्कादिसमागमे ॥ 27 ॥",
+          "en": "sa jamghaalo bhavedeva gururaajaprasaadatah |\nsomasooryoparaage cha pushyaarkaadisamaagame || 27 ||",
+          "meaningEn": "Especially during eclipses and Pushya conjunctions, recitation carries immense grace."
+        },
+        {
+          "label": "Sloka 28",
+          "te": "యోఽనుత్తమమిదం స్తోత్రమష్టోత్తరశతం జపేత్ ।\nభూతప్రేతపిశాచాది పీడా తస్య న జాయతే ॥ 28 ॥",
+          "sa": "योऽनुत्तममिदं स्तोत्रमष्टोत्तरशतं जपेत् ।\nभूतप्रेतपिशाचादि पीडा तस्य न जायते ॥ 28 ॥",
+          "en": "yo'nuttamamidam stotramashtottarashatam japet |\nbhootapretapishaachaadi peedaa tasya na jaayate || 28 ||",
+          "meaningEn": "Chanting 108 times removes every negative influence and fear."
+        },
+        {
+          "label": "Sloka 29",
+          "te": "ఏతత్ స్తోత్రం సముచ్చార్య గురోర్వృందావనాంతికే ।\nదీపసంయోజనాజ్జ్ఞానం పుత్రలాభో భవేద్ధ్రువమ్ ॥ 29 ॥",
+          "sa": "एतत् स्तोत्रं समुच्चार्य गुरोर्वृंदावनांतिके ।\nदीपसंयोजनाज्ज्ञानं पुत्रलाभो भवेद्ध्रुवम् ॥ 29 ॥",
+          "en": "etat stotram samuchchaarya gurorvrimdaavanaamtike |\ndeepasamyojanaajjnyaanam putralaabho bhaveddhruvam || 29 ||",
+          "meaningEn": "Lighting a lamp beside the Brindavanam while reciting blesses seekers with wisdom and noble progeny."
+        },
+        {
+          "label": "Sloka 30",
+          "te": "పరవాదిజయో దివ్యజ్ఞానభక్త్యాదివర్ధనమ్ ।\nసర్వాభీష్టప్రవృద్ధిః స్యాన్నాత్ర కార్యా విచారణా ॥ 30 ॥",
+          "sa": "परवादिजयो दिव्यज्ञानभक्त्यादिवर्धनम् ।\nसर्वाभीष्टप्रवृद्धिः स्यान्नात्र कार्या विचारणा ॥ 30 ॥",
+          "en": "paravaadijayo divyajnyaanabhaktyaadivardhanam |\nsarvaabheeshtapravriddhih syaannaatra kaaryaa vichaaranaa || 30 ||",
+          "meaningEn": "It grows divine wisdom, devotion, clarity, and auspicious success."
+        },
+        {
+          "label": "Sloka 31",
+          "te": "రాజచోరమహావ్యాఘ్రసర్పనక్రాదిపీడనమ్ ।\nన జాయతేఽస్య స్తోత్రస్య ప్రభావాన్నాత్ర సంశయః ॥ 31 ॥",
+          "sa": "राजचोरमहाव्याघ्रसर्पनक्रादिपीडनम् ।\nन जायतेऽस्य स्तोत्रस्य प्रभावान्नात्र संशयः ॥ 31 ॥",
+          "en": "raajachoramahaavyaaghrasarpanakraadipeedanam |\nna jaayate'sya stotrasya prabhaavaannaatra samshayah || 31 ||",
+          "meaningEn": "By the power of this hymn, no peril or fear can touch the devotee."
+        },
+        {
+          "label": "Sloka 32",
+          "te": "యో భక్త్యా గురురాఘవేంద్రచరణద్వంద్వం స్మరన్ యః పఠేత్\nస్తోత్రం దివ్యమిదం సదా న హి భవేత్తస్యాసుఖం కించన ।\nకిం త్విష్టార్థసమృద్ధిరేవ కమలానాథప్రసాదోదయాత్\nకీర్తిర్దిగ్విదితా విభూతిరతులా సాక్షీ హయాస్యోఽత్ర హి ॥ 32 ॥",
+          "sa": "यो भक्त्या गुरुराघवेंद्रचरणद्वंद्वं स्मरन् यः पठेत्\nस्तोत्रं दिव्यमिदं सदा न हि भवेत्तस्यासुखं किंचन ।\nकिं त्विष्टार्थसमृद्धिरेव कमलानाथप्रसादोदयात्\nकीर्तिर्दिग्विदिता विभूतिरतुला साक्षी हयास्योऽत्र हि ॥ 32 ॥",
+          "en": "yo bhaktyaa gururaaghavemdracharanadvamdvam smaran yah pathet\nstotram divyamidam sadaa na hi bhavettasyaasukham kimchana |\nkim tvishtaarthasamriddhireva kamalaanaathaprasaadodayaat\nkeertirdigviditaa vibhootiratulaa saakshee hayaasyo'tra hi || 32 ||",
+          "meaningEn": "One who recites remembering Guru Raghavendra’s feet never lacks joy; Lord Hayagriva Himself stands witness to this blessing."
+        },
+        {
+          "label": "Phalashruti & Mangalam",
+          "te": "పూజ్యాయ రాఘవేంద్రాయ సత్యధర్మరతాయ చ ।\nభజతాం కల్పవృక్షాయ నమతాం కామధేనవే ॥\nఆపాదమౌళిపర్యంతం గురూణామాకృతిం స్మరేత్ ।\nతేన విఘ్నః ప్రణశ్యంతి సిద్ధ్యంతి చ మనోరథాః ॥\nదుర్వాదిధ్వాంతరవయే వైష్ణవేందీవరేందవే ।\nశ్రీరాఘవేంద్ర గురవే నమోఽత్యంతదయాళవే ॥\nమూకోఽపి యత్ప్రసాదేన ముకుందశయనాయ తే ।\nరాజరాజాయతే రిక్తో రాఘవేంద్రం తమాశ్రయే ॥\nఇతి శ్రీ అప్పణ్ణాచార్యవిరచితం శ్రీరాఘవేంద్ర స్తోత్రం సంపూర్ణమ్ ॥",
+          "sa": "पूज्याय राघवेंद्राय सत्यधर्मरताय च ।\nभजतां कल्पवृक्षाय नमतां कामधेनवे ॥\nआपादमौळिपर्यंतं गुरूणामाकृतिं स्मरेत् ।\nतेन विघ्नः प्रणश्यंति सिद्ध्यंति च मनोरथाः ॥\nदुर्वादिध्वांतरवये वैष्णवेंदीवरेंदवे ।\nश्रीराघवेंद्र गुरवे नमोऽत्यंतदयाळवे ॥\nमूकोऽपि यत्प्रसादेन मुकुंदशयनाय ते ।\nराजराजायते रिक्तो राघवेंद्रं तमाश्रये ॥\nइति श्री अप्पण्णाचार्यविरचितं श्रीराघवेंद्र स्तोत्रं संपूर्णम् ॥",
+          "en": "poojyaaya raaghavemdraaya satyadharmarataaya cha |\nbhajataam kalpavrikshaaya namataam kaamadhenave ||\naapaadamauliparyamtam guroonaamaakritim smaret |\ntena vighnah pranashyamti siddhyamti cha manorathaah ||\ndurvaadidhvaamtaravaye vaishnavemdeevaremdave |\nshreeraaghavemdra gurave namo'tyamtadayaalave ||\nmooko'pi yatprasaadena mukumdashayanaaya te |\nraajaraajaayate rikto raaghavemdram tamaashraye ||\niti shree appannaachaaryavirachitam shreeraaghavemdra stotram sampoornam ||",
+          "meaningEn": "Revered Sri Raghavendra, steadfast in truth and dharma, wish-fulfilling Kalpavriksha and Kamadhenu to all who bow!"
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Guru Raghavendra Stotram & Sri Guru Dattatreya Slokas",
       "titleTe": "శ్రీ రాఘవేంద్ర స్తోత్రం & శ్రీ గురు దత్తాత్రేయ శ్లోకాలు",
       "meaningEn": "Invocations to Rayaru of Mantralayam and Lord Dattatreya (Pithapuram / Ganagapur).",

@@ -6,6 +6,298 @@
   "items": [
     {
       "cat": "SLOKA",
+      "complete": true,
+      "author": "Sage Budhakaushika",
+      "sourceLang": "Sanskrit",
+      "titleEn": "Sri Rama Raksha Stotram (Complete — Viniyoga, Dhyanam & 38 Slokas)",
+      "titleTe": "శ్రీ రామ రక్షా స్తోత్రం (సంపూర్ణం — వినియోగం, ధ్యానం & 38 శ్లోకాలు)",
+      "meaningEn": "The supreme protective armor hymn (Vajrapanjara) of Sri Ramachandra revealed by Lord Shiva to Sage Budhakaushika.",
+      "meaningTe": "పరమశివుడు బుధకౌశిక మహర్షికి స్వప్నంలో అనుగ్రహించిన సంపూర్ణ శ్రీ రామ రక్షా కవచ స్తోత్రం.",
+      "entries": [
+        {
+          "label": "Viniyoga",
+          "te": "ఓం అస్య శ్రీ రామరక్షా స్తోత్రమంత్రస్య బుధకౌశిక ఋషిః\nశ్రీ సీతారామ చంద్రోదేవతా అనుష్టుప్ ఛందః\nసీతా శక్తిః శ్రీమద్ హనుమాన్ కీలకం\nశ్రీరామచంద్ర ప్రీత్యర్థే రామరక్షా స్తోత్రజపే వినియోగః ॥",
+          "sa": "ॐ अस्य श्री रामरक्षा स्तोत्रमंत्रस्य बुधकौशिक ऋषिः\nश्री सीताराम चंद्रोदेवता अनुष्टुप् छंदः\nसीता शक्तिः श्रीमद् हनुमान् कीलकं\nश्रीरामचंद्र प्रीत्यर्थे रामरक्षा स्तोत्रजपे विनियोगः ॥",
+          "en": "om asya shree raamarakshaa stotramamtrasya budhakaushika rishih\nshree seetaaraama chamdrodevataa anushtup chhamdah\nseetaa shaktih shreemad hanumaan keelakam\nshreeraamachamdra preetyarthe raamarakshaa stotrajape viniyogah ||",
+          "meaningEn": "Opening sankalpa honoring Sage Budhakaushika, Sri Sitaramachandra, Goddess Sita as shakti, and Sri Hanuman as the linchpin."
+        },
+        {
+          "label": "Dhyanam",
+          "te": "ధ్యాయేదాజానుబాహుం ధృతశర ధనుషం బద్ధ పద్మాసనస్థం\nపీతం వాసోవసానం నవకమల దళస్పర్ధి నేత్రం ప్రసన్నమ్ ।\nవామాంకారూఢ సీతాముఖ కమలమిలల్లోచనం నీరదాభం\nనానాలంకార దీప్తం దధతమురు జటామండలం రామచంద్రమ్ ॥",
+          "sa": "ध्यायेदाजानुबाहुं धृतशर धनुषं बद्ध पद्मासनस्थं\nपीतं वासोवसानं नवकमल दळस्पर्धि नेत्रं प्रसन्नम् ।\nवामांकारूढ सीतामुख कमलमिलल्लोचनं नीरदाभं\nनानालंकार दीप्तं दधतमुरु जटामंडलं रामचंद्रम् ॥",
+          "en": "dhyaayedaajaanubaahum dhritashara dhanusham baddha padmaasanastham\npeetam vaasovasaanam navakamala dalaspardhi netram prasannam |\nvaamaamkaaroodha seetaamukha kamalamilallochanam neeradaabham\nnaanaalamkaara deeptam dadhatamuru jataamamdalam raamachamdram ||",
+          "meaningEn": "Meditate on cloud-hued Sri Ramachandra, long-armed, holding bow and arrow in lotus posture, clad in yellow silk, gazing lovingly upon Mother Sita."
+        },
+        {
+          "label": "Sloka 1",
+          "te": "చరితం రఘునాథస్య శతకోటి ప్రవిస్తరమ్ ।\nఏకైకమక్షరం పుంసాం మహాపాతక నాశనమ్ ॥ 1 ॥",
+          "sa": "चरितं रघुनाथस्य शतकोटि प्रविस्तरम् ।\nएकैकमक्षरं पुंसां महापातक नाशनम् ॥ 1 ॥",
+          "en": "charitam raghunaathasya shatakoti pravistaram |\nekaikamaksharam pumsaam mahaapaataka naashanam || 1 ||",
+          "meaningEn": "The chronicle of Raghunatha spans a hundred crore verses; every single syllable destroys grave sins."
+        },
+        {
+          "label": "Sloka 2",
+          "te": "ధ్యాత్వా నీలోత్పల శ్యామం రామం రాజీవలోచనమ్ ।\nజానకీ లక్ష్మణోపేతం జటాముకుట మండితమ్ ॥ 2 ॥",
+          "sa": "ध्यात्वा नीलोत्पल श्यामं रामं राजीवलोचनम् ।\nजानकी लक्ष्मणोपेतं जटामुकुट मंडितम् ॥ 2 ॥",
+          "en": "dhyaatvaa neelotpala shyaamam raamam raajeevalochanam |\njaanakee lakshmanopetam jataamukuta mamditam || 2 ||",
+          "meaningEn": "Meditating on dark-blue lotus-eyed Rama adorned with matted crown alongside Janaki and Lakshmana—"
+        },
+        {
+          "label": "Sloka 3",
+          "te": "సాసితూణ ధనుర్బాణ పాణిం నక్తం చరాంతకమ్ ।\nస్వలీలయా జగత్త్రాతు-మావిర్భూత-మజం విభుమ్ ॥ 3 ॥",
+          "sa": "सासितूण धनुर्बाण पाणिं नक्तं चरांतकम् ।\nस्वलीलया जगत्त्रातु-माविर्भूत-मजं विभुम् ॥ 3 ॥",
+          "en": "saasitoona dhanurbaana paanim naktam charaamtakam |\nsvaleelayaa jagattraatu-maavirbhoota-majam vibhum || 3 ||",
+          "meaningEn": "—wielding sword, quiver, bow, and arrow, the unborn Lord who appeared by His own play to protect the world."
+        },
+        {
+          "label": "Sloka 4",
+          "te": "రామరక్షాం పఠేత్ప్రాజ్ఞః పాపఘ్నీం సర్వకామదామ్ ।\nశిరో మే రాఘవః పాతు ఫాలం దశరథాత్మజః ॥ 4 ॥",
+          "sa": "रामरक्षां पठेत्प्राज्ञः पापघ्नीं सर्वकामदाम् ।\nशिरो मे राघवः पातु फालं दशरथात्मजः ॥ 4 ॥",
+          "en": "raamarakshaam pathetpraajnyah paapaghneem sarvakaamadaam |\nshiro me raaghavah paatu phaalam dasharathaatmajah || 4 ||",
+          "meaningEn": "May Raghava protect my head and Dasharatha’s son guard my forehead."
+        },
+        {
+          "label": "Sloka 5",
+          "te": "కౌసల్యేయో దృశౌపాతు విశ్వామిత్రప్రియః శ్రుతీ ।\nఘ్రాణం పాతు మఖత్రాతా ముఖం సౌమిత్రివత్సలః ॥ 5 ॥",
+          "sa": "कौसल्येयो दृशौपातु विश्वामित्रप्रियः श्रुती ।\nघ्राणं पातु मखत्राता मुखं सौमित्रिवत्सलः ॥ 5 ॥",
+          "en": "kausalyeyo drishaupaatu vishvaamitrapriyah shrutee |\nghraanam paatu makhatraataa mukham saumitrivatsalah || 5 ||",
+          "meaningEn": "May Kausalya’s son guard my eyes, Vishwamitra’s beloved my ears, the protector of sacrifices my nose, and Lakshmana’s affectionate brother my face."
+        },
+        {
+          "label": "Sloka 6",
+          "te": "జిహ్వాం విద్యానిధిః పాతు కంఠం భరతవందితః ।\nస్కంధౌ దివ్యాయుధః పాతు భుజౌ భగ్నేశకార్ముకః ॥ 6 ॥",
+          "sa": "जिह्वां विद्यानिधिः पातु कंठं भरतवंदितः ।\nस्कंधौ दिव्यायुधः पातु भुजौ भग्नेशकार्मुकः ॥ 6 ॥",
+          "en": "jihvaam vidyaanidhih paatu kamtham bharatavamditah |\nskamdhau divyaayudhah paatu bhujau bhagneshakaarmukah || 6 ||",
+          "meaningEn": "May the storehouse of wisdom guard my tongue, He worshipped by Bharata my throat, bearer of divine weapons my shoulders, and breaker of Shiva’s bow my arms."
+        },
+        {
+          "label": "Sloka 7",
+          "te": "కరౌ సీతాపతిః పాతు హృదయం జామదగ్న్యజిత్ ।\nమధ్యం పాతు ఖరధ్వంసీ నాభిం జాంబవదాశ్రయః ॥ 7 ॥",
+          "sa": "करौ सीतापतिः पातु हृदयं जामदग्न्यजित् ।\nमध्यं पातु खरध्वंसी नाभिं जांबवदाश्रयः ॥ 7 ॥",
+          "en": "karau seetaapatih paatu hridayam jaamadagnyajit |\nmadhyam paatu kharadhvamsee naabhim jaambavadaashrayah || 7 ||",
+          "meaningEn": "May Sita’s Lord protect my hands, conqueror of Parashurama my heart, slayer of Khara my waist, and Jambavan’s refuge my navel."
+        },
+        {
+          "label": "Sloka 8",
+          "te": "సుగ్రీవేశః కటిం పాతు సక్థినీ హనుమత్-ప్రభుః ।\nఊరూ రఘూత్తమః పాతు రక్షఃకుల వినాశకృత్ ॥ 8 ॥",
+          "sa": "सुग्रीवेशः कटिं पातु सक्थिनी हनुमत्-प्रभुः ।\nऊरू रघूत्तमः पातु रक्षःकुल विनाशकृत् ॥ 8 ॥",
+          "en": "sugreeveshah katim paatu sakthinee hanumat-prabhuh |\nooroo raghoottamah paatu rakshahkula vinaashakrit || 8 ||",
+          "meaningEn": "May Sugriva’s Lord guard my hips, Hanuman’s Master my thighs, and the best of Raghus my knees and legs."
+        },
+        {
+          "label": "Sloka 9",
+          "te": "జానునీ సేతుకృత్-పాతు జంఘే దశముఖాంతకః ।\nపాదౌ విభీషణశ్రీదః పాతు రామోఽఖిలం వపుః ॥ 9 ॥",
+          "sa": "जानुनी सेतुकृत्-पातु जंघे दशमुखांतकः ।\nपादौ विभीषणश्रीदः पातु रामोऽखिलं वपुः ॥ 9 ॥",
+          "en": "jaanunee setukrit-paatu jamghe dashamukhaamtakah |\npaadau vibheeshanashreedah paatu raamo'khilam vapuh || 9 ||",
+          "meaningEn": "May the builder of the bridge guard my knees, slayer of Ravana my calves, bestower of Lanka to Vibhishana my feet, and Rama my entire body."
+        },
+        {
+          "label": "Sloka 10",
+          "te": "ఏతాం రామబలోపేతాం రక్షాం యః సుకృతీ పఠేత్ ।\nస చిరాయుః సుఖీ పుత్రీ విజయీ వినయీ భవేత్ ॥ 10 ॥",
+          "sa": "एतां रामबलोपेतां रक्षां यः सुकृती पठेत् ।\nस चिरायुः सुखी पुत्री विजयी विनयी भवेत् ॥ 10 ॥",
+          "en": "etaam raamabalopetaam rakshaam yah sukritee pathet |\nsa chiraayuh sukhee putree vijayee vinayee bhavet || 10 ||",
+          "meaningEn": "Whoever devoutly recites this Rama-armor enjoys longevity, happiness, good progeny, victory, and humility."
+        },
+        {
+          "label": "Sloka 11",
+          "te": "పాతాళ-భూతల-వ్యోమ-చారిణ-శ్ఛద్మ-చారిణః ।\nన ద్రష్టుమపి శక్తాస్తే రక్షితం రామనామభిః ॥ 11 ॥",
+          "sa": "पाताळ-भूतल-व्योम-चारिण-श्छद्म-चारिणः ।\nन द्रष्टुमपि शक्तास्ते रक्षितं रामनामभिः ॥ 11 ॥",
+          "en": "paataala-bhootala-vyoma-chaarina-shchhadma-chaarinah |\nna drashtumapi shaktaaste rakshitam raamanaamabhih || 11 ||",
+          "meaningEn": "Beings moving in disguise across netherworlds, earth, or sky cannot even gaze upon one shielded by Rama’s names."
+        },
+        {
+          "label": "Sloka 12",
+          "te": "రామేతి రామభద్రేతి రామచంద్రేతి వా స్మరన్ ।\nనరో న లిప్యతే పాపైర్భుక్తిం ముక్తిం చ విందతి ॥ 12 ॥",
+          "sa": "रामेति रामभद्रेति रामचंद्रेति वा स्मरन् ।\nनरो न लिप्यते पापैर्भुक्तिं मुक्तिं च विंदति ॥ 12 ॥",
+          "en": "raameti raamabhadreti raamachamdreti vaa smaran |\nnaro na lipyate paapairbhuktim muktim cha vimdati || 12 ||",
+          "meaningEn": "Remembering \"Rama, Ramabhadra, Ramachandra,\" one remains untouched by sin and attains prosperity and liberation."
+        },
+        {
+          "label": "Sloka 13",
+          "te": "జగజ్జైత్రైక మంత్రేణ రామనాం-నాభిరక్షితమ్ ।\nయః కంఠే ధారయేత్తస్య కరస్థాః సర్వసిద్ధయః ॥ 13 ॥",
+          "sa": "जगज्जैत्रैक मंत्रेण रामनां-नाभिरक्षितम् ।\nयः कंठे धारयेत्तस्य करस्थाः सर्वसिद्धयः ॥ 13 ॥",
+          "en": "jagajjaitraika mamtrena raamanaam-naabhirakshitam |\nyah kamthe dhaarayettasya karasthaah sarvasiddhayah || 13 ||",
+          "meaningEn": "All accomplishments rest in the palm of one who carries the world-conquering mantra of Rama’s name."
+        },
+        {
+          "label": "Sloka 14",
+          "te": "వజ్రపంజర నామేదం యో రామకవచం స్మరేత్ ।\nఅవ్యాహతాజ్ఞః సర్వత్ర లభతే జయమంగళమ్ ॥ 14 ॥",
+          "sa": "वज्रपंजर नामेदं यो रामकवचं स्मरेत् ।\nअव्याहताज्ञः सर्वत्र लभते जयमंगळम् ॥ 14 ॥",
+          "en": "vajrapamjara naamedam yo raamakavacham smaret |\navyaahataajnyah sarvatra labhate jayamamgalam || 14 ||",
+          "meaningEn": "One who recalls this Vajrapanjara (diamond-cage) armor finds auspicious victory everywhere."
+        },
+        {
+          "label": "Sloka 15",
+          "te": "ఆదిష్టవాన్-యథా స్వప్నే రామరక్షామిమాం హరః ।\nతథా లిఖితవాన్-ప్రాతః ప్రబుద్ధో బుధకౌశికః ॥ 15 ॥",
+          "sa": "आदिष्टवान्-यथा स्वप्ने रामरक्षामिमां हरः ।\nतथा लिखितवान्-प्रातः प्रबुद्धो बुधकौशिकः ॥ 15 ॥",
+          "en": "aadishtavaan-yathaa svapne raamarakshaamimaam harah |\ntathaa likhitavaan-praatah prabuddho budhakaushikah || 15 ||",
+          "meaningEn": "Just as Lord Shiva revealed this armor in a dream, Sage Budhakaushika wrote it upon waking at dawn."
+        },
+        {
+          "label": "Sloka 16",
+          "te": "ఆరామః కల్పవృక్షాణాం విరామః సకలాపదామ్ ।\nఅభిరామ-స్త్రిలోకానాం రామః శ్రీమాన్ స నః ప్రభుః ॥ 16 ॥",
+          "sa": "आरामः कल्पवृक्षाणां विरामः सकलापदाम् ।\nअभिराम-स्त्रिलोकानां रामः श्रीमान् स नः प्रभुः ॥ 16 ॥",
+          "en": "aaraamah kalpavrikshaanaam viraamah sakalaapadaam |\nabhiraama-strilokaanaam raamah shreemaan sa nah prabhuh || 16 ||",
+          "meaningEn": "A grove of wish-fulfilling trees, cessation of all calamities, delight of the three worlds — Lord Rama is our Master."
+        },
+        {
+          "label": "Sloka 17",
+          "te": "తరుణౌ రూపసంపన్నౌ సుకుమారౌ మహాబలౌ ।\nపుండరీక విశాలాక్షౌ చీరకృష్ణాజినాంబరౌ ॥ 17 ॥",
+          "sa": "तरुणौ रूपसंपन्नौ सुकुमारौ महाबलौ ।\nपुंडरीक विशालाक्षौ चीरकृष्णाजिनांबरौ ॥ 17 ॥",
+          "en": "tarunau roopasampannau sukumaarau mahaabalau |\npumdareeka vishaalaakshau cheerakrishnaajinaambarau || 17 ||",
+          "meaningEn": "Youthful, handsome, tender yet mighty, wide lotus-eyed, clad in bark and deerskin—"
+        },
+        {
+          "label": "Sloka 18",
+          "te": "ఫలమూలాశినౌ దాంతౌ తాపసౌ బ్రహ్మచారిణౌ ।\nపుత్రౌ దశరథస్యైతౌ భ్రాతరౌ రామలక్ష్మణౌ ॥ 18 ॥",
+          "sa": "फलमूलाशिनौ दांतौ तापसौ ब्रह्मचारिणौ ।\nपुत्रौ दशरथस्यैतौ भ्रातरौ रामलक्ष्मणौ ॥ 18 ॥",
+          "en": "phalamoolaashinau daamtau taapasau brahmachaarinau |\nputrau dasharathasyaitau bhraatarau raamalakshmanau || 18 ||",
+          "meaningEn": "—living on fruits and roots, self-controlled ascetic brothers Rama and Lakshmana, sons of Dasharatha."
+        },
+        {
+          "label": "Sloka 19",
+          "te": "శరణ్యౌ సర్వసత్త్వానాం శ్రేష్ఠౌ సర్వధనుష్మతామ్ ।\nరక్షఃకుల నిహంతారౌ త్రాయేతాం నో రఘూత్తమౌ ॥ 19 ॥",
+          "sa": "शरण्यौ सर्वसत्त्वानां श्रेष्ठौ सर्वधनुष्मताम् ।\nरक्षःकुल निहंतारौ त्रायेतां नो रघूत्तमौ ॥ 19 ॥",
+          "en": "sharanyau sarvasattvaanaam shreshthau sarvadhanushmataam |\nrakshahkula nihamtaarau traayetaam no raghoottamau || 19 ||",
+          "meaningEn": "Refuge of all beings and foremost among archers — may those two supreme Raghus protect us."
+        },
+        {
+          "label": "Sloka 20",
+          "te": "ఆత్త సజ్య ధనుషా-విషుస్పృషా-వక్షయాశుగ నిషంగ సంగినౌ ।\nరక్షణాయ మమ రామలక్ష్మణావగ్రతః పథి సదైవ గచ్ఛతామ్ ॥ 20 ॥",
+          "sa": "आत्त सज्य धनुषा-विषुस्पृषा-वक्षयाशुग निषंग संगिनौ ।\nरक्षणाय मम रामलक्ष्मणावग्रतः पथि सदैव गच्छताम् ॥ 20 ॥",
+          "en": "aatta sajya dhanushaa-vishusprishaa-vakshayaashuga nishamga samginau |\nrakshanaaya mama raamalakshmanaavagratah pathi sadaiva gachchhataam || 20 ||",
+          "meaningEn": "With strung bows, fingers on arrows, and inexhaustible quivers, may Rama and Lakshmana ever walk ahead on my path."
+        },
+        {
+          "label": "Sloka 21",
+          "te": "సన్నద్ధః కవచీ ఖడ్గీ చాపబాణధరో యువా ।\nగచ్ఛన్ మనోరథాన్నశ్చ రామః పాతు స లక్ష్మణః ॥ 21 ॥",
+          "sa": "सन्नद्धः कवची खड्गी चापबाणधरो युवा ।\nगच्छन् मनोरथान्नश्च रामः पातु स लक्ष्मणः ॥ 21 ॥",
+          "en": "sannaddhah kavachee khadgee chaapabaanadharo yuvaa |\ngachchhan manorathaannashcha raamah paatu sa lakshmanah || 21 ||",
+          "meaningEn": "Armed with armor, sword, bow, and arrow, may youthful Rama with Lakshmana guard our steps and fulfill our aspirations."
+        },
+        {
+          "label": "Sloka 22",
+          "te": "రామో దాశరథి శ్శూరో లక్ష్మణానుచరో బలీ ।\nకాకుత్స్థః పురుషః పూర్ణః కౌసల్యేయో రఘూత్తమః ॥ 22 ॥",
+          "sa": "रामो दाशरथि श्शूरो लक्ष्मणानुचरो बली ।\nकाकुत्स्थः पुरुषः पूर्णः कौसल्येयो रघूत्तमः ॥ 22 ॥",
+          "en": "raamo daasharathi shshooro lakshmanaanucharo balee |\nkaakutsthah purushah poornah kausalyeyo raghoottamah || 22 ||",
+          "meaningEn": "Rama, valiant son of Dasharatha, mighty companion of Lakshmana, Kakutstha, the Complete Supreme Person—"
+        },
+        {
+          "label": "Sloka 23",
+          "te": "వేదాంతవేద్యో యజ్ఞేశః పురాణపురుషోత్తమః ।\nజానకీవల్లభః శ్రీమా-నప్రమేయపరాక్రమః ॥ 23 ॥",
+          "sa": "वेदांतवेद्यो यज्ञेशः पुराणपुरुषोत्तमः ।\nजानकीवल्लभः श्रीमा-नप्रमेयपराक्रमः ॥ 23 ॥",
+          "en": "vedaamtavedyo yajnyeshah puraanapurushottamah |\njaanakeevallabhah shreemaa-naprameyaparaakramah || 23 ||",
+          "meaningEn": "—known by Vedanta, Lord of sacrifice, beloved of Janaki, of immeasurable valor."
+        },
+        {
+          "label": "Sloka 24",
+          "te": "ఇత్యేతాని జపేన్నిత్యం మద్భక్తః శ్రద్ధయాన్వితః ।\nఅశ్వమేధాధికం పుణ్యం సంప్రాప్నోతి న సంశయః ॥ 24 ॥",
+          "sa": "इत्येतानि जपेन्नित्यं मद्भक्तः श्रद्धयान्वितः ।\nअश्वमेधाधिकं पुण्यं संप्राप्नोति न संशयः ॥ 24 ॥",
+          "en": "ityetaani japennityam madbhaktah shraddhayaanvitah |\nashvamedhaadhikam punyam sampraapnoti na samshayah || 24 ||",
+          "meaningEn": "Chanting these sacred names daily with faith yields merit greater than the Ashwamedha sacrifice."
+        },
+        {
+          "label": "Sloka 25",
+          "te": "రామం దూర్వాదళ శ్యామం పద్మాక్షం పీతవాససమ్ ।\nస్తువంతి నామభి-ర్దివ్యైర్న తే సంసారిణో నరాః ॥ 25 ॥",
+          "sa": "रामं दूर्वादळ श्यामं पद्माक्षं पीतवाससम् ।\nस्तुवंति नामभि-र्दिव्यैर्न ते संसारिणो नराः ॥ 25 ॥",
+          "en": "raamam doorvaadala shyaamam padmaaksham peetavaasasam |\nstuvamti naamabhi-rdivyairna te samsaarino naraah || 25 ||",
+          "meaningEn": "Those who praise dark-green lotus-eyed Rama in yellow silk by these divine names are freed from worldly bondage."
+        },
+        {
+          "label": "Sloka 26",
+          "te": "రామం లక్ష్మణ పూర్వజం రఘువరం సీతాపతిం సుందరం\nకాకుత్స్థం కరుణార్ణవం గుణనిధిం విప్రప్రియం ధార్మికమ్ ।\nరాజేంద్రం సత్యసంధం దశరథతనయం శ్యామలం శాంతమూర్తిం\nవందే లోకాభిరామం రఘుకుల తిలకం రాఘవం రావణారిమ్ ॥ 26 ॥",
+          "sa": "रामं लक्ष्मण पूर्वजं रघुवरं सीतापतिं सुंदरं\nकाकुत्स्थं करुणार्णवं गुणनिधिं विप्रप्रियं धार्मिकम् ।\nराजेंद्रं सत्यसंधं दशरथतनयं श्यामलं शांतमूर्तिं\nवंदे लोकाभिरामं रघुकुल तिलकं राघवं रावणारिम् ॥ 26 ॥",
+          "en": "raamam lakshmana poorvajam raghuvaram seetaapatim sumdaram\nkaakutstham karunaarnavam gunanidhim viprapriyam dhaarmikam |\nraajemdram satyasamdham dasharathatanayam shyaamalam shaamtamoortim\nvamde lokaabhiraamam raghukula tilakam raaghavam raavanaarim || 26 ||",
+          "meaningEn": "I bow to Rama, elder brother of Lakshmana, ocean of compassion, treasure of virtues, truthful serene prince and slayer of Ravana."
+        },
+        {
+          "label": "Sloka 27",
+          "te": "రామాయ రామభద్రాయ రామచంద్రాయ వేధసే ।\nరఘునాథాయ నాథాయ సీతాయాః పతయే నమః ॥ 27 ॥",
+          "sa": "रामाय रामभद्राय रामचंद्राय वेधसे ।\nरघुनाथाय नाथाय सीतायाः पतये नमः ॥ 27 ॥",
+          "en": "raamaaya raamabhadraaya raamachamdraaya vedhase |\nraghunaathaaya naathaaya seetaayaah pataye namah || 27 ||",
+          "meaningEn": "Salutations to Rama, Ramabhadra, Ramachandra, Creator, Lord of Raghus, and beloved Lord of Sita."
+        },
+        {
+          "label": "Sloka 28",
+          "te": "శ్రీరామ రామ రఘునందన రామ రామ\nశ్రీరామ రామ భరతాగ్రజ రామ రామ ।\nశ్రీరామ రామ రణకర్కశ రామ రామ\nశ్రీరామ రామ శరణం భవ రామ రామ ॥ 28 ॥",
+          "sa": "श्रीराम राम रघुनंदन राम राम\nश्रीराम राम भरताग्रज राम राम ।\nश्रीराम राम रणकर्कश राम राम\nश्रीराम राम शरणं भव राम राम ॥ 28 ॥",
+          "en": "shreeraama raama raghunamdana raama raama\nshreeraama raama bharataagraja raama raama |\nshreeraama raama ranakarkasha raama raama\nshreeraama raama sharanam bhava raama raama || 28 ||",
+          "meaningEn": "O Sri Rama, joy of Raghus, elder to Bharata, fierce in battle — be my refuge!"
+        },
+        {
+          "label": "Sloka 29",
+          "te": "శ్రీరామ చంద్ర చరణౌ మనసా స్మరామి\nశ్రీరామ చంద్ర చరణౌ వచసా గృహ్ణామి ।\nశ్రీరామ చంద్ర చరణౌ శిరసా నమామి\nశ్రీరామ చంద్ర చరణౌ శరణం ప్రపద్యే ॥ 29 ॥",
+          "sa": "श्रीराम चंद्र चरणौ मनसा स्मरामि\nश्रीराम चंद्र चरणौ वचसा गृह्णामि ।\nश्रीराम चंद्र चरणौ शिरसा नमामि\nश्रीराम चंद्र चरणौ शरणं प्रपद्ये ॥ 29 ॥",
+          "en": "shreeraama chamdra charanau manasaa smaraami\nshreeraama chamdra charanau vachasaa grihnaami |\nshreeraama chamdra charanau shirasaa namaami\nshreeraama chamdra charanau sharanam prapadye || 29 ||",
+          "meaningEn": "With mind I remember, with speech I praise, with head I bow to, and in full surrender I seek Sri Ramachandra’s feet."
+        },
+        {
+          "label": "Sloka 30",
+          "te": "మాతా రామో మత్-పితా రామచంద్రః\nస్వామీ రామో మత్-సఖా రామచంద్రః ।\nసర్వస్వం మే రామచంద్రో దయాళుః\nనాన్యం జానే నైవ జానే న జానే ॥ 30 ॥",
+          "sa": "माता रामो मत्-पिता रामचंद्रः\nस्वामी रामो मत्-सखा रामचंद्रः ।\nसर्वस्वं मे रामचंद्रो दयाळुः\nनान्यं जाने नैव जाने न जाने ॥ 30 ॥",
+          "en": "maataa raamo mat-pitaa raamachamdrah\nsvaamee raamo mat-sakhaa raamachamdrah |\nsarvasvam me raamachamdro dayaaluh\nnaanyam jaane naiva jaane na jaane || 30 ||",
+          "meaningEn": "Rama is my mother, father, master, friend, and compassionate all-in-all; I know none other!"
+        },
+        {
+          "label": "Sloka 31",
+          "te": "దక్షిణే లక్ష్మణో యస్య వామే చ జనకాత్మజా ।\nపురతో మారుతిర్యస్య తం వందే రఘునందనమ్ ॥ 31 ॥",
+          "sa": "दक्षिणे लक्ष्मणो यस्य वामे च जनकात्मजा ।\nपुरतो मारुतिर्यस्य तं वंदे रघुनंदनम् ॥ 31 ॥",
+          "en": "dakshine lakshmano yasya vaame cha janakaatmajaa |\npurato maarutiryasya tam vamde raghunamdanam || 31 ||",
+          "meaningEn": "I bow to Raghunandana flanked by Lakshmana on the right, Janaki on the left, and Hanuman before Him."
+        },
+        {
+          "label": "Sloka 32",
+          "te": "లోకాభిరామం రణరంగధీరం\nరాజీవనేత్రం రఘువంశనాథమ్ ।\nకారుణ్యరూపం కరుణాకరం తం\nశ్రీరామచంద్రం శరణం ప్రపద్యే ॥ 32 ॥",
+          "sa": "लोकाभिरामं रणरंगधीरं\nराजीवनेत्रं रघुवंशनाथम् ।\nकारुण्यरूपं करुणाकरं तं\nश्रीरामचंद्रं शरणं प्रपद्ये ॥ 32 ॥",
+          "en": "lokaabhiraamam ranaramgadheeram\nraajeevanetram raghuvamshanaatham |\nkaarunyaroopam karunaakaram tam\nshreeraamachamdram sharanam prapadye || 32 ||",
+          "meaningEn": "I take refuge in Sri Ramachandra, delight of the worlds, valiant in battle, lotus-eyed embodiment of compassion."
+        },
+        {
+          "label": "Sloka 33",
+          "te": "మనోజవం మారుత తుల్య వేగం\nజితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్ ।\nవాతాత్మజం వానరయూథ ముఖ్యం\nశ్రీరామదూతం శరణం ప్రపద్యే ॥ 33 ॥",
+          "sa": "मनोजवं मारुत तुल्य वेगं\nजितेंद्रियं बुद्धिमतां वरिष्ठम् ।\nवातात्मजं वानरयूथ मुख्यं\nश्रीरामदूतं शरणं प्रपद्ये ॥ 33 ॥",
+          "en": "manojavam maaruta tulya vegam\njitemdriyam buddhimataam varishtham |\nvaataatmajam vaanarayootha mukhyam\nshreeraamadootam sharanam prapadye || 33 ||",
+          "meaningEn": "I take refuge in Hanuman, swift as mind and wind, foremost among the wise, beloved messenger of Sri Rama."
+        },
+        {
+          "label": "Sloka 34",
+          "te": "కూజంతం రామరామేతి మధురం మధురాక్షరమ్ ।\nఆరుహ్య కవితాశాఖాం వందే వాల్మీకి కోకిలమ్ ॥ 34 ॥",
+          "sa": "कूजंतं रामरामेति मधुरं मधुराक्षरम् ।\nआरुह्य कविताशाखां वंदे वाल्मीकि कोकिलम् ॥ 34 ॥",
+          "en": "koojamtam raamaraameti madhuram madhuraaksharam |\naaruhya kavitaashaakhaam vamde vaalmeeki kokilam || 34 ||",
+          "meaningEn": "I bow to Valmiki, the cuckoo perched on the branch of poetry sweetly singing \"Rama, Rama!\""
+        },
+        {
+          "label": "Sloka 35",
+          "te": "ఆపదామపహర్తారం దాతారం సర్వసంపదామ్ ।\nలోకాభిరామం శ్రీరామం భూయోభూయో నమామ్యహమ్ ॥ 35 ॥",
+          "sa": "आपदामपहर्तारं दातारं सर्वसंपदाम् ।\nलोकाभिरामं श्रीरामं भूयोभूयो नमाम्यहम् ॥ 35 ॥",
+          "en": "aapadaamapahartaaram daataaram sarvasampadaam |\nlokaabhiraamam shreeraamam bhooyobhooyo namaamyaham || 35 ||",
+          "meaningEn": "Again and again I bow to Sri Rama, remover of all calamities and giver of every blessing."
+        },
+        {
+          "label": "Sloka 36",
+          "te": "భర్జనం భవబీజానామర్జనం సుఖసంపదామ్ ।\nతర్జనం యమదూతానాం రామ రామేతి గర్జనమ్ ॥ 36 ॥",
+          "sa": "भर्जनं भवबीजानामर्जनं सुखसंपदाम् ।\nतर्जनं यमदूतानां राम रामेति गर्जनम् ॥ 36 ॥",
+          "en": "bharjanam bhavabeejaanaamarjanam sukhasampadaam |\ntarjanam yamadootaanaam raama raameti garjanam || 36 ||",
+          "meaningEn": "The roar of \"Rama! Rama!\" parches the seeds of rebirth, gathers bliss, and keeps fear of death away."
+        },
+        {
+          "label": "Sloka 37",
+          "te": "రామో రాజమణిః సదా విజయతే రామం రమేశం భజే\nరామేణాభిహతా నిశాచరచమూ రామాయ తస్మై నమః ।\nరామాన్నాస్తి పరాయణం పరతరం రామస్య దాసోఽస్మ్యహం\nరామే చిత్తలయః సదా భవతు మే భో రామ మాముద్ధర ॥ 37 ॥",
+          "sa": "रामो राजमणिः सदा विजयते रामं रमेशं भजे\nरामेणाभिहता निशाचरचमू रामाय तस्मै नमः ।\nरामान्नास्ति परायणं परतरं रामस्य दासोऽस्म्यहं\nरामे चित्तलयः सदा भवतु मे भो राम मामुद्धर ॥ 37 ॥",
+          "en": "raamo raajamanih sadaa vijayate raamam ramesham bhaje\nraamenaabhihataa nishaacharachamoo raamaaya tasmai namah |\nraamaannaasti paraayanam parataram raamasya daaso'smyaham\nraame chittalayah sadaa bhavatu me bho raama maamuddhara || 37 ||",
+          "meaningEn": "Rama, jewel of kings, ever triumphs; I worship Him, I am His servant — may my mind ever dwell in Him. O Rama, uplift me!"
+        },
+        {
+          "label": "Sloka 38",
+          "te": "శ్రీరామ రామ రామేతి రమే రామే మనోరమే ।\nసహస్రనామ తత్తుల్యం రామ నామ వరాననే ॥ 38 ॥\nఇతి శ్రీబుధకౌశికముని విరచితం శ్రీరామ రక్షాస్తోత్రం సంపూర్ణమ్ ।",
+          "sa": "श्रीराम राम रामेति रमे रामे मनोरमे ।\nसहस्रनाम तत्तुल्यं राम नाम वरानने ॥ 38 ॥\nइति श्रीबुधकौशिकमुनि विरचितं श्रीराम रक्षास्तोत्रं संपूर्णम् ।",
+          "en": "shreeraama raama raameti rame raame manorame |\nsahasranaama tattulyam raama naama varaanane || 38 ||\niti shreebudhakaushikamuni virachitam shreeraama rakshaastotram sampoornam |",
+          "meaningEn": "Chanting \"Sri Rama, Rama, Rama\" equals the entire Vishnu Sahasranama!"
+        }
+      ]
+    },
+    {
+      "cat": "SLOKA",
       "titleEn": "Sri Rama Raksha Stotram & Nama Ramayanam Core Slokas",
       "titleTe": "శ్రీ రామ రక్షా స్తోత్రం & నామ రామాయణ శ్లోకాలు",
       "meaningEn": "Protective verses invoking Sri Kodanda Rama, Sita Devi, Lakshmana, and Hanuman.",

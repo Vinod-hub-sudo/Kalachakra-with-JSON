@@ -12593,7 +12593,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.114';
+    const PT_APP_VERSION_LABEL = 'v1.3.115';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12622,6 +12622,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.115': [
+        'Pan-India Devotional Grantham Phase C: Interactive 108-Name Pushpa Archana tap-tick mode (progress bar, flower badge, soft chime, haptics, auto-advance, Reset & persistent local progress) plus dedicated 🌸 108 Ashtottaras filter pill across all deities',
+        'Added 7 authentic unabridged 108-name Ashtottara Shatanamavalis (756 sacred names): Ganesha, Shiva, Venkateswara, Anjaneya/Hanuman, Durga, Mahalakshmi & Shirdi Sai Baba',
+        'Added 6 more unabridged Tier 1 classics: Sri Rama Raksha Stotram (40), Lakshmi Narasimha Karavalamba (17), Harivarasanam (9), Saraswati Stotram (21), Subrahmanya Ashtakam (9) & Sri Raghavendra Stotram (33) — now 27 complete works (1,245 entries) with 0 script leaks'
+      ],
       'v1.3.114': [
         'Pan-India Devotional Grantham Phase B: Added 12 unabridged Tier 1 classics (14 complete works total, 215+ verified verses) across Shiva, Ganesha, Krishna, Durga/Lalitha, Mahalakshmi & Navagrahas',
         'Shiva: Complete Panchakshara Stotram (7), Lingashtakam (9), Bilvaashtakam (14), Kalabhairava Ashtakam (9) & Shiva Tandava Stotram (15) with curated English meanings & 6-script offline transliteration',
