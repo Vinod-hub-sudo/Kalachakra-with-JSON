@@ -2396,7 +2396,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       activeCalVratFilter = mode;
       document.querySelectorAll('.calvrat-chip').forEach(btn => {
         const active = btn.dataset.calvrat === mode;
-        btn.className = `calvrat-chip px-2 py-0.5 rounded-full text-[10px] shrink-0 ${active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-200'}`;
+        btn.className = `calvrat-chip pt-press px-2.5 py-1 rounded-full text-[10px] shrink-0 ${active ? 'bg-amber-500 text-slate-950 font-extrabold' : 'bg-white/10 border border-white/10 text-slate-200 font-semibold'}`;
       });
       renderCalendar();
       if (currentLang === "te") enforcePureTeluguDom();
@@ -8114,7 +8114,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               <h3 class="text-sm font-bold text-white">${dtInfo.full}</h3>
               <p class="text-[11px] text-amber-200">${p.ayana} • ${p.teluguMonth} • ${p.paksha}</p>
             </div>
-            <span class="text-xs font-mono px-2 py-1 rounded bg-white/10 text-amber-300">${iso}</span>
+            <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 whitespace-nowrap shrink-0">${iso}</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="p-2.5 rounded-xl bg-white/5">
@@ -8274,9 +8274,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
 
       const filterBar = `
         <div class="flex gap-1.5 pb-1 flex-wrap">
-          <button type="button" onclick="setFestivalFilter('ALL')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${festivalFilterMode==='ALL'?'bg-amber-500 text-slate-950':'bg-white/10 text-slate-200'}">All (${ALL_FESTIVALS.length})</button>
-          <button type="button" onclick="setFestivalFilter('religious')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${festivalFilterMode==='religious'?'bg-amber-500 text-slate-950':'bg-white/10 text-slate-200'}">🪔 Religious &amp; Vratams</button>
-          <button type="button" onclick="setFestivalFilter('national')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${festivalFilterMode==='national'?'bg-sky-400 text-slate-950':'bg-white/10 text-slate-200'}">🇮🇳 National Festivals</button>
+          <button type="button" onclick="setFestivalFilter('ALL')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='ALL'?'bg-amber-500 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">All (${ALL_FESTIVALS.length})</button>
+          <button type="button" onclick="setFestivalFilter('religious')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='religious'?'bg-amber-500 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">🪔 Religious &amp; Vratams</button>
+          <button type="button" onclick="setFestivalFilter('national')" class="pt-press px-3 py-1 rounded-full text-[11px] font-bold ${festivalFilterMode==='national'?'bg-sky-400 text-slate-950':'bg-white/10 border border-white/10 text-slate-200'}">🇮🇳 National Festivals</button>
         </div>
       `;
 
@@ -8296,16 +8296,16 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const isNat = f.category === 'national';
         const storyParas = (currentLang === 'te' && f.teStory) ? f.teStory : (f.story || [f.desc]);
         return `
-          <div onclick="toggleFestivalCard('${f.date}', '${safeAttrKey}')" class="p-3.5 rounded-2xl ${isExpanded ? (isNat ? 'bg-sky-500/15 border border-sky-400/50' : 'bg-amber-500/15 border border-amber-400/50') : 'bg-white/5 border border-white/10'} space-y-2 cursor-pointer transition">
+          <div onclick="toggleFestivalCard('${f.date}', '${safeAttrKey}')" class="pt-kpi-tile p-3.5 rounded-2xl ${isExpanded ? (isNat ? 'bg-sky-500/15 border border-sky-400/50' : 'bg-amber-500/15 border border-amber-400/50') : 'bg-white/5 border border-white/10'} space-y-2 cursor-pointer transition">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isNat ? 'bg-sky-500/20 text-sky-300' : 'bg-amber-500/20 text-amber-300'}">
+                  <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${isNat ? 'bg-sky-500/20 text-sky-300 border-sky-400/30' : 'bg-amber-500/20 text-amber-300 border-amber-400/30'}">
                     ${isNat ? '🇮🇳 National' : '🪔 Festival'}
                   </span>
-                  <span class="text-[11px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
+                  <span class="text-[10.5px] font-semibold text-emerald-300">${dtInfo.dayName}</span>
                 </div>
-                <div class="text-sm font-sans font-bold text-amber-100 leading-snug mt-1.5 flex items-center gap-2">${renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'pt-ico-deity')}<span>${escapeFestHtml(formatFestivalDisplayTitle(pureScriptText(f.te, f.hi, f.en)))}</span></div>
+                <div class="text-sm font-sans font-extrabold text-amber-100 leading-snug mt-1.5 flex items-center gap-2">${renderFestivalIconHtml(f.key || '', f.en || f.te || '', f.emoji || (isNat ? '🇮🇳' : '🪔'), 'pt-ico-deity')}<span>${escapeFestHtml(formatFestivalDisplayTitle(pureScriptText(f.te, f.hi, f.en)))}</span></div>
                 ${currentLang === 'en' ? `<div class="text-xs text-slate-400">${escapeFestHtml(f.te)}</div>` : ''}
               </div>
               <div class="text-right shrink-0">
@@ -11079,7 +11079,7 @@ setAppLanguage(currentLang);
       const filterBar = `
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
           ${chips.map(c => `
-            <button type="button" onclick="setPeGroupFilter('${c.id}')" class="px-2.5 py-1 rounded-full text-[11px] shrink-0 ${activePeGroupFilter === c.id ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-white/10 text-slate-200'}">
+            <button type="button" onclick="setPeGroupFilter('${c.id}')" class="pt-press px-3 py-1 rounded-full text-[11px] shrink-0 ${activePeGroupFilter === c.id ? 'bg-emerald-500 text-slate-950 font-extrabold' : 'bg-white/10 border border-white/10 text-slate-200 font-semibold'}">
               ${c.label}
             </button>
           `).join('')}
@@ -11092,7 +11092,7 @@ setAppLanguage(currentLang);
         const thisYrIso = `${pcalYear}-${ev.date.slice(5, 10)}`;
         const stats = computeEventCountdownAndAge(ev);
         return `
-          <div class="p-3 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2 text-xs">
+          <div class="pt-kpi-tile p-3 rounded-2xl bg-slate-950/60 border border-white/10 space-y-2 text-xs">
             <div class="flex items-start justify-between gap-2">
               <button type="button" onclick="selectPersonalCalDate('${thisYrIso}')" class="text-left min-w-0 flex-1">
                 <div class="font-bold text-white text-sm truncate">${icon} ${escapeHtml(ev.title)}</div>
@@ -12422,7 +12422,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.108';
+    const PT_APP_VERSION_LABEL = 'v1.3.109';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12451,6 +12451,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.109': [
+        'Phase 3 visual upgrade — Festivals tab redesigned with cosmic calendar hero, pill month navigation, tactile Vratam chips, upgraded Lunar Phase & 50-year search/archive cards, and polished festival cards with deity icons',
+        'Events tab redesigned with Personal Calendar hero, frosted calendar grid, tactile Add Event CTA, polished edit modal, and rounded-2xl personal event cards',
+        'Added Light Mode contrast polish for Festivals & Events tabs'
+      ],
       'v1.3.108': [
         'Phase 2 visual upgrade — Jyothishyam tab redesigned with cosmic hero, frosted Kundali inputs, upgraded Janma Kundali & trait cards, Rashi Phalalu segmented pill bar, and Vivaha Pontana card',
         'Temples tab redesigned with Kshetra Darshini hero, Live GPS pill, frosted cascading filters, tactile tier chips, Yatra Planner card, and rounded-3xl temple cards with pill badges',
