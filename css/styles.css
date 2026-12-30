@@ -689,3 +689,30 @@ body.theme-light #ptEnvHubCard .bg-gradient-to-br {
   background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.94) 100%) !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
+
+/* =====================================================================
+ * PHASE 2: JYOTHISHYAM (#tab-jyothishyam) & TEMPLES (#tab-temples)
+ * ===================================================================== */
+body.theme-light #tab-jyothishyam .bg-slate-950\/40,
+body.theme-light #tab-jyothishyam .bg-slate-950\/60 {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+body.theme-light #tab-jyothishyam .rperiod-btn:not(.bg-amber-500),
+body.theme-light #tab-temples .tier-chip:not(.bg-amber-500) {
+  color: #1e293b !important;
+  background-color: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+body.theme-light #tab-jyothishyam .text-purple-200,
+body.theme-light #tab-temples .text-purple-300 { color: #6d28d9 !important; }
+body.theme-light #tab-temples .text-yellow-200 { color: #a16207 !important; }
+body.theme-light #tab-jyothishyam .bg-amber-950\/30 {
+  background: rgba(255, 251, 235, 0.88) !important;
+  border-color: rgba(217, 119, 6, 0.30) !important;
+}
+body.theme-light #tab-temples .bg-white\/5,
+body.theme-light #tab-jyothishyam .bg-white\/5 {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}

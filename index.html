@@ -75,7 +75,7 @@
         <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold">
           PanchTattva Update Required
         </span>
-        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.107</span>
+        <span id="swUpdateVersionBadge" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">v1.3.108</span>
         <h2 id="swUpdateTitle" class="text-xl font-bold text-white">A New Update Is Available</h2>
         <p id="swUpdateDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           A new update is available. Ensure to update to use more features and bug fixes. Please update first to continue into PanchTattva.
@@ -240,7 +240,7 @@
       </button>
       <div class="flex items-center justify-between gap-2">
         <div id="drawer-copyright" class="font-bold text-amber-300">© PanchTattva • By Vinod</div>
-        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.107</span>
+        <span id="drawerVersionBadge" class="font-mono px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">v1.3.108</span>
       </div>
     </div>
   </aside>
@@ -1303,92 +1303,104 @@
         <div id="tarabalamResult" class="p-3 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-200 leading-relaxed"></div>
       </div>
     </section>
-<!-- TAB 3: FULL VEDIC JYOTHISHYAM & KUNDALI CHARTS -->
-    <section id="tab-jyothishyam" class="hidden space-y-3.5">
-      <div class="glass gold-border rounded-2xl p-4 space-y-3">
-        <div>
-          <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">BRIHAT PARASHARA HORA SHASTRA • JANMA KUNDALI</span>
-          <h2 id="jyHeading" class="text-lg font-telugu font-bold text-white">Janma Kundali, Rashi Chart &amp; Personality</h2>
-          <p id="jySubDesc" class="text-[11px] text-slate-400">Enter Date, Time &amp; Place of Birth for Lagna Kundali Chart, Navagraha Sthiti, Janma Rashi, Nakshatra Pada, Gana, Yoni, Nadi &amp; Detailed Nature Analysis.</p>
-        </div>
+    <!-- TAB 3: FULL VEDIC JYOTHISHYAM & KUNDALI CHARTS -->
+    <section id="tab-jyothishyam" class="hidden space-y-3 pb-4">
+      <div class="pt-home-hero glass gold-border rounded-3xl p-4 sm:p-5 relative overflow-hidden space-y-3">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/35 font-bold mb-1">
+              <img src="./assets/icons/crystal.svg" alt="" class="pt-ico" /> Brihat Parashara Hora Shastra
+            </span>
+            <h2 id="jyHeading" class="text-lg sm:text-xl font-telugu font-extrabold text-white leading-tight tracking-tight">Janma Kundali, Rashi Chart &amp; Personality</h2>
+            <p id="jySubDesc" class="text-[11px] text-slate-300 mt-0.5 leading-snug">Enter Date, Time &amp; Place of Birth for Lagna Kundali Chart, Navagraha Sthiti, Janma Rashi, Nakshatra Pada, Gana, Yoni, Nadi &amp; Detailed Nature Analysis.</p>
+          </div>
 
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div>
-            <label id="lblJyName" class="text-[10px] text-slate-400 block mb-1">Full Name</label>
-            <input id="jyName" type="text" placeholder="e.g. Vinod / Rudransh" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+          <div class="grid grid-cols-2 gap-2 text-xs p-3 rounded-2xl bg-slate-950/40 border border-white/10">
+            <div>
+              <label id="lblJyName" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 block mb-1">Full Name</label>
+              <input id="jyName" type="text" placeholder="e.g. Vinod / Rudransh" class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label id="lblJyPlace" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 block mb-1">Birth Place</label>
+              <select id="jyPlace" class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-xl px-2 py-2 text-xs text-white font-semibold">
+                <option value="17.3850|78.4867|Hyderabad / Secunderabad">Hyderabad / Secunderabad</option>
+                <option value="16.5062|80.6480|Vijayawada">Vijayawada</option>
+                <option value="17.6868|83.2185|Visakhapatnam">Visakhapatnam</option>
+                <option value="13.6288|79.4192|Tirupati">Tirupati</option>
+                <option value="17.9689|79.5941|Warangal">Warangal</option>
+                <option value="18.6725|78.0941|Nizamabad">Nizamabad</option>
+                <option value="14.4426|79.9865|Nellore">Nellore</option>
+                <option value="15.8281|78.0373|Kurnool">Kurnool</option>
+                <option value="12.9716|77.5946|Bengaluru">Bengaluru</option>
+                <option value="13.0827|80.2707|Chennai">Chennai</option>
+              </select>
+            </div>
+            <div>
+              <label id="lblJyDob" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 block mb-1">Date of Birth</label>
+              <input id="jyDob" type="date" value="1995-10-15" class="pt-obs-select w-full bg-slate-900/90 border border-amber-400/30 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono font-bold" />
+            </div>
+            <div>
+              <label id="lblJyTob" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 block mb-1">Time of Birth</label>
+              <input id="jyTob" type="time" value="08:30" class="pt-obs-select w-full bg-slate-900/90 border border-amber-400/30 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono font-bold" />
+            </div>
           </div>
-          <div>
-            <label id="lblJyPlace" class="text-[10px] text-slate-400 block mb-1">Birth Place</label>
-            <select id="jyPlace" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-2 text-xs text-white">
-              <option value="17.3850|78.4867|Hyderabad / Secunderabad">Hyderabad / Secunderabad</option>
-              <option value="16.5062|80.6480|Vijayawada">Vijayawada</option>
-              <option value="17.6868|83.2185|Visakhapatnam">Visakhapatnam</option>
-              <option value="13.6288|79.4192|Tirupati">Tirupati</option>
-              <option value="17.9689|79.5941|Warangal">Warangal</option>
-              <option value="18.6725|78.0941|Nizamabad">Nizamabad</option>
-              <option value="14.4426|79.9865|Nellore">Nellore</option>
-              <option value="15.8281|78.0373|Kurnool">Kurnool</option>
-              <option value="12.9716|77.5946|Bengaluru">Bengaluru</option>
-              <option value="13.0827|80.2707|Chennai">Chennai</option>
-            </select>
-          </div>
-          <div>
-            <label id="lblJyDob" class="text-[10px] text-slate-400 block mb-1">Date of Birth</label>
-            <input id="jyDob" type="date" value="1995-10-15" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
-          </div>
-          <div>
-            <label id="lblJyTob" class="text-[10px] text-slate-400 block mb-1">Time of Birth</label>
-            <input id="jyTob" type="time" value="08:30" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono" />
-          </div>
-        </div>
 
-              <!-- SAVED FAMILY KUNDALI PROFILES -->
-        <div class="pt-1 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">👨‍👩‍👦 SAVED FAMILY PROFILES</span>
-            <button type="button" onclick="saveCurrentJyProfile()" class="text-[10px] px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold">+ Save Current</button>
+          <!-- SAVED FAMILY KUNDALI PROFILES -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9.5px] uppercase tracking-wider text-emerald-300 font-bold inline-flex items-center gap-1">
+                <img src="./assets/icons/users.svg" alt="" class="pt-ico" /> Saved Family Profiles
+              </span>
+              <button type="button" onclick="saveCurrentJyProfile()" class="pt-press text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold">+ Save Current</button>
+            </div>
+            <div id="savedJyProfilesBar" class="flex flex-wrap gap-1.5"></div>
           </div>
-          <div id="savedJyProfilesBar" class="flex flex-wrap gap-1.5"></div>
-        </div>
 
-        <button id="calcJathakamBtn" type="button" onclick="renderJathakam(); translateUiChromeForLanguage();
-      renderAll();" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-xs shadow-lg">
-          🔮 Generate Full Janma Kundali, Chart & Personality
-        </button>
+          <button id="calcJathakamBtn" type="button" onclick="renderJathakam(); translateUiChromeForLanguage();
+        renderAll();" class="pt-press w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 hover:brightness-105 text-slate-950 font-extrabold text-xs shadow-lg flex items-center justify-center gap-1.5 transition">
+            <img src="./assets/icons/crystal.svg" alt="" class="pt-ico" /> <span>Generate Full Janma Kundali, Chart &amp; Personality</span>
+          </button>
+        </div>
       </div>
 
-      <div id="jathakamOutput" class="space-y-3.5"></div>
+      <div id="jathakamOutput" class="space-y-3"></div>
 
       <!-- DAILY • MONTHLY • QUARTERLY • YEARLY RASHI PHALALU -->
-      <div class="glass gold-border rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">GOCHARA PHALITALU • RASHI PHALALU</span>
-            <h3 id="rashiPhalaluHeading" class="text-base font-telugu font-bold text-white">Rashi Phalalu (Daily • Monthly • Quarterly • Yearly)</h3>
+      <div class="pt-home-card glass gold-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <span class="text-[9.5px] uppercase tracking-wider text-amber-400 font-bold inline-flex items-center gap-1">
+              <img src="./assets/icons/sparkles.svg" alt="" class="pt-ico" /> Gochara Phalitalu • Rashi Phalalu
+            </span>
+            <h3 id="rashiPhalaluHeading" class="text-base font-telugu font-extrabold text-white mt-0.5 leading-snug">Rashi Phalalu (Daily • Monthly • Quarterly • Yearly)</h3>
           </div>
-          <select id="rashiPhalaluSelect" onchange="renderRashiPhalalu()" class="bg-slate-900 border border-amber-400/40 rounded-xl px-2.5 py-1.5 text-xs text-amber-200 font-semibold"></select>
+          <select id="rashiPhalaluSelect" onchange="renderRashiPhalalu()" class="pt-obs-select bg-slate-900/90 border border-amber-400/40 rounded-xl px-2.5 py-1.5 text-xs text-amber-200 font-bold shrink-0"></select>
         </div>
 
-        <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-950 border border-white/10 text-[11px] font-bold">
-          <button type="button" data-rperiod="daily" onclick="setRashiPeriod('daily')" class="rperiod-btn py-1.5 rounded-lg bg-amber-500 text-slate-950">Daily</button>
-          <button type="button" data-rperiod="monthly" onclick="setRashiPeriod('monthly')" class="rperiod-btn py-1.5 rounded-lg text-slate-300">Monthly</button>
-          <button type="button" data-rperiod="quarterly" onclick="setRashiPeriod('quarterly')" class="rperiod-btn py-1.5 rounded-lg text-slate-300">Quarterly</button>
-          <button type="button" data-rperiod="yearly" onclick="setRashiPeriod('yearly')" class="rperiod-btn py-1.5 rounded-lg text-slate-300">Yearly</button>
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-950/60 border border-white/10 text-[10.5px] font-bold">
+          <button type="button" data-rperiod="daily" onclick="setRashiPeriod('daily')" class="rperiod-btn pt-press py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold">Daily</button>
+          <button type="button" data-rperiod="monthly" onclick="setRashiPeriod('monthly')" class="rperiod-btn pt-press py-1.5 rounded-xl text-slate-300">Monthly</button>
+          <button type="button" data-rperiod="quarterly" onclick="setRashiPeriod('quarterly')" class="rperiod-btn pt-press py-1.5 rounded-xl text-slate-300">Quarterly</button>
+          <button type="button" data-rperiod="yearly" onclick="setRashiPeriod('yearly')" class="rperiod-btn pt-press py-1.5 rounded-xl text-slate-300">Yearly</button>
         </div>
 
         <div id="rashiPhalaluContent" class="space-y-2"></div>
       </div>
 
       <!-- VIVAHA PONTANA -->
-      <div class="glass rounded-2xl p-4 space-y-2.5">
-        <h3 id="lblMatchTitle" class="text-xs font-bold uppercase tracking-wider text-amber-300">💑 Vivaha Pontana (36 Gunas Ashtakoota)</h3>
+      <div class="pt-home-card glass rounded-3xl p-4 space-y-2.5">
+        <h3 id="lblMatchTitle" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+          <img src="./assets/icons/ring.svg" alt="" class="pt-ico" /> <span>Vivaha Pontana (36 Gunas Ashtakoota)</span>
+        </h3>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <label id="lblPartnerDob" class="text-[10px] text-slate-400 block mb-1">Partner Date of Birth</label>
-            <input id="partnerDob" type="date" value="1997-05-12" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-amber-200 font-mono" />
+            <label id="lblPartnerDob" class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400 block mb-1">Partner Date of Birth</label>
+            <input id="partnerDob" type="date" value="1997-05-12" class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-mono font-bold" />
           </div>
           <div class="flex items-end">
-            <button id="calcMatchBtn" type="button" onclick="renderCompatibility()" class="w-full py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-semibold text-xs">
+            <button id="calcMatchBtn" type="button" onclick="renderCompatibility()" class="pt-press w-full py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs">
               Check Compatibility
             </button>
           </div>
@@ -1398,22 +1410,26 @@
     </section>
 
     <!-- TAB 4: SACRED TEMPLES OF INDIA -->
-    <section id="tab-temples" class="hidden space-y-3">
+    <section id="tab-temples" class="hidden space-y-3 pb-4">
       <div id="geofenceTempleBanner" class="hidden"></div>
-      <div class="glass gold-border rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
+      <div class="pt-home-hero glass gold-border rounded-3xl p-4 relative overflow-hidden space-y-2.5">
+        <div class="pt-hero-orb-amber" aria-hidden="true"></div>
+        <div class="pt-hero-orb-indigo" aria-hidden="true"></div>
+        <div class="relative z-10 flex items-start justify-between gap-2">
           <div>
-            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">KSHETRA DARSHINI • TEMPLE DIRECTORY</span>
-            <h2 id="templeTotalHeading" class="text-base font-bold text-white">Sacred Temples of India</h2>
+            <span class="inline-flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-400/35 font-bold mb-1">
+              <img src="./assets/icons/temple.svg" alt="" class="pt-ico" /> Kshetra Darshini
+            </span>
+            <h2 id="templeTotalHeading" class="text-lg font-extrabold text-white leading-tight tracking-tight">Sacred Temples of India</h2>
           </div>
-          <button id="useGpsBtn" type="button" onclick="triggerGps()" class="px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-bold shrink-0">
-            🛰️ Live GPS
+          <button id="useGpsBtn" type="button" onclick="triggerGps()" class="pt-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold shrink-0">
+            <img src="./assets/icons/satellite.svg" alt="" class="pt-ico" /> <span>Live GPS</span>
           </button>
         </div>
 
         <!-- Expandable City Origin Selector + Custom City Search -->
-        <div class="grid grid-cols-12 gap-1.5">
-                    <select id="userLocationPreset" onchange="changeUserOriginPreset(this.value)" class="col-span-7 bg-slate-900 border border-emerald-400/35 rounded-xl px-2 py-2 text-xs text-emerald-300 font-semibold">
+        <div class="relative z-10 grid grid-cols-12 gap-1.5">
+                    <select id="userLocationPreset" onchange="changeUserOriginPreset(this.value)" class="pt-obs-select col-span-7 bg-slate-900/90 border border-emerald-400/35 rounded-xl px-2 py-2 text-xs text-emerald-300 font-semibold">
             <optgroup label="Telangana — All 33 Districts & Temple Towns">
               <option value="17.5318|78.5112|Macha Bolarum, Secunderabad|HYD">📍 Macha Bolarum, Secunderabad</option>
               <option value="17.4344|78.5013|Secunderabad / Hyderabad|HYD">📍 Secunderabad / Hyderabad</option>
@@ -1489,21 +1505,21 @@
             </optgroup>
           </select>
           <div class="col-span-5 flex gap-1">
-            <input id="customOriginInput" type="text" placeholder="Any city..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-2 py-1.5 text-xs text-white" />
-            <button type="button" onclick="setCustomOriginCity()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shrink-0">Go</button>
+            <input id="customOriginInput" type="text" placeholder="Any city..." class="pt-obs-select w-full bg-slate-900/90 border border-white/15 rounded-xl px-2 py-1.5 text-xs text-white" />
+            <button type="button" onclick="setCustomOriginCity()" class="pt-press px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shrink-0">Go</button>
           </div>
         </div>
-        <div id="gpsStatusMsg" class="text-[10px] text-slate-400 px-0.5"></div>
+        <div id="gpsStatusMsg" class="relative z-10 text-[10px] text-slate-300 px-0.5"></div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <select id="terminalSelect" onchange="renderTemples()" class="bg-slate-900 border border-sky-400/30 rounded-xl px-2.5 py-2 text-xs text-sky-200 font-semibold">
+        <div class="relative z-10 grid grid-cols-2 gap-2">
+          <select id="terminalSelect" onchange="renderTemples()" class="pt-obs-select bg-slate-900/90 border border-sky-400/35 rounded-xl px-2.5 py-2 text-xs text-sky-200 font-semibold">
             <option value="ALL">🚆 All 4 Hyd Terminals</option>
             <option value="SC">Secunderabad Jn (SC)</option>
             <option value="HYB">Hyderabad Deccan (HYB)</option>
             <option value="KCG">Kacheguda (KCG)</option>
             <option value="CHZ">Charlapalli Terminal (CHZ)</option>
           </select>
-          <select id="stateFilter" onchange="onStateFilterChange()" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-semibold">
+          <select id="stateFilter" onchange="onStateFilterChange()" class="pt-obs-select bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-amber-200 font-semibold">
             <option value="ALL">🗺️ All States</option>
             <option value="Andhra Pradesh">Andhra Pradesh</option>
             <option value="Telangana">Telangana</option>
@@ -1529,43 +1545,48 @@
         </div>
 
         <!-- Cascading District -> Mandal (Stops at Mandal Level) -->
-        <div class="grid grid-cols-2 gap-2">
-          <select id="districtFilter" onchange="onDistrictFilterChange()" class="bg-slate-900 border border-amber-400/25 rounded-xl px-2.5 py-2 text-xs text-amber-100">
+        <div class="relative z-10 grid grid-cols-2 gap-2">
+          <select id="districtFilter" onchange="onDistrictFilterChange()" class="pt-obs-select bg-slate-900/90 border border-amber-400/30 rounded-xl px-2.5 py-2 text-xs text-amber-100 font-semibold">
             <option value="ALL">🏛️ All Districts</option>
           </select>
-          <select id="mandalFilter" onchange="renderTemples()" class="bg-slate-900 border border-emerald-400/25 rounded-xl px-2.5 py-2 text-xs text-emerald-200">
+          <select id="mandalFilter" onchange="renderTemples()" class="pt-obs-select bg-slate-900/90 border border-emerald-400/30 rounded-xl px-2.5 py-2 text-xs text-emerald-200 font-semibold">
             <option value="ALL">🌿 All Mandals</option>
           </select>
         </div>
 
-        <input id="templeSearch" oninput="renderTemples()" type="text" placeholder="Search temple, city, deity, nearby place..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+        <input id="templeSearch" oninput="renderTemples()" type="text" placeholder="Search temple, city, deity, nearby place..." class="pt-obs-select relative z-10 w-full bg-slate-900/90 border border-white/15 rounded-2xl px-3.5 py-2 text-xs text-white" />
 
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" data-tier="ALL" onclick="setTierFilter('ALL')" class="tier-chip px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-semibold text-[11px] shrink-0">All Tiers</button>
-          <button type="button" data-tier="TIER1" onclick="setTierFilter('TIER1')" class="tier-chip px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] shrink-0">Tier 1 (National)</button>
-          <button type="button" data-tier="TIER2" onclick="setTierFilter('TIER2')" class="tier-chip px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] shrink-0">Tier 2 (Regional)</button>
-          <button type="button" data-tier="TIER3" onclick="setTierFilter('TIER3')" class="tier-chip px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] shrink-0">Tier 3 (Heritage Gems)</button>
+        <div class="relative z-10 flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          <button type="button" data-tier="ALL" onclick="setTierFilter('ALL')" class="tier-chip pt-press px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[11px] shrink-0">All Tiers</button>
+          <button type="button" data-tier="TIER1" onclick="setTierFilter('TIER1')" class="tier-chip pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold text-[11px] shrink-0">Tier 1 (National)</button>
+          <button type="button" data-tier="TIER2" onclick="setTierFilter('TIER2')" class="tier-chip pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold text-[11px] shrink-0">Tier 2 (Regional)</button>
+          <button type="button" data-tier="TIER3" onclick="setTierFilter('TIER3')" class="tier-chip pt-press px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 font-semibold text-[11px] shrink-0">Tier 3 (Heritage Gems)</button>
         </div>
       </div>
 
-      <div id="templeCountBar" class="text-[11px] text-slate-400 px-1 flex justify-between items-center">
-        <span id="filteredCountText">Showing temples</span>
-        <div class="flex items-center gap-1.5 flex-wrap"><span>📍 <strong id="originLabel" class="text-emerald-300">Secunderabad / Hyderabad</strong></span><span class="origin-live-temp-badge text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">🌡️ Loading...</span></div>
+      <div id="templeCountBar" class="text-[11px] text-slate-300 px-1.5 flex justify-between items-center gap-2 flex-wrap">
+        <span id="filteredCountText" class="font-medium">Showing temples</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="inline-flex items-center gap-1"><img src="./assets/icons/pin.svg" alt="" class="pt-ico" /><strong id="originLabel" class="text-emerald-300">Secunderabad / Hyderabad</strong></span>
+          <span class="origin-live-temp-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35">🌡️ Loading...</span>
+        </div>
       </div>
 
       <!-- MULTI-TEMPLE YATRA ROUTE PLANNER -->
-      <div id="yatraPlannerCard" class="glass gold-border rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
+      <div id="yatraPlannerCard" class="pt-home-card glass gold-border rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🛕 MULTI-TEMPLE YATRA PLANNER</span>
-            <h3 class="text-xs font-bold text-white">Build Your Pilgrimage Route & Darshan Checklist</h3>
+            <span class="text-[9.5px] uppercase tracking-wider text-amber-400 font-bold inline-flex items-center gap-1">
+              <img src="./assets/icons/pin.svg" alt="" class="pt-ico" /> Multi-Temple Yatra Planner
+            </span>
+            <h3 class="text-xs font-extrabold text-white mt-0.5">Build Your Pilgrimage Route &amp; Darshan Checklist</h3>
           </div>
-          <button type="button" onclick="clearYatraStops()" class="text-[10px] px-2 py-1 rounded-lg bg-white/10 text-slate-300">Clear</button>
+          <button type="button" onclick="clearYatraStops()" class="pt-press text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-rose-500/25 border border-white/15 text-slate-200 shrink-0">Clear</button>
         </div>
-        <div id="yatraPlannerBody" class="text-xs text-slate-300">Tap "+ Add to Yatra" on any temple card below to compute multi-stop route distance and Google Maps multi-stop navigation.</div>
+        <div id="yatraPlannerBody" class="text-xs text-slate-300 leading-snug">Tap "+ Add to Yatra" on any temple card below to compute multi-stop route distance and Google Maps multi-stop navigation.</div>
       </div>
 
-      <div id="templeListContainer" class="space-y-3.5"></div>
+      <div id="templeListContainer" class="space-y-3"></div>
     </section>
 
     <!-- TAB 6: FESTIVALS & DETAILED PURANIC STORIES -->

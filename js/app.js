@@ -4042,7 +4042,23 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
           natureEn: `${moonPersonality.natureEn} With ${rArr[lagnaIdx]} Lagna, outward demeanor blends ${lagnaPersonality.natureEn.toLowerCase()}`,
           natureTe: `${moonPersonality.natureTe} అలాగే ${rArr[lagnaIdx]} లగ్న ప్రభావం వల్ల బాహ్య వ్యవహారంలో ${lagnaPersonality.natureTe}`,
           strengthsEn: `${moonPersonality.strengthsEn} • Lagna Focus: ${lagnaPersonality.strengthsEn}`,
-          strengthsTe: `ప్రధాన బలాలు: ${moonPersonality.strengthsTe} • లగ్న బలం: ${lagnaPersonality.strengthsTe}`,
+          strengthsTe: (() => {
+            const RASHI_STR_TE = [
+              'ధైర్యం, నాయకత్వం, చురుకుదనం, కార్యసాధన',
+              'ఓర్పు, స్థిరత్వం, ఆర్థిక విచక్షణ, విశ్వసనీయత',
+              'బుద్ధిబలం, సంభాషణ నైపుణ్యం, సమయస్ఫూర్తి, సృజనాత్మకత',
+              'కరుణ, కుటుంబ ప్రేమ, సహజ అంతర్దృష్టి, రక్షణ గుణం',
+              'ఆత్మవిశ్వాసం, ఉదారత, గౌరవం, సృజనాత్మక నాయకత్వం',
+              'ఖచ్చితత్వం, ఆచరణాత్మక జ్ఞానం, సేవాభావం, సమస్యల పరిష్కారం',
+              'దౌత్యం, న్యాయబుద్ధి, సౌందర్య దృష్టి, సమతుల్యత',
+              'దృఢ సంకల్పం, లోతైన పరిశీలన, నిర్భయత్వం, విశ్వాసం',
+              'జ్ఞానం, ఆశావాదం, నిజాయితీ, ధార్మిక దృక్పథం',
+              'క్రమశిక్షణ, సహనం, బాధ్యత, వ్యూహాత్మక దృష్టి',
+              'నూతన ఆలోచనలు, మానవత్వం, నిష్పాక్షికత, దూరదృష్టి',
+              'కరుణ, సృజనాత్మకత, ఆధ్యాత్మిక లోతు, సౌమ్యత'
+            ];
+            return `ప్రధాన బలాలు: ${moonPersonality.strengthsTe || RASHI_STR_TE[rashiIdx] || moonPersonality.strengthsEn} • లగ్న బలం: ${lagnaPersonality.strengthsTe || RASHI_STR_TE[lagnaIdx] || lagnaPersonality.strengthsEn}`;
+          })(),
           luckyEn: moonPersonality.luckyEn,
           luckyTe: moonPersonality.luckyTe
         }
@@ -4171,43 +4187,43 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       `).join('');
 
       document.getElementById('jathakamOutput').innerHTML = `
-        <div class="glass gold-border rounded-2xl p-4 space-y-3.5 text-xs">
+        <div class="pt-home-card glass gold-border rounded-3xl p-4 space-y-3.5 text-xs">
           <div class="border-b border-white/10 pb-2.5">
-            <span class="text-[10px] uppercase text-emerald-300 font-bold">● SURYA SIDDHANTA & VAKYA GANITA (TANGIRALA LINEAGE) • JANMA KUNDALI</span>
-            <h3 class="text-base font-bold text-white mt-0.5">${name} — ${chart.placeName}</h3>
-            <p class="text-[11px] text-slate-400 font-mono">DOB: ${dob} • TOB: ${tob} IST • ${isTe ? 'పాదం' : 'Pada'} ${chart.padaNum}</p>
+            <span class="inline-flex items-center gap-1 text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-bold">● Surya Siddhanta &amp; Vakya Ganita • Janma Kundali</span>
+            <h3 class="text-base font-extrabold text-white mt-1">${name} — ${chart.placeName}</h3>
+            <p class="text-[11px] text-slate-300 font-mono">DOB: ${dob} • TOB: ${tob} IST • ${isTe ? 'పాదం' : 'Pada'} ${chart.padaNum}</p>
           </div>
 
           ${buildSouthIndianChartHtml(chart)}
 
           <div class="grid grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">${isTe ? 'జన్మ రాశి (Moon Sign)' : 'Janma Rashi (Moon Sign)'}</div>
-              <div class="font-bold text-amber-300 mt-0.5">${chart.rashi} (${chart.moonDeg}°)</div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'జన్మ రాశి (Moon Sign)' : 'Janma Rashi'}</div>
+              <div class="font-extrabold text-amber-300 mt-0.5">${chart.rashi} (${chart.moonDeg}°)</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">${isTe ? 'జన్మ లగ్నం (Ascendant)' : 'Janma Lagna (Ascendant)'}</div>
-              <div class="font-bold text-sky-300 mt-0.5">${chart.lagna} (${chart.lagnaDeg}°)</div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'జన్మ లగ్నం (Ascendant)' : 'Janma Lagna'}</div>
+              <div class="font-extrabold text-sky-300 mt-0.5">${chart.lagna} (${chart.lagnaDeg}°)</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5 col-span-2">
-              <div class="text-[10px] text-slate-400">${isTe ? 'జన్మ నక్షత్రం & పాదం' : 'Janma Nakshatra & Pada'}</div>
-              <div class="font-bold text-amber-200 mt-0.5">${chart.nakshatra} • ${isTe ? 'పాదం' : 'Pada'} ${chart.padaNum}</div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10 col-span-2">
+              <div class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'జన్మ నక్షత్రం & పాదం' : 'Janma Nakshatra & Pada'}</div>
+              <div class="font-extrabold text-amber-200 mt-0.5">${/pada|పాదం/i.test(chart.nakshatra || '') ? chart.nakshatra : `${chart.nakshatra} • ${isTe ? 'పాదం' : 'Pada'} ${chart.padaNum}`}</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">${isTe ? 'సూర్య రాశి (Sun Sign)' : 'Surya Rashi (Sun Sign)'}</div>
-              <div class="text-white font-semibold mt-0.5">${chart.sunRashi}</div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'సూర్య రాశి' : 'Surya Rashi'}</div>
+              <div class="text-white font-bold mt-0.5">${chart.sunRashi}</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">${isTe ? 'రాశ్యాధిపతి' : 'Rashi Lord'}</div>
-              <div class="text-white font-semibold mt-0.5">${chart.rashiLord}</div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'రాశ్యాధిపతి' : 'Rashi Lord'}</div>
+              <div class="text-white font-bold mt-0.5">${chart.rashiLord}</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">${isTe ? 'గణం & నాడి' : 'Gana & Nadi'}</div>
-              <div class="text-white mt-0.5">${chart.gana} • ${chart.nadi}</div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'గణం & నాడి' : 'Gana & Nadi'}</div>
+              <div class="text-white font-medium mt-0.5">${chart.gana} • ${chart.nadi}</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5">
-              <div class="text-[10px] text-slate-400">${isTe ? 'యోని & తిథి' : 'Yoni & Birth Tithi'}</div>
-              <div class="text-white mt-0.5">${chart.yoni} • ${chart.tithi}</div>
+            <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-[9.5px] uppercase tracking-wider font-bold text-slate-400">${isTe ? 'యోని & తిథి' : 'Yoni & Birth Tithi'}</div>
+              <div class="text-white font-medium mt-0.5">${chart.yoni} • ${chart.tithi}</div>
             </div>
           </div>
 
@@ -4272,7 +4288,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       activeRashiPeriod = period;
       document.querySelectorAll('.rperiod-btn').forEach(btn => {
         const active = btn.dataset.rperiod === period;
-        btn.className = `rperiod-btn py-1.5 rounded-lg ${active ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}`;
+        btn.className = `rperiod-btn pt-press py-1.5 rounded-xl ${active ? 'bg-amber-500 text-slate-950 font-extrabold' : 'text-slate-300'}`;
       });
       renderRashiPhalalu();
       if (currentLang === "te") enforcePureTeluguDom();
@@ -4613,7 +4629,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       activeTier = tier;
       document.querySelectorAll('.tier-chip').forEach(c => {
         const active = c.dataset.tier === tier;
-        c.className = `tier-chip px-2.5 py-1 rounded-full text-[11px] shrink-0 ${active ? 'bg-amber-500 text-slate-950 font-semibold' : 'bg-white/10 text-slate-200'}`;
+        c.className = `tier-chip pt-press px-3 py-1 rounded-full text-[11px] shrink-0 ${active ? 'bg-amber-500 text-slate-950 font-extrabold' : 'bg-white/10 border border-white/10 text-slate-200 font-semibold'}`;
       });
       renderTemples();
     };
@@ -7389,30 +7405,30 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         : localizePlaceName(userOrigin.name);
 
       const localSectionBanner = `
-        <div class="glass gold-border rounded-2xl p-4 space-y-3">
+        <div class="pt-home-card glass gold-border rounded-3xl p-4 space-y-3">
           <div class="flex items-start justify-between gap-2 flex-wrap">
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold">
+                <span class="text-[9.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold">
                   📍 ${currentLang === 'te' ? 'మీ నగరంలోని ప్రసిద్ధ ఆలయాలు (25 కి.మీ)' : 'TOP-RATED FAMOUS TEMPLES IN YOUR CITY (25 KM)'}
                 </span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">
+                <span class="text-[9.5px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">
                   ${within20KmTemples.length} ${currentLang === 'te' ? 'ఆలయాలు' : 'found'}
                 </span>
               </div>
-              <h3 class="text-sm font-bold text-white mt-1.5">
+              <h3 class="text-sm font-extrabold text-white mt-1.5">
                 ${currentLang === 'te'
                   ? `${originBadgeText} నుండి 25 కి.మీ పరిధిలోని ప్రసిద్ధ దర్శనీయ ఆలయాలు`
                   : `Famous Temples within 25 km of ${originBadgeText}`}
               </h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">
+              <p class="text-[11px] text-slate-300 mt-0.5">
                 ${currentLang === 'te'
                   ? 'ఎంచుకున్న నగరం లేదా లైవ్ GPS ఆధారంగా సమీప దూరం క్రమంలో చూపబడుతున్నాయి'
                   : 'Sorted nearest-first from your selected city or live GPS location'}
               </p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/35 hover:bg-sky-500/35">
+              <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="pt-press text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/35 hover:bg-sky-500/35">
                 🔄 ${currentLang === 'te' ? 'మరిన్ని లోడ్ చేయండి' : 'Discover Nearby'}
               </button>
             </div>
@@ -7425,17 +7441,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
                 const ltRouteUrl = buildTempleGateMapsUrl(lt);
                 const hasPid = Boolean(lt.googlePlaceId || lt.placeId);
                 return `
-                  <div class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/10 border border-white/10 flex items-center justify-between gap-2.5">
+                  <div class="pt-kpi-tile p-2.5 rounded-2xl bg-white/5 hover:bg-amber-500/10 border border-white/10 flex items-center justify-between gap-2.5">
                     <button type="button" onclick="openTempleModal('${lt.id}', 'details')" class="text-left min-w-0 flex-1 space-y-0.5">
                       <div class="flex items-center gap-1.5">
                         <span class="font-bold text-xs text-amber-200 truncate">🛕 ${ltLoc.displayName || lt.name || 'Sacred Temple'}</span>
-                        ${hasPid ? '<span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 shrink-0">Place ID</span>' : ''}
+                        ${hasPid ? '<span class="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 shrink-0">Place ID</span>' : ''}
                       </div>
                       <div class="text-[10px] text-slate-300 truncate">${ltLoc.deity || lt.deity || 'Sacred Shrine'} • ${ltLoc.district || lt.district || lt.state || ''}</div>
                     </button>
                     <div class="flex items-center gap-1.5 shrink-0">
-                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">${lt.distKm} km</span>
-                      <a href="${ltRouteUrl}" target="_blank" rel="noopener" title="Navigate via Google Maps" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
+                      <span class="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">${lt.distKm} km</span>
+                      <a href="${ltRouteUrl}" target="_blank" rel="noopener" title="Navigate via Google Maps" class="pt-press px-2 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
                         🗺️ Go
                       </a>
                     </div>
@@ -7444,9 +7460,9 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
               }).join('')}
             </div>
           ` : `
-            <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center justify-between gap-2">
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center justify-between gap-2">
               <span>${currentLang === 'te' ? `${originBadgeText} నుండి 20 కి.మీ లోపు ఆలయాలు కనుగొనబడలేదు.` : `No indexed temples under 20 km of ${originBadgeText} yet.`}</span>
-              <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold text-[10px] shrink-0">Scan Area</button>
+              <button type="button" onclick="fetchLocalOsmTemplesForOrigin()" class="pt-press px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] shrink-0">Scan Area</button>
             </div>
           `}
         </div>
@@ -7457,22 +7473,22 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const loc = getLocalizedTemple(t);
         const trains = getTrainsForTemple(t, termVal);
         const mapsDrive = buildTempleGateMapsUrl(t);
-        const tierBadge = t.tier === 'TIER1' ? 'bg-amber-500/20 text-amber-300' : t.tier === 'TIER2' ? 'bg-purple-500/20 text-purple-300' : 'bg-emerald-500/20 text-emerald-300';
+        const tierBadge = t.tier === 'TIER1' ? 'bg-amber-500/20 text-amber-300 border border-amber-400/25' : t.tier === 'TIER2' ? 'bg-purple-500/20 text-purple-300 border border-purple-400/25' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/25';
         const tierLabel = t.tier === 'TIER1' ? 'Tier 1' : t.tier === 'TIER2' ? 'Tier 2' : 'Tier 3';
         const isLocalCityTemple = t.distKm <= 45;
         const localTr = getLocalCityTransportInfo(t, t.distKm);
         const starRating = (t.rating || 4.6).toFixed(1);
 
         return `
-          <div class="glass rounded-2xl p-4 space-y-2.5">
+          <div class="pt-home-card glass rounded-3xl p-4 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">${loc.stateBadge}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${tierBadge}">${tierLabel}</span>
-                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-200 font-bold">⭐ ${starRating}</span>
-                  <span class="text-[10px] font-mono text-sky-300 font-bold">${currentLang === 'te' ? `~${t.distKm} కి.మీ` : false ? `~${t.distKm} किमी` : `~${t.distKm} km away`}</span><span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span>
-                  <button type="button" onclick="toggleYatraStop('${t.id}')" class="text-[10px] px-2 py-0.5 rounded font-bold ${yatraStopIds.includes(t.id) ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-amber-200 border border-amber-400/30'}">${yatraStopIds.includes(t.id) ? (currentLang === 'te' ? '✓ యాత్రలో ఉంది' : false ? '✓ यात्रा में' : '✓ In Yatra') : (currentLang === 'te' ? '+ యాత్ర' : false ? '+ यात्रा' : '+ Yatra')}</button>
+                  <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/25 text-amber-300">${loc.stateBadge}</span>
+                  <span class="text-[9.5px] px-2 py-0.5 rounded-full font-bold ${tierBadge}">${tierLabel}</span>
+                  <span class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-200 font-bold">⭐ ${starRating}</span>
+                  <span class="text-[10px] font-mono text-sky-300 font-bold">${currentLang === 'te' ? `~${t.distKm} కి.మీ` : false ? `~${t.distKm} किमी` : `~${t.distKm} km away`}</span><span data-live-temp-key="${getCoordTempKey(t.lat, t.lon)}" data-lat="${t.lat}" data-lon="${t.lon}" class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-200 font-bold">${formatCoordTempBadge(t.lat, t.lon)}</span>
+                  <button type="button" onclick="toggleYatraStop('${t.id}')" class="pt-press text-[9.5px] px-2.5 py-0.5 rounded-full font-bold ${yatraStopIds.includes(t.id) ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-amber-200 border border-amber-400/30'}">${yatraStopIds.includes(t.id) ? (currentLang === 'te' ? '✓ యాత్రలో ఉంది' : false ? '✓ यात्रा में' : '✓ In Yatra') : (currentLang === 'te' ? '+ యాత్ర' : false ? '+ यात्रा' : '+ Yatra')}</button>
                   ${isLocalCityTemple ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">${currentLang === 'te' ? 'స్థానిక నగరం' : false ? 'स्थानीय शहर' : 'Local City'}</span>` : ''}
                 </div>
                 <h3 class="text-sm font-bold text-white mt-1.5 leading-snug">${loc.displayName}</h3>
@@ -12406,7 +12422,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.107';
+    const PT_APP_VERSION_LABEL = 'v1.3.108';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12435,6 +12451,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.108': [
+        'Phase 2 visual upgrade — Jyothishyam tab redesigned with cosmic hero, frosted Kundali inputs, upgraded Janma Kundali & trait cards, Rashi Phalalu segmented pill bar, and Vivaha Pontana card',
+        'Temples tab redesigned with Kshetra Darshini hero, Live GPS pill, frosted cascading filters, tactile tier chips, Yatra Planner card, and rounded-3xl temple cards with pill badges',
+        'Added Light Mode contrast polish for Jyothishyam & Temples tabs'
+      ],
       'v1.3.107': [
         'Phase 1 visual upgrade — Clock tab redesigned as cosmic Observatory with framed Solar & Lunar arc stages, Golden Hour bento, Celestial Telemetry tiles, and upgraded world clock & Environment Hub cards',
         'Panchangam tab redesigned with flagship hero card, Quick Date Stepper (Prev / Today / Next), frosted selector bar, color-accented 2-col Bento angas grid, and polished Muhurtham rows',
