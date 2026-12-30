@@ -2775,7 +2775,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const nextFest = findNextUpcomingFestival(refDate);
       const festNameEl = document.getElementById('celestialNextFestName');
       const festDateEl = document.getElementById('celestialNextFestDate');
-      if (festNameEl) festNameEl.textContent = nextFest.name;
+      if (festNameEl) festNameEl.textContent = String(nextFest.name || '').split(/\s*[—–]\s*/)[0].trim();
       if (festDateEl) festDateEl.textContent = nextFest.when;
 
       const nextFullEl = document.getElementById('celestialNextFull');
@@ -3289,15 +3289,15 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const cityListEl = document.getElementById('cityList');
       if (cityListEl) {
         const nextCityHtml = cities.map((c, idx) => `
-          <div onclick="pickCity(${idx})" class="${idx===selectedCityIndex?'gold-border bg-amber-500/10':'glass'} rounded-2xl p-3 cursor-pointer relative">
+          <div onclick="pickCity(${idx})" class="${idx===selectedCityIndex?'gold-border bg-amber-500/15':'glass'} pt-home-card pt-press rounded-2xl p-3 cursor-pointer relative transition">
             <div class="flex items-center justify-between gap-1">
-              <div class="text-xs font-bold text-white truncate">${localizePlaceName(c.name)}</div>
+              <div class="text-xs font-extrabold text-white truncate">${localizePlaceName(c.name)}</div>
               ${cities.length > 1 ? `<button type="button" onclick="deleteCity(event, ${idx})" title="Remove city" class="w-5 h-5 rounded-full bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 text-[10px] flex items-center justify-center shrink-0">✕</button>` : ''}
             </div>
-            <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-bold text-amber-300">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
+            <div class="flex items-center justify-between gap-1 mt-1"><span class="text-base font-mono font-extrabold text-amber-300 tabular-nums">${now.toLocaleTimeString('en-US',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',hour12:true})}</span><span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-white/10 text-slate-300">${getRelativeDayTag(now, c.tz)}</span></div>
             <div class="mt-1.5 space-y-1">
               <div class="text-[10px] text-slate-400 truncate">${currentLang === 'te' ? c.label.replace('IST • Home', 'భారత సమయం • స్వస్థానం').replace('Selected Location', 'ఎంచుకున్న ప్రదేశం') : c.label}</div>
-              <div class="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-200 leading-snug break-words">${getCityTempLabel(c)}</div>
+              <div class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/25 text-rose-200 inline-block max-w-full leading-snug break-words">${getCityTempLabel(c)}</div>
             </div>
           </div>
         `).join('');
@@ -8383,15 +8383,19 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         { label: isTe ? 'కరణం' : 'Karanam', val: panchang.karana, timing: `${isTe ? 'వరకు:' : 'Up to'} ${panchang.karanaEndStr}, ${isTe ? 'తదుపరి' : 'then'} ${panchang.nextKarana}` },
         { label: isTe ? 'చంద్ర రాశి' : 'Chandra Rashi (Moon Sign)', val: panchang.rashi, timing: `${isTe ? 'అధిపతి:' : 'Lord:'} ${panchang.rashiLord} (${panchang.moonDeg}°)` }
       ];
-      document.getElementById('panchaAngasGrid').innerHTML = angas.map(a => `
-        <div class="bg-white/5 rounded-xl px-3 py-2 space-y-0.5">
-          <div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">${a.label}</span><span class="text-xs font-bold text-amber-200 text-right">${a.val}</span></div>
-          <div class="text-[11px] font-mono text-sky-300 text-right">⏱ ${a.timing}</div>
+      const angaAccents = ['#fbbf24', '#fb923c', '#38bdf8', '#a78bfa', '#34d399', '#818cf8'];
+      document.getElementById('panchaAngasGrid').innerHTML = angas.map((a, idx) => `
+        <div class="pt-panch-tile space-y-1" style="border-left-color:${angaAccents[idx % angaAccents.length]}">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">${a.label}</span>
+            <span class="text-xs font-extrabold text-amber-200 text-right leading-tight">${a.val}</span>
+          </div>
+          <div class="text-[10.5px] font-mono text-sky-300 leading-snug">⏱ ${a.timing}</div>
         </div>
       `).join('');
       const ktBox = document.getElementById('krishnaTithiExplainBox');
       if (ktBox && typeof renderKrishnaTithiExplanation === 'function') {
-        ktBox.innerHTML = `<div class="p-3 rounded-xl bg-indigo-950/40 border border-indigo-400/30 text-xs text-slate-100 leading-relaxed">${renderKrishnaTithiExplanation(panchang)}</div>`;
+        ktBox.innerHTML = `<div class="p-3 rounded-2xl bg-indigo-950/40 border border-indigo-400/30 text-xs text-slate-100 leading-relaxed">${renderKrishnaTithiExplanation(panchang)}</div>`;
       }
       const kalaBox = document.getElementById('kalaVratamSuitabilityBox');
       if (kalaBox) {
@@ -8417,15 +8421,39 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             : '⚠️ Rikta Tithi / Amavasya: Postpone major new launches; ideal for japa, charity, and spiritual observances.');
 
         kalaBox.innerHTML = `
-          <div class="font-bold text-amber-300 text-[11px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : "Today's Vratams & Small Auspicious Starts"}</div>
-          <div class="text-white font-semibold">${vratTags.join(' • ')}</div>
+          <div class="font-extrabold text-amber-300 text-[10.5px] uppercase tracking-wider">🪔 ${isTe ? 'నేటి వ్రతాలు & శుభారంభ అనుకూలత' : "Today's Vratams & Small Auspicious Starts"}</div>
+          <div class="text-white font-bold">${vratTags.join(' • ')}</div>
           <div class="text-slate-200 text-[11px] leading-relaxed">${smallGoodFit}</div>
         `;
       }
+      const __ptSetPanchTxt = (id, v) => { const el = document.getElementById(id); if (el && el.textContent !== v) el.textContent = v; };
+      const __ptSetPanchBadge = document.getElementById('panchangAlmanacBadge');
+      if (__ptSetPanchBadge) {
+        const badgeHtml = `<img src="./assets/icons/diya.svg" alt="" class="pt-ico" /> ${isTe ? 'దైనందిన వైదిక పంచాంగం' : 'Daily Vedic Almanac'}`;
+        if (__ptSetPanchBadge.dataset.ptLastHtml !== badgeHtml) {
+          __ptSetPanchBadge.dataset.ptLastHtml = badgeHtml;
+          __ptSetPanchBadge.innerHTML = badgeHtml;
+        }
+      }
+      __ptSetPanchTxt('panchStepPrevBtn', isTe ? '‹ ముందు' : '‹ Prev');
+      __ptSetPanchTxt('panchStepTodayBtn', isTe ? 'ఈరోజు' : 'Today');
+      __ptSetPanchTxt('panchStepNextBtn', isTe ? 'తదుపరి ›' : 'Next ›');
+      __ptSetPanchTxt('shareCardHint', isTe ? 'నేటి పంచాంగం & రాహు కాలం షేర్ చేయండి' : 'Share daily Panchangam & Rahu Kalam');
+      const __ptKicker = document.getElementById('panchShastraKicker');
+      if (__ptKicker) {
+        const kHtml = `<img src="./assets/icons/diya.svg" alt="" class="pt-ico" /> ${isTe ? 'తెలుగు శాస్త్ర ముహూర్త నిర్ణయం' : 'Telugu Shastra Muhurtha Nirnayam'}`;
+        if (__ptKicker.dataset.ptLastHtml !== kHtml) {
+          __ptKicker.dataset.ptLastHtml = kHtml;
+          __ptKicker.innerHTML = kHtml;
+        }
+      }
       document.getElementById('muhurthamList').innerHTML = calcMuhurthams(selectedDate, sun.sr.total, sun.ss.total, city.tz, panchang).map(m => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5">
-          <span class="text-slate-200">${m.name}</span>
-          <span class="font-mono text-[11px] px-2 py-0.5 rounded text-right ${m.type==='shubha'?'text-emerald-300 bg-emerald-500/15':m.type==='ashubha'?'text-rose-300 bg-rose-500/15':'text-amber-200 bg-amber-500/15'}">${m.time}</span>
+        <div class="pt-muh-row flex items-center justify-between gap-2 flex-wrap">
+          <span class="flex items-center gap-2 min-w-0 text-slate-200 font-medium leading-snug">
+            <span class="w-2 h-2 rounded-full shrink-0 ${m.type==='shubha'?'bg-emerald-400':m.type==='ashubha'?'bg-rose-400':'bg-amber-400'}"></span>
+            <span>${m.name}</span>
+          </span>
+          <span class="font-mono text-[10.5px] font-bold px-2.5 py-0.5 rounded-full text-right shrink-0 tabular-nums border ${m.type==='shubha'?'text-emerald-300 bg-emerald-500/15 border-emerald-400/30':m.type==='ashubha'?'text-rose-300 bg-rose-500/15 border-rose-400/30':'text-amber-200 bg-amber-500/15 border-amber-400/30'}">${m.time}</span>
         </div>
       `).join('');
 
@@ -8474,6 +8502,20 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
       if (currentLang === 'te') enforcePureTeluguDom();
     }));
+
+    window.stepPanchangDate = (delta) => {
+      if (!datePicker) return;
+      const base = delta === 0 ? new Date() : (selectedDate ? new Date(selectedDate.getTime()) : new Date());
+      if (delta !== 0) base.setDate(base.getDate() + Number(delta));
+      const iso = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
+      datePicker.value = iso;
+      selectedDate = new Date(iso + 'T12:00:00');
+      calViewYear = selectedDate.getFullYear();
+      calViewMonth = selectedDate.getMonth();
+      renderAll();
+      if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
+      if (currentLang === 'te') enforcePureTeluguDom();
+    };
 
         try {
 setAppLanguage(currentLang);
@@ -12364,7 +12406,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.105';
+    const PT_APP_VERSION_LABEL = 'v1.3.107';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12393,6 +12435,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.107': [
+        'Phase 1 visual upgrade — Clock tab redesigned as cosmic Observatory with framed Solar & Lunar arc stages, Golden Hour bento, Celestial Telemetry tiles, and upgraded world clock & Environment Hub cards',
+        'Panchangam tab redesigned with flagship hero card, Quick Date Stepper (Prev / Today / Next), frosted selector bar, color-accented 2-col Bento angas grid, and polished Muhurtham rows',
+        'Full Dark Mode, Light Mode, and Telugu support preserved across all updated cards'
+      ],
       'v1.3.105': [
         'Redesigned Home dashboard with live sacred period countdown chip, Chaldean Hora, realistic Moon phase arc, and interactive time scrubber',
         'Added Quick Actions dock, expandable Weather Hub (reusing cached Open-Meteo AQI/UV/forecast), interactive Muhurtham timeline, and 5-Anga progress grid',
