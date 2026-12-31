@@ -2010,6 +2010,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const list = getSavedJyProfiles().filter(x => x.id !== id);
       persistSavedJyProfiles(list); if (typeof recordPtFeatureUsage === 'function') recordPtFeatureUsage('Kundali Profile Saved');
       renderSavedJyProfiles();
+      if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
     };
 
     window.loadJyProfile = (id) => {
@@ -2019,7 +2020,17 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       if (document.getElementById('jyDob')) document.getElementById('jyDob').value = p.dob;
       if (document.getElementById('jyTob')) document.getElementById('jyTob').value = p.tob;
       if (document.getElementById('jyPlace')) document.getElementById('jyPlace').value = p.place;
+      window.__activeJyProfileId = p.id;
+      window.__activeJyProfileName = p.name;
+      try {
+        const bc = computeBirthChart(p.dob, p.tob || '12:00', p.place || '17.3850|78.4867|Hyderabad / Secunderabad');
+        const rSel = document.getElementById('rashiPhalaluSelect');
+        if (rSel && bc && typeof bc.rashiIdx === 'number') rSel.selectedIndex = bc.rashiIdx;
+        window.__activeJyJanmaNakIdx = (bc && typeof bc.nakIdx === 'number') ? bc.nakIdx : -1;
+        window.__activeJyRashiIdx = (bc && typeof bc.rashiIdx === 'number') ? bc.rashiIdx : -1;
+      } catch (e) {}
       renderJathakam();
+      if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
       renderAll();
     };
 
@@ -2039,6 +2050,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       else list.push(entry);
       persistSavedJyProfiles(list);
       renderSavedJyProfiles();
+      if (typeof renderRashiPhalalu === 'function') renderRashiPhalalu();
     };
 
 
@@ -2093,74 +2105,82 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       }
     };
 
+    const GOCHARA_VEDHA_MAP = {
+      surya:   { 3: 9, 6: 12, 10: 4, 11: 5 },
+      chandra: { 1: 5, 3: 9, 6: 12, 7: 2, 10: 4, 11: 8 },
+      kuja:    { 3: 12, 6: 9, 11: 5 },
+      budha:   { 2: 5, 4: 3, 6: 9, 8: 1, 10: 8, 11: 12 },
+      guru:    { 2: 12, 5: 4, 7: 3, 9: 10, 11: 8 },
+      shukra:  { 1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 6, 12: 3 },
+      shani:   { 3: 12, 6: 9, 11: 5 },
+      rahu:    { 3: 12, 6: 9, 10: 4, 11: 5 },
+      ketu:    { 3: 12, 6: 9, 11: 5 }
+    };
+
+    const PT_PLANET_SHORT_EN = { surya: 'Surya', chandra: 'Chandra', kuja: 'Kuja', budha: 'Budha', guru: 'Guru', shukra: 'Shukra', shani: 'Shani', rahu: 'Rahu', ketu: 'Ketu' };
+    const PT_PLANET_SHORT_TE = { surya: 'రవి', chandra: 'చంద్ర', kuja: 'కుజ', budha: 'బుధ', guru: 'గురు', shukra: 'శుక్ర', shani: 'శని', rahu: 'రాహు', ketu: 'కేతు' };
+
+    function getSunriseProbeUtcForCity(dateObj, city) {
+      try {
+        const st = calcSunTimes(dateObj, city.lat, city.lon, city.tz);
+        const dStr = new Intl.DateTimeFormat('en-CA', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(dateObj);
+        const [yy, mm, dd] = dStr.split('-').map(Number);
+        const srMin = (st && st.sr && typeof st.sr.total === 'number') ? st.sr.total : 390;
+        const offStr = new Intl.DateTimeFormat('en-US', { timeZone: city.tz, timeZoneName: 'shortOffset' }).formatToParts(dateObj).find(x => x.type === 'timeZoneName')?.value || 'GMT+5:30';
+        const m = offStr.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+        const offMin = m ? ((m[1] === '-' ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3] || '0', 10))) : 330;
+        return new Date(Date.UTC(yy, mm - 1, dd, 0, Math.round(srMin - offMin), 0));
+      } catch (e) {
+        return new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 1, 15, 0));
+      }
+    }
+
     function getAllPlanetsGocharaDetails(rashiIdx, dateObj, isTe) {
       const city = cities[selectedCityIndex] || cities[0];
-      const pRef = getPanchangam(dateObj, city.tz);
-      const jd = getJulianDay(dateObj);
+      const probeUtc = getSunriseProbeUtcForCity(dateObj, city);
+      const pRef = getPanchangam(probeUtc, city.tz);
+      const jd = getJulianDay(probeUtc);
       const ssP = getSuryaSiddhantaPlanets(jd);
       const rArr = isTe ? RASHIS_TE : RASHIS_EN;
+      const retro = ssP.retro || {};
 
       const planets = [
-        {
-          key: 'shani',
-          name: isTe ? 'శని (Saturn)' : 'Shani (Saturn)',
-          signIdx: Math.floor(ssP.satLon / 30),
-          goodHouses: [3, 6, 11]
-        },
-        {
-          key: 'guru',
-          name: isTe ? 'గురువు (Jupiter)' : 'Guru (Jupiter)',
-          signIdx: Math.floor(ssP.jupLon / 30),
-          goodHouses: [2, 5, 7, 9, 11]
-        },
-        {
-          key: 'rahu',
-          name: isTe ? 'రాహువు (Rahu)' : 'Rahu (North Node)',
-          signIdx: Math.floor(ssP.rahuLon / 30),
-          goodHouses: [3, 6, 10, 11]
-        },
-        {
-          key: 'ketu',
-          name: isTe ? 'కేతువు (Ketu)' : 'Ketu (South Node)',
-          signIdx: Math.floor(ssP.ketuLon / 30),
-          goodHouses: [3, 6, 9, 11]
-        },
-        {
-          key: 'surya',
-          name: isTe ? 'రవి (Sun)' : 'Surya (Sun)',
-          signIdx: pRef.sunRashiIdx,
-          goodHouses: [3, 6, 10, 11]
-        },
-        {
-          key: 'chandra',
-          name: isTe ? 'చంద్రుడు (Moon)' : 'Chandra (Moon)',
-          signIdx: pRef.rashiIdx,
-          goodHouses: [1, 3, 6, 7, 10, 11]
-        },
-        {
-          key: 'kuja',
-          name: isTe ? 'కుజుడు (Mars)' : 'Kuja (Mars)',
-          signIdx: Math.floor(ssP.marsLon / 30),
-          goodHouses: [3, 6, 11]
-        },
-        {
-          key: 'budha',
-          name: isTe ? 'బుధుడు (Mercury)' : 'Budha (Mercury)',
-          signIdx: Math.floor(ssP.mercLon / 30),
-          goodHouses: [2, 4, 6, 8, 10, 11]
-        },
-        {
-          key: 'shukra',
-          name: isTe ? 'శుక్రుడు (Venus)' : 'Shukra (Venus)',
-          signIdx: Math.floor(ssP.venLon / 30),
-          goodHouses: [1, 2, 3, 4, 5, 8, 9, 11, 12]
-        }
+        { key: 'shani',   name: isTe ? 'శని (Saturn)' : 'Shani (Saturn)',       lon: ssP.satLon,  signIdx: Math.floor(ssP.satLon / 30),  goodHouses: [3, 6, 11], isRetro: !!retro.sat },
+        { key: 'guru',    name: isTe ? 'గురువు (Jupiter)' : 'Guru (Jupiter)',   lon: ssP.jupLon,  signIdx: Math.floor(ssP.jupLon / 30),  goodHouses: [2, 5, 7, 9, 11], isRetro: !!retro.jup },
+        { key: 'rahu',    name: isTe ? 'రాహువు (Rahu)' : 'Rahu (North Node)',   lon: ssP.rahuLon, signIdx: Math.floor(ssP.rahuLon / 30), goodHouses: [3, 6, 10, 11], isRetro: true },
+        { key: 'ketu',    name: isTe ? 'కేతువు (Ketu)' : 'Ketu (South Node)',   lon: ssP.ketuLon, signIdx: Math.floor(ssP.ketuLon / 30), goodHouses: [3, 6, 9, 11], isRetro: true },
+        { key: 'surya',   name: isTe ? 'రవి (Sun)' : 'Surya (Sun)',             lon: pRef.sunSid, signIdx: pRef.sunRashiIdx,             goodHouses: [3, 6, 10, 11], isRetro: false },
+        { key: 'chandra', name: isTe ? 'చంద్రుడు (Moon)' : 'Chandra (Moon)',    lon: pRef.moonSid, signIdx: pRef.rashiIdx,               goodHouses: [1, 3, 6, 7, 10, 11], isRetro: false },
+        { key: 'kuja',    name: isTe ? 'కుజుడు (Mars)' : 'Kuja (Mars)',         lon: ssP.marsLon, signIdx: Math.floor(ssP.marsLon / 30), goodHouses: [3, 6, 11], isRetro: !!retro.mars },
+        { key: 'budha',   name: isTe ? 'బుధుడు (Mercury)' : 'Budha (Mercury)',  lon: ssP.mercLon, signIdx: Math.floor(ssP.mercLon / 30), goodHouses: [2, 4, 6, 8, 10, 11], isRetro: !!retro.merc },
+        { key: 'shukra',  name: isTe ? 'శుక్రుడు (Venus)' : 'Shukra (Venus)',   lon: ssP.venLon,  signIdx: Math.floor(ssP.venLon / 30),  goodHouses: [1, 2, 3, 4, 5, 8, 9, 11, 12], isRetro: !!retro.ven }
       ];
 
+      // Precompute house occupancy for Vedha checks (classical exceptions: Sun-Saturn & Moon-Mercury)
+      const houseByKey = {};
+      planets.forEach(pl => { houseByKey[pl.key] = ((pl.signIdx - rashiIdx + 12) % 12) + 1; });
+
+      const getVedhaBlocker = (plKey, house) => {
+        const vedhaH = (GOCHARA_VEDHA_MAP[plKey] || {})[house];
+        if (!vedhaH) return null;
+        for (const other of planets) {
+          if (other.key === plKey) continue;
+          if (other.key === 'rahu' || other.key === 'ketu') continue; // classical Vedha checks 7 Tara/Graha planets
+          if ((plKey === 'surya' && other.key === 'shani') || (plKey === 'shani' && other.key === 'surya')) continue;
+          if ((plKey === 'chandra' && other.key === 'budha') || (plKey === 'budha' && other.key === 'chandra')) continue;
+          if (houseByKey[other.key] === vedhaH) return { blockerKey: other.key, vedhaHouse: vedhaH };
+        }
+        return null;
+      };
+
       return planets.map(pl => {
-        const house = ((pl.signIdx - rashiIdx + 12) % 12) + 1;
+        const house = houseByKey[pl.key];
         const signName = rArr[pl.signIdx];
-        const isFavorable = pl.goodHouses.includes(house);
+        const degInSign = ((pl.lon % 30) + 30) % 30;
+        const isBaseGood = pl.goodHouses.includes(house);
+        const vedhaInfo = isBaseGood ? getVedhaBlocker(pl.key, house) : null;
+        const isFavorable = isBaseGood && !vedhaInfo;
+        const vedhaByLabel = vedhaInfo ? (isTe ? PT_PLANET_SHORT_TE[vedhaInfo.blockerKey] : PT_PLANET_SHORT_EN[vedhaInfo.blockerKey]) : '';
 
         if (pl.key === 'shani' && GOCHARA_SHANI_PHASE_DETAILS[house]) {
           const sp = GOCHARA_SHANI_PHASE_DETAILS[house];
@@ -2168,7 +2188,11 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
             ...pl,
             house,
             signName,
+            degInSign,
+            isBaseGood: false,
             isFavorable: false,
+            vedhaInfo: null,
+            vedhaByLabel: '',
             phaseBadge: isTe ? sp.tagTe : sp.tagEn,
             whatHappens: isTe ? sp.eventTe : sp.eventEn,
             personalityShift: isTe ? sp.mindTe : sp.mindEn
@@ -2250,14 +2274,20 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
         const th = houseThemes[house];
         const pb = personalityByPlanet[pl.key];
         const phaseBadge = isFavorable
-          ? (isTe ? `✅ శుభ గోచారం (H${house})` : `✅ Supportive Transit (H${house})`)
-          : (isTe ? `⚖️ జాగ్రత్త / పరిశీలన (H${house})` : `⚖️ Mindful Transit (H${house})`);
+          ? (isTe ? `✅ శుభం (H${house})` : `✅ Good (H${house})`)
+          : vedhaInfo
+            ? (isTe ? `◐ వేధ ఉంది (${vedhaByLabel} • H${vedhaInfo.vedhaHouse})` : `◐ Vedha by ${vedhaByLabel} (H${vedhaInfo.vedhaHouse})`)
+            : (isTe ? `⚠️ జాగ్రత్త (H${house})` : `⚠️ Caution (H${house})`);
 
         return {
           ...pl,
           house,
           signName,
+          degInSign,
+          isBaseGood,
           isFavorable,
+          vedhaInfo,
+          vedhaByLabel,
           phaseBadge,
           whatHappens: isTe ? th.te : th.en,
           personalityShift: isFavorable ? (isTe ? pb.favTe : pb.favEn) : (isTe ? pb.cautTe : pb.cautEn)
@@ -2272,37 +2302,53 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const allGochara = getAllPlanetsGocharaDetails(rashiIdx, selectedDate, isTe);
       const shaniItem = allGochara.find(x => x.key === 'shani');
       const headerTitle = personLabel
-        ? (isTe ? `${personLabel} (${targetRashiName}) — నవగ్రహ గోచార & స్వభావ విశ్లేషణ` : `${personLabel} (${targetRashiName}) — 9-Planet Gochara & Personality`)
-        : (isTe ? `${targetRashiName} — నవగ్రహ గోచార & స్వభావ విశ్లేషణ` : `${targetRashiName} — 9-Planet Gochara & Personality`);
+        ? (isTe ? `${personLabel} (${targetRashiName}) — నవగ్రహ గోచార & వేధ విశ్లేషణ` : `${personLabel} (${targetRashiName}) — 9-Planet Gochara & Vedha`)
+        : (isTe ? `${targetRashiName} — నవగ్రహ గోచార & వేధ విశ్లేషణ` : `${targetRashiName} — 9-Planet Gochara & Vedha`);
 
-      const cardsHtml = allGochara.map(g => `
-        <div class="p-2.5 rounded-xl bg-black/35 border ${g.key === 'shani' ? 'border-amber-400/45' : (g.isFavorable ? 'border-emerald-400/25' : 'border-white/10')} space-y-1">
+      const cardsHtml = allGochara.map(g => {
+        const retroTag = g.isRetro ? (isTe ? ' <span class="text-[9px] text-rose-300 font-mono">(వక్రం)</span>' : ' <span class="text-[9px] text-rose-300 font-mono">(R)</span>') : '';
+        const borderCls = g.key === 'shani' ? 'border-amber-400/45' : (g.isFavorable ? 'border-emerald-400/30' : g.vedhaInfo ? 'border-sky-400/30' : 'border-rose-400/20');
+        const badgeCls = g.isFavorable ? 'bg-emerald-500/20 text-emerald-300' : g.vedhaInfo ? 'bg-sky-500/20 text-sky-200' : 'bg-rose-500/15 text-rose-200';
+        const vedhaNote = g.vedhaInfo
+          ? `<div class="text-[10.5px] text-sky-200/95 leading-snug"><strong>${isTe ? 'వేధ గమనిక:' : 'Vedha Note:'}</strong> ${isTe ? `H${g.house} శుభ స్థానమే కానీ H${g.vedhaInfo.vedhaHouse}లోని ${g.vedhaByLabel} వల్ల శుభ ఫలితం కొంత తగ్గుతుంది (మిశ్రమ ఫలితం).` : `H${g.house} is normally favorable, but ${g.vedhaByLabel} in H${g.vedhaInfo.vedhaHouse} partially blocks/dilutes it (mixed result).`}</div>`
+          : '';
+        return `
+        <div class="p-2.5 rounded-xl bg-black/35 border ${borderCls} space-y-1">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <span class="font-bold text-amber-200">${g.name}</span>
-              <span class="text-slate-400 text-[10px] ml-1">• ${g.signName} (H${g.house})</span>
+              <span class="font-bold text-amber-200">${g.name}</span>${retroTag}
+              <span class="text-slate-400 text-[10px] ml-1">• ${g.signName} ${g.degInSign.toFixed(1)}° (H${g.house})</span>
             </div>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${g.isFavorable ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">${g.phaseBadge}</span>
+            <span class="text-[9.5px] font-mono px-2 py-0.5 rounded-full ${badgeCls}">${g.phaseBadge}</span>
           </div>
-          <div class="text-[11px] text-slate-200 leading-snug"><strong class="text-sky-300">${isTe ? 'ఈ దశలో జరిగే ఫలితాలు:' : 'What Happens in This Phase:'}</strong> ${g.whatHappens}</div>
-          <div class="text-[11px] text-slate-300 leading-snug"><strong class="text-purple-300">${isTe ? 'వ్యక్తిత్వం & ప్రవర్తన:' : 'Personality & Behavior:'}</strong> ${g.personalityShift}</div>
-        </div>
-      `).join('');
+          ${vedhaNote}
+          <div class="text-[11px] text-slate-200 leading-snug"><strong class="text-sky-300">${isTe ? 'ఈ దశలో ఫలితాలు:' : 'Impact:'}</strong> ${g.whatHappens}</div>
+          <div class="text-[11px] text-slate-300 leading-snug"><strong class="text-purple-300">${isTe ? 'వ్యక్తిత్వం & ప్రవర్తన:' : 'Mindset:'}</strong> ${g.personalityShift}</div>
+        </div>`;
+      }).join('');
+
+      const modeNote = currentAyanamshaMode === 'lahiri'
+        ? (isTe ? 'చిత్రపక్ష (లాహిరి / దృక్) • సూర్యోదయ సమయం' : 'Lahiri (Drik) • Local Sunrise')
+        : (isTe ? 'సూర్య సిద్ధాంతం • సూర్యోదయ సమయం' : 'Surya Siddhanta • Local Sunrise');
 
       return `
-        <div class="p-3 rounded-2xl bg-indigo-950/40 border border-indigo-400/30 space-y-2.5 text-[11px]">
-          <div class="flex items-center justify-between gap-2 flex-wrap border-b border-white/10 pb-2">
-            <span class="font-bold text-indigo-200">🌌 ${headerTitle} (${datePicker.value})</span>
+        <details class="p-3 rounded-2xl bg-indigo-950/40 border border-indigo-400/30 text-[11px] group">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-bold text-indigo-200">🌌 ${headerTitle}</span>
+            <span class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200"><span class="group-open:hidden">${isTe ? 'వివరాలు చూపండి ▾' : 'Expand 9 Planets ▾'}</span><span class="hidden group-open:inline">${isTe ? 'దాచండి ▴' : 'Hide 9 Planets ▴'}</span></span>
+          </summary>
+          <div class="space-y-2 pt-2.5 mt-2 border-t border-white/10">
+            <div class="text-[9.5px] text-slate-400 font-mono">${datePicker.value} • ${modeNote}</div>
+            ${shaniItem && GOCHARA_SHANI_PHASE_DETAILS[shaniItem.house] ? `
+              <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 space-y-1">
+                <div class="font-bold text-amber-300 text-xs">${shaniItem.phaseBadge} — ${shaniItem.signName} ${shaniItem.degInSign.toFixed(1)}°</div>
+                <div class="text-slate-100 leading-snug">${shaniItem.whatHappens}</div>
+                <div class="text-amber-100/90 leading-snug"><strong>${isTe ? 'మానసిక స్థితి:' : 'Mindset:'}</strong> ${shaniItem.personalityShift}</div>
+              </div>
+            ` : ''}
+            <div class="space-y-2">${cardsHtml}</div>
           </div>
-          ${shaniItem ? `
-            <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 space-y-1">
-              <div class="font-bold text-amber-300 text-xs">${shaniItem.phaseBadge} — ${shaniItem.signName}</div>
-              <div class="text-slate-100 leading-snug">${shaniItem.whatHappens}</div>
-              <div class="text-amber-100/90 leading-snug"><strong>${isTe ? 'మానసిక స్థితి:' : 'Mindset:'}</strong> ${shaniItem.personalityShift}</div>
-            </div>
-          ` : ''}
-          <div class="space-y-2">${cardsHtml}</div>
-        </div>
+        </details>
       `;
     }
 
@@ -3456,6 +3502,50 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     }
 
     function getSuryaSiddhantaPlanets(jd) {
+      if (currentAyanamshaMode === 'lahiri' && typeof Astronomy !== 'undefined' && Astronomy.GeoVector) {
+        try {
+          const ayan = getActiveAyanamsha(jd);
+          const ayanPrev = getActiveAyanamsha(jd - 0.5);
+          const ayanNext = getActiveAyanamsha(jd + 0.5);
+          const tNow = Astronomy.MakeTime(new Date((jd - 2440587.5) * 86400000));
+          const tPrev = Astronomy.MakeTime(new Date((jd - 0.5 - 2440587.5) * 86400000));
+          const tNext = Astronomy.MakeTime(new Date((jd + 0.5 - 2440587.5) * 86400000));
+          const sidBody = (bodyKey, t, ay) => {
+            const gv = Astronomy.GeoVector(Astronomy.Body[bodyKey], t, true);
+            const ecl = Astronomy.Ecliptic(gv);
+            return ((ecl.elon - ay) % 360 + 360) % 360;
+          };
+          const isRetro = (bodyKey) => {
+            const p1 = sidBody(bodyKey, tPrev, ayanPrev);
+            const p2 = sidBody(bodyKey, tNext, ayanNext);
+            const diff = ((p2 - p1 + 540) % 360) - 180;
+            return diff < 0;
+          };
+          const T = (jd - 2451545.0) / 36525.0;
+          const tropRahu = ((125.04452 - 1934.136261 * T) % 360 + 360) % 360;
+          const rahuLon = ((tropRahu - ayan) % 360 + 360) % 360;
+          const ketuLon = (rahuLon + 180.0) % 360.0;
+          return {
+            marsLon: sidBody('Mars', tNow, ayan),
+            mercLon: sidBody('Mercury', tNow, ayan),
+            jupLon:  sidBody('Jupiter', tNow, ayan),
+            venLon:  sidBody('Venus', tNow, ayan),
+            satLon:  sidBody('Saturn', tNow, ayan),
+            rahuLon,
+            ketuLon,
+            retro: {
+              mars: isRetro('Mars'),
+              merc: isRetro('Mercury'),
+              jup:  isRetro('Jupiter'),
+              ven:  isRetro('Venus'),
+              sat:  isRetro('Saturn'),
+              rahu: true,
+              ketu: true
+            }
+          };
+        } catch (e) {}
+      }
+
       const ahargana = jd - SS_KALI_EPOCH_JD;
       const rad = Math.PI / 180.0, deg = 180.0 / Math.PI;
       const sunMean = ((ahargana * (4320000.0 * 360.0 / SS_MAHAYUGA_DAYS)) % 360.0 + 360.0) % 360.0;
@@ -3484,7 +3574,7 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
       const rahuLon = ((180.0 - ahargana * (232238.0 * 360.0 / SS_MAHAYUGA_DAYS) - ayanDiff) % 360.0 + 360.0) % 360.0;
       const ketuLon = (rahuLon + 180.0) % 360.0;
 
-      return { marsLon, mercLon, jupLon, venLon, satLon, rahuLon, ketuLon };
+      return { marsLon, mercLon, jupLon, venLon, satLon, rahuLon, ketuLon, retro: { rahu: true, ketu: true } };
     }
 
     function getSiderealAscendant(jd, latDeg, lonDeg, ayanamsha) {
@@ -4319,171 +4409,711 @@ const CORRIDOR_TRAINS = {"TPTY": [{"no": "20701", "name": "Secunderabad–Tirupa
     };
 
     
+    // Classical mapping of each Rashi (0..11) to its 3 constituent Janma Nakshatras & padas (108 total padas)
+    const PT_RASHI_TO_NAKS = [
+      [{ idx: 0, padas: '1–4' }, { idx: 1, padas: '1–4' }, { idx: 2, padas: '1' }],   // Mesha
+      [{ idx: 2, padas: '2–4' }, { idx: 3, padas: '1–4' }, { idx: 4, padas: '1–2' }], // Vrishabha
+      [{ idx: 4, padas: '3–4' }, { idx: 5, padas: '1–4' }, { idx: 6, padas: '1–3' }], // Mithuna
+      [{ idx: 6, padas: '4' },   { idx: 7, padas: '1–4' }, { idx: 8, padas: '1–4' }], // Karkataka
+      [{ idx: 9, padas: '1–4' }, { idx: 10, padas: '1–4' }, { idx: 11, padas: '1' }],// Simha
+      [{ idx: 11, padas: '2–4' },{ idx: 12, padas: '1–4' }, { idx: 13, padas: '1–2' }],// Kanya
+      [{ idx: 13, padas: '3–4' },{ idx: 14, padas: '1–4' }, { idx: 15, padas: '1–3' }],// Tula
+      [{ idx: 15, padas: '4' },  { idx: 16, padas: '1–4' }, { idx: 17, padas: '1–4' }],// Vrischika
+      [{ idx: 18, padas: '1–4' },{ idx: 19, padas: '1–4' }, { idx: 20, padas: '1' }],  // Dhanus
+      [{ idx: 20, padas: '2–4' },{ idx: 21, padas: '1–4' }, { idx: 22, padas: '1–2' }],// Makara
+      [{ idx: 22, padas: '3–4' },{ idx: 23, padas: '1–4' }, { idx: 24, padas: '1–3' }],// Kumbha
+      [{ idx: 24, padas: '4' },  { idx: 25, padas: '1–4' }, { idx: 26, padas: '1–4' }] // Meena
+    ];
+
+    // Parashari Naisargika Maitri: 0=Sun, 1=Moon, 2=Mars, 3=Mercury, 4=Jupiter, 5=Venus, 6=Saturn
+    const PT_RASHI_LORD_ID = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
+    const PT_GRAHA_KEY_BY_ID = ['surya', 'chandra', 'kuja', 'budha', 'guru', 'shukra', 'shani'];
+    const PT_NAISARGIKA_MAITRI = {
+      0: { f: [1, 2, 4], n: [3],          e: [5, 6] },
+      1: { f: [0, 3],    n: [2, 4, 5, 6], e: [] },
+      2: { f: [0, 1, 4], n: [5, 6],       e: [3] },
+      3: { f: [0, 5],    n: [2, 4, 6],    e: [1] },
+      4: { f: [0, 1, 2], n: [6],          e: [3, 5] },
+      5: { f: [3, 6],    n: [2, 4],       e: [0, 1] },
+      6: { f: [3, 5],    n: [4],          e: [0, 1, 2] }
+    };
+
+    const PT_TARA_META_EN = [
+      { n: 1, name: 'Janma',        tone: 'mixed', label: 'Self-focus • Take it steady' },
+      { n: 2, name: 'Sampat',       tone: 'good',  label: 'Prosperity & Gain' },
+      { n: 3, name: 'Vipat',        tone: 'bad',   label: 'Obstacle Alert • Double-check' },
+      { n: 4, name: 'Kshema',       tone: 'good',  label: 'Comfort, Safety & Well-being' },
+      { n: 5, name: 'Pratyak',      tone: 'bad',   label: 'Friction / Delays • Stay patient' },
+      { n: 6, name: 'Sadhana',      tone: 'good',  label: 'Achievement & Success' },
+      { n: 7, name: 'Naidhana',     tone: 'bad',   label: 'High Caution • Avoid big risks' },
+      { n: 8, name: 'Mitra',        tone: 'good',  label: 'Friendly Support & Harmony' },
+      { n: 9, name: 'Parama Mitra', tone: 'good',  label: 'Supreme Fortune & Grace' }
+    ];
+    const PT_TARA_META_TE = [
+      { n: 1, name: 'జన్మ తార',      tone: 'mixed', label: 'ఆత్మపరిశీలన • నిదానంగా సాగండి' },
+      { n: 2, name: 'సంపత్ తార',     tone: 'good',  label: 'ధన లాభం & శుభ సహకారం' },
+      { n: 3, name: 'విపత్ తార',     tone: 'bad',   label: 'ఆటంకాలు • జాగ్రత్త అవసరం' },
+      { n: 4, name: 'క్షేమ తార',     tone: 'good',  label: 'సౌఖ్యం, రక్షణ & శుభం' },
+      { n: 5, name: 'ప్రత్యక్ తార',  tone: 'bad',   label: 'ఘర్షణ / ఆలస్యం • సహనం పాటించండి' },
+      { n: 6, name: 'సాధన తార',      tone: 'good',  label: 'కార్యసిద్ధి & విజయం' },
+      { n: 7, name: 'నైధన తార',     tone: 'bad',   label: 'అప్రమత్తత • పెద్ద రిస్కులు వద్దు' },
+      { n: 8, name: 'మిత్ర తార',     tone: 'good',  label: 'స్నేహపూర్వక సహకారం & శాంతి' },
+      { n: 9, name: 'పరమ మిత్ర తార', tone: 'good',  label: 'అత్యుత్తమ శుభ ఫలితం' }
+    ];
+
+    function getTaraBetween(fromNakIdx, toNakIdx, isTe) {
+      const idx = (((toNakIdx - fromNakIdx + 27) % 27) % 9);
+      return (isTe ? PT_TARA_META_TE : PT_TARA_META_EN)[idx];
+    }
+
+    function getLordMaitri(l1, l2, isTe) {
+      if (l1 === l2) return { code: 'same', label: isTe ? 'ఏకాధిపత్యం (ఒకే అధిపతి)' : 'Same Lord (Natural Ally)', tone: 'good' };
+      const r12 = PT_NAISARGIKA_MAITRI[l1].f.includes(l2) ? 'f' : (PT_NAISARGIKA_MAITRI[l1].e.includes(l2) ? 'e' : 'n');
+      const r21 = PT_NAISARGIKA_MAITRI[l2].f.includes(l1) ? 'f' : (PT_NAISARGIKA_MAITRI[l2].e.includes(l1) ? 'e' : 'n');
+      if (r12 === 'f' && r21 === 'f') return { code: 'adhifriend', label: isTe ? 'పరస్పర మిత్రులు (శుభం)' : 'Mutual Friends', tone: 'good' };
+      if ((r12 === 'f' && r21 === 'n') || (r12 === 'n' && r21 === 'f')) return { code: 'friend', label: isTe ? 'మిత్రత్వం (అనుకూలం)' : 'Friendly', tone: 'good' };
+      if ((r12 === 'n' && r21 === 'n') || (r12 === 'f' && r21 === 'e') || (r12 === 'e' && r21 === 'f')) return { code: 'neutral', label: isTe ? 'సమ భావం (మిశ్రమం)' : 'Neutral / Balanced', tone: 'mixed' };
+      return { code: 'enemy', label: isTe ? 'శత్రుత్వం (సహనం అవసరం)' : 'Contrasting Lords (Needs Patience)', tone: 'bad' };
+    }
+
+    function populateRashiJanmaNakSelect(rashiIdx, keepValue = true) {
+      const nSel = document.getElementById('rashiJanmaNakSelect');
+      if (!nSel) return -1;
+      const isTe = currentLang === 'te';
+      const nArr = isTe ? NAK_TE : NAK_EN;
+      const prevVal = keepValue ? nSel.value : '';
+      const validStars = PT_RASHI_TO_NAKS[rashiIdx] || [];
+      let opts = `<option value="-1">${isTe ? 'అన్ని 3 నక్షత్రాలు (ఖచ్చిత విభజన)' : 'All 3 Stars in Rashi (Honest Split)'}</option>`;
+      validStars.forEach(s => {
+        opts += `<option value="${s.idx}">★ ${nArr[s.idx]} (${isTe ? 'పాదం' : 'Pada'} ${s.padas})</option>`;
+      });
+      nSel.innerHTML = opts;
+      const parsedPrev = parseInt(prevVal, 10);
+      if (keepValue && validStars.some(s => s.idx === parsedPrev)) {
+        nSel.value = String(parsedPrev);
+        return parsedPrev;
+      }
+      if (typeof window.__activeJyRashiIdx === 'number' && window.__activeJyRashiIdx === rashiIdx &&
+          typeof window.__activeJyJanmaNakIdx === 'number' && validStars.some(s => s.idx === window.__activeJyJanmaNakIdx)) {
+        nSel.value = String(window.__activeJyJanmaNakIdx);
+        return window.__activeJyJanmaNakIdx;
+      }
+      nSel.value = '-1';
+      return -1;
+    }
+
+    window.onRashiPhalaluSignChange = () => {
+      const sel = document.getElementById('rashiPhalaluSelect');
+      const rIdx = sel && sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+      populateRashiJanmaNakSelect(rIdx, false);
+      renderRashiPhalalu();
+    };
+
+    function computeDynamicAreaScore(gocharaByKey, weights, taraAvgDelta = 0) {
+      let sum = 0, wTotal = 0;
+      for (const [k, w] of Object.entries(weights)) {
+        const g = gocharaByKey[k];
+        if (!g) continue;
+        let v = g.isFavorable ? 7.8 : (g.vedhaInfo ? 5.2 : 3.1);
+        if (k === 'shani' && [8, 1].includes(g.house)) v = 2.4;
+        else if (k === 'shani' && [4, 12, 2].includes(g.house)) v = 3.5;
+        if (k === 'chandra' && g.house === 8) v = 1.9;
+        if (k === 'guru' && g.house === 8) v = 2.7;
+        sum += v * w;
+        wTotal += w;
+      }
+      const raw = wTotal > 0 ? (sum / wTotal) : 5.0;
+      return Math.max(1.2, Math.min(9.6, +(raw + taraAvgDelta).toFixed(1)));
+    }
+
+    function computeBhavaFamilyConnections(rashiIdx, allGochara, isTe) {
+      const roles = [
+        { h: 4,  icon: '🏠', roleEn: 'Mother & Home Peace',    roleTe: 'తల్లి & గృహ శాంతి',       karaka: 'chandra' },
+        { h: 7,  icon: '💑', roleEn: 'Spouse / Partner',       roleTe: 'జీవిత భాగస్వామి',          karaka: 'shukra'  },
+        { h: 9,  icon: '🙏', roleEn: 'Father & Elders',        roleTe: 'తండ్రి & పెద్దలు',         karaka: 'surya'   },
+        { h: 5,  icon: '👶', roleEn: 'Children & Creativity',  roleTe: 'సంతానం & సృజనాత్మకత',     karaka: 'guru'    },
+        { h: 3,  icon: '🤝', roleEn: 'Younger Siblings',       roleTe: 'చిన్న తోబుట్టువులు',      karaka: 'kuja'    },
+        { h: 2,  icon: '👨‍👩‍👧', roleEn: 'Extended Family & Speech', roleTe: 'కుటుంబం & వాక్కు',      karaka: 'guru'    },
+        { h: 11, icon: '👥', roleEn: 'Elder Siblings & Gains', roleTe: 'పెద్ద తోబుట్టువులు & లాభం', karaka: 'guru'    }
+      ];
+      const byKey = {};
+      allGochara.forEach(g => { byKey[g.key] = g; });
+      const benefics = ['guru', 'shukra', 'budha', 'chandra'];
+      const rArr = isTe ? RASHIS_TE : RASHIS_EN;
+
+      return roles.map(r => {
+        const signIdx = (rashiIdx + r.h - 1) % 12;
+        const lordId = PT_RASHI_LORD_ID[signIdx];
+        const lordKey = PT_GRAHA_KEY_BY_ID[lordId];
+        const lordG = byKey[lordKey];
+        const karakaG = byKey[r.karaka];
+        const occupants = allGochara.filter(g => g.house === r.h);
+
+        let score = 0;
+        if (lordG) score += lordG.isFavorable ? 2 : (lordG.vedhaInfo ? 0.5 : -1);
+        if (karakaG) score += karakaG.isFavorable ? 1.5 : (karakaG.vedhaInfo ? 0.3 : -0.8);
+        occupants.forEach(o => {
+          if (benefics.includes(o.key)) score += o.isFavorable ? 1.5 : 0.2;
+          else score += o.isFavorable ? 0.8 : -1.2;
+        });
+
+        const occNames = occupants.map(o => `${isTe ? PT_PLANET_SHORT_TE[o.key] : PT_PLANET_SHORT_EN[o.key]}${o.isRetro ? '(R)' : ''}`).join(', ');
+        const lordShort = isTe ? PT_PLANET_SHORT_TE[lordKey] : PT_PLANET_SHORT_EN[lordKey];
+        const tone = score >= 1.8 ? 'good' : (score <= -0.8 ? 'bad' : 'mixed');
+        const statusLabel = tone === 'good'
+          ? (isTe ? 'అనుకూలం' : 'Supportive')
+          : tone === 'bad'
+            ? (isTe ? 'జాగ్రత్త' : 'Needs Care')
+            : (isTe ? 'మిశ్రమం' : 'Mixed');
+
+        const detailEn = occupants.length
+          ? `${occNames} transiting H${r.h} (${rArr[signIdx].split(' ')[0]}); lord ${lordShort} is in H${lordG ? lordG.house : '?'}. ${tone === 'good' ? 'Warm, cooperative bond today.' : tone === 'bad' ? 'Keep tone calm & listen patiently; avoid ego clashes.' : 'Balanced—clear communication helps.'}`
+          : `No planet directly in H${r.h} (${rArr[signIdx].split(' ')[0]}); guided by lord ${lordShort} in H${lordG ? lordG.house : '?'} (${lordG && lordG.isFavorable ? 'supportive' : 'mindful'}). ${tone === 'good' ? 'Smooth connection expected.' : tone === 'bad' ? 'Check in gently rather than forcing talks.' : 'Steady, routine day together.'}`;
+        const detailTe = occupants.length
+          ? `H${r.h}లో (${rArr[signIdx]}) ${occNames} సంచారం; అధిపతి ${lordShort} H${lordG ? lordG.house : '?'}లో. ${tone === 'good' ? 'పరస్పర సహకారం & సామరస్యం బాగుంటాయి.' : tone === 'bad' ? 'ఓపికగా వినండి; వాదనలకు దూరంగా ఉండండి.' : 'స్పష్టమైన సంభాషణ వల్ల శాంతి ఉంటుంది.'}`
+          : `H${r.h} (${rArr[signIdx]}) ఖాళీ; అధిపతి ${lordShort} H${lordG ? lordG.house : '?'}లో (${lordG && lordG.isFavorable ? 'అనుకూలం' : 'జాగ్రత్త'}). ${tone === 'good' ? 'సున్నితమైన, మంచి అనుబంధం ఉంటుంది.' : tone === 'bad' ? 'అనవసర ఒత్తిడి పెట్టకుండా ప్రశాంతంగా పలకరించండి.' : 'సాధారణంగా, సమతుల్యంగా సాగుతుంది.'}`;
+
+        return { ...r, tone, statusLabel, detail: isTe ? detailTe : detailEn };
+      });
+    }
+
+    function computeHouseholdSynastryHtml(activeRashiIdx, activeNakIdx, pRef, allGochara, isTe) {
+      const profiles = (typeof getSavedJyProfiles === 'function') ? getSavedJyProfiles() : [];
+      const rArr = isTe ? RASHIS_TE : RASHIS_EN;
+      const nArr = isTe ? NAK_TE : NAK_EN;
+
+      if (profiles.length < 2) {
+        return `
+          <div class="p-3 rounded-2xl bg-purple-950/35 border border-purple-400/25 space-y-1.5 text-[11px]">
+            <div class="font-bold text-purple-200 flex items-center justify-between gap-2">
+              <span>👨‍👩‍👧‍👦 ${isTe ? 'ఇంటి సభ్యుల పరస్పర సంబంధాలు (Saved Profiles)' : 'Household Member Connections (Saved Profiles)'}</span>
+              <span class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200">${profiles.length} ${isTe ? 'సేవ్' : 'saved'}</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">
+              ${isTe
+                ? 'ప్రతి కుటుంబ సభ్యునికి జన్మ రాశి & నక్షత్రం ఆధారంగా పరస్పర అనుబంధం (5/9 త్రికోణం, 6/8 షడాష్టకం, పరస్పర తారాబలం, మైత్రి) చూడాలంటే పైన కనీసం 2 కుటుంబ సభ్యుల జన్మ వివరాలను "+ Save Current" ద్వారా సేవ్ చేయండి.'
+                : 'To see exact personal connections between household members (5/9 Trikona, 6/8 Shadashtaka, mutual Tara Balam, Lord Maitri & who needs calm today), save 2 or more family members above using "+ Save Current".'}
+            </p>
+          </div>
+        `;
+      }
+
+      // Compute birth charts for saved profiles
+      const charts = profiles.map(pr => {
+        try {
+          const bc = computeBirthChart(pr.dob, pr.tob || '12:00', pr.place || '17.3850|78.4867|Hyderabad / Secunderabad');
+          return { pr, bc };
+        } catch (e) { return null; }
+      }).filter(Boolean);
+
+      // Anchor person: active loaded profile if its rashi matches selected Rashi, else first saved profile matching Rashi, else first profile
+      let anchor = charts.find(c => c.pr.id === window.__activeJyProfileId && c.bc.rashiIdx === activeRashiIdx)
+                || charts.find(c => c.bc.rashiIdx === activeRashiIdx)
+                || charts[0];
+      if (!anchor) return '';
+      const baseR = anchor.bc.rashiIdx;
+      const baseN = (activeNakIdx >= 0 && anchor.bc.rashiIdx === activeRashiIdx) ? activeNakIdx : anchor.bc.nakIdx;
+      const others = charts.filter(c => c.pr.id !== anchor.pr.id);
+      if (!others.length) return '';
+
+      const bhavaRelMap = (dist) => {
+        if (dist === 1) return { tone: 'good', en: '1/1 Eka-Rashi (Same Mind)', te: '1/1 ఏకరాశి (ఒకే మనస్తత్వం)' };
+        if (dist === 5 || dist === 9) return { tone: 'good', en: `${dist} Trikona (Deep Harmony)`, te: `${dist} త్రికోణ (అత్యుత్తమ సామరస్యం)` };
+        if (dist === 3 || dist === 11) return { tone: 'good', en: `${dist} Labha (Easy Teamwork)`, te: `${dist} లాభ/సహోదర (మంచి సహకారం)` };
+        if (dist === 7) return { tone: 'good', en: '1/7 Sama-Saptama (Mirror Bond)', te: '1/7 సమసప్తమ (పరస్పర ఆకర్షణ)' };
+        if (dist === 4 || dist === 10) return { tone: 'mixed', en: `${dist} Kendra (Practical Balance)`, te: `${dist} కేంద్ర (సమతుల్య బంధం)` };
+        if (dist === 2 || dist === 12) return { tone: 'mixed', en: `${dist} Dwi-Dwadasha (Different Pace)`, te: `${dist} ద్విద్వాదశ (భిన్న అలవాట్లు)` };
+        return { tone: 'bad', en: `${dist} Shadashtaka (Growth Friction)`, te: `${dist} షడాష్టక (సహనం అవసరం)` };
+      };
+
+      const rows = others.map(o => {
+        const dist = ((o.bc.rashiIdx - baseR + 12) % 12) + 1;
+        const rel = bhavaRelMap(dist);
+        const maitri = getLordMaitri(PT_RASHI_LORD_ID[baseR], PT_RASHI_LORD_ID[o.bc.rashiIdx], isTe);
+        const tFwd = getTaraBetween(baseN, o.bc.nakIdx, isTe);
+        const tRev = getTaraBetween(o.bc.nakIdx, baseN, isTe);
+
+        // Today's transit status for that household member
+        const otherMoonH = ((pRef.rashiIdx - o.bc.rashiIdx + 12) % 12) + 1;
+        const otherMoonGood = [1, 3, 6, 7, 10, 11].includes(otherMoonH);
+        const otherTodayTara = getTaraBetween(o.bc.nakIdx, pRef.nakIdx, isTe);
+        const todayNote = otherMoonH === 8
+          ? (isTe ? `⚠️ నేడు అష్టమ చంద్రుడు (${pRef.rashi}) — ప్రశాంతంగా వ్యవహరించండి` : `⚠️ Ashtama Chandra today — give extra space & patience`)
+          : otherTodayTara.tone === 'bad'
+            ? (isTe ? `⚠️ నేడు ${otherTodayTara.name} — ఆచితూచి మాట్లాడండి` : `⚠️ Today is ${otherTodayTara.name} Tara for them — keep tone gentle`)
+            : otherMoonGood && otherTodayTara.tone === 'good'
+              ? (isTe ? `✅ నేడు శుభ చంద్రబలం & ${otherTodayTara.name} — కలిసి నిర్ణయాలకు శుభం` : `✅ Strong Moon (H${otherMoonH}) & ${otherTodayTara.name} — great for teamwork today`)
+              : (isTe ? `⚖️ నేడు చంద్రుడు H${otherMoonH} (${otherTodayTara.name}) — సాధారణ దినం` : `⚖️ Moon H${otherMoonH} & ${otherTodayTara.name} today — steady day together`);
+
+        const scorePts = (rel.tone === 'good' ? 2 : rel.tone === 'bad' ? 0 : 1) + (maitri.tone === 'good' ? 2 : maitri.tone === 'bad' ? 0 : 1) + (tFwd.tone === 'good' ? 1 : 0) + (tRev.tone === 'good' ? 1 : 0);
+        const overallBadge = scorePts >= 5
+          ? { cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35', txt: isTe ? 'బలమైన బంధం' : 'Strong Bond' }
+          : scorePts >= 3
+            ? { cls: 'bg-sky-500/20 text-sky-200 border-sky-400/30', txt: isTe ? 'సమతుల్య బంధం' : 'Balanced' }
+            : { cls: 'bg-amber-500/20 text-amber-200 border-amber-400/35', txt: isTe ? 'సహనం అవసరం' : 'Needs Patience' };
+
+        return `
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-white text-xs truncate">👤 ${escapeHtml(anchor.pr.name)} ↔ ${escapeHtml(o.pr.name)}</div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${rArr[o.bc.rashiIdx].split(' ')[0]} • ${nArr[o.bc.nakIdx]}</div>
+              </div>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${overallBadge.cls}">${overallBadge.txt}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 text-[10px]">
+              <div class="px-2 py-1 rounded-lg bg-white/5 text-slate-200"><span class="text-slate-400">${isTe ? 'రాశి సంబంధం:' : 'Rashi Link:'}</span> <strong class="${rel.tone === 'good' ? 'text-emerald-300' : rel.tone === 'bad' ? 'text-rose-300' : 'text-amber-200'}">${isTe ? rel.te : rel.en}</strong></div>
+              <div class="px-2 py-1 rounded-lg bg-white/5 text-slate-200"><span class="text-slate-400">${isTe ? 'గ్రహ మైత్రి:' : 'Lord Maitri:'}</span> <strong class="${maitri.tone === 'good' ? 'text-emerald-300' : maitri.tone === 'bad' ? 'text-rose-300' : 'text-amber-200'}">${maitri.label}</strong></div>
+            </div>
+            <div class="text-[10px] text-sky-200/95 leading-snug">
+              <strong>${isTe ? 'పరస్పర తారాబలం:' : 'Mutual Tara:'}</strong>
+              ${escapeHtml(o.pr.name)} → ${escapeHtml(anchor.pr.name)}: <span class="${tRev.tone === 'good' ? 'text-emerald-300' : tRev.tone === 'bad' ? 'text-rose-300' : 'text-amber-200'}">${tRev.name}</span>
+              • ${escapeHtml(anchor.pr.name)} → ${escapeHtml(o.pr.name)}: <span class="${tFwd.tone === 'good' ? 'text-emerald-300' : tFwd.tone === 'bad' ? 'text-rose-300' : 'text-amber-200'}">${tFwd.name}</span>
+            </div>
+            <div class="text-[10.5px] text-amber-100/95 leading-snug pt-0.5 border-t border-white/5">${todayNote}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="p-3 rounded-2xl bg-purple-950/35 border border-purple-400/30 space-y-2 text-[11px]">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-bold text-purple-200">👨‍👩‍👧‍👦 ${isTe ? `${escapeHtml(anchor.pr.name)} — ఇంటి సభ్యుల పరస్పర బంధాలు` : `${escapeHtml(anchor.pr.name)} — Saved Household Connections`}</span>
+            <span class="text-[9.5px] font-mono text-purple-300">${others.length} ${isTe ? 'సభ్యులు' : 'member' + (others.length > 1 ? 's' : '')}</span>
+          </div>
+          <div class="space-y-2">${rows}</div>
+        </div>
+      `;
+    }
+
     function computeDynamicPeriodPhalalu(rp, rashiIdx, period, dateObj, langKey) {
       const city = cities[selectedCityIndex] || cities[0];
-      const probeUtc = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 6, 0, 0));
+      const probeUtc = getSunriseProbeUtcForCity(dateObj, city);
       const p = getPanchangam(probeUtc, city.tz);
       const jd = getJulianDay(probeUtc);
       const ssP = getSuryaSiddhantaPlanets(jd);
 
       const sunIdx = p.sunRashiIdx;
       const moonIdx = p.rashiIdx;
-      const marsIdx = Math.floor(ssP.marsLon / 30);
-      const mercIdx = Math.floor(ssP.mercLon / 30);
       const jupIdx = Math.floor(ssP.jupLon / 30);
-      const venIdx = Math.floor(ssP.venLon / 30);
       const satIdx = Math.floor(ssP.satLon / 30);
       const rahuIdx = Math.floor(ssP.rahuLon / 30);
 
       const hSun  = ((sunIdx - rashiIdx + 12) % 12) + 1;
-      const hMoon = ((moonIdx - rashiIdx + 12) % 12) + 1;
-      const hMars = ((marsIdx - rashiIdx + 12) % 12) + 1;
-      const hMerc = ((mercIdx - rashiIdx + 12) % 12) + 1;
       const hJup  = ((jupIdx - rashiIdx + 12) % 12) + 1;
-      const hVen  = ((venIdx - rashiIdx + 12) % 12) + 1;
       const hSat  = ((satIdx - rashiIdx + 12) % 12) + 1;
       const hRahu = ((rahuIdx - rashiIdx + 12) % 12) + 1;
 
-      // Tara Balam from each Rashi's middle Nakshatra (rashiIdx * 2.25)
-      const rashiBaseNak = Math.floor(rashiIdx * 2.25) % 27;
-      const taraNum = (((p.nakIdx - rashiBaseNak + 27) % 27) % 9) + 1;
-      const taraNamesEn = ['Janma (Self-Focus)','Sampat (Wealth & Gain)','Vipat (Obstacle Alert)','Kshema (Comfort & Well-being)','Pratyak (Review & Patience)','Sadhana (Achievement)','Naidhana (Avoid Risk)','Mitra (Support & Harmony)','Parama Mitra (High Fortune)'];
-      const taraNamesTe = ['జన్మ తార (ఆత్మపరిశీలన)','సంపత్ తార (ధన లాభం)','విపత్ తార (జాగ్రత్త అవసరం)','క్షేమ తార (సౌఖ్యం & శుభం)','ప్రత్యక్ తార (సహనం అవసరం)','సాధన తార (కార్యసిద్ధి)','నైధన తార (అప్రమత్తత)','మిత్ర తార (సహకారం & విజయం)','పరమ మిత్ర తార (అత్యంత శుభం)'];
-      const taraFavorable = [2, 4, 6, 8, 9].includes(taraNum);
+      const jupGood  = [2, 5, 7, 9, 11].includes(hJup);
+      const satGood  = [3, 6, 11].includes(hSat);
 
       const yearNum = dateObj.getFullYear();
       const monthIdx = dateObj.getMonth();
-      const dayNum = dateObj.getDate();
-      const dow = dateObj.getDay();
-      const dStr = `${yearNum}-${String(monthIdx + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-
-      const moonGood = [1, 3, 6, 7, 10, 11].includes(hMoon);
-      const jupGood  = [2, 5, 7, 9, 11].includes(hJup);
-      const satGood  = [3, 6, 11].includes(hSat);
-      const venGood  = [1, 2, 3, 4, 5, 8, 9, 11, 12].includes(hVen);
-      const mercGood = [2, 4, 6, 8, 10, 11].includes(hMerc);
-      const marsGood = [3, 6, 11].includes(hMars);
-
       const isTe = langKey === 'te';
-
-      if (period === 'daily') {
-        const weekdayAdviceEn = [
-          'Sunday Surya energy highlights leadership, seniors, and family honor.',
-          'Monday Chandra flow emphasizes domestic peace, hydration, and emotional balance.',
-          'Tuesday Kuja vigor favors decisive action while avoiding heated debates.',
-          'Wednesday Budha clarity boosts documentation, financial review, and communication.',
-          'Thursday Guru grace supports elders, learning, dharma, and wise counsel.',
-          'Friday Shukra harmony favors relationships, creative work, and household comforts.',
-          'Saturday Shani discipline rewards patience, pending tasks, and service.'
-        ][dow];
-        const weekdayAdviceTe = [
-          'ఆదివారం సూర్య బలం వల్ల పెద్దల సహకారం, వృత్తిలో గుర్తింపు లభిస్తాయి.',
-          'సోమవారం చంద్ర ప్రభావం వల్ల కుటుంబ శాంతి, ప్రశాంత ఆలోచనలు కలుగుతాయి.',
-          'మంగళవారం కుజ శక్తి వల్ల పనులలో వేగం ఉంటుంది; కోపం, తొందరపాటు తగ్గించుకోవాలి.',
-          'బుధవారం బుధ బలం వల్ల ఆర్థిక లెక్కలు, చదువు, కమ్యూనికేషన్ పనులు విజయవంతమవుతాయి.',
-          'గురువారం బృహస్పతి అనుగ్రహంతో దైవ చింతన, పెద్దల ఆశీస్సులు, శుభ నిర్ణయాలు ఫలిస్తాయి.',
-          'శుక్రవారం శుక్ర బలం వల్ల కుటుంబ సౌఖ్యం, కళాత్మక పనులు, ఆర్థిక సంతృప్తి ఉంటాయి.',
-          'శనివారం శని ప్రభావం వల్ల ఓర్పు, క్రమశిక్షణతో పెండింగ్ పనులు పూర్తి చేస్తారు.'
-        ][dow];
-
-        if (isTe) {
-          const moonLine = moonGood
-            ? `నేడు (${dStr}) చంద్రుడు మీ రాశి నుండి ${hMoon}వ స్థానమైన ${p.rashi}లో సంచరిస్తూ శుభబలాన్ని ఇస్తున్నాడు.`
-            : hMoon === 8
-              ? `నేడు (${dStr}) అష్టమ చంద్రుడు (${p.rashi} - 8వ స్థానం) మరియు ${p.tithi} కారణంగా కొత్త పెట్టుబడులు, ప్రయాణాలలో జాగ్రత్త అవసరం.`
-              : `నేడు (${dStr}) చంద్రుడు మీ రాశి నుండి ${hMoon}వ స్థానమైన ${p.rashi}లో (${p.tithi}) సంచరిస్తున్నాడు.`;
-          const taraLine = `నక్షత్ర బలం: ${p.nakshatra} మీకు ${taraNamesTe[taraNum - 1]} (${taraFavorable ? 'అనుకూల తారాబలం' : 'మధ్యమ తారాబలం'}).`;
-          const grahaLine = `గోచార ప్రభావం: బుధుడు ${hMerc}వ స్థానం (${mercGood ? 'వాక్ & వృత్తి లాభం' : 'జాగ్రత్తగా వ్యవహరించాలి'}), శుక్రుడు ${hVen}వ స్థానం (${venGood ? 'కుటుంబ సుఖం' : 'ఖర్చుల నియంత్రణ'}), కుజుడు ${hMars}వ స్థానం (${marsGood ? 'కార్యజయం' : 'సహనం అవసరం'}). ${weekdayAdviceTe}`;
-          return `${moonLine} ${taraLine} ${grahaLine}`;
-        }
-
-        const moonLine = moonGood
-          ? `On ${dStr}, Chandra transits ${p.rashi} (House ${hMoon} from your Rashi) on ${p.tithi}, giving strong mental clarity and momentum.`
-          : hMoon === 8
-            ? `On ${dStr}, Ashtama Chandra in ${p.rashi} (House 8) with ${p.tithi} advises avoiding impulsive financial risks or arguments.`
-            : `On ${dStr}, Chandra moves through ${p.rashi} (House ${hMoon} from your Rashi) on ${p.tithi}, calling for steady pacing.`;
-        const taraLine = `Nakshatra Tara Balam: ${p.nakshatra} forms ${taraNamesEn[taraNum - 1]} (${taraFavorable ? 'Favorable Star' : 'Moderate Star'}).`;
-        const grahaLine = `Daily Gochara: Budha in H${hMerc} (${mercGood ? 'sharp communication & work gains' : 'double-check details'}), Shukra in H${hVen} (${venGood ? 'domestic harmony' : 'mindful spending'}), Kuja in H${hMars} (${marsGood ? 'high execution energy' : 'avoid haste'}). ${weekdayAdviceEn}`;
-        return `${moonLine} ${taraLine} ${grahaLine}`;
-      }
 
       if (period === 'monthly') {
         const monthNamesEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
         const monthNamesTe = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
         if (isTe) {
-          return `${monthNamesTe[monthIdx]} ${yearNum} (${p.teluguMonth} • ${p.ayana}): రవి ${hSun}వ స్థానంలో, గురువు ${hJup}వ స్థానంలో (${jupGood ? 'ధన & వృత్తి వృద్ధి' : 'నిలకడైన కృషి'}), శని ${hSat}వ స్థానంలో (${satGood ? 'స్థిర విజయం' : 'క్రమశిక్షణ అవసరం'}) సంచరిస్తున్నారు. ఈ నెలలో ముఖ్య ఒప్పందాలు, కుటుంబ కార్యక్రమాలను శుభ ముహూర్తాలలో నిర్వహించండి.`;
+          return `${monthNamesTe[monthIdx]} ${yearNum} (${p.teluguMonth} • ${p.ayana}): రవి ${hSun}వ స్థానంలో, గురువు ${hJup}వ స్థానంలో (${jupGood ? 'ధన & వృత్తి వృద్ధి' : 'నిలకడైన కృషి'}), శని ${hSat}వ స్థానంలో (${satGood ? 'స్థిర విజయం' : 'క్రమశిక్షణ అవసరం'}) మరియు రాహువు ${hRahu}వ స్థానంలో సంచరిస్తున్నారు.`;
         }
-        return `${monthNamesEn[monthIdx]} ${yearNum} (${p.teluguMonth} • ${p.ayana}): Surya in H${hSun}, Guru in H${hJup} (${jupGood ? 'career & financial expansion' : 'steady consolidation'}), and Shani in H${hSat} (${satGood ? 'enduring gains' : 'structured effort'}) govern this month's outcomes.`;
+        return `${monthNamesEn[monthIdx]} ${yearNum} (${p.teluguMonth} • ${p.ayana}): Surya in H${hSun}, Guru in H${hJup} (${jupGood ? 'career & financial expansion' : 'steady consolidation'}), Shani in H${hSat} (${satGood ? 'enduring gains' : 'structured effort'}), and Rahu in H${hRahu} govern this month's outcomes.`;
       }
 
       if (period === 'quarterly') {
         const qNum = Math.floor(monthIdx / 3) + 1;
         if (isTe) {
-          return `${yearNum} Q${qNum} త్రైమాసిక ఫలితాలు (${p.ayana}): గురువు ${hJup}వ స్థానం, శని ${hSat}వ స్థానం మరియు రాహువు ${hRahu}వ స్థాన సంచారాల వల్ల నూతన నైపుణ్యాలు, ఆర్థిక పొదుపు మరియు కుటుంబ బాధ్యతలలో స్పష్టమైన పురోగతి ఉంటుంది.`;
+          return `${yearNum} Q${qNum} త్రైమాసిక ఫలితాలు (${p.ayana}): గురువు ${hJup}వ స్థానం (${jupGood ? 'అనుకూలం' : 'మిశ్రమం'}), శని ${hSat}వ స్థానం (${satGood ? 'అనుకూలం' : 'ఓర్పు అవసరం'}) మరియు రాహువు ${hRahu}వ స్థాన సంచారాలు ఈ 3 నెలల దిశను నిర్ణయిస్తాయి.`;
         }
-        return `${yearNum} Q${qNum} Quarter (${p.ayana}): Transits of Guru (H${hJup}), Shani (H${hSat}), and Rahu (H${hRahu}) shape this 3-month window—prioritize skill upgrades, disciplined savings, and timely family milestones.`;
+        return `${yearNum} Q${qNum} Quarter (${p.ayana}): Transits of Guru (H${hJup} • ${jupGood ? 'supportive' : 'cautious'}), Shani (H${hSat} • ${satGood ? 'rewarding' : 'demanding'}), and Rahu (H${hRahu}) shape this 3-month window.`;
       }
 
       // Yearly
       const samvatsaraIdx = (((yearNum - 1987) % 60) + 60) % 60;
       const samvatsarasEn = ['Prabhava','Vibhava','Shukla','Pramoduta','Prajothpatti','Angirasa','Shrimukha','Bhava','Yuva','Dhata','Ishvara','Bahudhanya','Pramathi','Vikrama','Vrisha','Chitrabhanu','Subhanu','Tarana','Parthiva','Vyaya','Sarvajit','Sarvadhari','Virodhi','Vikriti','Khara','Nandana','Vijaya','Jaya','Manmatha','Durmukhi','Hemalambi','Vilambi','Vikari','Sharvari','Plava','Shubhakrit','Shobhakrit','Krodhi','Vishvavasu','Parabhava','Plavanga','Kilaka','Saumya','Sadharana','Virodhikrit','Paridhavi','Pramadi','Ananda','Rakshasa','Nala','Pingala','Kalayukti','Siddharthi','Raudra','Durmati','Dundubhi','Rudhirodgari','Raktakshi','Krodhana','Akshaya'];
-      const samvatsarasTe = ['ప్రభవ','విభవ','శుక్ల','ప్రమోదూత','ప్రజోత్పత్తి','అంగీరస','శ్రీముఖ','భావ','యువ','ధాత','ఈశ్వర','బహుధాన్య','ప్రమాది','విక్రమ','వృష','చిత్రభాను','సుభాను','తారణ','పార్థివ','వ్యయ','సర్వజిత్తు','సర్వధారి','విరోధి','వికృతి','ఖర','నందన','విజయ','జయ','మన్మథ','దుర్ముఖి','హేవిళంబి','విళంబి','వికారి','శార్వరి','ప్లవ','శుభకృతు','శోభకృతు','క్రోధి','విశ్వావసు','పరాభవ','ప్లవంగ','కీలక','సౌమ్య','సాధారణ','విరోధికృతు','పరీధావి','ప్రమాది','ఆనంద','రాక్షస','నళ','పింగళ','కాళయుక్తి','సిద్ధార్థి','రౌద్ర','దుర్మతి','దుందుభి','రుధిరోద్గారి','రక్తాక్షి','క్రోధన','అక్షయ'];
+      const samvatsarasTe = ['ప్రభవ','విభవ','శుక్ల','ప్రమోదూత','ప్రజోత్పత్తి','అంగీరస','శ్రీముఖ','భావ','యువ','ధాత','ఈశ్వర','బహుధాన్య','ప్రమాది','విక్రమ','వృష','చిత్రభాను','సుభాను','తారణ','పార్థివ','వ్యయ','సర్వజిత్తు','సర్వధారి','విరోధి','వికృతి','ఖర','నందన','విజయ','జయ','మన్మథ','దుర్ముఖి','హేవిళంబి','విళంబి','వికారి','శార్వరి','ప్లవ','శుభకృతు','శోభకృతు','క్రోధి','విశ్వావసు','పరాభవ','ప్లవంగ','కీలక','సౌమ్య','సాధారణ','విరోధికృతు','పరీధావి','ప్రమాదీచ','ఆనంద','రాక్షస','నళ','పింగళ','కాళయుక్తి','సిద్ధార్థి','రౌద్రి','దుర్మతి','దుందుభి','రుధిరోద్గారి','రక్తాక్షి','క్రోధన','అక్షయ'];
       if (isTe) {
-        return `${yearNum} శ్రీ ${samvatsarasTe[samvatsaraIdx]} నామ సంవత్సరం: బృహస్పతి ${hJup}వ స్థానంలో (${jupGood ? 'అనుకూల గురు బలం' : 'గురు ఆరాధన శుభం'}), శని ${hSat}వ స్థానంలో మరియు రాహువు ${hRahu}వ స్థానంలో సంచరిస్తున్నారు. ఈ ఏడాది వృత్తి, ఆర్థిక స్థిరత్వం మరియు తీర్థయాత్రలకు అనుకూల ఫలితాలు లభిస్తాయి.`;
+        return `${yearNum} శ్రీ ${samvatsarasTe[samvatsaraIdx]} నామ సంవత్సరం: బృహస్పతి ${hJup}వ స్థానంలో (${jupGood ? 'అనుకూల గురు బలం' : 'గురు ఆరాధన శుభం'}), శని ${hSat}వ స్థానంలో మరియు రాహువు ${hRahu}వ స్థానంలో సంచరిస్తున్నారు.`;
       }
-      return `${yearNum} Sri ${samvatsarasEn[samvatsaraIdx]} Nama Samvatsaram: Guru in H${hJup} (${jupGood ? 'highly supportive transit' : 'steady spiritual growth'}), Shani in H${hSat}, and Rahu in H${hRahu} define your annual arc across career, finances, and family.`;
+      return `${yearNum} Sri ${samvatsarasEn[samvatsaraIdx]} Nama Samvatsaram: Guru in H${hJup} (${jupGood ? 'highly supportive transit' : 'steady consolidation'}), Shani in H${hSat} (${satGood ? 'durable progress' : 'patience & discipline'}), and Rahu in H${hRahu} define your annual arc.`;
     }
 
     window.renderRashiPhalalu = () => {
       const box = document.getElementById('rashiPhalaluContent');
       const sel = document.getElementById('rashiPhalaluSelect');
       if (!box || !sel) return;
+      const isTe = currentLang === 'te';
+      const langKey = isTe ? 'te' : 'en';
       const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 2;
-      sel.innerHTML = RASHI_PHALALU.map((rp, idx) => {
-        const label = currentLang === 'te' ? rp.rashiTe : false ? rp.rashiHi : rp.rashiEn;
-        return `<option value="${idx}">${label}</option>`;
-      }).join('');
+      sel.innerHTML = RASHI_PHALALU.map((rp, idx) => `<option value="${idx}">${isTe ? rp.rashiTe : rp.rashiEn}</option>`).join('');
       sel.selectedIndex = prevIdx;
 
+      const selectedNakIdx = populateRashiJanmaNakSelect(prevIdx, true);
       const rp = RASHI_PHALALU[prevIdx] || RASHI_PHALALU[0];
-      const langKey = ['en', 'te'].includes(currentLang) ? currentLang : 'en';
+      const rashiTitle = isTe ? rp.rashiTe : rp.rashiEn;
+
+      const city = cities[selectedCityIndex] || cities[0];
+      const probeUtc = getSunriseProbeUtcForCity(selectedDate, city);
+      const pRef = getPanchangam(probeUtc, city.tz);
+      const st = calcSunTimes(selectedDate, city.lat, city.lon, city.tz);
+      const muhList = calcMuhurthams(selectedDate, st.sr.total, st.ss.total, city.tz, pRef);
+      const allGochara = getAllPlanetsGocharaDetails(prevIdx, selectedDate, isTe);
+      const gByKey = {};
+      allGochara.forEach(g => { gByKey[g.key] = g; });
+
+      const dow = getCityWeekday(selectedDate, city.tz);
+      const rArr = isTe ? RASHIS_TE : RASHIS_EN;
+      const nArr = isTe ? NAK_TE : NAK_EN;
+
+      if (activeRashiPeriod === 'daily') {
+        const chandraG = gByKey.chandra;
+        const shaniG = gByKey.shani;
+        const guruG = gByKey.guru;
+
+        // Honest Tara Balam: exact if chosen, otherwise show all 3 constituent stars of this Rashi
+        const rashiStars = PT_RASHI_TO_NAKS[prevIdx] || [];
+        let taraDelta = 0;
+        let taraBlockHtml = '';
+        let goodStars = [], badStars = [];
+
+        if (selectedNakIdx >= 0) {
+          const tb = getTaraBetween(selectedNakIdx, pRef.nakIdx, isTe);
+          taraDelta = tb.tone === 'good' ? 0.9 : (tb.tone === 'bad' ? -1.1 : 0.0);
+          if (tb.tone === 'good') goodStars.push(`${nArr[selectedNakIdx]} → ${tb.name}`);
+          if (tb.tone === 'bad') badStars.push(`${nArr[selectedNakIdx]} → ${tb.name}`);
+          const tCls = tb.tone === 'good' ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200' : (tb.tone === 'bad' ? 'bg-rose-500/15 border-rose-400/35 text-rose-200' : 'bg-amber-500/15 border-amber-400/35 text-amber-200');
+          taraBlockHtml = `
+            <div class="p-2.5 rounded-xl border ${tCls} text-[11px] flex items-center justify-between gap-2 flex-wrap">
+              <div><strong>${isTe ? 'ఖచ్చిత తారాబలం' : 'Exact Tara Balam'}</strong> (${nArr[selectedNakIdx]} → ${nArr[pRef.nakIdx]}): <strong>#${tb.n} ${tb.name}</strong></div>
+              <span class="text-[10px] font-bold">${tb.tone === 'good' ? '✅ ' : tb.tone === 'bad' ? '⚠️ ' : '◐ '}${tb.label}</span>
+            </div>
+          `;
+        } else {
+          const rows = rashiStars.map(s => {
+            const tb = getTaraBetween(s.idx, pRef.nakIdx, isTe);
+            taraDelta += tb.tone === 'good' ? 0.3 : (tb.tone === 'bad' ? -0.35 : 0);
+            if (tb.tone === 'good') goodStars.push(`${nArr[s.idx]} (${tb.name})`);
+            if (tb.tone === 'bad') badStars.push(`${nArr[s.idx]} (${tb.name})`);
+            const pillCls = tb.tone === 'good' ? 'bg-emerald-500/20 text-emerald-200' : (tb.tone === 'bad' ? 'bg-rose-500/20 text-rose-200' : 'bg-amber-500/20 text-amber-200');
+            return `
+              <div class="flex items-center justify-between gap-2 text-[10.5px] py-1 border-b border-white/5 last:border-b-0">
+                <span class="text-slate-200 font-semibold">${nArr[s.idx]} <span class="text-slate-400 font-normal">(${isTe ? 'పాదం' : 'P'} ${s.padas})</span></span>
+                <span class="px-2 py-0.5 rounded-full font-bold whitespace-nowrap ${pillCls}">${tb.tone === 'good' ? '✅' : tb.tone === 'bad' ? '⚠️' : '◐'} ${tb.name}</span>
+              </div>
+            `;
+          }).join('');
+          taraBlockHtml = `
+            <div class="p-2.5 rounded-xl bg-sky-950/35 border border-sky-400/25 space-y-1">
+              <div class="text-[10px] uppercase tracking-wider font-bold text-sky-300 flex items-center justify-between gap-2">
+                <span>★ ${isTe ? `నేటి నక్షత్రం: ${nArr[pRef.nakIdx]} — ఈ రాశి 3 నక్షత్రాల తారాబలం` : `Today's Star: ${nArr[pRef.nakIdx]} — Tara Balam by Birth Star`}</span>
+              </div>
+              ${rows}
+              <div class="text-[9.5px] text-slate-400 pt-0.5">${isTe ? 'మీ ఖచ్చిత జన్మ నక్షత్రాన్ని పైన ఎంచుకుంటే వ్యక్తిగత తారాబలం చూపబడుతుంది.' : 'Select your exact Janma Nakshatra above (or load a saved profile) for a single personal result.'}</div>
+            </div>
+          `;
+        }
+
+        // Dynamic Weighted Day Score
+        const overallScore = computeDynamicAreaScore(gByKey, { chandra: 2.2, guru: 1.8, shani: 1.5, surya: 1.0, kuja: 1.0, budha: 1.0, shukra: 1.0, rahu: 0.6, ketu: 0.5 }, taraDelta);
+        const careerScore  = computeDynamicAreaScore(gByKey, { surya: 1.6, shani: 1.5, kuja: 1.1, budha: 1.3, guru: 1.1 }, taraDelta * 0.6);
+        const moneyScore   = computeDynamicAreaScore(gByKey, { guru: 1.8, budha: 1.3, shukra: 1.2, shani: 1.0 }, taraDelta * 0.5);
+        const healthScore  = computeDynamicAreaScore(gByKey, { chandra: 1.8, surya: 1.2, kuja: 1.0, shani: 1.2, shukra: 0.8 }, taraDelta * 0.6);
+
+        const verdictMeta = overallScore >= 6.8
+          ? { label: isTe ? 'అనుకూల దినం (శుభం)' : 'Favorable Day', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40', bar: 'bg-emerald-400' }
+          : overallScore >= 4.7
+            ? { label: isTe ? 'మిశ్రమ ఫలితాలు' : 'Mixed Day', cls: 'bg-amber-500/20 text-amber-200 border-amber-400/40', bar: 'bg-amber-400' }
+            : { label: isTe ? 'జాగ్రత్త దినం' : 'Caution Day', cls: 'bg-rose-500/20 text-rose-200 border-rose-400/40', bar: 'bg-rose-400' };
+
+        // Panchangam Warnings (Tithi / Yoga / Disha Shool / Muhurthams)
+        const intenseTithis = [3, 7, 8, 13, 14, 18, 22, 23, 28, 29]; // Chavithi/Ashtami/Navami/Chaturdashi/Pournami/Amavasya
+        const badYogasEn = ['Vishkambha', 'Atiganda', 'Shoola', 'Ganda', 'Vyaghata', 'Vajra', 'Vyatipata', 'Parigha', 'Vaidhriti'];
+        const badYogasTe = ['విష్కంభ', 'అతిగండ', 'శూల', 'గండ', 'వ్యాఘాత', 'వజ్ర', 'వ్యతీపాత', 'పరిఘ', 'వైధృతి'];
+        const isBadYoga = badYogasEn.includes(pRef.yoga) || badYogasTe.includes(pRef.yoga);
+        const isIntenseTithi = intenseTithis.includes(pRef.tithiIdx);
+        const dishaStr = (isTe ? ['పడమర','తూర్పు','ఉత్తరం','ఉత్తరం','దక్షిణం','పడమర','తూర్పు'] : ['West','East','North','North','South','West','East'])[dow];
+
+        const abhijitM = muhList.find(m => m.name.includes('Abhijit') || m.name.includes('అభిజిత్'));
+        const amruthaM = muhList.find(m => m.name.includes('Amrutha') || m.name.includes('అమృత'));
+        const rahuM    = muhList.find(m => m.name.includes('Rahu') || m.name.includes('రాహు'));
+        const yamaM    = muhList.find(m => m.name.includes('Yamagandam') || m.name.includes('యమగండం'));
+        const durM     = muhList.find(m => m.name.includes('Durmuhurtham') || m.name.includes('దుర్ముహూర్తం'));
+        const varjM    = muhList.find(m => m.name.includes('Varjyam') || m.name.includes('వర్జ్యం'));
+
+        // Build GOOD bullets strictly from real favorable factors
+        const goodItems = [];
+        allGochara.filter(g => g.isFavorable).forEach(g => {
+          goodItems.push(isTe
+            ? `<strong>${PT_PLANET_SHORT_TE[g.key]} (H${g.house} • ${g.signName}):</strong> ${g.whatHappens}`
+            : `<strong>${PT_PLANET_SHORT_EN[g.key]} in H${g.house} (${g.signName.split(' ')[0]}${g.isRetro ? ' R' : ''}):</strong> ${g.whatHappens}`);
+        });
+        if (goodStars.length) {
+          goodItems.push(isTe
+            ? `<strong>అనుకూల తారాబలం:</strong> ${goodStars.join(', ')} నక్షత్రాల వారికి శుభ సమయం.`
+            : `<strong>Supportive Tara Balam:</strong> Favorable for ${goodStars.join(', ')}.`);
+        }
+        if (!isBadYoga) {
+          goodItems.push(isTe
+            ? `<strong>శుభ యోగం (${pRef.yoga}):</strong> సూర్యోదయ సమయ యోగం సాధారణ శుభకార్యాలకు అనుకూలంగా ఉంది.`
+            : `<strong>Auspicious Sunrise Yoga (${pRef.yoga}):</strong> Supports steady, constructive work.`);
+        }
+        const weekdayGoodEn = ['Sunday favors elders & leadership.','Monday favors calm planning & family.','Tuesday favors decisive execution.','Wednesday favors accounting, writing & study.','Thursday (Guruvara) favors wisdom, dharma & advice.','Friday favors harmony, arts & comforts.','Saturday rewards discipline & clearing backlog.'][dow];
+        const weekdayGoodTe = ['ఆదివారం పెద్దల ఆశీస్సులు, నాయకత్వ పనులకు అనుకూలం.','సోమవారం శాంతి, కుటుంబ చర్చలకు మంచిది.','మంగళవారం ధైర్యమైన పనులకు బలం ఇస్తుంది.','బుధవారం లెక్కలు, చదువు, డాక్యుమెంట్లకు శుభం.','గురువారం ధర్మం, విజ్ఞానం, పెద్దల సలహాలకు అత్యుత్తమం.','శుక్రవారం కుటుంబ సుఖం, కళా పనులకు శుభం.','శనివారం పెండింగ్ పనులు పూర్తిచేయడానికి ఉత్తమం.'][dow];
+        goodItems.push(isTe ? weekdayGoodTe : weekdayGoodEn);
+        if (abhijitM) {
+          goodItems.push(isTe
+            ? `<strong>అభిజిత్ ముహూర్తం:</strong> ${abhijitM.time}${amruthaM && amruthaM.time !== '--' ? ` • <strong>అమృత ఘడియలు:</strong> ${amruthaM.time}` : ''}`
+            : `<strong>Best Timing — Abhijit:</strong> ${abhijitM.time}${amruthaM && amruthaM.time !== '--' ? ` • <strong>Amrutha:</strong> ${amruthaM.time}` : ''}`);
+        }
+
+        // Build BAD / CAUTION / AVOID bullets strictly from real challenging factors
+        const badItems = [];
+        if (chandraG.house === 8) {
+          badItems.push(isTe
+            ? `<strong>⚠️ అష్టమ చంద్రుడు (Chandrashtama • H8):</strong> కొత్త పెట్టుబడులు, వాదనలు, తొందరపాటు ప్రయాణాలు ఖచ్చితంగా వద్దు.`
+            : `<strong>Chandrashtama Alert (Moon in H8):</strong> High emotional sensitivity — avoid new financial risks, major signings & heated talks.`);
+        } else if (!chandraG.isBaseGood) {
+          badItems.push(isTe
+            ? `<strong>చంద్ర బలం తక్కువ (H${chandraG.house} • ${chandraG.signName}):</strong> మానసిక ఒత్తిడి లేదా చిన్న అసహనం ఉండవచ్చు; నిర్ణయాలు ఆలోచించి తీసుకోండి.`
+            : `<strong>Low Chandra Balam (Moon in H${chandraG.house}):</strong> Mental pacing may feel heavy — avoid rushed reactions or impulsive decisions.`);
+        }
+        if (shaniG && GOCHARA_SHANI_PHASE_DETAILS[shaniG.house]) {
+          badItems.push(isTe
+            ? `<strong>${shaniG.phaseBadge}:</strong> ${shaniG.whatHappens}`
+            : `<strong>${shaniG.phaseBadge}:</strong> ${shaniG.whatHappens}`);
+        }
+        allGochara.filter(g => g.vedhaInfo).forEach(g => {
+          badItems.push(isTe
+            ? `<strong>వేధ అడ్డంకి — ${PT_PLANET_SHORT_TE[g.key]} (H${g.house}):</strong> H${g.vedhaInfo.vedhaHouse}లోని ${g.vedhaByLabel} వల్ల ఆశించిన ఫలితం పూర్తిగా అందకపోవచ్చు.`
+            : `<strong>Vedha Block — ${PT_PLANET_SHORT_EN[g.key]} (H${g.house}):</strong> Blocked by ${g.vedhaByLabel} in H${g.vedhaInfo.vedhaHouse}; expect mixed results.`);
+        });
+        allGochara.filter(g => !g.isBaseGood && !(g.key === 'shani' && GOCHARA_SHANI_PHASE_DETAILS[g.house]) && !(g.key === 'chandra')).forEach(g => {
+          const warnEn = g.key === 'kuja' ? 'Watch impatience, anger & hasty driving/actions.'
+            : g.key === 'budha' ? 'Double-check emails, numbers & agreements.'
+            : g.key === 'shukra' ? 'Control impulse spending & relationship expectations.'
+            : g.key === 'surya' ? 'Avoid ego clashes with seniors/authority.'
+            : g.key === 'guru' ? 'Avoid over-promising or unverified financial leaps.'
+            : g.key === 'shani' ? 'Slow progress — avoid shortcuts or procrastination.'
+            : 'Stay grounded & verify before big commitments.';
+          const warnTe = g.key === 'kuja' ? 'కోపం, తొందరపాటు నిర్ణయాలు, వాహన వేగం తగ్గించండి.'
+            : g.key === 'budha' ? 'లెక్కలు, మెసేజ్‌లు, ఒప్పందాలను ఒకటికి రెండుసార్లు సరిచూడండి.'
+            : g.key === 'shukra' ? 'అనవసర ఖర్చులు, అంచనాలను నియంత్రించండి.'
+            : g.key === 'surya' ? 'పెద్దలు/అధికారులతో అహం వల్ల వాదనలు వద్దు.'
+            : g.key === 'guru' ? 'అతి విశ్వాసం, తనిఖీ లేని పెట్టుబడులు వద్దు.'
+            : g.key === 'shani' ? 'పనులు నిదానంగా సాగుతాయి; షార్ట్‌కట్లు వద్దు.'
+            : 'ఆత్రుతతో పెద్ద నిర్ణయాలు తీసుకోకండి.';
+          badItems.push(isTe
+            ? `<strong>${PT_PLANET_SHORT_TE[g.key]} (H${g.house}${g.isRetro ? ' వక్రం' : ''}):</strong> ${warnTe}`
+            : `<strong>${PT_PLANET_SHORT_EN[g.key]} in H${g.house}${g.isRetro ? ' (R)' : ''}:</strong> ${warnEn}`);
+        });
+        if (badStars.length) {
+          badItems.push(isTe
+            ? `<strong>అశుభ తారాబలం (జాగ్రత్త):</strong> ${badStars.join(', ')} — ఈ నక్షత్రాల వారు కొత్త రిస్కులకు దూరంగా ఉండాలి.`
+            : `<strong>Caution Tara Balam:</strong> ${badStars.join(', ')} — postpone risky launches or confrontations.`);
+        }
+        if (isIntenseTithi) {
+          badItems.push(isTe
+            ? `<strong>తిథి జాగ్రత్త (${pRef.paksha} ${pRef.tithi}):</strong> పెద్ద శుభారంభాలకు సాంప్రదాయకంగా అంత అనుకూలం కాదు; పూజ & నిత్య పనులకు మంచిది.`
+            : `<strong>Tithi Note (${pRef.paksha} ${pRef.tithi}):</strong> Traditionally intense — avoid brand-new major ventures during this tithi.`);
+        }
+        if (isBadYoga) {
+          badItems.push(isTe
+            ? `<strong>యోగ జాగ్రత్త (${pRef.yoga}):</strong> సూర్యోదయ యోగం వల్ల ముఖ్యమైన ఒప్పందాలలో అదనపు పరిశీలన అవసరం.`
+            : `<strong>Yoga Caution (${pRef.yoga}):</strong> Take extra care with agreements and travel timing.`);
+        }
+        const avoidTimes = [
+          rahuM ? `${isTe ? 'రాహుకాలం' : 'Rahu'} ${rahuM.time}` : '',
+          yamaM ? `${isTe ? 'యమగండం' : 'Yama'} ${yamaM.time}` : '',
+          varjM && varjM.time !== '--' ? `${isTe ? 'వర్జ్యం' : 'Varjyam'} ${varjM.time}` : '',
+          durM ? `${isTe ? 'దుర్ముహూర్తం' : 'Durmuhurtam'} ${durM.time}` : ''
+        ].filter(Boolean).join(' • ');
+        if (avoidTimes) {
+          badItems.push(isTe
+            ? `<strong>తప్పించుకోవాల్సిన సమయాలు & దిశాశూల (${dishaStr}):</strong> ${avoidTimes}`
+            : `<strong>Avoid Windows & Disha Shool (${dishaStr}):</strong> ${avoidTimes}`);
+        }
+
+        // Dynamic Area Summaries
+        const areaCard = (icon, title, score, text) => {
+          const col = score >= 6.8 ? 'text-emerald-300 border-emerald-400/25' : score >= 4.7 ? 'text-amber-200 border-amber-400/25' : 'text-rose-300 border-rose-400/25';
+          return `
+            <div class="p-2.5 rounded-xl bg-white/5 border ${col.split(' ')[1]} space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold text-white">${icon} ${title}</span>
+                <span class="font-mono font-extrabold ${col.split(' ')[0]}">${score.toFixed(1)}/10</span>
+              </div>
+              <div class="text-[10.5px] text-slate-200 leading-snug">${text}</div>
+            </div>
+          `;
+        };
+        const careerTxt = isTe
+          ? `సూర్యుడు H${gByKey.surya.house}, శని H${gByKey.shani.house}, బుధుడు H${gByKey.budha.house}. ${careerScore >= 6.8 ? 'ఉద్యోగ, వ్యాపార నిర్ణయాలు, ప్రణాళికలకు అనుకూల వేగం.' : careerScore >= 4.7 ? 'సాధారణ పనులు సజావుగా సాగుతాయి; డెడ్‌లైన్లు & వివరాలను సరిచూడండి.' : 'అధిక పని ఒత్తిడి / ఆలస్యాలు; కొత్త వాగ్దానాలకు ముందు స్పష్టత తెచ్చుకోండి.'}`
+          : `Weighted on Surya (H${gByKey.surya.house}), Shani (H${gByKey.shani.house}), Budha (H${gByKey.budha.house}). ${careerScore >= 6.8 ? 'Strong clarity & execution momentum for key work.' : careerScore >= 4.7 ? 'Steady progress; flag tight deadlines and double-check details.' : 'Slow or high-pressure day; focus on clearing pending tasks over bold launches.'}`;
+        const moneyTxt = isTe
+          ? `గురువు H${gByKey.guru.house}, శుక్రుడు H${gByKey.shukra.house}, బుధుడు H${gByKey.budha.house}. ${moneyScore >= 6.8 ? 'ఆర్థిక సమీక్ష, పొదుపు & ఆదాయ ప్రయత్నాలకు మంచి రోజు.' : moneyScore >= 4.7 ? 'ఖర్చుల నియంత్రణతో సమతుల్యంగా నడవండి; పెద్ద అప్పులు/రిస్కులు వద్దు.' : 'తొందరపాటు పెట్టుబడులు & అనవసర ఖర్చులకు ఖచ్చితంగా దూరంగా ఉండండి.'}`
+          : `Weighted on Guru (H${gByKey.guru.house}), Shukra (H${gByKey.shukra.house}), Budha (H${gByKey.budha.house}). ${moneyScore >= 6.8 ? 'Good clarity for budgeting, savings & steady gains.' : moneyScore >= 4.7 ? 'Keep cash flow balanced; skip speculative urgency.' : 'Guard against impulse purchases or unverified deals today.'}`;
+        const healthTxt = isTe
+          ? `చంద్రుడు H${chandraG.house}, రవి H${gByKey.surya.house}, కుజుడు H${gByKey.kuja.house}. ${healthScore >= 6.8 ? 'ఉత్సాహం & మానసిక ప్రశాంతత బాగుంటాయి.' : healthScore >= 4.7 ? 'సమయానికి నిద్ర, ఆహారం, నీరు తీసుకోవడం వల్ల సమతుల్యం ఉంటుంది.' : 'ఒత్తిడి & అలసట ఎక్కువగా ఉండవచ్చు; విశ్రాంతి, ధ్యానానికి ప్రాధాన్యం ఇవ్వండి.'}`
+          : `Weighted on Chandra (H${chandraG.house}), Surya (H${gByKey.surya.house}), Kuja (H${gByKey.kuja.house}). ${healthScore >= 6.8 ? 'Balanced stamina and calm mood.' : healthScore >= 4.7 ? 'Stay hydrated and pace your energy steadily.' : 'Mental fatigue or irritability possible — prioritize rest & calm breath.'}`;
+
+        // Grounded Daily Remedy (targets weakest major planet / active Shani / weekday)
+        const weakest = allGochara.find(g => g.key === 'chandra' && g.house === 8)
+          || allGochara.find(g => g.key === 'shani' && GOCHARA_SHANI_PHASE_DETAILS[g.house])
+          || allGochara.find(g => !g.isBaseGood && ['guru', 'surya', 'kuja', 'budha', 'shukra'].includes(g.key))
+          || allGochara[0];
+        const remedyMapEn = {
+          chandra: 'Offer water/milk mindfully or chant "Om Som Somaya Namah" (11x) & stay calm during emotional talks.',
+          shani:   'Light a sesame oil lamp / chant Hanuman Chalisa or "Om Sham Shanicharaya Namah", and practice patience with elders & workers.',
+          guru:    'Seek blessing from elders/teachers, chant Vishnu/Dakshinamurthy stotram, and avoid arrogant assumptions.',
+          surya:   'Offer morning Arghya to Sun / chant Aditya Hrudayam or Gayatri Mantra for clarity and composure.',
+          kuja:    'Chant "Om Angarakaya Namah" or Subramanya/Hanuman mantra; channel energy into walking or structured chores.',
+          budha:   'Chant Vishnu Sahasranama or "Om Bum Budhaya Namah"; review numbers & messages before sending.',
+          shukra:  'Practice gratitude at home, keep surroundings clean, and avoid unnecessary luxury impulses.',
+          rahu:    'Stay grounded, chant Durga/Ganesh mantra, and keep routines simple.',
+          ketu:    'Spend 10 minutes in quiet meditation or Ganesha prayer.'
+        };
+        const remedyMapTe = {
+          chandra: 'ప్రశాంతంగా "ఓం సోం సోమాయ నమః" (11 సార్లు) జపించి, భావోద్వేగ చర్చలలో నిదానం పాటించండి.',
+          shani:   'నువ్వుల నూనె దీపం / హనుమాన్ చాలీసా పఠనం చేసి, పెద్దలు మరియు సహాయకులతో సహనంగా వ్యవహరించండి.',
+          guru:    'పెద్దల ఆశీర్వాదం తీసుకుని, గురు/విష్ణు స్తోత్రం పఠించండి.',
+          surya:   'ఉదయం సూర్యునికి అర్ఘ్యం / ఆదిత్య హృదయం లేదా గాయత్రి మంత్రం పఠించండి.',
+          kuja:    'హనుమాన్/సుబ్రహ్మణ్య స్మరణ చేసి, ఆవేశం తగ్గించుకొని పనులపై దృష్టి పెట్టండి.',
+          budha:   'విష్ణు స్తోత్రం జపించి, ముఖ్య పత్రాలు & లెక్కలను మళ్లీ పరిశీలించండి.',
+          shukra:  'ఇంటిని శుభ్రంగా ఉంచి, కృతజ్ఞతతో వ్యవహరించి అనవసర ఖర్చులను తగ్గించండి.',
+          rahu:    'దుర్గా/గణేశ స్మరణ చేసి, నిరాడంబర దినచర్యను పాటించండి.',
+          ketu:    '10 నిమిషాలు నిశ్శబ్ద ధ్యానం లేదా గణేశ ప్రార్థన చేయండి.'
+        };
+        const remedyLine = isTe ? remedyMapTe[weakest.key] : remedyMapEn[weakest.key];
+
+        // Bhava Family Connections & Saved Household Connections
+        const bhavaRows = computeBhavaFamilyConnections(prevIdx, allGochara, isTe).map(r => {
+          const bCls = r.tone === 'good' ? 'bg-emerald-500/20 text-emerald-200' : r.tone === 'bad' ? 'bg-rose-500/20 text-rose-200' : 'bg-amber-500/20 text-amber-200';
+          return `
+            <div class="p-2 rounded-xl bg-black/25 border border-white/10 space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-100 text-[11px]">${r.icon} ${isTe ? r.roleTe : r.roleEn} <span class="text-slate-400 font-normal text-[9.5px]">(H${r.h})</span></span>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${bCls}">${r.statusLabel}</span>
+              </div>
+              <div class="text-[10.5px] text-slate-300 leading-snug">${r.detail}</div>
+            </div>
+          `;
+        }).join('');
+
+        const householdHtml = computeHouseholdSynastryHtml(prevIdx, selectedNakIdx, pRef, allGochara, isTe);
+        const shaniBadge = (shaniG && GOCHARA_SHANI_PHASE_DETAILS[shaniG.house])
+          ? `<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">${shaniG.phaseBadge}</span>`
+          : `<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200">✓ ${isTe ? 'ప్రధాన శని దోషం లేదు' : 'No Major Shani Phase'}</span>`;
+
+        box.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-slate-950/55 border border-amber-400/30 space-y-3">
+            <!-- Header & Overall Score -->
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-sm font-extrabold text-amber-300">${rashiTitle}</div>
+                <div class="text-[10px] text-slate-300 mt-0.5">
+                  ${isTe ? 'రాశ్యాధిపతి' : 'Lord'}: <strong class="text-white">${rp.lord}</strong> • <span class="font-mono text-amber-200">${datePicker.value}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">
+                  ${isTe ? 'సూర్యోదయం:' : 'At Sunrise:'} <strong class="text-sky-200">${pRef.paksha} ${pRef.tithi}</strong> • ${pRef.nakshatra} • ${pRef.yoga}
+                </div>
+              </div>
+              <div class="text-right shrink-0 space-y-1">
+                <div class="text-lg font-mono font-extrabold text-white leading-none">${overallScore.toFixed(1)}<span class="text-[10px] text-slate-400">/10</span></div>
+                <span class="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${verdictMeta.cls}">${verdictMeta.label}</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full ${verdictMeta.bar}" style="width:${Math.round(overallScore * 10)}%"></div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full ${chandraG.isBaseGood ? 'bg-emerald-500/20 text-emerald-200' : chandraG.house === 8 ? 'bg-rose-500/25 text-rose-200' : 'bg-amber-500/20 text-amber-200'}">🌙 ${isTe ? `చంద్రుడు: ${chandraG.signName} (H${chandraG.house})` : `Moon: ${chandraG.signName.split(' ')[0]} (H${chandraG.house})`}</span>
+              ${shaniBadge}
+              <span class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-300">${currentAyanamshaMode === 'lahiri' ? 'Drik / Lahiri' : 'Surya Siddhanta'}</span>
+            </div>
+
+            <!-- Honest Tara Balam -->
+            ${taraBlockHtml}
+
+            <!-- EXPLICIT GOOD vs BAD / AVOID -->
+            <div class="grid grid-cols-1 gap-2">
+              <div class="p-3 rounded-2xl bg-emerald-950/35 border border-emerald-400/35 space-y-1.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <span>✅</span><span>${isTe ? 'నేడు శుభం / అనుకూలమైనవి (Good Today)' : 'Good Today — What Works For You'}</span>
+                </div>
+                <ul class="space-y-1.5 text-[11px] text-emerald-50/95 leading-snug list-disc pl-4">
+                  ${goodItems.map(x => `<li>${x}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-950/35 border border-rose-400/35 space-y-1.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+                  <span>⚠️</span><span>${isTe ? 'నేడు అశుభం / జాగ్రత్తలు (Bad & Avoid)' : 'Caution / Bad Today — What To Avoid'}</span>
+                </div>
+                <ul class="space-y-1.5 text-[11px] text-rose-50/95 leading-snug list-disc pl-4">
+                  ${badItems.map(x => `<li>${x}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Dynamic Life Area Breakdown -->
+            <div class="grid grid-cols-1 gap-1.5">
+              ${areaCard('💼', isTe ? 'వృత్తి & ఉద్యోగం' : 'Career & Work', careerScore, careerTxt)}
+              ${areaCard('💰', isTe ? 'ఆర్థికం & డబ్బు' : 'Finance & Money', moneyScore, moneyTxt)}
+              ${areaCard('💚', isTe ? 'ఆరోగ్యం & మనశ్శాంతి' : 'Health & Energy', healthScore, healthTxt)}
+            </div>
+
+            <!-- Grounded Remedy -->
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-100 leading-snug">
+              <strong class="text-amber-300">🙏 ${isTe ? `నేటి పరిహారం (${PT_PLANET_SHORT_TE[weakest.key]} బలానికి):` : `Focused Remedy (for ${PT_PLANET_SHORT_EN[weakest.key]}):`}</strong> ${remedyLine}
+            </div>
+
+            <!-- Vedic Bhava Family Connections -->
+            <div class="p-3 rounded-2xl bg-sky-950/30 border border-sky-400/25 space-y-2">
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">🏡 ${isTe ? 'నేటి కుటుంబ సభ్యుల భావ సంబంధాలు' : 'House & Family Role Connections Today'}</div>
+                <div class="text-[9.5px] text-slate-400">${isTe ? 'ప్రతి భావం (H2–H11) & అందులోని నేటి గ్రహాల ఆధారంగా ఖచ్చిత విశ్లేషణ' : 'Calculated from real planets transiting your family houses (H2–H11) today'}</div>
+              </div>
+              <div class="grid grid-cols-1 gap-1.5">${bhavaRows}</div>
+            </div>
+
+            <!-- Saved Household Member Synastry -->
+            ${householdHtml}
+
+            <!-- Full 9-Planet Gochara + Vedha Breakdown -->
+            ${buildGocharaTransitHtml(prevIdx)}
+
+            <div class="text-[9.5px] text-slate-400 text-center leading-snug pt-0.5">
+              ${isTe ? 'గమనిక: ఇది ఖగోళ గోచార & పరాశర నియమాల ఆధారిత సాధారణ దినఫలం. పూర్తి వ్యక్తిగత విశ్లేషణకు లగ్నం, దశ-అంతర్దశలు అవసరం.' : 'Note: Calculated strictly from real ephemeris & classical Gochara/Vedha rules. Individual results also depend on Lagna & running Vimshottari Dasha.'}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Monthly / Quarterly / Yearly (using upgraded exact Drik/Lahiri planetary positions!)
       const baseText = computeDynamicPeriodPhalalu(rp, prevIdx, activeRashiPeriod, selectedDate, langKey);
-      const rashiTitle = langKey === 'te' ? rp.rashiTe : (false ? rp.rashiHi : rp.rashiEn);
-      const pers = RASHI_PERSONALITY[prevIdx] || RASHI_PERSONALITY[0];
-
-      const careerNote = langKey === 'te'
-        ? `వృత్తి & ఉద్యోగం (${activeRashiPeriod.toUpperCase()}): ${rp.lord} ఆధిపత్యం వల్ల బాధ్యతాయుత నిర్ణయాలు, క్రమశిక్షణతో పనిచేస్తే వృత్తిలో స్థిరత్వం లభిస్తుంది.`
-        : false
-        ? `करियर व कार्यक्षेत्र (${activeRashiPeriod.toUpperCase()}): ${rp.lord} के प्रभाव से योजनाबद्ध प्रयासों और अनुशासन से कार्य में स्थिरता व प्रगति मिलेगी।`
-        : `Career & Work (${activeRashiPeriod.toUpperCase()}): Guided by ${rp.lord}, structured execution and timely follow-ups support steady professional progress.`;
-
-      const financeNote = langKey === 'te'
-        ? `ఆర్థికం & కుటుంబం: ఆదాయ వ్యయాలను సమతుల్యం చేసుకుంటూ పెద్దల సలహాతో ముందుకు సాగడం మంచిది.`
-        : false
-        ? `आर्थिक व परिवार: आय-व्यय में संतुलन रखें और बड़ों की सलाह से महत्वपूर्ण निर्णय लें।`
-        : `Finance & Family: Balance cash flow carefully, avoid speculative haste, and value elder counsel at home.`;
-
-      const healthRemedy = langKey === 'te'
-        ? `ఆరోగ్యం & పరిహారం: ${(pers.luckyTe || pers.luckyEn)}`
-        : false
-        ? `स्वास्थ्य व उपाय: ${pers.luckyEn}`
-        : `Health & Remedy: ${pers.luckyEn}`;
+      const guruG = gByKey.guru, shaniG = gByKey.shani, rahuG = gByKey.rahu;
+      const periodGood = isTe
+        ? `${guruG.isFavorable ? `గురువు (H${guruG.house}) జ్ఞానం, ధనం & అవకాశాలకు శుభబలం.` : 'స్థిరమైన ప్రయత్నం, చదువు, సేవ మంచి ఫలితాలిస్తాయి.'} ${shaniG.isFavorable ? `శని (H${shaniG.house}) దీర్ఘకాలిక విజయాన్ని ఇస్తుంది.` : ''}`
+        : `${guruG.isFavorable ? `Guru in H${guruG.house} strongly supports growth, learning & financial expansion.` : 'Steady skill-building & disciplined savings yield reliable gains.'} ${shaniG.isFavorable ? `Shani in H${shaniG.house} rewards persistence with lasting stability.` : ''}`;
+      const periodBad = isTe
+        ? `${shaniG && GOCHARA_SHANI_PHASE_DETAILS[shaniG.house] ? `${shaniG.phaseBadge} — ఓర్పు & క్రమశిక్షణ అవసరం.` : (!shaniG.isFavorable ? `శని (H${shaniG.house}) వల్ల కొన్ని పనులలో ఆలస్యం రావచ్చు.` : '')} ${!guruG.isFavorable ? `గురువు (H${guruG.house}) వల్ల అనవసర ఖర్చులు తగ్గించండి.` : ''} ${!rahuG.isFavorable ? `రాహువు (H${rahuG.house}) — పెద్ద నిర్ణయాలలో స్పష్టత అవసరం.` : ''}`
+        : `${shaniG && GOCHARA_SHANI_PHASE_DETAILS[shaniG.house] ? `${shaniG.phaseBadge} — pace health, commitments & finances carefully.` : (!shaniG.isFavorable ? `Shani in H${shaniG.house} may slow timelines — stay consistent.` : '')} ${!guruG.isFavorable ? `Guru in H${guruG.house} favors caution with big speculation.` : ''} ${!rahuG.isFavorable ? `Rahu in H${rahuG.house} — double-check big changes.` : ''}`;
 
       box.innerHTML = `
-        <div class="p-3.5 rounded-2xl bg-white/5 border border-amber-400/25 space-y-2.5">
+        <div class="p-3.5 rounded-2xl bg-slate-950/55 border border-amber-400/25 space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
               <div class="text-sm font-bold text-amber-300">${rashiTitle}</div>
-              <div class="text-[10px] text-slate-400">${langKey === 'te' ? 'రాశ్యాధిపతి' : 'Rashi Lord'}: <strong class="text-slate-200">${rp.lord}</strong> • <span class="font-mono text-amber-200">${datePicker.value}</span></div>
+              <div class="text-[10px] text-slate-400">${isTe ? 'రాశ్యాధిపతి' : 'Rashi Lord'}: <strong class="text-slate-200">${rp.lord}</strong> • <span class="font-mono text-amber-200">${datePicker.value}</span></div>
             </div>
             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 uppercase font-bold">${activeRashiPeriod}</span>
           </div>
           <p class="text-xs text-slate-100 leading-relaxed">${baseText}</p>
           <div class="grid grid-cols-1 gap-1.5 pt-1 border-t border-white/10 text-[11px]">
-            <div class="p-2 rounded-xl bg-white/5 text-sky-200 leading-snug">${careerNote}</div>
-            <div class="p-2 rounded-xl bg-white/5 text-emerald-200 leading-snug">${financeNote}</div>
-            <div class="p-2 rounded-xl bg-amber-500/10 text-amber-200 leading-snug">${healthRemedy}</div>
+            <div class="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-400/30 text-emerald-100 leading-snug"><strong class="text-emerald-300">✅ ${isTe ? 'అనుకూల అంశాలు (Good):' : 'Favorable (Good):'}</strong> ${periodGood.trim()}</div>
+            <div class="p-2.5 rounded-xl bg-rose-950/35 border border-rose-400/30 text-rose-100 leading-snug"><strong class="text-rose-300">⚠️ ${isTe ? 'జాగ్రత్తలు (Caution):' : 'Watch Out (Caution):'}</strong> ${periodBad.trim() || (isTe ? 'పెద్ద దోషాలు లేవు; నిలకడగా ముందుకు సాగండి.' : 'No severe slow-planet stress; maintain steady discipline.')}</div>
           </div>
+          ${computeHouseholdSynastryHtml(prevIdx, selectedNakIdx, pRef, allGochara, isTe)}
           ${buildGocharaTransitHtml(prevIdx)}
         </div>
       `;
@@ -12612,7 +13242,7 @@ setAppLanguage(currentLang);
     };
 
 
-    const PT_APP_VERSION_LABEL = 'v1.3.117';
+    const PT_APP_VERSION_LABEL = 'v1.3.118';
     function syncMenuVersionBadge() {
       try {
         document.querySelectorAll('[data-pt-version]').forEach(el => {
@@ -12641,6 +13271,11 @@ setAppLanguage(currentLang);
 
 
     const PT_CHANGELOG_BY_VERSION = {
+      'v1.3.118': [
+        'Jyothishyam Ephemeris Accuracy (Drik / Lahiri): Upgraded all 9 planets (Mars, Mercury, Jupiter, Venus, Saturn + J2000 Mean Rahu/Ketu) to Astronomy Engine precision with retrograde (R) flags — fixed Rahu/Ketu sign & Saturn/Jupiter degree offsets',
+        'Detailed Good vs Bad Daily Horoscope: Added local-sunrise probe, honest 3-star Tara Balam split (plus optional Janma Nakshatra selector synced with saved profiles), classical Gochara Vedha checks, explicit Good Today & Caution/Bad Today checklists, Rahu/Yama/Varjyam/Durmuhurtham/Disha Shool warnings, weighted Career/Finance/Health scores & focused daily remedy',
+        'House & Family Member Connections: Added live Vedic Bhava family role connections (Mother, Father, Spouse, Siblings, Children & Extended Family) AND Saved Household Member Synastry (Rashi link, Parashari Lord Maitri, mutual Tara Balam & today’s live family coordination note)'
+      ],
       'v1.3.117': [
         'Home Night Arc Fix: Fixed swapped Night Start (now Sunset, e.g. 05:49 PM) and Dawn (now next Sunrise, e.g. 06:46 AM) timings, corrected Telugu labels, and updated tap-to-inspect night tooltips',
         'Money Tracker Transfers (Cash ↔ Bank ↔ Card): Added inline Quick Transfer panel with 4 one-tap presets (Cash→Bank, Bank→Cash, Self Transfer, Pay Card Bill), 9 transfer methods (CDM/ATM/UPI/IMPS/NEFT/RTGS/Cheque/Net Banking/Other), live debit/credit preview, Quick Entry transfer row, Edit Modal support, Passbook badges, filter & CSV export',
